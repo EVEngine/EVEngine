@@ -1,0 +1,351 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editor::EditorEventTimeline Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editor.html">editor</a></li><li class="navelem"><a class="el" href="classeve_1_1editor_1_1EditorEventTimeline.html">EditorEventTimeline</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1editor_1_1EditorEventTimeline-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editor::EditorEventTimeline Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Bounded copied event timeline with stale-page detection and correlation filtering.  
+ <a href="classeve_1_1editor_1_1EditorEventTimeline.html#details">More...</a></p>
+
+<p><code>#include &lt;EditorEventTimeline.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a3b8fd8488eb3004af395f8290b1b545e" id="r_a3b8fd8488eb3004af395f8290b1b545e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorEventTimeline.html#a3b8fd8488eb3004af395f8290b1b545e">setCapacity</a> (std::size_t <a class="el" href="GraphicsParticles_8cpp.html#ac6929dd676d28e30e74a1624a9324cc7">capacity</a>)</td></tr>
+<tr class="memdesc:a3b8fd8488eb3004af395f8290b1b545e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set retained event capacity; shrinking drops oldest events.  <br /></td></tr>
+<tr class="separator:a3b8fd8488eb3004af395f8290b1b545e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90f0571646d89258a6cc6c7ab1e25579" id="r_a90f0571646d89258a6cc6c7ab1e25579"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::uint64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorEventTimeline.html#a90f0571646d89258a6cc6c7ab1e25579">append</a> (<a class="el" href="structeve_1_1editor_1_1EditorTimelineEvent.html">EditorTimelineEvent</a> event, std::size_t maximumPayloadNodes=10000)</td></tr>
+<tr class="memdesc:a90f0571646d89258a6cc6c7ab1e25579"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy one event, assigning a monotonic sequence when it is zero.  <br /></td></tr>
+<tr class="separator:a90f0571646d89258a6cc6c7ab1e25579"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2bfd8a0b5161ce7dca94d4f33f0b3aba" id="r_a2bfd8a0b5161ce7dca94d4f33f0b3aba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1EditorTimelinePage.html">EditorTimelinePage</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorEventTimeline.html#a2bfd8a0b5161ce7dca94d4f33f0b3aba">query</a> (const <a class="el" href="structeve_1_1editor_1_1EditorTimelineQuery.html">EditorTimelineQuery</a> &amp;<a class="el" href="SceneLoader_8cpp.html#a61e0e449fd7e8647d521cafd4f1d55a3">filter</a>, std::size_t <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, std::size_t <a class="el" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>, std::optional&lt; std::uint64_t &gt; <a class="el" href="classeve_1_1editor_1_1EditorEventTimeline.html#a5b24609ff34bfca9633905ee6a5ca1f4">generation</a>=std::nullopt) const</td></tr>
+<tr class="memdesc:a2bfd8a0b5161ce7dca94d4f33f0b3aba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query a deterministic page; stale generations return Conflict.  <br /></td></tr>
+<tr class="separator:a2bfd8a0b5161ce7dca94d4f33f0b3aba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a45748c2fc81c97598df5d2373db9f093" id="r_a45748c2fc81c97598df5d2373db9f093"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorEventTimeline.html#a45748c2fc81c97598df5d2373db9f093">clear</a> ()</td></tr>
+<tr class="memdesc:a45748c2fc81c97598df5d2373db9f093"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear retained events while preserving the next sequence number.  <br /></td></tr>
+<tr class="separator:a45748c2fc81c97598df5d2373db9f093"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b24609ff34bfca9633905ee6a5ca1f4" id="r_a5b24609ff34bfca9633905ee6a5ca1f4"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorEventTimeline.html#a5b24609ff34bfca9633905ee6a5ca1f4">generation</a> () const</td></tr>
+<tr class="memdesc:a5b24609ff34bfca9633905ee6a5ca1f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generation.  <br /></td></tr>
+<tr class="separator:a5b24609ff34bfca9633905ee6a5ca1f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a00673630558f2404195f8e9957aee0d6" id="r_a00673630558f2404195f8e9957aee0d6"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorEventTimeline.html#a00673630558f2404195f8e9957aee0d6">droppedEvents</a> () const</td></tr>
+<tr class="memdesc:a00673630558f2404195f8e9957aee0d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dropped events.  <br /></td></tr>
+<tr class="separator:a00673630558f2404195f8e9957aee0d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Bounded copied event timeline with stale-page detection and correlation filtering. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a90f0571646d89258a6cc6c7ab1e25579" name="a90f0571646d89258a6cc6c7ab1e25579"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90f0571646d89258a6cc6c7ab1e25579">&#9670;&#160;</a></span>append()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::uint64_t &gt; eve::editor::EditorEventTimeline::append </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1editor_1_1EditorTimelineEvent.html">EditorTimelineEvent</a>&#160;</td>
+          <td class="paramname"><em>event</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>maximumPayloadNodes</em> = <code>10000</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy one event, assigning a monotonic sequence when it is zero. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1editor_1_1EditorTimelineEvent.html#a20aad7bc06e75273b48bf59fd4fecf4c">eve::editor::EditorTimelineEvent::domain</a>, <a class="el" href="structeve_1_1editor_1_1EditorTimelineEvent.html#afb17b3473581adaee8bd1570c3ba4f12">eve::editor::EditorTimelineEvent::payload</a>, <a class="el" href="structeve_1_1editor_1_1EditorTimelineEvent.html#a1f039078609db2a3b5026e81a86e86c3">eve::editor::EditorTimelineEvent::sequence</a>, <a class="el" href="RTSCrowdCapture_8cpp.html#a3541d1aa6893bead641309a163e45e6d">sequence</a>, and <a class="el" href="structeve_1_1editor_1_1EditorTimelineEvent.html#ae963df682ce5405e21d4499c7481c24e">eve::editor::EditorTimelineEvent::type</a>.</p>
+
+</div>
+</div>
+<a id="a45748c2fc81c97598df5d2373db9f093" name="a45748c2fc81c97598df5d2373db9f093"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45748c2fc81c97598df5d2373db9f093">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editor::EditorEventTimeline::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clear retained events while preserving the next sequence number. </p>
+
+</div>
+</div>
+<a id="a00673630558f2404195f8e9957aee0d6" name="a00673630558f2404195f8e9957aee0d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00673630558f2404195f8e9957aee0d6">&#9670;&#160;</a></span>droppedEvents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::editor::EditorEventTimeline::droppedEvents </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Dropped events. </p>
+
+</div>
+</div>
+<a id="a5b24609ff34bfca9633905ee6a5ca1f4" name="a5b24609ff34bfca9633905ee6a5ca1f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b24609ff34bfca9633905ee6a5ca1f4">&#9670;&#160;</a></span>generation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::editor::EditorEventTimeline::generation </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Generation. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1EditorEventTimeline.html#a2bfd8a0b5161ce7dca94d4f33f0b3aba">query()</a>.</p>
+
+</div>
+</div>
+<a id="a2bfd8a0b5161ce7dca94d4f33f0b3aba" name="a2bfd8a0b5161ce7dca94d4f33f0b3aba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bfd8a0b5161ce7dca94d4f33f0b3aba">&#9670;&#160;</a></span>query()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1EditorTimelinePage.html">EditorTimelinePage</a> &gt; eve::editor::EditorEventTimeline::query </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1EditorTimelineQuery.html">EditorTimelineQuery</a> &amp;&#160;</td>
+          <td class="paramname"><em>filter</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>offset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; std::uint64_t &gt;&#160;</td>
+          <td class="paramname"><em>generation</em> = <code>std::nullopt</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Query a deterministic page; stale generations return Conflict. </p>
+
+<p class="reference">References <a class="el" href="ScriptStructure_8cpp.html#aac83a4c2da46afd4932602be91f84961">begin</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="SceneLoader_8cpp.html#a61e0e449fd7e8647d521cafd4f1d55a3">filter</a>, <a class="el" href="structeve_1_1editor_1_1EditorTimelinePage.html#abc477ccdecf9d3f45545e8aaa7c933b8">eve::editor::EditorTimelinePage::generation</a>, <a class="el" href="classeve_1_1editor_1_1EditorEventTimeline.html#a5b24609ff34bfca9633905ee6a5ca1f4">generation()</a>, <a class="el" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>, <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, and <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<a id="a3b8fd8488eb3004af395f8290b1b545e" name="a3b8fd8488eb3004af395f8290b1b545e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b8fd8488eb3004af395f8290b1b545e">&#9670;&#160;</a></span>setCapacity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::EditorEventTimeline::setCapacity </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>capacity</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set retained event capacity; shrinking drops oldest events. </p>
+
+<p class="reference">References <a class="el" href="GraphicsParticles_8cpp.html#ac6929dd676d28e30e74a1624a9324cc7">capacity</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/editor/<a class="el" href="EditorEventTimeline_8h.html">EditorEventTimeline.h</a></li>
+<li>src/modules/editor/<a class="el" href="EditorDocumentService_8cpp.html">EditorDocumentService.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

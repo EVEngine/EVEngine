@@ -1,0 +1,473 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen_editor::MeshModifierEditor Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen__editor.html">procgen_editor</a></li><li class="navelem"><a class="el" href="classeve_1_1procgen__editor_1_1MeshModifierEditor.html">MeshModifierEditor</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1procgen__editor_1_1MeshModifierEditor-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen_editor::MeshModifierEditor Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>UI-neutral composition controller for modifier graph, spline, sculpt, UV-paint, merge, and adhere tools.  
+ <a href="classeve_1_1procgen__editor_1_1MeshModifierEditor.html#details">More...</a></p>
+
+<p><code>#include &lt;MeshModifierEditor.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:af8db6e3bedc2df78eec97f5e98440f28" id="r_af8db6e3bedc2df78eec97f5e98440f28"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editor_1_1MeshModifierEditor.html#af8db6e3bedc2df78eec97f5e98440f28">MeshModifierEditor</a> (std::string <a class="el" href="classeve_1_1procgen__editor_1_1MeshModifierEditor.html#aa1fb92690659f49e2b8b06e4ea5c6ff9">targetId</a>)</td></tr>
+<tr class="memdesc:af8db6e3bedc2df78eec97f5e98440f28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a controller for one mesh document.  <br /></td></tr>
+<tr class="separator:af8db6e3bedc2df78eec97f5e98440f28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e41aa3cd1300fa89fe431f8844f8585" id="r_a0e41aa3cd1300fa89fe431f8844f8585"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">procgen_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editor_1_1MeshModifierEditor.html#a0e41aa3cd1300fa89fe431f8844f8585">configureWorkspace</a> (<a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html">editor::EditorWorkspace</a> &amp;workspace) const</td></tr>
+<tr class="memdesc:a0e41aa3cd1300fa89fe431f8844f8585"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically install the complete mesh-modifier panel composition.  <br /></td></tr>
+<tr class="separator:a0e41aa3cd1300fa89fe431f8844f8585"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad8235357ed877ffdbf27a09bee896a9b" id="r_ad8235357ed877ffdbf27a09bee896a9b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">procgen_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editor_1_1MeshModifierEditor.html#ad8235357ed877ffdbf27a09bee896a9b">activateTool</a> (<a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html">editor::EditorWorkspace</a> &amp;workspace, std::string tool)</td></tr>
+<tr class="memdesc:ad8235357ed877ffdbf27a09bee896a9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activate graph, spline, sculpt, uvPaint, merge, or adhere and update semantic focus.  <br /></td></tr>
+<tr class="separator:ad8235357ed877ffdbf27a09bee896a9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc2a072ae519bb1e35594eb27164ab07" id="r_abc2a072ae519bb1e35594eb27164ab07"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">procgen_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editor_1_1MeshModifierEditor.html#abc2a072ae519bb1e35594eb27164ab07">observeRevision</a> (std::string <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, std::uint64_t <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>)</td></tr>
+<tr class="memdesc:abc2a072ae519bb1e35594eb27164ab07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Observe an externally owned document revision without copying its state.  <br /></td></tr>
+<tr class="separator:abc2a072ae519bb1e35594eb27164ab07"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1fb92690659f49e2b8b06e4ea5c6ff9" id="r_aa1fb92690659f49e2b8b06e4ea5c6ff9"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editor_1_1MeshModifierEditor.html#aa1fb92690659f49e2b8b06e4ea5c6ff9">targetId</a> () const noexcept</td></tr>
+<tr class="separator:aa1fb92690659f49e2b8b06e4ea5c6ff9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9e6c9df1ec8e0cd2d9735360c2ef0fb8" id="r_a9e6c9df1ec8e0cd2d9735360c2ef0fb8"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editor_1_1MeshModifierEditor.html#a9e6c9df1ec8e0cd2d9735360c2ef0fb8">activeTool</a> () const noexcept</td></tr>
+<tr class="memdesc:a9e6c9df1ec8e0cd2d9735360c2ef0fb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Active tool.  <br /></td></tr>
+<tr class="separator:a9e6c9df1ec8e0cd2d9735360c2ef0fb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:addf5ed9edde6c23219c9cf4c2869f5b6" id="r_addf5ed9edde6c23219c9cf4c2869f5b6"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editor_1_1MeshModifierEditor.html#addf5ed9edde6c23219c9cf4c2869f5b6">graphRevision</a> () const noexcept</td></tr>
+<tr class="memdesc:addf5ed9edde6c23219c9cf4c2869f5b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Graph revision.  <br /></td></tr>
+<tr class="separator:addf5ed9edde6c23219c9cf4c2869f5b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af62314a145d9d546d1f3ca60d3287537" id="r_af62314a145d9d546d1f3ca60d3287537"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editor_1_1MeshModifierEditor.html#af62314a145d9d546d1f3ca60d3287537">splineRevision</a> () const noexcept</td></tr>
+<tr class="memdesc:af62314a145d9d546d1f3ca60d3287537"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spline revision.  <br /></td></tr>
+<tr class="separator:af62314a145d9d546d1f3ca60d3287537"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad5605335398a1bfbbd0f9ef30bf9db4a" id="r_ad5605335398a1bfbbd0f9ef30bf9db4a"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editor_1_1MeshModifierEditor.html#ad5605335398a1bfbbd0f9ef30bf9db4a">meshRevision</a> () const noexcept</td></tr>
+<tr class="memdesc:ad5605335398a1bfbbd0f9ef30bf9db4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mesh revision.  <br /></td></tr>
+<tr class="separator:ad5605335398a1bfbbd0f9ef30bf9db4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9309a317d820066cc43ac5c9bc536e39" id="r_a9309a317d820066cc43ac5c9bc536e39"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editor_1_1MeshModifierEditor.html#a9309a317d820066cc43ac5c9bc536e39">paintRevision</a> () const noexcept</td></tr>
+<tr class="memdesc:a9309a317d820066cc43ac5c9bc536e39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paint revision.  <br /></td></tr>
+<tr class="separator:a9309a317d820066cc43ac5c9bc536e39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>UI-neutral composition controller for modifier graph, spline, sculpt, UV-paint, merge, and adhere tools. </p>
+<p>The controller owns only stable target ids and observed revisions. Graph, spline, mesh, and image documents remain authoritative in their respective sessions. Owner-thread only; no callbacks. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="af8db6e3bedc2df78eec97f5e98440f28" name="af8db6e3bedc2df78eec97f5e98440f28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8db6e3bedc2df78eec97f5e98440f28">&#9670;&#160;</a></span>MeshModifierEditor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::procgen_editor::MeshModifierEditor::MeshModifierEditor </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>targetId</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a controller for one mesh document. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ad8235357ed877ffdbf27a09bee896a9b" name="ad8235357ed877ffdbf27a09bee896a9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8235357ed877ffdbf27a09bee896a9b">&#9670;&#160;</a></span>activateTool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">procgen_editing::Result</a>&lt; void &gt; eve::procgen_editor::MeshModifierEditor::activateTool </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html">editor::EditorWorkspace</a> &amp;&#160;</td>
+          <td class="paramname"><em>workspace</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>tool</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Activate graph, spline, sculpt, uvPaint, merge, or adhere and update semantic focus. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#a8c81e1ffaf371835c3b9bdc72ba35cd5">eve::editor::EditorWorkspace::activatePanel()</a>, <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#a4f337a4449fe12be193ad617a9db3b32">eve::editor::EditorWorkspace::focusItem()</a>, <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#ade18eb9009fc889d77a70c613765a147">panel</a>, and <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#aad89c6d52316e59e7a1569f1a33f0067">eve::editor::EditorWorkspace::setModeId()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editor.html#a6fc42f87b1d12771bdf88089212619ae">eve::procgen_editor::exposeProcgenScriptEditorScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a9e6c9df1ec8e0cd2d9735360c2ef0fb8" name="a9e6c9df1ec8e0cd2d9735360c2ef0fb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e6c9df1ec8e0cd2d9735360c2ef0fb8">&#9670;&#160;</a></span>activeTool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string &amp; eve::procgen_editor::MeshModifierEditor::activeTool </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Active tool. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editor.html#a6fc42f87b1d12771bdf88089212619ae">eve::procgen_editor::exposeProcgenScriptEditorScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a0e41aa3cd1300fa89fe431f8844f8585" name="a0e41aa3cd1300fa89fe431f8844f8585"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e41aa3cd1300fa89fe431f8844f8585">&#9670;&#160;</a></span>configureWorkspace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">procgen_editing::Result</a>&lt; void &gt; eve::procgen_editor::MeshModifierEditor::configureWorkspace </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html">editor::EditorWorkspace</a> &amp;&#160;</td>
+          <td class="paramname"><em>workspace</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically install the complete mesh-modifier panel composition. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#a8c81e1ffaf371835c3b9bdc72ba35cd5">eve::editor::EditorWorkspace::activatePanel()</a>, <a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>, <a class="el" href="AssetCommand_8cpp.html#a834ec2851d25006c87763cec4bedd900">descriptor</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="structeve_1_1editor_1_1WorkspacePanelDescriptor.html#a3eb093fdf72da9254bfe55631754aab5">eve::editor::WorkspacePanelDescriptor::id</a>, <a class="el" href="MeshContactBlend_8cpp.html#a60a7fb4d9322c3ce2c36a55154a398bd">order</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#ade18eb9009fc889d77a70c613765a147">panel</a>, <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>, <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#a683fd37e0e50108da19eced8a264ac57">eve::editor::EditorWorkspace::registerPanel()</a>, <a class="el" href="AnimationClipPreview_8cpp.html#a01e96676554675519ff3fe08ef33ddb1">selected</a>, <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#a5f4dee4d472fd2fd71c083ac2b73c9c2">eve::editor::EditorWorkspace::selectItem()</a>, and <a class="el" href="ConversationImporter_8cpp.html#ac30fed21fe991cc8475ce543929f8b72">title</a>.</p>
+
+</div>
+</div>
+<a id="addf5ed9edde6c23219c9cf4c2869f5b6" name="addf5ed9edde6c23219c9cf4c2869f5b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#addf5ed9edde6c23219c9cf4c2869f5b6">&#9670;&#160;</a></span>graphRevision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::procgen_editor::MeshModifierEditor::graphRevision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Graph revision. </p>
+
+</div>
+</div>
+<a id="ad5605335398a1bfbbd0f9ef30bf9db4a" name="ad5605335398a1bfbbd0f9ef30bf9db4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5605335398a1bfbbd0f9ef30bf9db4a">&#9670;&#160;</a></span>meshRevision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::procgen_editor::MeshModifierEditor::meshRevision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mesh revision. </p>
+
+</div>
+</div>
+<a id="abc2a072ae519bb1e35594eb27164ab07" name="abc2a072ae519bb1e35594eb27164ab07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc2a072ae519bb1e35594eb27164ab07">&#9670;&#160;</a></span>observeRevision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">procgen_editing::Result</a>&lt; void &gt; eve::procgen_editor::MeshModifierEditor::observeRevision </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>document</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>revision</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Observe an externally owned document revision without copying its state. </p>
+
+<p class="reference">References <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, and <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editor.html#a6fc42f87b1d12771bdf88089212619ae">eve::procgen_editor::exposeProcgenScriptEditorScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a9309a317d820066cc43ac5c9bc536e39" name="a9309a317d820066cc43ac5c9bc536e39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9309a317d820066cc43ac5c9bc536e39">&#9670;&#160;</a></span>paintRevision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::procgen_editor::MeshModifierEditor::paintRevision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Paint revision. </p>
+
+</div>
+</div>
+<a id="af62314a145d9d546d1f3ca60d3287537" name="af62314a145d9d546d1f3ca60d3287537"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af62314a145d9d546d1f3ca60d3287537">&#9670;&#160;</a></span>splineRevision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::procgen_editor::MeshModifierEditor::splineRevision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Spline revision. </p>
+
+</div>
+</div>
+<a id="aa1fb92690659f49e2b8b06e4ea5c6ff9" name="aa1fb92690659f49e2b8b06e4ea5c6ff9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1fb92690659f49e2b8b06e4ea5c6ff9">&#9670;&#160;</a></span>targetId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string &amp; eve::procgen_editor::MeshModifierEditor::targetId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editor.html#a6fc42f87b1d12771bdf88089212619ae">eve::procgen_editor::exposeProcgenScriptEditorScriptBindings()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/procgen/editor/<a class="el" href="MeshModifierEditor_8h.html">MeshModifierEditor.h</a></li>
+<li>src/modules/procgen/editor/<a class="el" href="MeshModifierEditor_8cpp.html">MeshModifierEditor.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

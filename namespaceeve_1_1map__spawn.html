@@ -1,0 +1,417 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::map_spawn 命名空间参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1map__spawn.html">map_spawn</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#enum-members">枚举</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">eve::map_spawn 命名空间参考</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__spawn_1_1MapSpawnAssetFile.html">MapSpawnAssetFile</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning bytes under the exact path requested from the project's read service.  <a href="structeve_1_1map__spawn_1_1MapSpawnAssetFile.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1MapSpawnAssets.html">MapSpawnAssets</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning frozen structural inputs, not proof of live Map admission or a complete game save. @ownership Captured by the actual loader or structurally parsed; immutable shared owners may outlive all services. @thread Map/content owner thread; no file service, Map pointer, subscriptions or callbacks retained.  <a href="classeve_1_1map__spawn_1_1MapSpawnAssets.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1MapSpawnBinding.html">MapSpawnBinding</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning admitted <a class="el" href="namespaceeve_1_1map.html" title="放置世界：格子占用（多通道）+ 地形语义 + 已放置建筑实例。 行为由 PlacementSystem 提供；本类暴露便于脚本绑定的薄封装方法。 坐标换算统一走 eve::grid（支持 rectang...">eve.map</a>-spawn-binding/v1 facts; no files, entities, callbacks or live map are retained. @ownership Immutable strings/transform independent of source; borrowed getters expire at move/destruction. @thread Content/authoring owner thread; parsing and reads are reentrant, invoke no external code or registry lookup.  <a href="classeve_1_1map__spawn_1_1MapSpawnBinding.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1MapSpawnSession.html">MapSpawnSession</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning live map spawn session, transferred only after map publication. @ownership Owns scheduler/space/provider session, not Map or domain world. Close before unloading either. @thread Simulation owner thread; no concurrent calls or world callback reentry.  <a href="classeve_1_1map__spawn_1_1MapSpawnSession.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1MapSpawnSpace.html">MapSpawnSpace</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Real map navigation placement plus final spatial admission. @ownership Owns compiled content and immutable navigation captures; shares injected occupancy service. @thread Simulation owner thread, non-reentrant; no gameplay callbacks or locks.  <a href="classeve_1_1map__spawn_1_1MapSpawnSpace.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__spawn_1_1PixelTransform.html">PixelTransform</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit isotropic pixel-to-world conversion; no tile-size inference.  <a href="structeve_1_1map__spawn_1_1PixelTransform.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__spawn_1_1PlacementAttempt.html">PlacementAttempt</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning observation, not a source lease, reservation or successful domain commit.  <a href="structeve_1_1map__spawn_1_1PlacementAttempt.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__spawn_1_1PlacementTrace.html">PlacementTrace</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detached oldest-to-newest trace; retained rows are capped at 256, dropped count saturates at uint64 max.  <a href="structeve_1_1map__spawn_1_1PlacementTrace.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html">PreparedMapNavigation</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning navigation update captured outside the frame hot path; never retains a Map/entity pointer. @ownership Weak-observes its source session; cancellation only releases the immutable capture. @thread Simulation owner thread, no reentry or callbacks during publication.  <a href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1PreparedMapSpawn.html">PreparedMapSpawn</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning hidden map/runtime candidate; cancellation creates no live actors or map layers. @ownership Owns isolated map candidate and staged simulation; no borrowed file/content services retained. @thread Simulation/Map owner thread, non-reentrant; commit must be outside ECS Views.  <a href="classeve_1_1map__spawn_1_1PreparedMapSpawn.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1SpatialSpawnFactory.html">SpatialSpawnFactory</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomic domain factory decorator that revalidates space immediately before domain publication. @ownership Shares actual domain factory/space; prepared tokens weak-observe this decorator's lifetime. @thread Simulation owner thread; no concurrent movement/navigation changes during a synchronous commit.  <a href="classeve_1_1map__spawn_1_1SpatialSpawnFactory.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__spawn_1_1SpawnDomainServices.html">SpawnDomainServices</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning domain inputs for map composition; positions are explicit, absent differs from an empty frame.  <a href="structeve_1_1map__spawn_1_1SpawnDomainServices.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__spawn_1_1SpawnGridTransform.html">SpawnGridTransform</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Axis-aligned navigation cell geometry in explicit World2D units.  <a href="structeve_1_1map__spawn_1_1SpawnGridTransform.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:a45c673e7c1a2ec9eeb83bfc19722f31e" id="r_a45c673e7c1a2ec9eeb83bfc19722f31e"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1map__spawn.html#a45c673e7c1a2ec9eeb83bfc19722f31e">PlacementTraceMode</a> { <a class="el" href="namespaceeve_1_1map__spawn.html#a45c673e7c1a2ec9eeb83bfc19722f31eab9f5c797ebbf55adccdd8539a65a0241">Disabled</a>
+, <a class="el" href="namespaceeve_1_1map__spawn.html#a45c673e7c1a2ec9eeb83bfc19722f31ea90672854ce0ffa932f67283235a23cef">RecentAttempts</a>
+ }</td></tr>
+<tr class="memdesc:a45c673e7c1a2ec9eeb83bfc19722f31e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit observational recording mode; never changes placement decisions or RNG consumption.  <a href="namespaceeve_1_1map__spawn.html#a45c673e7c1a2ec9eeb83bfc19722f31e">更多...</a><br /></td></tr>
+<tr class="separator:a45c673e7c1a2ec9eeb83bfc19722f31e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a856fc7783039d55f089b821574000547" id="r_a856fc7783039d55f089b821574000547"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1map__spawn.html#a856fc7783039d55f089b821574000547">PlacementDecision</a> { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1map__spawn.html#a856fc7783039d55f089b821574000547a382ab522931673c11e398ead1b7b1678">Accepted</a>
+, <a class="el" href="namespaceeve_1_1map__spawn.html#a856fc7783039d55f089b821574000547a027fbd784a716459de8908dc17273628">OutsideRegion</a>
+, <a class="el" href="namespaceeve_1_1map__spawn.html#a856fc7783039d55f089b821574000547af54e7d8d9d569446dffcfe00063a65d5">Walkability</a>
+, <a class="el" href="namespaceeve_1_1map__spawn.html#a856fc7783039d55f089b821574000547adc356bf6819d6d7502b6d15442cbbb00">TerrainClearance</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1map__spawn.html#a856fc7783039d55f089b821574000547a122f8e1d71a2388036b1e96a34e6d5eb">PlayerDistance</a>
+, <a class="el" href="namespaceeve_1_1map__spawn.html#a856fc7783039d55f089b821574000547abbd86c81e760279d9731d5cac811ba50">Occupied</a>
+, <a class="el" href="namespaceeve_1_1map__spawn.html#a856fc7783039d55f089b821574000547a73291a0aff4fc3061efa2f9ee6617558">BatchClearance</a>
+, <a class="el" href="namespaceeve_1_1map__spawn.html#a856fc7783039d55f089b821574000547a73b313890e5149406d4e58ec5159733b">SamplingError</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a856fc7783039d55f089b821574000547"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actual placement decision; first failing constraint follows admitted configuration order.  <a href="namespaceeve_1_1map__spawn.html#a856fc7783039d55f089b821574000547">更多...</a><br /></td></tr>
+<tr class="separator:a856fc7783039d55f089b821574000547"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa4cb889decd0052f60d255085716ca46" id="r_aa4cb889decd0052f60d255085716ca46"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1map__spawn.html#aa4cb889decd0052f60d255085716ca46">PlacementStage</a> { <a class="el" href="namespaceeve_1_1map__spawn.html#aa4cb889decd0052f60d255085716ca46a1d07814d12178c958e4233501cb0bdc7">Sampling</a>
+, <a class="el" href="namespaceeve_1_1map__spawn.html#aa4cb889decd0052f60d255085716ca46a1e564b895afffc638cb29a2d55a2d21a">FinalCheck</a>
+ }</td></tr>
+<tr class="memdesc:aa4cb889decd0052f60d255085716ca46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distinguish planning from final checks, which may repeat for the same operation.  <a href="namespaceeve_1_1map__spawn.html#aa4cb889decd0052f60d255085716ca46">更多...</a><br /></td></tr>
+<tr class="separator:aa4cb889decd0052f60d255085716ca46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a87044de405b957d517b636bb87546ad8" id="r_a87044de405b957d517b636bb87546ad8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1map__spawn.html#a87044de405b957d517b636bb87546ad8">pixelToWorld</a> (<a class="el" href="structeve_1_1map__spawn_1_1PixelTransform.html">PixelTransform</a> <a class="el" href="SpawnEditorWorkspace_8cpp.html#a62d3ec5b37cb8287b054662430aee4c2">transform</a>, <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> pixel)</td></tr>
+<tr class="memdesc:a87044de405b957d517b636bb87546ad8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert finite map pixels using an explicit finite, positive isotropic transform.  <br /></td></tr>
+<tr class="separator:a87044de405b957d517b636bb87546ad8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e276363b4cf8872fbc3c6623087c251" id="r_a0e276363b4cf8872fbc3c6623087c251"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1map__spawn.html#a0e276363b4cf8872fbc3c6623087c251">worldToPixel</a> (<a class="el" href="structeve_1_1map__spawn_1_1PixelTransform.html">PixelTransform</a> <a class="el" href="SpawnEditorWorkspace_8cpp.html#a62d3ec5b37cb8287b054662430aee4c2">transform</a>, <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>)</td></tr>
+<tr class="memdesc:a0e276363b4cf8872fbc3c6623087c251"><td class="mdescLeft">&#160;</td><td class="mdescRight">Invert the same admitted pixel transform for authoring/presentation.  <br /></td></tr>
+<tr class="separator:a0e276363b4cf8872fbc3c6623087c251"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">枚举类型说明</h2>
+<a id="a856fc7783039d55f089b821574000547" name="a856fc7783039d55f089b821574000547"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a856fc7783039d55f089b821574000547">&#9670;&#160;</a></span>PlacementDecision</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1map__spawn.html#a856fc7783039d55f089b821574000547">eve::map_spawn::PlacementDecision</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Actual placement decision; first failing constraint follows admitted configuration order. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a856fc7783039d55f089b821574000547a382ab522931673c11e398ead1b7b1678" name="a856fc7783039d55f089b821574000547a382ab522931673c11e398ead1b7b1678"></a>Accepted&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a856fc7783039d55f089b821574000547a027fbd784a716459de8908dc17273628" name="a856fc7783039d55f089b821574000547a027fbd784a716459de8908dc17273628"></a>OutsideRegion&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a856fc7783039d55f089b821574000547af54e7d8d9d569446dffcfe00063a65d5" name="a856fc7783039d55f089b821574000547af54e7d8d9d569446dffcfe00063a65d5"></a>Walkability&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a856fc7783039d55f089b821574000547adc356bf6819d6d7502b6d15442cbbb00" name="a856fc7783039d55f089b821574000547adc356bf6819d6d7502b6d15442cbbb00"></a>TerrainClearance&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a856fc7783039d55f089b821574000547a122f8e1d71a2388036b1e96a34e6d5eb" name="a856fc7783039d55f089b821574000547a122f8e1d71a2388036b1e96a34e6d5eb"></a>PlayerDistance&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a856fc7783039d55f089b821574000547abbd86c81e760279d9731d5cac811ba50" name="a856fc7783039d55f089b821574000547abbd86c81e760279d9731d5cac811ba50"></a>Occupied&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a856fc7783039d55f089b821574000547a73291a0aff4fc3061efa2f9ee6617558" name="a856fc7783039d55f089b821574000547a73291a0aff4fc3061efa2f9ee6617558"></a>BatchClearance&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a856fc7783039d55f089b821574000547a73b313890e5149406d4e58ec5159733b" name="a856fc7783039d55f089b821574000547a73b313890e5149406d4e58ec5159733b"></a>SamplingError&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="aa4cb889decd0052f60d255085716ca46" name="aa4cb889decd0052f60d255085716ca46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4cb889decd0052f60d255085716ca46">&#9670;&#160;</a></span>PlacementStage</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1map__spawn.html#aa4cb889decd0052f60d255085716ca46">eve::map_spawn::PlacementStage</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Distinguish planning from final checks, which may repeat for the same operation. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="aa4cb889decd0052f60d255085716ca46a1d07814d12178c958e4233501cb0bdc7" name="aa4cb889decd0052f60d255085716ca46a1d07814d12178c958e4233501cb0bdc7"></a>Sampling&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aa4cb889decd0052f60d255085716ca46a1e564b895afffc638cb29a2d55a2d21a" name="aa4cb889decd0052f60d255085716ca46a1e564b895afffc638cb29a2d55a2d21a"></a>FinalCheck&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a45c673e7c1a2ec9eeb83bfc19722f31e" name="a45c673e7c1a2ec9eeb83bfc19722f31e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45c673e7c1a2ec9eeb83bfc19722f31e">&#9670;&#160;</a></span>PlacementTraceMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1map__spawn.html#a45c673e7c1a2ec9eeb83bfc19722f31e">eve::map_spawn::PlacementTraceMode</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Explicit observational recording mode; never changes placement decisions or RNG consumption. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a45c673e7c1a2ec9eeb83bfc19722f31eab9f5c797ebbf55adccdd8539a65a0241" name="a45c673e7c1a2ec9eeb83bfc19722f31eab9f5c797ebbf55adccdd8539a65a0241"></a>Disabled&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a45c673e7c1a2ec9eeb83bfc19722f31ea90672854ce0ffa932f67283235a23cef" name="a45c673e7c1a2ec9eeb83bfc19722f31ea90672854ce0ffa932f67283235a23cef"></a>RecentAttempts&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">函数说明</h2>
+<a id="a87044de405b957d517b636bb87546ad8" name="a87044de405b957d517b636bb87546ad8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87044de405b957d517b636bb87546ad8">&#9670;&#160;</a></span>pixelToWorld()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> &gt; eve::map_spawn::pixelToWorld </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1map__spawn_1_1PixelTransform.html">PixelTransform</a>&#160;</td>
+          <td class="paramname"><em>transform</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a>&#160;</td>
+          <td class="paramname"><em>pixel</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Convert finite map pixels using an explicit finite, positive isotropic transform. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning World2D point or InvalidArgument; no map/session pointer is retained. @thread Calling thread; pure, reentrant, no callbacks or allocation on success. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="SpawnEditorWorkspace_8cpp.html#a62d3ec5b37cb8287b054662430aee4c2">transform</a>, <a class="el" href="structeve_1_1spawn_1_1Point.html#a41a8d82c0203f82760c113d46c15e9e3">eve::spawn::Point::x</a> , 以及 <a class="el" href="structeve_1_1spawn_1_1Point.html#abea58d2a28c115eed8563c1b55895d06">eve::spawn::Point::y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#a8cb83f02cf7eba96230e897ec2ee59f4">eve::spawn_editor::SpawnEditorWorkspace::create()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnMapViewport.html#a69d3f09188d50b114a0bed7e66ef3327">eve::spawn_editor::SpawnMapViewport::create()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnMapViewport.html#a1ef6c24c66d5bca96766ac8cc9e316a7">eve::spawn_editor::SpawnMapViewport::pointerEvent()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1PreparedTiledSpawnImport.html#a292134fd4866595f65530e09d50a290e">eve::spawn_editor::PreparedTiledSpawnImport::prepare()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapRuntime.html#a0a06bc7fb3295d2ef2e9d1e6f3f149d4">eve::map_rts_spawn::RTSMapRuntime::prepare()</a> , 以及 <a class="el" href="classeve_1_1map__spawn_1_1MapSpawnSession.html#a64d5ea3f0190dca5f0d9b84d97a5c6c4">eve::map_spawn::MapSpawnSession::toWorld()</a>.</p>
+
+</div>
+</div>
+<a id="a0e276363b4cf8872fbc3c6623087c251" name="a0e276363b4cf8872fbc3c6623087c251"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e276363b4cf8872fbc3c6623087c251">&#9670;&#160;</a></span>worldToPixel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> &gt; eve::map_spawn::worldToPixel </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1map__spawn_1_1PixelTransform.html">PixelTransform</a>&#160;</td>
+          <td class="paramname"><em>transform</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a>&#160;</td>
+          <td class="paramname"><em>world</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Invert the same admitted pixel transform for authoring/presentation. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning pixel point or InvalidArgument for invalid transform/input/unrepresentable output. @thread Calling thread; pure, reentrant, no callbacks or allocation on success. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="SpawnEditorWorkspace_8cpp.html#a62d3ec5b37cb8287b054662430aee4c2">transform</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a907d7fe242c092f22b7f70333e92b24b">eve::spawn_editor::detail::ProjectedOverlay::project()</a> , 以及 <a class="el" href="classeve_1_1map__spawn_1_1MapSpawnSession.html#a7f4d964f7d3a57ebadef90571e912592">eve::map_spawn::MapSpawnSession::toPixel()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

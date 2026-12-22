@@ -1,0 +1,429 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editing::EditVolume Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editing.html">editing</a></li><li class="navelem"><a class="el" href="structeve_1_1editing_1_1EditVolume.html">EditVolume</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1editing_1_1EditVolume-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editing::EditVolume Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Integer axis-aligned volume invalidated by a 3D edit.  
+ <a href="structeve_1_1editing_1_1EditVolume.html#details">More...</a></p>
+
+<p><code>#include &lt;EditingVolume.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aa0202de41e1f19cced20b5a37a8e7745" id="r_aa0202de41e1f19cced20b5a37a8e7745"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1EditVolume.html#aa0202de41e1f19cced20b5a37a8e7745">empty</a> () const</td></tr>
+<tr class="memdesc:aa0202de41e1f19cced20b5a37a8e7745"><td class="mdescLeft">&#160;</td><td class="mdescRight">Empty.  <br /></td></tr>
+<tr class="separator:aa0202de41e1f19cced20b5a37a8e7745"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e6b6142aa9e6867e0241dab8507b851" id="r_a6e6b6142aa9e6867e0241dab8507b851"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1EditVolume.html#a6e6b6142aa9e6867e0241dab8507b851">clear</a> ()</td></tr>
+<tr class="memdesc:a6e6b6142aa9e6867e0241dab8507b851"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears clear.  <br /></td></tr>
+<tr class="separator:a6e6b6142aa9e6867e0241dab8507b851"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a55fe3ed251a2ddc8462f4b42cde5e1bd" id="r_a55fe3ed251a2ddc8462f4b42cde5e1bd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1EditVolume.html#a55fe3ed251a2ddc8462f4b42cde5e1bd">include</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>)</td></tr>
+<tr class="memdesc:a55fe3ed251a2ddc8462f4b42cde5e1bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Include.  <br /></td></tr>
+<tr class="separator:a55fe3ed251a2ddc8462f4b42cde5e1bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acac148ff48eabbf22a4290697976c10c" id="r_acac148ff48eabbf22a4290697976c10c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1EditVolume.html#acac148ff48eabbf22a4290697976c10c">include</a> (const <a class="el" href="structeve_1_1editing_1_1EditVolume.html">EditVolume</a> &amp;other)</td></tr>
+<tr class="memdesc:acac148ff48eabbf22a4290697976c10c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Include.  <br /></td></tr>
+<tr class="separator:acac148ff48eabbf22a4290697976c10c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7661e476e0f1db0e6ba92854615b898b" id="r_a7661e476e0f1db0e6ba92854615b898b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1editing_1_1EditRegion.html">EditRegion</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1EditVolume.html#a7661e476e0f1db0e6ba92854615b898b">xzRegion</a> () const</td></tr>
+<tr class="memdesc:a7661e476e0f1db0e6ba92854615b898b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Xz region.  <br /></td></tr>
+<tr class="separator:a7661e476e0f1db0e6ba92854615b898b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a1b1250c202561d99179a42a88ada983d" id="r_a1b1250c202561d99179a42a88ada983d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1EditVolume.html#a1b1250c202561d99179a42a88ada983d">minX</a> = 0</td></tr>
+<tr class="separator:a1b1250c202561d99179a42a88ada983d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab7a7659f1dad05044758f4c65acaa318" id="r_ab7a7659f1dad05044758f4c65acaa318"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1EditVolume.html#ab7a7659f1dad05044758f4c65acaa318">minY</a> = 0</td></tr>
+<tr class="separator:ab7a7659f1dad05044758f4c65acaa318"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5c003c02d584b6fde4faa92ca51ba689" id="r_a5c003c02d584b6fde4faa92ca51ba689"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1EditVolume.html#a5c003c02d584b6fde4faa92ca51ba689">minZ</a> = 0</td></tr>
+<tr class="separator:a5c003c02d584b6fde4faa92ca51ba689"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafb763f8e31888f9d395bb59abb914be" id="r_aafb763f8e31888f9d395bb59abb914be"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1EditVolume.html#aafb763f8e31888f9d395bb59abb914be">maxX</a> = -1</td></tr>
+<tr class="separator:aafb763f8e31888f9d395bb59abb914be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acca093f405e20f154fa6f975046383b6" id="r_acca093f405e20f154fa6f975046383b6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1EditVolume.html#acca093f405e20f154fa6f975046383b6">maxY</a> = -1</td></tr>
+<tr class="separator:acca093f405e20f154fa6f975046383b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa959de94025a45da062a7f601807de07" id="r_aa959de94025a45da062a7f601807de07"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1EditVolume.html#aa959de94025a45da062a7f601807de07">maxZ</a> = -1</td></tr>
+<tr class="separator:aa959de94025a45da062a7f601807de07"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Integer axis-aligned volume invalidated by a 3D edit. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a6e6b6142aa9e6867e0241dab8507b851" name="a6e6b6142aa9e6867e0241dab8507b851"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e6b6142aa9e6867e0241dab8507b851">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editing::EditVolume::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clears clear. </p>
+
+</div>
+</div>
+<a id="aa0202de41e1f19cced20b5a37a8e7745" name="aa0202de41e1f19cced20b5a37a8e7745"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0202de41e1f19cced20b5a37a8e7745">&#9670;&#160;</a></span>empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::editing::EditVolume::empty </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Empty. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1editing_1_1EditVolume.html#acac148ff48eabbf22a4290697976c10c">include()</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a55fe3ed251a2ddc8462f4b42cde5e1bd">include()</a>, and <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a7661e476e0f1db0e6ba92854615b898b">xzRegion()</a>.</p>
+
+</div>
+</div>
+<a id="acac148ff48eabbf22a4290697976c10c" name="acac148ff48eabbf22a4290697976c10c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acac148ff48eabbf22a4290697976c10c">&#9670;&#160;</a></span>include() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editing::EditVolume::include </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editing_1_1EditVolume.html">EditVolume</a> &amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Include. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1editing_1_1EditVolume.html#aa0202de41e1f19cced20b5a37a8e7745">empty()</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a55fe3ed251a2ddc8462f4b42cde5e1bd">include()</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#aafb763f8e31888f9d395bb59abb914be">maxX</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#acca093f405e20f154fa6f975046383b6">maxY</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#aa959de94025a45da062a7f601807de07">maxZ</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a1b1250c202561d99179a42a88ada983d">minX</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#ab7a7659f1dad05044758f4c65acaa318">minY</a>, and <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a5c003c02d584b6fde4faa92ca51ba689">minZ</a>.</p>
+
+</div>
+</div>
+<a id="a55fe3ed251a2ddc8462f4b42cde5e1bd" name="a55fe3ed251a2ddc8462f4b42cde5e1bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55fe3ed251a2ddc8462f4b42cde5e1bd">&#9670;&#160;</a></span>include() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editing::EditVolume::include </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Include. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1editing_1_1EditVolume.html#aa0202de41e1f19cced20b5a37a8e7745">empty()</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#aafb763f8e31888f9d395bb59abb914be">maxX</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#acca093f405e20f154fa6f975046383b6">maxY</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#aa959de94025a45da062a7f601807de07">maxZ</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a1b1250c202561d99179a42a88ada983d">minX</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#ab7a7659f1dad05044758f4c65acaa318">minY</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a5c003c02d584b6fde4faa92ca51ba689">minZ</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1editing_1_1EditVolume.html#acac148ff48eabbf22a4290697976c10c">include()</a>, <a class="el" href="classeve_1_1editor_1_1IntVolumeEditCommand.html#a6ead6c12c5168c2136f807d2cb1d3f5d">eve::editor::IntVolumeEditCommand::mergeWith()</a>, <a class="el" href="classeve_1_1editor_1_1IntVolumeEditCommand.html#a35a503315e5988e6b55a598ea0048afc">eve::editor::IntVolumeEditCommand::record()</a>, and <a class="el" href="classeve_1_1voxel__editing_1_1VoxelWorldTarget.html#a31d5c24861e3d836933a5d8040f1c9ae">eve::voxel_editing::VoxelWorldTarget::writeInt3()</a>.</p>
+
+</div>
+</div>
+<a id="a7661e476e0f1db0e6ba92854615b898b" name="a7661e476e0f1db0e6ba92854615b898b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7661e476e0f1db0e6ba92854615b898b">&#9670;&#160;</a></span>xzRegion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1editing_1_1EditRegion.html">EditRegion</a> eve::editing::EditVolume::xzRegion </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Xz region. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1editing_1_1EditVolume.html#aa0202de41e1f19cced20b5a37a8e7745">empty()</a>, <a class="el" href="structeve_1_1editing_1_1EditRegion.html#a9d2752bc34216dcca944fba17340ad68">eve::editing::EditRegion::include()</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#aafb763f8e31888f9d395bb59abb914be">maxX</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#aa959de94025a45da062a7f601807de07">maxZ</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a1b1250c202561d99179a42a88ada983d">minX</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a5c003c02d584b6fde4faa92ca51ba689">minZ</a>, and <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1IntVolumeEditCommand.html#a2562c3bbe30d40ca4a404f777261686d">eve::editor::IntVolumeEditCommand::dirtyRegion()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="aafb763f8e31888f9d395bb59abb914be" name="aafb763f8e31888f9d395bb59abb914be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafb763f8e31888f9d395bb59abb914be">&#9670;&#160;</a></span>maxX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::editing::EditVolume::maxX = -1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1editing_1_1EditVolume.html#acac148ff48eabbf22a4290697976c10c">include()</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a55fe3ed251a2ddc8462f4b42cde5e1bd">include()</a>, and <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a7661e476e0f1db0e6ba92854615b898b">xzRegion()</a>.</p>
+
+</div>
+</div>
+<a id="acca093f405e20f154fa6f975046383b6" name="acca093f405e20f154fa6f975046383b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acca093f405e20f154fa6f975046383b6">&#9670;&#160;</a></span>maxY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::editing::EditVolume::maxY = -1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1editing_1_1EditVolume.html#acac148ff48eabbf22a4290697976c10c">include()</a>, and <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a55fe3ed251a2ddc8462f4b42cde5e1bd">include()</a>.</p>
+
+</div>
+</div>
+<a id="aa959de94025a45da062a7f601807de07" name="aa959de94025a45da062a7f601807de07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa959de94025a45da062a7f601807de07">&#9670;&#160;</a></span>maxZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::editing::EditVolume::maxZ = -1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1editing_1_1EditVolume.html#acac148ff48eabbf22a4290697976c10c">include()</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a55fe3ed251a2ddc8462f4b42cde5e1bd">include()</a>, and <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a7661e476e0f1db0e6ba92854615b898b">xzRegion()</a>.</p>
+
+</div>
+</div>
+<a id="a1b1250c202561d99179a42a88ada983d" name="a1b1250c202561d99179a42a88ada983d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b1250c202561d99179a42a88ada983d">&#9670;&#160;</a></span>minX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::editing::EditVolume::minX = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1editing_1_1EditVolume.html#acac148ff48eabbf22a4290697976c10c">include()</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a55fe3ed251a2ddc8462f4b42cde5e1bd">include()</a>, and <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a7661e476e0f1db0e6ba92854615b898b">xzRegion()</a>.</p>
+
+</div>
+</div>
+<a id="ab7a7659f1dad05044758f4c65acaa318" name="ab7a7659f1dad05044758f4c65acaa318"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7a7659f1dad05044758f4c65acaa318">&#9670;&#160;</a></span>minY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::editing::EditVolume::minY = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1editing_1_1EditVolume.html#acac148ff48eabbf22a4290697976c10c">include()</a>, and <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a55fe3ed251a2ddc8462f4b42cde5e1bd">include()</a>.</p>
+
+</div>
+</div>
+<a id="a5c003c02d584b6fde4faa92ca51ba689" name="a5c003c02d584b6fde4faa92ca51ba689"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c003c02d584b6fde4faa92ca51ba689">&#9670;&#160;</a></span>minZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::editing::EditVolume::minZ = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1editing_1_1EditVolume.html#acac148ff48eabbf22a4290697976c10c">include()</a>, <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a55fe3ed251a2ddc8462f4b42cde5e1bd">include()</a>, and <a class="el" href="structeve_1_1editing_1_1EditVolume.html#a7661e476e0f1db0e6ba92854615b898b">xzRegion()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/editing/<a class="el" href="EditingVolume_8h.html">EditingVolume.h</a></li>
+<li>src/modules/editing/<a class="el" href="EditingVolume_8cpp.html">EditingVolume.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

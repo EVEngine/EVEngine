@@ -1,0 +1,296 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::IGameSaveParticipant Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="classeve_1_1IGameSaveParticipant.html">IGameSaveParticipant</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1IGameSaveParticipant-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::IGameSaveParticipant Class Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>One authoritative domain participating in a game save. @lifetime The participant and its live domain owner must outlive the <a class="el" href="classeve_1_1GameSaveSession.html" title="Seal and restore all registered domain owners as one game-save transaction.">GameSaveSession</a>. @thread All methods run on the owning simulation thread at a paused save/load boundary. @reentrancy No scripts or unknown callbacks during capture or prepare.  
+ <a href="classeve_1_1IGameSaveParticipant.html#details">More...</a></p>
+
+<p><code>#include &lt;GameSaveSession.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::IGameSaveParticipant:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1IGameSaveParticipant.png" usemap="#eve::IGameSaveParticipant_map" alt=""/>
+  <map id="eve::IGameSaveParticipant_map" name="eve::IGameSaveParticipant_map">
+<area href="classeve_1_1rpg_1_1RPGGameSaveParticipant.html" title="Borrow an RPGSaveSession as one atomic game-save participant." alt="eve::rpg::RPGGameSaveParticipant" shape="rect" coords="0,56,242,80"/>
+<area href="classeve_1_1tactics_1_1TacticsGameSaveParticipant.html" title="Borrow one authoritative battle as a game-save participant." alt="eve::tactics::TacticsGameSaveParticipant" shape="rect" coords="252,56,494,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab36f06f551283810077a56c5f5bfb3b2" id="r_ab36f06f551283810077a56c5f5bfb3b2"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IGameSaveParticipant.html#ab36f06f551283810077a56c5f5bfb3b2">~IGameSaveParticipant</a> ()=default</td></tr>
+<tr class="separator:ab36f06f551283810077a56c5f5bfb3b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae9aa976e6bed8edddb915c7715d9ac7" id="r_aae9aa976e6bed8edddb915c7715d9ac7"><td class="memItemLeft" align="right" valign="top">virtual std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IGameSaveParticipant.html#aae9aa976e6bed8edddb915c7715d9ac7">saveKey</a> () const noexcept=0</td></tr>
+<tr class="memdesc:aae9aa976e6bed8edddb915c7715d9ac7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable unique participant key within the game-save schema.  <br /></td></tr>
+<tr class="separator:aae9aa976e6bed8edddb915c7715d9ac7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5598a3e78ec6b2849cbf2030bee40776" id="r_a5598a3e78ec6b2849cbf2030bee40776"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IGameSaveParticipant.html#a5598a3e78ec6b2849cbf2030bee40776">capture</a> () const =0</td></tr>
+<tr class="memdesc:a5598a3e78ec6b2849cbf2030bee40776"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capture an independent owning snapshot of this domain.  <br /></td></tr>
+<tr class="separator:a5598a3e78ec6b2849cbf2030bee40776"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bff6b9d010908ce112f14986eeb9335" id="r_a1bff6b9d010908ce112f14986eeb9335"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1IPreparedGameRestore.html">IPreparedGameRestore</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IGameSaveParticipant.html#a1bff6b9d010908ce112f14986eeb9335">prepare</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;state)=0</td></tr>
+<tr class="memdesc:a1bff6b9d010908ce112f14986eeb9335"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate and prepare a no-fail commit without changing live state.  <br /></td></tr>
+<tr class="separator:a1bff6b9d010908ce112f14986eeb9335"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>One authoritative domain participating in a game save. @lifetime The participant and its live domain owner must outlive the <a class="el" href="classeve_1_1GameSaveSession.html" title="Seal and restore all registered domain owners as one game-save transaction.">GameSaveSession</a>. @thread All methods run on the owning simulation thread at a paused save/load boundary. @reentrancy No scripts or unknown callbacks during capture or prepare. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ab36f06f551283810077a56c5f5bfb3b2" name="ab36f06f551283810077a56c5f5bfb3b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab36f06f551283810077a56c5f5bfb3b2">&#9670;&#160;</a></span>~IGameSaveParticipant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual eve::IGameSaveParticipant::~IGameSaveParticipant </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a5598a3e78ec6b2849cbf2030bee40776" name="a5598a3e78ec6b2849cbf2030bee40776"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5598a3e78ec6b2849cbf2030bee40776">&#9670;&#160;</a></span>capture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::IGameSaveParticipant::capture </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Capture an independent owning snapshot of this domain. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1rpg_1_1RPGGameSaveParticipant.html#a9de04f62d339464092471d20d86e6be8">eve::rpg::RPGGameSaveParticipant</a>, and <a class="el" href="classeve_1_1tactics_1_1TacticsGameSaveParticipant.html#ae3b8aff89f8cd17bf81770d6d0334d3e">eve::tactics::TacticsGameSaveParticipant</a>.</p>
+
+</div>
+</div>
+<a id="a1bff6b9d010908ce112f14986eeb9335" name="a1bff6b9d010908ce112f14986eeb9335"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bff6b9d010908ce112f14986eeb9335">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1IPreparedGameRestore.html">IPreparedGameRestore</a> &gt; &gt; eve::IGameSaveParticipant::prepare </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>state</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Validate and prepare a no-fail commit without changing live state. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1tactics_1_1TacticsGameSaveParticipant.html#a972e0ab0d4672ef83104a9ffd228b931">eve::tactics::TacticsGameSaveParticipant</a>.</p>
+
+</div>
+</div>
+<a id="aae9aa976e6bed8edddb915c7715d9ac7" name="aae9aa976e6bed8edddb915c7715d9ac7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae9aa976e6bed8edddb915c7715d9ac7">&#9670;&#160;</a></span>saveKey()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::string_view eve::IGameSaveParticipant::saveKey </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stable unique participant key within the game-save schema. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1rpg_1_1RPGGameSaveParticipant.html#af52b99130472465980194d3627bbc475">eve::rpg::RPGGameSaveParticipant</a>, and <a class="el" href="classeve_1_1tactics_1_1TacticsGameSaveParticipant.html#aad30083d2627eef6d335fa9fdd7eafe7">eve::tactics::TacticsGameSaveParticipant</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1GameSaveSession.html#a63f4e25256cb448986776aa7303ba6fe">eve::GameSaveSession::add()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/engine/common/<a class="el" href="GameSaveSession_8h.html">GameSaveSession.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

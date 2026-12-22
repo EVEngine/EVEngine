@@ -1,0 +1,623 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::TerrainSpawnPlan Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="classeve_1_1procgen_1_1TerrainSpawnPlan.html">TerrainSpawnPlan</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1procgen_1_1TerrainSpawnPlan-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::TerrainSpawnPlan Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Own an ordered mixed-domain Pcg-style spawn recipe. Rule IDs are stable and unique. Every raster and setting is copied at insertion, so later caller mutation cannot alter replay. The plan is a value object with no scene references, callbacks, clock or mutable external state.  
+ <a href="classeve_1_1procgen_1_1TerrainSpawnPlan.html#details">More...</a></p>
+
+<p><code>#include &lt;TerrainSpawnPlan.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aaadbbc5907d82a4f5d6b3cb64bf39735" id="r_aaadbbc5907d82a4f5d6b3cb64bf39735"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainSpawnPlan.html#aaadbbc5907d82a4f5d6b3cb64bf39735">addSplat</a> (const std::string &amp;ruleId, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;paint, int targetLayer, const <a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html">TerrainStampSettings</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>)</td></tr>
+<tr class="memdesc:aaadbbc5907d82a4f5d6b3cb64bf39735"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append an owned terrain texture rule after validating a nonempty unique rule ID.  <br /></td></tr>
+<tr class="separator:aaadbbc5907d82a4f5d6b3cb64bf39735"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac40058beb96e1a2caceaa8d19a46a668" id="r_ac40058beb96e1a2caceaa8d19a46a668"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainSpawnPlan.html#ac40058beb96e1a2caceaa8d19a46a668">addDetail</a> (const std::string &amp;ruleId, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;fitness, const <a class="el" href="structeve_1_1procgen_1_1TerrainDetailSettings.html">TerrainDetailSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, const <a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html">TerrainStampSettings</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa2b010b065fef23cae621f8372f8720e">TerrainDetailMode</a> <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, std::int32_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>)</td></tr>
+<tr class="memdesc:ac40058beb96e1a2caceaa8d19a46a668"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append an owned detail rule after validating a nonempty unique rule ID.  <br /></td></tr>
+<tr class="separator:ac40058beb96e1a2caceaa8d19a46a668"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd5f7e822385769a9ea1f6ed4ea5d34c" id="r_abd5f7e822385769a9ea1f6ed4ea5d34c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainSpawnPlan.html#abd5f7e822385769a9ea1f6ed4ea5d34c">addTrees</a> (const std::string &amp;ruleId, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;fitness, const <a class="el" href="structeve_1_1procgen_1_1TerrainTreePlacementSettings.html">TerrainTreePlacementSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, const <a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html">TerrainStampSettings</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="namespaceeve_1_1procgen.html#afaccded88c03174020af5d6e82511ee4">TerrainTreeOperationMode</a> <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>)</td></tr>
+<tr class="memdesc:abd5f7e822385769a9ea1f6ed4ea5d34c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append an owned tree rule after validating a nonempty unique rule ID.  <br /></td></tr>
+<tr class="separator:abd5f7e822385769a9ea1f6ed4ea5d34c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adb01cbc45e779fe3c281f004aab1b67f" id="r_adb01cbc45e779fe3c281f004aab1b67f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainSpawnPlan.html#adb01cbc45e779fe3c281f004aab1b67f">addObjects</a> (const std::string &amp;ruleId, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;fitness, const <a class="el" href="structeve_1_1procgen_1_1TerrainObjectPlacementSettings.html">TerrainObjectPlacementSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, const <a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html">TerrainStampSettings</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="namespaceeve_1_1procgen.html#af8db37dbc9c3a6ea3fe4bd786da8056f">TerrainObjectOperationMode</a> <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>)</td></tr>
+<tr class="memdesc:adb01cbc45e779fe3c281f004aab1b67f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append an owned object rule after validating a nonempty unique rule ID.  <br /></td></tr>
+<tr class="separator:adb01cbc45e779fe3c281f004aab1b67f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2ab13ab197c170322ac4d3848f37c2d2" id="r_a2ab13ab197c170322ac4d3848f37c2d2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainSpawnPlan.html#a2ab13ab197c170322ac4d3848f37c2d2">addProbes</a> (const std::string &amp;ruleId, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;fitness, const <a class="el" href="structeve_1_1procgen_1_1TerrainProbePlacementSettings.html">TerrainProbePlacementSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, const <a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html">TerrainStampSettings</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="namespaceeve_1_1procgen.html#a25a664e86f75d989b5f55859aaee7a7e">TerrainProbeOperationMode</a> <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>)</td></tr>
+<tr class="memdesc:a2ab13ab197c170322ac4d3848f37c2d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append an owned reflection or light probe rule after validating a nonempty unique rule ID.  <br /></td></tr>
+<tr class="separator:a2ab13ab197c170322ac4d3848f37c2d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af5fa8bfba526e2b2f359b56f770d13df" id="r_af5fa8bfba526e2b2f359b56f770d13df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainSpawnPlan.html#af5fa8bfba526e2b2f359b56f770d13df">addModifierStamp</a> (const std::string &amp;ruleId, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;<a class="el" href="SpawnEditorWorkspace_8cpp.html#ad8c923afdedc7160d7cee2e212b9339d">stamp</a>, const <a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html">TerrainStampSettings</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;localMask, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;globalMask)</td></tr>
+<tr class="memdesc:af5fa8bfba526e2b2f359b56f770d13df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append an owned TerrainModifierStamp with independent local and global mask snapshots.  <br /></td></tr>
+<tr class="separator:af5fa8bfba526e2b2f359b56f770d13df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac23a9424f6853d3d9b46f57cd0e3d311" id="r_ac23a9424f6853d3d9b46f57cd0e3d311"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainSpawnPlan.html#ac23a9424f6853d3d9b46f57cd0e3d311">setEnabled</a> (const std::string &amp;ruleId, bool <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>)</td></tr>
+<tr class="memdesc:ac23a9424f6853d3d9b46f57cd0e3d311"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable or disable a stable rule without changing its order.  <br /></td></tr>
+<tr class="separator:ac23a9424f6853d3d9b46f57cd0e3d311"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8f6a2b5d249f36c81b7961ee0c0b1c35" id="r_a8f6a2b5d249f36c81b7961ee0c0b1c35"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainSpawnPlan.html#a8f6a2b5d249f36c81b7961ee0c0b1c35">getRuleCount</a> () const noexcept</td></tr>
+<tr class="memdesc:a8f6a2b5d249f36c81b7961ee0c0b1c35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the number of retained rules.  <br /></td></tr>
+<tr class="separator:a8f6a2b5d249f36c81b7961ee0c0b1c35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a299968fa546a6b60fce87c1162a13609" id="r_a299968fa546a6b60fce87c1162a13609"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="namespaceeve_1_1procgen.html#aebf083b26629edf8f29eff26dbafbf65">TerrainSpawnRule</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainSpawnPlan.html#a299968fa546a6b60fce87c1162a13609">rules</a> () const noexcept</td></tr>
+<tr class="memdesc:a299968fa546a6b60fce87c1162a13609"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return immutable ordered rules for transactional execution.  <br /></td></tr>
+<tr class="separator:a299968fa546a6b60fce87c1162a13609"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ac4407d793650969dc0e08c74fb65a1" id="r_a4ac4407d793650969dc0e08c74fb65a1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainSpawnPlan.html#a4ac4407d793650969dc0e08c74fb65a1">snapshotJson</a> () const</td></tr>
+<tr class="memdesc:a4ac4407d793650969dc0e08c74fb65a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize schema version 4 as deterministic strict JSON with an owning binary payload.  <br /></td></tr>
+<tr class="separator:a4ac4407d793650969dc0e08c74fb65a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac24757dbb3ecf7e9bfcdd873fbbecfb3" id="r_ac24757dbb3ecf7e9bfcdd873fbbecfb3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainSpawnPlan.html#ac24757dbb3ecf7e9bfcdd873fbbecfb3">restoreJson</a> (const std::string &amp;json)</td></tr>
+<tr class="memdesc:ac24757dbb3ecf7e9bfcdd873fbbecfb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically restore versions 0-4; v0 enables rules, v0-3 default smoothWidth/edgeFade to zero.  <br /></td></tr>
+<tr class="separator:ac24757dbb3ecf7e9bfcdd873fbbecfb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Own an ordered mixed-domain Pcg-style spawn recipe. Rule IDs are stable and unique. Every raster and setting is copied at insertion, so later caller mutation cannot alter replay. The plan is a value object with no scene references, callbacks, clock or mutable external state. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="ac40058beb96e1a2caceaa8d19a46a668" name="ac40058beb96e1a2caceaa8d19a46a668"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac40058beb96e1a2caceaa8d19a46a668">&#9670;&#160;</a></span>addDetail()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt; eve::procgen::TerrainSpawnPlan::addDetail </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>ruleId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>fitness</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1TerrainDetailSettings.html">TerrainDetailSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>settings</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html">TerrainStampSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>operation</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1procgen.html#aa2b010b065fef23cae621f8372f8720e">TerrainDetailMode</a>&#160;</td>
+          <td class="paramname"><em>mode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int32_t&#160;</td>
+          <td class="paramname"><em>seed</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append an owned detail rule after validating a nonempty unique rule ID. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="af5fa8bfba526e2b2f359b56f770d13df" name="af5fa8bfba526e2b2f359b56f770d13df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5fa8bfba526e2b2f359b56f770d13df">&#9670;&#160;</a></span>addModifierStamp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt; eve::procgen::TerrainSpawnPlan::addModifierStamp </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>ruleId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>stamp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html">TerrainStampSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>operation</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>localMask</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>globalMask</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append an owned TerrainModifierStamp with independent local and global mask snapshots. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="SpawnEditorWorkspace_8cpp.html#ad8c923afdedc7160d7cee2e212b9339d">stamp</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="adb01cbc45e779fe3c281f004aab1b67f" name="adb01cbc45e779fe3c281f004aab1b67f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb01cbc45e779fe3c281f004aab1b67f">&#9670;&#160;</a></span>addObjects()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt; eve::procgen::TerrainSpawnPlan::addObjects </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>ruleId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>fitness</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1TerrainObjectPlacementSettings.html">TerrainObjectPlacementSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>settings</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html">TerrainStampSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>operation</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1procgen.html#af8db37dbc9c3a6ea3fe4bd786da8056f">TerrainObjectOperationMode</a>&#160;</td>
+          <td class="paramname"><em>mode</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append an owned object rule after validating a nonempty unique rule ID. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a2ab13ab197c170322ac4d3848f37c2d2" name="a2ab13ab197c170322ac4d3848f37c2d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ab13ab197c170322ac4d3848f37c2d2">&#9670;&#160;</a></span>addProbes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt; eve::procgen::TerrainSpawnPlan::addProbes </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>ruleId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>fitness</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1TerrainProbePlacementSettings.html">TerrainProbePlacementSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>settings</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html">TerrainStampSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>operation</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1procgen.html#a25a664e86f75d989b5f55859aaee7a7e">TerrainProbeOperationMode</a>&#160;</td>
+          <td class="paramname"><em>mode</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append an owned reflection or light probe rule after validating a nonempty unique rule ID. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="aaadbbc5907d82a4f5d6b3cb64bf39735" name="aaadbbc5907d82a4f5d6b3cb64bf39735"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaadbbc5907d82a4f5d6b3cb64bf39735">&#9670;&#160;</a></span>addSplat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt; eve::procgen::TerrainSpawnPlan::addSplat </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>ruleId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>paint</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>targetLayer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html">TerrainStampSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>operation</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append an owned terrain texture rule after validating a nonempty unique rule ID. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="abd5f7e822385769a9ea1f6ed4ea5d34c" name="abd5f7e822385769a9ea1f6ed4ea5d34c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd5f7e822385769a9ea1f6ed4ea5d34c">&#9670;&#160;</a></span>addTrees()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt; eve::procgen::TerrainSpawnPlan::addTrees </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>ruleId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>fitness</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1TerrainTreePlacementSettings.html">TerrainTreePlacementSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>settings</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html">TerrainStampSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>operation</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1procgen.html#afaccded88c03174020af5d6e82511ee4">TerrainTreeOperationMode</a>&#160;</td>
+          <td class="paramname"><em>mode</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append an owned tree rule after validating a nonempty unique rule ID. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a8f6a2b5d249f36c81b7961ee0c0b1c35" name="a8f6a2b5d249f36c81b7961ee0c0b1c35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f6a2b5d249f36c81b7961ee0c0b1c35">&#9670;&#160;</a></span>getRuleCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::TerrainSpawnPlan::getRuleCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the number of retained rules. </p>
+
+</div>
+</div>
+<a id="ac24757dbb3ecf7e9bfcdd873fbbecfb3" name="ac24757dbb3ecf7e9bfcdd873fbbecfb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac24757dbb3ecf7e9bfcdd873fbbecfb3">&#9670;&#160;</a></span>restoreJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::TerrainSpawnPlan::restoreJson </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>json</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically restore versions 0-4; v0 enables rules, v0-3 default smoothWidth/edgeFade to zero. </p>
+
+<p class="reference">References <a class="el" href="TerrainSpawnPlanCodec_8cpp.html#aec18d81ef516dc793c620556720f29df">bytes</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="PluginProject_8cpp.html#a728b969e374aba4020e39aea7e02e64f">version</a>.</p>
+
+</div>
+</div>
+<a id="a299968fa546a6b60fce87c1162a13609" name="a299968fa546a6b60fce87c1162a13609"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a299968fa546a6b60fce87c1162a13609">&#9670;&#160;</a></span>rules()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; <a class="el" href="namespaceeve_1_1procgen.html#aebf083b26629edf8f29eff26dbafbf65">TerrainSpawnRule</a> &gt; &amp; eve::procgen::TerrainSpawnPlan::rules </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return immutable ordered rules for transactional execution. </p>
+
+</div>
+</div>
+<a id="ac23a9424f6853d3d9b46f57cd0e3d311" name="ac23a9424f6853d3d9b46f57cd0e3d311"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac23a9424f6853d3d9b46f57cd0e3d311">&#9670;&#160;</a></span>setEnabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::TerrainSpawnPlan::setEnabled </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>ruleId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>enabled</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enable or disable a stable rule without changing its order. </p>
+
+<p class="reference">References <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a4ac4407d793650969dc0e08c74fb65a1" name="a4ac4407d793650969dc0e08c74fb65a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ac4407d793650969dc0e08c74fb65a1">&#9670;&#160;</a></span>snapshotJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::procgen::TerrainSpawnPlan::snapshotJson </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Serialize schema version 4 as deterministic strict JSON with an owning binary payload. </p>
+
+<p class="reference">References <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, and <a class="el" href="classeve_1_1Value.html#a149d94e0856075c5fae2a61c2c0cd38d">eve::Value::toJson()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/procgen/heightmap/<a class="el" href="TerrainSpawnPlan_8h.html">TerrainSpawnPlan.h</a></li>
+<li>src/modules/procgen/heightmap/<a class="el" href="TerrainSpawnPlan_8cpp.html">TerrainSpawnPlan.cpp</a></li>
+<li>src/modules/procgen/heightmap/<a class="el" href="TerrainSpawnPlanCodec_8cpp.html">TerrainSpawnPlanCodec.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

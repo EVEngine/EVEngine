@@ -1,0 +1,1042 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::archspace::Document Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1archspace.html">archspace</a></li><li class="navelem"><a class="el" href="classeve_1_1archspace_1_1Document.html">Document</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1archspace_1_1Document-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::archspace::Document Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Authoritative <a class="el" href="classeve_1_1archspace_1_1ArchSpace.html" title="Runtime ArchSpace module entry used for profile wiring and script discovery.">ArchSpace</a> document (Pascal-like node graph).  
+ <a href="classeve_1_1archspace_1_1Document.html#details">More...</a></p>
+
+<p><code>#include &lt;ArchSpaceDocument.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a6395af7e1947fcab5c884d37ed334b3c" id="r_a6395af7e1947fcab5c884d37ed334b3c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#a6395af7e1947fcab5c884d37ed334b3c">Document</a> ()=default</td></tr>
+<tr class="memdesc:a6395af7e1947fcab5c884d37ed334b3c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1archspace_1_1Document.html" title="Authoritative ArchSpace document (Pascal-like node graph).">Document</a>.  <br /></td></tr>
+<tr class="separator:a6395af7e1947fcab5c884d37ed334b3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae186523284aad88974362fc05361d379" id="r_ae186523284aad88974362fc05361d379"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#ae186523284aad88974362fc05361d379">rootId</a> () const noexcept</td></tr>
+<tr class="memdesc:ae186523284aad88974362fc05361d379"><td class="mdescLeft">&#160;</td><td class="mdescRight">Root id.  <br /></td></tr>
+<tr class="separator:ae186523284aad88974362fc05361d379"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a97bcec287a7687133101207f15f1e96f" id="r_a97bcec287a7687133101207f15f1e96f"><td class="memItemLeft" align="right" valign="top">const std::unordered_map&lt; std::string, <a class="el" href="structeve_1_1archspace_1_1Node.html">Node</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#a97bcec287a7687133101207f15f1e96f">nodes</a> () const noexcept</td></tr>
+<tr class="separator:a97bcec287a7687133101207f15f1e96f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee70d0e9442c68ac9996b654d4d802bb" id="r_aee70d0e9442c68ac9996b654d4d802bb"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#aee70d0e9442c68ac9996b654d4d802bb">nodeCount</a> () const noexcept</td></tr>
+<tr class="memdesc:aee70d0e9442c68ac9996b654d4d802bb"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structeve_1_1archspace_1_1Node.html" title="One authored architectural node. Only fields for the active kind are meaningful.">Node</a> count.  <br /></td></tr>
+<tr class="separator:aee70d0e9442c68ac9996b654d4d802bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9e77d42bda94886a6fd4611225df77f" id="r_ae9e77d42bda94886a6fd4611225df77f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1archspace.html#af7b2f4e1edbfac1b8ad4f7f61d61571e">TopologyKind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#ae9e77d42bda94886a6fd4611225df77f">topology</a> () const noexcept</td></tr>
+<tr class="memdesc:ae9e77d42bda94886a6fd4611225df77f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Topology dialect for authoring helpers and <a class="el" href="classeve_1_1archspace_1_1SpaceQuery.html" title="Presentation-agnostic query facade over an ArchSpace document.">SpaceQuery</a>.  <br /></td></tr>
+<tr class="separator:ae9e77d42bda94886a6fd4611225df77f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac4eceffda6dc5d4509629c95362249fc" id="r_ac4eceffda6dc5d4509629c95362249fc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#ac4eceffda6dc5d4509629c95362249fc">setTopology</a> (<a class="el" href="namespaceeve_1_1archspace.html#af7b2f4e1edbfac1b8ad4f7f61d61571e">TopologyKind</a> <a class="el" href="classeve_1_1archspace_1_1Document.html#ae9e77d42bda94886a6fd4611225df77f">topology</a>)</td></tr>
+<tr class="memdesc:ac4eceffda6dc5d4509629c95362249fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set topology dialect.  <br /></td></tr>
+<tr class="separator:ac4eceffda6dc5d4509629c95362249fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a672c80e8769fd47248fa907afd278cb3" id="r_a672c80e8769fd47248fa907afd278cb3"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1archspace_1_1Node.html">Node</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#a672c80e8769fd47248fa907afd278cb3">find</a> (const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const</td></tr>
+<tr class="memdesc:a672c80e8769fd47248fa907afd278cb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow a node by id. @ownership Non-owning pointer into this document's node map; do not free. @lifetime Until the next mutating call.  <br /></td></tr>
+<tr class="separator:a672c80e8769fd47248fa907afd278cb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a524691f66cac776ab7b9247f7555f21b" id="r_a524691f66cac776ab7b9247f7555f21b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1archspace_1_1Node.html">Node</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#a524691f66cac776ab7b9247f7555f21b">findMutable</a> (const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:a524691f66cac776ab7b9247f7555f21b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow a mutable node by id. @ownership Non-owning pointer into this document's node map; do not free. @lifetime Until the next structural mutation.  <br /></td></tr>
+<tr class="separator:a524691f66cac776ab7b9247f7555f21b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad7327e7e520439484d42eff4b6c8486d" id="r_ad7327e7e520439484d42eff4b6c8486d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#ad7327e7e520439484d42eff4b6c8486d">insert</a> (<a class="el" href="structeve_1_1archspace_1_1Node.html">Node</a> <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>)</td></tr>
+<tr class="memdesc:ad7327e7e520439484d42eff4b6c8486d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert a validated node and link it into the parent child list.  <br /></td></tr>
+<tr class="separator:ad7327e7e520439484d42eff4b6c8486d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a81db86018323835e9f541cfcdaadd953" id="r_a81db86018323835e9f541cfcdaadd953"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#a81db86018323835e9f541cfcdaadd953">replace</a> (<a class="el" href="structeve_1_1archspace_1_1Node.html">Node</a> <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>)</td></tr>
+<tr class="memdesc:a81db86018323835e9f541cfcdaadd953"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace authored fields while preserving id, kind, parent and children.  <br /></td></tr>
+<tr class="separator:a81db86018323835e9f541cfcdaadd953"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b4f72cd5c203b6a3cad066a41af5a84" id="r_a4b4f72cd5c203b6a3cad066a41af5a84"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#a4b4f72cd5c203b6a3cad066a41af5a84">eraseCascade</a> (const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:a4b4f72cd5c203b6a3cad066a41af5a84"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete a node and every descendant. Root deletion clears the document.  <br /></td></tr>
+<tr class="separator:a4b4f72cd5c203b6a3cad066a41af5a84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6b38fbc45f2b6c64b951987f956214ba" id="r_a6b38fbc45f2b6c64b951987f956214ba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#a6b38fbc45f2b6c64b951987f956214ba">clear</a> ()</td></tr>
+<tr class="memdesc:a6b38fbc45f2b6c64b951987f956214ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove every node.  <br /></td></tr>
+<tr class="separator:a6b38fbc45f2b6c64b951987f956214ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5923e34961a7ca46ae149de1105afd19" id="r_a5923e34961a7ca46ae149de1105afd19"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#a5923e34961a7ca46ae149de1105afd19">bootstrap</a> (const std::string &amp;siteId, const std::string &amp;buildingId, const std::string &amp;levelId, double levelHeight=3.0)</td></tr>
+<tr class="memdesc:a5923e34961a7ca46ae149de1105afd19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create site → building → level skeleton when the document is empty.  <br /></td></tr>
+<tr class="separator:a5923e34961a7ca46ae149de1105afd19"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aecc0830343c8888a4dbf7975dd2e07e6" id="r_aecc0830343c8888a4dbf7975dd2e07e6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#aecc0830343c8888a4dbf7975dd2e07e6">createRoom</a> (const std::string &amp;levelId, const std::string &amp;roomId, std::string roomName, std::vector&lt; <a class="el" href="structeve_1_1archspace_1_1Vec2.html">Vec2</a> &gt; <a class="el" href="Bat_8cpp.html#a5b929dfd549827945e399edf27a86fc2">polygon</a>, double wallHeight, double wallThickness, double slabThickness)</td></tr>
+<tr class="memdesc:aecc0830343c8888a4dbf7975dd2e07e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a closed room: perimeter walls + slab + zone under an existing level.  <br /></td></tr>
+<tr class="separator:aecc0830343c8888a4dbf7975dd2e07e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37eacab296ff628e52d07f5a7eb9e2be" id="r_a37eacab296ff628e52d07f5a7eb9e2be"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#a37eacab296ff628e52d07f5a7eb9e2be">createWall</a> (const std::string &amp;levelId, const std::string &amp;wallId, std::string wallName, <a class="el" href="structeve_1_1archspace_1_1Vec2.html">Vec2</a> <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>, <a class="el" href="structeve_1_1archspace_1_1Vec2.html">Vec2</a> <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, double <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, double <a class="el" href="LinearStructure_8cpp.html#a9bddad7a0f5d61aefe107acf47f09549">thickness</a>)</td></tr>
+<tr class="memdesc:a37eacab296ff628e52d07f5a7eb9e2be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert a single wall under an existing level.  <br /></td></tr>
+<tr class="separator:a37eacab296ff628e52d07f5a7eb9e2be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec7d2d68282e2aa3c65012fb4905304a" id="r_aec7d2d68282e2aa3c65012fb4905304a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#aec7d2d68282e2aa3c65012fb4905304a">createOpening</a> (const std::string &amp;wallId, const std::string &amp;openingId, std::string openingName, <a class="el" href="namespaceeve_1_1archspace.html#a756ed6e7cbb2d0a3940dd1eee4c1ac8b">OpeningKind</a> <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, double <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, double <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, double sill=0.0)</td></tr>
+<tr class="memdesc:aec7d2d68282e2aa3c65012fb4905304a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert a door/window opening on an existing wall.  <br /></td></tr>
+<tr class="separator:aec7d2d68282e2aa3c65012fb4905304a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58b7c50c3193dff9ca206c20f4367236" id="r_a58b7c50c3193dff9ca206c20f4367236"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#a58b7c50c3193dff9ca206c20f4367236">placeItem</a> (const std::string &amp;levelId, const std::string &amp;<a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, std::string itemName, std::string catalogId, <a class="el" href="structeve_1_1archspace_1_1Vec3.html">Vec3</a> <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, double yawDegrees=0.0)</td></tr>
+<tr class="memdesc:a58b7c50c3193dff9ca206c20f4367236"><td class="mdescLeft">&#160;</td><td class="mdescRight">Place a catalog item on an existing level.  <br /></td></tr>
+<tr class="separator:a58b7c50c3193dff9ca206c20f4367236"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4252e34aef31bc19b6bdc8c6bd683223" id="r_a4252e34aef31bc19b6bdc8c6bd683223"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#a4252e34aef31bc19b6bdc8c6bd683223">createRegion</a> (const std::string &amp;levelId, const std::string &amp;regionId, std::string regionName, std::vector&lt; <a class="el" href="structeve_1_1archspace_1_1Vec2.html">Vec2</a> &gt; <a class="el" href="Bat_8cpp.html#a5b929dfd549827945e399edf27a86fc2">polygon</a>)</td></tr>
+<tr class="memdesc:a4252e34aef31bc19b6bdc8c6bd683223"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a Region (Zone) without perimeter walls — dungeon rooms / cave chambers.  <br /></td></tr>
+<tr class="separator:a4252e34aef31bc19b6bdc8c6bd683223"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a77d18ab46e725c92f2f565e6f989d4c1" id="r_a77d18ab46e725c92f2f565e6f989d4c1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#a77d18ab46e725c92f2f565e6f989d4c1">createPortal</a> (const std::string &amp;levelId, const std::string &amp;portalId, std::string portalName, std::string regionAId, std::string regionBId, <a class="el" href="namespaceeve_1_1archspace.html#a2f8a1e681a222e54026fc8c47d8ff6d6">PassageMask</a> passageMask, <a class="el" href="structeve_1_1archspace_1_1Vec3.html">Vec3</a> <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>)</td></tr>
+<tr class="memdesc:a77d18ab46e725c92f2f565e6f989d4c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a level-hosted portal connecting two regions.  <br /></td></tr>
+<tr class="separator:a77d18ab46e725c92f2f565e6f989d4c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a773eb2ff8096922f7e36e9dcd002ab4f" id="r_a773eb2ff8096922f7e36e9dcd002ab4f"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#a773eb2ff8096922f7e36e9dcd002ab4f">diagnostics</a> () const</td></tr>
+<tr class="memdesc:a773eb2ff8096922f7e36e9dcd002ab4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Collect structural and geometric diagnostics as human-readable lines.  <br /></td></tr>
+<tr class="separator:a773eb2ff8096922f7e36e9dcd002ab4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae2dda8ed091613bf69ba02ad587de3df" id="r_ae2dda8ed091613bf69ba02ad587de3df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1archspace_1_1MeshBake.html">MeshBake</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#ae2dda8ed091613bf69ba02ad587de3df">bakeMesh</a> () const</td></tr>
+<tr class="memdesc:ae2dda8ed091613bf69ba02ad587de3df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build wall boxes (with opening cutouts), slabs and item markers for viewport upload.  <br /></td></tr>
+<tr class="separator:ae2dda8ed091613bf69ba02ad587de3df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace1be652a707302981528a258a5cbae6" id="r_ace1be652a707302981528a258a5cbae6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1archspace_1_1MeshArrays.html">MeshArrays</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1archspace_1_1Document.html#ace1be652a707302981528a258a5cbae6">bakeMeshArrays</a> () const</td></tr>
+<tr class="memdesc:ace1be652a707302981528a258a5cbae6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bake and pack into GPU-upload float arrays with per-triangle normals.  <br /></td></tr>
+<tr class="separator:ace1be652a707302981528a258a5cbae6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Authoritative <a class="el" href="classeve_1_1archspace_1_1ArchSpace.html" title="Runtime ArchSpace module entry used for profile wiring and script discovery.">ArchSpace</a> document (Pascal-like node graph). </p>
+<p>Supports architectural, dungeon and cave topology dialects. Presentation (mesh / tile grid / HD2D) is rebuilt via projectors; this document is the single authority.</p>
+<p>@ownership The document exclusively owns its nodes. Borrowed pointers returned by <a class="el" href="classeve_1_1archspace_1_1Document.html#a672c80e8769fd47248fa907afd278cb3" title="Borrow a node by id. @ownership Non-owning pointer into this document&#39;s node map; do not free....">find()</a> are invalidated by any mutating call. @thread Owner thread only. @failure Mutators return a checked <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a> and leave the previous document state unchanged. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a6395af7e1947fcab5c884d37ed334b3c" name="a6395af7e1947fcab5c884d37ed334b3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6395af7e1947fcab5c884d37ed334b3c">&#9670;&#160;</a></span>Document()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::archspace::Document::Document </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1archspace_1_1Document.html" title="Authoritative ArchSpace document (Pascal-like node graph).">Document</a>. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ae2dda8ed091613bf69ba02ad587de3df" name="ae2dda8ed091613bf69ba02ad587de3df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2dda8ed091613bf69ba02ad587de3df">&#9670;&#160;</a></span>bakeMesh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1archspace_1_1MeshBake.html">MeshBake</a> eve::archspace::Document::bakeMesh </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Build wall boxes (with opening cutouts), slabs and item markers for viewport upload. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1archspace.html#aa4c05cba2cc5e0fdd2d5665c90a1b484">eve::archspace::appendCatalogItem()</a>, <a class="el" href="namespaceeve_1_1archspace.html#a855152c6fcf0fc69023760f6e739f240">eve::archspace::appendWallWithOpenings()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a672c80e8769fd47248fa907afd278cb3">find()</a>, <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aa7d74f3b92b19da5e606d737d339a9679">eve::archspace::Item</a>, <a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aa9bd99a0beea48f10663fc4a7d7a33140">eve::archspace::Opening</a>, <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aa07605c26b7bd2e8b30a21a990c4cab00">eve::archspace::Slab</a>, <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aa94e8a499539d1a472f3b5dbbb85508c0">eve::archspace::Wall</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="ace1be652a707302981528a258a5cbae6" name="ace1be652a707302981528a258a5cbae6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace1be652a707302981528a258a5cbae6">&#9670;&#160;</a></span>bakeMeshArrays()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1archspace_1_1MeshArrays.html">MeshArrays</a> eve::archspace::Document::bakeMeshArrays </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bake and pack into GPU-upload float arrays with per-triangle normals. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1archspace.html#a1fed320c021115952a0811d60c9664ef">eve::archspace::toMeshArrays()</a>.</p>
+
+</div>
+</div>
+<a id="a5923e34961a7ca46ae149de1105afd19" name="a5923e34961a7ca46ae149de1105afd19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5923e34961a7ca46ae149de1105afd19">&#9670;&#160;</a></span>bootstrap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::archspace::Document::bootstrap </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>siteId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>buildingId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>levelId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>levelHeight</em> = <code>3.0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Create site → building → level skeleton when the document is empty. </p>
+<dl class="section return"><dt>Returns</dt><dd>Applied on success; Rejected when the document already has a root or ids collide. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aac39b56d4489fb2507289e7ae19567b80">eve::archspace::Building</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a84f20eb725d1376e4523baa2c1e3b936">eve::archspace::Node::id</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#ad7327e7e520439484d42eff4b6c8486d">insert()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a179bbc3acd419b417b930c3ba8537b4c">eve::archspace::Node::kind</a>, <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aaa0db49ba470c1c9ae2128c3470339153">eve::archspace::Level</a>, <a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#af868c147d53adfd0387493443e6b706c">eve::archspace::Node::name</a>, <a class="el" href="UdpLink_8cpp.html#a1d67bd6634a9002df97231d8c8dbc66c">ok</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#ace72ef9387bec7e31316855549406dbb">eve::archspace::Node::parentId</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, and <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aaa7d6475ec8993b7224d6facc8cb0ead6">eve::archspace::Site</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a1ca2fd9a9bd2865b8d52f46b5ad8660f">eve::archspace_editing::ArchSpaceDocumentTarget::makeBootstrap()</a>.</p>
+
+</div>
+</div>
+<a id="a6b38fbc45f2b6c64b951987f956214ba" name="a6b38fbc45f2b6c64b951987f956214ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b38fbc45f2b6c64b951987f956214ba">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::archspace::Document::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove every node. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1archspace.html#af7b2f4e1edbfac1b8ad4f7f61d61571ea4e1698d93176b978070c3be7ea60fdec">eve::archspace::Architectural</a>.</p>
+
+</div>
+</div>
+<a id="aec7d2d68282e2aa3c65012fb4905304a" name="aec7d2d68282e2aa3c65012fb4905304a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec7d2d68282e2aa3c65012fb4905304a">&#9670;&#160;</a></span>createOpening()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::archspace::Document::createOpening </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>wallId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>openingId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>openingName</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1archspace.html#a756ed6e7cbb2d0a3940dd1eee4c1ac8b">OpeningKind</a>&#160;</td>
+          <td class="paramname"><em>kind</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>height</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>sill</em> = <code>0.0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Insert a door/window opening on an existing wall. </p>
+<dl class="section return"><dt>Returns</dt><dd>Applied on success; Rejected when the wall is missing or parameters are invalid. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a672c80e8769fd47248fa907afd278cb3">find()</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a84f20eb725d1376e4523baa2c1e3b936">eve::archspace::Node::id</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#ad7327e7e520439484d42eff4b6c8486d">insert()</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a179bbc3acd419b417b930c3ba8537b4c">eve::archspace::Node::kind</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#af868c147d53adfd0387493443e6b706c">eve::archspace::Node::name</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aa9bd99a0beea48f10663fc4a7d7a33140">eve::archspace::Opening</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a853f266c2d96d7af3f5ccb70327e347a">eve::archspace::Node::openingHeight</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a55001c0988ff94fb6cbc39f080a40d3e">eve::archspace::Node::openingKind</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#ace72ef9387bec7e31316855549406dbb">eve::archspace::Node::parentId</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a7021ba80450e3040a98b76c9fa0a1cc8">eve::archspace::Node::sill</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#ad6274fcfdc38a85bc120ce912c3f2892">eve::archspace::Node::t</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aa94e8a499539d1a472f3b5dbbb85508c0">eve::archspace::Wall</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a65dd6daa77bd2236e6dd7721e0b14033">eve::archspace::Node::width</a>, and <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a8e18c62e07e302ab426e68bed523e777">eve::archspace_editing::ArchSpaceDocumentTarget::makeCreateOpening()</a>.</p>
+
+</div>
+</div>
+<a id="a77d18ab46e725c92f2f565e6f989d4c1" name="a77d18ab46e725c92f2f565e6f989d4c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77d18ab46e725c92f2f565e6f989d4c1">&#9670;&#160;</a></span>createPortal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::archspace::Document::createPortal </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>levelId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>portalId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>portalName</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>regionAId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>regionBId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1archspace.html#a2f8a1e681a222e54026fc8c47d8ff6d6">PassageMask</a>&#160;</td>
+          <td class="paramname"><em>passageMask</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1archspace_1_1Vec3.html">Vec3</a>&#160;</td>
+          <td class="paramname"><em>position</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Create a level-hosted portal connecting two regions. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">regionBId</td><td>May be empty for a one-sided / exterior portal. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Applied on success; Rejected when level/regions are missing or ids collide. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a672c80e8769fd47248fa907afd278cb3">find()</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a84f20eb725d1376e4523baa2c1e3b936">eve::archspace::Node::id</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#ad7327e7e520439484d42eff4b6c8486d">insert()</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a179bbc3acd419b417b930c3ba8537b4c">eve::archspace::Node::kind</a>, <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aaa0db49ba470c1c9ae2128c3470339153">eve::archspace::Level</a>, <a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#af868c147d53adfd0387493443e6b706c">eve::archspace::Node::name</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#ace72ef9387bec7e31316855549406dbb">eve::archspace::Node::parentId</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#ac3107cfd2466447fbab45c966cef6ad3">eve::archspace::Node::passageMask</a>, <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aa3e9b3ac6f082ec46a2d1d3f1f1647456">eve::archspace::Portal</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#af81d08efd8e07cac441453b67a9810c1">eve::archspace::Node::portalPosition</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#aa4dd3db3b02cf1cf4182dec0986fc654">eve::archspace::Node::regionAId</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#aa8d2205b07d4f6022f01bbea6d199ee2">eve::archspace::Node::regionBId</a>, and <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aab3ff996fe5c77610359114835baf9b38">eve::archspace::Zone</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1archspace.html#a6ed1b75663fb95a19782e9243f71dbff">eve::archspace::importCellGrid()</a>.</p>
+
+</div>
+</div>
+<a id="a4252e34aef31bc19b6bdc8c6bd683223" name="a4252e34aef31bc19b6bdc8c6bd683223"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4252e34aef31bc19b6bdc8c6bd683223">&#9670;&#160;</a></span>createRegion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::archspace::Document::createRegion </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>levelId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>regionId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>regionName</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1archspace_1_1Vec2.html">Vec2</a> &gt;&#160;</td>
+          <td class="paramname"><em>polygon</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Create a Region (Zone) without perimeter walls — dungeon rooms / cave chambers. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">polygon</td><td>Level-local XZ loop; the first vertex should not be repeated. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Applied on success; Rejected when the level is missing or geometry is invalid. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a672c80e8769fd47248fa907afd278cb3">find()</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a84f20eb725d1376e4523baa2c1e3b936">eve::archspace::Node::id</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#ad7327e7e520439484d42eff4b6c8486d">insert()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a179bbc3acd419b417b930c3ba8537b4c">eve::archspace::Node::kind</a>, <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aaa0db49ba470c1c9ae2128c3470339153">eve::archspace::Level</a>, <a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#af868c147d53adfd0387493443e6b706c">eve::archspace::Node::name</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#ace72ef9387bec7e31316855549406dbb">eve::archspace::Node::parentId</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#ae8bcfe7ee5491c1713f1d5ddef094cc1">eve::archspace::Node::polygon</a>, <a class="el" href="Bat_8cpp.html#a5b929dfd549827945e399edf27a86fc2">polygon</a>, and <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aab3ff996fe5c77610359114835baf9b38">eve::archspace::Zone</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1archspace.html#a6ed1b75663fb95a19782e9243f71dbff">eve::archspace::importCellGrid()</a>.</p>
+
+</div>
+</div>
+<a id="aecc0830343c8888a4dbf7975dd2e07e6" name="aecc0830343c8888a4dbf7975dd2e07e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecc0830343c8888a4dbf7975dd2e07e6">&#9670;&#160;</a></span>createRoom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::archspace::Document::createRoom </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>levelId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>roomId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>roomName</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1archspace_1_1Vec2.html">Vec2</a> &gt;&#160;</td>
+          <td class="paramname"><em>polygon</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>wallHeight</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>wallThickness</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>slabThickness</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Create a closed room: perimeter walls + slab + zone under an existing level. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">polygon</td><td>Level-local XZ loop; the first vertex should not be repeated. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Applied on success; Rejected when the level is missing or geometry is invalid. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1archspace_1_1Node.html#aeb0b22b6b9b6a76749bfb8e743f75068">eve::archspace::Node::end</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a672c80e8769fd47248fa907afd278cb3">find()</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a12982164899e294b77bc59c5f811923a">eve::archspace::Node::height</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a84f20eb725d1376e4523baa2c1e3b936">eve::archspace::Node::id</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#ad7327e7e520439484d42eff4b6c8486d">insert()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a179bbc3acd419b417b930c3ba8537b4c">eve::archspace::Node::kind</a>, <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aaa0db49ba470c1c9ae2128c3470339153">eve::archspace::Level</a>, <a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#af868c147d53adfd0387493443e6b706c">eve::archspace::Node::name</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="UdpLink_8cpp.html#a1d67bd6634a9002df97231d8c8dbc66c">ok</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#ace72ef9387bec7e31316855549406dbb">eve::archspace::Node::parentId</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#ae8bcfe7ee5491c1713f1d5ddef094cc1">eve::archspace::Node::polygon</a>, <a class="el" href="Bat_8cpp.html#a5b929dfd549827945e399edf27a86fc2">polygon</a>, <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aa07605c26b7bd2e8b30a21a990c4cab00">eve::archspace::Slab</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a9e22f4dc90a90c6199ae7cd8e3d486c3">eve::archspace::Node::slabThickness</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#ae5091afd22c0424a7715e4d66cc15f96">eve::archspace::Node::start</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#abcc568c8b40f3060003ae1f4efc239a2">eve::archspace::Node::thickness</a>, <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aa94e8a499539d1a472f3b5dbbb85508c0">eve::archspace::Wall</a>, and <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aab3ff996fe5c77610359114835baf9b38">eve::archspace::Zone</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#afd0b2c71bf8ce73074f6e5cf4bd8b4b6">eve::archspace_editing::ArchSpaceDocumentTarget::makeCreateRectRoom()</a>.</p>
+
+</div>
+</div>
+<a id="a37eacab296ff628e52d07f5a7eb9e2be" name="a37eacab296ff628e52d07f5a7eb9e2be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37eacab296ff628e52d07f5a7eb9e2be">&#9670;&#160;</a></span>createWall()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::archspace::Document::createWall </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>levelId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>wallId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>wallName</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1archspace_1_1Vec2.html">Vec2</a>&#160;</td>
+          <td class="paramname"><em>start</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1archspace_1_1Vec2.html">Vec2</a>&#160;</td>
+          <td class="paramname"><em>end</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>height</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>thickness</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Insert a single wall under an existing level. </p>
+<dl class="section return"><dt>Returns</dt><dd>Applied on success; Rejected when the level is missing or geometry is invalid. </dd></dl>
+
+<p class="reference">References <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#aeb0b22b6b9b6a76749bfb8e743f75068">eve::archspace::Node::end</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a672c80e8769fd47248fa907afd278cb3">find()</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a12982164899e294b77bc59c5f811923a">eve::archspace::Node::height</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a84f20eb725d1376e4523baa2c1e3b936">eve::archspace::Node::id</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#ad7327e7e520439484d42eff4b6c8486d">insert()</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a179bbc3acd419b417b930c3ba8537b4c">eve::archspace::Node::kind</a>, <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aaa0db49ba470c1c9ae2128c3470339153">eve::archspace::Level</a>, <a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#af868c147d53adfd0387493443e6b706c">eve::archspace::Node::name</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#ace72ef9387bec7e31316855549406dbb">eve::archspace::Node::parentId</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#ae5091afd22c0424a7715e4d66cc15f96">eve::archspace::Node::start</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#abcc568c8b40f3060003ae1f4efc239a2">eve::archspace::Node::thickness</a>, <a class="el" href="LinearStructure_8cpp.html#a9bddad7a0f5d61aefe107acf47f09549">thickness</a>, and <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aa94e8a499539d1a472f3b5dbbb85508c0">eve::archspace::Wall</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a29ac2f17531b2328493e558c2c4689d4">eve::archspace_editing::ArchSpaceDocumentTarget::makeCreateWall()</a>.</p>
+
+</div>
+</div>
+<a id="a773eb2ff8096922f7e36e9dcd002ab4f" name="a773eb2ff8096922f7e36e9dcd002ab4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a773eb2ff8096922f7e36e9dcd002ab4f">&#9670;&#160;</a></span>diagnostics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; eve::archspace::Document::diagnostics </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Collect structural and geometric diagnostics as human-readable lines. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1archspace_1_1Document.html#a672c80e8769fd47248fa907afd278cb3">find()</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="LDrawImporter_8cpp.html#aa77d8b2654f3ab520ecdff679da7f8c4">parent</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#ace72ef9387bec7e31316855549406dbb">eve::archspace::Node::parentId</a>, and <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aaa7d6475ec8993b7224d6facc8cb0ead6">eve::archspace::Site</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#ab4cb6b6e9782c9f99503120b160a0304">eve::archspace_editing::ArchSpaceDocumentTarget::validate()</a>.</p>
+
+</div>
+</div>
+<a id="a4b4f72cd5c203b6a3cad066a41af5a84" name="a4b4f72cd5c203b6a3cad066a41af5a84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b4f72cd5c203b6a3cad066a41af5a84">&#9670;&#160;</a></span>eraseCascade()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::archspace::Document::eraseCascade </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Delete a node and every descendant. Root deletion clears the document. </p>
+<dl class="section return"><dt>Returns</dt><dd>Applied on success; NotFound when the id is unknown. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a672c80e8769fd47248fa907afd278cb3">find()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="UdpLink_8cpp.html#a1d67bd6634a9002df97231d8c8dbc66c">ok</a>, and <a class="el" href="MeshContactBlend_8cpp.html#a60a7fb4d9322c3ce2c36a55154a398bd">order</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a3f5c6e998581f6054218ac2aae64fc0c">eve::archspace_editing::ArchSpaceDocumentTarget::makeDeleteNode()</a>.</p>
+
+</div>
+</div>
+<a id="a672c80e8769fd47248fa907afd278cb3" name="a672c80e8769fd47248fa907afd278cb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a672c80e8769fd47248fa907afd278cb3">&#9670;&#160;</a></span>find()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1archspace_1_1Node.html">Node</a> * eve::archspace::Document::find </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrow a node by id. @ownership Non-owning pointer into this document's node map; do not free. @lifetime Until the next mutating call. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1archspace_1_1SpaceQuery.html#ab09c555a52f791dbc8991c3741259584">eve::archspace::SpaceQuery::anchorsIn()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#ae2dda8ed091613bf69ba02ad587de3df">bakeMesh()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#aec7d2d68282e2aa3c65012fb4905304a">createOpening()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a77d18ab46e725c92f2f565e6f989d4c1">createPortal()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a4252e34aef31bc19b6bdc8c6bd683223">createRegion()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#aecc0830343c8888a4dbf7975dd2e07e6">createRoom()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a37eacab296ff628e52d07f5a7eb9e2be">createWall()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a773eb2ff8096922f7e36e9dcd002ab4f">diagnostics()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a4b4f72cd5c203b6a3cad066a41af5a84">eraseCascade()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#af7a5b2c016bb48d24f47aec8490e124e">eve::archspace_editing::ArchSpaceDocumentTarget::gizmo()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a58b7c50c3193dff9ca206c20f4367236">placeItem()</a>, and <a class="el" href="classeve_1_1archspace_1_1SpaceQuery.html#a7da9e597d1de70c3773322876482f7de">eve::archspace::SpaceQuery::regionsConnected()</a>.</p>
+
+</div>
+</div>
+<a id="a524691f66cac776ab7b9247f7555f21b" name="a524691f66cac776ab7b9247f7555f21b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a524691f66cac776ab7b9247f7555f21b">&#9670;&#160;</a></span>findMutable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1archspace_1_1Node.html">Node</a> * eve::archspace::Document::findMutable </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrow a mutable node by id. @ownership Non-owning pointer into this document's node map; do not free. @lifetime Until the next structural mutation. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1archspace_1_1Document.html#ad7327e7e520439484d42eff4b6c8486d">insert()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a9bab1d9385777c144286847bb36afacd">eve::archspace_editing::ArchSpaceDocumentTarget::makeSet()</a>, and <a class="el" href="classeve_1_1archspace_1_1Document.html#a81db86018323835e9f541cfcdaadd953">replace()</a>.</p>
+
+</div>
+</div>
+<a id="ad7327e7e520439484d42eff4b6c8486d" name="ad7327e7e520439484d42eff4b6c8486d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7327e7e520439484d42eff4b6c8486d">&#9670;&#160;</a></span>insert()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::archspace::Document::insert </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1archspace_1_1Node.html">Node</a>&#160;</td>
+          <td class="paramname"><em>node</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Insert a validated node and link it into the parent child list. </p>
+<dl class="section return"><dt>Returns</dt><dd>Applied on success; Rejected when id/kind/parent/geometry rules fail. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a524691f66cac776ab7b9247f7555f21b">findMutable()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="UdpLink_8cpp.html#a1d67bd6634a9002df97231d8c8dbc66c">ok</a>, <a class="el" href="LDrawImporter_8cpp.html#aa77d8b2654f3ab520ecdff679da7f8c4">parent</a>, and <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aaa7d6475ec8993b7224d6facc8cb0ead6">eve::archspace::Site</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1archspace_1_1Document.html#a5923e34961a7ca46ae149de1105afd19">bootstrap()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#aec7d2d68282e2aa3c65012fb4905304a">createOpening()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a77d18ab46e725c92f2f565e6f989d4c1">createPortal()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a4252e34aef31bc19b6bdc8c6bd683223">createRegion()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#aecc0830343c8888a4dbf7975dd2e07e6">createRoom()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a37eacab296ff628e52d07f5a7eb9e2be">createWall()</a>, and <a class="el" href="classeve_1_1archspace_1_1Document.html#a58b7c50c3193dff9ca206c20f4367236">placeItem()</a>.</p>
+
+</div>
+</div>
+<a id="aee70d0e9442c68ac9996b654d4d802bb" name="aee70d0e9442c68ac9996b654d4d802bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee70d0e9442c68ac9996b654d4d802bb">&#9670;&#160;</a></span>nodeCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::archspace::Document::nodeCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structeve_1_1archspace_1_1Node.html" title="One authored architectural node. Only fields for the active kind are meaningful.">Node</a> count. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#ab4cb6b6e9782c9f99503120b160a0304">eve::archspace_editing::ArchSpaceDocumentTarget::validate()</a>.</p>
+
+</div>
+</div>
+<a id="a97bcec287a7687133101207f15f1e96f" name="a97bcec287a7687133101207f15f1e96f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97bcec287a7687133101207f15f1e96f">&#9670;&#160;</a></span>nodes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::unordered_map&lt; std::string, <a class="el" href="structeve_1_1archspace_1_1Node.html">Node</a> &gt; &amp; eve::archspace::Document::nodes </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1archspace_1_1SpaceQuery.html#ab09c555a52f791dbc8991c3741259584">eve::archspace::SpaceQuery::anchorsIn()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#af7a5b2c016bb48d24f47aec8490e124e">eve::archspace_editing::ArchSpaceDocumentTarget::gizmo()</a>, <a class="el" href="classeve_1_1archspace_1_1SpaceQuery.html#a9bfd771fc2b0f8c6b1cf35ab7c338c2e">eve::archspace::SpaceQuery::portals()</a>, <a class="el" href="classeve_1_1archspace_1_1SpaceQuery.html#af78a638d0fc29fb5fb723f128546b1ec">eve::archspace::SpaceQuery::regionAt()</a>, <a class="el" href="classeve_1_1archspace_1_1SpaceQuery.html#a84db6b306b047e427bbfaf2c9663de01">eve::archspace::SpaceQuery::regions()</a>, and <a class="el" href="classeve_1_1archspace_1_1SpaceQuery.html#a2ddcacd05b28c04d5a5a1cc98584b539">eve::archspace::SpaceQuery::strata()</a>.</p>
+
+</div>
+</div>
+<a id="a58b7c50c3193dff9ca206c20f4367236" name="a58b7c50c3193dff9ca206c20f4367236"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58b7c50c3193dff9ca206c20f4367236">&#9670;&#160;</a></span>placeItem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::archspace::Document::placeItem </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>levelId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>itemId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>itemName</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>catalogId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1archspace_1_1Vec3.html">Vec3</a>&#160;</td>
+          <td class="paramname"><em>position</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>yawDegrees</em> = <code>0.0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Place a catalog item on an existing level. </p>
+<dl class="section return"><dt>Returns</dt><dd>Applied on success; Rejected when the level is missing or placement is invalid. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1archspace_1_1Node.html#a2d27da3a4d09b72ea114649498f3fb10">eve::archspace::Node::catalogId</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a672c80e8769fd47248fa907afd278cb3">find()</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a84f20eb725d1376e4523baa2c1e3b936">eve::archspace::Node::id</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#ad7327e7e520439484d42eff4b6c8486d">insert()</a>, <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aa7d74f3b92b19da5e606d737d339a9679">eve::archspace::Item</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#a179bbc3acd419b417b930c3ba8537b4c">eve::archspace::Node::kind</a>, <a class="el" href="namespaceeve_1_1archspace.html#acdc28c3bf777ecb60d9be6a3c834161aaa0db49ba470c1c9ae2128c3470339153">eve::archspace::Level</a>, <a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#af868c147d53adfd0387493443e6b706c">eve::archspace::Node::name</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#ace72ef9387bec7e31316855549406dbb">eve::archspace::Node::parentId</a>, <a class="el" href="structeve_1_1archspace_1_1Node.html#ace61336a56a404c0c016455c2796eed9">eve::archspace::Node::position</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, and <a class="el" href="structeve_1_1archspace_1_1Node.html#a941fddf998fb6d2e5a59fde239bbd445">eve::archspace::Node::yawDegrees</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#ad7ec16229e7639ff6a2893cd364c9e21">eve::archspace_editing::ArchSpaceDocumentTarget::makePlaceItem()</a>.</p>
+
+</div>
+</div>
+<a id="a81db86018323835e9f541cfcdaadd953" name="a81db86018323835e9f541cfcdaadd953"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81db86018323835e9f541cfcdaadd953">&#9670;&#160;</a></span>replace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::archspace::Document::replace </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1archspace_1_1Node.html">Node</a>&#160;</td>
+          <td class="paramname"><em>node</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace authored fields while preserving id, kind, parent and children. </p>
+<dl class="section return"><dt>Returns</dt><dd>Applied on success; NotFound/Rejected when missing or invalid. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="TiledSpawnImport_8cpp.html#a121f5baa8b18e4788f879d4eb687e731">existing</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a524691f66cac776ab7b9247f7555f21b">findMutable()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, and <a class="el" href="UdpLink_8cpp.html#a1d67bd6634a9002df97231d8c8dbc66c">ok</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a9bab1d9385777c144286847bb36afacd">eve::archspace_editing::ArchSpaceDocumentTarget::makeSet()</a>.</p>
+
+</div>
+</div>
+<a id="ae186523284aad88974362fc05361d379" name="ae186523284aad88974362fc05361d379"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae186523284aad88974362fc05361d379">&#9670;&#160;</a></span>rootId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string &amp; eve::archspace::Document::rootId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Root id. </p>
+
+</div>
+</div>
+<a id="ac4eceffda6dc5d4509629c95362249fc" name="ac4eceffda6dc5d4509629c95362249fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4eceffda6dc5d4509629c95362249fc">&#9670;&#160;</a></span>setTopology()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::archspace::Document::setTopology </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1archspace.html#af7b2f4e1edbfac1b8ad4f7f61d61571e">TopologyKind</a>&#160;</td>
+          <td class="paramname"><em>topology</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set topology dialect. </p>
+<dl class="section return"><dt>Returns</dt><dd>Applied always; dialect does not rewrite existing nodes. </dd></dl>
+
+<p class="reference">References <a class="el" href="UdpLink_8cpp.html#a1d67bd6634a9002df97231d8c8dbc66c">ok</a>, and <a class="el" href="classeve_1_1archspace_1_1Document.html#ae9e77d42bda94886a6fd4611225df77f">topology()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1archspace.html#a6ed1b75663fb95a19782e9243f71dbff">eve::archspace::importCellGrid()</a>.</p>
+
+</div>
+</div>
+<a id="ae9e77d42bda94886a6fd4611225df77f" name="ae9e77d42bda94886a6fd4611225df77f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9e77d42bda94886a6fd4611225df77f">&#9670;&#160;</a></span>topology()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1archspace.html#af7b2f4e1edbfac1b8ad4f7f61d61571e">TopologyKind</a> eve::archspace::Document::topology </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Topology dialect for authoring helpers and <a class="el" href="classeve_1_1archspace_1_1SpaceQuery.html" title="Presentation-agnostic query facade over an ArchSpace document.">SpaceQuery</a>. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1archspace.html#a6ed1b75663fb95a19782e9243f71dbff">eve::archspace::importCellGrid()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#ac4eceffda6dc5d4509629c95362249fc">setTopology()</a>, and <a class="el" href="classeve_1_1archspace_1_1SpaceQuery.html#a070fa9cb82b06b0c2a140a049a34a1cc">eve::archspace::SpaceQuery::topology()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/archspace/<a class="el" href="ArchSpaceDocument_8h.html">ArchSpaceDocument.h</a></li>
+<li>src/modules/archspace/<a class="el" href="ArchSpaceDocument_8cpp.html">ArchSpaceDocument.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

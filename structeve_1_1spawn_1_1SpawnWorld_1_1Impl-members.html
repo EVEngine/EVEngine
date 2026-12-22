@@ -1,0 +1,210 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: 成员列表</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1spawn.html">spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1spawn_1_1SpawnWorld.html">SpawnWorld</a></li><li class="navelem"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html">Impl</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">eve::spawn::SpawnWorld::Impl 成员列表</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>成员的完整列表，这些成员属于 <a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html">eve::spawn::SpawnWorld::Impl</a>,包括所有继承而来的类成员</p>
+<table class="directory">
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#adac7e4b3e1995bf82ca461e861a25ca7">advancing</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#ab3113ebf940c583bc0c35f0b580b7a10">age</a>(const Slot &amp;slot) const</td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html">eve::spawn::SpawnWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a43b2314e1a3a76ede4591aa052df9894">apply</a>(ControlCommand command, std::vector&lt; SpawnEvent &gt; &amp;events)</td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html">eve::spawn::SpawnWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a32df58ad705c8633d62837f6a180890f">attached</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#af4233b1a21ce064ef7ba5d081d33b797">batch</a>(Slot &amp;slot, std::uint32_t count, const std::vector&lt; Member &gt; *fixed)</td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html">eve::spawn::SpawnWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a0d3ed03791245267fa9b5ab029a2e540">budgetAlive</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a2c8af0e1ccc3c5e48917fcd711f2e6fe">budgets</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a662ff510bae133f440cd3142a76ea79b">commands</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a770347fbb3bab4f8367a5170dae57cd3">cursor</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a5e8cc957c77afffd2dba7ac10d75397a">deadline</a>(Slot &amp;slot, std::int64_t time, Duration delay) const</td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html">eve::spawn::SpawnWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a977ecb67dad419b693c4437c0c2f19c0">dispatch</a>(std::vector&lt; SpawnEvent &gt; &amp;events, std::vector&lt; Diagnostic &gt; &amp;diagnostics)</td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html">eve::spawn::SpawnWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#af16416951249945355effa22b302466a">emit</a>(std::vector&lt; SpawnEvent &gt; &amp;events, std::size_t index, SpawnEventKind kind, std::size_t wave=0) const</td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html">eve::spawn::SpawnWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a98258c3deeb2b7505eea9d2c83232865">epoch</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a92d1745dae9b0394a5c4feeaf2600d2f">finishInitialPopulation</a>(Slot &amp;slot, const PopulationSchedule &amp;population)</td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html">eve::spawn::SpawnWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#adcc95334c949319ccc30b787cdaf392c">handle</a>(std::size_t index) const</td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html">eve::spawn::SpawnWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a2bb5a6feb270266b2e86959de28e519a">Impl</a>()=default</td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html">eve::spawn::SpawnWorld::Impl</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a47b066cca342d94bd4cf97e82049d1d9">Impl</a>(const SpawnWorldFacts &amp;facts)</td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html">eve::spawn::SpawnWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a0020851daab31e6a29ae547348ab7581">incarnation</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a0954585dd09318bb8f826e4d8dddcc60">isValid</a>(SpawnerHandle handle) const</td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html">eve::spawn::SpawnWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a597b2e49d5451a591f24925639bec9fa">limits</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#ae6761198e30b8ac7f0e2604d06821a5b">notifying</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a8c9b10686b64c53086173700a717b476">now</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#aae321f5dd7b113e55fbead13f2417ee9">observers</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html">eve::spawn::SpawnWorld::Impl</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a75bee4cb081a0a9284b6f31fa1ad3190">outputSequence</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#aac4ed26d5803b0386414ddd9ac248921">owner</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#ae786f277a3dc6ca85cec69ab5fe52f27">pendingEvents</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a30235e2cacdf83ed7b1e0b6c797dcbab">providers</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a1912e82ad040f97ae843d9357ed5741a">restoredRevision</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a79bcf54b22eca1b858fe89bbe4ea5ee0">restoredSaveEpoch</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#ac1f65a0238283fcc2ab766a32bebfeaa">scheduleReplacement</a>(Slot &amp;slot, const PopulationSchedule &amp;population)</td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html">eve::spawn::SpawnWorld::Impl</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a43f2c9ca1164ce3e3dec688efd5840ff">seed</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a5d302990e490707246f61bb82060065a">sequence</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#aa10608593192f5d157463bcaff60451e">slots</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a4c5b145a567df32f8c4dbc5ca66f5aa6">subjects</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#aace97fa2b9094944536d48d400273ada">tick</a></td><td class="entry"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td><td class="entry"></td></tr>
+</table></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

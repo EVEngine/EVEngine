@@ -1,0 +1,355 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::spawn_editor Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1spawn__editor.html">spawn_editor</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::spawn_editor Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve_1_1spawn__editor_1_1detail" id="r_namespaceeve_1_1spawn__editor_1_1detail"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html">detail</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn__editor_1_1FormHistory.html">FormHistory</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cheap facts used to enable form history actions; no separate history ownership.  <a href="structeve_1_1spawn__editor_1_1FormHistory.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn__editor_1_1FormMapSnapshot.html">FormMapSnapshot</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actual committed map projection at one document revision, owning the immutable document state.  <a href="structeve_1_1spawn__editor_1_1FormMapSnapshot.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn__editor_1_1FormSourceSnapshot.html">FormSourceSnapshot</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning admitted source at one document revision; contains no cached UI or runtime state.  <a href="structeve_1_1spawn__editor_1_1FormSourceSnapshot.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html">MapViewportFrame</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Axis-aligned map viewport: screen origin, map-pixel pan and positive screen-pixels/map-pixel zoom.  <a href="structeve_1_1spawn__editor_1_1MapViewportFrame.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1PreparedSpawnExport.html">PreparedSpawnExport</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning runtime JSON export snapshot, independent of later form edits and document envelopes. @ownership Owns bytes and captured source revision; no form, store, filesystem or runtime pointers are retained. @thread Prepare on the authoring owner thread; write on the filesystem owner thread with serialized target writes.  <a href="classeve_1_1spawn__editor_1_1PreparedSpawnExport.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1PreparedTiledSpawnImport.html">PreparedTiledSpawnImport</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable import proposal bound to one form incarnation and committed source revision. @ownership Owns the candidate and stable IDs; observes the form weakly, retaining no live map or resolver. @thread Authoring owner thread; no locks. Resolver callbacks must not mutate the active form or reenter prepare.  <a href="classeve_1_1spawn__editor_1_1PreparedTiledSpawnImport.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html">SpawnAssetDocument</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Own an asset-backed form and revision-safe persistence coordinator. @ownership Shares the actual store and form; store outlives its owned DocumentService. No runtime world is retained. @thread Authoring owner thread. Store callbacks may edit the form, but opening/saving must not reenter or destroy this owner. No locks are held across callbacks. Store failure never discards source or transaction history.  <a href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnDiagnosticsPanel.html">SpawnDiagnosticsPanel</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">UI owner of detached scheduler facts; never retains or calls a runtime world/provider. @ownership Owns immutable captures and a standard UI component; rendered trees contain owning text only. @thread UI owner thread. Capture on the simulation owner, then transfer its owning result here. No callbacks/locks.  <a href="classeve_1_1spawn__editor_1_1SpawnDiagnosticsPanel.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html">SpawnEditorApplication</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Own an isolated authoring world, canonical map, editable asset and mounted host. @ownership Owns a real private Table; host is destroyed before map and Table. No borrowed service/GPU pointers survive open/render. Shared content/store owners follow the asset; writer observation never retains its provider. @thread Authoring/render owner thread, outside ECS Views. Callbacks must not destroy/reenter this application.  <a href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn__editor_1_1SpawnEditorCloseState.html">SpawnEditorCloseState</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Independent actual authoring facts that must be resolved before normal close; no cached dirty state.  <a href="structeve_1_1spawn__editor_1_1SpawnEditorCloseState.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorHost.html">SpawnEditorHost</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Own mounted configuration panels and route only canvas-focused input to the actual workspace. @ownership Shares real UI Table/asset owners, observes the provider-specific atomic writer, and owns components/mounts. No Map, renderer or runtime world pointer is retained. UI world may retire mounts first; queries then reject stale handles, teardown resolves each handle anew. Host destruction closes host actions before destroying its own mounts; retained form callbacks follow <a class="el" href="classeve_1_1spawn__editor_1_1SpawnFormPanel.html" title="Mountable form component exposing its own presentation draft fact to the owning workspace....">SpawnFormPanel</a> ownership. @thread UI/authoring owner thread, outside ECS Views/deferred mutation. No locks; do not destroy/reenter the host from input/overlay callbacks. Rendering background and OS event translation remain with the application.  <a href="classeve_1_1spawn__editor_1_1SpawnEditorHost.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html">SpawnEditorWorkspace</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning configuration editor composition; independent from runtime world/save authority. @ownership Shares the actual form, owns its panel/controls/selected viewport, copies the explicit map transform. Component references expire at destruction; control callbacks retain safe state and reject a closed workspace. No Map, renderer, runtime provider or ECS pointer is retained. Host owns hit-testing, background and panel mounting. @thread UI/authoring owner thread; workspace selection/frame/input mutations reject renderer/commit callback reentry. Independent form edits invalidate gestures through existing revision checks. Do not destroy an active workspace from callbacks. Recreate after map identity or binding replacement.  <a href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Own a complete generic property-form binding and its target/authority/history lifetimes. @thread Authoring owner thread; callbacks run without locks. Do not destroy the form during a view callback. @ownership Nonmovable identity owner; all borrowed view references expire at destruction. No runtime publication.  <a href="classeve_1_1spawn__editor_1_1SpawnForm.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnFormPanel.html">SpawnFormPanel</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mountable form component exposing its own presentation draft fact to the owning workspace. @ownership The panel owns its UI draft; the form remains the sole committed source/history owner. @thread Authoring owner thread. Borrowed references expire at panel destruction; no callback or source mutation.  <a href="classeve_1_1spawn__editor_1_1SpawnFormPanel.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn__editor_1_1SpawnHostLayout.html">SpawnHostLayout</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit non-overlapping canvas and panel rectangles; no second camera state.  <a href="structeve_1_1spawn__editor_1_1SpawnHostLayout.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn__editor_1_1SpawnHostRect.html">SpawnHostRect</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fixed screen-space host rectangle; dimensions must be finite and positive.  <a href="structeve_1_1spawn__editor_1_1SpawnHostRect.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnMapViewport.html">SpawnMapViewport</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Own the existing editor session and all three World2D tools behind an explicit map viewport transform. @ownership Shares the real form, copies pixel transform/frame, and owns tools/session. No live Map, camera, runtime session, renderer, subscription or ECS pointer is retained. Recreate on map/binding replacement; source map-id changes reject new gestures. Host draws its map with the same frame and routes only its viewport input; hit testing/clipping remain host-owned. @thread Authoring/UI owner thread; mutations reject reentry, including renderer callbacks. Do not destroy the active viewport in callbacks. Read-only capture/diagnostic queries are permitted.  <a href="classeve_1_1spawn__editor_1_1SpawnMapViewport.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnRegionTool.html">SpawnRegionTool</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">World2D region tool owned by the host and registered through the existing EditorSession protocol. @ownership Holds the actual shared form; gesture source/vertices are owning detached candidates. Session borrows the tool and must unregister it before destruction. No domain entities/providers or map pointers are retained. @thread Authoring/UI owner thread; no locks, no mutation reentry during canonical commit. Do not destroy the active tool in callbacks. Host must supply World2D pointer x/y and a World2D overlay sink using the same explicit transform.  <a href="classeve_1_1spawn__editor_1_1SpawnRegionTool.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a8f92b3993963f33c3af1fec7246f60c2" id="r_a8f92b3993963f33c3af1fec7246f60c2"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn__editor.html#a8f92b3993963f33c3af1fec7246f60c2">RegionShape</a> { <a class="el" href="namespaceeve_1_1spawn__editor.html#a8f92b3993963f33c3af1fec7246f60c2a30954d90085f6eaaf5817917fc5fecb3">Circle</a>
+, <a class="el" href="namespaceeve_1_1spawn__editor.html#a8f92b3993963f33c3af1fec7246f60c2a75dd5f1160a3f02b6fae89c54361a1b3">Points</a>
+, <a class="el" href="namespaceeve_1_1spawn__editor.html#a8f92b3993963f33c3af1fec7246f60c2a4c0a11247d92f73fb84baa51e37a3263">Polygon</a>
+ }</td></tr>
+<tr class="memdesc:a8f92b3993963f33c3af1fec7246f60c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Region gesture vocabulary; no arbitrary scripts or implicit coordinate conversion.  <a href="namespaceeve_1_1spawn__editor.html#a8f92b3993963f33c3af1fec7246f60c2">More...</a><br /></td></tr>
+<tr class="separator:a8f92b3993963f33c3af1fec7246f60c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a0dac42c12e98c56a88d1282200a76138" id="r_a0dac42c12e98c56a88d1282200a76138"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1ui_1_1Component.html">ui::Component</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn__editor.html#a0dac42c12e98c56a88d1282200a76138">createSpawnAssetSavePanel</a> (std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html">SpawnAssetDocument</a> &gt; <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>)</td></tr>
+<tr class="memdesc:a0dac42c12e98c56a88d1282200a76138"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create mountable save controls for an actual asset document; source/history panels stay independently usable.  <br /></td></tr>
+<tr class="separator:a0dac42c12e98c56a88d1282200a76138"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8d7b8f87f5c0e4b917550aeab34a83a1" id="r_a8d7b8f87f5c0e4b917550aeab34a83a1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1ui_1_1Component.html">ui::Component</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn__editor.html#a8d7b8f87f5c0e4b917550aeab34a83a1">createSpawnExportPanel</a> (std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &gt; <a class="el" href="RPGSpawnEditor_8cpp.html#a2113398ef2bfe23c836b0452ffa9c6a4">form</a>, <a class="el" href="classeve_1_1filesystem_1_1AtomicTextWriteLease.html">filesystem::AtomicTextWriteLease</a> filesystem, std::string initialRelativePath)</td></tr>
+<tr class="memdesc:a8d7b8f87f5c0e4b917550aeab34a83a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create mountable relative-path, prepare and write controls for a real configuration form.  <br /></td></tr>
+<tr class="separator:a8d7b8f87f5c0e4b917550aeab34a83a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6fa395664f90512d62c1d93850d82a13" id="r_a6fa395664f90512d62c1d93850d82a13"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnFormPanel.html">SpawnFormPanel</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn__editor.html#a6fa395664f90512d62c1d93850d82a13">createSpawnFormPanel</a> (std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &gt; <a class="el" href="RPGSpawnEditor_8cpp.html#a2113398ef2bfe23c836b0452ffa9c6a4">form</a>)</td></tr>
+<tr class="memdesc:a6fa395664f90512d62c1d93850d82a13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a mountable UI component for an actual owning Spawn form.  <br /></td></tr>
+<tr class="separator:a6fa395664f90512d62c1d93850d82a13"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="a8f92b3993963f33c3af1fec7246f60c2" name="a8f92b3993963f33c3af1fec7246f60c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f92b3993963f33c3af1fec7246f60c2">&#9670;&#160;</a></span>RegionShape</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1spawn__editor.html#a8f92b3993963f33c3af1fec7246f60c2">eve::spawn_editor::RegionShape</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Region gesture vocabulary; no arbitrary scripts or implicit coordinate conversion. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a8f92b3993963f33c3af1fec7246f60c2a30954d90085f6eaaf5817917fc5fecb3" name="a8f92b3993963f33c3af1fec7246f60c2a30954d90085f6eaaf5817917fc5fecb3"></a>Circle&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a8f92b3993963f33c3af1fec7246f60c2a75dd5f1160a3f02b6fae89c54361a1b3" name="a8f92b3993963f33c3af1fec7246f60c2a75dd5f1160a3f02b6fae89c54361a1b3"></a>Points&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a8f92b3993963f33c3af1fec7246f60c2a4c0a11247d92f73fb84baa51e37a3263" name="a8f92b3993963f33c3af1fec7246f60c2a4c0a11247d92f73fb84baa51e37a3263"></a>Polygon&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="a0dac42c12e98c56a88d1282200a76138" name="a0dac42c12e98c56a88d1282200a76138"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0dac42c12e98c56a88d1282200a76138">&#9670;&#160;</a></span>createSpawnAssetSavePanel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a817e176557c9bf2fd750d6c9fabd7d18">EVENGINE_API_EDITORS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1ui_1_1Component.html">ui::Component</a> &gt; &gt; eve::spawn_editor::createSpawnAssetSavePanel </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html">SpawnAssetDocument</a> &gt;&#160;</td>
+          <td class="paramname"><em>document</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Create mountable save controls for an actual asset document; source/history panels stay independently usable. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning component or missing-document error; performs no save or mounting at creation. @ownership Component and callbacks share the actual asset. Old callbacks reject changed source/display identities; callbacks surviving component destruction cannot write the store. No runtime world is referenced. @thread UI/authoring owner thread; callbacks run without locks, reject reentry, and must not destroy an active panel. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Source changes schedule a rebuild. Host must markDirty after saving through a separate external action. Unapplied form drafts are not saved; only committed canonical source is persisted by <a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html" title="Own an asset-backed form and revision-safe persistence coordinator. @ownership Shares the actual stor...">SpawnAssetDocument</a>. @cost Small owner/subscription allocation at creation; constant status build plus owning diagnostic text per refresh. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1spawn__editor.html#a0dac42c12e98c56a88d1282200a76138">createSpawnAssetSavePanel()</a>, and <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorHost.html#aee423e5a0131739a391e864dd1d90ad1">eve::spawn_editor::SpawnEditorHost::create()</a>, and <a class="el" href="namespaceeve_1_1spawn__editor.html#a0dac42c12e98c56a88d1282200a76138">createSpawnAssetSavePanel()</a>.</p>
+
+</div>
+</div>
+<a id="a8d7b8f87f5c0e4b917550aeab34a83a1" name="a8d7b8f87f5c0e4b917550aeab34a83a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d7b8f87f5c0e4b917550aeab34a83a1">&#9670;&#160;</a></span>createSpawnExportPanel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a817e176557c9bf2fd750d6c9fabd7d18">EVENGINE_API_EDITORS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1ui_1_1Component.html">ui::Component</a> &gt; &gt; eve::spawn_editor::createSpawnExportPanel </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &gt;&#160;</td>
+          <td class="paramname"><em>form</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1filesystem_1_1AtomicTextWriteLease.html">filesystem::AtomicTextWriteLease</a>&#160;</td>
+          <td class="paramname"><em>filesystem</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>initialRelativePath</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Create mountable relative-path, prepare and write controls for a real configuration form. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning component or missing form/filesystem error; performs no I/O or source mutation at creation. @ownership Shares the actual form and copies a provider-specific weak atomic writer lease. Callback state outlives widget trees; component destruction closes actions. Provider expiry rejects writes; no fake shared ownership. @thread UI/authoring and filesystem owner thread; no locks, callbacks reject reentry and stale controls. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Changing path discards the prepared export. Source edits retain frozen bytes and visibly label the older revision; writing that revision remains explicit. Failed writes retain bytes for retry. Host mounts normally. Export never marks editor assets saved. Do not destroy an active panel from callbacks. @cost Small component/subscription allocation at creation; preparation copies source, writing performs native I/O only when the corresponding button is activated. <a class="el" href="classeve_1_1Status.html" title="Structured status and zero or more diagnostics for an operation.">Status</a> refresh is constant plus diagnostic text. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a94a45ca345396e191db02e1f0c791663">filesystem</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a2113398ef2bfe23c836b0452ffa9c6a4">form</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorHost.html#aee423e5a0131739a391e864dd1d90ad1">eve::spawn_editor::SpawnEditorHost::create()</a>.</p>
+
+</div>
+</div>
+<a id="a6fa395664f90512d62c1d93850d82a13" name="a6fa395664f90512d62c1d93850d82a13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fa395664f90512d62c1d93850d82a13">&#9670;&#160;</a></span>createSpawnFormPanel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a817e176557c9bf2fd750d6c9fabd7d18">EVENGINE_API_EDITORS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnFormPanel.html">SpawnFormPanel</a> &gt; &gt; eve::spawn_editor::createSpawnFormPanel </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &gt;&#160;</td>
+          <td class="paramname"><em>form</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Create a mountable UI component for an actual owning Spawn form. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning UI component or InvalidArgument for a missing form; does not mount or initialize rendering. @ownership Panel and generated widget callbacks share the actual form owner. Trees remain memory-safe after panel destruction; stale-generation callbacks reject rather than overwrite subsequent edits. No fake shared ownership. @thread UI/authoring owner thread; callbacks run without locks. Do not destroy the active component during build. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Uses existing UI PropertyView and canonical form transactions. Invalid writes remain visible as diagnostic text; history/retry/discard actions use the real backend. Host attaches the returned Component by normal UI APIs. @cost Small component allocation at creation; build traverses the full form and nested values once per dirty batch. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1spawn__editor.html#a6fa395664f90512d62c1d93850d82a13">createSpawnFormPanel()</a>, and <a class="el" href="SpawnFormPanel_8cpp.html#a3a0abe55639d705b1ab728390a3f1ec7">form</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#a8cb83f02cf7eba96230e897ec2ee59f4">eve::spawn_editor::SpawnEditorWorkspace::create()</a>, and <a class="el" href="namespaceeve_1_1spawn__editor.html#a6fa395664f90512d62c1d93850d82a13">createSpawnFormPanel()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rpg::ClassRegistry Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rpg.html">rpg</a></li><li class="navelem"><a class="el" href="classeve_1_1rpg_1_1ClassRegistry.html">ClassRegistry</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1rpg_1_1ClassRegistry-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rpg::ClassRegistry Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>进程级职业定义注册表。  
+ <a href="classeve_1_1rpg_1_1ClassRegistry.html#details">More...</a></p>
+
+<p><code>#include &lt;Class.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a41d5756978b439daa0e210890e45b42f" id="r_a41d5756978b439daa0e210890e45b42f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1ClassRegistry.html#a41d5756978b439daa0e210890e45b42f">registerClass</a> (const <a class="el" href="structeve_1_1rpg_1_1ClassDefinition.html">ClassDefinition</a> &amp;def)</td></tr>
+<tr class="memdesc:a41d5756978b439daa0e210890e45b42f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers class.  <br /></td></tr>
+<tr class="separator:a41d5756978b439daa0e210890e45b42f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09fba0df30e3681f4bc7bca7178383c6" id="r_a09fba0df30e3681f4bc7bca7178383c6"><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="structeve_1_1rpg_1_1ClassDefinition.html">ClassDefinition</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1ClassRegistry.html#a09fba0df30e3681f4bc7bca7178383c6">find</a> (const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:a09fba0df30e3681f4bc7bca7178383c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find a registered class definition by id.  <br /></td></tr>
+<tr class="separator:a09fba0df30e3681f4bc7bca7178383c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adb8bcaa22184fa6aafbffc61ef6cd15f" id="r_adb8bcaa22184fa6aafbffc61ef6cd15f"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1ClassRegistry.html#adb8bcaa22184fa6aafbffc61ef6cd15f">remove</a> (const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:adb8bcaa22184fa6aafbffc61ef6cd15f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a class by id (compatibility facade returning whether it was present).  <br /></td></tr>
+<tr class="separator:adb8bcaa22184fa6aafbffc61ef6cd15f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82b31e16165fb37344a66c133c3f3fff" id="r_a82b31e16165fb37344a66c133c3f3fff"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1ClassRegistry.html#a82b31e16165fb37344a66c133c3f3fff">clear</a> ()</td></tr>
+<tr class="memdesc:a82b31e16165fb37344a66c133c3f3fff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears .  <br /></td></tr>
+<tr class="separator:a82b31e16165fb37344a66c133c3f3fff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af508966dbbaff4f284a10e6f7df9417b" id="r_af508966dbbaff4f284a10e6f7df9417b"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1ClassRegistry.html#af508966dbbaff4f284a10e6f7df9417b">count</a> ()</td></tr>
+<tr class="memdesc:af508966dbbaff4f284a10e6f7df9417b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of .  <br /></td></tr>
+<tr class="separator:af508966dbbaff4f284a10e6f7df9417b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac85b784b0dce7067868feaed188deb04" id="r_ac85b784b0dce7067868feaed188deb04"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1ClassRegistry.html#ac85b784b0dce7067868feaed188deb04">loadFromJson</a> (const std::string &amp;json, std::string *<a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>=nullptr)</td></tr>
+<tr class="memdesc:ac85b784b0dce7067868feaed188deb04"><td class="mdescLeft">&#160;</td><td class="mdescRight">从 JSON 数组/对象批量注册。元素形如： { "id":"warrior","displayName":"战士", "traits":["mighty"], "learnSkills":[{"skillId":"power_strike","level":2}], "tags":["physical"] }  <br /></td></tr>
+<tr class="separator:ac85b784b0dce7067868feaed188deb04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>进程级职业定义注册表。 </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a82b31e16165fb37344a66c133c3f3fff" name="a82b31e16165fb37344a66c133c3f3fff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82b31e16165fb37344a66c133c3f3fff">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::ClassRegistry::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clears . </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1RPG.html#a7487fa10ccdcc1fdfd0db5e666914ea6">eve::rpg::RPG::clearClassDefinitions()</a>.</p>
+
+</div>
+</div>
+<a id="af508966dbbaff4f284a10e6f7df9417b" name="af508966dbbaff4f284a10e6f7df9417b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af508966dbbaff4f284a10e6f7df9417b">&#9670;&#160;</a></span>count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rpg::ClassRegistry::count </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the number of . </p>
+
+<p class="reference">References <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1RPG.html#a4cbf7778c5b782254eefdab6b4139f42">eve::rpg::RPG::getClassDefinitionCount()</a>.</p>
+
+</div>
+</div>
+<a id="a09fba0df30e3681f4bc7bca7178383c6" name="a09fba0df30e3681f4bc7bca7178383c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09fba0df30e3681f4bc7bca7178383c6">&#9670;&#160;</a></span>find()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1rpg_1_1ClassDefinition.html">ClassDefinition</a> * eve::rpg::ClassRegistry::find </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Find a registered class definition by id. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed nullable definition owned by the process-local registry. @ownership <a class="el" href="classeve_1_1rpg_1_1ClassRegistry.html" title="进程级职业定义注册表。">ClassRegistry</a> owns the definition; callers must not delete or mutate it. @lifetime Valid until <a class="el" href="classeve_1_1rpg_1_1ClassRegistry.html#adb8bcaa22184fa6aafbffc61ef6cd15f" title="Remove a class by id (compatibility facade returning whether it was present).">remove()</a>, <a class="el" href="classeve_1_1rpg_1_1ClassRegistry.html#a82b31e16165fb37344a66c133c3f3fff" title="Clears .">clear()</a>, or replacement of the same id; copy data before registry mutation. </dd></dl>
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1ClassSystem.html#ab1f2df10310463af8bc960a4e0a98618">eve::rpg::ClassSystem::checkLevelSkills()</a>, <a class="el" href="classeve_1_1rpg_1_1ClassSystem.html#a9d420b156828ddde71a0520eb93ca09f">eve::rpg::ClassSystem::getLearnCount()</a>, <a class="el" href="classeve_1_1rpg_1_1ClassSystem.html#a3590e05a91f431f60af2caf7f6abfd09">eve::rpg::ClassSystem::getLearnLevelAt()</a>, <a class="el" href="classeve_1_1rpg_1_1ClassSystem.html#a9169f3bb15c652e95fbe4a52100d745c">eve::rpg::ClassSystem::getLearnSkillIdAt()</a>, and <a class="el" href="classeve_1_1rpg_1_1ClassSystem.html#abf2bf6268328ccbaad437b78eee5a8f7">eve::rpg::ClassSystem::setClass()</a>.</p>
+
+</div>
+</div>
+<a id="ac85b784b0dce7067868feaed188deb04" name="ac85b784b0dce7067868feaed188deb04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac85b784b0dce7067868feaed188deb04">&#9670;&#160;</a></span>loadFromJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rpg::ClassRegistry::loadFromJson </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>json</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string *&#160;</td>
+          <td class="paramname"><em>error</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从 JSON 数组/对象批量注册。元素形如： { "id":"warrior","displayName":"战士", "traits":["mighty"], "learnSkills":[{"skillId":"power_strike","level":2}], "tags":["physical"] } </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1json_1_1Value.html#a4a5e8df6017be47cd59ce02413eb91d0">eve::json::Value::at()</a>, <a class="el" href="structeve_1_1rpg_1_1ClassDefinition.html#ad9c101eef62c8f52b723010b62e8ffec">eve::rpg::ClassDefinition::displayName</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="structeve_1_1rpg_1_1ClassDefinition.html#a89ddfaf466d6b0f4afb7a93f024d4f30">eve::rpg::ClassDefinition::extra</a>, <a class="el" href="classeve_1_1json_1_1Value.html#a2d38b8a1288cf4abea73258ee8cb4088">eve::json::Value::get()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1rpg_1_1ClassDefinition.html#a3aca79dddb379ac1f68f105bc0a20f6d">eve::rpg::ClassDefinition::id</a>, <a class="el" href="structeve_1_1rpg_1_1ClassDefinition.html#ab0da03cdcc718194628d72e7fca495fd">eve::rpg::ClassDefinition::learnSkills</a>, <a class="el" href="structeve_1_1rpg_1_1ClassLearnSkill.html#a1b2d7f660240d5a698003af15b162eca">eve::rpg::ClassLearnSkill::level</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="classeve_1_1json_1_1Document.html#acdc53c6204e9e091bdff29afd52e8da2">eve::json::Document::parse()</a>, <a class="el" href="classeve_1_1json_1_1Document.html#afdd3eec39a97293ceb9bd1499d46c08e">eve::json::Document::root()</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="classeve_1_1json_1_1Value.html#a3e94f9421a7d2fb33eae471930ea1022">eve::json::Value::size()</a>, <a class="el" href="structeve_1_1rpg_1_1ClassLearnSkill.html#ab4def91f84892c702293afb0aad95ae8">eve::rpg::ClassLearnSkill::skillId</a>, <a class="el" href="structeve_1_1rpg_1_1ClassDefinition.html#a743c96b849d96b35f66f74c10a396f24">eve::rpg::ClassDefinition::tags</a>, <a class="el" href="structeve_1_1rpg_1_1ClassDefinition.html#a408fa196417a078d21c7b32e837fa60f">eve::rpg::ClassDefinition::traits</a>, and <a class="el" href="classeve_1_1json_1_1Document.html#a0b9fa2a18dbb8cae05b8740958710af6">eve::json::Document::valid()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1RPG.html#a923871a24ecc4a75f5bab8f1495992b4">eve::rpg::RPG::registerClassesFromJson()</a>.</p>
+
+</div>
+</div>
+<a id="a41d5756978b439daa0e210890e45b42f" name="a41d5756978b439daa0e210890e45b42f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41d5756978b439daa0e210890e45b42f">&#9670;&#160;</a></span>registerClass()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::ClassRegistry::registerClass </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1rpg_1_1ClassDefinition.html">ClassDefinition</a> &amp;&#160;</td>
+          <td class="paramname"><em>def</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Registers class. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1rpg_1_1ClassDefinition.html#a3aca79dddb379ac1f68f105bc0a20f6d">eve::rpg::ClassDefinition::id</a>.</p>
+
+</div>
+</div>
+<a id="adb8bcaa22184fa6aafbffc61ef6cd15f" name="adb8bcaa22184fa6aafbffc61ef6cd15f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb8bcaa22184fa6aafbffc61ef6cd15f">&#9670;&#160;</a></span>remove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::ClassRegistry::remove </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Remove a class by id (compatibility facade returning whether it was present). </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/rpg/<a class="el" href="Class_8h.html">Class.h</a></li>
+<li>src/modules/rpg/<a class="el" href="Class_8cpp.html">Class.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

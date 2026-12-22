@@ -1,0 +1,537 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::vulkan::GpuTexture Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics_1_1vulkan.html">vulkan</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html">GpuTexture</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::vulkan::GpuTexture Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html" title="GpuTexture public API.">GpuTexture</a> public API.  
+ <a href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#details">More...</a></p>
+
+<p><code>#include &lt;Graphics.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a626d7e11d5915cf67b1a067b762ae08d" id="r_a626d7e11d5915cf67b1a067b762ae08d"><td class="memItemLeft" align="right" valign="top">vk::ImageView&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a626d7e11d5915cf67b1a067b762ae08d">imageView</a> () const</td></tr>
+<tr class="memdesc:a626d7e11d5915cf67b1a067b762ae08d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Image view.  <br /></td></tr>
+<tr class="separator:a626d7e11d5915cf67b1a067b762ae08d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a3a67dd208a7bd8ab617c0d9889c34c08" id="r_a3a67dd208a7bd8ab617c0d9889c34c08"><td class="memItemLeft" align="right" valign="top">vkb::TextureImage2D&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a3a67dd208a7bd8ab617c0d9889c34c08">image</a></td></tr>
+<tr class="separator:a3a67dd208a7bd8ab617c0d9889c34c08"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adba1cdc38da917cacf91e946f21a0cc8" id="r_adba1cdc38da917cacf91e946f21a0cc8"><td class="memItemLeft" align="right" valign="top">vkb::GenericImage&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#adba1cdc38da917cacf91e946f21a0cc8">arrayImage</a></td></tr>
+<tr class="separator:adba1cdc38da917cacf91e946f21a0cc8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:affe3d0e2e13eb916aab8e1be0767747a" id="r_affe3d0e2e13eb916aab8e1be0767747a"><td class="memItemLeft" align="right" valign="top">vkb::GenericImage&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#affe3d0e2e13eb916aab8e1be0767747a">cubeImage</a></td></tr>
+<tr class="separator:affe3d0e2e13eb916aab8e1be0767747a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adb5a3fe077ba6842029248ca766192d8" id="r_adb5a3fe077ba6842029248ca766192d8"><td class="memItemLeft" align="right" valign="top">vkb::CubemapRenderTarget&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#adb5a3fe077ba6842029248ca766192d8">hdrCube</a></td></tr>
+<tr class="memdesc:adb5a3fe077ba6842029248ca766192d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">HDR probe cube (attachment + storage + transfer); empty when unused.  <br /></td></tr>
+<tr class="separator:adb5a3fe077ba6842029248ca766192d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9fd90d87d7712659f52625878984ef2a" id="r_a9fd90d87d7712659f52625878984ef2a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a9fd90d87d7712659f52625878984ef2a">isCube</a> = false</td></tr>
+<tr class="separator:a9fd90d87d7712659f52625878984ef2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c68e5338193062e2e0ca63e5a94340a" id="r_a6c68e5338193062e2e0ca63e5a94340a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a6c68e5338193062e2e0ca63e5a94340a">isArray</a> = false</td></tr>
+<tr class="separator:a6c68e5338193062e2e0ca63e5a94340a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70d847be3eb52cd534c1845d1ab643f2" id="r_a70d847be3eb52cd534c1845d1ab643f2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a70d847be3eb52cd534c1845d1ab643f2">isVolume</a> = false</td></tr>
+<tr class="separator:a70d847be3eb52cd534c1845d1ab643f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa9a298429e5c1804c30a8862dee5a77a" id="r_aa9a298429e5c1804c30a8862dee5a77a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#aa9a298429e5c1804c30a8862dee5a77a">isHDR</a> = false</td></tr>
+<tr class="separator:aa9a298429e5c1804c30a8862dee5a77a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad710f59edd6106c53ba89e9847f0b037" id="r_ad710f59edd6106c53ba89e9847f0b037"><td class="memItemLeft" align="right" valign="top">vk::Sampler&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#ad710f59edd6106c53ba89e9847f0b037">sampler</a></td></tr>
+<tr class="separator:ad710f59edd6106c53ba89e9847f0b037"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a38075440dc25ad69a491b7771d5e4b0f" id="r_a38075440dc25ad69a491b7771d5e4b0f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a38075440dc25ad69a491b7771d5e4b0f">sharedSampler</a> = false</td></tr>
+<tr class="separator:a38075440dc25ad69a491b7771d5e4b0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad31973859ed02ec72f29885e9fc5d124" id="r_ad31973859ed02ec72f29885e9fc5d124"><td class="memItemLeft" align="right" valign="top">vkb::BoundSet&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#ad31973859ed02ec72f29885e9fc5d124">descriptorSet</a></td></tr>
+<tr class="separator:ad31973859ed02ec72f29885e9fc5d124"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac60c9cd306f89a836c82209bc7fc5125" id="r_ac60c9cd306f89a836c82209bc7fc5125"><td class="memItemLeft" align="right" valign="top">vk::ImageView&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#ac60c9cd306f89a836c82209bc7fc5125">viewOverride</a> {}</td></tr>
+<tr class="separator:ac60c9cd306f89a836c82209bc7fc5125"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a663975bd3bb51a06e36e16c80e790677" id="r_a663975bd3bb51a06e36e16c80e790677"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a663975bd3bb51a06e36e16c80e790677">width</a> = 0</td></tr>
+<tr class="separator:a663975bd3bb51a06e36e16c80e790677"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0830b65e14a1d84da2b92006a14568c2" id="r_a0830b65e14a1d84da2b92006a14568c2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a0830b65e14a1d84da2b92006a14568c2">height</a> = 0</td></tr>
+<tr class="separator:a0830b65e14a1d84da2b92006a14568c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a81efa1d6faba87b648192d8b6e26a2ac" id="r_a81efa1d6faba87b648192d8b6e26a2ac"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a81efa1d6faba87b648192d8b6e26a2ac">mipLevels</a> = 1</td></tr>
+<tr class="separator:a81efa1d6faba87b648192d8b6e26a2ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafde7732edb4bf8fec9bd57bb23d33ed" id="r_aafde7732edb4bf8fec9bd57bb23d33ed"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html">TextureSampler</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#aafde7732edb4bf8fec9bd57bb23d33ed">samplerState</a> {}</td></tr>
+<tr class="separator:aafde7732edb4bf8fec9bd57bb23d33ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada95798384c4568b22f2b8168e817478" id="r_ada95798384c4568b22f2b8168e817478"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#ada95798384c4568b22f2b8168e817478">contentIdentity</a> = 0</td></tr>
+<tr class="memdesc:ada95798384c4568b22f2b8168e817478"><td class="mdescLeft">&#160;</td><td class="mdescRight">Globally unique identity of the last completed owned RGBA8 upload; zero is unavailable.  <br /></td></tr>
+<tr class="separator:ada95798384c4568b22f2b8168e817478"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4496f9f5ab9298c222e4530d9d8cf251" id="r_a4496f9f5ab9298c222e4530d9d8cf251"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a4496f9f5ab9298c222e4530d9d8cf251">bindlessIndex2D</a> = <a class="el" href="namespaceeve_1_1graphics_1_1vulkan.html#aa5bc3718bb6ab9c6d84c84d38f6dbb90">kInvalidBindlessSlot</a></td></tr>
+<tr class="memdesc:a4496f9f5ab9298c222e4530d9d8cf251"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bindless texture-array slot (stage 0 GPU-driven path).  <br /></td></tr>
+<tr class="separator:a4496f9f5ab9298c222e4530d9d8cf251"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93c48edf3df25baff0206855550b2bbb" id="r_a93c48edf3df25baff0206855550b2bbb"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a93c48edf3df25baff0206855550b2bbb">bindlessIndexCube</a> = <a class="el" href="namespaceeve_1_1graphics_1_1vulkan.html#aa5bc3718bb6ab9c6d84c84d38f6dbb90">kInvalidBindlessSlot</a></td></tr>
+<tr class="separator:a93c48edf3df25baff0206855550b2bbb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html" title="GpuTexture public API.">GpuTexture</a> public API. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a626d7e11d5915cf67b1a067b762ae08d" name="a626d7e11d5915cf67b1a067b762ae08d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a626d7e11d5915cf67b1a067b762ae08d">&#9670;&#160;</a></span>imageView()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">vk::ImageView eve::graphics::vulkan::GpuTexture::imageView </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Image view. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#adba1cdc38da917cacf91e946f21a0cc8">arrayImage</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#affe3d0e2e13eb916aab8e1be0767747a">cubeImage</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#adb5a3fe077ba6842029248ca766192d8">hdrCube</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a3a67dd208a7bd8ab617c0d9889c34c08">image</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a6c68e5338193062e2e0ca63e5a94340a">isArray</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a9fd90d87d7712659f52625878984ef2a">isCube</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#aa9a298429e5c1804c30a8862dee5a77a">isHDR</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a70d847be3eb52cd534c1845d1ab643f2">isVolume</a>, and <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#ac60c9cd306f89a836c82209bc7fc5125">viewOverride</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1raytracing_1_1VulkanRayTracing.html#adbebea2cb99b6a459bab4656892cc2e7">eve::graphics::raytracing::VulkanRayTracing::applyReflections()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="adba1cdc38da917cacf91e946f21a0cc8" name="adba1cdc38da917cacf91e946f21a0cc8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adba1cdc38da917cacf91e946f21a0cc8">&#9670;&#160;</a></span>arrayImage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vkb::GenericImage eve::graphics::vulkan::GpuTexture::arrayImage</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a626d7e11d5915cf67b1a067b762ae08d">imageView()</a>.</p>
+
+</div>
+</div>
+<a id="a4496f9f5ab9298c222e4530d9d8cf251" name="a4496f9f5ab9298c222e4530d9d8cf251"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4496f9f5ab9298c222e4530d9d8cf251">&#9670;&#160;</a></span>bindlessIndex2D</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::graphics::vulkan::GpuTexture::bindlessIndex2D = <a class="el" href="namespaceeve_1_1graphics_1_1vulkan.html#aa5bc3718bb6ab9c6d84c84d38f6dbb90">kInvalidBindlessSlot</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bindless texture-array slot (stage 0 GPU-driven path). </p>
+
+</div>
+</div>
+<a id="a93c48edf3df25baff0206855550b2bbb" name="a93c48edf3df25baff0206855550b2bbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93c48edf3df25baff0206855550b2bbb">&#9670;&#160;</a></span>bindlessIndexCube</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::graphics::vulkan::GpuTexture::bindlessIndexCube = <a class="el" href="namespaceeve_1_1graphics_1_1vulkan.html#aa5bc3718bb6ab9c6d84c84d38f6dbb90">kInvalidBindlessSlot</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ada95798384c4568b22f2b8168e817478" name="ada95798384c4568b22f2b8168e817478"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada95798384c4568b22f2b8168e817478">&#9670;&#160;</a></span>contentIdentity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::graphics::vulkan::GpuTexture::contentIdentity = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Globally unique identity of the last completed owned RGBA8 upload; zero is unavailable. </p>
+
+</div>
+</div>
+<a id="affe3d0e2e13eb916aab8e1be0767747a" name="affe3d0e2e13eb916aab8e1be0767747a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affe3d0e2e13eb916aab8e1be0767747a">&#9670;&#160;</a></span>cubeImage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vkb::GenericImage eve::graphics::vulkan::GpuTexture::cubeImage</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a626d7e11d5915cf67b1a067b762ae08d">imageView()</a>.</p>
+
+</div>
+</div>
+<a id="ad31973859ed02ec72f29885e9fc5d124" name="ad31973859ed02ec72f29885e9fc5d124"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad31973859ed02ec72f29885e9fc5d124">&#9670;&#160;</a></span>descriptorSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vkb::BoundSet eve::graphics::vulkan::GpuTexture::descriptorSet</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#aea44fed35efeb70eed65f095125abf34">eve::graphics::vulkan::Graphics::drawUiTextureRects()</a>, and <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1OffscreenCanvas.html#a8155582e967798bda30b7aba79657552">eve::graphics::vulkan::OffscreenCanvas::OffscreenCanvas()</a>.</p>
+
+</div>
+</div>
+<a id="adb5a3fe077ba6842029248ca766192d8" name="adb5a3fe077ba6842029248ca766192d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb5a3fe077ba6842029248ca766192d8">&#9670;&#160;</a></span>hdrCube</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vkb::CubemapRenderTarget eve::graphics::vulkan::GpuTexture::hdrCube</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>HDR probe cube (attachment + storage + transfer); empty when unused. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a626d7e11d5915cf67b1a067b762ae08d">imageView()</a>.</p>
+
+</div>
+</div>
+<a id="a0830b65e14a1d84da2b92006a14568c2" name="a0830b65e14a1d84da2b92006a14568c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0830b65e14a1d84da2b92006a14568c2">&#9670;&#160;</a></span>height</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::vulkan::GpuTexture::height = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1OffscreenCanvas.html#a8155582e967798bda30b7aba79657552">eve::graphics::vulkan::OffscreenCanvas::OffscreenCanvas()</a>.</p>
+
+</div>
+</div>
+<a id="a3a67dd208a7bd8ab617c0d9889c34c08" name="a3a67dd208a7bd8ab617c0d9889c34c08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a67dd208a7bd8ab617c0d9889c34c08">&#9670;&#160;</a></span>image</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vkb::TextureImage2D eve::graphics::vulkan::GpuTexture::image</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a626d7e11d5915cf67b1a067b762ae08d">imageView()</a>.</p>
+
+</div>
+</div>
+<a id="a6c68e5338193062e2e0ca63e5a94340a" name="a6c68e5338193062e2e0ca63e5a94340a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c68e5338193062e2e0ca63e5a94340a">&#9670;&#160;</a></span>isArray</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::vulkan::GpuTexture::isArray = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a626d7e11d5915cf67b1a067b762ae08d">imageView()</a>.</p>
+
+</div>
+</div>
+<a id="a9fd90d87d7712659f52625878984ef2a" name="a9fd90d87d7712659f52625878984ef2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fd90d87d7712659f52625878984ef2a">&#9670;&#160;</a></span>isCube</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::vulkan::GpuTexture::isCube = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a626d7e11d5915cf67b1a067b762ae08d">imageView()</a>.</p>
+
+</div>
+</div>
+<a id="aa9a298429e5c1804c30a8862dee5a77a" name="aa9a298429e5c1804c30a8862dee5a77a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9a298429e5c1804c30a8862dee5a77a">&#9670;&#160;</a></span>isHDR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::vulkan::GpuTexture::isHDR = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a626d7e11d5915cf67b1a067b762ae08d">imageView()</a>.</p>
+
+</div>
+</div>
+<a id="a70d847be3eb52cd534c1845d1ab643f2" name="a70d847be3eb52cd534c1845d1ab643f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70d847be3eb52cd534c1845d1ab643f2">&#9670;&#160;</a></span>isVolume</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::vulkan::GpuTexture::isVolume = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a626d7e11d5915cf67b1a067b762ae08d">imageView()</a>.</p>
+
+</div>
+</div>
+<a id="a81efa1d6faba87b648192d8b6e26a2ac" name="a81efa1d6faba87b648192d8b6e26a2ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81efa1d6faba87b648192d8b6e26a2ac">&#9670;&#160;</a></span>mipLevels</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::graphics::vulkan::GpuTexture::mipLevels = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad710f59edd6106c53ba89e9847f0b037" name="ad710f59edd6106c53ba89e9847f0b037"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad710f59edd6106c53ba89e9847f0b037">&#9670;&#160;</a></span>sampler</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vk::Sampler eve::graphics::vulkan::GpuTexture::sampler</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1OffscreenCanvas.html#a8155582e967798bda30b7aba79657552">eve::graphics::vulkan::OffscreenCanvas::OffscreenCanvas()</a>, and <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1OffscreenCanvas.html#a4846dbc064ce2e63fe892375d5473a5e">eve::graphics::vulkan::OffscreenCanvas::~OffscreenCanvas()</a>.</p>
+
+</div>
+</div>
+<a id="aafde7732edb4bf8fec9bd57bb23d33ed" name="aafde7732edb4bf8fec9bd57bb23d33ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafde7732edb4bf8fec9bd57bb23d33ed">&#9670;&#160;</a></span>samplerState</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html">TextureSampler</a> eve::graphics::vulkan::GpuTexture::samplerState {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a38075440dc25ad69a491b7771d5e4b0f" name="a38075440dc25ad69a491b7771d5e4b0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38075440dc25ad69a491b7771d5e4b0f">&#9670;&#160;</a></span>sharedSampler</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::vulkan::GpuTexture::sharedSampler = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac60c9cd306f89a836c82209bc7fc5125" name="ac60c9cd306f89a836c82209bc7fc5125"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac60c9cd306f89a836c82209bc7fc5125">&#9670;&#160;</a></span>viewOverride</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vk::ImageView eve::graphics::vulkan::GpuTexture::viewOverride {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuTexture.html#a626d7e11d5915cf67b1a067b762ae08d">imageView()</a>, and <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1OffscreenCanvas.html#a8155582e967798bda30b7aba79657552">eve::graphics::vulkan::OffscreenCanvas::OffscreenCanvas()</a>.</p>
+
+</div>
+</div>
+<a id="a663975bd3bb51a06e36e16c80e790677" name="a663975bd3bb51a06e36e16c80e790677"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a663975bd3bb51a06e36e16c80e790677">&#9670;&#160;</a></span>width</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::vulkan::GpuTexture::width = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1OffscreenCanvas.html#a8155582e967798bda30b7aba79657552">eve::graphics::vulkan::OffscreenCanvas::OffscreenCanvas()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/graphics/vulkan/<a class="el" href="vulkan_2Graphics_8h.html">Graphics.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

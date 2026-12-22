@@ -1,0 +1,609 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::MeshVfxAssetInstance Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html">MeshVfxAssetInstance</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1stylize_1_1MeshVfxAssetInstance-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::MeshVfxAssetInstance Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning runtime instantiated from one immutable <a class="el" href="structeve_1_1stylize_1_1MeshVfxAsset.html" title="Versioned, backend-neutral description of a real-time mesh effect.">MeshVfxAsset</a> snapshot. @ownership Owns all layer runtimes and the optional trail; target meshes remain borrowed by renderer resolution. @thread Simulation-thread affine. Rendering must consume layers on the render thread. @reentrancy Does not invoke callbacks.  
+ <a href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#details">More...</a></p>
+
+<p><code>#include &lt;MeshVfxAsset.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a66f34f493579929feb89cf6b824847c0" id="r_a66f34f493579929feb89cf6b824847c0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#a66f34f493579929feb89cf6b824847c0">bindTarget</a> (<a class="el" href="namespaceeve_1_1stylize.html#a7afc5d1f8ebaa0bb5ce795131c76e351">MeshEffectTargetHandle</a> <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>)</td></tr>
+<tr class="memdesc:a66f34f493579929feb89cf6b824847c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind every layer to the same authoritative target handle.  <br /></td></tr>
+<tr class="separator:a66f34f493579929feb89cf6b824847c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a317244869d609d1f3d17cdd7faa978f6" id="r_a317244869d609d1f3d17cdd7faa978f6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#a317244869d609d1f3d17cdd7faa978f6">play</a> () noexcept</td></tr>
+<tr class="memdesc:a317244869d609d1f3d17cdd7faa978f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Begin every layer and clear prior trail samples.  <br /></td></tr>
+<tr class="separator:a317244869d609d1f3d17cdd7faa978f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21cbbd622d668efcc1b53aa7513421ec" id="r_a21cbbd622d668efcc1b53aa7513421ec"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#a21cbbd622d668efcc1b53aa7513421ec">stop</a> (float fadeOutSeconds=-1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>)</td></tr>
+<tr class="memdesc:a21cbbd622d668efcc1b53aa7513421ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop every layer using an optional fade override.  <br /></td></tr>
+<tr class="separator:a21cbbd622d668efcc1b53aa7513421ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52a534dafccf54c0d52ae36c51e86c3a" id="r_a52a534dafccf54c0d52ae36c51e86c3a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#a52a534dafccf54c0d52ae36c51e86c3a">update</a> (float dtSeconds)</td></tr>
+<tr class="memdesc:a52a534dafccf54c0d52ae36c51e86c3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance every layer and the optional trail with caller-supplied simulation time.  <br /></td></tr>
+<tr class="separator:a52a534dafccf54c0d52ae36c51e86c3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a92d580b538a989912c5a0662a13314a9" id="r_a92d580b538a989912c5a0662a13314a9"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#a92d580b538a989912c5a0662a13314a9">drainEvents</a> ()</td></tr>
+<tr class="memdesc:a92d580b538a989912c5a0662a13314a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move all timeline events crossed since the previous drain.  <br /></td></tr>
+<tr class="separator:a92d580b538a989912c5a0662a13314a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad2d62ab247c46ebb3daf34c0f17ab021" id="r_ad2d62ab247c46ebb3daf34c0f17ab021"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve_1_1stylize.html#acdc931d8a3a6a41d05d5b63fcf168b17">TrailAppendResult</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#ad2d62ab247c46ebb3daf34c0f17ab021">sampleTrail</a> (const <a class="el" href="classeve_1_1IAttachmentPointSource.html">eve::IAttachmentPointSource</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)</td></tr>
+<tr class="memdesc:ad2d62ab247c46ebb3daf34c0f17ab021"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample authored root/tip attachments and append one trail segment.  <br /></td></tr>
+<tr class="separator:ad2d62ab247c46ebb3daf34c0f17ab021"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b6821eb7946e7825a5ddb331cbc5ff3" id="r_a8b6821eb7946e7825a5ddb331cbc5ff3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1MeshVfxAnimationDispatch.html">MeshVfxAnimationDispatch</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#a8b6821eb7946e7825a5ddb331cbc5ff3">processAnimationEvents</a> (const <a class="el" href="classeve_1_1IAnimationEventSource.html">eve::IAnimationEventSource</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)</td></tr>
+<tr class="memdesc:a8b6821eb7946e7825a5ddb331cbc5ff3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply authored lifecycle mappings for events emitted by the latest animation update.  <br /></td></tr>
+<tr class="separator:a8b6821eb7946e7825a5ddb331cbc5ff3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afc2cc9f63a475bf69e3a08238ec3c82e" id="r_afc2cc9f63a475bf69e3a08238ec3c82e"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#afc2cc9f63a475bf69e3a08238ec3c82e">layerCount</a> () const noexcept</td></tr>
+<tr class="memdesc:afc2cc9f63a475bf69e3a08238ec3c82e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the number of independently rendered mesh layers.  <br /></td></tr>
+<tr class="separator:afc2cc9f63a475bf69e3a08238ec3c82e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a54a0a3e71cfc2bf8b28724b225bc7e6c" id="r_a54a0a3e71cfc2bf8b28724b225bc7e6c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1stylize_1_1MeshEffectInstance.html">MeshEffectInstance</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#a54a0a3e71cfc2bf8b28724b225bc7e6c">layer</a> (std::size_t <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>)</td></tr>
+<tr class="memdesc:a54a0a3e71cfc2bf8b28724b225bc7e6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return one owned layer; throws std::out_of_range for an invalid index.  <br /></td></tr>
+<tr class="separator:a54a0a3e71cfc2bf8b28724b225bc7e6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab54805640cdc348c9bc2bec40134db51" id="r_ab54805640cdc348c9bc2bec40134db51"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1stylize_1_1MeshEffectInstance.html">MeshEffectInstance</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#ab54805640cdc348c9bc2bec40134db51">layer</a> (std::size_t <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:ab54805640cdc348c9bc2bec40134db51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return one owned layer; throws std::out_of_range for an invalid index.  <br /></td></tr>
+<tr class="separator:ab54805640cdc348c9bc2bec40134db51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa792cbe2fadc24f8b7a83c2b3e3f4a01" id="r_aa792cbe2fadc24f8b7a83c2b3e3f4a01"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#aa792cbe2fadc24f8b7a83c2b3e3f4a01">hasTrail</a> () const noexcept</td></tr>
+<tr class="memdesc:aa792cbe2fadc24f8b7a83c2b3e3f4a01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this composition owns a trail emitter.  <br /></td></tr>
+<tr class="separator:aa792cbe2fadc24f8b7a83c2b3e3f4a01"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1569181978377e8e79ea91f465432cd2" id="r_a1569181978377e8e79ea91f465432cd2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#a1569181978377e8e79ea91f465432cd2">isFinished</a> () const noexcept</td></tr>
+<tr class="memdesc:a1569181978377e8e79ea91f465432cd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when every layer is Stopped or Finished.  <br /></td></tr>
+<tr class="separator:a1569181978377e8e79ea91f465432cd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e463299068f4ad22c9f14b47c0ee136" id="r_a3e463299068f4ad22c9f14b47c0ee136"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1stylize_1_1TrailEmitter.html">TrailEmitter</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#a3e463299068f4ad22c9f14b47c0ee136">trail</a> ()</td></tr>
+<tr class="memdesc:a3e463299068f4ad22c9f14b47c0ee136"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the owned trail; throws when this asset has no trail.  <br /></td></tr>
+<tr class="separator:a3e463299068f4ad22c9f14b47c0ee136"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:ac252dc4102c441c64bf4618e53d095e5" id="r_ac252dc4102c441c64bf4618e53d095e5"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html">MeshVfxAssetInstance</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#ac252dc4102c441c64bf4618e53d095e5">create</a> (const <a class="el" href="structeve_1_1stylize_1_1MeshVfxAsset.html">MeshVfxAsset</a> &amp;asset)</td></tr>
+<tr class="memdesc:ac252dc4102c441c64bf4618e53d095e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build independent runtime state for every asset layer.  <br /></td></tr>
+<tr class="separator:ac252dc4102c441c64bf4618e53d095e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acce111f2fec70bc46f64984901992a8d" id="r_acce111f2fec70bc46f64984901992a8d"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html">MeshVfxAssetInstance</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#acce111f2fec70bc46f64984901992a8d">create</a> (const <a class="el" href="structeve_1_1stylize_1_1MeshVfxAsset.html">MeshVfxAsset</a> &amp;asset, const std::map&lt; std::string, std::map&lt; std::string, float &gt; &gt; &amp;externalStyles)</td></tr>
+<tr class="memdesc:acce111f2fec70bc46f64984901992a8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create with resolved external style defaults; maps are borrowed only during construction and copied into instances.  <br /></td></tr>
+<tr class="separator:acce111f2fec70bc46f64984901992a8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning runtime instantiated from one immutable <a class="el" href="structeve_1_1stylize_1_1MeshVfxAsset.html" title="Versioned, backend-neutral description of a real-time mesh effect.">MeshVfxAsset</a> snapshot. @ownership Owns all layer runtimes and the optional trail; target meshes remain borrowed by renderer resolution. @thread Simulation-thread affine. Rendering must consume layers on the render thread. @reentrancy Does not invoke callbacks. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a66f34f493579929feb89cf6b824847c0" name="a66f34f493579929feb89cf6b824847c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66f34f493579929feb89cf6b824847c0">&#9670;&#160;</a></span>bindTarget()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::MeshVfxAssetInstance::bindTarget </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize.html#a7afc5d1f8ebaa0bb5ce795131c76e351">MeshEffectTargetHandle</a>&#160;</td>
+          <td class="paramname"><em>target</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bind every layer to the same authoritative target handle. </p>
+
+<p class="reference">References <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+</div>
+</div>
+<a id="ac252dc4102c441c64bf4618e53d095e5" name="ac252dc4102c441c64bf4618e53d095e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac252dc4102c441c64bf4618e53d095e5">&#9670;&#160;</a></span>create() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html">MeshVfxAssetInstance</a> &gt; &gt; eve::stylize::MeshVfxAssetInstance::create </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1MeshVfxAsset.html">MeshVfxAsset</a> &amp;&#160;</td>
+          <td class="paramname"><em>asset</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Build independent runtime state for every asset layer. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owned instance or a diagnostic when a style or parameter is incompatible. </dd></dl>
+
+<p class="reference">References <a class="el" href="RPGSpawnEditor_8cpp.html#aa9c65a8aa22c57435fe20bfa8fee4e8a">asset</a>, and <a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#ac252dc4102c441c64bf4618e53d095e5">create()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#ac252dc4102c441c64bf4618e53d095e5">create()</a>, <a class="el" href="classeve_1_1stylize_1_1Stylize.html#a0f96d6de6c8e5a58c6de0ba6a7331173">eve::stylize::Stylize::createMeshVfxAssetInstance()</a>, <a class="el" href="classeve_1_1asset__stylize_1_1EvpackMeshVfx.html#a8ac545848d2d562c4a42ae1df32c42be">eve::asset_stylize::EvpackMeshVfx::load()</a>, <a class="el" href="namespaceeve_1_1asset__stylize.html#a1b4b1f4e1be316609939ce47ae58eecf">eve::asset_stylize::prepareMeshVfxPackage()</a>, and <a class="el" href="classeve_1_1stylize__editing_1_1MeshVfxPreviewRuntime.html#aca57edcee044d5e00dc17ca1a3ada245">eve::stylize_editing::MeshVfxPreviewRuntime::publish()</a>.</p>
+
+</div>
+</div>
+<a id="acce111f2fec70bc46f64984901992a8d" name="acce111f2fec70bc46f64984901992a8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acce111f2fec70bc46f64984901992a8d">&#9670;&#160;</a></span>create() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html">MeshVfxAssetInstance</a> &gt; &gt; eve::stylize::MeshVfxAssetInstance::create </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1MeshVfxAsset.html">MeshVfxAsset</a> &amp;&#160;</td>
+          <td class="paramname"><em>asset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::map&lt; std::string, std::map&lt; std::string, float &gt; &gt; &amp;&#160;</td>
+          <td class="paramname"><em>externalStyles</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Create with resolved external style defaults; maps are borrowed only during construction and copied into instances. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnEditor_8cpp.html#aa9c65a8aa22c57435fe20bfa8fee4e8a">asset</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, and <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>.</p>
+
+</div>
+</div>
+<a id="a92d580b538a989912c5a0662a13314a9" name="a92d580b538a989912c5a0662a13314a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92d580b538a989912c5a0662a13314a9">&#9670;&#160;</a></span>drainEvents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; eve::stylize::MeshVfxAssetInstance::drainEvents </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Move all timeline events crossed since the previous drain. </p>
+<dl class="section return"><dt>Returns</dt><dd>Ordered event names. No user callback is invoked by <a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#a52a534dafccf54c0d52ae36c51e86c3a" title="Advance every layer and the optional trail with caller-supplied simulation time.">update()</a>. </dd></dl>
+
+<p class="reference">References <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<a id="aa792cbe2fadc24f8b7a83c2b3e3f4a01" name="aa792cbe2fadc24f8b7a83c2b3e3f4a01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa792cbe2fadc24f8b7a83c2b3e3f4a01">&#9670;&#160;</a></span>hasTrail()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::stylize::MeshVfxAssetInstance::hasTrail </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether this composition owns a trail emitter. </p>
+
+</div>
+</div>
+<a id="a1569181978377e8e79ea91f465432cd2" name="a1569181978377e8e79ea91f465432cd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1569181978377e8e79ea91f465432cd2">&#9670;&#160;</a></span>isFinished()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::stylize::MeshVfxAssetInstance::isFinished </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when every layer is Stopped or Finished. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1stylize.html#aecf6f1bf290b9e12ea00efcc3d25244ba8f3d10eb21bd36347c258679eba9e92b">eve::stylize::Finished</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, and <a class="el" href="namespaceeve_1_1stylize.html#aecf6f1bf290b9e12ea00efcc3d25244bac23e2b09ebe6bf4cb5e2a9abe85c0be2">eve::stylize::Stopped</a>.</p>
+
+</div>
+</div>
+<a id="a54a0a3e71cfc2bf8b28724b225bc7e6c" name="a54a0a3e71cfc2bf8b28724b225bc7e6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54a0a3e71cfc2bf8b28724b225bc7e6c">&#9670;&#160;</a></span>layer() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1stylize_1_1MeshEffectInstance.html">MeshEffectInstance</a> &amp; eve::stylize::MeshVfxAssetInstance::layer </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return one owned layer; throws std::out_of_range for an invalid index. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="ab54805640cdc348c9bc2bec40134db51" name="ab54805640cdc348c9bc2bec40134db51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab54805640cdc348c9bc2bec40134db51">&#9670;&#160;</a></span>layer() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1stylize_1_1MeshEffectInstance.html">MeshEffectInstance</a> &amp; eve::stylize::MeshVfxAssetInstance::layer </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return one owned layer; throws std::out_of_range for an invalid index. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="afc2cc9f63a475bf69e3a08238ec3c82e" name="afc2cc9f63a475bf69e3a08238ec3c82e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc2cc9f63a475bf69e3a08238ec3c82e">&#9670;&#160;</a></span>layerCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::stylize::MeshVfxAssetInstance::layerCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the number of independently rendered mesh layers. </p>
+
+</div>
+</div>
+<a id="a317244869d609d1f3d17cdd7faa978f6" name="a317244869d609d1f3d17cdd7faa978f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a317244869d609d1f3d17cdd7faa978f6">&#9670;&#160;</a></span>play()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::MeshVfxAssetInstance::play </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Begin every layer and clear prior trail samples. </p>
+
+<p class="reference">References <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#a8b6821eb7946e7825a5ddb331cbc5ff3">processAnimationEvents()</a>.</p>
+
+</div>
+</div>
+<a id="a8b6821eb7946e7825a5ddb331cbc5ff3" name="a8b6821eb7946e7825a5ddb331cbc5ff3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b6821eb7946e7825a5ddb331cbc5ff3">&#9670;&#160;</a></span>processAnimationEvents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1MeshVfxAnimationDispatch.html">MeshVfxAnimationDispatch</a> eve::stylize::MeshVfxAssetInstance::processAnimationEvents </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1IAnimationEventSource.html">eve::IAnimationEventSource</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply authored lifecycle mappings for events emitted by the latest animation update. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1stylize_1_1MeshVfxAnimationDispatch.html#a7182714bef124cdd59aa58d6abc8ad94">eve::stylize::MeshVfxAnimationDispatch::handled</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="structeve_1_1stylize_1_1MeshVfxAnimationTriggers.html#a3d9cd5db6861fd4e505bba64318a3b52">eve::stylize::MeshVfxAnimationTriggers::play</a>, <a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#a317244869d609d1f3d17cdd7faa978f6">play()</a>, <a class="el" href="structeve_1_1stylize_1_1MeshVfxAnimationDispatch.html#ab21a43ab0583c87aa5902dc9a914bc36">eve::stylize::MeshVfxAnimationDispatch::played</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="structeve_1_1stylize_1_1MeshVfxAnimationTriggers.html#ad99d9e7c73ea0d02a5bf44b926fd7576">eve::stylize::MeshVfxAnimationTriggers::stop</a>, <a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#a21cbbd622d668efcc1b53aa7513421ec">stop()</a>, <a class="el" href="structeve_1_1stylize_1_1MeshVfxAnimationDispatch.html#aa49c027bef64f2c114142d113ff55d99">eve::stylize::MeshVfxAnimationDispatch::stopped</a>, <a class="el" href="structeve_1_1stylize_1_1MeshVfxAnimationTriggers.html#a5d1b3863157af975af3c17f7583b4238">eve::stylize::MeshVfxAnimationTriggers::trailBreak</a>, <a class="el" href="structeve_1_1stylize_1_1MeshVfxAnimationDispatch.html#aec5ae1b83ee68fdab5827429e00f0c9e">eve::stylize::MeshVfxAnimationDispatch::trailBreaks</a>, and <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>.</p>
+
+</div>
+</div>
+<a id="ad2d62ab247c46ebb3daf34c0f17ab021" name="ad2d62ab247c46ebb3daf34c0f17ab021"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2d62ab247c46ebb3daf34c0f17ab021">&#9670;&#160;</a></span>sampleTrail()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve_1_1stylize.html#acdc931d8a3a6a41d05d5b63fcf168b17">TrailAppendResult</a> &gt; eve::stylize::MeshVfxAssetInstance::sampleTrail </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1IAttachmentPointSource.html">eve::IAttachmentPointSource</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sample authored root/tip attachments and append one trail segment. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="AnimSmr_8cpp.html#a1c9d70cc647795cd9a3a01cca5005e15">tip</a>.</p>
+
+</div>
+</div>
+<a id="a21cbbd622d668efcc1b53aa7513421ec" name="a21cbbd622d668efcc1b53aa7513421ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21cbbd622d668efcc1b53aa7513421ec">&#9670;&#160;</a></span>stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::MeshVfxAssetInstance::stop </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>fadeOutSeconds</em> = <code>-1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Stop every layer using an optional fade override. </p>
+
+<p class="reference">References <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#a8b6821eb7946e7825a5ddb331cbc5ff3">processAnimationEvents()</a>.</p>
+
+</div>
+</div>
+<a id="a3e463299068f4ad22c9f14b47c0ee136" name="a3e463299068f4ad22c9f14b47c0ee136"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e463299068f4ad22c9f14b47c0ee136">&#9670;&#160;</a></span>trail()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1stylize_1_1TrailEmitter.html">TrailEmitter</a> &amp; eve::stylize::MeshVfxAssetInstance::trail </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the owned trail; throws when this asset has no trail. </p>
+
+</div>
+</div>
+<a id="a52a534dafccf54c0d52ae36c51e86c3a" name="a52a534dafccf54c0d52ae36c51e86c3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52a534dafccf54c0d52ae36c51e86c3a">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::MeshVfxAssetInstance::update </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dtSeconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advance every layer and the optional trail with caller-supplied simulation time. </p>
+
+<p class="reference">References <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="TerrainGenerationSession_8cpp.html#a278e616fc7e696932a959a2290b83515">curve</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aa8fbd7b0eb766469d004301ccb0aad3f">eve::stylize::pixelfx::cycle()</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/stylize/<a class="el" href="MeshVfxAsset_8h.html">MeshVfxAsset.h</a></li>
+<li>src/modules/stylize/<a class="el" href="MeshVfxAsset_8cpp.html">MeshVfxAsset.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

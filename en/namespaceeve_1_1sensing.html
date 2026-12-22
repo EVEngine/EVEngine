@@ -1,0 +1,1523 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::sensing Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1sensing.html">sensing</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::sensing Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve_1_1sensing_1_1detail" id="r_namespaceeve_1_1sensing_1_1detail"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing_1_1detail.html">detail</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1Candidate.html">Candidate</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A deterministic candidate returned by a spatial query.  <a href="structeve_1_1sensing_1_1Candidate.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1CandidateCollection.html">CandidateCollection</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning broad-phase output; collection never publishes or applies result limits.  <a href="structeve_1_1sensing_1_1CandidateCollection.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1CandidateQueryResult.html">CandidateQueryResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning ranked result; does not assign a primary target.  <a href="classeve_1_1sensing_1_1CandidateQueryResult.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1EnvironmentContext.html">EnvironmentContext</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning context snapshot, resolved once at instance creation.  <a href="structeve_1_1sensing_1_1EnvironmentContext.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1EnvironmentContribution.html">EnvironmentContribution</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-item score contribution with its exact normalization population bounds.  <a href="structeve_1_1sensing_1_1EnvironmentContribution.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1EnvironmentGenerator.html">EnvironmentGenerator</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generator parameters; maxItems is a hard resource bound, never silent truncation.  <a href="structeve_1_1sensing_1_1EnvironmentGenerator.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1EnvironmentItem.html">EnvironmentItem</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A query-local identity and typed location; subjectKey names a mirrored fact, not a UUID.  <a href="structeve_1_1sensing_1_1EnvironmentItem.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1EnvironmentItemTrace.html">EnvironmentItemTrace</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bounded explanation for one option-local candidate.  <a href="structeve_1_1sensing_1_1EnvironmentItemTrace.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1EnvironmentMetricContract.html">EnvironmentMetricContract</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Intrinsic metric guarantees; false reorderable preserves an ordering barrier.  <a href="structeve_1_1sensing_1_1EnvironmentMetricContract.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1EnvironmentOption.html">EnvironmentOption</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ordered alternative: advance only when this option has no valid items.  <a href="structeve_1_1sensing_1_1EnvironmentOption.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1EnvironmentPlanData.html">EnvironmentPlanData</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1EnvironmentQueryDefinition.html">EnvironmentQueryDefinition</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Authoring value; compile validates and owns a copy. Not a persistent wire format.  <a href="structeve_1_1sensing_1_1EnvironmentQueryDefinition.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1EnvironmentQueryInstance.html">EnvironmentQueryInstance</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One-shot synchronous execution state with query-local contexts and diagnostics. @thread Execute on the simulation thread required by services. No concurrent mutation. @reentrancy Re-entering run is rejected. No callbacks are invoked while holding locks.  <a href="classeve_1_1sensing_1_1EnvironmentQueryInstance.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1EnvironmentQueryPlan.html">EnvironmentQueryPlan</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable resolved plan, safe to reuse after definitions are edited or destroyed. @ownership Shares immutable compiled data with instances; no borrowed definition storage.  <a href="classeve_1_1sensing_1_1EnvironmentQueryPlan.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1EnvironmentQueryResult.html">EnvironmentQueryResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning result; empty ranked is successful exhaustion, not a backend failure.  <a href="structeve_1_1sensing_1_1EnvironmentQueryResult.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1EnvironmentRankedItem.html">EnvironmentRankedItem</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One owning ranked candidate.  <a href="structeve_1_1sensing_1_1EnvironmentRankedItem.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1EnvironmentRequest.html">EnvironmentRequest</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-execution values. No world pointers or callbacks are retained.  <a href="structeve_1_1sensing_1_1EnvironmentRequest.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1EnvironmentServices.html">EnvironmentServices</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrowed providers for this synchronous execution only.  <a href="structeve_1_1sensing_1_1EnvironmentServices.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1EnvironmentStageTrace.html">EnvironmentStageTrace</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stage counts include deferred tests and actual backend measurement calls.  <a href="structeve_1_1sensing_1_1EnvironmentStageTrace.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html">EnvironmentTest</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One metric with independent filtering and scoring parameters.  <a href="structeve_1_1sensing_1_1EnvironmentTest.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1EnvironmentTrace.html">EnvironmentTrace</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning trace survives failed execution; untested is distinct from passed.  <a href="structeve_1_1sensing_1_1EnvironmentTrace.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1GridArea.html">GridArea</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An integer grid area constraint, kept separate from <a class="el" href="classeve_1_1sensing_1_1WorldArea.html" title="A world-space area constraint.">WorldArea</a>.  <a href="classeve_1_1sensing_1_1GridArea.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1GridPoint.html">GridPoint</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integer grid point tagged as Grid2D or Grid3D.  <a href="classeve_1_1sensing_1_1GridPoint.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1IEnvironmentMetric.html">IEnvironmentMetric</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable measurement extension; filtering, aggregation and scoring belong to the executor. @ownership Definitions and compiled plans share ownership because either may outlive the other. @thread Called synchronously on the provider's simulation thread; never retain borrowed arguments. @reentrancy No locks are held. A metric must not mutate the queried world or this instance.  <a href="classeve_1_1sensing_1_1IEnvironmentMetric.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1ILineOfSightQuery.html">ILineOfSightQuery</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consumer-owned line-of-sight capability.  <a href="classeve_1_1sensing_1_1ILineOfSightQuery.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1ISensingCandidateProvider.html">ISensingCandidateProvider</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structeve_1_1sensing_1_1Candidate.html" title="A deterministic candidate returned by a spatial query.">Candidate</a> discovery capability consumed by <a class="el" href="classeve_1_1sensing_1_1TargetingResolver.html" title="Generic constraint evaluator that composes candidate and LOS capabilities.">TargetingResolver</a>.  <a href="classeve_1_1sensing_1_1ISensingCandidateProvider.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1ITargetingTask.html">ITargetingTask</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pluggable Select/Filter/Sort task.  <a href="classeve_1_1sensing_1_1ITargetingTask.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1LineOfSightResult.html">LineOfSightResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a> of one injected line-of-sight query.  <a href="structeve_1_1sensing_1_1LineOfSightResult.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1LineOfSightRouter.html">LineOfSightRouter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Routes each line-of-sight query to the backend that claimed its coordinate space.  <a href="classeve_1_1sensing_1_1LineOfSightRouter.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1PerceptionFact.html">PerceptionFact</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Neutral perception fact projected from a ranked sensing candidate.  <a href="structeve_1_1sensing_1_1PerceptionFact.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1PreparedSensingRestore.html">PreparedSensingRestore</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fully built independent native world candidate, with no source or destination lifetime dependency.  <a href="classeve_1_1sensing_1_1PreparedSensingRestore.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1QueryBox.html">QueryBox</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inclusive axis-aligned box shape for <a class="el" href="structeve_1_1sensing_1_1QuerySpec.html" title="Configurable candidate query against SensingWorld.">QuerySpec</a> (World2D).  <a href="structeve_1_1sensing_1_1QueryBox.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1QueryCircle.html">QueryCircle</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Circle shape for <a class="el" href="structeve_1_1sensing_1_1QuerySpec.html" title="Configurable candidate query against SensingWorld.">QuerySpec</a> (World2D).  <a href="structeve_1_1sensing_1_1QueryCircle.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1QueryCone.html">QueryCone</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">2D cone/sector shape for <a class="el" href="structeve_1_1sensing_1_1QuerySpec.html" title="Configurable candidate query against SensingWorld.">QuerySpec</a> (World2D).  <a href="structeve_1_1sensing_1_1QueryCone.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1QueryOrigin.html">QueryOrigin</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">World origin used for range tests, distance sorting and LOS.  <a href="structeve_1_1sensing_1_1QueryOrigin.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1QuerySpec.html">QuerySpec</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configurable candidate query against <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html" title="Mirrored world positions and query composition; consumers decide gameplay actions from results.">SensingWorld</a>.  <a href="structeve_1_1sensing_1_1QuerySpec.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1QuerySphere.html">QuerySphere</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sphere in actual XYZ world coordinates.  <a href="structeve_1_1sensing_1_1QuerySphere.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1RankedCandidate.html">RankedCandidate</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One ranked candidate produced by <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a0218da82a1a683e2b2ebd16c90031355" title="Runs a configurable candidate query.">SensingWorld::query</a>.  <a href="structeve_1_1sensing_1_1RankedCandidate.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1ScriptSensingWorld.html">ScriptSensingWorld</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1Sensing.html">Sensing</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Script factory for independent sensing worlds.  <a href="classeve_1_1sensing_1_1Sensing.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingCandidateProvider.html">SensingCandidateProvider</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pure CPU sensing candidate provider with deterministic map-backed storage.  <a href="classeve_1_1sensing_1_1SensingCandidateProvider.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingCapture.html">SensingCapture</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable native facts and spatial policy; query outputs/debug and derived index ids are excluded. @ownership Owns strings/sets/coordinates. Source retirement cannot invalidate facts; no callbacks retained. @thread Capture on world owner thread outside provider callbacks; detached reads invoke no services.  <a href="classeve_1_1sensing_1_1SensingCapture.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1SensingQueryRequest.html">SensingQueryRequest</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning request decoded at a script or tooling boundary.  <a href="structeve_1_1sensing_1_1SensingQueryRequest.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html">SensingWorld</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mirrored world positions and query composition; consumers decide gameplay actions from results.  <a href="classeve_1_1sensing_1_1SensingWorld.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorldCandidateProvider.html">SensingWorldCandidateProvider</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1sensing_1_1ISensingCandidateProvider.html" title="Candidate discovery capability consumed by TargetingResolver.">ISensingCandidateProvider</a> adapter over a <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html" title="Mirrored world positions and query composition; consumers decide gameplay actions from results.">SensingWorld</a> fact mirror.  <a href="classeve_1_1sensing_1_1SensingWorldCandidateProvider.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1SensingWorldHandleTag.html">SensingWorldHandleTag</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle domain for module-owned sensing worlds.  <a href="structeve_1_1sensing_1_1SensingWorldHandleTag.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1Subject.html">Subject</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mirrored gameplay facts used by candidate queries.  <a href="structeve_1_1sensing_1_1Subject.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1TargetCandidate.html">TargetCandidate</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structeve_1_1sensing_1_1Candidate.html" title="A deterministic candidate returned by a spatial query.">Candidate</a> facts returned by sensing.  <a href="structeve_1_1sensing_1_1TargetCandidate.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1TargetingPipeline.html">TargetingPipeline</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">In-memory task + preset registry and synchronous executor.  <a href="classeve_1_1sensing_1_1TargetingPipeline.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1TargetingPlan.html">TargetingPlan</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable resolved legacy plan; owns tasks independently of its registry. @ownership Shared immutable task ownership permits plans to outlive registry replacement. @thread Execute on the source world's simulation thread; custom tasks must not mutate themselves.  <a href="classeve_1_1sensing_1_1TargetingPlan.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1TargetingPreset.html">TargetingPreset</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Named ordered list of targeting tasks.  <a href="structeve_1_1sensing_1_1TargetingPreset.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1TargetingQuery.html">TargetingQuery</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A query passed from a domain targeting algorithm to sensing.  <a href="structeve_1_1sensing_1_1TargetingQuery.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1TargetingResolver.html">TargetingResolver</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generic constraint evaluator that composes candidate and LOS capabilities.  <a href="classeve_1_1sensing_1_1TargetingResolver.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1TargetingSourceContext.html">TargetingSourceContext</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> source for one pipeline execution.  <a href="structeve_1_1sensing_1_1TargetingSourceContext.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1TargetingSpec.html">TargetingSpec</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A checked target-count and spatial constraint description.  <a href="structeve_1_1sensing_1_1TargetingSpec.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1sensing_1_1TargetingTaskStep.html">TargetingTaskStep</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-step parameters for a preset entry.  <a href="structeve_1_1sensing_1_1TargetingTaskStep.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1TargetSet.html">TargetSet</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning target result containing primary-independent subjects and optional geometry.  <a href="classeve_1_1sensing_1_1TargetSet.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1WorldArea.html">WorldArea</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A world-space area constraint.  <a href="classeve_1_1sensing_1_1WorldArea.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1WorldPoint.html">WorldPoint</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finite world-space point tagged as either World2D or World3D.  <a href="classeve_1_1sensing_1_1WorldPoint.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1ZoneRef.html">ZoneRef</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Strong reference to a named spatial zone.  <a href="classeve_1_1sensing_1_1ZoneRef.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:aaf8196e87014ce67b4157684132c3690" id="r_aaf8196e87014ce67b4157684132c3690"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#aaf8196e87014ce67b4157684132c3690">QueryShape</a> = std::variant&lt; std::monostate, <a class="el" href="structeve_1_1sensing_1_1QueryCircle.html">QueryCircle</a>, <a class="el" href="structeve_1_1sensing_1_1QueryBox.html">QueryBox</a>, <a class="el" href="structeve_1_1sensing_1_1QueryCone.html">QueryCone</a>, <a class="el" href="structeve_1_1sensing_1_1QuerySphere.html">QuerySphere</a> &gt;</td></tr>
+<tr class="memdesc:aaf8196e87014ce67b4157684132c3690"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional broad-phase shape; monostate means range-only around the origin.  <br /></td></tr>
+<tr class="separator:aaf8196e87014ce67b4157684132c3690"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3c44a225d596c34383dd5c422b94796d" id="r_a3c44a225d596c34383dd5c422b94796d"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a3c44a225d596c34383dd5c422b94796d">SensingWorldHandleRef</a> = <a class="el" href="structeve_1_1script_1_1RuntimeHandleRef.html">eve::script::RuntimeHandleRef</a>&lt; <a class="el" href="structeve_1_1sensing_1_1SensingWorldHandleTag.html">SensingWorldHandleTag</a> &gt;</td></tr>
+<tr class="memdesc:a3c44a225d596c34383dd5c422b94796d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generation- and module-epoch-qualified sensing-world reference.  <br /></td></tr>
+<tr class="separator:a3c44a225d596c34383dd5c422b94796d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a070c050c984b3f451a7aba3b399dad3d" id="r_a070c050c984b3f451a7aba3b399dad3d"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a070c050c984b3f451a7aba3b399dad3d">SubjectRef</a> = <a class="el" href="classeve_1_1SubjectRef.html">::eve::SubjectRef</a></td></tr>
+<tr class="memdesc:a070c050c984b3f451a7aba3b399dad3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Strong reference to a runtime subject.  <br /></td></tr>
+<tr class="separator:a070c050c984b3f451a7aba3b399dad3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ab946bebc2c46570a1c777473564d98" id="r_a1ab946bebc2c46570a1c777473564d98"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a1ab946bebc2c46570a1c777473564d98">TargetLocation</a> = std::variant&lt; <a class="el" href="classeve_1_1sensing_1_1WorldPoint.html">WorldPoint</a>, <a class="el" href="classeve_1_1sensing_1_1GridPoint.html">GridPoint</a> &gt;</td></tr>
+<tr class="memdesc:a1ab946bebc2c46570a1c777473564d98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Either a world point or a grid point, with the tag retained.  <br /></td></tr>
+<tr class="separator:a1ab946bebc2c46570a1c777473564d98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af5bec4272c1c8fd30b991e80f942af37" id="r_af5bec4272c1c8fd30b991e80f942af37"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#af5bec4272c1c8fd30b991e80f942af37">FactionRelationFn</a> = std::function&lt; <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1sensing.html#ab8dd552077f872e762f6d827d05d8589">TargetDomain</a> &gt;(std::string_view originFaction, std::string_view candidateFaction)&gt;</td></tr>
+<tr class="memdesc:af5bec4272c1c8fd30b991e80f942af37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Projects faction string pairs into TargetDomain for <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html" title="Mirrored world positions and query composition; consumers decide gameplay actions from results.">SensingWorld</a> adapters.  <br /></td></tr>
+<tr class="separator:af5bec4272c1c8fd30b991e80f942af37"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a8d25e6dbefdd45f90131cc4a7ae039ba" id="r_a8d25e6dbefdd45f90131cc4a7ae039ba"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039ba">CoordinateSpace</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039baa4d76529bd9ee0e72a21141dd19475aac">World2D</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039baa166716ea7db45e888f81b52ce91a716f">World3D</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039baaea730ecd1f61168b907030ec96d79172">Grid2D</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039baa805caf84a5a00a4ae6a736b132640878">Grid3D</a>
+ }</td></tr>
+<tr class="memdesc:a8d25e6dbefdd45f90131cc4a7ae039ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coordinate spaces are not interchangeable, even when dimensions match.  <a href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039ba">More...</a><br /></td></tr>
+<tr class="separator:a8d25e6dbefdd45f90131cc4a7ae039ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1ada2ae13d57c0815bbcb0a77cf21ad" id="r_aa1ada2ae13d57c0815bbcb0a77cf21ad"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#aa1ada2ae13d57c0815bbcb0a77cf21ad">EnvironmentCost</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1sensing.html#aa1ada2ae13d57c0815bbcb0a77cf21ada28d0edd045e05cf5af64e35ae0c4c6ef">Low</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#aa1ada2ae13d57c0815bbcb0a77cf21ada87f8a6ab85c9ced3702b4ea641ad4bb5">Medium</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#aa1ada2ae13d57c0815bbcb0a77cf21ada655d20c1ca69519ca647684edbb2db35">High</a>
+ }</td></tr>
+<tr class="memdesc:aa1ada2ae13d57c0815bbcb0a77cf21ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cost tiers used only for explicitly reorderable tests.  <a href="namespaceeve_1_1sensing.html#aa1ada2ae13d57c0815bbcb0a77cf21ad">More...</a><br /></td></tr>
+<tr class="separator:aa1ada2ae13d57c0815bbcb0a77cf21ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9eca7b1d9a37eeaa01c612fb6b6b2dda" id="r_a9eca7b1d9a37eeaa01c612fb6b6b2dda"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a9eca7b1d9a37eeaa01c612fb6b6b2dda">EnvironmentPurpose</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1sensing.html#a9eca7b1d9a37eeaa01c612fb6b6b2ddaad7778d0c64b6ba21494c97f77a66885a">Filter</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a9eca7b1d9a37eeaa01c612fb6b6b2ddaa5dd135d1bcfa7f63c3b7f25425c2a4a1">Score</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a9eca7b1d9a37eeaa01c612fb6b6b2ddaab1fea61a7a7c3d54561d4b1727c7449e">FilterAndScore</a>
+ }</td></tr>
+<tr class="memdesc:a9eca7b1d9a37eeaa01c612fb6b6b2dda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Independent hard constraint and utility purposes.  <a href="namespaceeve_1_1sensing.html#a9eca7b1d9a37eeaa01c612fb6b6b2dda">More...</a><br /></td></tr>
+<tr class="separator:a9eca7b1d9a37eeaa01c612fb6b6b2dda"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e9abd868ebfe8c7211cc3956e4ba7bd" id="r_a0e9abd868ebfe8c7211cc3956e4ba7bd"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a0e9abd868ebfe8c7211cc3956e4ba7bd">EnvironmentFilterOp</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1sensing.html#a0e9abd868ebfe8c7211cc3956e4ba7bdab1c94ca2fbc3e78fc30069c8d0f01680">All</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a0e9abd868ebfe8c7211cc3956e4ba7bdaed36a1ef76a59ee3f15180e0441188ad">Any</a>
+ }</td></tr>
+<tr class="memdesc:a0e9abd868ebfe8c7211cc3956e4ba7bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">How repeated context measurements determine acceptance.  <a href="namespaceeve_1_1sensing.html#a0e9abd868ebfe8c7211cc3956e4ba7bd">More...</a><br /></td></tr>
+<tr class="separator:a0e9abd868ebfe8c7211cc3956e4ba7bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a428524b4955fff96c90f9d824442d16e" id="r_a428524b4955fff96c90f9d824442d16e"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a428524b4955fff96c90f9d824442d16e">EnvironmentAggregate</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1sensing.html#a428524b4955fff96c90f9d824442d16eab1897515d548a960afe49ecf66a29021">Average</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a428524b4955fff96c90f9d824442d16eaa1d0ec6d56f8833a078b5a7ac4caf2d4">Minimum</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a428524b4955fff96c90f9d824442d16ea8321e79c278ec510f63675c040594892">Maximum</a>
+ }</td></tr>
+<tr class="memdesc:a428524b4955fff96c90f9d824442d16e"><td class="mdescLeft">&#160;</td><td class="mdescRight">How repeated context measurements form one raw metric.  <a href="namespaceeve_1_1sensing.html#a428524b4955fff96c90f9d824442d16e">More...</a><br /></td></tr>
+<tr class="separator:a428524b4955fff96c90f9d824442d16e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1919f6dc243a7c6709a2bfca0bbd61b" id="r_aa1919f6dc243a7c6709a2bfca0bbd61b"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#aa1919f6dc243a7c6709a2bfca0bbd61b">EnvironmentNormalization</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1sensing.html#aa1919f6dc243a7c6709a2bfca0bbd61ba37d43dc9c013afb13184a891bfdf241b">FixedRange</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#aa1919f6dc243a7c6709a2bfca0bbd61baa62f61b18934d1ae213bb0335f998872">ActivePopulation</a>
+ }</td></tr>
+<tr class="memdesc:aa1919f6dc243a7c6709a2bfca0bbd61b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit scoring reference population.  <a href="namespaceeve_1_1sensing.html#aa1919f6dc243a7c6709a2bfca0bbd61b">More...</a><br /></td></tr>
+<tr class="separator:aa1919f6dc243a7c6709a2bfca0bbd61b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a462dcfdd0bb33713675df801472c4823" id="r_a462dcfdd0bb33713675df801472c4823"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a462dcfdd0bb33713675df801472c4823">EnvironmentCurve</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1sensing.html#a462dcfdd0bb33713675df801472c4823a32a843da6ea40ab3b17a3421ccdf671b">Linear</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a462dcfdd0bb33713675df801472c4823aceb46ca115d05c51aa5a16a8867c3304">Square</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a462dcfdd0bb33713675df801472c4823ae6c1b4ee758a2636a6eaf99105103c56">SquareRoot</a>
+ }</td></tr>
+<tr class="memdesc:a462dcfdd0bb33713675df801472c4823"><td class="mdescLeft">&#160;</td><td class="mdescRight">Utility curve applied after normalization and preference direction.  <a href="namespaceeve_1_1sensing.html#a462dcfdd0bb33713675df801472c4823">More...</a><br /></td></tr>
+<tr class="separator:a462dcfdd0bb33713675df801472c4823"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a72ab2f701734ff1387b5a0fd442525b6" id="r_a72ab2f701734ff1387b5a0fd442525b6"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a72ab2f701734ff1387b5a0fd442525b6">EnvironmentPreference</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1sensing.html#a72ab2f701734ff1387b5a0fd442525b6ad030eeeb593b8cd94e564bc42e01d146">Higher</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a72ab2f701734ff1387b5a0fd442525b6ab75fcdd2d72d9e000beab48622402d93">Lower</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a72ab2f701734ff1387b5a0fd442525b6a63d5049791d9d79d86e9a108b0a999ca">Reference</a>
+ }</td></tr>
+<tr class="memdesc:a72ab2f701734ff1387b5a0fd442525b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ranking preference; reference uses distance from a target raw value.  <a href="namespaceeve_1_1sensing.html#a72ab2f701734ff1387b5a0fd442525b6">More...</a><br /></td></tr>
+<tr class="separator:a72ab2f701734ff1387b5a0fd442525b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a42953e52acc2d4fd7b658e3e96f04233" id="r_a42953e52acc2d4fd7b658e3e96f04233"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a42953e52acc2d4fd7b658e3e96f04233">EnvironmentRunMode</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1sensing.html#a42953e52acc2d4fd7b658e3e96f04233ab1c94ca2fbc3e78fc30069c8d0f01680">All</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a42953e52acc2d4fd7b658e3e96f04233a68ef004de6166492c1d668eb8efe09bd">Best</a>
+ }</td></tr>
+<tr class="memdesc:a42953e52acc2d4fd7b658e3e96f04233"><td class="mdescLeft">&#160;</td><td class="mdescRight">All retains ranked candidates; Best returns one candidate without assigning primary.  <a href="namespaceeve_1_1sensing.html#a42953e52acc2d4fd7b658e3e96f04233">More...</a><br /></td></tr>
+<tr class="separator:a42953e52acc2d4fd7b658e3e96f04233"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5d3a832a5d37a933e28679812dbb00a" id="r_ab5d3a832a5d37a933e28679812dbb00a"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#ab5d3a832a5d37a933e28679812dbb00a">EnvironmentTraceLevel</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1sensing.html#ab5d3a832a5d37a933e28679812dbb00aa6adf97f83acf6453d4a6a4b1070f3754">None</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#ab5d3a832a5d37a933e28679812dbb00aa290612199861c31d1036b185b4e69b75">Summary</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#ab5d3a832a5d37a933e28679812dbb00aa4042fcadbe61a3300451157e2c9fe651">Detailed</a>
+ }</td></tr>
+<tr class="memdesc:ab5d3a832a5d37a933e28679812dbb00a"><td class="mdescLeft">&#160;</td><td class="mdescRight">None, bounded stage counts, or bounded per-item explanations.  <a href="namespaceeve_1_1sensing.html#ab5d3a832a5d37a933e28679812dbb00a">More...</a><br /></td></tr>
+<tr class="separator:ab5d3a832a5d37a933e28679812dbb00a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd474b27dff70c84b04987bce8c80e87" id="r_afd474b27dff70c84b04987bce8c80e87"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#afd474b27dff70c84b04987bce8c80e87">EnvironmentGeneratorKind</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1sensing.html#afd474b27dff70c84b04987bce8c80e87a324118a6721dd6b8a9b9f4e327df2bf5">Input</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#afd474b27dff70c84b04987bce8c80e87ad4db177c94738b72bf9ce61e988ab1f1">Ring</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#afd474b27dff70c84b04987bce8c80e87a5174d1309f275ba6f275db3af9eb3e18">Grid</a>
+ }</td></tr>
+<tr class="memdesc:afd474b27dff70c84b04987bce8c80e87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Input facts or generated points on a world-space XY plane.  <a href="namespaceeve_1_1sensing.html#afd474b27dff70c84b04987bce8c80e87">More...</a><br /></td></tr>
+<tr class="separator:afd474b27dff70c84b04987bce8c80e87"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f85c2b147f3ef7e5b6598ec7673978d" id="r_a3f85c2b147f3ef7e5b6598ec7673978d"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a3f85c2b147f3ef7e5b6598ec7673978d">EnvironmentMetricKind</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1sensing.html#a3f85c2b147f3ef7e5b6598ec7673978da0aa6f4210bf373c95eda00232e93cd98">Distance</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a3f85c2b147f3ef7e5b6598ec7673978da34acc05b5850b2afb01e099004ff7f33">LineOfSight</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a3f85c2b147f3ef7e5b6598ec7673978da90589c47f06eb971d548591f23c285af">Custom</a>
+ }</td></tr>
+<tr class="memdesc:a3f85c2b147f3ef7e5b6598ec7673978d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Built-in measurements and the typed extension point.  <a href="namespaceeve_1_1sensing.html#a3f85c2b147f3ef7e5b6598ec7673978d">More...</a><br /></td></tr>
+<tr class="separator:a3f85c2b147f3ef7e5b6598ec7673978d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad09b53bf83c94321adb063c2181741bb" id="r_ad09b53bf83c94321adb063c2181741bb"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#ad09b53bf83c94321adb063c2181741bb">CountPolicy</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1sensing.html#ad09b53bf83c94321adb063c2181741bbaf21ae62ed5b7925b5965c3f13cd5b4d0">FailIfOutOfRange</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#ad09b53bf83c94321adb063c2181741bbaaa6edde1eb9ed76e3f6c94cdbb3945b9">TruncateToMax</a>
+ }</td></tr>
+<tr class="memdesc:ad09b53bf83c94321adb063c2181741bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">How candidate-count overflow relative to maxCount is handled.  <a href="namespaceeve_1_1sensing.html#ad09b53bf83c94321adb063c2181741bb">More...</a><br /></td></tr>
+<tr class="separator:ad09b53bf83c94321adb063c2181741bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0b0302ee5fbcd38e7636e4fb40149ffd" id="r_a0b0302ee5fbcd38e7636e4fb40149ffd"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffd">SortKey</a> : std::uint8_t { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffda6adf97f83acf6453d4a6a4b1070f3754">None</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffda3fef7b8f813c7c312e180218167b72a1">DistanceAscending</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffdaf3b97c8ed686f77b5fa45230a06de15b">DistanceDescending</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffdaf465262b20877dbc10d50f5cb4e6dd84">PathProgressDescending</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffda6098db2d97cd238c530b187d7199a932">PathProgressAscending</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffda18698021e1c6d6ca2124e84c1f0bdc3e">StrengthDescending</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffdaa29c8550edf4f76dbd0afdabd83d950d">StrengthAscending</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a0b0302ee5fbcd38e7636e4fb40149ffd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ordering applied to ranked query results.  <a href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffd">More...</a><br /></td></tr>
+<tr class="separator:a0b0302ee5fbcd38e7636e4fb40149ffd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a958276b54e51baf0e333062c0b27a700" id="r_a958276b54e51baf0e333062c0b27a700"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a958276b54e51baf0e333062c0b27a700">QueryAxes</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1sensing.html#a958276b54e51baf0e333062c0b27a700a74c53bcd3dcb2bb79993b2fec37d362a">XY</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a958276b54e51baf0e333062c0b27a700a27db3b98d01e664c17a6620b222c6469">XZ</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a958276b54e51baf0e333062c0b27a700affa4ba973372c3650fd0881abeca6512">YZ</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a958276b54e51baf0e333062c0b27a700ae65075d550f9b5bf9992fa1d71a131be">XYZ</a>
+ }</td></tr>
+<tr class="memdesc:a958276b54e51baf0e333062c0b27a700"><td class="mdescLeft">&#160;</td><td class="mdescRight">Independent distance/projection semantics; planar shapes use these two axes.  <a href="namespaceeve_1_1sensing.html#a958276b54e51baf0e333062c0b27a700">More...</a><br /></td></tr>
+<tr class="separator:a958276b54e51baf0e333062c0b27a700"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff456afa1aa87300d000b5f3110308bb" id="r_aff456afa1aa87300d000b5f3110308bb"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bb">SpatialIndexKind</a> : std::uint8_t { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bba6adf97f83acf6453d4a6a4b1070f3754">None</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bba74c53bcd3dcb2bb79993b2fec37d362a">XY</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bba27db3b98d01e664c17a6620b222c6469">XZ</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bbaffa4ba973372c3650fd0881abeca6512">YZ</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bbae65075d550f9b5bf9992fa1d71a131be">XYZ</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:aff456afa1aa87300d000b5f3110308bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broad-phase implementation; selecting an index never changes query semantics.  <a href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bb">More...</a><br /></td></tr>
+<tr class="separator:aff456afa1aa87300d000b5f3110308bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8dd552077f872e762f6d827d05d8589" id="r_ab8dd552077f872e762f6d827d05d8589"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#ab8dd552077f872e762f6d827d05d8589">TargetDomain</a> : std::uint8_t { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1sensing.html#ab8dd552077f872e762f6d827d05d8589aed36a1ef76a59ee3f15180e0441188ad">Any</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#ab8dd552077f872e762f6d827d05d8589aad6e7652b1bdfb38783486c2c3d5e806">Self</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#ab8dd552077f872e762f6d827d05d8589a0dd87782600574e2f791bcfe639d4fcc">Ally</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#ab8dd552077f872e762f6d827d05d8589a8c6d21187fb58b7a079d70030686b33e">Enemy</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1sensing.html#ab8dd552077f872e762f6d827d05d8589ae9bb5320b3890b6747c91b5a71ae5a01">Neutral</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ab8dd552077f872e762f6d827d05d8589"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable relationship class used by generic domain constraints.  <a href="namespaceeve_1_1sensing.html#ab8dd552077f872e762f6d827d05d8589">More...</a><br /></td></tr>
+<tr class="separator:ab8dd552077f872e762f6d827d05d8589"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5b76e95dbc733c8788c54c8b1a6f48f" id="r_ae5b76e95dbc733c8788c54c8b1a6f48f"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#ae5b76e95dbc733c8788c54c8b1a6f48f">LineOfSightMode</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1sensing.html#ae5b76e95dbc733c8788c54c8b1a6f48fa3c841b03acb069eccf34fa1e6898c992">NotRequired</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#ae5b76e95dbc733c8788c54c8b1a6f48fab651efdb98a5d6bd2b3935d0c3f4a5e2">Required</a>
+ }</td></tr>
+<tr class="memdesc:ae5b76e95dbc733c8788c54c8b1a6f48f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a candidate must be visible from the query origin.  <a href="namespaceeve_1_1sensing.html#ae5b76e95dbc733c8788c54c8b1a6f48f">More...</a><br /></td></tr>
+<tr class="separator:ae5b76e95dbc733c8788c54c8b1a6f48f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a47045ee3773cf5565b3787ad35feff82" id="r_a47045ee3773cf5565b3787ad35feff82"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a47045ee3773cf5565b3787ad35feff82">TargetingTaskKind</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1sensing.html#a47045ee3773cf5565b3787ad35feff82ae0626222614bdee31951d84c64e5e9ff">Select</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a47045ee3773cf5565b3787ad35feff82ad7778d0c64b6ba21494c97f77a66885a">Filter</a>
+, <a class="el" href="namespaceeve_1_1sensing.html#a47045ee3773cf5565b3787ad35feff82a6b46ae48421828d9973deec5fa9aa0c3">Sort</a>
+ }</td></tr>
+<tr class="memdesc:a47045ee3773cf5565b3787ad35feff82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Task role inside a TargetingPreset.  <a href="namespaceeve_1_1sensing.html#a47045ee3773cf5565b3787ad35feff82">More...</a><br /></td></tr>
+<tr class="separator:a47045ee3773cf5565b3787ad35feff82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a400aa7b0fa2cc62247a36cfe2da0a0ff" id="r_a400aa7b0fa2cc62247a36cfe2da0a0ff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1sensing_1_1LineOfSightRouter.html">LineOfSightRouter</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a400aa7b0fa2cc62247a36cfe2da0a0ff">ensureLineOfSightRouter</a> ()</td></tr>
+<tr class="memdesc:a400aa7b0fa2cc62247a36cfe2da0a0ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">The process-wide router, registered as the <code><a class="el" href="classeve_1_1sensing_1_1ILineOfSightQuery.html" title="Consumer-owned line-of-sight capability.">ILineOfSightQuery</a></code> capability.  <br /></td></tr>
+<tr class="separator:a400aa7b0fa2cc62247a36cfe2da0a0ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a626121392a3cd28bc920db243b4ab338" id="r_a626121392a3cd28bc920db243b4ab338"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a626121392a3cd28bc920db243b4ab338">Module_IMPL</a> (<a class="el" href="classeve_1_1sensing_1_1Sensing.html">Sensing</a>, new <a class="el" href="classeve_1_1sensing_1_1Sensing.html">Sensing</a>())</td></tr>
+<tr class="separator:a626121392a3cd28bc920db243b4ab338"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79a2368ec45e09999c63977b5cdbf974" id="r_a79a2368ec45e09999c63977b5cdbf974"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1sensing_1_1PerceptionFact.html">PerceptionFact</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a79a2368ec45e09999c63977b5cdbf974">perceptionFactsFrom</a> (const <a class="el" href="classeve_1_1sensing_1_1CandidateQueryResult.html">CandidateQueryResult</a> &amp;<a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>)</td></tr>
+<tr class="memdesc:a79a2368ec45e09999c63977b5cdbf974"><td class="mdescLeft">&#160;</td><td class="mdescRight">Projects ranked query results into adapter-neutral perception facts.  <br /></td></tr>
+<tr class="separator:a79a2368ec45e09999c63977b5cdbf974"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae81b68902132c31ffffe5b0066da7d16" id="r_ae81b68902132c31ffffe5b0066da7d16"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#ae81b68902132c31ffffe5b0066da7d16">exposeSensingQueries</a> (ssq::Table &amp;<a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, ssq::Class &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>)</td></tr>
+<tr class="memdesc:ae81b68902132c31ffffe5b0066da7d16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers spatial queries and owned environment plans at the Squirrel boundary.  <br /></td></tr>
+<tr class="separator:ae81b68902132c31ffffe5b0066da7d16"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a96575fabb7990d384dbb8b09de8761d2" id="r_a96575fabb7990d384dbb8b09de8761d2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1sensing_1_1SensingQueryRequest.html">SensingQueryRequest</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a96575fabb7990d384dbb8b09de8761d2">decodeSensingQuery</a> (std::string_view json)</td></tr>
+<tr class="memdesc:a96575fabb7990d384dbb8b09de8761d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decodes eve.sensing.query v1; rejects malformed known fields, ignores unknown fields. @cost Linear in input bytes per admission; retain typed requests for repeated C++ queries. @thread Caller thread; no callbacks or retained input storage.  <br /></td></tr>
+<tr class="separator:a96575fabb7990d384dbb8b09de8761d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab9ed30a631395736240b3c7d422ee24e" id="r_ab9ed30a631395736240b3c7d422ee24e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1sensing_1_1EnvironmentRequest.html">EnvironmentRequest</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#ab9ed30a631395736240b3c7d422ee24e">decodeEnvironmentRequest</a> (std::string_view json)</td></tr>
+<tr class="memdesc:ab9ed30a631395736240b3c7d422ee24e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decodes eve.sensing.environmentRequest v1; locations retain explicit coordinate tags. @cost Linear in contexts and items per execution; no references to input are retained. @thread Caller thread; no callbacks.  <br /></td></tr>
+<tr class="separator:ab9ed30a631395736240b3c7d422ee24e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2faf79bdff68fed4a8fb13474984924" id="r_aa2faf79bdff68fed4a8fb13474984924"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1sensing_1_1EnvironmentQueryDefinition.html">EnvironmentQueryDefinition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#aa2faf79bdff68fed4a8fb13474984924">decodeEnvironmentDefinition</a> (std::string_view json)</td></tr>
+<tr class="memdesc:aa2faf79bdff68fed4a8fb13474984924"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decodes eve.sensing.environmentDefinition v1 into an owning definition. @cost Linear in input bytes per definition revision; compile and retain the resulting plan. @thread Caller thread; custom native metrics are supplied through the typed C++ API.  <br /></td></tr>
+<tr class="separator:aa2faf79bdff68fed4a8fb13474984924"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ff716e6fdfe1b876fc0b0dc49e4b717" id="r_a1ff716e6fdfe1b876fc0b0dc49e4b717"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#ae0f3ddf34dc12c944c03445c0bc3fee6">EVENGINE_API_PLATFORM</a> void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a1ff716e6fdfe1b876fc0b0dc49e4b717">declareScriptSensingCandidateSeam</a> ()</td></tr>
+<tr class="memdesc:a1ff716e6fdfe1b876fc0b0dc49e4b717"><td class="mdescLeft">&#160;</td><td class="mdescRight">声明"`ISensingCandidateProvider` 可以由脚本提供"这条接缝。  <br /></td></tr>
+<tr class="separator:a1ff716e6fdfe1b876fc0b0dc49e4b717"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0d7e64fec453fad1eec7d046fcdbdf80" id="r_a0d7e64fec453fad1eec7d046fcdbdf80"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#ae0f3ddf34dc12c944c03445c0bc3fee6">EVENGINE_API_PLATFORM</a> void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#a0d7e64fec453fad1eec7d046fcdbdf80">withdrawScriptSensingCandidateSeam</a> ()</td></tr>
+<tr class="memdesc:a0d7e64fec453fad1eec7d046fcdbdf80"><td class="mdescLeft">&#160;</td><td class="mdescRight">撤回接缝与仍然在位的脚本适配器（由 <code><a class="el" href="classeve_1_1sensing_1_1Sensing.html" title="Script factory for independent sensing worlds.">Sensing</a></code> 模块析构时调用）。  <br /></td></tr>
+<tr class="separator:a0d7e64fec453fad1eec7d046fcdbdf80"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3b1e6987ad6dbf4ca2764ca2d871884" id="r_ab3b1e6987ad6dbf4ca2764ca2d871884"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#ab3b1e6987ad6dbf4ca2764ca2d871884">coordinateSpaceName</a> (<a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039ba">CoordinateSpace</a> <a class="el" href="AnimPose_8cpp.html#ad79b24850c2567c9ce2f14f608fb5669">space</a>) noexcept</td></tr>
+<tr class="memdesc:ab3b1e6987ad6dbf4ca2764ca2d871884"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the stable protocol name for a coordinate space.  <br /></td></tr>
+<tr class="separator:ab3b1e6987ad6dbf4ca2764ca2d871884"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab875a33549887a61cb49d3138d911211" id="r_ab875a33549887a61cb49d3138d911211"><td class="memItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1sensing.html#ab875a33549887a61cb49d3138d911211">operator&lt;&lt;</a> (std::ostream &amp;stream, <a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039ba">CoordinateSpace</a> <a class="el" href="AnimPose_8cpp.html#ad79b24850c2567c9ce2f14f608fb5669">space</a>)</td></tr>
+<tr class="memdesc:ab875a33549887a61cb49d3138d911211"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the stable coordinate-space protocol name.  <br /></td></tr>
+<tr class="separator:ab875a33549887a61cb49d3138d911211"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="af5bec4272c1c8fd30b991e80f942af37" name="af5bec4272c1c8fd30b991e80f942af37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5bec4272c1c8fd30b991e80f942af37">&#9670;&#160;</a></span>FactionRelationFn</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1sensing.html#af5bec4272c1c8fd30b991e80f942af37">eve::sensing::FactionRelationFn</a> = typedef std::function&lt;<a class="el" href="classeve_1_1Result.html">Result</a>&lt;<a class="el" href="namespaceeve_1_1sensing.html#ab8dd552077f872e762f6d827d05d8589">TargetDomain</a>&gt;(std::string_view originFaction, std::string_view candidateFaction)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Projects faction string pairs into TargetDomain for <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html" title="Mirrored world positions and query composition; consumers decide gameplay actions from results.">SensingWorld</a> adapters. </p>
+<p>Missing relations must not be invented by sensing: callers that request domain != Any without a relation receive Unsupported. </p>
+
+</div>
+</div>
+<a id="aaf8196e87014ce67b4157684132c3690" name="aaf8196e87014ce67b4157684132c3690"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf8196e87014ce67b4157684132c3690">&#9670;&#160;</a></span>QueryShape</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1sensing.html#aaf8196e87014ce67b4157684132c3690">eve::sensing::QueryShape</a> = typedef std::variant&lt;std::monostate, <a class="el" href="structeve_1_1sensing_1_1QueryCircle.html">QueryCircle</a>, <a class="el" href="structeve_1_1sensing_1_1QueryBox.html">QueryBox</a>, <a class="el" href="structeve_1_1sensing_1_1QueryCone.html">QueryCone</a>, <a class="el" href="structeve_1_1sensing_1_1QuerySphere.html">QuerySphere</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Optional broad-phase shape; monostate means range-only around the origin. </p>
+
+</div>
+</div>
+<a id="a3c44a225d596c34383dd5c422b94796d" name="a3c44a225d596c34383dd5c422b94796d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c44a225d596c34383dd5c422b94796d">&#9670;&#160;</a></span>SensingWorldHandleRef</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1sensing.html#a3c44a225d596c34383dd5c422b94796d">eve::sensing::SensingWorldHandleRef</a> = typedef <a class="el" href="structeve_1_1script_1_1RuntimeHandleRef.html">eve::script::RuntimeHandleRef</a>&lt;<a class="el" href="structeve_1_1sensing_1_1SensingWorldHandleTag.html">SensingWorldHandleTag</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Generation- and module-epoch-qualified sensing-world reference. </p>
+
+</div>
+</div>
+<a id="a070c050c984b3f451a7aba3b399dad3d" name="a070c050c984b3f451a7aba3b399dad3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a070c050c984b3f451a7aba3b399dad3d">&#9670;&#160;</a></span>SubjectRef</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1sensing.html#a070c050c984b3f451a7aba3b399dad3d">eve::sensing::SubjectRef</a> = typedef <a class="el" href="classeve_1_1SubjectRef.html">::eve::SubjectRef</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Strong reference to a runtime subject. </p>
+<p>This is a persistent identity, not an ECS entity handle. The nil value is rejected by all targeting operations. There is no implicit conversion to or from PersistentId, which prevents an AssetId/SubjectRef mix at call sites.</p>
+<p>Compatibility spelling for the common subject reference. </p>
+
+</div>
+</div>
+<a id="a1ab946bebc2c46570a1c777473564d98" name="a1ab946bebc2c46570a1c777473564d98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ab946bebc2c46570a1c777473564d98">&#9670;&#160;</a></span>TargetLocation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1sensing.html#a1ab946bebc2c46570a1c777473564d98">eve::sensing::TargetLocation</a> = typedef std::variant&lt;<a class="el" href="classeve_1_1sensing_1_1WorldPoint.html">WorldPoint</a>, <a class="el" href="classeve_1_1sensing_1_1GridPoint.html">GridPoint</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Either a world point or a grid point, with the tag retained. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="a8d25e6dbefdd45f90131cc4a7ae039ba" name="a8d25e6dbefdd45f90131cc4a7ae039ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d25e6dbefdd45f90131cc4a7ae039ba">&#9670;&#160;</a></span>CoordinateSpace</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039ba">eve::sensing::CoordinateSpace</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Coordinate spaces are not interchangeable, even when dimensions match. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a8d25e6dbefdd45f90131cc4a7ae039baa4d76529bd9ee0e72a21141dd19475aac" name="a8d25e6dbefdd45f90131cc4a7ae039baa4d76529bd9ee0e72a21141dd19475aac"></a>World2D&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a8d25e6dbefdd45f90131cc4a7ae039baa166716ea7db45e888f81b52ce91a716f" name="a8d25e6dbefdd45f90131cc4a7ae039baa166716ea7db45e888f81b52ce91a716f"></a>World3D&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a8d25e6dbefdd45f90131cc4a7ae039baaea730ecd1f61168b907030ec96d79172" name="a8d25e6dbefdd45f90131cc4a7ae039baaea730ecd1f61168b907030ec96d79172"></a>Grid2D&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a8d25e6dbefdd45f90131cc4a7ae039baa805caf84a5a00a4ae6a736b132640878" name="a8d25e6dbefdd45f90131cc4a7ae039baa805caf84a5a00a4ae6a736b132640878"></a>Grid3D&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="ad09b53bf83c94321adb063c2181741bb" name="ad09b53bf83c94321adb063c2181741bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad09b53bf83c94321adb063c2181741bb">&#9670;&#160;</a></span>CountPolicy</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#ad09b53bf83c94321adb063c2181741bb">eve::sensing::CountPolicy</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How candidate-count overflow relative to maxCount is handled. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ad09b53bf83c94321adb063c2181741bbaf21ae62ed5b7925b5965c3f13cd5b4d0" name="ad09b53bf83c94321adb063c2181741bbaf21ae62ed5b7925b5965c3f13cd5b4d0"></a>FailIfOutOfRange&#160;</td><td class="fielddoc"><p>Fail the query when the filtered set is outside [minCount, maxCount]. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ad09b53bf83c94321adb063c2181741bbaaa6edde1eb9ed76e3f6c94cdbb3945b9" name="ad09b53bf83c94321adb063c2181741bbaaa6edde1eb9ed76e3f6c94cdbb3945b9"></a>TruncateToMax&#160;</td><td class="fielddoc"><p>Keep the best maxCount candidates after sorting (legacy circle/box limit). </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="a428524b4955fff96c90f9d824442d16e" name="a428524b4955fff96c90f9d824442d16e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a428524b4955fff96c90f9d824442d16e">&#9670;&#160;</a></span>EnvironmentAggregate</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#a428524b4955fff96c90f9d824442d16e">eve::sensing::EnvironmentAggregate</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How repeated context measurements form one raw metric. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a428524b4955fff96c90f9d824442d16eab1897515d548a960afe49ecf66a29021" name="a428524b4955fff96c90f9d824442d16eab1897515d548a960afe49ecf66a29021"></a>Average&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a428524b4955fff96c90f9d824442d16eaa1d0ec6d56f8833a078b5a7ac4caf2d4" name="a428524b4955fff96c90f9d824442d16eaa1d0ec6d56f8833a078b5a7ac4caf2d4"></a>Minimum&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a428524b4955fff96c90f9d824442d16ea8321e79c278ec510f63675c040594892" name="a428524b4955fff96c90f9d824442d16ea8321e79c278ec510f63675c040594892"></a>Maximum&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="aa1ada2ae13d57c0815bbcb0a77cf21ad" name="aa1ada2ae13d57c0815bbcb0a77cf21ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1ada2ae13d57c0815bbcb0a77cf21ad">&#9670;&#160;</a></span>EnvironmentCost</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#aa1ada2ae13d57c0815bbcb0a77cf21ad">eve::sensing::EnvironmentCost</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cost tiers used only for explicitly reorderable tests. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aa1ada2ae13d57c0815bbcb0a77cf21ada28d0edd045e05cf5af64e35ae0c4c6ef" name="aa1ada2ae13d57c0815bbcb0a77cf21ada28d0edd045e05cf5af64e35ae0c4c6ef"></a>Low&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aa1ada2ae13d57c0815bbcb0a77cf21ada87f8a6ab85c9ced3702b4ea641ad4bb5" name="aa1ada2ae13d57c0815bbcb0a77cf21ada87f8a6ab85c9ced3702b4ea641ad4bb5"></a>Medium&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aa1ada2ae13d57c0815bbcb0a77cf21ada655d20c1ca69519ca647684edbb2db35" name="aa1ada2ae13d57c0815bbcb0a77cf21ada655d20c1ca69519ca647684edbb2db35"></a>High&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a462dcfdd0bb33713675df801472c4823" name="a462dcfdd0bb33713675df801472c4823"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a462dcfdd0bb33713675df801472c4823">&#9670;&#160;</a></span>EnvironmentCurve</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#a462dcfdd0bb33713675df801472c4823">eve::sensing::EnvironmentCurve</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Utility curve applied after normalization and preference direction. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a462dcfdd0bb33713675df801472c4823a32a843da6ea40ab3b17a3421ccdf671b" name="a462dcfdd0bb33713675df801472c4823a32a843da6ea40ab3b17a3421ccdf671b"></a>Linear&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a462dcfdd0bb33713675df801472c4823aceb46ca115d05c51aa5a16a8867c3304" name="a462dcfdd0bb33713675df801472c4823aceb46ca115d05c51aa5a16a8867c3304"></a>Square&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a462dcfdd0bb33713675df801472c4823ae6c1b4ee758a2636a6eaf99105103c56" name="a462dcfdd0bb33713675df801472c4823ae6c1b4ee758a2636a6eaf99105103c56"></a>SquareRoot&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a0e9abd868ebfe8c7211cc3956e4ba7bd" name="a0e9abd868ebfe8c7211cc3956e4ba7bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e9abd868ebfe8c7211cc3956e4ba7bd">&#9670;&#160;</a></span>EnvironmentFilterOp</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#a0e9abd868ebfe8c7211cc3956e4ba7bd">eve::sensing::EnvironmentFilterOp</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How repeated context measurements determine acceptance. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a0e9abd868ebfe8c7211cc3956e4ba7bdab1c94ca2fbc3e78fc30069c8d0f01680" name="a0e9abd868ebfe8c7211cc3956e4ba7bdab1c94ca2fbc3e78fc30069c8d0f01680"></a>All&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0e9abd868ebfe8c7211cc3956e4ba7bdaed36a1ef76a59ee3f15180e0441188ad" name="a0e9abd868ebfe8c7211cc3956e4ba7bdaed36a1ef76a59ee3f15180e0441188ad"></a>Any&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="afd474b27dff70c84b04987bce8c80e87" name="afd474b27dff70c84b04987bce8c80e87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd474b27dff70c84b04987bce8c80e87">&#9670;&#160;</a></span>EnvironmentGeneratorKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#afd474b27dff70c84b04987bce8c80e87">eve::sensing::EnvironmentGeneratorKind</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Input facts or generated points on a world-space XY plane. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="afd474b27dff70c84b04987bce8c80e87a324118a6721dd6b8a9b9f4e327df2bf5" name="afd474b27dff70c84b04987bce8c80e87a324118a6721dd6b8a9b9f4e327df2bf5"></a>Input&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="afd474b27dff70c84b04987bce8c80e87ad4db177c94738b72bf9ce61e988ab1f1" name="afd474b27dff70c84b04987bce8c80e87ad4db177c94738b72bf9ce61e988ab1f1"></a>Ring&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="afd474b27dff70c84b04987bce8c80e87a5174d1309f275ba6f275db3af9eb3e18" name="afd474b27dff70c84b04987bce8c80e87a5174d1309f275ba6f275db3af9eb3e18"></a>Grid&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a3f85c2b147f3ef7e5b6598ec7673978d" name="a3f85c2b147f3ef7e5b6598ec7673978d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f85c2b147f3ef7e5b6598ec7673978d">&#9670;&#160;</a></span>EnvironmentMetricKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#a3f85c2b147f3ef7e5b6598ec7673978d">eve::sensing::EnvironmentMetricKind</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Built-in measurements and the typed extension point. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a3f85c2b147f3ef7e5b6598ec7673978da0aa6f4210bf373c95eda00232e93cd98" name="a3f85c2b147f3ef7e5b6598ec7673978da0aa6f4210bf373c95eda00232e93cd98"></a>Distance&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3f85c2b147f3ef7e5b6598ec7673978da34acc05b5850b2afb01e099004ff7f33" name="a3f85c2b147f3ef7e5b6598ec7673978da34acc05b5850b2afb01e099004ff7f33"></a>LineOfSight&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3f85c2b147f3ef7e5b6598ec7673978da90589c47f06eb971d548591f23c285af" name="a3f85c2b147f3ef7e5b6598ec7673978da90589c47f06eb971d548591f23c285af"></a>Custom&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="aa1919f6dc243a7c6709a2bfca0bbd61b" name="aa1919f6dc243a7c6709a2bfca0bbd61b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1919f6dc243a7c6709a2bfca0bbd61b">&#9670;&#160;</a></span>EnvironmentNormalization</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#aa1919f6dc243a7c6709a2bfca0bbd61b">eve::sensing::EnvironmentNormalization</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Explicit scoring reference population. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aa1919f6dc243a7c6709a2bfca0bbd61ba37d43dc9c013afb13184a891bfdf241b" name="aa1919f6dc243a7c6709a2bfca0bbd61ba37d43dc9c013afb13184a891bfdf241b"></a>FixedRange&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aa1919f6dc243a7c6709a2bfca0bbd61baa62f61b18934d1ae213bb0335f998872" name="aa1919f6dc243a7c6709a2bfca0bbd61baa62f61b18934d1ae213bb0335f998872"></a>ActivePopulation&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a72ab2f701734ff1387b5a0fd442525b6" name="a72ab2f701734ff1387b5a0fd442525b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72ab2f701734ff1387b5a0fd442525b6">&#9670;&#160;</a></span>EnvironmentPreference</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#a72ab2f701734ff1387b5a0fd442525b6">eve::sensing::EnvironmentPreference</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Ranking preference; reference uses distance from a target raw value. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a72ab2f701734ff1387b5a0fd442525b6ad030eeeb593b8cd94e564bc42e01d146" name="a72ab2f701734ff1387b5a0fd442525b6ad030eeeb593b8cd94e564bc42e01d146"></a>Higher&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a72ab2f701734ff1387b5a0fd442525b6ab75fcdd2d72d9e000beab48622402d93" name="a72ab2f701734ff1387b5a0fd442525b6ab75fcdd2d72d9e000beab48622402d93"></a>Lower&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a72ab2f701734ff1387b5a0fd442525b6a63d5049791d9d79d86e9a108b0a999ca" name="a72ab2f701734ff1387b5a0fd442525b6a63d5049791d9d79d86e9a108b0a999ca"></a>Reference&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a9eca7b1d9a37eeaa01c612fb6b6b2dda" name="a9eca7b1d9a37eeaa01c612fb6b6b2dda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9eca7b1d9a37eeaa01c612fb6b6b2dda">&#9670;&#160;</a></span>EnvironmentPurpose</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#a9eca7b1d9a37eeaa01c612fb6b6b2dda">eve::sensing::EnvironmentPurpose</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Independent hard constraint and utility purposes. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a9eca7b1d9a37eeaa01c612fb6b6b2ddaad7778d0c64b6ba21494c97f77a66885a" name="a9eca7b1d9a37eeaa01c612fb6b6b2ddaad7778d0c64b6ba21494c97f77a66885a"></a>Filter&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a9eca7b1d9a37eeaa01c612fb6b6b2ddaa5dd135d1bcfa7f63c3b7f25425c2a4a1" name="a9eca7b1d9a37eeaa01c612fb6b6b2ddaa5dd135d1bcfa7f63c3b7f25425c2a4a1"></a>Score&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a9eca7b1d9a37eeaa01c612fb6b6b2ddaab1fea61a7a7c3d54561d4b1727c7449e" name="a9eca7b1d9a37eeaa01c612fb6b6b2ddaab1fea61a7a7c3d54561d4b1727c7449e"></a>FilterAndScore&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a42953e52acc2d4fd7b658e3e96f04233" name="a42953e52acc2d4fd7b658e3e96f04233"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42953e52acc2d4fd7b658e3e96f04233">&#9670;&#160;</a></span>EnvironmentRunMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#a42953e52acc2d4fd7b658e3e96f04233">eve::sensing::EnvironmentRunMode</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>All retains ranked candidates; Best returns one candidate without assigning primary. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a42953e52acc2d4fd7b658e3e96f04233ab1c94ca2fbc3e78fc30069c8d0f01680" name="a42953e52acc2d4fd7b658e3e96f04233ab1c94ca2fbc3e78fc30069c8d0f01680"></a>All&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a42953e52acc2d4fd7b658e3e96f04233a68ef004de6166492c1d668eb8efe09bd" name="a42953e52acc2d4fd7b658e3e96f04233a68ef004de6166492c1d668eb8efe09bd"></a>Best&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="ab5d3a832a5d37a933e28679812dbb00a" name="ab5d3a832a5d37a933e28679812dbb00a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5d3a832a5d37a933e28679812dbb00a">&#9670;&#160;</a></span>EnvironmentTraceLevel</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#ab5d3a832a5d37a933e28679812dbb00a">eve::sensing::EnvironmentTraceLevel</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>None, bounded stage counts, or bounded per-item explanations. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ab5d3a832a5d37a933e28679812dbb00aa6adf97f83acf6453d4a6a4b1070f3754" name="ab5d3a832a5d37a933e28679812dbb00aa6adf97f83acf6453d4a6a4b1070f3754"></a>None&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ab5d3a832a5d37a933e28679812dbb00aa290612199861c31d1036b185b4e69b75" name="ab5d3a832a5d37a933e28679812dbb00aa290612199861c31d1036b185b4e69b75"></a>Summary&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ab5d3a832a5d37a933e28679812dbb00aa4042fcadbe61a3300451157e2c9fe651" name="ab5d3a832a5d37a933e28679812dbb00aa4042fcadbe61a3300451157e2c9fe651"></a>Detailed&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="ae5b76e95dbc733c8788c54c8b1a6f48f" name="ae5b76e95dbc733c8788c54c8b1a6f48f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5b76e95dbc733c8788c54c8b1a6f48f">&#9670;&#160;</a></span>LineOfSightMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#ae5b76e95dbc733c8788c54c8b1a6f48f">eve::sensing::LineOfSightMode</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether a candidate must be visible from the query origin. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ae5b76e95dbc733c8788c54c8b1a6f48fa3c841b03acb069eccf34fa1e6898c992" name="ae5b76e95dbc733c8788c54c8b1a6f48fa3c841b03acb069eccf34fa1e6898c992"></a>NotRequired&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ae5b76e95dbc733c8788c54c8b1a6f48fab651efdb98a5d6bd2b3935d0c3f4a5e2" name="ae5b76e95dbc733c8788c54c8b1a6f48fab651efdb98a5d6bd2b3935d0c3f4a5e2"></a>Required&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a958276b54e51baf0e333062c0b27a700" name="a958276b54e51baf0e333062c0b27a700"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a958276b54e51baf0e333062c0b27a700">&#9670;&#160;</a></span>QueryAxes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#a958276b54e51baf0e333062c0b27a700">eve::sensing::QueryAxes</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Independent distance/projection semantics; planar shapes use these two axes. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a958276b54e51baf0e333062c0b27a700a74c53bcd3dcb2bb79993b2fec37d362a" name="a958276b54e51baf0e333062c0b27a700a74c53bcd3dcb2bb79993b2fec37d362a"></a>XY&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a958276b54e51baf0e333062c0b27a700a27db3b98d01e664c17a6620b222c6469" name="a958276b54e51baf0e333062c0b27a700a27db3b98d01e664c17a6620b222c6469"></a>XZ&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a958276b54e51baf0e333062c0b27a700affa4ba973372c3650fd0881abeca6512" name="a958276b54e51baf0e333062c0b27a700affa4ba973372c3650fd0881abeca6512"></a>YZ&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a958276b54e51baf0e333062c0b27a700ae65075d550f9b5bf9992fa1d71a131be" name="a958276b54e51baf0e333062c0b27a700ae65075d550f9b5bf9992fa1d71a131be"></a>XYZ&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a0b0302ee5fbcd38e7636e4fb40149ffd" name="a0b0302ee5fbcd38e7636e4fb40149ffd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b0302ee5fbcd38e7636e4fb40149ffd">&#9670;&#160;</a></span>SortKey</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffd">eve::sensing::SortKey</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Ordering applied to ranked query results. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a0b0302ee5fbcd38e7636e4fb40149ffda6adf97f83acf6453d4a6a4b1070f3754" name="a0b0302ee5fbcd38e7636e4fb40149ffda6adf97f83acf6453d4a6a4b1070f3754"></a>None&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0b0302ee5fbcd38e7636e4fb40149ffda3fef7b8f813c7c312e180218167b72a1" name="a0b0302ee5fbcd38e7636e4fb40149ffda3fef7b8f813c7c312e180218167b72a1"></a>DistanceAscending&#160;</td><td class="fielddoc"><p>Closest to origin (score = -distance). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a0b0302ee5fbcd38e7636e4fb40149ffdaf3b97c8ed686f77b5fa45230a06de15b" name="a0b0302ee5fbcd38e7636e4fb40149ffdaf3b97c8ed686f77b5fa45230a06de15b"></a>DistanceDescending&#160;</td><td class="fielddoc"><p>Furthest from origin. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a0b0302ee5fbcd38e7636e4fb40149ffdaf465262b20877dbc10d50f5cb4e6dd84" name="a0b0302ee5fbcd38e7636e4fb40149ffdaf465262b20877dbc10d50f5cb4e6dd84"></a>PathProgressDescending&#160;</td><td class="fielddoc"><p>First / closest to exit (score = pathProgress). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a0b0302ee5fbcd38e7636e4fb40149ffda6098db2d97cd238c530b187d7199a932" name="a0b0302ee5fbcd38e7636e4fb40149ffda6098db2d97cd238c530b187d7199a932"></a>PathProgressAscending&#160;</td><td class="fielddoc"><p>Last / least path progress. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a0b0302ee5fbcd38e7636e4fb40149ffda18698021e1c6d6ca2124e84c1f0bdc3e" name="a0b0302ee5fbcd38e7636e4fb40149ffda18698021e1c6d6ca2124e84c1f0bdc3e"></a>StrengthDescending&#160;</td><td class="fielddoc"><p>Strongest. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a0b0302ee5fbcd38e7636e4fb40149ffdaa29c8550edf4f76dbd0afdabd83d950d" name="a0b0302ee5fbcd38e7636e4fb40149ffdaa29c8550edf4f76dbd0afdabd83d950d"></a>StrengthAscending&#160;</td><td class="fielddoc"><p>Weakest. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="aff456afa1aa87300d000b5f3110308bb" name="aff456afa1aa87300d000b5f3110308bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff456afa1aa87300d000b5f3110308bb">&#9670;&#160;</a></span>SpatialIndexKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bb">eve::sensing::SpatialIndexKind</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Broad-phase implementation; selecting an index never changes query semantics. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aff456afa1aa87300d000b5f3110308bba6adf97f83acf6453d4a6a4b1070f3754" name="aff456afa1aa87300d000b5f3110308bba6adf97f83acf6453d4a6a4b1070f3754"></a>None&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aff456afa1aa87300d000b5f3110308bba74c53bcd3dcb2bb79993b2fec37d362a" name="aff456afa1aa87300d000b5f3110308bba74c53bcd3dcb2bb79993b2fec37d362a"></a>XY&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aff456afa1aa87300d000b5f3110308bba27db3b98d01e664c17a6620b222c6469" name="aff456afa1aa87300d000b5f3110308bba27db3b98d01e664c17a6620b222c6469"></a>XZ&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aff456afa1aa87300d000b5f3110308bbaffa4ba973372c3650fd0881abeca6512" name="aff456afa1aa87300d000b5f3110308bbaffa4ba973372c3650fd0881abeca6512"></a>YZ&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aff456afa1aa87300d000b5f3110308bbae65075d550f9b5bf9992fa1d71a131be" name="aff456afa1aa87300d000b5f3110308bbae65075d550f9b5bf9992fa1d71a131be"></a>XYZ&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="ab8dd552077f872e762f6d827d05d8589" name="ab8dd552077f872e762f6d827d05d8589"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8dd552077f872e762f6d827d05d8589">&#9670;&#160;</a></span>TargetDomain</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#ab8dd552077f872e762f6d827d05d8589">eve::sensing::TargetDomain</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stable relationship class used by generic domain constraints. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ab8dd552077f872e762f6d827d05d8589aed36a1ef76a59ee3f15180e0441188ad" name="ab8dd552077f872e762f6d827d05d8589aed36a1ef76a59ee3f15180e0441188ad"></a>Any&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ab8dd552077f872e762f6d827d05d8589aad6e7652b1bdfb38783486c2c3d5e806" name="ab8dd552077f872e762f6d827d05d8589aad6e7652b1bdfb38783486c2c3d5e806"></a>Self&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ab8dd552077f872e762f6d827d05d8589a0dd87782600574e2f791bcfe639d4fcc" name="ab8dd552077f872e762f6d827d05d8589a0dd87782600574e2f791bcfe639d4fcc"></a>Ally&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ab8dd552077f872e762f6d827d05d8589a8c6d21187fb58b7a079d70030686b33e" name="ab8dd552077f872e762f6d827d05d8589a8c6d21187fb58b7a079d70030686b33e"></a>Enemy&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ab8dd552077f872e762f6d827d05d8589ae9bb5320b3890b6747c91b5a71ae5a01" name="ab8dd552077f872e762f6d827d05d8589ae9bb5320b3890b6747c91b5a71ae5a01"></a>Neutral&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a47045ee3773cf5565b3787ad35feff82" name="a47045ee3773cf5565b3787ad35feff82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47045ee3773cf5565b3787ad35feff82">&#9670;&#160;</a></span>TargetingTaskKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1sensing.html#a47045ee3773cf5565b3787ad35feff82">eve::sensing::TargetingTaskKind</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Task role inside a <a class="el" href="structeve_1_1sensing_1_1TargetingPreset.html" title="Named ordered list of targeting tasks.">TargetingPreset</a>. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a47045ee3773cf5565b3787ad35feff82ae0626222614bdee31951d84c64e5e9ff" name="a47045ee3773cf5565b3787ad35feff82ae0626222614bdee31951d84c64e5e9ff"></a>Select&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a47045ee3773cf5565b3787ad35feff82ad7778d0c64b6ba21494c97f77a66885a" name="a47045ee3773cf5565b3787ad35feff82ad7778d0c64b6ba21494c97f77a66885a"></a>Filter&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a47045ee3773cf5565b3787ad35feff82a6b46ae48421828d9973deec5fa9aa0c3" name="a47045ee3773cf5565b3787ad35feff82a6b46ae48421828d9973deec5fa9aa0c3"></a>Sort&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ab3b1e6987ad6dbf4ca2764ca2d871884" name="ab3b1e6987ad6dbf4ca2764ca2d871884"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3b1e6987ad6dbf4ca2764ca2d871884">&#9670;&#160;</a></span>coordinateSpaceName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#ae0f3ddf34dc12c944c03445c0bc3fee6">EVENGINE_API_PLATFORM</a> std::string_view eve::sensing::coordinateSpaceName </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039ba">CoordinateSpace</a>&#160;</td>
+          <td class="paramname"><em>space</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the stable protocol name for a coordinate space. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039baaea730ecd1f61168b907030ec96d79172">Grid2D</a>, <a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039baa805caf84a5a00a4ae6a736b132640878">Grid3D</a>, <a class="el" href="AnimPose_8cpp.html#ad79b24850c2567c9ce2f14f608fb5669">space</a>, <a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039baa4d76529bd9ee0e72a21141dd19475aac">World2D</a>, and <a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039baa166716ea7db45e888f81b52ce91a716f">World3D</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a5990f9697ec973d28e7cb1ca4efafcd0">eve::sensing::SensingWorld::debugLastQueryJson()</a>, <a class="el" href="namespaceeve_1_1sensing.html#ab875a33549887a61cb49d3138d911211">operator&lt;&lt;()</a>, <a class="el" href="classeve_1_1sensing_1_1LineOfSightRouter.html#ac52dfe7c6278b8bc9b1bc6f971600821">eve::sensing::LineOfSightRouter::query()</a>, and <a class="el" href="structeve_1_1sensing_1_1EnvironmentQueryResult.html#adcac4212bea89b3ceda8428b5483f9cd">eve::sensing::EnvironmentQueryResult::toValue()</a>.</p>
+
+</div>
+</div>
+<a id="a1ff716e6fdfe1b876fc0b0dc49e4b717" name="a1ff716e6fdfe1b876fc0b0dc49e4b717"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ff716e6fdfe1b876fc0b0dc49e4b717">&#9670;&#160;</a></span>declareScriptSensingCandidateSeam()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#ae0f3ddf34dc12c944c03445c0bc3fee6">EVENGINE_API_PLATFORM</a> void eve::sensing::declareScriptSensingCandidateSeam </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>声明"`ISensingCandidateProvider` 可以由脚本提供"这条接缝。 </p>
+<p>脚本提供方发布一个对象，实现 <code>queryCandidates(query)</code>：**收一张表、回一个数组**。</p>
+<p>下行（<code>query</code> 表，就是那次查询本身；字段都是已校验过的值）：</p>
+<div class="fragment"><div class="line">{</div>
+<div class="line">    origin         = &quot;&lt;subject uuid&gt;&quot;,   // 发起查询的主体（不会自动成为候选）</div>
+<div class="line">    space          = &quot;world2d&quot;,          // world2d | world3d | grid2d | grid3d</div>
+<div class="line">    originLocation = { space = &quot;world2d&quot;, x = .., y = .., z = .. },</div>
+<div class="line">    domain         = &quot;enemy&quot;,            // any | self | ally | enemy | neutral</div>
+<div class="line">    minRange       = 0.0,</div>
+<div class="line">    maxRange       = 12.5,               // **null 表示无界**</div>
+<div class="line">    requiredTags   = [&quot;unit&quot;],</div>
+<div class="line">    excludedTags   = [&quot;hidden&quot;],</div>
+<div class="line">    zone           = &quot;arena:central&quot;,    // null 表示不限制</div>
+<div class="line">    area           = null,               // 或下表的区域对象</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>**位置一律自带 <code>space</code>**（两个方向都一样）：<code>originLocation.space</code> 与 <code>query.space</code> 相等 （查询已经校验过），候选也必须自己声明空间。</p>
+<p>区域对象（判据：<code>space</code> 决定它是世界还是格子）：</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">shape   </th><th class="markdownTableHeadNone">字段    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>circle2d</code>   </td><td class="markdownTableBodyNone"><code>center = {x,y}</code>、<code>radius</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>box2d</code>   </td><td class="markdownTableBodyNone"><code>min = {x,y}</code>、<code>max = {x,y}</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>sphere3d</code>   </td><td class="markdownTableBodyNone"><code>center = {x,y,z}</code>、<code>radius</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>box3d</code>   </td><td class="markdownTableBodyNone"><code>min = {x,y,z}</code>、<code>max = {x,y,z}</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>cone2d</code>   </td><td class="markdownTableBodyNone"><code>apex = {x,y}</code>、<code>dirX</code>、<code>dirY</code>、<code>halfAngle</code>、<code>range</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>gridBox2d</code>   </td><td class="markdownTableBodyNone"><code>min = {x,y}</code>、<code>max = {x,y}</code>（整数）    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>gridBox3d</code>   </td><td class="markdownTableBodyNone"><code>min = {x,y,z}</code>、<code>max = {x,y,z}</code>（整数）   </td></tr>
+</table>
+<p>上行（返回值）：**候选数组**，每条一个表：</p>
+<div class="fragment"><div class="line">return [</div>
+<div class="line">    { subject = &quot;&lt;candidate uuid&gt;&quot;,</div>
+<div class="line">      location = { space = &quot;world2d&quot;, x = 3.0, y = 4.0 },</div>
+<div class="line">      domain = &quot;enemy&quot;, tags = [&quot;unit&quot;], zones = [&quot;arena:central&quot;] },</div>
+<div class="line">];</div>
+</div><!-- fragment --><dl class="section remark"><dt>Remarks</dt><dd>**候选的空间必须与 <code>query.space</code> 一致**。这不是啰嗦：格子与世界单位不可互换，静默换算 只会得到悄悄错的距离；不一致时适配器返回 <code>Unsupported</code>（"请自己显式换算"），而不是猜。 <code>domain</code> 缺省是 <code>neutral</code>，<code>tags</code>/<code>zones</code> 缺省为空。 </dd>
+<dd>
+**不下发的字段是 resolver 的策略，不是 provider 的活**：<code>lineOfSight</code>、<code>minCount</code>/ <code>maxCount</code>/<code>countPolicy</code>。接口契约本来就写着"返回粗筛候选"，可见性与数量策略由 <code><a class="el" href="classeve_1_1sensing_1_1TargetingResolver.html" title="Generic constraint evaluator that composes candidate and LOS capabilities.">TargetingResolver</a></code> 在候选回来之后执行；下发它们只会诱导脚本重复实现别人的契约。 </dd>
+<dd>
+幂等：重复调用替换上一对回调。由 <code><a class="el" href="classeve_1_1sensing_1_1Sensing.html" title="Script factory for independent sensing worlds.">Sensing</a></code> 模块构造时调用。 @cost 一次 map 插入；只在模块构造时调用。 </dd></dl>
+
+<p class="reference">References <a class="el" href="StandardAbilities_8cpp.html#aca9b4ab23dcb837a01245a33e4768dce">adapter</a>, <a class="el" href="classeve_1_1sensing_1_1ISensingCandidateProvider.html#a3d58db9c6ba0e74a835ac0a391bba03e">eve::sensing::ISensingCandidateProvider::capabilityName</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a9390eb56135704478af6881dc81f2270">eve::ScriptProviderRegistry::declareCapability()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a2cf2b18b18bc95a50cc1ed4db1330c46">eve::ScriptProviderRegistry::instance()</a>, <a class="el" href="AudioCapabilities_8cpp.html#a374e8573581fe9b64dadaf512dc7ddda">owned</a>, <a class="el" href="EnvironmentQuery_8cpp.html#a357262a1c3be2dc5a1f83fb283022f3d">raw</a>, <a class="el" href="namespaceeve.html#a95dc41bb89b83bd8c794a4769752f935">eve::recordLogEvent()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1sensing_1_1Sensing.html#a96f724c30aca4cc458e5dba7fd2de541">eve::sensing::Sensing::Sensing()</a>.</p>
+
+</div>
+</div>
+<a id="aa2faf79bdff68fed4a8fb13474984924" name="aa2faf79bdff68fed4a8fb13474984924"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2faf79bdff68fed4a8fb13474984924">&#9670;&#160;</a></span>decodeEnvironmentDefinition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#ae0f3ddf34dc12c944c03445c0bc3fee6">EVENGINE_API_PLATFORM</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1sensing_1_1EnvironmentQueryDefinition.html">EnvironmentQueryDefinition</a> &gt; eve::sensing::decodeEnvironmentDefinition </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>bytes</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decodes eve.sensing.environmentDefinition v1 into an owning definition. @cost Linear in input bytes per definition revision; compile and retain the resulting plan. @thread Caller thread; custom native metrics are supplied through the typed C++ API. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1sensing.html#aa1919f6dc243a7c6709a2bfca0bbd61baa62f61b18934d1ae213bb0335f998872">ActivePopulation</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#a84d77fa9e5b716481b01fe018218bb71">eve::sensing::EnvironmentTest::aggregate</a>, <a class="el" href="namespaceeve_1_1sensing.html#a42953e52acc2d4fd7b658e3e96f04233ab1c94ca2fbc3e78fc30069c8d0f01680">All</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0e9abd868ebfe8c7211cc3956e4ba7bdaed36a1ef76a59ee3f15180e0441188ad">Any</a>, <a class="el" href="namespaceeve_1_1sensing.html#a428524b4955fff96c90f9d824442d16eab1897515d548a960afe49ecf66a29021">Average</a>, <a class="el" href="namespaceeve_1_1sensing.html#a42953e52acc2d4fd7b658e3e96f04233a68ef004de6166492c1d668eb8efe09bd">Best</a>, <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentGenerator.html#a70f4cb397a3e12717b6207c85bc75eb0">eve::sensing::EnvironmentGenerator::context</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#a1f5cfedb9c74f31109d3cf9c553bfa95">eve::sensing::EnvironmentTest::context</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#a422813cc0e35b4f1219c366f12f0f75e">eve::sensing::EnvironmentTest::curve</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="namespaceeve_1_1sensing.html#ab5d3a832a5d37a933e28679812dbb00aa4042fcadbe61a3300451157e2c9fe651">Detailed</a>, <a class="el" href="namespaceeve_1_1sensing.html#a3f85c2b147f3ef7e5b6598ec7673978da0aa6f4210bf373c95eda00232e93cd98">Distance</a>, <a class="el" href="namespaceeve_1_1sensing.html#a9eca7b1d9a37eeaa01c612fb6b6b2ddaad7778d0c64b6ba21494c97f77a66885a">Filter</a>, <a class="el" href="namespaceeve_1_1sensing.html#a9eca7b1d9a37eeaa01c612fb6b6b2ddaab1fea61a7a7c3d54561d4b1727c7449e">FilterAndScore</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#a643fb5e83de1a7d92879827bae802dcd">eve::sensing::EnvironmentTest::filterOp</a>, <a class="el" href="namespaceeve_1_1sensing.html#aa1919f6dc243a7c6709a2bfca0bbd61ba37d43dc9c013afb13184a891bfdf241b">FixedRange</a>, <a class="el" href="RPGSpawnSession_8cpp.html#a3c83caf4edb832178a58839197fbe677">flag</a>, <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentOption.html#a4aee749735c8cd18fc4050599d96e2f2">eve::sensing::EnvironmentOption::generator</a>, <a class="el" href="namespaceeve_1_1sensing.html#afd474b27dff70c84b04987bce8c80e87a5174d1309f275ba6f275db3af9eb3e18">Grid</a>, <a class="el" href="namespaceeve_1_1sensing.html#a72ab2f701734ff1387b5a0fd442525b6ad030eeeb593b8cd94e564bc42e01d146">Higher</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#a89e30ee99d81428c1e871767b198749c">eve::sensing::EnvironmentTest::id</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentOption.html#abb40880bfb7252156783cc3129653b6c">eve::sensing::EnvironmentOption::id</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentQueryDefinition.html#ab11e79831f295b918de54c75e25f7bf8">eve::sensing::EnvironmentQueryDefinition::id</a>, <a class="el" href="namespaceeve_1_1sensing.html#afd474b27dff70c84b04987bce8c80e87a324118a6721dd6b8a9b9f4e327df2bf5">Input</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentGenerator.html#ae6e318efa0dc1fdeb77d71b854555d41">eve::sensing::EnvironmentGenerator::kind</a>, <a class="el" href="namespaceeve_1_1sensing.html#a462dcfdd0bb33713675df801472c4823a32a843da6ea40ab3b17a3421ccdf671b">Linear</a>, <a class="el" href="namespaceeve_1_1sensing.html#a3f85c2b147f3ef7e5b6598ec7673978da34acc05b5850b2afb01e099004ff7f33">LineOfSight</a>, <a class="el" href="namespaceeve_1_1sensing.html#a72ab2f701734ff1387b5a0fd442525b6ab75fcdd2d72d9e000beab48622402d93">Lower</a>, <a class="el" href="namespaceeve_1_1sensing.html#a428524b4955fff96c90f9d824442d16ea8321e79c278ec510f63675c040594892">Maximum</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#acd421e237a1eda80f75d7ec889c35a24">eve::sensing::EnvironmentTest::maximum</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentGenerator.html#a83fdf9847b6aa68f6d14a1b8a6edc1cc">eve::sensing::EnvironmentGenerator::maxItems</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#aa3f2bfd92be52be0af889f7577f1e85f">eve::sensing::EnvironmentTest::metric</a>, <a class="el" href="namespaceeve_1_1sensing.html#a428524b4955fff96c90f9d824442d16eaa1d0ec6d56f8833a078b5a7ac4caf2d4">Minimum</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#a03a9e81e88f6a4448b2c96bd073d026e">eve::sensing::EnvironmentTest::minimum</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="namespaceeve_1_1sensing.html#ab5d3a832a5d37a933e28679812dbb00aa6adf97f83acf6453d4a6a4b1070f3754">None</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#a419d25b782ec135a23aa4b7e62e1533c">eve::sensing::EnvironmentTest::normalization</a>, <a class="el" href="RpgDialect_8cpp.html#a01b4671c6b7cc8f831c951c000a37735">number</a>, <a class="el" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#a315b078086088eb5beb92e05536b8472">eve::sensing::EnvironmentTest::preference</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#aa77566db53a35532959e3510fed96969">eve::sensing::EnvironmentTest::purpose</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentGenerator.html#a25d8a5e6c75d8ea2460a0ef1e73513a7">eve::sensing::EnvironmentGenerator::radius</a>, <a class="el" href="namespaceeve_1_1sensing.html#a72ab2f701734ff1387b5a0fd442525b6a63d5049791d9d79d86e9a108b0a999ca">Reference</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#ad80e73a803cb190374a1f7f6ddc294f1">eve::sensing::EnvironmentTest::referenceValue</a>, <a class="el" href="namespaceeve_1_1sensing.html#afd474b27dff70c84b04987bce8c80e87ad4db177c94738b72bf9ce61e988ab1f1">Ring</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentGenerator.html#a1df03863604bc59a9bd1aac239975c87">eve::sensing::EnvironmentGenerator::samples</a>, <a class="el" href="namespaceeve_1_1sensing.html#a9eca7b1d9a37eeaa01c612fb6b6b2ddaa5dd135d1bcfa7f63c3b7f25425c2a4a1">Score</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#a7046c73f7dc503573e52727cf4e42f15">eve::sensing::EnvironmentTest::scoreMaximum</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#ae4b372af367faf29fc978b7e2a3dd5ed">eve::sensing::EnvironmentTest::scoreMinimum</a>, <a class="el" href="AnimPose_8cpp.html#ad79b24850c2567c9ce2f14f608fb5669">space</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentGenerator.html#a4ab4b7be753b98e9313690db141ebe88">eve::sensing::EnvironmentGenerator::spacing</a>, <a class="el" href="namespaceeve_1_1sensing.html#a462dcfdd0bb33713675df801472c4823aceb46ca115d05c51aa5a16a8867c3304">Square</a>, <a class="el" href="namespaceeve_1_1sensing.html#a462dcfdd0bb33713675df801472c4823ae6c1b4ee758a2636a6eaf99105103c56">SquareRoot</a>, <a class="el" href="namespaceeve_1_1sensing.html#ab5d3a832a5d37a933e28679812dbb00aa290612199861c31d1036b185b4e69b75">Summary</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="EnvironmentQuery_8cpp.html#a9adc5b060bda6b96ace2fab8a5bbf1af">tests</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentOption.html#a99eebab5a0d3283dfcd043e9b15f3904">eve::sensing::EnvironmentOption::tests</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, and <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#a6b05292561a5ca530aed76f9f8a92594">eve::sensing::EnvironmentTest::weight</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1sensing.html#ae81b68902132c31ffffe5b0066da7d16">exposeSensingQueries()</a>.</p>
+
+</div>
+</div>
+<a id="ab9ed30a631395736240b3c7d422ee24e" name="ab9ed30a631395736240b3c7d422ee24e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9ed30a631395736240b3c7d422ee24e">&#9670;&#160;</a></span>decodeEnvironmentRequest()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#ae0f3ddf34dc12c944c03445c0bc3fee6">EVENGINE_API_PLATFORM</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1sensing_1_1EnvironmentRequest.html">EnvironmentRequest</a> &gt; eve::sensing::decodeEnvironmentRequest </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>bytes</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decodes eve.sensing.environmentRequest v1; locations retain explicit coordinate tags. @cost Linear in contexts and items per execution; no references to input are retained. @thread Caller thread; no callbacks. </p>
+
+<p class="reference">References <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentContext.html#a859ce18db3cd7f419b4268795ea8c137">eve::sensing::EnvironmentContext::name</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a294aae2204c93b7ba3628b25f45967cd">points</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentItem.html#aae7cb5232d232f0871b9ddd7d87743f6">eve::sensing::EnvironmentItem::subjectKey</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a96575fabb7990d384dbb8b09de8761d2" name="a96575fabb7990d384dbb8b09de8761d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96575fabb7990d384dbb8b09de8761d2">&#9670;&#160;</a></span>decodeSensingQuery()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#ae0f3ddf34dc12c944c03445c0bc3fee6">EVENGINE_API_PLATFORM</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1sensing_1_1SensingQueryRequest.html">SensingQueryRequest</a> &gt; eve::sensing::decodeSensingQuery </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>bytes</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decodes eve.sensing.query v1; rejects malformed known fields, ignores unknown fields. @cost Linear in input bytes per admission; retain typed requests for repeated C++ queries. @thread Caller thread; no callbacks or retained input storage. </p>
+
+<p class="reference">References <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffda3fef7b8f813c7c312e180218167b72a1">DistanceAscending</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffdaf3b97c8ed686f77b5fa45230a06de15b">DistanceDescending</a>, <a class="el" href="namespaceeve_1_1sensing.html#ad09b53bf83c94321adb063c2181741bbaf21ae62ed5b7925b5965c3f13cd5b4d0">FailIfOutOfRange</a>, <a class="el" href="RPGSpawnSession_8cpp.html#a3c83caf4edb832178a58839197fbe677">flag</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffda6adf97f83acf6453d4a6a4b1070f3754">None</a>, <a class="el" href="RpgDialect_8cpp.html#a01b4671c6b7cc8f831c951c000a37735">number</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffda6098db2d97cd238c530b187d7199a932">PathProgressAscending</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffdaf465262b20877dbc10d50f5cb4e6dd84">PathProgressDescending</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="GraphicsShaderResources_8cpp.html#ac49da6a9b4532c873ea3cd746ab99862">shape</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffdaa29c8550edf4f76dbd0afdabd83d950d">StrengthAscending</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffda18698021e1c6d6ca2124e84c1f0bdc3e">StrengthDescending</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, <a class="el" href="namespaceeve_1_1sensing.html#ad09b53bf83c94321adb063c2181741bbaaa6edde1eb9ed76e3f6c94cdbb3945b9">TruncateToMax</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, <a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039baa166716ea7db45e888f81b52ce91a716f">World3D</a>, <a class="el" href="namespaceeve_1_1sensing.html#a958276b54e51baf0e333062c0b27a700a74c53bcd3dcb2bb79993b2fec37d362a">XY</a>, <a class="el" href="namespaceeve_1_1sensing.html#a958276b54e51baf0e333062c0b27a700ae65075d550f9b5bf9992fa1d71a131be">XYZ</a>, <a class="el" href="namespaceeve_1_1sensing.html#a958276b54e51baf0e333062c0b27a700a27db3b98d01e664c17a6620b222c6469">XZ</a>, and <a class="el" href="namespaceeve_1_1sensing.html#a958276b54e51baf0e333062c0b27a700affa4ba973372c3650fd0881abeca6512">YZ</a>.</p>
+
+</div>
+</div>
+<a id="a400aa7b0fa2cc62247a36cfe2da0a0ff" name="a400aa7b0fa2cc62247a36cfe2da0a0ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a400aa7b0fa2cc62247a36cfe2da0a0ff">&#9670;&#160;</a></span>ensureLineOfSightRouter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#ae0f3ddf34dc12c944c03445c0bc3fee6">EVENGINE_API_PLATFORM</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1sensing_1_1LineOfSightRouter.html">LineOfSightRouter</a> * &gt; eve::sensing::ensureLineOfSightRouter </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The process-wide router, registered as the <code><a class="el" href="classeve_1_1sensing_1_1ILineOfSightQuery.html" title="Consumer-owned line-of-sight capability.">ILineOfSightQuery</a></code> capability. </p>
+<p>Backends claim their spaces through this function instead of registering the capability themselves, which is what keeps the routing table in one place:</p>
+<dl class="section return"><dt>Returns</dt><dd>Applied when this call registered the router, NoOp when the router was already the registered provider, or Conflict when some other provider holds the slot. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>A foreign provider holding the slot is <b>left alone</b>: a project that deliberately registered its own line-of-sight implementation keeps it, and the caller gets a Conflict it can report rather than a silent replacement. @ownership The router is process-wide and immutably owned by this translation unit; callers borrow the pointer and must not delete it. @lifetime Valid for the rest of the process. @thread Call during startup, before queries run. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa60832e2e4bbebccf26555b9ba658bad5">eve::NoOp</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics.html#abbd44d9c865d76a785d70fe36a5d1ea9">eve::physics::registerPhysicsCapabilities()</a>, and <a class="el" href="namespaceeve_1_1tactics.html#ab4357136cec6e632b94c416112a63e18">eve::tactics::registerTacticsLineOfSightProvider()</a>.</p>
+
+</div>
+</div>
+<a id="ae81b68902132c31ffffe5b0066da7d16" name="ae81b68902132c31ffffe5b0066da7d16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae81b68902132c31ffffe5b0066da7d16">&#9670;&#160;</a></span>exposeSensingQueries()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::sensing::exposeSensingQueries </td>
+          <td>(</td>
+          <td class="paramtype">ssq::Table &amp;&#160;</td>
+          <td class="paramname"><em>table</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ssq::Class &amp;&#160;</td>
+          <td class="paramname"><em>worldClass</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registers spatial queries and owned environment plans at the Squirrel boundary. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1sensing_1_1EnvironmentQueryPlan.html#a59e5068d940508e338d3c2e16a9e7349">eve::sensing::EnvironmentQueryPlan::compile()</a>, <a class="el" href="namespaceeve_1_1sensing.html#aa2faf79bdff68fed4a8fb13474984924">decodeEnvironmentDefinition()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Status.html#af690431c5a78ab4182c39ccffc24095a">eve::Status::failure()</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bba6adf97f83acf6453d4a6a4b1070f3754">None</a>, <a class="el" href="Plugin_8cpp.html#a0beb5a616dccf234ff41a06032de062f">project</a>, <a class="el" href="namespaceeve_1_1script.html#ac3b6f94120aaac0606b048042b94ec36">eve::script::projectResult()</a>, <a class="el" href="namespaceeve_1_1script.html#a94bfd12a7e62327a32df4333b09d7a2a">eve::script::projectStatusResult()</a>, <a class="el" href="structeve_1_1sensing_1_1ScriptSensingWorld.html#a6237eb270ca21784e8ac4e93bd753062">eve::sensing::ScriptSensingWorld::reference</a>, <a class="el" href="classeve_1_1sensing_1_1Sensing.html#a9918d54b781030e64da9174eb42bb283">eve::sensing::Sensing::resolve()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, <a class="el" href="McpToolFilter_8cpp.html#abaf8e417bbc492a0a0f19a6fa07565b6">tags</a>, <a class="el" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bba74c53bcd3dcb2bb79993b2fec37d362a">XY</a>, <a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bbae65075d550f9b5bf9992fa1d71a131be">XYZ</a>, <a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bba27db3b98d01e664c17a6620b222c6469">XZ</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bbaffa4ba973372c3650fd0881abeca6512">YZ</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a626121392a3cd28bc920db243b4ab338" name="a626121392a3cd28bc920db243b4ab338"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a626121392a3cd28bc920db243b4ab338">&#9670;&#160;</a></span>Module_IMPL()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::sensing::Module_IMPL </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1sensing_1_1Sensing.html">Sensing</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">new &#160;</td>
+          <td class="paramname"><em>Sensing</em>()&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab875a33549887a61cb49d3138d911211" name="ab875a33549887a61cb49d3138d911211"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab875a33549887a61cb49d3138d911211">&#9670;&#160;</a></span>operator&lt;&lt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ostream &amp; eve::sensing::operator&lt;&lt; </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&#160;</td>
+          <td class="paramname"><em>stream</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039ba">CoordinateSpace</a>&#160;</td>
+          <td class="paramname"><em>space</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Writes the stable coordinate-space protocol name. </p>
+<p>Coordinate space name.</p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1sensing.html#ab3b1e6987ad6dbf4ca2764ca2d871884">coordinateSpaceName()</a>, and <a class="el" href="AnimPose_8cpp.html#ad79b24850c2567c9ce2f14f608fb5669">space</a>.</p>
+
+</div>
+</div>
+<a id="a79a2368ec45e09999c63977b5cdbf974" name="a79a2368ec45e09999c63977b5cdbf974"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79a2368ec45e09999c63977b5cdbf974">&#9670;&#160;</a></span>perceptionFactsFrom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1sensing_1_1PerceptionFact.html">PerceptionFact</a> &gt; eve::sensing::perceptionFactsFrom </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1sensing_1_1CandidateQueryResult.html">CandidateQueryResult</a> &amp;&#160;</td>
+          <td class="paramname"><em>result</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Projects ranked query results into adapter-neutral perception facts. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">result</td><td>Borrowed ranked candidates from <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a0218da82a1a683e2b2ebd16c90031355" title="Runs a configurable candidate query.">SensingWorld::query</a> / executePreset. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Owning facts in the same order as <code>result.ranked()</code>. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1sensing_1_1PerceptionFact.html#ab4aa6826ed31a5d87dceb1badacbaf38">eve::sensing::PerceptionFact::distance</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="structeve_1_1sensing_1_1PerceptionFact.html#ac0cee04a11bfa4abbf1ce464431264ad">eve::sensing::PerceptionFact::score</a>, <a class="el" href="structeve_1_1sensing_1_1PerceptionFact.html#a28b26a0dddf2814384aad3fc458d6a49">eve::sensing::PerceptionFact::scoreReason</a>, <a class="el" href="structeve_1_1sensing_1_1PerceptionFact.html#a3dacfe2d4860b83d40cd58f57c7362fd">eve::sensing::PerceptionFact::space</a>, <a class="el" href="structeve_1_1sensing_1_1PerceptionFact.html#a03b1746d38f354a53669028fc2f1eb08">eve::sensing::PerceptionFact::subjectId</a>, <a class="el" href="structeve_1_1sensing_1_1PerceptionFact.html#ac0c3a20779b504a1ee174b6db58e339d">eve::sensing::PerceptionFact::x</a>, <a class="el" href="structeve_1_1sensing_1_1PerceptionFact.html#a7d828b985c735a6bfb4d7663893ce01f">eve::sensing::PerceptionFact::y</a>, and <a class="el" href="structeve_1_1sensing_1_1PerceptionFact.html#ae721850bd3d064a6455d482d545ffb1d">eve::sensing::PerceptionFact::z</a>.</p>
+
+</div>
+</div>
+<a id="a0d7e64fec453fad1eec7d046fcdbdf80" name="a0d7e64fec453fad1eec7d046fcdbdf80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d7e64fec453fad1eec7d046fcdbdf80">&#9670;&#160;</a></span>withdrawScriptSensingCandidateSeam()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#ae0f3ddf34dc12c944c03445c0bc3fee6">EVENGINE_API_PLATFORM</a> void eve::sensing::withdrawScriptSensingCandidateSeam </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>撤回接缝与仍然在位的脚本适配器（由 <code><a class="el" href="classeve_1_1sensing_1_1Sensing.html" title="Script factory for independent sensing worlds.">Sensing</a></code> 模块析构时调用）。 </p>
+
+<p class="reference">References <a class="el" href="StandardAbilities_8cpp.html#aca9b4ab23dcb837a01245a33e4768dce">adapter</a>, <a class="el" href="classeve_1_1sensing_1_1ISensingCandidateProvider.html#a3d58db9c6ba0e74a835ac0a391bba03e">eve::sensing::ISensingCandidateProvider::capabilityName</a>, <a class="el" href="classeve_1_1Result_3_01void_01_4.html#aa25a474a0e9b02d286999f1e9a50e10a">eve::Result&lt; void &gt;::ignore()</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a2cf2b18b18bc95a50cc1ed4db1330c46">eve::ScriptProviderRegistry::instance()</a>, <a class="el" href="AudioCapabilities_8cpp.html#a374e8573581fe9b64dadaf512dc7ddda">owned</a>, and <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a271acadc6e294b154d2d94fb5f150d0b">eve::ScriptProviderRegistry::removeCapability()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1sensing_1_1Sensing.html#a0c88848b02d5beea1926a3474b1e1cc5">eve::sensing::Sensing::~Sensing()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

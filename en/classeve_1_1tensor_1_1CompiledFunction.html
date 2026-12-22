@@ -1,0 +1,592 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::tensor::CompiledFunction Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1tensor.html">tensor</a></li><li class="navelem"><a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html">CompiledFunction</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1tensor_1_1CompiledFunction-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::tensor::CompiledFunction Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Optimized / scheduled graph ready to run with feeds.  
+ <a href="classeve_1_1tensor_1_1CompiledFunction.html#details">More...</a></p>
+
+<p><code>#include &lt;Graph.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a434448309564180964783c9f926626b2" id="r_a434448309564180964783c9f926626b2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html#a434448309564180964783c9f926626b2">CompiledFunction</a> ()</td></tr>
+<tr class="memdesc:a434448309564180964783c9f926626b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compiled function.  <br /></td></tr>
+<tr class="separator:a434448309564180964783c9f926626b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a996a4e2434be0a85291626018480ad55" id="r_a996a4e2434be0a85291626018480ad55"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html#a996a4e2434be0a85291626018480ad55">~CompiledFunction</a> ()</td></tr>
+<tr class="memdesc:a996a4e2434be0a85291626018480ad55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compiled function.  <br /></td></tr>
+<tr class="separator:a996a4e2434be0a85291626018480ad55"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada3e6ee1d718b25359c78ab7ccd19010" id="r_ada3e6ee1d718b25359c78ab7ccd19010"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html#ada3e6ee1d718b25359c78ab7ccd19010">run0</a> ()</td></tr>
+<tr class="memdesc:ada3e6ee1d718b25359c78ab7ccd19010"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run 0.  <br /></td></tr>
+<tr class="separator:ada3e6ee1d718b25359c78ab7ccd19010"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1af8e16a189b4c9bfac74c9ef56e112f" id="r_a1af8e16a189b4c9bfac74c9ef56e112f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html#a1af8e16a189b4c9bfac74c9ef56e112f">run1</a> (<a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in0)</td></tr>
+<tr class="memdesc:a1af8e16a189b4c9bfac74c9ef56e112f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run 1.  <br /></td></tr>
+<tr class="separator:a1af8e16a189b4c9bfac74c9ef56e112f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e66e2a2d889c7c095f329623284d4cb" id="r_a1e66e2a2d889c7c095f329623284d4cb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html#a1e66e2a2d889c7c095f329623284d4cb">run2</a> (<a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in0, <a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in1)</td></tr>
+<tr class="memdesc:a1e66e2a2d889c7c095f329623284d4cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run 2.  <br /></td></tr>
+<tr class="separator:a1e66e2a2d889c7c095f329623284d4cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac92c60af6e555c1c9eb499cfd13ae0ee" id="r_ac92c60af6e555c1c9eb499cfd13ae0ee"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html#ac92c60af6e555c1c9eb499cfd13ae0ee">run3</a> (<a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in0, <a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in1, <a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in2)</td></tr>
+<tr class="memdesc:ac92c60af6e555c1c9eb499cfd13ae0ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run 3.  <br /></td></tr>
+<tr class="separator:ac92c60af6e555c1c9eb499cfd13ae0ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a357d99904e35ca8436511ad0462abaf9" id="r_a357d99904e35ca8436511ad0462abaf9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html#a357d99904e35ca8436511ad0462abaf9">run4</a> (<a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in0, <a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in1, <a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in2, <a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in3)</td></tr>
+<tr class="memdesc:a357d99904e35ca8436511ad0462abaf9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run 4.  <br /></td></tr>
+<tr class="separator:a357d99904e35ca8436511ad0462abaf9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a261328151e0eabbdfe974c670744cfba" id="r_a261328151e0eabbdfe974c670744cfba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html#a261328151e0eabbdfe974c670744cfba">run5</a> (<a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in0, <a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in1, <a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in2, <a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in3, <a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in4)</td></tr>
+<tr class="memdesc:a261328151e0eabbdfe974c670744cfba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run 5.  <br /></td></tr>
+<tr class="separator:a261328151e0eabbdfe974c670744cfba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad815dcdbe71f72555c358161a9a32c03" id="r_ad815dcdbe71f72555c358161a9a32c03"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html#ad815dcdbe71f72555c358161a9a32c03">run6</a> (<a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in0, <a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in1, <a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in2, <a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in3, <a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in4, <a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *in5)</td></tr>
+<tr class="memdesc:ad815dcdbe71f72555c358161a9a32c03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run 6.  <br /></td></tr>
+<tr class="separator:ad815dcdbe71f72555c358161a9a32c03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6980e5de0de0529fea5cd539cf24e655" id="r_a6980e5de0de0529fea5cd539cf24e655"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html#a6980e5de0de0529fea5cd539cf24e655">getPlaceholderCount</a> () const</td></tr>
+<tr class="memdesc:a6980e5de0de0529fea5cd539cf24e655"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the placeholder count.  <br /></td></tr>
+<tr class="separator:a6980e5de0de0529fea5cd539cf24e655"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3cab0ea2fe42d3c14a5e2ff76d552019" id="r_a3cab0ea2fe42d3c14a5e2ff76d552019"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html#a3cab0ea2fe42d3c14a5e2ff76d552019">getDevice</a> () const</td></tr>
+<tr class="memdesc:a3cab0ea2fe42d3c14a5e2ff76d552019"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the device.  <br /></td></tr>
+<tr class="separator:a3cab0ea2fe42d3c14a5e2ff76d552019"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:afde272733e17d027c97eedee31b9ca27" id="r_afde272733e17d027c97eedee31b9ca27"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html">CompiledFunction</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html#afde272733e17d027c97eedee31b9ca27">fromFunc</a> (<a class="el" href="classeve_1_1tensor_1_1Func.html">Func</a> *<a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:afde272733e17d027c97eedee31b9ca27"><td class="mdescLeft">&#160;</td><td class="mdescRight">From func.  <br /></td></tr>
+<tr class="separator:afde272733e17d027c97eedee31b9ca27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Optimized / scheduled graph ready to run with feeds. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a434448309564180964783c9f926626b2" name="a434448309564180964783c9f926626b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a434448309564180964783c9f926626b2">&#9670;&#160;</a></span>CompiledFunction()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::tensor::CompiledFunction::CompiledFunction </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compiled function. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html#afde272733e17d027c97eedee31b9ca27">fromFunc()</a>.</p>
+
+</div>
+</div>
+<a id="a996a4e2434be0a85291626018480ad55" name="a996a4e2434be0a85291626018480ad55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a996a4e2434be0a85291626018480ad55">&#9670;&#160;</a></span>~CompiledFunction()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::tensor::CompiledFunction::~CompiledFunction </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compiled function. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="afde272733e17d027c97eedee31b9ca27" name="afde272733e17d027c97eedee31b9ca27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afde272733e17d027c97eedee31b9ca27">&#9670;&#160;</a></span>fromFunc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html">CompiledFunction</a> * eve::tensor::CompiledFunction::fromFunc </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Func.html">Func</a> *&#160;</td>
+          <td class="paramname"><em>fn</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>From func. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html#a434448309564180964783c9f926626b2">CompiledFunction()</a>, <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>, <a class="el" href="namespaceeve_1_1tensor.html#a9aea6f5abfc3aca76186a97060effcee">eve::tensor::optimizeGraph()</a>, and <a class="el" href="classeve_1_1tensor_1_1GpuProgram.html#a88380d3817239bceaf551d97968a2086">eve::tensor::GpuProgram::tryBuild()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tensor_1_1Func.html#a357003dfdcc89dbebeb25febe97083e4">eve::tensor::Func::compile()</a>.</p>
+
+</div>
+</div>
+<a id="a3cab0ea2fe42d3c14a5e2ff76d552019" name="a3cab0ea2fe42d3c14a5e2ff76d552019"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3cab0ea2fe42d3c14a5e2ff76d552019">&#9670;&#160;</a></span>getDevice()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::tensor::CompiledFunction::getDevice </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the device. </p>
+
+</div>
+</div>
+<a id="a6980e5de0de0529fea5cd539cf24e655" name="a6980e5de0de0529fea5cd539cf24e655"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6980e5de0de0529fea5cd539cf24e655">&#9670;&#160;</a></span>getPlaceholderCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::tensor::CompiledFunction::getPlaceholderCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the placeholder count. </p>
+
+</div>
+</div>
+<a id="ada3e6ee1d718b25359c78ab7ccd19010" name="ada3e6ee1d718b25359c78ab7ccd19010"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada3e6ee1d718b25359c78ab7ccd19010">&#9670;&#160;</a></span>run0()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> * eve::tensor::CompiledFunction::run0 </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run 0. </p>
+
+</div>
+</div>
+<a id="a1af8e16a189b4c9bfac74c9ef56e112f" name="a1af8e16a189b4c9bfac74c9ef56e112f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1af8e16a189b4c9bfac74c9ef56e112f">&#9670;&#160;</a></span>run1()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> * eve::tensor::CompiledFunction::run1 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in0</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run 1. </p>
+
+</div>
+</div>
+<a id="a1e66e2a2d889c7c095f329623284d4cb" name="a1e66e2a2d889c7c095f329623284d4cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e66e2a2d889c7c095f329623284d4cb">&#9670;&#160;</a></span>run2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> * eve::tensor::CompiledFunction::run2 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in1</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run 2. </p>
+
+</div>
+</div>
+<a id="ac92c60af6e555c1c9eb499cfd13ae0ee" name="ac92c60af6e555c1c9eb499cfd13ae0ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac92c60af6e555c1c9eb499cfd13ae0ee">&#9670;&#160;</a></span>run3()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> * eve::tensor::CompiledFunction::run3 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in2</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run 3. </p>
+
+</div>
+</div>
+<a id="a357d99904e35ca8436511ad0462abaf9" name="a357d99904e35ca8436511ad0462abaf9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a357d99904e35ca8436511ad0462abaf9">&#9670;&#160;</a></span>run4()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> * eve::tensor::CompiledFunction::run4 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in3</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run 4. </p>
+
+</div>
+</div>
+<a id="a261328151e0eabbdfe974c670744cfba" name="a261328151e0eabbdfe974c670744cfba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a261328151e0eabbdfe974c670744cfba">&#9670;&#160;</a></span>run5()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> * eve::tensor::CompiledFunction::run5 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in3</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in4</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run 5. </p>
+
+</div>
+</div>
+<a id="ad815dcdbe71f72555c358161a9a32c03" name="ad815dcdbe71f72555c358161a9a32c03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad815dcdbe71f72555c358161a9a32c03">&#9670;&#160;</a></span>run6()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> * eve::tensor::CompiledFunction::run6 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in3</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in4</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1tensor_1_1Tensor.html">Tensor</a> *&#160;</td>
+          <td class="paramname"><em>in5</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run 6. </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/tensor/<a class="el" href="Graph_8h.html">Graph.h</a></li>
+<li>src/modules/tensor/<a class="el" href="Graph_8cpp.html">Graph.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

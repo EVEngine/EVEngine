@@ -1,0 +1,437 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::building::PlacementSystem::PlacementHit Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1building.html">building</a></li><li class="navelem"><a class="el" href="classeve_1_1building_1_1PlacementSystem.html">PlacementSystem</a></li><li class="navelem"><a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html">PlacementHit</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::building::PlacementSystem::PlacementHit Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>One sampled point and orthonormal frame on a placement surface.  
+ <a href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html#details">More...</a></p>
+
+<p><code>#include &lt;PlacementSystem.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a1c27ef0b547389ef5a19bca4236fc0cb" id="r_a1c27ef0b547389ef5a19bca4236fc0cb"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html#a1c27ef0b547389ef5a19bca4236fc0cb">worldX</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a1c27ef0b547389ef5a19bca4236fc0cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c335c38ea071c52ab388eb6cb302d16" id="r_a1c335c38ea071c52ab388eb6cb302d16"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html#a1c335c38ea071c52ab388eb6cb302d16">worldY</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a1c335c38ea071c52ab388eb6cb302d16"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41727fd4dee0b8af6b30b1edd85fd580" id="r_a41727fd4dee0b8af6b30b1edd85fd580"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html#a41727fd4dee0b8af6b30b1edd85fd580">worldZ</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a41727fd4dee0b8af6b30b1edd85fd580"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a379af40e7b0c94f774946f53068dc7e2" id="r_a379af40e7b0c94f774946f53068dc7e2"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html#a379af40e7b0c94f774946f53068dc7e2">normalX</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a379af40e7b0c94f774946f53068dc7e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3fb321fa63cf8d8e275c8d8b967681d4" id="r_a3fb321fa63cf8d8e275c8d8b967681d4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html#a3fb321fa63cf8d8e275c8d8b967681d4">normalY</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a3fb321fa63cf8d8e275c8d8b967681d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae292a757ed367ddcc3e9a2129fb9c0d7" id="r_ae292a757ed367ddcc3e9a2129fb9c0d7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html#ae292a757ed367ddcc3e9a2129fb9c0d7">normalZ</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ae292a757ed367ddcc3e9a2129fb9c0d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf12088d94e3172db725dde20170c9b0" id="r_acf12088d94e3172db725dde20170c9b0"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html#acf12088d94e3172db725dde20170c9b0">tangentX</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:acf12088d94e3172db725dde20170c9b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad91df4ed53bc644935cacf8c2c26ef03" id="r_ad91df4ed53bc644935cacf8c2c26ef03"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html#ad91df4ed53bc644935cacf8c2c26ef03">tangentY</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ad91df4ed53bc644935cacf8c2c26ef03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa9722d52380cdc79c77637a908fa5895" id="r_aa9722d52380cdc79c77637a908fa5895"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html#aa9722d52380cdc79c77637a908fa5895">tangentZ</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:aa9722d52380cdc79c77637a908fa5895"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae010f2b45931ebb564c93f63996897d" id="r_aae010f2b45931ebb564c93f63996897d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html#aae010f2b45931ebb564c93f63996897d">bitangentX</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:aae010f2b45931ebb564c93f63996897d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0205ae736b9d27eb23f72dfb169a060" id="r_ab0205ae736b9d27eb23f72dfb169a060"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html#ab0205ae736b9d27eb23f72dfb169a060">bitangentY</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ab0205ae736b9d27eb23f72dfb169a060"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a19d0e0553da056d8010a513d10d626d9" id="r_a19d0e0553da056d8010a513d10d626d9"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html#a19d0e0553da056d8010a513d10d626d9">bitangentZ</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a19d0e0553da056d8010a513d10d626d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71c4ede3d2dc7a2e899247ecba42ed06" id="r_a71c4ede3d2dc7a2e899247ecba42ed06"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html#a71c4ede3d2dc7a2e899247ecba42ed06">surfaceId</a></td></tr>
+<tr class="separator:a71c4ede3d2dc7a2e899247ecba42ed06"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a12293d85d5bfac84b5f66a1e4f63981e" id="r_a12293d85d5bfac84b5f66a1e4f63981e"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html#a12293d85d5bfac84b5f66a1e4f63981e">surfaceRevision</a> = 0</td></tr>
+<tr class="separator:a12293d85d5bfac84b5f66a1e4f63981e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada077795296d11bbb091d8d263587f24" id="r_ada077795296d11bbb091d8d263587f24"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html#ada077795296d11bbb091d8d263587f24">primitiveId</a> = 0</td></tr>
+<tr class="separator:ada077795296d11bbb091d8d263587f24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af36e52242986a1408687cf20811a48e0" id="r_af36e52242986a1408687cf20811a48e0"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PlacementHit.html#af36e52242986a1408687cf20811a48e0">tags</a></td></tr>
+<tr class="separator:af36e52242986a1408687cf20811a48e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>One sampled point and orthonormal frame on a placement surface. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="aae010f2b45931ebb564c93f63996897d" name="aae010f2b45931ebb564c93f63996897d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae010f2b45931ebb564c93f63996897d">&#9670;&#160;</a></span>bitangentX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::building::PlacementSystem::PlacementHit::bitangentX = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab0205ae736b9d27eb23f72dfb169a060" name="ab0205ae736b9d27eb23f72dfb169a060"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0205ae736b9d27eb23f72dfb169a060">&#9670;&#160;</a></span>bitangentY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::building::PlacementSystem::PlacementHit::bitangentY = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a19d0e0553da056d8010a513d10d626d9" name="a19d0e0553da056d8010a513d10d626d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19d0e0553da056d8010a513d10d626d9">&#9670;&#160;</a></span>bitangentZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::building::PlacementSystem::PlacementHit::bitangentZ = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a379af40e7b0c94f774946f53068dc7e2" name="a379af40e7b0c94f774946f53068dc7e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a379af40e7b0c94f774946f53068dc7e2">&#9670;&#160;</a></span>normalX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::building::PlacementSystem::PlacementHit::normalX = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a4c5c6dd6d086f3aa0a378dc5811b2a64">eve::building::PlacementSystem::moveFreeSurfaceResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a44b5ba538a86c730c2998f8a3fc00541">eve::building::PlacementSystem::placeFreeSurfaceResult()</a>, and <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ae9928f900f97c93a0338b5c3b2ead232">eve::building::PlacementSystem::placeGhost()</a>.</p>
+
+</div>
+</div>
+<a id="a3fb321fa63cf8d8e275c8d8b967681d4" name="a3fb321fa63cf8d8e275c8d8b967681d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fb321fa63cf8d8e275c8d8b967681d4">&#9670;&#160;</a></span>normalY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::building::PlacementSystem::PlacementHit::normalY = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a4c5c6dd6d086f3aa0a378dc5811b2a64">eve::building::PlacementSystem::moveFreeSurfaceResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a44b5ba538a86c730c2998f8a3fc00541">eve::building::PlacementSystem::placeFreeSurfaceResult()</a>, and <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ae9928f900f97c93a0338b5c3b2ead232">eve::building::PlacementSystem::placeGhost()</a>.</p>
+
+</div>
+</div>
+<a id="ae292a757ed367ddcc3e9a2129fb9c0d7" name="ae292a757ed367ddcc3e9a2129fb9c0d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae292a757ed367ddcc3e9a2129fb9c0d7">&#9670;&#160;</a></span>normalZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::building::PlacementSystem::PlacementHit::normalZ = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a4c5c6dd6d086f3aa0a378dc5811b2a64">eve::building::PlacementSystem::moveFreeSurfaceResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a44b5ba538a86c730c2998f8a3fc00541">eve::building::PlacementSystem::placeFreeSurfaceResult()</a>, and <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ae9928f900f97c93a0338b5c3b2ead232">eve::building::PlacementSystem::placeGhost()</a>.</p>
+
+</div>
+</div>
+<a id="ada077795296d11bbb091d8d263587f24" name="ada077795296d11bbb091d8d263587f24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada077795296d11bbb091d8d263587f24">&#9670;&#160;</a></span>primitiveId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::building::PlacementSystem::PlacementHit::primitiveId = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a71c4ede3d2dc7a2e899247ecba42ed06" name="a71c4ede3d2dc7a2e899247ecba42ed06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71c4ede3d2dc7a2e899247ecba42ed06">&#9670;&#160;</a></span>surfaceId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::building::PlacementSystem::PlacementHit::surfaceId</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a4c5c6dd6d086f3aa0a378dc5811b2a64">eve::building::PlacementSystem::moveFreeSurfaceResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a44b5ba538a86c730c2998f8a3fc00541">eve::building::PlacementSystem::placeFreeSurfaceResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ae9928f900f97c93a0338b5c3b2ead232">eve::building::PlacementSystem::placeGhost()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a01f53eba78b13c286bceb0c644f84bbd">eve::building::PlacementSystem::sampleEdgeCurveSurface()</a>, and <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ab508ad798c82f1579e2097a5b5cb3ef2">eve::building::PlacementSystem::sampleSurfacePatch()</a>.</p>
+
+</div>
+</div>
+<a id="a12293d85d5bfac84b5f66a1e4f63981e" name="a12293d85d5bfac84b5f66a1e4f63981e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12293d85d5bfac84b5f66a1e4f63981e">&#9670;&#160;</a></span>surfaceRevision</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::building::PlacementSystem::PlacementHit::surfaceRevision = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a4c5c6dd6d086f3aa0a378dc5811b2a64">eve::building::PlacementSystem::moveFreeSurfaceResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a44b5ba538a86c730c2998f8a3fc00541">eve::building::PlacementSystem::placeFreeSurfaceResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ae9928f900f97c93a0338b5c3b2ead232">eve::building::PlacementSystem::placeGhost()</a>, and <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ab508ad798c82f1579e2097a5b5cb3ef2">eve::building::PlacementSystem::sampleSurfacePatch()</a>.</p>
+
+</div>
+</div>
+<a id="af36e52242986a1408687cf20811a48e0" name="af36e52242986a1408687cf20811a48e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af36e52242986a1408687cf20811a48e0">&#9670;&#160;</a></span>tags</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::string&gt; eve::building::PlacementSystem::PlacementHit::tags</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acf12088d94e3172db725dde20170c9b0" name="acf12088d94e3172db725dde20170c9b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf12088d94e3172db725dde20170c9b0">&#9670;&#160;</a></span>tangentX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::building::PlacementSystem::PlacementHit::tangentX = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a4c5c6dd6d086f3aa0a378dc5811b2a64">eve::building::PlacementSystem::moveFreeSurfaceResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a44b5ba538a86c730c2998f8a3fc00541">eve::building::PlacementSystem::placeFreeSurfaceResult()</a>, and <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ae9928f900f97c93a0338b5c3b2ead232">eve::building::PlacementSystem::placeGhost()</a>.</p>
+
+</div>
+</div>
+<a id="ad91df4ed53bc644935cacf8c2c26ef03" name="ad91df4ed53bc644935cacf8c2c26ef03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad91df4ed53bc644935cacf8c2c26ef03">&#9670;&#160;</a></span>tangentY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::building::PlacementSystem::PlacementHit::tangentY = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a4c5c6dd6d086f3aa0a378dc5811b2a64">eve::building::PlacementSystem::moveFreeSurfaceResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a44b5ba538a86c730c2998f8a3fc00541">eve::building::PlacementSystem::placeFreeSurfaceResult()</a>, and <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ae9928f900f97c93a0338b5c3b2ead232">eve::building::PlacementSystem::placeGhost()</a>.</p>
+
+</div>
+</div>
+<a id="aa9722d52380cdc79c77637a908fa5895" name="aa9722d52380cdc79c77637a908fa5895"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9722d52380cdc79c77637a908fa5895">&#9670;&#160;</a></span>tangentZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::building::PlacementSystem::PlacementHit::tangentZ = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a4c5c6dd6d086f3aa0a378dc5811b2a64">eve::building::PlacementSystem::moveFreeSurfaceResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a44b5ba538a86c730c2998f8a3fc00541">eve::building::PlacementSystem::placeFreeSurfaceResult()</a>, and <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ae9928f900f97c93a0338b5c3b2ead232">eve::building::PlacementSystem::placeGhost()</a>.</p>
+
+</div>
+</div>
+<a id="a1c27ef0b547389ef5a19bca4236fc0cb" name="a1c27ef0b547389ef5a19bca4236fc0cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c27ef0b547389ef5a19bca4236fc0cb">&#9670;&#160;</a></span>worldX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::building::PlacementSystem::PlacementHit::worldX = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a4c5c6dd6d086f3aa0a378dc5811b2a64">eve::building::PlacementSystem::moveFreeSurfaceResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a44b5ba538a86c730c2998f8a3fc00541">eve::building::PlacementSystem::placeFreeSurfaceResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ae9928f900f97c93a0338b5c3b2ead232">eve::building::PlacementSystem::placeGhost()</a>, <a class="el" href="classeve_1_1building_1_1HeightfieldSurface.html#a27ea71d0c2374535343ca22b20389f64">eve::building::HeightfieldSurface::sample()</a>, and <a class="el" href="classeve_1_1building_1_1StaticMeshSurface.html#a588ea0ec71bbf5cc21c37fa7eb6dcc7e">eve::building::StaticMeshSurface::sample()</a>.</p>
+
+</div>
+</div>
+<a id="a1c335c38ea071c52ab388eb6cb302d16" name="a1c335c38ea071c52ab388eb6cb302d16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c335c38ea071c52ab388eb6cb302d16">&#9670;&#160;</a></span>worldY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::building::PlacementSystem::PlacementHit::worldY = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a4c5c6dd6d086f3aa0a378dc5811b2a64">eve::building::PlacementSystem::moveFreeSurfaceResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a44b5ba538a86c730c2998f8a3fc00541">eve::building::PlacementSystem::placeFreeSurfaceResult()</a>, and <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ae9928f900f97c93a0338b5c3b2ead232">eve::building::PlacementSystem::placeGhost()</a>.</p>
+
+</div>
+</div>
+<a id="a41727fd4dee0b8af6b30b1edd85fd580" name="a41727fd4dee0b8af6b30b1edd85fd580"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41727fd4dee0b8af6b30b1edd85fd580">&#9670;&#160;</a></span>worldZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::building::PlacementSystem::PlacementHit::worldZ = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a4c5c6dd6d086f3aa0a378dc5811b2a64">eve::building::PlacementSystem::moveFreeSurfaceResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a44b5ba538a86c730c2998f8a3fc00541">eve::building::PlacementSystem::placeFreeSurfaceResult()</a>, and <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ae9928f900f97c93a0338b5c3b2ead232">eve::building::PlacementSystem::placeGhost()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/building/<a class="el" href="PlacementSystem_8h.html">PlacementSystem.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

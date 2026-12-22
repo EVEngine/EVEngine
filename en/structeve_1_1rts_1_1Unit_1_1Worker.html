@@ -1,0 +1,303 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rts::Unit::Worker Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rts.html">rts</a></li><li class="navelem"><a class="el" href="classeve_1_1rts_1_1Unit.html">Unit</a></li><li class="navelem"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Worker.html">Worker</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1rts_1_1Unit_1_1Worker-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rts::Unit::Worker Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="structeve_1_1rts_1_1Unit_1_1Worker.html" title="Worker gathering and delivery state; balances remain owned by the linked economy account.">Worker</a> gathering and delivery state; balances remain owned by the linked economy account.  
+ <a href="structeve_1_1rts_1_1Unit_1_1Worker.html#details">More...</a></p>
+
+<p><code>#include &lt;RTSTypes.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ab84df090687bdeefc1ea2d5495848453" id="r_ab84df090687bdeefc1ea2d5495848453"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Worker.html#ab84df090687bdeefc1ea2d5495848453">resourceType</a></td></tr>
+<tr class="separator:ab84df090687bdeefc1ea2d5495848453"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a48fa3adccbc1049efa2e4b7fcf9c43b5" id="r_a48fa3adccbc1049efa2e4b7fcf9c43b5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1rts.html#ad52d71acf776c0e19272b9ef3f625121">ResourceNodeLink</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Worker.html#a48fa3adccbc1049efa2e4b7fcf9c43b5">resourceNode</a></td></tr>
+<tr class="separator:a48fa3adccbc1049efa2e4b7fcf9c43b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ade90cf5d7fa95803561c9d0508c36b7a" id="r_ade90cf5d7fa95803561c9d0508c36b7a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1rts.html#a771c3418c9b8a957c1ce0c88135c96b8">BuildingLink</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Worker.html#ade90cf5d7fa95803561c9d0508c36b7a">dropoff</a></td></tr>
+<tr class="separator:ade90cf5d7fa95803561c9d0508c36b7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac886084e9132d60147cd14a230b273e7" id="r_ac886084e9132d60147cd14a230b273e7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Worker.html#ac886084e9132d60147cd14a230b273e7">cargo</a> = 0.0f</td></tr>
+<tr class="separator:ac886084e9132d60147cd14a230b273e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad36e75442510f6c3cff0de30525d5797" id="r_ad36e75442510f6c3cff0de30525d5797"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Worker.html#ad36e75442510f6c3cff0de30525d5797">capacity</a> = 0.0f</td></tr>
+<tr class="separator:ad36e75442510f6c3cff0de30525d5797"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad90c59c59f35e77014925d177f303997" id="r_ad90c59c59f35e77014925d177f303997"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Worker.html#ad90c59c59f35e77014925d177f303997">gatherRate</a> = 0.0f</td></tr>
+<tr class="separator:ad90c59c59f35e77014925d177f303997"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a56a188764b6bf40f778cf7ab75b9878f" id="r_a56a188764b6bf40f778cf7ab75b9878f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Worker.html#a56a188764b6bf40f778cf7ab75b9878f">buildRate</a> = 1.0f</td></tr>
+<tr class="separator:a56a188764b6bf40f778cf7ab75b9878f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a285d27abffaa41e22bd51e61612769e9" id="r_a285d27abffaa41e22bd51e61612769e9"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Worker.html#a285d27abffaa41e22bd51e61612769e9">repairRate</a> = 0.0f</td></tr>
+<tr class="separator:a285d27abffaa41e22bd51e61612769e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3895185579c0b44587ab05e360d81ace" id="r_a3895185579c0b44587ab05e360d81ace"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Worker.html#a3895185579c0b44587ab05e360d81ace">autoAssign</a> = false</td></tr>
+<tr class="separator:a3895185579c0b44587ab05e360d81ace"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="structeve_1_1rts_1_1Unit_1_1Worker.html" title="Worker gathering and delivery state; balances remain owned by the linked economy account.">Worker</a> gathering and delivery state; balances remain owned by the linked economy account. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a3895185579c0b44587ab05e360d81ace" name="a3895185579c0b44587ab05e360d81ace"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3895185579c0b44587ab05e360d81ace">&#9670;&#160;</a></span>autoAssign</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::Unit::Worker::autoAssign = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a56a188764b6bf40f778cf7ab75b9878f" name="a56a188764b6bf40f778cf7ab75b9878f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56a188764b6bf40f778cf7ab75b9878f">&#9670;&#160;</a></span>buildRate</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::Unit::Worker::buildRate = 1.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad36e75442510f6c3cff0de30525d5797" name="ad36e75442510f6c3cff0de30525d5797"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad36e75442510f6c3cff0de30525d5797">&#9670;&#160;</a></span>capacity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::Unit::Worker::capacity = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac886084e9132d60147cd14a230b273e7" name="ac886084e9132d60147cd14a230b273e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac886084e9132d60147cd14a230b273e7">&#9670;&#160;</a></span>cargo</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::Unit::Worker::cargo = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ade90cf5d7fa95803561c9d0508c36b7a" name="ade90cf5d7fa95803561c9d0508c36b7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade90cf5d7fa95803561c9d0508c36b7a">&#9670;&#160;</a></span>dropoff</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1rts.html#a771c3418c9b8a957c1ce0c88135c96b8">BuildingLink</a> eve::rts::Unit::Worker::dropoff</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad90c59c59f35e77014925d177f303997" name="ad90c59c59f35e77014925d177f303997"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad90c59c59f35e77014925d177f303997">&#9670;&#160;</a></span>gatherRate</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::Unit::Worker::gatherRate = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a285d27abffaa41e22bd51e61612769e9" name="a285d27abffaa41e22bd51e61612769e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a285d27abffaa41e22bd51e61612769e9">&#9670;&#160;</a></span>repairRate</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::Unit::Worker::repairRate = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a48fa3adccbc1049efa2e4b7fcf9c43b5" name="a48fa3adccbc1049efa2e4b7fcf9c43b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48fa3adccbc1049efa2e4b7fcf9c43b5">&#9670;&#160;</a></span>resourceNode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1rts.html#ad52d71acf776c0e19272b9ef3f625121">ResourceNodeLink</a> eve::rts::Unit::Worker::resourceNode</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab84df090687bdeefc1ea2d5495848453" name="ab84df090687bdeefc1ea2d5495848453"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab84df090687bdeefc1ea2d5495848453">&#9670;&#160;</a></span>resourceType</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rts::Unit::Worker::resourceType</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/rts/<a class="el" href="RTSTypes_8h.html">RTSTypes.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

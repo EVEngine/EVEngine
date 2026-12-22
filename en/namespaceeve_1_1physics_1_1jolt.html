@@ -1,0 +1,1277 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::physics::jolt Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics.html">physics</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html">jolt</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::physics::jolt Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html">BodyBackend</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1BodyState.html">BodyState</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1ContactPair.html">ContactPair</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1jolt_1_1DistanceConstraint.html">DistanceConstraint</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html">JointBackend</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sole facade provider; parent invalidation removes the native constraint before either body dies.  <a href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html">JointState</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1Layers.html">Layers</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html">Listener</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1QueryVolume.html">QueryVolume</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html">ShapeBackend</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1ShapeState.html">ShapeState</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1SolvedHit.html">SolvedHit</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1SolvedPoint.html">SolvedPoint</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html">State</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html">WorldBackend</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:aeae1d1d1fb527c822bda43706f073bd8" id="r_aeae1d1d1fb527c822bda43706f073bd8"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#aeae1d1d1fb527c822bda43706f073bd8">A</a> = JPH::SixDOFConstraint::EAxis</td></tr>
+<tr class="separator:aeae1d1d1fb527c822bda43706f073bd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:adc8031e4f041aed5a6fe36c51c9d6087" id="r_adc8031e4f041aed5a6fe36c51c9d6087"><td class="memItemLeft" align="right" valign="top">JPH::Ref&lt; JPH::TwoBodyConstraint &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#adc8031e4f041aed5a6fe36c51c9d6087">createDistanceConstraint</a> (JPH::Body &amp;, JPH::Body &amp;, const JPH::DistanceConstraintSettings &amp;)</td></tr>
+<tr class="memdesc:adc8031e4f041aed5a6fe36c51c9d6087"><td class="mdescLeft">&#160;</td><td class="mdescRight">Native Jolt solver composition for independently configurable distance spring, limits and motor. @ownership Owned by the joint provider and Jolt PhysicsSystem; both body references follow TwoBodyConstraint. @thread Mutations run between updates. Solver callbacks use Jolt's locked bodies and never call engine code.  <br /></td></tr>
+<tr class="separator:adc8031e4f041aed5a6fe36c51c9d6087"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a03b4aefa57c3af73a5597dd12454822a" id="r_a03b4aefa57c3af73a5597dd12454822a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a03b4aefa57c3af73a5597dd12454822a">setDistanceLength</a> (JPH::TwoBodyConstraint &amp;, float)</td></tr>
+<tr class="memdesc:a03b4aefa57c3af73a5597dd12454822a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates an already validated private distance constraint, between simulation steps.  <br /></td></tr>
+<tr class="separator:a03b4aefa57c3af73a5597dd12454822a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0097636f0456970650f923fa01ccd395" id="r_a0097636f0456970650f923fa01ccd395"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a0097636f0456970650f923fa01ccd395">setDistanceSpring</a> (JPH::TwoBodyConstraint &amp;, bool, float, float)</td></tr>
+<tr class="memdesc:a0097636f0456970650f923fa01ccd395"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures its independent spring after validation; no allocation or callbacks.  <br /></td></tr>
+<tr class="separator:a0097636f0456970650f923fa01ccd395"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a834087cb48452b215a004143e09139c8" id="r_a834087cb48452b215a004143e09139c8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a834087cb48452b215a004143e09139c8">setDistanceLimits</a> (JPH::TwoBodyConstraint &amp;, bool, float, float)</td></tr>
+<tr class="memdesc:a834087cb48452b215a004143e09139c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures its independent hard limits after validation; no allocation or callbacks.  <br /></td></tr>
+<tr class="separator:a834087cb48452b215a004143e09139c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af62d677fac3dc1cb6995db561590b2f5" id="r_af62d677fac3dc1cb6995db561590b2f5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#af62d677fac3dc1cb6995db561590b2f5">setDistanceMotor</a> (JPH::TwoBodyConstraint &amp;, bool, float, float)</td></tr>
+<tr class="memdesc:af62d677fac3dc1cb6995db561590b2f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configures its independent motor after validation; no allocation or callbacks.  <br /></td></tr>
+<tr class="separator:af62d677fac3dc1cb6995db561590b2f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adb47f9f7d3c4c6c254819141dbea0d28" id="r_adb47f9f7d3c4c6c254819141dbea0d28"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#adb47f9f7d3c4c6c254819141dbea0d28">distanceImpulse</a> (const JPH::TwoBodyConstraint &amp;)</td></tr>
+<tr class="memdesc:adb47f9f7d3c4c6c254819141dbea0d28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the owning scalar sum of distance solver impulses after an update.  <br /></td></tr>
+<tr class="separator:adb47f9f7d3c4c6c254819141dbea0d28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee8269941d411d365298672d47a33690" id="r_aee8269941d411d365298672d47a33690"><td class="memItemLeft" align="right" valign="top">JPH::RVec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#aee8269941d411d365298672d47a33690">closestConvexPoint</a> (const <a class="el" href="structeve_1_1physics_1_1jolt_1_1ShapeState.html">ShapeState</a> &amp;, JPH::RVec3Arg)</td></tr>
+<tr class="memdesc:aee8269941d411d365298672d47a33690"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a convex leaf's world closest point; shape/body are borrowed only during this idle-thread call.  <br /></td></tr>
+<tr class="separator:aee8269941d411d365298672d47a33690"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a060c30e6482690ebf09f28d79eb34018" id="r_a060c30e6482690ebf09f28d79eb34018"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </td></tr>
+<tr class="memitem:a060c30e6482690ebf09f28d79eb34018"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a060c30e6482690ebf09f28d79eb34018">rejected</a> (const char *<a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7">eve::DiagnosticCode</a> <a class="el" href="GltfAnimation_8cpp.html#ae9304e5e48b5f29bd2351ffc45b2b11a">code</a>=<a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::DiagnosticCode::Unsupported</a>)</td></tr>
+<tr class="separator:a060c30e6482690ebf09f28d79eb34018"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a160c16b0ef12fa4a40f5ba56c8f77934" id="r_a160c16b0ef12fa4a40f5ba56c8f77934"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a160c16b0ef12fa4a40f5ba56c8f77934">success</a> ()</td></tr>
+<tr class="separator:a160c16b0ef12fa4a40f5ba56c8f77934"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0df21520f44c5fb4fdfdee15beea725" id="r_ac0df21520f44c5fb4fdfdee15beea725"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#ac0df21520f44c5fb4fdfdee15beea725">isFinite</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>)</td></tr>
+<tr class="separator:ac0df21520f44c5fb4fdfdee15beea725"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2455996f82e0b824460774c14232eda7" id="r_a2455996f82e0b824460774c14232eda7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a2455996f82e0b824460774c14232eda7">initializeRuntime</a> ()</td></tr>
+<tr class="memdesc:a2455996f82e0b824460774c14232eda7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the process-owned allocator and type factory before constructing any native members.  <br /></td></tr>
+<tr class="separator:a2455996f82e0b824460774c14232eda7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8eb61c055066a5b5dd7b35ac5b9341d2" id="r_a8eb61c055066a5b5dd7b35ac5b9341d2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; JPH::RefConst&lt; JPH::Shape &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a8eb61c055066a5b5dd7b35ac5b9341d2">cook</a> (const <a class="el" href="structeve_1_1physics_1_1ShapeGeometry3D.html">ShapeGeometry3D</a> &amp;, float <a class="el" href="ForceBindings_8cpp.html#af5d1a3cc4fffecd94d9cb9eb0096b071">density</a>, JPH::uint64 userData)</td></tr>
+<tr class="separator:a8eb61c055066a5b5dd7b35ac5b9341d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a405ce199fa5e1b12e7872bb8c7ea5131" id="r_a405ce199fa5e1b12e7872bb8c7ea5131"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; JPH::RefConst&lt; JPH::Shape &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a405ce199fa5e1b12e7872bb8c7ea5131">cookMesh</a> (const <a class="el" href="structeve_1_1physics_1_1ShapeGeometry3D.html">ShapeGeometry3D</a> &amp;, JPH::uint64 userData)</td></tr>
+<tr class="separator:a405ce199fa5e1b12e7872bb8c7ea5131"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adb3c093a63c7b72947e1df16fd56f998" id="r_adb3c093a63c7b72947e1df16fd56f998"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#adb3c093a63c7b72947e1df16fd56f998">validateMaterial</a> (<a class="el" href="structeve_1_1physics_1_1SurfaceMaterial3D.html">SurfaceMaterial3D</a>)</td></tr>
+<tr class="separator:adb3c093a63c7b72947e1df16fd56f998"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0195f039d4918a3082e52bbb01ed7b24" id="r_a0195f039d4918a3082e52bbb01ed7b24"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a0195f039d4918a3082e52bbb01ed7b24">triangleIndex</a> (const JPH::Body &amp;, const JPH::SubShapeID &amp;)</td></tr>
+<tr class="separator:a0195f039d4918a3082e52bbb01ed7b24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e9ff46bba93a2218f5cba6accc0894b" id="r_a7e9ff46bba93a2218f5cba6accc0894b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1physics_1_1SurfaceMaterial3D.html">SurfaceMaterial3D</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a7e9ff46bba93a2218f5cba6accc0894b">contactMaterial</a> (const JPH::Body &amp;, const JPH::SubShapeID &amp;, const <a class="el" href="structeve_1_1physics_1_1jolt_1_1ShapeState.html">ShapeState</a> &amp;)</td></tr>
+<tr class="separator:a7e9ff46bba93a2218f5cba6accc0894b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3963cc51bf59971a83e4221ab661658f" id="r_a3963cc51bf59971a83e4221ab661658f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a3963cc51bf59971a83e4221ab661658f">replaceShapes</a> (<a class="el" href="structeve_1_1physics_1_1jolt_1_1BodyState.html">BodyState</a> &amp;, const std::vector&lt; std::shared_ptr&lt; <a class="el" href="structeve_1_1physics_1_1jolt_1_1ShapeState.html">ShapeState</a> &gt; &gt; &amp;)</td></tr>
+<tr class="separator:a3963cc51bf59971a83e4221ab661658f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a835b0fb30d3f5282c71137e4b7c55586" id="r_a835b0fb30d3f5282c71137e4b7c55586"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1physics_1_1jolt_1_1ShapeState.html">ShapeState</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a835b0fb30d3f5282c71137e4b7c55586">child</a> (const JPH::Body &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, const JPH::SubShapeID &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:a835b0fb30d3f5282c71137e4b7c55586"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolves a native child record for a synchronous callback or query. @ownership Borrowed from the world's body record; never transferred or retained by the caller. @lifetime Valid only while the native body is locked or on the idle simulation thread, until the next shape or body mutation. Returns nullptr when no child record exists.  <br /></td></tr>
+<tr class="separator:a835b0fb30d3f5282c71137e4b7c55586"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa89cb35661dc2d6f9b656fad5a0f4f60" id="r_aa89cb35661dc2d6f9b656fad5a0f4f60"><td class="memItemLeft" align="right" valign="top">JPH::uint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#aa89cb35661dc2d6f9b656fad5a0f4f60">pairKey</a> (JPH::BodyID, JPH::BodyID)</td></tr>
+<tr class="memdesc:aa89cb35661dc2d6f9b656fad5a0f4f60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counts suppression references for one native pair; sequence numbers prevent reuse aliases.  <br /></td></tr>
+<tr class="separator:aa89cb35661dc2d6f9b656fad5a0f4f60"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ca986a82beef1b0a161aa9bb10885e1" id="r_a0ca986a82beef1b0a161aa9bb10885e1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a0ca986a82beef1b0a161aa9bb10885e1">notifyJointShapeChanged</a> (<a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html">State</a> &amp;, JPH::BodyID, JPH::Vec3Arg)</td></tr>
+<tr class="memdesc:a0ca986a82beef1b0a161aa9bb10885e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recomputes constraint COM offsets after a successful native shape replacement.  <br /></td></tr>
+<tr class="separator:a0ca986a82beef1b0a161aa9bb10885e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae04cfca400cb95e05c797cd0998f505e" id="r_ae04cfca400cb95e05c797cd0998f505e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1jolt_1_1QueryVolume.html">QueryVolume</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#ae04cfca400cb95e05c797cd0998f505e">capsuleVolume</a> (float, float, float, float, float, float, float)</td></tr>
+<tr class="memdesc:ae04cfca400cb95e05c797cd0998f505e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cooks an ephemeral query capsule; inputs are endpoints in world space.  <br /></td></tr>
+<tr class="separator:ae04cfca400cb95e05c797cd0998f505e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6431e6d40ffe6783bc17a420a317a6c9" id="r_a6431e6d40ffe6783bc17a420a317a6c9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a6431e6d40ffe6783bc17a420a317a6c9">isAcceptedHit</a> (const <a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html">State</a> &amp;, JPH::BodyID, const JPH::SubShapeID &amp;, <a class="el" href="structeve_1_1physics_1_1QueryFilter3D.html">QueryFilter3D</a>)</td></tr>
+<tr class="memdesc:a6431e6d40ffe6783bc17a420a317a6c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filters a synchronous native hit, borrowing state only for the call.  <br /></td></tr>
+<tr class="separator:a6431e6d40ffe6783bc17a420a317a6c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a855e75ffa9cd0b1750ce978e34931bfa" id="r_a855e75ffa9cd0b1750ce978e34931bfa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1physics_1_1RayHit3D.html">RayHit3D</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a855e75ffa9cd0b1750ce978e34931bfa">queryHit</a> (const <a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html">State</a> &amp;, JPH::BodyID, const JPH::SubShapeID &amp;, JPH::RVec3Arg, JPH::Vec3Arg, float)</td></tr>
+<tr class="memdesc:a855e75ffa9cd0b1750ce978e34931bfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Projects a validated native hit into an owning result on the idle simulation thread.  <br /></td></tr>
+<tr class="separator:a855e75ffa9cd0b1750ce978e34931bfa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a371c0a0cf8e5f1f437deb7e9dd51e1ac" id="r_a371c0a0cf8e5f1f437deb7e9dd51e1ac"><td class="memItemLeft" align="right" valign="top">JPH::AllHitCollisionCollector&lt; JPH::CollideShapeCollector &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a371c0a0cf8e5f1f437deb7e9dd51e1ac">overlapVolume</a> (const <a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html">State</a> &amp;, const <a class="el" href="structeve_1_1physics_1_1jolt_1_1QueryVolume.html">QueryVolume</a> &amp;, float <a class="el" href="TreeMesh_8cpp.html#a3d47f7e2bf80c3044a1c4fb985d08565">separation</a>=0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>)</td></tr>
+<tr class="memdesc:a371c0a0cf8e5f1f437deb7e9dd51e1ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Collects owning native records for this synchronous query; no pointers escape.  <br /></td></tr>
+<tr class="separator:a371c0a0cf8e5f1f437deb7e9dd51e1ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afc6ce1119a0307931b0b78a6fa80fd73" id="r_afc6ce1119a0307931b0b78a6fa80fd73"><td class="memItemLeft" align="right" valign="top">JPH::AllHitCollisionCollector&lt; JPH::CastShapeCollector &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#afc6ce1119a0307931b0b78a6fa80fd73">sweepVolume</a> (const <a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html">State</a> &amp;, const <a class="el" href="structeve_1_1physics_1_1jolt_1_1QueryVolume.html">QueryVolume</a> &amp;, JPH::Vec3Arg)</td></tr>
+<tr class="memdesc:afc6ce1119a0307931b0b78a6fa80fd73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sweeps one ephemeral convex volume; results are local to its starting position.  <br /></td></tr>
+<tr class="separator:afc6ce1119a0307931b0b78a6fa80fd73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a42292bb02f8e40379172b326628b7f36" id="r_a42292bb02f8e40379172b326628b7f36"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1IWorldBackend3D.html">IWorldBackend3D</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a42292bb02f8e40379172b326628b7f36">makeWorld</a> (<a class="el" href="classeve_1_1physics_1_1World3D.html">World3D</a> &amp;, float, float, float, bool)</td></tr>
+<tr class="memdesc:a42292bb02f8e40379172b326628b7f36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates the native Jolt provider; world owns it and calls it only on the simulation thread. @cost Allocates broad phase, body pool and solver workspace once per world.  <br /></td></tr>
+<tr class="separator:a42292bb02f8e40379172b326628b7f36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="aeae1d1d1fb527c822bda43706f073bd8" name="aeae1d1d1fb527c822bda43706f073bd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeae1d1d1fb527c822bda43706f073bd8">&#9670;&#160;</a></span>A</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#aeae1d1d1fb527c822bda43706f073bd8">eve::physics::jolt::A</a> = typedef JPH::SixDOFConstraint::EAxis</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ae04cfca400cb95e05c797cd0998f505e" name="ae04cfca400cb95e05c797cd0998f505e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae04cfca400cb95e05c797cd0998f505e">&#9670;&#160;</a></span>capsuleVolume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1jolt_1_1QueryVolume.html">QueryVolume</a> &gt; eve::physics::jolt::capsuleVolume </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>ax</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>ay</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>az</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>bx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>by</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>bz</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>radius</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cooks an ephemeral query capsule; inputs are endpoints in world space. </p>
+
+<p class="reference">References <a class="el" href="Joint2DBindings_8cpp.html#ae10a8406c828c4e67a5a81a81280531f">axis</a>, <a class="el" href="HealingBloom_8cpp.html#a9d8d973bb53fc6f8b61c92a7d1178080">az</a>, <a class="el" href="FireworkRocket_8cpp.html#a4f2308ba06a1f517e1f1babc5603d79a">bx</a>, <a class="el" href="FireworkRocket_8cpp.html#a0a09dbcb752a501160228ab6239c70d0">by</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#ac0df21520f44c5fb4fdfdee15beea725">isFinite()</a>, <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="AnimPose_8cpp.html#a4cb37757c6881944eda79373308b9301">rotation</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1QueryVolume.html#a8e235df3ef9ecdbc01dcf371ca9d3fa7">eve::physics::jolt::QueryVolume::shape</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a138586f54edbc1cefe8bdf819b05bec6">eve::physics::jolt::WorldBackend::castCapsuleAll()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a412987d93918d5ebf6f24a0ca2e35057">eve::physics::jolt::WorldBackend::moveCapsuleOwned()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a1473f8fe9754a0ff520be8f668cf0d9f">eve::physics::jolt::WorldBackend::queryCapsuleOwned()</a>, and <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ae17cfb1dfa39bbcb0d5a894410e0ed67">eve::physics::jolt::WorldBackend::sphereCast()</a>.</p>
+
+</div>
+</div>
+<a id="a835b0fb30d3f5282c71137e4b7c55586" name="a835b0fb30d3f5282c71137e4b7c55586"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a835b0fb30d3f5282c71137e4b7c55586">&#9670;&#160;</a></span>child()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1physics_1_1jolt_1_1ShapeState.html">ShapeState</a> * eve::physics::jolt::child </td>
+          <td>(</td>
+          <td class="paramtype">const JPH::Body &amp;&#160;</td>
+          <td class="paramname"><em>body</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const JPH::SubShapeID &amp;&#160;</td>
+          <td class="paramname"><em>id</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Resolves a native child record for a synchronous callback or query. @ownership Borrowed from the world's body record; never transferred or retained by the caller. @lifetime Valid only while the native body is locked or on the idle simulation thread, until the next shape or body mutation. Returns nullptr when no child record exists. </p>
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a6431e6d40ffe6783bc17a420a317a6c9">isAcceptedHit()</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a602468dc32dc6e925417d711ee7358c4">eve::physics::jolt::Listener::OnContactAdded()</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#adccca06991ff5343583714b3bf17ad64">eve::physics::jolt::Listener::OnContactPersisted()</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a49df93f4dc8cd8ba6d07e77998da792b">eve::physics::jolt::Listener::OnContactSolved()</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a5aa001b43a917c5821c311fdf2b82902">eve::physics::jolt::Listener::OnContactValidate()</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a855e75ffa9cd0b1750ce978e34931bfa">queryHit()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a058e99ce47cb9cda1a40c583726c9d8b">eve::physics::jolt::WorldBackend::rayCastFiltered()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a98571c0e1c3309c13950eb16e6606c5d">eve::physics::jolt::WorldBackend::rayCastOwned()</a>, and <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ae17cfb1dfa39bbcb0d5a894410e0ed67">eve::physics::jolt::WorldBackend::sphereCast()</a>.</p>
+
+</div>
+</div>
+<a id="aee8269941d411d365298672d47a33690" name="aee8269941d411d365298672d47a33690"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee8269941d411d365298672d47a33690">&#9670;&#160;</a></span>closestConvexPoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">JPH::RVec3 eve::physics::jolt::closestConvexPoint </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1physics_1_1jolt_1_1ShapeState.html">ShapeState</a> &amp;&#160;</td>
+          <td class="paramname"><em>shape</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">JPH::RVec3Arg&#160;</td>
+          <td class="paramname"><em>target</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns a convex leaf's world closest point; shape/body are borrowed only during this idle-thread call. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="OnnxGpgpu_8cpp.html#a90fb29238b3761db70cfbff3bc865e75">buffer</a>, <a class="el" href="OceanRenderBindings_8cpp.html#af66d3611fb0f892ae16c305d1c161642">center</a>, <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, <a class="el" href="LanguageIndex_8cpp.html#a8a71cf98f1ad6795a6d5c2397672e40d">local</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="GraphicsShaderResources_8cpp.html#ac49da6a9b4532c873ea3cd746ab99862">shape</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ad7aaff73315e34bfe566c94534987b78">eve::physics::jolt::WorldBackend::closestPoint()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ab9b0ab83748a895a476af67c0c6ef7ed">eve::physics::jolt::WorldBackend::explode()</a>, and <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ab39c614ed0f5475a9210e06aa8e458ba">eve::physics::jolt::WorldBackend::pointProbeFiltered()</a>.</p>
+
+</div>
+</div>
+<a id="a7e9ff46bba93a2218f5cba6accc0894b" name="a7e9ff46bba93a2218f5cba6accc0894b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e9ff46bba93a2218f5cba6accc0894b">&#9670;&#160;</a></span>contactMaterial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1physics_1_1SurfaceMaterial3D.html">SurfaceMaterial3D</a> eve::physics::jolt::contactMaterial </td>
+          <td>(</td>
+          <td class="paramtype">const JPH::Body &amp;&#160;</td>
+          <td class="paramname"><em>body</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const JPH::SubShapeID &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1physics_1_1jolt_1_1ShapeState.html">ShapeState</a> &amp;&#160;</td>
+          <td class="paramname"><em>shape</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="HeightmapMesh_8cpp.html#a1c05ae841a0f4a10fbccd8a5438951a8">indices</a>, <a class="el" href="GraphicsShaderResources_8cpp.html#ac49da6a9b4532c873ea3cd746ab99862">shape</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, and <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a0195f039d4918a3082e52bbb01ed7b24">triangleIndex()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a855e75ffa9cd0b1750ce978e34931bfa">queryHit()</a>, and <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a98571c0e1c3309c13950eb16e6606c5d">eve::physics::jolt::WorldBackend::rayCastOwned()</a>.</p>
+
+</div>
+</div>
+<a id="a8eb61c055066a5b5dd7b35ac5b9341d2" name="a8eb61c055066a5b5dd7b35ac5b9341d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8eb61c055066a5b5dd7b35ac5b9341d2">&#9670;&#160;</a></span>cook()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; JPH::RefConst&lt; JPH::Shape &gt; &gt; eve::physics::jolt::cook </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1physics_1_1ShapeGeometry3D.html">ShapeGeometry3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>g</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>density</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">JPH::uint64&#160;</td>
+          <td class="paramname"><em>userData</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1physics.html#a8507b742b74a8908176852f9f92c24c3a3cfce651e667ab85486dd42a8185f98a">eve::physics::Box</a>, <a class="el" href="namespaceeve_1_1physics.html#a8507b742b74a8908176852f9f92c24c3a4880c0f12c06dd6d142e7a40b041bf1a">eve::physics::Capsule</a>, <a class="el" href="OceanRenderBindings_8cpp.html#af66d3611fb0f892ae16c305d1c161642">center</a>, <a class="el" href="namespaceeve_1_1physics.html#a8507b742b74a8908176852f9f92c24c3a3e1ee9920ed982b5da9becaf4b5463e5">eve::physics::ConvexHull</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a405ce199fa5e1b12e7872bb8c7ea5131">cookMesh()</a>, <a class="el" href="ForceBindings_8cpp.html#af5d1a3cc4fffecd94d9cb9eb0096b071">density</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, <a class="el" href="namespaceeve_1_1physics.html#a8507b742b74a8908176852f9f92c24c3a9a7e8772035f8412fc62cd830d0ba944">eve::physics::HeightField</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#ac0df21520f44c5fb4fdfdee15beea725">isFinite()</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a060c30e6482690ebf09f28d79eb34018">rejected()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, <a class="el" href="namespaceeve_1_1physics.html#a8507b742b74a8908176852f9f92c24c3ab7095f057db3fefa7325ad93a04e14fd">eve::physics::Sphere</a>, <a class="el" href="namespaceeve_1_1physics.html#a8507b742b74a8908176852f9f92c24c3a70be243de75004a602f012fece7c0fad">eve::physics::TriangleMesh</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#a79879bc52c9fa41ce759be03f22464f0">used</a>, and <a class="el" href="AudioCapabilities_8cpp.html#a8eb3ef4958b442309868039dbab6f0bf">volume</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a68ddb7898d76bee0ae43fa4d5447fc2a">eve::physics::jolt::BodyBackend::createShape()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#ab8c763db25d2615f999a361a7b2ff521">eve::physics::jolt::ShapeBackend::rebuild()</a>, and <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#a3e5439ecc9a410497f7f84f6f21fdcb4">eve::physics::jolt::ShapeBackend::setDensity()</a>.</p>
+
+</div>
+</div>
+<a id="a405ce199fa5e1b12e7872bb8c7ea5131" name="a405ce199fa5e1b12e7872bb8c7ea5131"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a405ce199fa5e1b12e7872bb8c7ea5131">&#9670;&#160;</a></span>cookMesh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; JPH::RefConst&lt; JPH::Shape &gt; &gt; eve::physics::jolt::cookMesh </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1physics_1_1ShapeGeometry3D.html">ShapeGeometry3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>g</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">JPH::uint64&#160;</td>
+          <td class="paramname"><em>userData</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#ac0df21520f44c5fb4fdfdee15beea725">isFinite()</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="ImageData_8cpp.html#aecb57814a4eed9c5ec6047d3af2a9488">px</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#ad14cf8d20cbd0a50cdc6cd204096aa46">pz</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a060c30e6482690ebf09f28d79eb34018">rejected()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="FluidSdf_8cpp.html#a9b7fb3a94d7230e91baab1b890918213">triangle</a>, <a class="el" href="namespaceeve_1_1physics.html#a8507b742b74a8908176852f9f92c24c3a70be243de75004a602f012fece7c0fad">eve::physics::TriangleMesh</a>, <a class="el" href="MeshContactBlend_8cpp.html#ab7eb530834488327b7ee978d6550be1d">triangles</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a8eb61c055066a5b5dd7b35ac5b9341d2">cook()</a>.</p>
+
+</div>
+</div>
+<a id="adc8031e4f041aed5a6fe36c51c9d6087" name="adc8031e4f041aed5a6fe36c51c9d6087"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc8031e4f041aed5a6fe36c51c9d6087">&#9670;&#160;</a></span>createDistanceConstraint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">JPH::Ref&lt; JPH::TwoBodyConstraint &gt; eve::physics::jolt::createDistanceConstraint </td>
+          <td>(</td>
+          <td class="paramtype">JPH::Body &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">JPH::Body &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const JPH::DistanceConstraintSettings &amp;&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Native Jolt solver composition for independently configurable distance spring, limits and motor. @ownership Owned by the joint provider and Jolt PhysicsSystem; both body references follow TwoBodyConstraint. @thread Mutations run between updates. Solver callbacks use Jolt's locked bodies and never call engine code. </p>
+<p>Creates the private Jolt solver composition; native bodies are borrowed until constraint removal. @cost Allocates two distance solver parts and a motor once per joint creation. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, and <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>.</p>
+
+</div>
+</div>
+<a id="adb47f9f7d3c4c6c254819141dbea0d28" name="adb47f9f7d3c4c6c254819141dbea0d28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb47f9f7d3c4c6c254819141dbea0d28">&#9670;&#160;</a></span>distanceImpulse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::jolt::distanceImpulse </td>
+          <td>(</td>
+          <td class="paramtype">const JPH::TwoBodyConstraint &amp;&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the owning scalar sum of distance solver impulses after an update. </p>
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a2455996f82e0b824460774c14232eda7" name="a2455996f82e0b824460774c14232eda7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2455996f82e0b824460774c14232eda7">&#9670;&#160;</a></span>initializeRuntime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::physics::jolt::initializeRuntime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Initializes the process-owned allocator and type factory before constructing any native members. </p>
+
+</div>
+</div>
+<a id="a6431e6d40ffe6783bc17a420a317a6c9" name="a6431e6d40ffe6783bc17a420a317a6c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6431e6d40ffe6783bc17a420a317a6c9">&#9670;&#160;</a></span>isAcceptedHit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::physics::jolt::isAcceptedHit </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html">State</a> &amp;&#160;</td>
+          <td class="paramname"><em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">JPH::BodyID&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const JPH::SubShapeID &amp;&#160;</td>
+          <td class="paramname"><em>sub</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1physics_1_1QueryFilter3D.html">QueryFilter3D</a>&#160;</td>
+          <td class="paramname"><em>filter</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Filters a synchronous native hit, borrowing state only for the call. </p>
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a835b0fb30d3f5282c71137e4b7c55586">child()</a>, <a class="el" href="SceneLoader_8cpp.html#a61e0e449fd7e8647d521cafd4f1d55a3">filter</a>, <a class="el" href="GraphicsShaderResources_8cpp.html#ac49da6a9b4532c873ea3cd746ab99862">shape</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, and <a class="el" href="Achievement_8cpp.html#a020c193a82d20482db5e835758dbdd9c">sub</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a6dac62ec8c43f5b92c25cf3622136169">eve::physics::jolt::WorldBackend::castQuery()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a412987d93918d5ebf6f24a0ca2e35057">eve::physics::jolt::WorldBackend::moveCapsuleOwned()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a5fc3400980473a87880a39418e1f4fcb">eve::physics::jolt::WorldBackend::overlapQuery()</a>, and <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ada7641a97ace76dedf3a3584a1fccc05">eve::physics::jolt::WorldBackend::rayCastAll()</a>.</p>
+
+</div>
+</div>
+<a id="ac0df21520f44c5fb4fdfdee15beea725" name="ac0df21520f44c5fb4fdfdee15beea725"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0df21520f44c5fb4fdfdee15beea725">&#9670;&#160;</a></span>isFinite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::physics::jolt::isFinite </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a235a0f0c722ac914de268b5df42ded68">eve::physics::jolt::BodyBackend::applyAngularImpulse()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#af52ff01d3e2896f35f2b712006bd8f28">eve::physics::jolt::BodyBackend::applyForce()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a592e34dcb5ddff6c8d10d2a9277372f0">eve::physics::jolt::BodyBackend::applyForceAt()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a2c38df2d5b7690dc0bd4908240f5a616">eve::physics::jolt::BodyBackend::applyLinearImpulse()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#ad0dbc6754ad241cd476d09868c8635a8">eve::physics::jolt::BodyBackend::applyLinearImpulseAt()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a9148e5ab5722361801a7b0bda6c7352c">eve::physics::jolt::BodyBackend::applyLocalAngularImpulse()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#afa8dabebe26ce1cbc0c22be15ef901d5">eve::physics::jolt::BodyBackend::applyLocalForce()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#ac88ee9387788241b5d87cd8b91865524">eve::physics::jolt::BodyBackend::applyLocalForceToCenter()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#ac7b429193b54532f5883a12f61b57b15">eve::physics::jolt::BodyBackend::applyLocalLinearImpulse()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a4b01ff5acae0b5c54bd895a4fed75741">eve::physics::jolt::BodyBackend::applyLocalLinearImpulseToCenter()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a11671cb5be5eb198cdb456ad6ebd01f6">eve::physics::jolt::BodyBackend::applyLocalTorque()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a8e469e35163630868f1dfe4d19c69c24">eve::physics::jolt::BodyBackend::applyTorque()</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#ae04cfca400cb95e05c797cd0998f505e">capsuleVolume()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a6dac62ec8c43f5b92c25cf3622136169">eve::physics::jolt::WorldBackend::castQuery()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ad7aaff73315e34bfe566c94534987b78">eve::physics::jolt::WorldBackend::closestPoint()</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a8eb61c055066a5b5dd7b35ac5b9341d2">cook()</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a405ce199fa5e1b12e7872bb8c7ea5131">cookMesh()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#aa6c2d95075b4ac5f84085f1a49cdd7c3">eve::physics::jolt::WorldBackend::createBody()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a68ddb7898d76bee0ae43fa4d5447fc2a">eve::physics::jolt::BodyBackend::createShape()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ab9b0ab83748a895a476af67c0c6ef7ed">eve::physics::jolt::WorldBackend::explode()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#afb4d9f457e83b8e149998846df719ec3">eve::physics::jolt::BodyBackend::getLocalPointVelocity()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a2bd8161f4c93cf381f9bb3a877dfd37c">eve::physics::jolt::BodyBackend::getLocalPointVelocityOwned()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#aa576afea23fad0375aa3b03f24590f18">eve::physics::jolt::BodyBackend::getWorldPointVelocity()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a1ee07831788334275ecdd9bbda1a6b30">eve::physics::jolt::BodyBackend::localToWorldPoint()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#ab5718a7cddc931c2d4d9ca81f03ced27">eve::physics::jolt::BodyBackend::localToWorldPointOwned()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#ae65ac73c5dfc69d9ea1c2b0a17059e75">eve::physics::jolt::BodyBackend::localToWorldVector()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a4f8cc085c9faab9b7299299d5060219d">eve::physics::jolt::BodyBackend::localToWorldVectorOwned()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a412987d93918d5ebf6f24a0ca2e35057">eve::physics::jolt::WorldBackend::moveCapsuleOwned()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ab39c614ed0f5475a9210e06aa8e458ba">eve::physics::jolt::WorldBackend::pointProbeFiltered()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a8cd33bedcd9c28c38ce9aa23f656f4b0">eve::physics::jolt::WorldBackend::queryAabbBroadPhaseOwned()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ada7641a97ace76dedf3a3584a1fccc05">eve::physics::jolt::WorldBackend::rayCastAll()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a058e99ce47cb9cda1a40c583726c9d8b">eve::physics::jolt::WorldBackend::rayCastFiltered()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a98571c0e1c3309c13950eb16e6606c5d">eve::physics::jolt::WorldBackend::rayCastOwned()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a6621f11497a189c16f928e97ed71a5e1">eve::physics::jolt::BodyBackend::setAngularVelocity()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a99407f3ec8c664dc8064e3945a9e8fe8">eve::physics::jolt::JointBackend::setDistanceLimits()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a89edc3cfdc43c415562639ca46bbbf12">eve::physics::jolt::JointBackend::setDistanceMotor()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a8133aa4e82258d92be2be9c8049534d7">eve::physics::jolt::JointBackend::setDistanceSpring()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a83c7dbb926ea6a4a8780018259619944">eve::physics::jolt::WorldBackend::setGravity()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a59c8c35c6fc5f8562cdf2999b1b73952">eve::physics::jolt::BodyBackend::setLinearVelocity()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a08cc2543d709b1dc0a6e8dcafd323648">eve::physics::jolt::BodyBackend::setMassProperties()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#aefc69125d7b2efc54960012031c7ca78">eve::physics::jolt::JointBackend::setMotorAngularSpring()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#aedb946a8b34d2270d84bc1bd3fac00f8">eve::physics::jolt::JointBackend::setMotorAngularVelocity()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a2cde8e06d03db4cb30e541df1fe0ac14">eve::physics::jolt::JointBackend::setMotorLinearSpring()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a425f414e116e5b6af3f83f917b260013">eve::physics::jolt::JointBackend::setMotorLinearVelocity()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#ad62f3178f7a74475fde148ea5426174d">eve::physics::jolt::JointBackend::setMotorVelocityLimits()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a8ea10801cbe3ffcc67aaf532b06b3bfb">eve::physics::jolt::WorldBackend::setMoverUp()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#abc5c88e727ec9585ebdfb4f4e7d11605">eve::physics::jolt::JointBackend::setParallelSpring()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a4b678f154b21f93e59ea25013f75e6cc">eve::physics::jolt::BodyBackend::setPosition()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#aa93b2ae73cfbb5d877d3dd3849c192d2">eve::physics::jolt::JointBackend::setPrismaticLimits()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a290dafd79a9d79ce615b0f601bc677b0">eve::physics::jolt::JointBackend::setPrismaticMotor()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a888c933416f87925226618da5dfb7b74">eve::physics::jolt::JointBackend::setPrismaticSpring()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#ade687cf3d83599fb73adc1d2c202fa8c">eve::physics::jolt::JointBackend::setRevoluteLimits()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a2428bbb7820caff034307cfa4f45e97c">eve::physics::jolt::JointBackend::setRevoluteMotor()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a3692534d5315f8b70e12b7ac13ab4af8">eve::physics::jolt::JointBackend::setRevoluteSpring()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a54c6016e236e66c0839f56ee6773ec92">eve::physics::jolt::BodyBackend::setRotation()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#ae8c39eeca58bdaa14293a95e391faba9">eve::physics::jolt::JointBackend::setSphericalMotor()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a1ad84e2e199b84222277be220a225811">eve::physics::jolt::JointBackend::setSphericalTwistLimits()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a58960ead33866be8b3f99a5a6d3e1b71">eve::physics::jolt::BodyBackend::setTargetTransform()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#ab2b1d4c1a215bc0bacaf24aca4db1959">eve::physics::jolt::JointBackend::setWeldAngularSpring()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#af97e3f79380fa1ad84205f2d5b49243c">eve::physics::jolt::JointBackend::setWeldLinearSpring()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a1d16ecf1640d9ddfdc24fbdcbfa0a1a6">eve::physics::jolt::JointBackend::setWheelSpinMotor()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#ac7cfa11c4ad9e7adbd52f3e4c9617b8f">eve::physics::jolt::JointBackend::setWheelSteering()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#ab4b35a6c70f0b295d4242e06e06dc0c1">eve::physics::jolt::JointBackend::setWheelSteeringLimits()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#ac2b609c2ffec6c04f394c1ae8a704d1a">eve::physics::jolt::JointBackend::setWheelSuspension()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#abbd9c246a1638e2954665d2daa240c05">eve::physics::jolt::JointBackend::setWheelSuspensionLimits()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ae17cfb1dfa39bbcb0d5a894410e0ed67">eve::physics::jolt::WorldBackend::sphereCast()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#a43a24bd931079f4241c22c7619a5e58f">eve::physics::jolt::ShapeBackend::testPoint()</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#adb3c093a63c7b72947e1df16fd56f998">validateMaterial()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#af4b7013db3c8fdeb3e896cab251d0da6">eve::physics::jolt::BodyBackend::worldToLocalPoint()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a2af06318cd5904082962fcf474115d23">eve::physics::jolt::BodyBackend::worldToLocalPointOwned()</a>, and <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#ac27cdda3742f5c7263e4d28657f2239c">eve::physics::jolt::BodyBackend::worldToLocalVector()</a>.</p>
+
+</div>
+</div>
+<a id="a42292bb02f8e40379172b326628b7f36" name="a42292bb02f8e40379172b326628b7f36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42292bb02f8e40379172b326628b7f36">&#9670;&#160;</a></span>makeWorld()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1IWorldBackend3D.html">IWorldBackend3D</a> &gt; &gt; eve::physics::jolt::makeWorld </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>owner</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>sleep</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates the native Jolt provider; world owns it and calls it only on the simulation thread. @cost Allocates broad phase, body pool and solver workspace once per world. </p>
+
+<p class="reference">References <a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a160c16b0ef12fa4a40f5ba56c8f77934">success()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a0ca986a82beef1b0a161aa9bb10885e1" name="a0ca986a82beef1b0a161aa9bb10885e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ca986a82beef1b0a161aa9bb10885e1">&#9670;&#160;</a></span>notifyJointShapeChanged()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::physics::jolt::notifyJointShapeChanged </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html">State</a> &amp;&#160;</td>
+          <td class="paramname"><em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">JPH::BodyID&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">JPH::Vec3Arg&#160;</td>
+          <td class="paramname"><em>delta</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Recomputes constraint COM offsets after a successful native shape replacement. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, and <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a3963cc51bf59971a83e4221ab661658f">replaceShapes()</a>, and <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a08cc2543d709b1dc0a6e8dcafd323648">eve::physics::jolt::BodyBackend::setMassProperties()</a>.</p>
+
+</div>
+</div>
+<a id="a371c0a0cf8e5f1f437deb7e9dd51e1ac" name="a371c0a0cf8e5f1f437deb7e9dd51e1ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a371c0a0cf8e5f1f437deb7e9dd51e1ac">&#9670;&#160;</a></span>overlapVolume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">JPH::AllHitCollisionCollector&lt; JPH::CollideShapeCollector &gt; eve::physics::jolt::overlapVolume </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html">State</a> &amp;&#160;</td>
+          <td class="paramname"><em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1physics_1_1jolt_1_1QueryVolume.html">QueryVolume</a> &amp;&#160;</td>
+          <td class="paramname"><em>volume</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>separation</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Collects owning native records for this synchronous query; no pointers escape. </p>
+
+<p class="reference">References <a class="el" href="ActRuntime_8cpp.html#a018d911642549bef4b2ab9f075fa7b13">hits</a>, <a class="el" href="TreeMesh_8cpp.html#a3d47f7e2bf80c3044a1c4fb985d08565">separation</a>, <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, and <a class="el" href="AudioCapabilities_8cpp.html#a8eb3ef4958b442309868039dbab6f0bf">volume</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a412987d93918d5ebf6f24a0ca2e35057">eve::physics::jolt::WorldBackend::moveCapsuleOwned()</a>, and <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a5fc3400980473a87880a39418e1f4fcb">eve::physics::jolt::WorldBackend::overlapQuery()</a>.</p>
+
+</div>
+</div>
+<a id="aa89cb35661dc2d6f9b656fad5a0f4f60" name="aa89cb35661dc2d6f9b656fad5a0f4f60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa89cb35661dc2d6f9b656fad5a0f4f60">&#9670;&#160;</a></span>pairKey()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">JPH::uint64 eve::physics::jolt::pairKey </td>
+          <td>(</td>
+          <td class="paramtype">JPH::BodyID&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">JPH::BodyID&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Counts suppression references for one native pair; sequence numbers prevent reuse aliases. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a4400a806d8aefddac0118571c42caadb">eve::physics::jolt::JointBackend::destroy()</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a5aa001b43a917c5821c311fdf2b82902">eve::physics::jolt::Listener::OnContactValidate()</a>, and <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a8da19b14f39b081534b0ddc797ff251f">eve::physics::jolt::JointBackend::setCollideConnected()</a>.</p>
+
+</div>
+</div>
+<a id="a855e75ffa9cd0b1750ce978e34931bfa" name="a855e75ffa9cd0b1750ce978e34931bfa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a855e75ffa9cd0b1750ce978e34931bfa">&#9670;&#160;</a></span>queryHit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1physics_1_1RayHit3D.html">RayHit3D</a> eve::physics::jolt::queryHit </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html">State</a> &amp;&#160;</td>
+          <td class="paramname"><em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">JPH::BodyID&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const JPH::SubShapeID &amp;&#160;</td>
+          <td class="paramname"><em>sub</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">JPH::RVec3Arg&#160;</td>
+          <td class="paramname"><em>point</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">JPH::Vec3Arg&#160;</td>
+          <td class="paramname"><em>normal</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>fraction</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Projects a validated native hit into an owning result on the idle simulation thread. </p>
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a835b0fb30d3f5282c71137e4b7c55586">child()</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a7e9ff46bba93a2218f5cba6accc0894b">contactMaterial()</a>, <a class="el" href="VehicleTires3D_8cpp.html#a27d4b30c99badaef20fd27a74112b5ec">fraction</a>, <a class="el" href="structeve_1_1physics_1_1RayHit3D.html#a61a64843d3141b33665a73cf8e76f052">eve::physics::RayHit3D::hit</a>, <a class="el" href="ModelRenderer_8cpp.html#a7fc298ed6f70a0822720769c13216978">normal</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="GraphicsShaderResources_8cpp.html#ac49da6a9b4532c873ea3cd746ab99862">shape</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="Achievement_8cpp.html#a020c193a82d20482db5e835758dbdd9c">sub</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a0195f039d4918a3082e52bbb01ed7b24">triangleIndex()</a>, and <a class="el" href="structeve_1_1physics_1_1SurfaceMaterial3D.html#a893eb62d8834aa2b86130ac9bc22e4b8">eve::physics::SurfaceMaterial3D::userMaterialId</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a6dac62ec8c43f5b92c25cf3622136169">eve::physics::jolt::WorldBackend::castQuery()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a5fc3400980473a87880a39418e1f4fcb">eve::physics::jolt::WorldBackend::overlapQuery()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ada7641a97ace76dedf3a3584a1fccc05">eve::physics::jolt::WorldBackend::rayCastAll()</a>, and <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a058e99ce47cb9cda1a40c583726c9d8b">eve::physics::jolt::WorldBackend::rayCastFiltered()</a>.</p>
+
+</div>
+</div>
+<a id="a060c30e6482690ebf09f28d79eb34018" name="a060c30e6482690ebf09f28d79eb34018"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a060c30e6482690ebf09f28d79eb34018">&#9670;&#160;</a></span>rejected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; eve::physics::jolt::rejected </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>operation</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7">eve::DiagnosticCode</a>&#160;</td>
+          <td class="paramname"><em>code</em> = <code><a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::DiagnosticCode::Unsupported</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="GltfAnimation_8cpp.html#ae9304e5e48b5f29bd2351ffc45b2b11a">code</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a8eb61c055066a5b5dd7b35ac5b9341d2">cook()</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a405ce199fa5e1b12e7872bb8c7ea5131">cookMesh()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a68ddb7898d76bee0ae43fa4d5447fc2a">eve::physics::jolt::BodyBackend::createShape()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#afb4d9f457e83b8e149998846df719ec3">eve::physics::jolt::BodyBackend::getLocalPointVelocity()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#aa576afea23fad0375aa3b03f24590f18">eve::physics::jolt::BodyBackend::getWorldPointVelocity()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a1ee07831788334275ecdd9bbda1a6b30">eve::physics::jolt::BodyBackend::localToWorldPoint()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#ae65ac73c5dfc69d9ea1c2b0a17059e75">eve::physics::jolt::BodyBackend::localToWorldVector()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#af4b7013db3c8fdeb3e896cab251d0da6">eve::physics::jolt::BodyBackend::worldToLocalPoint()</a>, and <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#ac27cdda3742f5c7263e4d28657f2239c">eve::physics::jolt::BodyBackend::worldToLocalVector()</a>.</p>
+
+</div>
+</div>
+<a id="a3963cc51bf59971a83e4221ab661658f" name="a3963cc51bf59971a83e4221ab661658f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3963cc51bf59971a83e4221ab661658f">&#9670;&#160;</a></span>replaceShapes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::physics::jolt::replaceShapes </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1physics_1_1jolt_1_1BodyState.html">BodyState</a> &amp;&#160;</td>
+          <td class="paramname"><em>body</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::shared_ptr&lt; <a class="el" href="structeve_1_1physics_1_1jolt_1_1ShapeState.html">ShapeState</a> &gt; &gt; &amp;&#160;</td>
+          <td class="paramname"><em>shapes</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a0ca986a82beef1b0a161aa9bb10885e1">notifyJointShapeChanged()</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, <a class="el" href="GraphicsShaderResources_8cpp.html#ac49da6a9b4532c873ea3cd746ab99862">shape</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, and <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a160c16b0ef12fa4a40f5ba56c8f77934">success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a68ddb7898d76bee0ae43fa4d5447fc2a">eve::physics::jolt::BodyBackend::createShape()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#aaec6a87a9faf6a975567634b2323f0eb">eve::physics::jolt::ShapeBackend::destroy()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#ab8c763db25d2615f999a361a7b2ff521">eve::physics::jolt::ShapeBackend::rebuild()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#adf7d0aab3b39452b09696904f16841ae">eve::physics::jolt::BodyBackend::resetMassProperties()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#a3e5439ecc9a410497f7f84f6f21fdcb4">eve::physics::jolt::ShapeBackend::setDensity()</a>, and <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a780e1579a748e60f3d5ca589351de6f5">eve::physics::jolt::BodyBackend::setType()</a>.</p>
+
+</div>
+</div>
+<a id="a03b4aefa57c3af73a5597dd12454822a" name="a03b4aefa57c3af73a5597dd12454822a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03b4aefa57c3af73a5597dd12454822a">&#9670;&#160;</a></span>setDistanceLength()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::physics::jolt::setDistanceLength </td>
+          <td>(</td>
+          <td class="paramtype">JPH::TwoBodyConstraint &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>length</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Updates an already validated private distance constraint, between simulation steps. </p>
+
+<p class="reference">References <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a1df80dbcb6dda731c345e52e5ead3bb5">eve::physics::jolt::JointBackend::setDistanceLength()</a>.</p>
+
+</div>
+</div>
+<a id="a834087cb48452b215a004143e09139c8" name="a834087cb48452b215a004143e09139c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a834087cb48452b215a004143e09139c8">&#9670;&#160;</a></span>setDistanceLimits()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::physics::jolt::setDistanceLimits </td>
+          <td>(</td>
+          <td class="paramtype">JPH::TwoBodyConstraint &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>enabled</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>lo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>hi</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configures its independent hard limits after validation; no allocation or callbacks. </p>
+
+<p class="reference">References <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>, <a class="el" href="Poof_8cpp.html#a9f80f83035c8874fd5277d4cbaf76552">hi</a>, <a class="el" href="Poof_8cpp.html#a38679ec7be54767d8559b4bdac308746">lo</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a99407f3ec8c664dc8064e3945a9e8fe8">eve::physics::jolt::JointBackend::setDistanceLimits()</a>.</p>
+
+</div>
+</div>
+<a id="af62d677fac3dc1cb6995db561590b2f5" name="af62d677fac3dc1cb6995db561590b2f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af62d677fac3dc1cb6995db561590b2f5">&#9670;&#160;</a></span>setDistanceMotor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::physics::jolt::setDistanceMotor </td>
+          <td>(</td>
+          <td class="paramtype">JPH::TwoBodyConstraint &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>enabled</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>speed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>force</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configures its independent motor after validation; no allocation or callbacks. </p>
+
+<p class="reference">References <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>, <a class="el" href="ForceBatch_8cpp.html#ac121c3cb2e28c57adccb25d2f8f5bff7">force</a>, <a class="el" href="CollectBurst_8cpp.html#a6dc6e6f3c75c509ce943163afb5dade7">speed</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a89edc3cfdc43c415562639ca46bbbf12">eve::physics::jolt::JointBackend::setDistanceMotor()</a>.</p>
+
+</div>
+</div>
+<a id="a0097636f0456970650f923fa01ccd395" name="a0097636f0456970650f923fa01ccd395"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0097636f0456970650f923fa01ccd395">&#9670;&#160;</a></span>setDistanceSpring()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::physics::jolt::setDistanceSpring </td>
+          <td>(</td>
+          <td class="paramtype">JPH::TwoBodyConstraint &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>enabled</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>hertz</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>damping</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configures its independent spring after validation; no allocation or callbacks. </p>
+
+<p class="reference">References <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a8133aa4e82258d92be2be9c8049534d7">eve::physics::jolt::JointBackend::setDistanceSpring()</a>.</p>
+
+</div>
+</div>
+<a id="a160c16b0ef12fa4a40f5ba56c8f77934" name="a160c16b0ef12fa4a40f5ba56c8f77934"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a160c16b0ef12fa4a40f5ba56c8f77934">&#9670;&#160;</a></span>success()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::physics::jolt::success </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a235a0f0c722ac914de268b5df42ded68">eve::physics::jolt::BodyBackend::applyAngularImpulse()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#af52ff01d3e2896f35f2b712006bd8f28">eve::physics::jolt::BodyBackend::applyForce()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a592e34dcb5ddff6c8d10d2a9277372f0">eve::physics::jolt::BodyBackend::applyForceAt()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a2c38df2d5b7690dc0bd4908240f5a616">eve::physics::jolt::BodyBackend::applyLinearImpulse()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#ad0dbc6754ad241cd476d09868c8635a8">eve::physics::jolt::BodyBackend::applyLinearImpulseAt()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a8e469e35163630868f1dfe4d19c69c24">eve::physics::jolt::BodyBackend::applyTorque()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ac9ef913a8eeb486fd7938a80b1fa8d12">eve::physics::jolt::WorldBackend::collectEvents()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#aa6c2d95075b4ac5f84085f1a49cdd7c3">eve::physics::jolt::WorldBackend::createBody()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a68ddb7898d76bee0ae43fa4d5447fc2a">eve::physics::jolt::BodyBackend::createShape()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#a691e75eecb7159ab4bfafbecba2f8c73">eve::physics::jolt::ShapeBackend::enableHitEvents()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#a4b37cb75b946fbdcd9e788abc175dff2">eve::physics::jolt::ShapeBackend::enablePreSolveEvents()</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a42292bb02f8e40379172b326628b7f36">makeWorld()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#ab8c763db25d2615f999a361a7b2ff521">eve::physics::jolt::ShapeBackend::rebuild()</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a3963cc51bf59971a83e4221ab661658f">replaceShapes()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a069e9928fbc6e0e5d846b7d76046b65e">eve::physics::jolt::BodyBackend::setActive()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a491e98ce2388bce6bd0e94732af2cdb7">eve::physics::jolt::BodyBackend::setAngularDamping()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a6621f11497a189c16f928e97ed71a5e1">eve::physics::jolt::BodyBackend::setAngularVelocity()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#ab1e5e30f1df0df13779ad7b70407fff9">eve::physics::jolt::BodyBackend::setAwake()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a5bde41689eed0550a43aa7b74db09a37">eve::physics::jolt::BodyBackend::setBullet()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1JointBackend.html#a8da19b14f39b081534b0ddc797ff251f">eve::physics::jolt::JointBackend::setCollideConnected()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a356a8f4b029e4730e5118105841b38f3">eve::physics::jolt::WorldBackend::setContactRecycleDistance()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a3c5880bafa2cd4ba7bd716b33ddcfab0">eve::physics::jolt::WorldBackend::setContinuousCollisionEnabled()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#a3e5439ecc9a410497f7f84f6f21fdcb4">eve::physics::jolt::ShapeBackend::setDensity()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#acd0c73acad32acadb36b1059ef452dfe">eve::physics::jolt::ShapeBackend::setFilter()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#af89c1721a3daa74e19c7c4ecd77544b1">eve::physics::jolt::BodyBackend::setFixedRotation()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#a58e0b28e0f93ffdf766b1fb26a21ef68">eve::physics::jolt::ShapeBackend::setFriction()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a83c7dbb926ea6a4a8780018259619944">eve::physics::jolt::WorldBackend::setGravity()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a26e8b020aeee66025dafa4a58b17e370">eve::physics::jolt::BodyBackend::setGravityScale()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ad64855a2792a2fb5b3d12d5ca446e658">eve::physics::jolt::WorldBackend::setHitEventThreshold()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a99f2ce60411c620d95d8570428f7dd85">eve::physics::jolt::BodyBackend::setLinearDamping()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a59c8c35c6fc5f8562cdf2999b1b73952">eve::physics::jolt::BodyBackend::setLinearVelocity()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a08cc2543d709b1dc0a6e8dcafd323648">eve::physics::jolt::BodyBackend::setMassProperties()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#ac593f54f0bfcf248a2b2c884409fa5fa">eve::physics::jolt::ShapeBackend::setMaterial()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a4fb0305349bc2700b708eecd290a98f3">eve::physics::jolt::WorldBackend::setMaximumLinearSpeed()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#adfb61f29333fcb1b71d24568132e243c">eve::physics::jolt::ShapeBackend::setMeshMaterial()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#aea1255130a11d21074750e15e88da237">eve::physics::jolt::BodyBackend::setMotionLocks()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a8ea10801cbe3ffcc67aaf532b06b3bfb">eve::physics::jolt::WorldBackend::setMoverUp()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a4b678f154b21f93e59ea25013f75e6cc">eve::physics::jolt::BodyBackend::setPosition()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#a6d7cf96d6ef553761f0176fafbee9959">eve::physics::jolt::ShapeBackend::setRestitution()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a67362bf2721b6bc637dc4ac37677c743">eve::physics::jolt::WorldBackend::setRestitutionThreshold()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a54c6016e236e66c0839f56ee6773ec92">eve::physics::jolt::BodyBackend::setRotation()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#af4ee23bf6ff0f6fe0015c2454fd2d226">eve::physics::jolt::BodyBackend::setSleepEnabled()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#ad5d855ac4442801ba75229385174691d">eve::physics::jolt::BodyBackend::setSleepThreshold()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a58960ead33866be8b3f99a5a6d3e1b71">eve::physics::jolt::BodyBackend::setTargetTransform()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1BodyBackend.html#a780e1579a748e60f3d5ca589351de6f5">eve::physics::jolt::BodyBackend::setType()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a0b4970431649936c9771ab2462908795">eve::physics::jolt::WorldBackend::setWarmStartingEnabled()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ad04ef2769f4d2c60e351a8ce5d3a7611">eve::physics::jolt::WorldBackend::swapTopology()</a>, and <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#adb3c093a63c7b72947e1df16fd56f998">validateMaterial()</a>.</p>
+
+</div>
+</div>
+<a id="afc6ce1119a0307931b0b78a6fa80fd73" name="afc6ce1119a0307931b0b78a6fa80fd73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc6ce1119a0307931b0b78a6fa80fd73">&#9670;&#160;</a></span>sweepVolume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">JPH::AllHitCollisionCollector&lt; JPH::CastShapeCollector &gt; eve::physics::jolt::sweepVolume </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html">State</a> &amp;&#160;</td>
+          <td class="paramname"><em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1physics_1_1jolt_1_1QueryVolume.html">QueryVolume</a> &amp;&#160;</td>
+          <td class="paramname"><em>volume</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">JPH::Vec3Arg&#160;</td>
+          <td class="paramname"><em>delta</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sweeps one ephemeral convex volume; results are local to its starting position. </p>
+
+<p class="reference">References <a class="el" href="ActRuntime_8cpp.html#a018d911642549bef4b2ab9f075fa7b13">hits</a>, <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, and <a class="el" href="AudioCapabilities_8cpp.html#a8eb3ef4958b442309868039dbab6f0bf">volume</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a6dac62ec8c43f5b92c25cf3622136169">eve::physics::jolt::WorldBackend::castQuery()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a412987d93918d5ebf6f24a0ca2e35057">eve::physics::jolt::WorldBackend::moveCapsuleOwned()</a>, and <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ae17cfb1dfa39bbcb0d5a894410e0ed67">eve::physics::jolt::WorldBackend::sphereCast()</a>.</p>
+
+</div>
+</div>
+<a id="a0195f039d4918a3082e52bbb01ed7b24" name="a0195f039d4918a3082e52bbb01ed7b24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0195f039d4918a3082e52bbb01ed7b24">&#9670;&#160;</a></span>triangleIndex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::physics::jolt::triangleIndex </td>
+          <td>(</td>
+          <td class="paramtype">const JPH::Body &amp;&#160;</td>
+          <td class="paramname"><em>body</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const JPH::SubShapeID &amp;&#160;</td>
+          <td class="paramname"><em>id</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a7e9ff46bba93a2218f5cba6accc0894b">contactMaterial()</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a855e75ffa9cd0b1750ce978e34931bfa">queryHit()</a>, and <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a98571c0e1c3309c13950eb16e6606c5d">eve::physics::jolt::WorldBackend::rayCastOwned()</a>.</p>
+
+</div>
+</div>
+<a id="adb3c093a63c7b72947e1df16fd56f998" name="adb3c093a63c7b72947e1df16fd56f998"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb3c093a63c7b72947e1df16fd56f998">&#9670;&#160;</a></span>validateMaterial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::physics::jolt::validateMaterial </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1physics_1_1SurfaceMaterial3D.html">SurfaceMaterial3D</a>&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#ac0df21520f44c5fb4fdfdee15beea725">isFinite()</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a160c16b0ef12fa4a40f5ba56c8f77934">success()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#ab8c763db25d2615f999a361a7b2ff521">eve::physics::jolt::ShapeBackend::rebuild()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#ac593f54f0bfcf248a2b2c884409fa5fa">eve::physics::jolt::ShapeBackend::setMaterial()</a>, and <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#adfb61f29333fcb1b71d24568132e243c">eve::physics::jolt::ShapeBackend::setMeshMaterial()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

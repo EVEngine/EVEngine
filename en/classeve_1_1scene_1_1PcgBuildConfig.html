@@ -1,0 +1,391 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::scene::PcgBuildConfig Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1scene.html">scene</a></li><li class="navelem"><a class="el" href="classeve_1_1scene_1_1PcgBuildConfig.html">PcgBuildConfig</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1scene_1_1PcgBuildConfig-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::scene::PcgBuildConfig Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Caller-owned Pcg publication configuration and ordered build history.  
+ <a href="classeve_1_1scene_1_1PcgBuildConfig.html#details">More...</a></p>
+
+<p><code>#include &lt;PcgBuildConfig.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab6976390d93645bcc0ca01a8db2245d9" id="r_ab6976390d93645bcc0ca01a8db2245d9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1PcgBuildConfig.html#ab6976390d93645bcc0ca01a8db2245d9">setPublicationType</a> (int <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>)</td></tr>
+<tr class="memdesc:ab6976390d93645bcc0ca01a8db2245d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set publication type, where 0 is Addressables and 1 is RegularBuild.  <br /></td></tr>
+<tr class="separator:ab6976390d93645bcc0ca01a8db2245d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1124b310942f1178a30bd6660cc67f7" id="r_aa1124b310942f1178a30bd6660cc67f7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1PcgBuildConfig.html#aa1124b310942f1178a30bd6660cc67f7">getPublicationType</a> () const noexcept</td></tr>
+<tr class="memdesc:aa1124b310942f1178a30bd6660cc67f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return publication type.  <br /></td></tr>
+<tr class="separator:aa1124b310942f1178a30bd6660cc67f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a281e27b9a54c0f075bf1a7cbaae36e47" id="r_a281e27b9a54c0f075bf1a7cbaae36e47"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1PcgBuildConfig.html#a281e27b9a54c0f075bf1a7cbaae36e47">addHistory</a> (int <a class="el" href="UiPreview_8cpp.html#a125628117df0d6a7dd6caa43f2afa61c">category</a>, const std::string &amp;sceneName, int64_t timestamp)</td></tr>
+<tr class="memdesc:a281e27b9a54c0f075bf1a7cbaae36e47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append one ordered build history entry.  <br /></td></tr>
+<tr class="separator:a281e27b9a54c0f075bf1a7cbaae36e47"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abeb27ee5101c86c0a88d4df11565b805" id="r_abeb27ee5101c86c0a88d4df11565b805"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1PcgBuildConfig.html#abeb27ee5101c86c0a88d4df11565b805">clearHistory</a> () noexcept</td></tr>
+<tr class="memdesc:abeb27ee5101c86c0a88d4df11565b805"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear all history entries.  <br /></td></tr>
+<tr class="separator:abeb27ee5101c86c0a88d4df11565b805"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79a0a5f6b476b7f2252d64168730d801" id="r_a79a0a5f6b476b7f2252d64168730d801"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1PcgBuildConfig.html#a79a0a5f6b476b7f2252d64168730d801">getHistoryCount</a> () const noexcept</td></tr>
+<tr class="memdesc:a79a0a5f6b476b7f2252d64168730d801"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return history entry count.  <br /></td></tr>
+<tr class="separator:a79a0a5f6b476b7f2252d64168730d801"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a86a50bb9d07b17f9b14834c90338241d" id="r_a86a50bb9d07b17f9b14834c90338241d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1PcgBuildConfig.html#a86a50bb9d07b17f9b14834c90338241d">getHistoryCategory</a> (uint64_t <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a86a50bb9d07b17f9b14834c90338241d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return category at index.  <br /></td></tr>
+<tr class="separator:a86a50bb9d07b17f9b14834c90338241d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a96ce19e4efb5e949f91177e7ad2bac72" id="r_a96ce19e4efb5e949f91177e7ad2bac72"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1PcgBuildConfig.html#a96ce19e4efb5e949f91177e7ad2bac72">getHistorySceneName</a> (uint64_t <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a96ce19e4efb5e949f91177e7ad2bac72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return scene name at index.  <br /></td></tr>
+<tr class="separator:a96ce19e4efb5e949f91177e7ad2bac72"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad8028122d9f1200d4a0fa35bc3b33ecd" id="r_ad8028122d9f1200d4a0fa35bc3b33ecd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1PcgBuildConfig.html#ad8028122d9f1200d4a0fa35bc3b33ecd">getHistoryTimestamp</a> (uint64_t <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:ad8028122d9f1200d4a0fa35bc3b33ecd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return Unix timestamp at index.  <br /></td></tr>
+<tr class="separator:ad8028122d9f1200d4a0fa35bc3b33ecd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Caller-owned Pcg publication configuration and ordered build history. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a281e27b9a54c0f075bf1a7cbaae36e47" name="a281e27b9a54c0f075bf1a7cbaae36e47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a281e27b9a54c0f075bf1a7cbaae36e47">&#9670;&#160;</a></span>addHistory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::scene::PcgBuildConfig::addHistory </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>category</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>sceneName</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int64_t&#160;</td>
+          <td class="paramname"><em>timestamp</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append one ordered build history entry. </p>
+
+<p class="reference">References <a class="el" href="UiPreview_8cpp.html#a125628117df0d6a7dd6caa43f2afa61c">category</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="abeb27ee5101c86c0a88d4df11565b805" name="abeb27ee5101c86c0a88d4df11565b805"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abeb27ee5101c86c0a88d4df11565b805">&#9670;&#160;</a></span>clearHistory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::scene::PcgBuildConfig::clearHistory </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clear all history entries. </p>
+
+</div>
+</div>
+<a id="a86a50bb9d07b17f9b14834c90338241d" name="a86a50bb9d07b17f9b14834c90338241d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86a50bb9d07b17f9b14834c90338241d">&#9670;&#160;</a></span>getHistoryCategory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt; eve::scene::PcgBuildConfig::getHistoryCategory </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return category at index. </p>
+
+<p class="reference">References <a class="el" href="UiPreview_8cpp.html#a125628117df0d6a7dd6caa43f2afa61c">category</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a79a0a5f6b476b7f2252d64168730d801" name="a79a0a5f6b476b7f2252d64168730d801"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79a0a5f6b476b7f2252d64168730d801">&#9670;&#160;</a></span>getHistoryCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::scene::PcgBuildConfig::getHistoryCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return history entry count. </p>
+
+</div>
+</div>
+<a id="a96ce19e4efb5e949f91177e7ad2bac72" name="a96ce19e4efb5e949f91177e7ad2bac72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96ce19e4efb5e949f91177e7ad2bac72">&#9670;&#160;</a></span>getHistorySceneName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::scene::PcgBuildConfig::getHistorySceneName </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return scene name at index. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ad8028122d9f1200d4a0fa35bc3b33ecd" name="ad8028122d9f1200d4a0fa35bc3b33ecd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8028122d9f1200d4a0fa35bc3b33ecd">&#9670;&#160;</a></span>getHistoryTimestamp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int64_t &gt; eve::scene::PcgBuildConfig::getHistoryTimestamp </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return Unix timestamp at index. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="aa1124b310942f1178a30bd6660cc67f7" name="aa1124b310942f1178a30bd6660cc67f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1124b310942f1178a30bd6660cc67f7">&#9670;&#160;</a></span>getPublicationType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::scene::PcgBuildConfig::getPublicationType </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return publication type. </p>
+
+</div>
+</div>
+<a id="ab6976390d93645bcc0ca01a8db2245d9" name="ab6976390d93645bcc0ca01a8db2245d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6976390d93645bcc0ca01a8db2245d9">&#9670;&#160;</a></span>setPublicationType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::scene::PcgBuildConfig::setPublicationType </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>type</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set publication type, where 0 is Addressables and 1 is RegularBuild. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/scene/<a class="el" href="PcgBuildConfig_8h.html">PcgBuildConfig.h</a></li>
+<li>src/modules/scene/<a class="el" href="PcgBuildConfig_8cpp.html">PcgBuildConfig.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

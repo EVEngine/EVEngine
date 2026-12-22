@@ -1,0 +1,621 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::water Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1water.html">water</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::water Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1water_1_1Drop.html">Drop</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1water_1_1Drops.html">Drops</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning water trajectories; simulation time is supplied by the kernel, with no retained callbacks.  <a href="structeve_1_1stylize_1_1pixelfx_1_1water_1_1Drops.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1water_1_1Mist.html">Mist</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning soft puffs with fixed-step age, growth and damping; no clock/RNG is sampled internally.  <a href="structeve_1_1stylize_1_1pixelfx_1_1water_1_1Mist.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1water_1_1MistPuff.html">MistPuff</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1water_1_1RingOptions.html">RingOptions</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1water_1_1Ripple.html">Ripple</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1water_1_1RippleOptions.html">RippleOptions</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1water_1_1Ripples.html">Ripples</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning spreading crest trains; sequence and fixed-step ages belong to this kernel-local owner.  <a href="structeve_1_1stylize_1_1pixelfx_1_1water_1_1Ripples.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a089eb9b39c3ee98411fa91404ed089d8" id="r_a089eb9b39c3ee98411fa91404ed089d8"><td class="memItemLeft" align="right" valign="top">const std::array&lt; uint32_t, 6 &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1water.html#a089eb9b39c3ee98411fa91404ed089d8">rock</a> ()</td></tr>
+<tr class="memdesc:a089eb9b39c3ee98411fa91404ed089d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the immutable source wet-stone ramp for process lifetime.  <br /></td></tr>
+<tr class="separator:a089eb9b39c3ee98411fa91404ed089d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a618a580569348d6cc204ba51cdee1d5c" id="r_a618a580569348d6cc204ba51cdee1d5c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1water.html#a618a580569348d6cc204ba51cdee1d5c">defaults</a> (<a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;<a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, uint32_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>)</td></tr>
+<tr class="memdesc:a618a580569348d6cc204ba51cdee1d5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the owning source water ramp during cold configuration preparation. @cost Allocates eight colors per preparation; retain the prepared configuration across frames.  <br /></td></tr>
+<tr class="separator:a618a580569348d6cc204ba51cdee1d5c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c3767cf788b49c77b29f9b611f147ed" id="r_a1c3767cf788b49c77b29f9b611f147ed"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1water.html#a1c3767cf788b49c77b29f9b611f147ed">ring</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, double <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, double <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, double <a class="el" href="PrefabActionCapabilities_8cpp.html#a45a3b372c24413308bf197591146bde9">sy</a>, double <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, std::span&lt; const uint32_t &gt; <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1water_1_1RingOptions.html">RingOptions</a> o={})</td></tr>
+<tr class="memdesc:a1c3767cf788b49c77b29f9b611f147ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw source crest trains; all input spans are borrowed synchronously and never retained. @cost Work grows with crest circumference per draw; allocate the target once across frames.  <br /></td></tr>
+<tr class="separator:a1c3767cf788b49c77b29f9b611f147ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a89a57105e4bc6882279b04eea2567b7c" id="r_a89a57105e4bc6882279b04eea2567b7c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1water.html#a89a57105e4bc6882279b04eea2567b7c">bead</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, double <a class="el" href="PortableWorldSnapshot_8cpp.html#a81574a53ca33ab2f60f6481c61e3da21">vx</a>, double <a class="el" href="PortableWorldSnapshot_8cpp.html#a56ab444d63dfde57a24271cbe3097fdb">vy</a>, double <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, std::span&lt; const uint32_t &gt; <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>, double <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>=1)</td></tr>
+<tr class="memdesc:a89a57105e4bc6882279b04eea2567b7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw one source water bead and speed-dependent tail, borrowing the ramp only during this call.  <br /></td></tr>
+<tr class="separator:a89a57105e4bc6882279b04eea2567b7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5545e5ca56b05d94c98097ff1ae9bc5f" id="r_a5545e5ca56b05d94c98097ff1ae9bc5f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1water.html#a5545e5ca56b05d94c98097ff1ae9bc5f">billow</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, double <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, std::span&lt; const uint32_t &gt; <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>, double <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>=1)</td></tr>
+<tr class="memdesc:a5545e5ca56b05d94c98097ff1ae9bc5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw one source foam billow using synchronous target/ramp borrows; no references are retained.  <br /></td></tr>
+<tr class="separator:a5545e5ca56b05d94c98097ff1ae9bc5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab21a207d42fafdb473e1355a8cde2236" id="r_ab21a207d42fafdb473e1355a8cde2236"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1water.html#ab21a207d42fafdb473e1355a8cde2236">lace</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, double <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, double rx, double <a class="el" href="Portal_8cpp.html#a03e8e5cd4bdc88ed7aac05700bb3aadd">ry</a>, double <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, std::span&lt; const uint32_t &gt; <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>, double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, uint32_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>=0)</td></tr>
+<tr class="memdesc:ab21a207d42fafdb473e1355a8cde2236"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a borrowed-ramp foam field, with synchronous samplers and no retained pointers.  <br /></td></tr>
+<tr class="separator:ab21a207d42fafdb473e1355a8cde2236"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a744f945120d1eebfbc685d2420bac419" id="r_a744f945120d1eebfbc685d2420bac419"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1water.html#a744f945120d1eebfbc685d2420bac419">pebble</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, double <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, std::span&lt; const uint32_t &gt; <a class="el" href="SummonRise_8cpp.html#a333b77f7cbe2d5a0e66fa79b45b0bd22">ST</a>)</td></tr>
+<tr class="memdesc:a744f945120d1eebfbc685d2420bac419"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw one wet pebble; target/ramp are borrowed synchronously with no retained callbacks.  <br /></td></tr>
+<tr class="separator:a744f945120d1eebfbc685d2420bac419"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="a89a57105e4bc6882279b04eea2567b7c" name="a89a57105e4bc6882279b04eea2567b7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89a57105e4bc6882279b04eea2567b7c">&#9670;&#160;</a></span>bead()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::water::bead </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>vx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>vy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>s</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>C</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>a</em> = <code>1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw one source water bead and speed-dependent tail, borrowing the ramp only during this call. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a52d960ff6da48c41a3e233875161637b">eve::stylize::pixelfx::jsHypot2()</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="CollectBurst_8cpp.html#a6dc6e6f3c75c509ce943163afb5dade7">speed</a>, <a class="el" href="McpRuntimeTools_8cpp.html#af23615f77f8f5d06d54fad0fef0d1522">tail</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="el" href="Meteor_8cpp.html#a5f127b0b0891390272955da622cad7e6">ux</a>, <a class="el" href="Meteor_8cpp.html#aada8003d93b74a0f839bdfcc7875e0d9">uy</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a81574a53ca33ab2f60f6481c61e3da21">vx</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a56ab444d63dfde57a24271cbe3097fdb">vy</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a369bb2c02a1c8f416e6c8c3e1ffad855">eve::stylize::pixelfx::WHITE</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="BluntHit_8cpp.html#a2dfcbcba4702a95f8214ef08153a9707">Y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1water_1_1Drops.html#acc83641b63cfdbc1e2afe5aeeaa2c6b1">eve::stylize::pixelfx::water::Drops::draw()</a>.</p>
+
+</div>
+</div>
+<a id="a5545e5ca56b05d94c98097ff1ae9bc5f" name="a5545e5ca56b05d94c98097ff1ae9bc5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5545e5ca56b05d94c98097ff1ae9bc5f">&#9670;&#160;</a></span>billow()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::water::billow </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>r</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>C</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>a</em> = <code>1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw one source foam billow using synchronous target/ramp borrows; no references are retained. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a369bb2c02a1c8f416e6c8c3e1ffad855">eve::stylize::pixelfx::WHITE</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a618a580569348d6cc204ba51cdee1d5c" name="a618a580569348d6cc204ba51cdee1d5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a618a580569348d6cc204ba51cdee1d5c">&#9670;&#160;</a></span>defaults()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::water::defaults </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>s</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>seed</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the owning source water ramp during cold configuration preparation. @cost Allocates eight colors per preparation; retain the prepared configuration across frames. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab51c89c943b79aeeb1c64be7f61b1690">eve::stylize::pixelfx::hex()</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a369bb2c02a1c8f416e6c8c3e1ffad855">eve::stylize::pixelfx::WHITE</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ad2e0aeff4833c2967a926f1dacc96cc8">eve::stylize::pixelfx::dripDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#af1f143817a807e7da256dba4a3b8a74a">eve::stylize::pixelfx::geyserDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a786bdb61bebf0d0bca1c2d7f68758806">eve::stylize::pixelfx::waterOrbDescriptor()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a706f727776f47372b7e19182bf71037f">eve::stylize::pixelfx::waveCrashDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="ab21a207d42fafdb473e1355a8cde2236" name="ab21a207d42fafdb473e1355a8cde2236"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab21a207d42fafdb473e1355a8cde2236">&#9670;&#160;</a></span>lace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::water::lace </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>cx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>cy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>ry</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>k</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>C</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>seed</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw a borrowed-ramp foam field, with synchronous samplers and no retained pointers. </p>
+
+<p class="reference">References <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>, <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="ActionGuidePack_8cpp.html#ac92982379801b37a18b5ef8cccba0e6b">m</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ae0f9d4c6ebca1803666a33050c1f7863">eve::stylize::pixelfx::noise2()</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="Portal_8cpp.html#a7fcdc676efc52d3bc1359eb1490ebe81">rx</a>, <a class="el" href="Portal_8cpp.html#a03e8e5cd4bdc88ed7aac05700bb3aadd">ry</a>, <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#a45a3b372c24413308bf197591146bde9">sy</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a369bb2c02a1c8f416e6c8c3e1ffad855">eve::stylize::pixelfx::WHITE</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a744f945120d1eebfbc685d2420bac419" name="a744f945120d1eebfbc685d2420bac419"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a744f945120d1eebfbc685d2420bac419">&#9670;&#160;</a></span>pebble()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::water::pebble </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>r</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>ST</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw one wet pebble; target/ramp are borrowed synchronously with no retained callbacks. </p>
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a52d960ff6da48c41a3e233875161637b">eve::stylize::pixelfx::jsHypot2()</a>, <a class="el" href="Freeze_8cpp.html#a639ac857fceb50a9cc69a8c138943b6e">lit</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="ImageData_8cpp.html#aecb57814a4eed9c5ec6047d3af2a9488">px</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a709aad4619f93afb87fab238013812b2">py</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="SummonRise_8cpp.html#a333b77f7cbe2d5a0e66fa79b45b0bd22">ST</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a1c3767cf788b49c77b29f9b611f147ed" name="a1c3767cf788b49c77b29f9b611f147ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c3767cf788b49c77b29f9b611f147ed">&#9670;&#160;</a></span>ring()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::water::ring </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>cx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>cy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>r</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>sy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>k</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>C</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1water_1_1RingOptions.html">RingOptions</a>&#160;</td>
+          <td class="paramname"><em>o</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw source crest trains; all input spans are borrowed synchronously and never retained. @cost Work grows with crest circumference per draw; allocate the target once across frames. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1water_1_1Ripples.html#ac34d4cd482fc9776c90319762f343304">eve::stylize::pixelfx::water::Ripples::draw()</a>.</p>
+
+</div>
+</div>
+<a id="a089eb9b39c3ee98411fa91404ed089d8" name="a089eb9b39c3ee98411fa91404ed089d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a089eb9b39c3ee98411fa91404ed089d8">&#9670;&#160;</a></span>rock()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::array&lt; uint32_t, 6 &gt; &amp; eve::stylize::pixelfx::water::rock </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the immutable source wet-stone ramp for process lifetime. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab51c89c943b79aeeb1c64be7f61b1690">eve::stylize::pixelfx::hex()</a>, and <a class="el" href="IceShatter_8cpp.html#abbd628111342a0d31f1ebc073b90fbff">ramp</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

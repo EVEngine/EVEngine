@@ -1,0 +1,317 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::animation::MotionSearchRange Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation.html">animation</a></li><li class="navelem"><a class="el" href="structeve_1_1animation_1_1MotionSearchRange.html">MotionSearchRange</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1animation_1_1MotionSearchRange-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::animation::MotionSearchRange Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning candidate interval in seconds in a database clip; endpoints inclusive.  
+ <a href="structeve_1_1animation_1_1MotionSearchRange.html#details">More...</a></p>
+
+<p><code>#include &lt;MotionMatcher.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a8133f4347d898915f6b6c2ace6a29475" id="r_a8133f4347d898915f6b6c2ace6a29475"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1MotionSearchRange.html#a8133f4347d898915f6b6c2ace6a29475">clipIndex</a> = 0</td></tr>
+<tr class="separator:a8133f4347d898915f6b6c2ace6a29475"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ce30cea382f871faecf2191bf139657" id="r_a0ce30cea382f871faecf2191bf139657"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1MotionSearchRange.html#a0ce30cea382f871faecf2191bf139657">start</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a0ce30cea382f871faecf2191bf139657"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a86f32e4f8bfd0910326e96f3a9f0f283" id="r_a86f32e4f8bfd0910326e96f3a9f0f283"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1MotionSearchRange.html#a86f32e4f8bfd0910326e96f3a9f0f283">end</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a86f32e4f8bfd0910326e96f3a9f0f283"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada4c38489c742c263164e8ce6176d77b" id="r_ada4c38489c742c263164e8ce6176d77b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1MotionSearchRange.html#ada4c38489c742c263164e8ce6176d77b">costBias</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ada4c38489c742c263164e8ce6176d77b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af9c27428f1575ab31a90af3131ea1fda" id="r_af9c27428f1575ab31a90af3131ea1fda"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1MotionSearchRange.html#af9c27428f1575ab31a90af3131ea1fda">disableReselection</a> = false</td></tr>
+<tr class="separator:af9c27428f1575ab31a90af3131ea1fda"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b0133d98c8b257af0d8243ac4f47ed5" id="r_a1b0133d98c8b257af0d8243ac4f47ed5"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1animation_1_1MotionTransitionBlock.html">MotionTransitionBlock</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1MotionSearchRange.html#a1b0133d98c8b257af0d8243ac4f47ed5">transitionBlocks</a></td></tr>
+<tr class="memdesc:a1b0133d98c8b257af0d8243ac4f47ed5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owned transition blocks, unioned across all ranges of this clip; continuation remains eligible.  <br /></td></tr>
+<tr class="separator:a1b0133d98c8b257af0d8243ac4f47ed5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58873da64c8d9f383dbe57558e43abee" id="r_a58873da64c8d9f383dbe57558e43abee"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1MotionSearchRange.html#a58873da64c8d9f383dbe57558e43abee">continuingCostBias</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:a58873da64c8d9f383dbe57558e43abee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default extra cost for continuing a pose selected through this range.  <br /></td></tr>
+<tr class="separator:a58873da64c8d9f383dbe57558e43abee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6b50c3e7ce285079047394d69802eb79" id="r_a6b50c3e7ce285079047394d69802eb79"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1animation_1_1MotionCostOverride.html">MotionCostOverride</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1MotionSearchRange.html#a6b50c3e7ce285079047394d69802eb79">costOverrides</a></td></tr>
+<tr class="memdesc:a6b50c3e7ce285079047394d69802eb79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owned absolute candidate-cost overrides, evaluated in order so the last active interval wins.  <br /></td></tr>
+<tr class="separator:a6b50c3e7ce285079047394d69802eb79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a3adad698a950096aacbbe98c7863c7" id="r_a0a3adad698a950096aacbbe98c7863c7"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1animation_1_1MotionCostOverride.html">MotionCostOverride</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1MotionSearchRange.html#a0a3adad698a950096aacbbe98c7863c7">continuingCostOverrides</a></td></tr>
+<tr class="memdesc:a0a3adad698a950096aacbbe98c7863c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owned continuing-cost overrides, evaluated in order so the last active interval wins.  <br /></td></tr>
+<tr class="separator:a0a3adad698a950096aacbbe98c7863c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning candidate interval in seconds in a database clip; endpoints inclusive. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a8133f4347d898915f6b6c2ace6a29475" name="a8133f4347d898915f6b6c2ace6a29475"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8133f4347d898915f6b6c2ace6a29475">&#9670;&#160;</a></span>clipIndex</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::MotionSearchRange::clipIndex = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a58873da64c8d9f383dbe57558e43abee" name="a58873da64c8d9f383dbe57558e43abee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58873da64c8d9f383dbe57558e43abee">&#9670;&#160;</a></span>continuingCostBias</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::MotionSearchRange::continuingCostBias = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Default extra cost for continuing a pose selected through this range. </p>
+
+</div>
+</div>
+<a id="a0a3adad698a950096aacbbe98c7863c7" name="a0a3adad698a950096aacbbe98c7863c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a3adad698a950096aacbbe98c7863c7">&#9670;&#160;</a></span>continuingCostOverrides</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1animation_1_1MotionCostOverride.html">MotionCostOverride</a>&gt; eve::animation::MotionSearchRange::continuingCostOverrides</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Owned continuing-cost overrides, evaluated in order so the last active interval wins. </p>
+
+</div>
+</div>
+<a id="ada4c38489c742c263164e8ce6176d77b" name="ada4c38489c742c263164e8ce6176d77b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada4c38489c742c263164e8ce6176d77b">&#9670;&#160;</a></span>costBias</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::MotionSearchRange::costBias = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6b50c3e7ce285079047394d69802eb79" name="a6b50c3e7ce285079047394d69802eb79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b50c3e7ce285079047394d69802eb79">&#9670;&#160;</a></span>costOverrides</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1animation_1_1MotionCostOverride.html">MotionCostOverride</a>&gt; eve::animation::MotionSearchRange::costOverrides</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Owned absolute candidate-cost overrides, evaluated in order so the last active interval wins. </p>
+
+</div>
+</div>
+<a id="af9c27428f1575ab31a90af3131ea1fda" name="af9c27428f1575ab31a90af3131ea1fda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9c27428f1575ab31a90af3131ea1fda">&#9670;&#160;</a></span>disableReselection</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::animation::MotionSearchRange::disableReselection = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a86f32e4f8bfd0910326e96f3a9f0f283" name="a86f32e4f8bfd0910326e96f3a9f0f283"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86f32e4f8bfd0910326e96f3a9f0f283">&#9670;&#160;</a></span>end</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::MotionSearchRange::end = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0ce30cea382f871faecf2191bf139657" name="a0ce30cea382f871faecf2191bf139657"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ce30cea382f871faecf2191bf139657">&#9670;&#160;</a></span>start</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::MotionSearchRange::start = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1b0133d98c8b257af0d8243ac4f47ed5" name="a1b0133d98c8b257af0d8243ac4f47ed5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b0133d98c8b257af0d8243ac4f47ed5">&#9670;&#160;</a></span>transitionBlocks</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1animation_1_1MotionTransitionBlock.html">MotionTransitionBlock</a>&gt; eve::animation::MotionSearchRange::transitionBlocks</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Owned transition blocks, unioned across all ranges of this clip; continuation remains eligible. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/animation/<a class="el" href="MotionMatcher_8h.html">MotionMatcher.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,1140 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::definitions::DefinitionRegistry Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1definitions.html">definitions</a></li><li class="navelem"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html">DefinitionRegistry</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1definitions_1_1DefinitionRegistry-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::definitions::DefinitionRegistry Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Deterministic registry of topic-neutral, versioned JSON definitions.  
+ <a href="classeve_1_1definitions_1_1DefinitionRegistry.html#details">More...</a></p>
+
+<p><code>#include &lt;Definitions.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:aeddbc07ac3148de0dfbb4b1ea52723c7" id="r_aeddbc07ac3148de0dfbb4b1ea52723c7"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#aeddbc07ac3148de0dfbb4b1ea52723c7">ChangeCallback</a> = std::function&lt; void(const <a class="el" href="structeve_1_1definitions_1_1DefinitionEvent.html">DefinitionEvent</a> &amp;)&gt;</td></tr>
+<tr class="separator:aeddbc07ac3148de0dfbb4b1ea52723c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ae2ca21cc6cd9d5af14f4cbce348452d1" id="r_ae2ca21cc6cd9d5af14f4cbce348452d1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#ae2ca21cc6cd9d5af14f4cbce348452d1">DefinitionRegistry</a> (<a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">eve::PersistentId</a> <a class="el" href="EquipmentUpgrade_8cpp.html#a9c5c9e76be01f674256a46aacab950d0">instanceId</a>={})</td></tr>
+<tr class="memdesc:ae2ca21cc6cd9d5af14f4cbce348452d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a definition registry with an optional persistent identity.  <br /></td></tr>
+<tr class="separator:ae2ca21cc6cd9d5af14f4cbce348452d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1fcbe8a37fb186068fc0cd9dbfd897fb" id="r_a1fcbe8a37fb186068fc0cd9dbfd897fb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve_1_1definitions.html#a1a2d38c63a2ebc047e8a7fff9d694a2e">DefinitionHandle</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a1fcbe8a37fb186068fc0cd9dbfd897fb">insert</a> (const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, int <a class="el" href="PluginProject_8cpp.html#a728b969e374aba4020e39aea7e02e64f">version</a>, const std::string &amp;json)</td></tr>
+<tr class="memdesc:a1fcbe8a37fb186068fc0cd9dbfd897fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts a definition using the common generation-qualified registry.  <br /></td></tr>
+<tr class="separator:a1fcbe8a37fb186068fc0cd9dbfd897fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a63011fb434c0c76c986ec1654f74bc71" id="r_a63011fb434c0c76c986ec1654f74bc71"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve_1_1definitions.html#a1a2d38c63a2ebc047e8a7fff9d694a2e">DefinitionHandle</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a63011fb434c0c76c986ec1654f74bc71">replace</a> (const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, int <a class="el" href="PluginProject_8cpp.html#a728b969e374aba4020e39aea7e02e64f">version</a>, const std::string &amp;json)</td></tr>
+<tr class="memdesc:a63011fb434c0c76c986ec1654f74bc71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces a live definition and invalidates its previous handle.  <br /></td></tr>
+<tr class="separator:a63011fb434c0c76c986ec1654f74bc71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d8c8b365f9a2af1bf5091502412bd97" id="r_a6d8c8b365f9a2af1bf5091502412bd97"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve_1_1definitions.html#a1a2d38c63a2ebc047e8a7fff9d694a2e">DefinitionHandle</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a6d8c8b365f9a2af1bf5091502412bd97">remove</a> (const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:a6d8c8b365f9a2af1bf5091502412bd97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes a definition and returns the retained tombstone handle.  <br /></td></tr>
+<tr class="separator:a6d8c8b365f9a2af1bf5091502412bd97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a9e2c5c61cd9fe0c1f166d5d35a9625" id="r_a1a9e2c5c61cd9fe0c1f166d5d35a9625"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a510aff326252c231bf92f85e6d687fc9">eve::ResultRef</a>&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">Definition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a1a9e2c5c61cd9fe0c1f166d5d35a9625">resolve</a> (const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const</td></tr>
+<tr class="memdesc:a1a9e2c5c61cd9fe0c1f166d5d35a9625"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolves a definition through the common registry API.  <br /></td></tr>
+<tr class="separator:a1a9e2c5c61cd9fe0c1f166d5d35a9625"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a54e069d8ef3d33a3f62ff789eb32c1db" id="r_a54e069d8ef3d33a3f62ff789eb32c1db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a510aff326252c231bf92f85e6d687fc9">eve::ResultRef</a>&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">Definition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a54e069d8ef3d33a3f62ff789eb32c1db">resolveHandle</a> (const <a class="el" href="namespaceeve_1_1definitions.html#a1a2d38c63a2ebc047e8a7fff9d694a2e">DefinitionHandle</a> &amp;<a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#ab40cba6c968e20c6f4f1f1ede4fb46a7">handle</a>) const</td></tr>
+<tr class="memdesc:a54e069d8ef3d33a3f62ff789eb32c1db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolves a generation-qualified handle and reports stale identities.  <br /></td></tr>
+<tr class="separator:a54e069d8ef3d33a3f62ff789eb32c1db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab40cba6c968e20c6f4f1f1ede4fb46a7" id="r_ab40cba6c968e20c6f4f1f1ede4fb46a7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve_1_1definitions.html#a1a2d38c63a2ebc047e8a7fff9d694a2e">DefinitionHandle</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#ab40cba6c968e20c6f4f1f1ede4fb46a7">handle</a> (const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const</td></tr>
+<tr class="memdesc:ab40cba6c968e20c6f4f1f1ede4fb46a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the current generation-qualified handle through <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a>.  <br /></td></tr>
+<tr class="separator:ab40cba6c968e20c6f4f1f1ede4fb46a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a236a05dba4af56eea3f0a4dc7e1a0850" id="r_a236a05dba4af56eea3f0a4dc7e1a0850"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve.html#a20904870079a4f75791c4511a6954313">eve::Generation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a236a05dba4af56eea3f0a4dc7e1a0850">generationOf</a> (const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const</td></tr>
+<tr class="memdesc:a236a05dba4af56eea3f0a4dc7e1a0850"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the latest generation, including a retained tombstone.  <br /></td></tr>
+<tr class="separator:a236a05dba4af56eea3f0a4dc7e1a0850"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac692d07518788e30bd08610200c3ebbb" id="r_ac692d07518788e30bd08610200c3ebbb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#ac692d07518788e30bd08610200c3ebbb">isTombstone</a> (const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const noexcept</td></tr>
+<tr class="memdesc:ac692d07518788e30bd08610200c3ebbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether a key is retained as a tombstone.  <br /></td></tr>
+<tr class="separator:ac692d07518788e30bd08610200c3ebbb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf5d112f27f0f5672f80c5f8f245f837" id="r_acf5d112f27f0f5672f80c5f8f245f837"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#acf5d112f27f0f5672f80c5f8f245f837">isStale</a> (const <a class="el" href="namespaceeve_1_1definitions.html#a1a2d38c63a2ebc047e8a7fff9d694a2e">DefinitionHandle</a> &amp;<a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#ab40cba6c968e20c6f4f1f1ede4fb46a7">handle</a>) const noexcept</td></tr>
+<tr class="memdesc:acf5d112f27f0f5672f80c5f8f245f837"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether a generation-qualified handle is stale.  <br /></td></tr>
+<tr class="separator:acf5d112f27f0f5672f80c5f8f245f837"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2ea591e4fe8e3c66599264706daeaaf6" id="r_a2ea591e4fe8e3c66599264706daeaaf6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1definitions.html#aaea86a997b5d2286d1e992f228d585af">DefinitionRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a2ea591e4fe8e3c66599264706daeaaf6">reference</a> (const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const</td></tr>
+<tr class="memdesc:a2ea591e4fe8e3c66599264706daeaaf6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a reload-safe logical reference containing only type and id.  <br /></td></tr>
+<tr class="separator:a2ea591e4fe8e3c66599264706daeaaf6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a00b9e9457d10820113378bd10d1e7558" id="r_a00b9e9457d10820113378bd10d1e7558"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a00b9e9457d10820113378bd10d1e7558">size</a> () const</td></tr>
+<tr class="memdesc:a00b9e9457d10820113378bd10d1e7558"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the total number of definitions.  <br /></td></tr>
+<tr class="separator:a00b9e9457d10820113378bd10d1e7558"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab979211a7a924eaad9e2f251d49e57c2" id="r_ab979211a7a924eaad9e2f251d49e57c2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#ab979211a7a924eaad9e2f251d49e57c2">countType</a> (const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>) const</td></tr>
+<tr class="memdesc:ab979211a7a924eaad9e2f251d49e57c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of definitions registered for a type.  <br /></td></tr>
+<tr class="separator:ab979211a7a924eaad9e2f251d49e57c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a719a41a09cfec21ec1cc131fe4d881ba" id="r_a719a41a09cfec21ec1cc131fe4d881ba"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1definitions_1_1Definition.html">Definition</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a719a41a09cfec21ec1cc131fe4d881ba">at</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a719a41a09cfec21ec1cc131fe4d881ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a definition by globally sorted type/id order, or nullptr.  <br /></td></tr>
+<tr class="separator:a719a41a09cfec21ec1cc131fe4d881ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae57d869840b0b94ea7f2ac29aa11da12" id="r_ae57d869840b0b94ea7f2ac29aa11da12"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1definitions_1_1Definition.html">Definition</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#ae57d869840b0b94ea7f2ac29aa11da12">atType</a> (const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:ae57d869840b0b94ea7f2ac29aa11da12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a definition by id order within one type, or nullptr.  <br /></td></tr>
+<tr class="separator:ae57d869840b0b94ea7f2ac29aa11da12"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af7e135e8fd41c550c67f7f1094520977" id="r_af7e135e8fd41c550c67f7f1094520977"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#af7e135e8fd41c550c67f7f1094520977">eventCount</a> () const</td></tr>
+<tr class="memdesc:af7e135e8fd41c550c67f7f1094520977"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of retained mutation events.  <br /></td></tr>
+<tr class="separator:af7e135e8fd41c550c67f7f1094520977"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afcbc8a77efa732ad31b192e63f1d445d" id="r_afcbc8a77efa732ad31b192e63f1d445d"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1definitions_1_1DefinitionEvent.html">DefinitionEvent</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#afcbc8a77efa732ad31b192e63f1d445d">eventAt</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:afcbc8a77efa732ad31b192e63f1d445d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a retained mutation event by sequence order, or nullptr.  <br /></td></tr>
+<tr class="separator:afcbc8a77efa732ad31b192e63f1d445d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3b8006f38c7571926474ee21fe01c1b8" id="r_a3b8006f38c7571926474ee21fe01c1b8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a3b8006f38c7571926474ee21fe01c1b8">clearEvents</a> ()</td></tr>
+<tr class="memdesc:a3b8006f38c7571926474ee21fe01c1b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears retained events without resetting their sequence allocator.  <br /></td></tr>
+<tr class="separator:a3b8006f38c7571926474ee21fe01c1b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4cc08492eee6244813be5ff0b782db41" id="r_a4cc08492eee6244813be5ff0b782db41"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a4cc08492eee6244813be5ff0b782db41">snapshotJson</a> () const</td></tr>
+<tr class="memdesc:a4cc08492eee6244813be5ff0b782db41"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exports all registry state as deterministic canonical JSON.  <br /></td></tr>
+<tr class="separator:a4cc08492eee6244813be5ff0b782db41"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:accd75258cde9e6db12c53c5f914d939c" id="r_accd75258cde9e6db12c53c5f914d939c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#accd75258cde9e6db12c53c5f914d939c">restoreJson</a> (const std::string &amp;json)</td></tr>
+<tr class="memdesc:accd75258cde9e6db12c53c5f914d939c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transactionally restores registry state from <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a4cc08492eee6244813be5ff0b782db41" title="Exports all registry state as deterministic canonical JSON.">snapshotJson()</a> output.  <br /></td></tr>
+<tr class="separator:accd75258cde9e6db12c53c5f914d939c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f139bdda12f6ff23349a592b2bdd614" id="r_a2f139bdda12f6ff23349a592b2bdd614"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistryCapture.html">DefinitionRegistryCapture</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a2f139bdda12f6ff23349a592b2bdd614">capture</a> () const</td></tr>
+<tr class="memdesc:a2f139bdda12f6ff23349a592b2bdd614"><td class="mdescLeft">&#160;</td><td class="mdescRight">Freeze canonical content and exact instance/revision/tick metadata without invoking callbacks.  <br /></td></tr>
+<tr class="separator:a2f139bdda12f6ff23349a592b2bdd614"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc789da0fd030cc74e2eb938f094505a" id="r_acc789da0fd030cc74e2eb938f094505a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">eve::SnapshotEnvelope</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#acc789da0fd030cc74e2eb938f094505a">snapshot</a> (const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">eve::SnapshotHashProvider</a> &amp;hashProvider) const</td></tr>
+<tr class="memdesc:acc789da0fd030cc74e2eb938f094505a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Captures this registry in the common versioned snapshot envelope.  <br /></td></tr>
+<tr class="separator:acc789da0fd030cc74e2eb938f094505a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0219c417012c8e643c5b7d48d8a1af7" id="r_ae0219c417012c8e643c5b7d48d8a1af7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#ae0219c417012c8e643c5b7d48d8a1af7">restoreSnapshot</a> (const <a class="el" href="structeve_1_1SnapshotEnvelope.html">eve::SnapshotEnvelope</a> &amp;<a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#acc789da0fd030cc74e2eb938f094505a">snapshot</a>, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">eve::SnapshotHashProvider</a> &amp;hashProvider)</td></tr>
+<tr class="memdesc:ae0219c417012c8e643c5b7d48d8a1af7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restores a verified or migratable snapshot transactionally.  <br /></td></tr>
+<tr class="separator:ae0219c417012c8e643c5b7d48d8a1af7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8ca4d4c0cb75d363f9f9e1c44c8c026" id="r_ac8ca4d4c0cb75d363f9f9e1c44c8c026"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#ac8ca4d4c0cb75d363f9f9e1c44c8c026">snapshotEnvelopeJson</a> (const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">eve::SnapshotHashProvider</a> &amp;hashProvider) const</td></tr>
+<tr class="memdesc:ac8ca4d4c0cb75d363f9f9e1c44c8c026"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serializes the common snapshot envelope as canonical JSON.  <br /></td></tr>
+<tr class="separator:ac8ca4d4c0cb75d363f9f9e1c44c8c026"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae005a803fadceedf394ea5e342139f7a" id="r_ae005a803fadceedf394ea5e342139f7a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#ae005a803fadceedf394ea5e342139f7a">restoreSnapshotJson</a> (std::string_view json, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">eve::SnapshotHashProvider</a> &amp;hashProvider)</td></tr>
+<tr class="memdesc:ae005a803fadceedf394ea5e342139f7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses and transactionally restores a common snapshot envelope.  <br /></td></tr>
+<tr class="separator:ae005a803fadceedf394ea5e342139f7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3b1fa3b6de3db1e0d128e126434b9e1" id="r_ab3b1fa3b6de3db1e0d128e126434b9e1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Subscription.html">eve::Subscription</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#ab3b1fa3b6de3db1e0d128e126434b9e1">subscribe</a> (<a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#aeddbc07ac3148de0dfbb4b1ea52723c7">ChangeCallback</a> <a class="el" href="ViewPreparation_8cpp.html#a7e6592d256269a9069f3f9e4d65fb750">callback</a>)</td></tr>
+<tr class="memdesc:ab3b1fa3b6de3db1e0d128e126434b9e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subscribes to successful definition register, replace and remove operations.  <br /></td></tr>
+<tr class="separator:ab3b1fa3b6de3db1e0d128e126434b9e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a4822705ee68e54d646d94b4a97d7da42" id="r_a4822705ee68e54d646d94b4a97d7da42"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html">DefinitionRegistry</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a4822705ee68e54d646d94b4a97d7da42">prepareRestored</a> (const <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistryCapture.html">DefinitionRegistryCapture</a> &amp;captured)</td></tr>
+<tr class="memdesc:a4822705ee68e54d646d94b4a97d7da42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an independent registry using the canonical restore kernel and captured envelope metadata.  <br /></td></tr>
+<tr class="separator:a4822705ee68e54d646d94b4a97d7da42"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a324c6b2e5cd019efe78262bd302fa4e3" id="r_a324c6b2e5cd019efe78262bd302fa4e3"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a324c6b2e5cd019efe78262bd302fa4e3">DefinitionRegistryCapture</a></td></tr>
+<tr class="separator:a324c6b2e5cd019efe78262bd302fa4e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Deterministic registry of topic-neutral, versioned JSON definitions. </p>
+<p>Returned <a class="el" href="structeve_1_1definitions_1_1Definition.html" title="One immutable view of a registered versioned JSON definition.">Definition</a> references remain valid until that key is replaced or removed, or until <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#accd75258cde9e6db12c53c5f914d939c" title="Transactionally restores registry state from snapshotJson() output.">restoreJson()</a> replaces registry state. The reference is a synchronous borrow; callers must not retain it across registry mutation. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
+<a id="aeddbc07ac3148de0dfbb4b1ea52723c7" name="aeddbc07ac3148de0dfbb4b1ea52723c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeddbc07ac3148de0dfbb4b1ea52723c7">&#9670;&#160;</a></span>ChangeCallback</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#aeddbc07ac3148de0dfbb4b1ea52723c7">eve::definitions::DefinitionRegistry::ChangeCallback</a> =  std::function&lt;void(const <a class="el" href="structeve_1_1definitions_1_1DefinitionEvent.html">DefinitionEvent</a>&amp;)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ae2ca21cc6cd9d5af14f4cbce348452d1" name="ae2ca21cc6cd9d5af14f4cbce348452d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2ca21cc6cd9d5af14f4cbce348452d1">&#9670;&#160;</a></span>DefinitionRegistry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::definitions::DefinitionRegistry::DefinitionRegistry </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">eve::PersistentId</a>&#160;</td>
+          <td class="paramname"><em>instanceId</em> = <code>{}</code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Creates a definition registry with an optional persistent identity. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">instanceId</td><td>Identity carried by new <a class="el" href="structeve_1_1SnapshotEnvelope.html" title="Stable outer format shared by persistence and cross-process snapshots.">SnapshotEnvelope</a> values; nil is a valid legacy identity. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a53722de7c6c943c26ef6cd0e41ec958c">generation</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a719a41a09cfec21ec1cc131fe4d881ba" name="a719a41a09cfec21ec1cc131fe4d881ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a719a41a09cfec21ec1cc131fe4d881ba">&#9670;&#160;</a></span>at()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1definitions_1_1Definition.html">Definition</a> * eve::definitions::DefinitionRegistry::at </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns a definition by globally sorted type/id order, or nullptr. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1VersionedRegistry.html#a7838e3c2dc80355e59e356cb113203e1">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::at()</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="ae57d869840b0b94ea7f2ac29aa11da12" name="ae57d869840b0b94ea7f2ac29aa11da12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae57d869840b0b94ea7f2ac29aa11da12">&#9670;&#160;</a></span>atType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1definitions_1_1Definition.html">Definition</a> * eve::definitions::DefinitionRegistry::atType </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns a definition by id order within one type, or nullptr. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1VersionedRegistry.html#a7838e3c2dc80355e59e356cb113203e1">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::at()</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="classeve_1_1VersionedRegistry.html#a009e02f62275f0e27c0420d733c4e44d">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::keyAt()</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#a7198ef676d2012302e7f4242d212b8c7">eve::vehicle::Vehicle::clearVehicleDefinitions()</a>, and <a class="el" href="classeve_1_1weapon_1_1Weapon.html#a4e7fbf4ccd3669d4735516aa48d704c3">eve::weapon::Weapon::clearWeaponDefinitions()</a>.</p>
+
+</div>
+</div>
+<a id="a2f139bdda12f6ff23349a592b2bdd614" name="a2f139bdda12f6ff23349a592b2bdd614"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f139bdda12f6ff23349a592b2bdd614">&#9670;&#160;</a></span>capture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistryCapture.html">DefinitionRegistryCapture</a> &gt; eve::definitions::DefinitionRegistry::capture </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Freeze canonical content and exact instance/revision/tick metadata without invoking callbacks. </p>
+<dl class="section return"><dt>Returns</dt><dd>Detached native facts or canonical payload failure, without changing registry or event projections. @ownership Subscriptions and callbacks are excluded; the result survives registry destruction. @thread Content owner thread outside mutation/dispatch. No locks or policy callbacks. @cost Copies/encodes registry values, generations, tombstones and history once per explicit checkpoint. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Registry remains unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a3b8006f38c7571926474ee21fe01c1b8" name="a3b8006f38c7571926474ee21fe01c1b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b8006f38c7571926474ee21fe01c1b8">&#9670;&#160;</a></span>clearEvents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::definitions::DefinitionRegistry::clearEvents </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clears retained events without resetting their sequence allocator. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1VersionedRegistry.html#a66c395bbed8f2ffe27afab81bee4f578">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::clearEvents()</a>, <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#a146bfedd1addbdfca60e1cfc9ba562e3">eve::detail::StrongUint64&lt; Tag &gt;::incremented()</a>, and <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>.</p>
+
+</div>
+</div>
+<a id="ab979211a7a924eaad9e2f251d49e57c2" name="ab979211a7a924eaad9e2f251d49e57c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab979211a7a924eaad9e2f251d49e57c2">&#9670;&#160;</a></span>countType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::definitions::DefinitionRegistry::countType </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the number of definitions registered for a type. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="classeve_1_1VersionedRegistry.html#a009e02f62275f0e27c0420d733c4e44d">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::keyAt()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#a7198ef676d2012302e7f4242d212b8c7">eve::vehicle::Vehicle::clearVehicleDefinitions()</a>, <a class="el" href="classeve_1_1weapon_1_1Weapon.html#a4e7fbf4ccd3669d4735516aa48d704c3">eve::weapon::Weapon::clearWeaponDefinitions()</a>, <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#a0a5a2d0a0b1ab8b5b0f95458eb5e62b0">eve::vehicle::Vehicle::getVehicleDefinitionCount()</a>, and <a class="el" href="classeve_1_1weapon_1_1Weapon.html#a5e534cfd045138e34305763653573015">eve::weapon::Weapon::getWeaponDefinitionCount()</a>.</p>
+
+</div>
+</div>
+<a id="afcbc8a77efa732ad31b192e63f1d445d" name="afcbc8a77efa732ad31b192e63f1d445d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcbc8a77efa732ad31b192e63f1d445d">&#9670;&#160;</a></span>eventAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1definitions_1_1DefinitionEvent.html">DefinitionEvent</a> * eve::definitions::DefinitionRegistry::eventAt </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns a retained mutation event by sequence order, or nullptr. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1VersionedRegistry.html#acb6247b41d63b83354d2ffd120dfa60d">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::eventAt()</a>, <a class="el" href="classeve_1_1VersionedRegistry.html#ae13d569f4c614425168c6a30c4f4012f">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::eventCount()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="af7e135e8fd41c550c67f7f1094520977" name="af7e135e8fd41c550c67f7f1094520977"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7e135e8fd41c550c67f7f1094520977">&#9670;&#160;</a></span>eventCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::definitions::DefinitionRegistry::eventCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the number of retained mutation events. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1VersionedRegistry.html#ae13d569f4c614425168c6a30c4f4012f">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::eventCount()</a>.</p>
+
+</div>
+</div>
+<a id="a236a05dba4af56eea3f0a4dc7e1a0850" name="a236a05dba4af56eea3f0a4dc7e1a0850"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a236a05dba4af56eea3f0a4dc7e1a0850">&#9670;&#160;</a></span>generationOf()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve.html#a20904870079a4f75791c4511a6954313">eve::Generation</a> &gt; eve::definitions::DefinitionRegistry::generationOf </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the latest generation, including a retained tombstone. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1VersionedRegistry.html#a86a66c6b80fbd1928655dfc11f59819c">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::generationOf()</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+</div>
+</div>
+<a id="ab40cba6c968e20c6f4f1f1ede4fb46a7" name="ab40cba6c968e20c6f4f1f1ede4fb46a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab40cba6c968e20c6f4f1f1ede4fb46a7">&#9670;&#160;</a></span>handle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve_1_1definitions.html#a1a2d38c63a2ebc047e8a7fff9d694a2e">DefinitionHandle</a> &gt; eve::definitions::DefinitionRegistry::handle </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the current generation-qualified handle through <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a>. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1VersionedRegistry.html#a7615df36368e68a0c224fec7ae63013e">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::handle()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+</div>
+</div>
+<a id="a1fcbe8a37fb186068fc0cd9dbfd897fb" name="a1fcbe8a37fb186068fc0cd9dbfd897fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fcbe8a37fb186068fc0cd9dbfd897fb">&#9670;&#160;</a></span>insert()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve_1_1definitions.html#a1a2d38c63a2ebc047e8a7fff9d694a2e">DefinitionHandle</a> &gt; eve::definitions::DefinitionRegistry::insert </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>version</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>json</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inserts a definition using the common generation-qualified registry. </p>
+<dl class="section return"><dt>Returns</dt><dd>The new handle, or a structured validation/conflict failure. </dd></dl>
+
+<p class="reference">References <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#a146bfedd1addbdfca60e1cfc9ba562e3">eve::detail::StrongUint64&lt; Tag &gt;::incremented()</a>, <a class="el" href="classeve_1_1VersionedRegistry.html#aa238ebf70c8452f2353e558f99602fb3">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::insert()</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="PluginProject_8cpp.html#a728b969e374aba4020e39aea7e02e64f">version</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn_1_1SpawnTemplateSource.html#a0c1c72bbfb70806da272908ef667484d">eve::spawn::SpawnTemplateSource::publish()</a>, <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#ae06e6aaf4a410e60d4b9ec383f80564d">eve::vehicle::Vehicle::registerVehiclesFromJson()</a>, and <a class="el" href="classeve_1_1weapon_1_1Weapon.html#aa89e8c806270b0a44a21a1d0e6ef03b9">eve::weapon::Weapon::registerWeaponsFromJson()</a>.</p>
+
+</div>
+</div>
+<a id="acf5d112f27f0f5672f80c5f8f245f837" name="acf5d112f27f0f5672f80c5f8f245f837"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf5d112f27f0f5672f80c5f8f245f837">&#9670;&#160;</a></span>isStale()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::definitions::DefinitionRegistry::isStale </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1definitions.html#a1a2d38c63a2ebc047e8a7fff9d694a2e">DefinitionHandle</a> &amp;&#160;</td>
+          <td class="paramname"><em>handle</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns whether a generation-qualified handle is stale. </p>
+
+<p class="reference">References <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>.</p>
+
+</div>
+</div>
+<a id="ac692d07518788e30bd08610200c3ebbb" name="ac692d07518788e30bd08610200c3ebbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac692d07518788e30bd08610200c3ebbb">&#9670;&#160;</a></span>isTombstone()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::definitions::DefinitionRegistry::isTombstone </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns whether a key is retained as a tombstone. </p>
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+</div>
+</div>
+<a id="a4822705ee68e54d646d94b4a97d7da42" name="a4822705ee68e54d646d94b4a97d7da42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4822705ee68e54d646d94b4a97d7da42">&#9670;&#160;</a></span>prepareRestored()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html">DefinitionRegistry</a> &gt; &gt; eve::definitions::DefinitionRegistry::prepareRestored </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistryCapture.html">DefinitionRegistryCapture</a> &amp;&#160;</td>
+          <td class="paramname"><em>captured</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct an independent registry using the canonical restore kernel and captured envelope metadata. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">captured</td><td>Native facts borrowed only during this call; moved captures reject. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>New registry with exact content/counters/identity, or failure without changing inputs/live registries. @ownership Fresh observer scope; source subscriptions/callbacks are never copied or invoked. @thread Content owner thread; no external callbacks or capability publication. @cost Registry-sized canonical validation and owning storage rebuild per isolated restore attempt. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Local candidate discarded; the same capture remains retryable. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, and <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html#a4c1dbade3277f9e569e235ba9ba25e16">eve::map_rts_spawn::PreparedRTSRuntimeRestore::commit()</a>.</p>
+
+</div>
+</div>
+<a id="a2ea591e4fe8e3c66599264706daeaaf6" name="a2ea591e4fe8e3c66599264706daeaaf6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ea591e4fe8e3c66599264706daeaaf6">&#9670;&#160;</a></span>reference()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1definitions.html#aaea86a997b5d2286d1e992f228d585af">DefinitionRef</a> eve::definitions::DefinitionRegistry::reference </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates a reload-safe logical reference containing only type and id. </p>
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+</div>
+</div>
+<a id="a6d8c8b365f9a2af1bf5091502412bd97" name="a6d8c8b365f9a2af1bf5091502412bd97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d8c8b365f9a2af1bf5091502412bd97">&#9670;&#160;</a></span>remove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve_1_1definitions.html#a1a2d38c63a2ebc047e8a7fff9d694a2e">DefinitionHandle</a> &gt; eve::definitions::DefinitionRegistry::remove </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Removes a definition and returns the retained tombstone handle. </p>
+<dl class="section return"><dt>Returns</dt><dd>A stale tombstone handle, or a structured failure. </dd></dl>
+
+<p class="reference">References <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1script_1_1RuntimePin.html#a258f35df980c04cc5b8711e68ebb28f8">eve::script::RuntimePin&lt; T, Tag &gt;::get()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#a146bfedd1addbdfca60e1cfc9ba562e3">eve::detail::StrongUint64&lt; Tag &gt;::incremented()</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="classeve_1_1VersionedRegistry.html#ab3782919681eb6657c45de3f13f2f4d9">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::remove()</a>, <a class="el" href="classeve_1_1VersionedRegistry.html#a13221a3179dbb8df99c9c6b24c172b2d">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::resolve()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#a7198ef676d2012302e7f4242d212b8c7">eve::vehicle::Vehicle::clearVehicleDefinitions()</a>, and <a class="el" href="classeve_1_1weapon_1_1Weapon.html#a4e7fbf4ccd3669d4735516aa48d704c3">eve::weapon::Weapon::clearWeaponDefinitions()</a>.</p>
+
+</div>
+</div>
+<a id="a63011fb434c0c76c986ec1654f74bc71" name="a63011fb434c0c76c986ec1654f74bc71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63011fb434c0c76c986ec1654f74bc71">&#9670;&#160;</a></span>replace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve_1_1definitions.html#a1a2d38c63a2ebc047e8a7fff9d694a2e">DefinitionHandle</a> &gt; eve::definitions::DefinitionRegistry::replace </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>version</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>json</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replaces a live definition and invalidates its previous handle. </p>
+<dl class="section return"><dt>Returns</dt><dd>The replacement handle, or a structured failure. </dd></dl>
+
+<p class="reference">References <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#a146bfedd1addbdfca60e1cfc9ba562e3">eve::detail::StrongUint64&lt; Tag &gt;::incremented()</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="classeve_1_1VersionedRegistry.html#a4cf15fd8c4cd91dc5ac84fa6219d6000">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::replace()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="PluginProject_8cpp.html#a728b969e374aba4020e39aea7e02e64f">version</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn_1_1SpawnTemplateSource.html#a0c1c72bbfb70806da272908ef667484d">eve::spawn::SpawnTemplateSource::publish()</a>, <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#ae06e6aaf4a410e60d4b9ec383f80564d">eve::vehicle::Vehicle::registerVehiclesFromJson()</a>, and <a class="el" href="classeve_1_1weapon_1_1Weapon.html#aa89e8c806270b0a44a21a1d0e6ef03b9">eve::weapon::Weapon::registerWeaponsFromJson()</a>.</p>
+
+</div>
+</div>
+<a id="a1a9e2c5c61cd9fe0c1f166d5d35a9625" name="a1a9e2c5c61cd9fe0c1f166d5d35a9625"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a9e2c5c61cd9fe0c1f166d5d35a9625">&#9670;&#160;</a></span>resolve()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a510aff326252c231bf92f85e6d687fc9">eve::ResultRef</a>&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">Definition</a> &gt; eve::definitions::DefinitionRegistry::resolve </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolves a definition through the common registry API. </p>
+<dl class="section return"><dt>Returns</dt><dd>A borrowed reference valid until the next registry mutation. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1VersionedRegistry.html#a13221a3179dbb8df99c9c6b24c172b2d">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::resolve()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#a24c32ed118f85903ba19f4caa2e8287c">eve::vehicle::Vehicle::hasVehicleDefinition()</a>, <a class="el" href="classeve_1_1weapon_1_1Weapon.html#ab53b511bb343216c6284d37956628ceb">eve::weapon::Weapon::hasWeaponDefinition()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#acb8f7725bb65385b927cae0025ac1bcd">eve::rts::RTS::prepareScriptUnit()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnTemplateSource.html#a0c1c72bbfb70806da272908ef667484d">eve::spawn::SpawnTemplateSource::publish()</a>, <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#ae06e6aaf4a410e60d4b9ec383f80564d">eve::vehicle::Vehicle::registerVehiclesFromJson()</a>, <a class="el" href="classeve_1_1weapon_1_1Weapon.html#aa89e8c806270b0a44a21a1d0e6ef03b9">eve::weapon::Weapon::registerWeaponsFromJson()</a>, and <a class="el" href="classeve_1_1spawn_1_1SpawnTemplateSource.html#a8c679c7db9b7cda262e2523da086c719">eve::spawn::SpawnTemplateSource::resolve()</a>.</p>
+
+</div>
+</div>
+<a id="a54e069d8ef3d33a3f62ff789eb32c1db" name="a54e069d8ef3d33a3f62ff789eb32c1db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54e069d8ef3d33a3f62ff789eb32c1db">&#9670;&#160;</a></span>resolveHandle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a510aff326252c231bf92f85e6d687fc9">eve::ResultRef</a>&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">Definition</a> &gt; eve::definitions::DefinitionRegistry::resolveHandle </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1definitions.html#a1a2d38c63a2ebc047e8a7fff9d694a2e">DefinitionHandle</a> &amp;&#160;</td>
+          <td class="paramname"><em>handle</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolves a generation-qualified handle and reports stale identities. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="classeve_1_1VersionedRegistry.html#a13221a3179dbb8df99c9c6b24c172b2d">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::resolve()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a791357058ee7c47915da8d90d81926fa">eve::rpg::SkillDefinitionRuntime::definition()</a>, <a class="el" href="classeve_1_1vehicle_1_1VehicleDefinitionRuntime.html#ad8b02f1ac104627857288d9bd780c803">eve::vehicle::VehicleDefinitionRuntime::definition()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#afb78c6d9b28e885df1c803925e1090c3">eve::rpg::SkillDefinitionRuntime::reload()</a>, and <a class="el" href="classeve_1_1vehicle_1_1VehicleDefinitionRuntime.html#addd9be8862759a9450b3256417b39af1">eve::vehicle::VehicleDefinitionRuntime::reload()</a>.</p>
+
+</div>
+</div>
+<a id="accd75258cde9e6db12c53c5f914d939c" name="accd75258cde9e6db12c53c5f914d939c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accd75258cde9e6db12c53c5f914d939c">&#9670;&#160;</a></span>restoreJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::definitions::DefinitionRegistry::restoreJson </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>json</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Transactionally restores registry state from <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a4cc08492eee6244813be5ff0b782db41" title="Exports all registry state as deterministic canonical JSON.">snapshotJson()</a> output. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="classeve_1_1VersionedRegistry.html#a76da89af45a8a347ae313b4fc3345af9">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::restoreState()</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ae0219c417012c8e643c5b7d48d8a1af7" name="ae0219c417012c8e643c5b7d48d8a1af7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0219c417012c8e643c5b7d48d8a1af7">&#9670;&#160;</a></span>restoreSnapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::definitions::DefinitionRegistry::restoreSnapshot </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SnapshotEnvelope.html">eve::SnapshotEnvelope</a> &amp;&#160;</td>
+          <td class="paramname"><em>snapshot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">eve::SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hashProvider</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restores a verified or migratable snapshot transactionally. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">snapshot</td><td>Source envelope. Its schema must be <code>definitions:registry</code>. </td></tr>
+    <tr><td class="paramname">hashProvider</td><td>Explicit provider used to verify and reseal the payload. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Success, or a failure leaving all registry state unchanged. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="namespaceeve.html#a260157055b59b74db75f81a913fa2e32">eve::validateSnapshotPayloadMetadata()</a>.</p>
+
+</div>
+</div>
+<a id="ae005a803fadceedf394ea5e342139f7a" name="ae005a803fadceedf394ea5e342139f7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae005a803fadceedf394ea5e342139f7a">&#9670;&#160;</a></span>restoreSnapshotJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::definitions::DefinitionRegistry::restoreSnapshotJson </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>json</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">eve::SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hashProvider</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Parses and transactionally restores a common snapshot envelope. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">json</td><td>Canonical snapshot envelope JSON. </td></tr>
+    <tr><td class="paramname">hashProvider</td><td>Explicit provider used to verify contentHash. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Success, or a failure leaving all registry state unchanged. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a621af260c952e45ba0ff99974db42cd7">eve::parseSnapshotEnvelope()</a>, and <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>.</p>
+
+</div>
+</div>
+<a id="a00b9e9457d10820113378bd10d1e7558" name="a00b9e9457d10820113378bd10d1e7558"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00b9e9457d10820113378bd10d1e7558">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::definitions::DefinitionRegistry::size </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the total number of definitions. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1VersionedRegistry.html#a3ab20ad4a4b7ee78fff5c0bd14988b0a">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::size()</a>.</p>
+
+</div>
+</div>
+<a id="acc789da0fd030cc74e2eb938f094505a" name="acc789da0fd030cc74e2eb938f094505a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc789da0fd030cc74e2eb938f094505a">&#9670;&#160;</a></span>snapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">eve::SnapshotEnvelope</a> &gt; eve::definitions::DefinitionRegistry::snapshot </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">eve::SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hashProvider</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Captures this registry in the common versioned snapshot envelope. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hashProvider</td><td>Explicit content-digest provider; it is never defaulted silently. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A sealed snapshot, or a structured serialization/hash failure. </dd></dl>
+
+<p class="reference">References <a class="el" href="SpawnDiagnosticsPanel_8cpp.html#adeecb04af0242a388348c00f82558bbd">capture</a>, and <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>.</p>
+
+</div>
+</div>
+<a id="ac8ca4d4c0cb75d363f9f9e1c44c8c026" name="ac8ca4d4c0cb75d363f9f9e1c44c8c026"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8ca4d4c0cb75d363f9f9e1c44c8c026">&#9670;&#160;</a></span>snapshotEnvelopeJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::string &gt; eve::definitions::DefinitionRegistry::snapshotEnvelopeJson </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">eve::SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hashProvider</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Serializes the common snapshot envelope as canonical JSON. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hashProvider</td><td>Explicit content-digest provider. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Canonical envelope JSON or a structured failure. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a88fa47382a7db88ab2831d1433518549">eve::serializeSnapshotEnvelope()</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a4cc08492eee6244813be5ff0b782db41" name="a4cc08492eee6244813be5ff0b782db41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cc08492eee6244813be5ff0b782db41">&#9670;&#160;</a></span>snapshotJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::definitions::DefinitionRegistry::snapshotJson </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Exports all registry state as deterministic canonical JSON. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1VersionedRegistry.html#ad95a95b53d7312d6d694e1b2a8bdf718">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::snapshotState()</a>, and <a class="el" href="classeve_1_1Value.html#a149d94e0856075c5fae2a61c2c0cd38d">eve::Value::toJson()</a>.</p>
+
+</div>
+</div>
+<a id="ab3b1fa3b6de3db1e0d128e126434b9e1" name="ab3b1fa3b6de3db1e0d128e126434b9e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3b1fa3b6de3db1e0d128e126434b9e1">&#9670;&#160;</a></span>subscribe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Subscription.html">eve::Subscription</a> eve::definitions::DefinitionRegistry::subscribe </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#aeddbc07ac3148de0dfbb4b1ea52723c7">ChangeCallback</a>&#160;</td>
+          <td class="paramname"><em>callback</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Subscribes to successful definition register, replace and remove operations. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">callback</td><td>Synchronously invoked after the registry state and event sequence have been updated. The callback receives a borrowed immutable event valid only for the callback call. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Move-only token that cancels this registration on destruction. </dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>The registry and token are thread-affine. Subscribe, dispose, and registry mutations must run on the registry owner thread. </dd>
+<dd>
+Callback dispatch is reentrant: a callback may add or remove subscriptions and may perform another registry operation. No registry lock is held while the callback runs. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>A successful <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#accd75258cde9e6db12c53c5f914d939c" title="Transactionally restores registry state from snapshotJson() output.">restoreJson()</a> is a bulk replacement and does not synthesize per-definition events; callers must re-query after restore because previously borrowed <a class="el" href="structeve_1_1definitions_1_1Definition.html" title="One immutable view of a registered versioned JSON definition.">Definition</a> references expire. </dd></dl>
+
+<p class="reference">References <a class="el" href="ViewPreparation_8cpp.html#a7e6592d256269a9069f3f9e4d65fb750">callback</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a324c6b2e5cd019efe78262bd302fa4e3" name="a324c6b2e5cd019efe78262bd302fa4e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a324c6b2e5cd019efe78262bd302fa4e3">&#9670;&#160;</a></span>DefinitionRegistryCapture</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistryCapture.html">DefinitionRegistryCapture</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/definitions/<a class="el" href="Definitions_8h.html">Definitions.h</a></li>
+<li>src/modules/definitions/<a class="el" href="Definitions_8cpp.html">Definitions.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

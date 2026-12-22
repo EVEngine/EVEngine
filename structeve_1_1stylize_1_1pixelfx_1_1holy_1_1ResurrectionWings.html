@@ -1,0 +1,383 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::holy::ResurrectionWings结构体 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html">holy</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html">ResurrectionWings</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-attribs">Public 属性</a> &#124;
+<a href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::holy::ResurrectionWings结构体 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Instance-owned quill recipes and scatter flags; caller-thread affine, no retained RNG/painter borrows.  
+ <a href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#details">更多...</a></p>
+
+<p><code>#include &lt;ResurrectionWings.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a4849886c3df942e33d24b7baafd9f1eb" id="r_a4849886c3df942e33d24b7baafd9f1eb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#a4849886c3df942e33d24b7baafd9f1eb">ResurrectionWings</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;<a class="el" href="Achievement_8cpp.html#a9aee8b16f4c2f21fdebf0ecb0b514b96">rng</a>)</td></tr>
+<tr class="memdesc:a4849886c3df942e33d24b7baafd9f1eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare scatter times from the injected source stream once after the effect's ray/mote draws. @cost Bounded18-quill preparation per configuration/seek, reused by every wing sample.  <br /></td></tr>
+<tr class="separator:a4849886c3df942e33d24b7baafd9f1eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2ba716afc41257e8e988caec611d024" id="r_ab2ba716afc41257e8e988caec611d024"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1WingPose.html">WingPose</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#ab2ba716afc41257e8e988caec611d024">sample</a> (double tt, int side) const</td></tr>
+<tr class="memdesc:ab2ba716afc41257e8e988caec611d024"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample owned wing geometry at explicit time/side with no allocation or mutable scratch.  <br /></td></tr>
+<tr class="separator:ab2ba716afc41257e8e988caec611d024"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0448e8f1baa38988d6fcc8fd3abe989" id="r_aa0448e8f1baa38988d6fcc8fd3abe989"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#aa0448e8f1baa38988d6fcc8fd3abe989">draw</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, int side, std::span&lt; const uint32_t &gt; <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>) const</td></tr>
+<tr class="memdesc:aa0448e8f1baa38988d6fcc8fd3abe989"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw sampled feathers, leading edge and downstroke trails through synchronous painter/ramp borrows.  <br /></td></tr>
+<tr class="separator:aa0448e8f1baa38988d6fcc8fd3abe989"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:afb20e7c961f825f9df7b60172de80115" id="r_afb20e7c961f825f9df7b60172de80115"><td class="memItemLeft" align="right" valign="top">std::array&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1Quill.html">Quill</a>, 18 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#afb20e7c961f825f9df7b60172de80115">quills</a></td></tr>
+<tr class="separator:afb20e7c961f825f9df7b60172de80115"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae035c3fed009f1eb0ec7b9f31f3c0b0" id="r_aae035c3fed009f1eb0ec7b9f31f3c0b0"><td class="memItemLeft" align="right" valign="top">std::array&lt; size_t, 18 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#aae035c3fed009f1eb0ec7b9f31f3c0b0">order</a> {}</td></tr>
+<tr class="separator:aae035c3fed009f1eb0ec7b9f31f3c0b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Instance-owned quill recipes and scatter flags; caller-thread affine, no retained RNG/painter borrows. </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a4849886c3df942e33d24b7baafd9f1eb" name="a4849886c3df942e33d24b7baafd9f1eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4849886c3df942e33d24b7baafd9f1eb">&#9670;&#160;</a></span>ResurrectionWings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::pixelfx::holy::ResurrectionWings::ResurrectionWings </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;&#160;</td>
+          <td class="paramname"><em>rng</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare scatter times from the injected source stream once after the effect's ray/mote draws. @cost Bounded18-quill preparation per configuration/seek, reused by every wing sample. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#adbc659b637f6cdcae0a976fb13daf636">eve::stylize::pixelfx::holy::along()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#acdd16dc9609dd12189386d897cf8c059">eve::stylize::pixelfx::holy::ARM_OPEN</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="HolyPillar_8cpp.html#add1a608db25e8e3befb6775a16867611">far</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a52d960ff6da48c41a3e233875161637b">eve::stylize::pixelfx::jsHypot2()</a>, <a class="el" href="GlitchWipe_8cpp.html#a348186c87fd8e36f1be6117710cfd185">off</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#aae035c3fed009f1eb0ec7b9f31f3c0b0">order</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#afb20e7c961f825f9df7b60172de80115">quills</a>, <a class="el" href="FireRing_8cpp.html#af1dde4c00684a95d916f399ec9b0178a">reach</a>, <a class="el" href="Achievement_8cpp.html#a9aee8b16f4c2f21fdebf0ecb0b514b96">rng</a> , 以及 <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#a864cca7b28fc5701c929a102bc649eef">eve::stylize::pixelfx::holy::SCATTER</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="aa0448e8f1baa38988d6fcc8fd3abe989" name="aa0448e8f1baa38988d6fcc8fd3abe989"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0448e8f1baa38988d6fcc8fd3abe989">&#9670;&#160;</a></span>draw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::holy::ResurrectionWings::draw </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>side</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>C</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw sampled feathers, leading edge and downstroke trails through synchronous painter/ramp borrows. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#adbc659b637f6cdcae0a976fb13daf636">eve::stylize::pixelfx::holy::along()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#a8cbd55c50d657caf13b8157fa57ef308">eve::stylize::pixelfx::holy::BEAT1</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#a2f44f84ce2efc9c2c35726dd29b5f15e">eve::stylize::pixelfx::holy::BEAT2</a>, <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#a1f5c4c4f1b2c630935f6a6783af3366d">eve::stylize::pixelfx::holy::feather()</a>, <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#aae035c3fed009f1eb0ec7b9f31f3c0b0">order</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#adb223317c7f30bc6cd60b70657ecf13d">eve::stylize::pixelfx::PI</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a294aae2204c93b7ba3628b25f45967cd">points</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#afb20e7c961f825f9df7b60172de80115">quills</a>, <a class="el" href="IceShatter_8cpp.html#abbd628111342a0d31f1ebc073b90fbff">ramp</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#ab2ba716afc41257e8e988caec611d024">sample()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a6bb124869113d5eac71374620af00932">eve::stylize::pixelfx::smooth()</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a369bb2c02a1c8f416e6c8c3e1ffad855">eve::stylize::pixelfx::WHITE</a> , 以及 <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#aec6e97c740cf5c6ef79fe3fb41007426">eve::stylize::pixelfx::holy::WING_OPEN</a>.</p>
+
+</div>
+</div>
+<a id="ab2ba716afc41257e8e988caec611d024" name="ab2ba716afc41257e8e988caec611d024"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2ba716afc41257e8e988caec611d024">&#9670;&#160;</a></span>sample()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1WingPose.html">WingPose</a> eve::stylize::pixelfx::holy::ResurrectionWings::sample </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>tt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>side</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sample owned wing geometry at explicit time/side with no allocation or mutable scratch. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#adbc659b637f6cdcae0a976fb13daf636">eve::stylize::pixelfx::holy::along()</a>, <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>, <a class="el" href="Bat_8cpp.html#adf5c4f1626d773d6235569afab27ff80">arm</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#a2d930a47ce162c72ef6d8e92a1741bab">eve::stylize::pixelfx::holy::ARM_FOLD</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#acdd16dc9609dd12189386d897cf8c059">eve::stylize::pixelfx::holy::ARM_OPEN</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3ee6254f53c311191d113b7f4aa698ad">eve::stylize::pixelfx::clamp()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a20b54e1b2d164fc11dd1a4348a2a0be3">eve::stylize::pixelfx::lerp()</a>, <a class="el" href="GlitchWipe_8cpp.html#a348186c87fd8e36f1be6117710cfd185">off</a>, <a class="el" href="ShadowTendrils_8cpp.html#a712d053e3b7cfa5e8cc5eaa1c228d3c8">om</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a7d04e47286a57c2b214272c83042dd33">eve::stylize::pixelfx::ease::outBack()</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#adb223317c7f30bc6cd60b70657ecf13d">eve::stylize::pixelfx::PI</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#afb20e7c961f825f9df7b60172de80115">quills</a>, <a class="el" href="SlashWipe_8cpp.html#a72bba954cb4936aa22d1d6393aa05c6b">rot</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ac28a100d55460ffd772bf4aff7fe6913">eve::stylize::pixelfx::seg()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a6bb124869113d5eac71374620af00932">eve::stylize::pixelfx::smooth()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#aec6e97c740cf5c6ef79fe3fb41007426">eve::stylize::pixelfx::holy::WING_OPEN</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#ae5e090bda157b6641214ffc18888331b">eve::stylize::pixelfx::holy::wingBeat()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#aa0448e8f1baa38988d6fcc8fd3abe989">draw()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">类成员变量说明</h2>
+<a id="aae035c3fed009f1eb0ec7b9f31f3c0b0" name="aae035c3fed009f1eb0ec7b9f31f3c0b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae035c3fed009f1eb0ec7b9f31f3c0b0">&#9670;&#160;</a></span>order</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;size_t, 18&gt; eve::stylize::pixelfx::holy::ResurrectionWings::order {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#aa0448e8f1baa38988d6fcc8fd3abe989">draw()</a> , 以及 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#a4849886c3df942e33d24b7baafd9f1eb">ResurrectionWings()</a>.</p>
+
+</div>
+</div>
+<a id="afb20e7c961f825f9df7b60172de80115" name="afb20e7c961f825f9df7b60172de80115"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb20e7c961f825f9df7b60172de80115">&#9670;&#160;</a></span>quills</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1Quill.html">Quill</a>, 18&gt; eve::stylize::pixelfx::holy::ResurrectionWings::quills</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>初始值:</b><div class="fragment"><div class="line">{{{.14, 1.35, 11, 2.6, 1},</div>
+<div class="line">                                   {.26, 1.12, 14, 2.8, 1},</div>
+<div class="line">                                   {.38, .88, 17, 3, 1},</div>
+<div class="line">                                   {.5, .62, 19, 3.1, 1},</div>
+<div class="line">                                   {.62, .35, 21, 3.2, 1},</div>
+<div class="line">                                   {.72, .08, 23, 3.3, 1},</div>
+<div class="line">                                   {.8, -.2, 26, 3.4, 0},</div>
+<div class="line">                                   {.85, -.45, 29, 3.5, 0},</div>
+<div class="line">                                   {.9, -.72, 31, 3.6, 0},</div>
+<div class="line">                                   {.95, -1, 30, 3.6, 0},</div>
+<div class="line">                                   {1, -1.3, 26, 3.4, 0},</div>
+<div class="line">                                   {.22, 1.2, 7, 2.2, 2},</div>
+<div class="line">                                   {.34, .98, 8, 2.3, 2},</div>
+<div class="line">                                   {.46, .75, 9, 2.4, 2},</div>
+<div class="line">                                   {.58, .5, 10, 2.5, 2},</div>
+<div class="line">                                   {.7, .22, 10, 2.5, 2},</div>
+<div class="line">                                   {.81, -.1, 11, 2.6, 2},</div>
+<div class="line">                                   {.92, -.5, 11, 2.6, 2}}}</div>
+</div><!-- fragment -->
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#aa0448e8f1baa38988d6fcc8fd3abe989">draw()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#a4849886c3df942e33d24b7baafd9f1eb">ResurrectionWings()</a> , 以及 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#ab2ba716afc41257e8e988caec611d024">sample()</a>.</p>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li>src/modules/stylize/pixelfx/<a class="el" href="ResurrectionWings_8h.html">ResurrectionWings.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

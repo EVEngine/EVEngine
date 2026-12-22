@@ -1,0 +1,450 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rts::Unit::Combat Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rts.html">rts</a></li><li class="navelem"><a class="el" href="classeve_1_1rts_1_1Unit.html">Unit</a></li><li class="navelem"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html">Combat</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1rts_1_1Unit_1_1Combat-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rts::Unit::Combat Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="classeve_1_1rts_1_1RTS.html" title="Owns RTS root entities and coordinates the phase-one systems.">RTS</a> stance and pursuit limits used by automatic combat policies.  
+ <a href="structeve_1_1rts_1_1Unit_1_1Combat.html#details">More...</a></p>
+
+<p><code>#include &lt;RTSTypes.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:adc250ebb8021fdadfb91a1ece93842ed" id="r_adc250ebb8021fdadfb91a1ece93842ed"><td class="memItemLeft" align="right" valign="top">ecs::EntityHandle&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#adc250ebb8021fdadfb91a1ece93842ed">target</a> {}</td></tr>
+<tr class="separator:adc250ebb8021fdadfb91a1ece93842ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb4bd72cc79ac83bd156740cc1169d18" id="r_aeb4bd72cc79ac83bd156740cc1169d18"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1rts.html#aaec6a6523edbb3cfe9d44a5bb44c6d92">CombatStance</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#aeb4bd72cc79ac83bd156740cc1169d18">stance</a> = <a class="el" href="namespaceeve_1_1rts.html#aaec6a6523edbb3cfe9d44a5bb44c6d92a3727b4d2311005c88de3b4a52f3de3a2">CombatStance::Defensive</a></td></tr>
+<tr class="separator:aeb4bd72cc79ac83bd156740cc1169d18"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a364d01755d44b1225a5d0d7f5e5524f4" id="r_a364d01755d44b1225a5d0d7f5e5524f4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#a364d01755d44b1225a5d0d7f5e5524f4">acquisitionRange</a> = 0.0f</td></tr>
+<tr class="separator:a364d01755d44b1225a5d0d7f5e5524f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23ae5fc09518eb4da55ee5657ce2aa66" id="r_a23ae5fc09518eb4da55ee5657ce2aa66"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#a23ae5fc09518eb4da55ee5657ce2aa66">engagementRange</a> = 0.0f</td></tr>
+<tr class="memdesc:a23ae5fc09518eb4da55ee5657ce2aa66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cached effective firing range; zero while the selected target is occluded.  <br /></td></tr>
+<tr class="separator:a23ae5fc09518eb4da55ee5657ce2aa66"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a6f4b8cddbbbad84d18ef0a000825f3" id="r_a6a6f4b8cddbbbad84d18ef0a000825f3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#a6a6f4b8cddbbbad84d18ef0a000825f3">leashRange</a> = 0.0f</td></tr>
+<tr class="separator:a6a6f4b8cddbbbad84d18ef0a000825f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa089d4eda452d2362bb3022bcc87e505" id="r_aa089d4eda452d2362bb3022bcc87e505"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#aa089d4eda452d2362bb3022bcc87e505">guardX</a> = 0.0f</td></tr>
+<tr class="separator:aa089d4eda452d2362bb3022bcc87e505"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae05969e028dd111e397151f320c54013" id="r_ae05969e028dd111e397151f320c54013"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#ae05969e028dd111e397151f320c54013">guardY</a> = 0.0f</td></tr>
+<tr class="separator:ae05969e028dd111e397151f320c54013"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35b52946bb861e9487d83c714d891b25" id="r_a35b52946bb861e9487d83c714d891b25"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#a35b52946bb861e9487d83c714d891b25">guardSet</a> = false</td></tr>
+<tr class="separator:a35b52946bb861e9487d83c714d891b25"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1e79fdc00aeb9cb55620569c1f1303b" id="r_aa1e79fdc00aeb9cb55620569c1f1303b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#aa1e79fdc00aeb9cb55620569c1f1303b">holdPosition</a> = false</td></tr>
+<tr class="separator:aa1e79fdc00aeb9cb55620569c1f1303b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6ac676aa43a85db737bd1e201790e28" id="r_af6ac676aa43a85db737bd1e201790e28"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#af6ac676aa43a85db737bd1e201790e28">attackMove</a> = false</td></tr>
+<tr class="separator:af6ac676aa43a85db737bd1e201790e28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe04c7ccd70e49b6697e857953e29a8c" id="r_abe04c7ccd70e49b6697e857953e29a8c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#abe04c7ccd70e49b6697e857953e29a8c">suppressionPerShot</a> = 0.0f</td></tr>
+<tr class="separator:abe04c7ccd70e49b6697e857953e29a8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8cae8b0597ccbd27e461175cad05ba7b" id="r_a8cae8b0597ccbd27e461175cad05ba7b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#a8cae8b0597ccbd27e461175cad05ba7b">upgradeDamageFactor</a> = 1.0f</td></tr>
+<tr class="separator:a8cae8b0597ccbd27e461175cad05ba7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a77ae46c8dad02b93a3055755bd142727" id="r_a77ae46c8dad02b93a3055755bd142727"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#a77ae46c8dad02b93a3055755bd142727">turnRateDegrees</a> = 0.0f</td></tr>
+<tr class="separator:a77ae46c8dad02b93a3055755bd142727"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aac348ca50d3812d992b2721d8d22bdc3" id="r_aac348ca50d3812d992b2721d8d22bdc3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#aac348ca50d3812d992b2721d8d22bdc3">aimToleranceDegrees</a> = 0.01<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:aac348ca50d3812d992b2721d8d22bdc3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af7f78399df8366e4578766b1551280d5" id="r_af7f78399df8366e4578766b1551280d5"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#af7f78399df8366e4578766b1551280d5">firingHeight</a> = 1.0f</td></tr>
+<tr class="separator:af7f78399df8366e4578766b1551280d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67c02f0160b1f59714e91a06c8c88a51" id="r_a67c02f0160b1f59714e91a06c8c88a51"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#a67c02f0160b1f59714e91a06c8c88a51">targetHeight</a> = 1.0f</td></tr>
+<tr class="separator:a67c02f0160b1f59714e91a06c8c88a51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad0554393519d61fe8b00f0b4947941f0" id="r_ad0554393519d61fe8b00f0b4947941f0"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#ad0554393519d61fe8b00f0b4947941f0">shotSequence</a> = 0</td></tr>
+<tr class="separator:ad0554393519d61fe8b00f0b4947941f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60f4fa655aa7de779501c462ab364618" id="r_a60f4fa655aa7de779501c462ab364618"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Combat.html#a60f4fa655aa7de779501c462ab364618">targetPriorities</a></td></tr>
+<tr class="separator:a60f4fa655aa7de779501c462ab364618"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="classeve_1_1rts_1_1RTS.html" title="Owns RTS root entities and coordinates the phase-one systems.">RTS</a> stance and pursuit limits used by automatic combat policies. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a364d01755d44b1225a5d0d7f5e5524f4" name="a364d01755d44b1225a5d0d7f5e5524f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a364d01755d44b1225a5d0d7f5e5524f4">&#9670;&#160;</a></span>acquisitionRange</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::Unit::Combat::acquisitionRange = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aac348ca50d3812d992b2721d8d22bdc3" name="aac348ca50d3812d992b2721d8d22bdc3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac348ca50d3812d992b2721d8d22bdc3">&#9670;&#160;</a></span>aimToleranceDegrees</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::Unit::Combat::aimToleranceDegrees = 0.01<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af6ac676aa43a85db737bd1e201790e28" name="af6ac676aa43a85db737bd1e201790e28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6ac676aa43a85db737bd1e201790e28">&#9670;&#160;</a></span>attackMove</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::Unit::Combat::attackMove = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a23ae5fc09518eb4da55ee5657ce2aa66" name="a23ae5fc09518eb4da55ee5657ce2aa66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23ae5fc09518eb4da55ee5657ce2aa66">&#9670;&#160;</a></span>engagementRange</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::Unit::Combat::engagementRange = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cached effective firing range; zero while the selected target is occluded. </p>
+
+</div>
+</div>
+<a id="af7f78399df8366e4578766b1551280d5" name="af7f78399df8366e4578766b1551280d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7f78399df8366e4578766b1551280d5">&#9670;&#160;</a></span>firingHeight</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::Unit::Combat::firingHeight = 1.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a35b52946bb861e9487d83c714d891b25" name="a35b52946bb861e9487d83c714d891b25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35b52946bb861e9487d83c714d891b25">&#9670;&#160;</a></span>guardSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::Unit::Combat::guardSet = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa089d4eda452d2362bb3022bcc87e505" name="aa089d4eda452d2362bb3022bcc87e505"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa089d4eda452d2362bb3022bcc87e505">&#9670;&#160;</a></span>guardX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::Unit::Combat::guardX = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae05969e028dd111e397151f320c54013" name="ae05969e028dd111e397151f320c54013"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae05969e028dd111e397151f320c54013">&#9670;&#160;</a></span>guardY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::Unit::Combat::guardY = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa1e79fdc00aeb9cb55620569c1f1303b" name="aa1e79fdc00aeb9cb55620569c1f1303b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1e79fdc00aeb9cb55620569c1f1303b">&#9670;&#160;</a></span>holdPosition</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::Unit::Combat::holdPosition = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6a6f4b8cddbbbad84d18ef0a000825f3" name="a6a6f4b8cddbbbad84d18ef0a000825f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a6f4b8cddbbbad84d18ef0a000825f3">&#9670;&#160;</a></span>leashRange</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::Unit::Combat::leashRange = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad0554393519d61fe8b00f0b4947941f0" name="ad0554393519d61fe8b00f0b4947941f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0554393519d61fe8b00f0b4947941f0">&#9670;&#160;</a></span>shotSequence</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::rts::Unit::Combat::shotSequence = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aeb4bd72cc79ac83bd156740cc1169d18" name="aeb4bd72cc79ac83bd156740cc1169d18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb4bd72cc79ac83bd156740cc1169d18">&#9670;&#160;</a></span>stance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1rts.html#aaec6a6523edbb3cfe9d44a5bb44c6d92">CombatStance</a> eve::rts::Unit::Combat::stance = <a class="el" href="namespaceeve_1_1rts.html#aaec6a6523edbb3cfe9d44a5bb44c6d92a3727b4d2311005c88de3b4a52f3de3a2">CombatStance::Defensive</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abe04c7ccd70e49b6697e857953e29a8c" name="abe04c7ccd70e49b6697e857953e29a8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe04c7ccd70e49b6697e857953e29a8c">&#9670;&#160;</a></span>suppressionPerShot</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::Unit::Combat::suppressionPerShot = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adc250ebb8021fdadfb91a1ece93842ed" name="adc250ebb8021fdadfb91a1ece93842ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc250ebb8021fdadfb91a1ece93842ed">&#9670;&#160;</a></span>target</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ecs::EntityHandle eve::rts::Unit::Combat::target {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a67c02f0160b1f59714e91a06c8c88a51" name="a67c02f0160b1f59714e91a06c8c88a51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67c02f0160b1f59714e91a06c8c88a51">&#9670;&#160;</a></span>targetHeight</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::Unit::Combat::targetHeight = 1.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a60f4fa655aa7de779501c462ab364618" name="a60f4fa655aa7de779501c462ab364618"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60f4fa655aa7de779501c462ab364618">&#9670;&#160;</a></span>targetPriorities</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;std::string, float&gt; eve::rts::Unit::Combat::targetPriorities</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a77ae46c8dad02b93a3055755bd142727" name="a77ae46c8dad02b93a3055755bd142727"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77ae46c8dad02b93a3055755bd142727">&#9670;&#160;</a></span>turnRateDegrees</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::Unit::Combat::turnRateDegrees = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8cae8b0597ccbd27e461175cad05ba7b" name="a8cae8b0597ccbd27e461175cad05ba7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cae8b0597ccbd27e461175cad05ba7b">&#9670;&#160;</a></span>upgradeDamageFactor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::Unit::Combat::upgradeDamageFactor = 1.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/rts/<a class="el" href="RTSTypes_8h.html">RTSTypes.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

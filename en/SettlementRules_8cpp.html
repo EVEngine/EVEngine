@@ -1,0 +1,416 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/settlement/SettlementRules.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_ddc3c20607213f0a961ae1e6b38c3bdf.html">settlement</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a>  </div>
+  <div class="headertitle"><div class="title">SettlementRules.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="SettlementRules_8h.html">settlement/SettlementRules.h</a>&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cctype&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstdlib&gt;</code><br />
+<code>#include &lt;iomanip&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;optional&gt;</code><br />
+<code>#include &lt;set&gt;</code><br />
+<code>#include &lt;sstream&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1settlement" id="r_namespaceeve_1_1settlement"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1settlement.html">eve::settlement</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="a857e4e5a2613b7cf584dbf12dae00525" name="a857e4e5a2613b7cf584dbf12dae00525"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a857e4e5a2613b7cf584dbf12dae00525">&#9670;&#160;</a></span>boolean</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool boolean = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTSArchetypeMaterializer.html#abc93a7fbac9c59fee84f92bfb05aa3da">eve::rts::RTSArchetypeMaterializer::apply()</a>, <a class="el" href="structeve_1_1ReflectedValue.html#a9e27a0664d6c3c9997383f95813be75b">eve::ReflectedValue::asBool()</a>, <a class="el" href="classeve_1_1particles__editing_1_1ParticleGraphDomain.html#ad7f1ba70bf9159ad318ede328347a663">eve::particles_editing::ParticleGraphDomain::compile()</a>, <a class="el" href="namespaceeve_1_1editor.html#a86252321182991debc011aaa825d34b3">eve::editor::exposeActionTimelineScriptBindings()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">eve::physics::SoftBody3DDefinition::fromValue()</a>, <a class="el" href="structeve_1_1animation_1_1DynamicBoneConfig.html#a1d5ab953341934f561c6cc56684e11ea">eve::animation::DynamicBoneConfig::fromValue()</a>, <a class="el" href="classeve_1_1graphics_1_1SkyWispsAsset.html#aef39b3796ab54b5a748569289c3a7cc1">eve::graphics::SkyWispsAsset::load()</a>, <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnCapture.html#a8cf91a61ed60e0b03d210394d03985a9">eve::rts_spawn::RTSSpawnCapture::parse()</a>, <a class="el" href="classeve_1_1crowd_1_1CrowdField.html#a98b40ffec81368d26e9cde082affbf4c">eve::crowd::CrowdField::prepareState()</a>, and <a class="el" href="namespaceeve_1_1asset__graphics_1_1detail.html#ab6994d0d6d4a7ffe962519a255772090">eve::asset_graphics::detail::readCookedMaterial()</a>.</p>
+
+</div>
+</div>
+<a id="a089d91bd116086ed4a40aa34ef7611e8" name="a089d91bd116086ed4a40aa34ef7611e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a089d91bd116086ed4a40aa34ef7611e8">&#9670;&#160;</a></span>column</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t column = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8871064c44d68726753ea9cbfd9c6463" name="a8871064c44d68726753ea9cbfd9c6463"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8871064c44d68726753ea9cbfd9c6463">&#9670;&#160;</a></span>digest</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string digest</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1PlayTraceBuffer.html#a7aa1a16c2d7d385308285b8dc03a1d56">eve::dev::PlayTraceBuffer::append()</a>, <a class="el" href="namespaceeve_1_1pixelworld__streaming.html#a0029953af2feba30cf78ad900976e3cf">eve::pixelworld_streaming::archiveChunkBatch()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnRestoreState.html#a94b9b15b25182fe578451490b247bb5a">eve::spawn::SpawnRestoreState::decode()</a>, <a class="el" href="classeve_1_1physics_1_1BakeRecipe.html#abda64ceb9546d526f0674e9edb38b4d8">eve::physics::BakeRecipe::decode()</a>, <a class="el" href="namespaceeve_1_1pixelworld__streaming.html#a83f30ed98bdbc499c76d88e07ff1b025">eve::pixelworld_streaming::decodeChunkBatchArchive()</a>, <a class="el" href="classeve_1_1physics_1_1BakeRecipe.html#a25103f062a0977eeb66a7e49e45133e6">eve::physics::BakeRecipe::encode()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a941664e2d349974faf6190a1c5bc52ac">eve::cmd::sdk::fileSha256()</a>, <a class="el" href="classeve_1_1settlement_1_1SettlementRuleSet.html#aafd35ad2d7e889405d3bda47b73e9b07">eve::settlement::SettlementRuleSet::install()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1PreparedRoadGeometrySources.html#a97d8e16c5957b8650f96369b905c2f84">eve::procgen::road::PreparedRoadGeometrySources::prepare()</a>, <a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html#a94ba82eae32e70d98cc0790f61931c08">eve::graphics::TexturePagePackage::readPage()</a>, <a class="el" href="namespaceeve_1_1dev.html#aa2e80be093f827cec401adec2c6b88c6">eve::dev::replayPlayTrace()</a>, <a class="el" href="classeve_1_1pixelworld__replay_1_1PixelReplayLog.html#af7ac63c58e1c38760210bc4a9b82f9a9">eve::pixelworld_replay::PixelReplayLog::restoreSnapshot()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnCheckpoint.html#abc1721eea3f69df351f6096581925eb9">eve::spawn::SpawnCheckpoint::seal()</a>, and <a class="el" href="namespaceeve_1_1asset__import_1_1detail.html#a1bec4edd0427191572ee50a9b98ff2e9">eve::asset_import::detail::sha256()</a>.</p>
+
+</div>
+</div>
+<a id="a38de9b52cbbca9313f7d7c8505a64e10" name="a38de9b52cbbca9313f7d7c8505a64e10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38de9b52cbbca9313f7d7c8505a64e10">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TokenKind kind = ExpressionKind::Literal</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9e18ff64ccfde0a8ba47196c3d7dce72" name="a9e18ff64ccfde0a8ba47196c3d7dce72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e18ff64ccfde0a8ba47196c3d7dce72">&#9670;&#160;</a></span>left</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint16_t left = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a053c9ceec697d4fbb801bcd7bc06d139" name="a053c9ceec697d4fbb801bcd7bc06d139"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a053c9ceec697d4fbb801bcd7bc06d139">&#9670;&#160;</a></span>line</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t line = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8f1388fa9a6e766ec51debbd2849ebe5" name="a8f1388fa9a6e766ec51debbd2849ebe5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f1388fa9a6e766ec51debbd2849ebe5">&#9670;&#160;</a></span>literal</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">eve::Value</a> literal</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#a420f1e151cdc0b747cee32ec60c28468">eve::tensor::onnx_detail::executeNumeric()</a>, <a class="el" href="classeve_1_1database_1_1Query.html#a27f2bb56c2d3455d9c4cdaf26ecfa15a">eve::database::Query::having()</a>, <a class="el" href="classeve_1_1database_1_1Connection.html#a7c3f0b6dacd3b33dfdeaf9eb09e6a454">eve::database::Connection::insert()</a>, <a class="el" href="classeve_1_1database_1_1Connection.html#a74d53f16645d1d0fa6b76e3aa48086ef">eve::database::Connection::queryByKey()</a>, <a class="el" href="classeve_1_1database_1_1Connection.html#ab3c4404d74125ea43071147a2c76920b">eve::database::Connection::removeByKey()</a>, <a class="el" href="classeve_1_1database_1_1Connection.html#a797a294eb0f95472cb3d88c5e318d70c">eve::database::Connection::update()</a>, <a class="el" href="classeve_1_1database_1_1Connection.html#affe6cbcb84f4c5998177956a72073565">eve::database::Connection::updateByKey()</a>, <a class="el" href="classeve_1_1database_1_1Connection.html#a68ded3c53d80ca4cd71c925363fc1f66">eve::database::Connection::upsert()</a>, and <a class="el" href="classeve_1_1database_1_1Query.html#ad597bcf6ccd222774283da32d2ab876f">eve::database::Query::whereBetween()</a>.</p>
+
+</div>
+</div>
+<a id="a9b45b3e13bd9167aab02e17e08916231" name="a9b45b3e13bd9167aab02e17e08916231"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b45b3e13bd9167aab02e17e08916231">&#9670;&#160;</a></span>name</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string name</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="affaf3b4ffd820cdf6c62bf1c1279c83e" name="affaf3b4ffd820cdf6c62bf1c1279c83e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affaf3b4ffd820cdf6c62bf1c1279c83e">&#9670;&#160;</a></span>nodes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;ExpressionNode&gt; nodes</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a01b4671c6b7cc8f831c951c000a37735" name="a01b4671c6b7cc8f831c951c000a37735"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01b4671c6b7cc8f831c951c000a37735">&#9670;&#160;</a></span>number</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double number = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad09e427ff62de39c7b21cdd71166b69c" name="ad09e427ff62de39c7b21cdd71166b69c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad09e427ff62de39c7b21cdd71166b69c">&#9670;&#160;</a></span>program</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;const ExpressionProgram&gt; program</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1settlement_1_1SettlementRuleSet.html#a428a5a21c8c9b2884b7fcd4899af10cb">eve::settlement::SettlementRuleSet::configure()</a>, <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a5823e716f03c0b972b2ba1c6e9999c86">eve::stylize::pixelfx::ActRuntime::drawEffectLayers()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a18a2e5866c40d5780bf7ce3792988631">eve::stylize::pixelfx::drawProgramLayer()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ChainKernel.html#a450681f6d6ef34ff9374f02fe15638b5">eve::stylize::pixelfx::ChainKernel::each()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a5f8719ecb06dac4eefc491d90eb28e07">eve::stylize::pixelfx::makePlayback()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab37855b72114a704c7a418de7615ff68">eve::stylize::pixelfx::makeProgram()</a>, and <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a64d610b840c95daa58a4078117b30c09">eve::stylize::pixelfx::ActRuntime::prepareFrame()</a>.</p>
+
+</div>
+</div>
+<a id="a85b1a24c44a1558a437fe8be84d682dc" name="a85b1a24c44a1558a437fe8be84d682dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85b1a24c44a1558a437fe8be84d682dc">&#9670;&#160;</a></span>right</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint16_t right = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8555874c4f34a5c6e2704d16a684cb90" name="a8555874c4f34a5c6e2704d16a684cb90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8555874c4f34a5c6e2704d16a684cb90">&#9670;&#160;</a></span>root</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint16_t root = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a97e7e8062940786c1012d3203be046c2" name="a97e7e8062940786c1012d3203be046c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97e7e8062940786c1012d3203be046c2">&#9670;&#160;</a></span>string</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string string</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1rpg_1_1RPGActor_1_1Attributes.html#a5b4444df2445f028170ca4ee1a5a67f7">eve::rpg::RPGActor::Attributes::Attributes()</a>, <a class="el" href="namespaceeve_1_1dev.html#a58b0995cf74a06ac4a48aed905ae33fd">eve::dev::callSceneSearch()</a>, <a class="el" href="namespaceeve_1_1agent.html#ad13ee9d8ad859bcca2290ea4cef07f8a">eve::agent::decodeConfig()</a>, <a class="el" href="namespaceeve_1_1animation.html#a55dd58882a29631f23736682b4162ef8">eve::animation::decodeControlRig()</a>, <a class="el" href="namespaceeve_1_1agent.html#a40d4bf3fd584492c9c69384b42521900">eve::agent::decodePolicy()</a>, <a class="el" href="namespaceeve_1_1agent.html#a34e0c71c2bd11b2f01f88e0387b2048a">eve::agent::decodeTrace()</a>, <a class="el" href="structeve_1_1animation_1_1DynamicBoneConfig.html#a1d5ab953341934f561c6cc56684e11ea">eve::animation::DynamicBoneConfig::fromValue()</a>, <a class="el" href="structeve_1_1dev_1_1LanguageServer_1_1Impl.html#aa17eddd4b47e335b70d853152881d088">eve::dev::LanguageServer::Impl::Impl()</a>, <a class="el" href="namespaceeve_1_1building_1_1codec.html#a4f7ccf089847883b8607758e3e734243">eve::building::codec::parseInstance()</a>, <a class="el" href="namespaceeve_1_1asset__graphics_1_1detail.html#ab6994d0d6d4a7ffe962519a255772090">eve::asset_graphics::detail::readCookedMaterial()</a>, <a class="el" href="classeve_1_1Value.html#abdabb1e64d4d57d24377b9209696a218">eve::Value::Value()</a>, and <a class="el" href="classeve_1_1editing_1_1Value.html#a02f9c4e2073132b28bd12a6d8dc56a22">eve::editing::Value::Value()</a>.</p>
+
+</div>
+</div>
+<a id="a23c058547fbc73b5659191844a9f258c" name="a23c058547fbc73b5659191844a9f258c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23c058547fbc73b5659191844a9f258c">&#9670;&#160;</a></span>text</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string text</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a38cddfe226f09087842d6f4d2e6aa871" name="a38cddfe226f09087842d6f4d2e6aa871"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38cddfe226f09087842d6f4d2e6aa871">&#9670;&#160;</a></span>third</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint16_t third = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1agent_1_1detail.html#a9204e780ea033d1722b4877edacb8119">eve::agent::detail::forward()</a>, and <a class="el" href="namespaceeve_1_1agent_1_1detail.html#a6b5bbba3bbf49b58fda17ccb463eac09">eve::agent::detail::train()</a>.</p>
+
+</div>
+</div>
+<a id="a314b5e6d3f00609d5fb9641a6fe29281" name="a314b5e6d3f00609d5fb9641a6fe29281"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a314b5e6d3f00609d5fb9641a6fe29281">&#9670;&#160;</a></span>type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ExpressionType type = ExpressionType::Boolean</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

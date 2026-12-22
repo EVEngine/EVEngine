@@ -1,0 +1,441 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::TexturePagePackage Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html">TexturePagePackage</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1graphics_1_1TexturePagePackage-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::TexturePagePackage Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Validated immutable disk package; reads one bounded RGBA8 page at a time. @ownership Owns its file handle; no source pixels retained. @thread Concurrent page reads serialize internally; immutable metadata is safe to read. @reentrancy Does not invoke callbacks.  
+ <a href="classeve_1_1graphics_1_1TexturePagePackage.html#details">More...</a></p>
+
+<p><code>#include &lt;TexturePagePackage.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TexturePagePackage_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a0d6c6885281aa19a48f26145afbaf5eb" id="r_a0d6c6885281aa19a48f26145afbaf5eb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html#a0d6c6885281aa19a48f26145afbaf5eb">~TexturePagePackage</a> ()</td></tr>
+<tr class="memdesc:a0d6c6885281aa19a48f26145afbaf5eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release the retained file.  <br /></td></tr>
+<tr class="separator:a0d6c6885281aa19a48f26145afbaf5eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb984d8b0d29d440da568ae22b297dd8" id="r_abb984d8b0d29d440da568ae22b297dd8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html#abb984d8b0d29d440da568ae22b297dd8">TexturePagePackage</a> (const <a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html">TexturePagePackage</a> &amp;)=delete</td></tr>
+<tr class="memdesc:abb984d8b0d29d440da568ae22b297dd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Packages have unique file-position ownership and cannot be copied.  <br /></td></tr>
+<tr class="separator:abb984d8b0d29d440da568ae22b297dd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad277ef44289fe1f57d9220dca6e7fbfc" id="r_ad277ef44289fe1f57d9220dca6e7fbfc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html">TexturePagePackage</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html#ad277ef44289fe1f57d9220dca6e7fbfc">operator=</a> (const <a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html">TexturePagePackage</a> &amp;)=delete</td></tr>
+<tr class="memdesc:ad277ef44289fe1f57d9220dca6e7fbfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Packages cannot share mutable file-position state by assignment.  <br /></td></tr>
+<tr class="separator:ad277ef44289fe1f57d9220dca6e7fbfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94ba82eae32e70d98cc0790f61931c08" id="r_a94ba82eae32e70d98cc0790f61931c08"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; std::uint8_t &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html#a94ba82eae32e70d98cc0790f61931c08">readPage</a> (int mip, int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="memdesc:a94ba82eae32e70d98cc0790f61931c08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read and checksum one page; returned bytes own their storage.  <br /></td></tr>
+<tr class="separator:a94ba82eae32e70d98cc0790f61931c08"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04fc7013d70d6f672c857b5369674442" id="r_a04fc7013d70d6f672c857b5369674442"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html#a04fc7013d70d6f672c857b5369674442">width</a> () const</td></tr>
+<tr class="memdesc:a04fc7013d70d6f672c857b5369674442"><td class="mdescLeft">&#160;</td><td class="mdescRight">Original width.  <br /></td></tr>
+<tr class="separator:a04fc7013d70d6f672c857b5369674442"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79f8798841c58bbf0db27fdc57034c86" id="r_a79f8798841c58bbf0db27fdc57034c86"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html#a79f8798841c58bbf0db27fdc57034c86">height</a> () const</td></tr>
+<tr class="memdesc:a79f8798841c58bbf0db27fdc57034c86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Original height.  <br /></td></tr>
+<tr class="separator:a79f8798841c58bbf0db27fdc57034c86"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf239a1b72d51de95014b1fe24bff4f7" id="r_acf239a1b72d51de95014b1fe24bff4f7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html#acf239a1b72d51de95014b1fe24bff4f7">tileSize</a> () const</td></tr>
+<tr class="memdesc:acf239a1b72d51de95014b1fe24bff4f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interior page extent.  <br /></td></tr>
+<tr class="separator:acf239a1b72d51de95014b1fe24bff4f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0f6844d9a32cec2f8e8c421a55adc9e" id="r_ae0f6844d9a32cec2f8e8c421a55adc9e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html#ae0f6844d9a32cec2f8e8c421a55adc9e">borderSize</a> () const</td></tr>
+<tr class="memdesc:ae0f6844d9a32cec2f8e8c421a55adc9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Border extent.  <br /></td></tr>
+<tr class="separator:ae0f6844d9a32cec2f8e8c421a55adc9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a77dbbf7ac0004a217ae5ea4bbb717f2e" id="r_a77dbbf7ac0004a217ae5ea4bbb717f2e"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html">TexturePagePackage</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html#a77dbbf7ac0004a217ae5ea4bbb717f2e">open</a> (const std::string &amp;<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>)</td></tr>
+<tr class="memdesc:a77dbbf7ac0004a217ae5ea4bbb717f2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate index and retain the file without loading page payloads.  <br /></td></tr>
+<tr class="separator:a77dbbf7ac0004a217ae5ea4bbb717f2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Validated immutable disk package; reads one bounded RGBA8 page at a time. @ownership Owns its file handle; no source pixels retained. @thread Concurrent page reads serialize internally; immutable metadata is safe to read. @reentrancy Does not invoke callbacks. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a0d6c6885281aa19a48f26145afbaf5eb" name="a0d6c6885281aa19a48f26145afbaf5eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d6c6885281aa19a48f26145afbaf5eb">&#9670;&#160;</a></span>~TexturePagePackage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::TexturePagePackage::~TexturePagePackage </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release the retained file. </p>
+
+</div>
+</div>
+<a id="abb984d8b0d29d440da568ae22b297dd8" name="abb984d8b0d29d440da568ae22b297dd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb984d8b0d29d440da568ae22b297dd8">&#9670;&#160;</a></span>TexturePagePackage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::TexturePagePackage::TexturePagePackage </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html">TexturePagePackage</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Packages have unique file-position ownership and cannot be copied. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ae0f6844d9a32cec2f8e8c421a55adc9e" name="ae0f6844d9a32cec2f8e8c421a55adc9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0f6844d9a32cec2f8e8c421a55adc9e">&#9670;&#160;</a></span>borderSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::TexturePagePackage::borderSize </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Border extent. </p>
+
+</div>
+</div>
+<a id="a79f8798841c58bbf0db27fdc57034c86" name="a79f8798841c58bbf0db27fdc57034c86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79f8798841c58bbf0db27fdc57034c86">&#9670;&#160;</a></span>height()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::TexturePagePackage::height </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Original height. </p>
+
+</div>
+</div>
+<a id="a77dbbf7ac0004a217ae5ea4bbb717f2e" name="a77dbbf7ac0004a217ae5ea4bbb717f2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77dbbf7ac0004a217ae5ea4bbb717f2e">&#9670;&#160;</a></span>open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html">TexturePagePackage</a> &gt; &gt; eve::graphics::TexturePagePackage::open </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Validate index and retain the file without loading page payloads. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>Mounted VFS path, copied by the file implementation. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Owned package, or structured open/format/unsupported diagnostic. @thread Filesystem owner thread during stream preparation; no callbacks. @cost Bounded by the index byte limit, amortized per stream preparation. </dd></dl>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="RPGBalance_8cpp.html#a0f20070157861960141245e3d7018d1d">build</a>, <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="PlasmaBall_8cpp.html#a09e08c9487d874e792e38a303f6e9be5">ex</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="MapObjectContract_8cpp.html#a89ebe0265f74c9919a622df7dccbfe5c">required</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="ad277ef44289fe1f57d9220dca6e7fbfc" name="ad277ef44289fe1f57d9220dca6e7fbfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad277ef44289fe1f57d9220dca6e7fbfc">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html">TexturePagePackage</a> &amp; eve::graphics::TexturePagePackage::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html">TexturePagePackage</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Packages cannot share mutable file-position state by assignment. </p>
+
+</div>
+</div>
+<a id="a94ba82eae32e70d98cc0790f61931c08" name="a94ba82eae32e70d98cc0790f61931c08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94ba82eae32e70d98cc0790f61931c08">&#9670;&#160;</a></span>readPage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; std::uint8_t &gt; &gt; eve::graphics::TexturePagePackage::readPage </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>mip</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Read and checksum one page; returned bytes own their storage. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mip</td><td>Zero-based mip level.</td></tr>
+    <tr><td class="paramname">x</td><td>Page column.</td></tr>
+    <tr><td class="paramname">y</td><td>Page row. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Owned RGBA8 page including border, or read/range/checksum diagnostic. @thread Concurrent reads may block on the internal file lock; owner keeps the mounted filesystem alive. @cost One bounded disk read and checksum, amortized per requested page. </dd></dl>
+
+<p class="reference">References <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="SettlementRules_8cpp.html#a8871064c44d68726753ea9cbfd9c6463">digest</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="PlasmaBall_8cpp.html#a09e08c9487d874e792e38a303f6e9be5">ex</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1data_1_1HashFunction.html#a381cea16c5c335a6e38782a929174eaa">eve::data::HashFunction::getHashFunction()</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="classeve_1_1data_1_1HashFunction.html#ad0acb85a88a85b696d3599552eb139b3">eve::data::HashFunction::hash()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a2212711f2a9b639465a69644e985391b">eve::HashMismatch</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="acf239a1b72d51de95014b1fe24bff4f7" name="acf239a1b72d51de95014b1fe24bff4f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf239a1b72d51de95014b1fe24bff4f7">&#9670;&#160;</a></span>tileSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::TexturePagePackage::tileSize </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Interior page extent. </p>
+
+</div>
+</div>
+<a id="a04fc7013d70d6f672c857b5369674442" name="a04fc7013d70d6f672c857b5369674442"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04fc7013d70d6f672c857b5369674442">&#9670;&#160;</a></span>width()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::TexturePagePackage::width </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Original width. </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/graphics/<a class="el" href="TexturePagePackage_8h.html">TexturePagePackage.h</a></li>
+<li>src/modules/graphics/<a class="el" href="TexturePagePackage_8cpp.html">TexturePagePackage.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

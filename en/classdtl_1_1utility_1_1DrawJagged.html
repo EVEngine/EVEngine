@@ -1,0 +1,869 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: dtl::utility::DrawJagged&lt; Derived, Matrix_Var_, Return_Var_ &gt; Class Template Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespacedtl.html">dtl</a></li><li class="navelem"><a class="el" href="namespacedtl_1_1utility.html">utility</a></li><li class="navelem"><a class="el" href="classdtl_1_1utility_1_1DrawJagged.html">DrawJagged</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classdtl_1_1utility_1_1DrawJagged-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">dtl::utility::DrawJagged&lt; Derived, Matrix_Var_, Return_Var_ &gt; Class Template Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;DrawJagged.hpp&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a995baafaea31d271b77fb22e35d5c7dc" id="r_a995baafaea31d271b77fb22e35d5c7dc"><td class="memTemplParams" colspan="2">template&lt;typename Matrix_ , typename... Args&gt; </td></tr>
+<tr class="memitem:a995baafaea31d271b77fb22e35d5c7dc"><td class="memTemplItemLeft" align="right" valign="top">constexpr Return_Var_&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#a995baafaea31d271b77fb22e35d5c7dc">draw</a> (Matrix_ &amp;matrix_, Args &amp;&amp;... args) const noexcept</td></tr>
+<tr class="separator:a995baafaea31d271b77fb22e35d5c7dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af7edd1d9fe13c318e949beae239e3f52" id="r_af7edd1d9fe13c318e949beae239e3f52"><td class="memTemplParams" colspan="2">template&lt;typename Matrix_ , typename... Args&gt; </td></tr>
+<tr class="memitem:af7edd1d9fe13c318e949beae239e3f52"><td class="memTemplItemLeft" align="right" valign="top">constexpr Return_Var_&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#af7edd1d9fe13c318e949beae239e3f52">redraw</a> (const Matrix_Var_ &amp;init_value_, Matrix_ &amp;matrix_, Args &amp;&amp;... args) const noexcept</td></tr>
+<tr class="separator:af7edd1d9fe13c318e949beae239e3f52"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8208d992fa0b0977404ca5783d602b8d" id="r_a8208d992fa0b0977404ca5783d602b8d"><td class="memTemplParams" colspan="2">template&lt;typename Matrix_ , typename... Args&gt; </td></tr>
+<tr class="memitem:a8208d992fa0b0977404ca5783d602b8d"><td class="memTemplItemLeft" align="right" valign="top">constexpr Return_Var_&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#a8208d992fa0b0977404ca5783d602b8d">drawAdd</a> (Matrix_ &amp;matrix_, Args &amp;&amp;... args) const noexcept</td></tr>
+<tr class="separator:a8208d992fa0b0977404ca5783d602b8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23131a3ffb5fd1a1ed395852b9911b1d" id="r_a23131a3ffb5fd1a1ed395852b9911b1d"><td class="memTemplParams" colspan="2">template&lt;typename Matrix_ , typename Matrix2_ , typename... Args&gt; </td></tr>
+<tr class="memitem:a23131a3ffb5fd1a1ed395852b9911b1d"><td class="memTemplItemLeft" align="right" valign="top">constexpr Return_Var_&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#a23131a3ffb5fd1a1ed395852b9911b1d">drawOther</a> (Matrix_ &amp;matrix_, Matrix2_ &amp;matrix2_, Args &amp;&amp;... args) const noexcept</td></tr>
+<tr class="separator:a23131a3ffb5fd1a1ed395852b9911b1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a07be22a8149a889eeec368114da77262" id="r_a07be22a8149a889eeec368114da77262"><td class="memTemplParams" colspan="2">template&lt;typename Matrix_Var2_ , typename Matrix_ , typename Matrix2_ , typename... Args&gt; </td></tr>
+<tr class="memitem:a07be22a8149a889eeec368114da77262"><td class="memTemplItemLeft" align="right" valign="top">constexpr Return_Var_&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#a07be22a8149a889eeec368114da77262">drawOther</a> (Matrix_ &amp;matrix_, Matrix2_ &amp;matrix2_, Args &amp;&amp;... args) const noexcept</td></tr>
+<tr class="separator:a07be22a8149a889eeec368114da77262"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbf3b829256008af9af7b8b652c4a083" id="r_afbf3b829256008af9af7b8b652c4a083"><td class="memTemplParams" colspan="2">template&lt;typename Matrix_ , typename Function_ , typename... Args&gt; </td></tr>
+<tr class="memitem:afbf3b829256008af9af7b8b652c4a083"><td class="memTemplItemLeft" align="right" valign="top">constexpr Return_Var_&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#afbf3b829256008af9af7b8b652c4a083">drawOperator</a> (Matrix_ &amp;matrix_, Function_ &amp;&amp;function_, Args &amp;&amp;... args) const noexcept</td></tr>
+<tr class="separator:afbf3b829256008af9af7b8b652c4a083"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a024877006b590dc54fbc583994a010d0" id="r_a024877006b590dc54fbc583994a010d0"><td class="memTemplParams" colspan="2">template&lt;typename Matrix_ , typename Function_ &gt; </td></tr>
+<tr class="memitem:a024877006b590dc54fbc583994a010d0"><td class="memTemplItemLeft" align="right" valign="top">constexpr Return_Var_&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#a024877006b590dc54fbc583994a010d0">drawOperatorArray</a> (Matrix_ &amp;matrix_, const Index_Size max_x_, const Index_Size max_y_, Function_ &amp;&amp;function_) const noexcept</td></tr>
+<tr class="separator:a024877006b590dc54fbc583994a010d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a750fe2fd7cebaab53c873791a51cce9b" id="r_a750fe2fd7cebaab53c873791a51cce9b"><td class="memTemplParams" colspan="2">template&lt;typename Matrix_ , typename Function_ , typename... Args&gt; </td></tr>
+<tr class="memitem:a750fe2fd7cebaab53c873791a51cce9b"><td class="memTemplItemLeft" align="right" valign="top">constexpr Return_Var_&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#a750fe2fd7cebaab53c873791a51cce9b">drawFunction</a> (Matrix_ &amp;matrix_, Function_ &amp;&amp;function_, Args &amp;&amp;... args) const noexcept</td></tr>
+<tr class="separator:a750fe2fd7cebaab53c873791a51cce9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae2ce0ca8501476972a9ec8a946a7ba33" id="r_ae2ce0ca8501476972a9ec8a946a7ba33"><td class="memTemplParams" colspan="2">template&lt;typename Matrix_ , typename Function_ , typename... Args&gt; </td></tr>
+<tr class="memitem:ae2ce0ca8501476972a9ec8a946a7ba33"><td class="memTemplItemLeft" align="right" valign="top">constexpr Return_Var_&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#ae2ce0ca8501476972a9ec8a946a7ba33">drawAddOperator</a> (Matrix_ &amp;matrix_, Function_ &amp;&amp;function_, Args &amp;&amp;... args) const noexcept</td></tr>
+<tr class="separator:ae2ce0ca8501476972a9ec8a946a7ba33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a319a0463f308638314d51e2f1834c638" id="r_a319a0463f308638314d51e2f1834c638"><td class="memTemplParams" colspan="2">template&lt;typename Matrix_ &gt; </td></tr>
+<tr class="memitem:a319a0463f308638314d51e2f1834c638"><td class="memTemplItemLeft" align="right" valign="top">constexpr Return_Var_&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#a319a0463f308638314d51e2f1834c638">drawArray</a> (Matrix_ &amp;matrix_, const Index_Size max_x_, const Index_Size max_y_) const noexcept</td></tr>
+<tr class="separator:a319a0463f308638314d51e2f1834c638"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c1737343110f1b81e41b1ecff2b4f22" id="r_a4c1737343110f1b81e41b1ecff2b4f22"><td class="memTemplParams" colspan="2">template&lt;typename Matrix_ , typename ... Args_&gt; </td></tr>
+<tr class="memitem:a4c1737343110f1b81e41b1ecff2b4f22"><td class="memTemplItemLeft" align="right" valign="top">constexpr Return_Var_&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#a4c1737343110f1b81e41b1ecff2b4f22">operator()</a> (Matrix_ &amp;matrix_, Args_ &amp;&amp;... args_) const noexcept</td></tr>
+<tr class="separator:a4c1737343110f1b81e41b1ecff2b4f22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a29f8e660b83ce1534a2ee9df63d6cbe7" id="r_a29f8e660b83ce1534a2ee9df63d6cbe7"><td class="memTemplParams" colspan="2">template&lt;typename Matrix_ , typename ... Args_&gt; </td></tr>
+<tr class="memitem:a29f8e660b83ce1534a2ee9df63d6cbe7"><td class="memTemplItemLeft" align="right" valign="top">DTL_VERSIONING_CPP14_CONSTEXPR Matrix_ &amp;&amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#a29f8e660b83ce1534a2ee9df63d6cbe7">create</a> (Matrix_ &amp;&amp;matrix_, Args_ &amp;&amp;... args_) const noexcept</td></tr>
+<tr class="separator:a29f8e660b83ce1534a2ee9df63d6cbe7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea34e3e8e7fce6a40a13803c6987b4dc" id="r_aea34e3e8e7fce6a40a13803c6987b4dc"><td class="memTemplParams" colspan="2">template&lt;typename Matrix_ , typename ... Args_&gt; </td></tr>
+<tr class="memitem:aea34e3e8e7fce6a40a13803c6987b4dc"><td class="memTemplItemLeft" align="right" valign="top">DTL_VERSIONING_CPP14_CONSTEXPR Matrix_ &amp;&amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#aea34e3e8e7fce6a40a13803c6987b4dc">createArray</a> (Matrix_ &amp;&amp;matrix_, Args_ &amp;&amp;... args_) const noexcept</td></tr>
+<tr class="separator:aea34e3e8e7fce6a40a13803c6987b4dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8478f55b715521eff429749150ed139e" id="r_a8478f55b715521eff429749150ed139e"><td class="memTemplParams" colspan="2">template&lt;typename Matrix_ , typename ... Args_&gt; </td></tr>
+<tr class="memitem:a8478f55b715521eff429749150ed139e"><td class="memTemplItemLeft" align="right" valign="top">DTL_VERSIONING_CPP14_CONSTEXPR Matrix_ &amp;&amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#a8478f55b715521eff429749150ed139e">createOperator</a> (Matrix_ &amp;&amp;matrix_, Args_ &amp;&amp;... args_) const noexcept</td></tr>
+<tr class="separator:a8478f55b715521eff429749150ed139e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab10a7493ea0f68efec40a348492efd07" id="r_ab10a7493ea0f68efec40a348492efd07"><td class="memTemplParams" colspan="2">template&lt;typename Matrix_ , typename ... Args_&gt; </td></tr>
+<tr class="memitem:ab10a7493ea0f68efec40a348492efd07"><td class="memTemplItemLeft" align="right" valign="top">DTL_VERSIONING_CPP14_CONSTEXPR Matrix_ &amp;&amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#ab10a7493ea0f68efec40a348492efd07">createOperatorArray</a> (Matrix_ &amp;&amp;matrix_, Args_ &amp;&amp;... args_) const noexcept</td></tr>
+<tr class="separator:ab10a7493ea0f68efec40a348492efd07"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a29f8e660b83ce1534a2ee9df63d6cbe7" name="a29f8e660b83ce1534a2ee9df63d6cbe7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29f8e660b83ce1534a2ee9df63d6cbe7">&#9670;&#160;</a></span>create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Derived , typename Matrix_Var_ , typename Return_Var_  = bool&gt; </div>
+<div class="memtemplate">
+template&lt;typename Matrix_ , typename ... Args_&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">DTL_VERSIONING_CPP14_CONSTEXPR Matrix_ &amp;&amp; <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html">dtl::utility::DrawJagged</a>&lt; Derived, Matrix_Var_, Return_Var_ &gt;::create </td>
+          <td>(</td>
+          <td class="paramtype">Matrix_ &amp;&amp;&#160;</td>
+          <td class="paramname"><em>matrix_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args_ &amp;&amp;...&#160;</td>
+          <td class="paramname"><em>args_</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="MeshVfxRenderBatch_8cpp.html#a90ba9e50cca44205ade0c723c61f20ad">draw</a>.</p>
+
+</div>
+</div>
+<a id="aea34e3e8e7fce6a40a13803c6987b4dc" name="aea34e3e8e7fce6a40a13803c6987b4dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea34e3e8e7fce6a40a13803c6987b4dc">&#9670;&#160;</a></span>createArray()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Derived , typename Matrix_Var_ , typename Return_Var_  = bool&gt; </div>
+<div class="memtemplate">
+template&lt;typename Matrix_ , typename ... Args_&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">DTL_VERSIONING_CPP14_CONSTEXPR Matrix_ &amp;&amp; <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html">dtl::utility::DrawJagged</a>&lt; Derived, Matrix_Var_, Return_Var_ &gt;::createArray </td>
+          <td>(</td>
+          <td class="paramtype">Matrix_ &amp;&amp;&#160;</td>
+          <td class="paramname"><em>matrix_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args_ &amp;&amp;...&#160;</td>
+          <td class="paramname"><em>args_</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#a319a0463f308638314d51e2f1834c638">dtl::utility::DrawJagged&lt; Derived, Matrix_Var_, Return_Var_ &gt;::drawArray()</a>.</p>
+
+</div>
+</div>
+<a id="a8478f55b715521eff429749150ed139e" name="a8478f55b715521eff429749150ed139e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8478f55b715521eff429749150ed139e">&#9670;&#160;</a></span>createOperator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Derived , typename Matrix_Var_ , typename Return_Var_  = bool&gt; </div>
+<div class="memtemplate">
+template&lt;typename Matrix_ , typename ... Args_&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">DTL_VERSIONING_CPP14_CONSTEXPR Matrix_ &amp;&amp; <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html">dtl::utility::DrawJagged</a>&lt; Derived, Matrix_Var_, Return_Var_ &gt;::createOperator </td>
+          <td>(</td>
+          <td class="paramtype">Matrix_ &amp;&amp;&#160;</td>
+          <td class="paramname"><em>matrix_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args_ &amp;&amp;...&#160;</td>
+          <td class="paramname"><em>args_</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#afbf3b829256008af9af7b8b652c4a083">dtl::utility::DrawJagged&lt; Derived, Matrix_Var_, Return_Var_ &gt;::drawOperator()</a>.</p>
+
+</div>
+</div>
+<a id="ab10a7493ea0f68efec40a348492efd07" name="ab10a7493ea0f68efec40a348492efd07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab10a7493ea0f68efec40a348492efd07">&#9670;&#160;</a></span>createOperatorArray()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Derived , typename Matrix_Var_ , typename Return_Var_  = bool&gt; </div>
+<div class="memtemplate">
+template&lt;typename Matrix_ , typename ... Args_&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">DTL_VERSIONING_CPP14_CONSTEXPR Matrix_ &amp;&amp; <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html">dtl::utility::DrawJagged</a>&lt; Derived, Matrix_Var_, Return_Var_ &gt;::createOperatorArray </td>
+          <td>(</td>
+          <td class="paramtype">Matrix_ &amp;&amp;&#160;</td>
+          <td class="paramname"><em>matrix_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args_ &amp;&amp;...&#160;</td>
+          <td class="paramname"><em>args_</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#a024877006b590dc54fbc583994a010d0">dtl::utility::DrawJagged&lt; Derived, Matrix_Var_, Return_Var_ &gt;::drawOperatorArray()</a>.</p>
+
+</div>
+</div>
+<a id="a995baafaea31d271b77fb22e35d5c7dc" name="a995baafaea31d271b77fb22e35d5c7dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a995baafaea31d271b77fb22e35d5c7dc">&#9670;&#160;</a></span>draw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Derived , typename Matrix_Var_ , typename Return_Var_  = bool&gt; </div>
+<div class="memtemplate">
+template&lt;typename Matrix_ , typename... Args&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr Return_Var_ <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html">dtl::utility::DrawJagged</a>&lt; Derived, Matrix_Var_, Return_Var_ &gt;::draw </td>
+          <td>(</td>
+          <td class="paramtype">Matrix_ &amp;&#160;</td>
+          <td class="paramname"><em>matrix_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args &amp;&amp;...&#160;</td>
+          <td class="paramname"><em>args</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8208d992fa0b0977404ca5783d602b8d" name="a8208d992fa0b0977404ca5783d602b8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8208d992fa0b0977404ca5783d602b8d">&#9670;&#160;</a></span>drawAdd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Derived , typename Matrix_Var_ , typename Return_Var_  = bool&gt; </div>
+<div class="memtemplate">
+template&lt;typename Matrix_ , typename... Args&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr Return_Var_ <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html">dtl::utility::DrawJagged</a>&lt; Derived, Matrix_Var_, Return_Var_ &gt;::drawAdd </td>
+          <td>(</td>
+          <td class="paramtype">Matrix_ &amp;&#160;</td>
+          <td class="paramname"><em>matrix_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args &amp;&amp;...&#160;</td>
+          <td class="paramname"><em>args</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae2ce0ca8501476972a9ec8a946a7ba33" name="ae2ce0ca8501476972a9ec8a946a7ba33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2ce0ca8501476972a9ec8a946a7ba33">&#9670;&#160;</a></span>drawAddOperator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Derived , typename Matrix_Var_ , typename Return_Var_  = bool&gt; </div>
+<div class="memtemplate">
+template&lt;typename Matrix_ , typename Function_ , typename... Args&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr Return_Var_ <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html">dtl::utility::DrawJagged</a>&lt; Derived, Matrix_Var_, Return_Var_ &gt;::drawAddOperator </td>
+          <td>(</td>
+          <td class="paramtype">Matrix_ &amp;&#160;</td>
+          <td class="paramname"><em>matrix_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Function_ &amp;&amp;&#160;</td>
+          <td class="paramname"><em>function_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args &amp;&amp;...&#160;</td>
+          <td class="paramname"><em>args</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a319a0463f308638314d51e2f1834c638" name="a319a0463f308638314d51e2f1834c638"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a319a0463f308638314d51e2f1834c638">&#9670;&#160;</a></span>drawArray()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Derived , typename Matrix_Var_ , typename Return_Var_  = bool&gt; </div>
+<div class="memtemplate">
+template&lt;typename Matrix_ &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr Return_Var_ <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html">dtl::utility::DrawJagged</a>&lt; Derived, Matrix_Var_, Return_Var_ &gt;::drawArray </td>
+          <td>(</td>
+          <td class="paramtype">Matrix_ &amp;&#160;</td>
+          <td class="paramname"><em>matrix_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Index_Size&#160;</td>
+          <td class="paramname"><em>max_x_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Index_Size&#160;</td>
+          <td class="paramname"><em>max_y_</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#aea34e3e8e7fce6a40a13803c6987b4dc">dtl::utility::DrawJagged&lt; Derived, Matrix_Var_, Return_Var_ &gt;::createArray()</a>.</p>
+
+</div>
+</div>
+<a id="a750fe2fd7cebaab53c873791a51cce9b" name="a750fe2fd7cebaab53c873791a51cce9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a750fe2fd7cebaab53c873791a51cce9b">&#9670;&#160;</a></span>drawFunction()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Derived , typename Matrix_Var_ , typename Return_Var_  = bool&gt; </div>
+<div class="memtemplate">
+template&lt;typename Matrix_ , typename Function_ , typename... Args&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr Return_Var_ <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html">dtl::utility::DrawJagged</a>&lt; Derived, Matrix_Var_, Return_Var_ &gt;::drawFunction </td>
+          <td>(</td>
+          <td class="paramtype">Matrix_ &amp;&#160;</td>
+          <td class="paramname"><em>matrix_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Function_ &amp;&amp;&#160;</td>
+          <td class="paramname"><em>function_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args &amp;&amp;...&#160;</td>
+          <td class="paramname"><em>args</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afbf3b829256008af9af7b8b652c4a083" name="afbf3b829256008af9af7b8b652c4a083"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbf3b829256008af9af7b8b652c4a083">&#9670;&#160;</a></span>drawOperator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Derived , typename Matrix_Var_ , typename Return_Var_  = bool&gt; </div>
+<div class="memtemplate">
+template&lt;typename Matrix_ , typename Function_ , typename... Args&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr Return_Var_ <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html">dtl::utility::DrawJagged</a>&lt; Derived, Matrix_Var_, Return_Var_ &gt;::drawOperator </td>
+          <td>(</td>
+          <td class="paramtype">Matrix_ &amp;&#160;</td>
+          <td class="paramname"><em>matrix_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Function_ &amp;&amp;&#160;</td>
+          <td class="paramname"><em>function_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args &amp;&amp;...&#160;</td>
+          <td class="paramname"><em>args</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#a8478f55b715521eff429749150ed139e">dtl::utility::DrawJagged&lt; Derived, Matrix_Var_, Return_Var_ &gt;::createOperator()</a>.</p>
+
+</div>
+</div>
+<a id="a024877006b590dc54fbc583994a010d0" name="a024877006b590dc54fbc583994a010d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a024877006b590dc54fbc583994a010d0">&#9670;&#160;</a></span>drawOperatorArray()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Derived , typename Matrix_Var_ , typename Return_Var_  = bool&gt; </div>
+<div class="memtemplate">
+template&lt;typename Matrix_ , typename Function_ &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr Return_Var_ <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html">dtl::utility::DrawJagged</a>&lt; Derived, Matrix_Var_, Return_Var_ &gt;::drawOperatorArray </td>
+          <td>(</td>
+          <td class="paramtype">Matrix_ &amp;&#160;</td>
+          <td class="paramname"><em>matrix_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Index_Size&#160;</td>
+          <td class="paramname"><em>max_x_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Index_Size&#160;</td>
+          <td class="paramname"><em>max_y_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Function_ &amp;&amp;&#160;</td>
+          <td class="paramname"><em>function_</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#ab10a7493ea0f68efec40a348492efd07">dtl::utility::DrawJagged&lt; Derived, Matrix_Var_, Return_Var_ &gt;::createOperatorArray()</a>.</p>
+
+</div>
+</div>
+<a id="a23131a3ffb5fd1a1ed395852b9911b1d" name="a23131a3ffb5fd1a1ed395852b9911b1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23131a3ffb5fd1a1ed395852b9911b1d">&#9670;&#160;</a></span>drawOther() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Derived , typename Matrix_Var_ , typename Return_Var_  = bool&gt; </div>
+<div class="memtemplate">
+template&lt;typename Matrix_ , typename Matrix2_ , typename... Args&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr Return_Var_ <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html">dtl::utility::DrawJagged</a>&lt; Derived, Matrix_Var_, Return_Var_ &gt;::drawOther </td>
+          <td>(</td>
+          <td class="paramtype">Matrix_ &amp;&#160;</td>
+          <td class="paramname"><em>matrix_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Matrix2_ &amp;&#160;</td>
+          <td class="paramname"><em>matrix2_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args &amp;&amp;...&#160;</td>
+          <td class="paramname"><em>args</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a07be22a8149a889eeec368114da77262" name="a07be22a8149a889eeec368114da77262"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07be22a8149a889eeec368114da77262">&#9670;&#160;</a></span>drawOther() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Derived , typename Matrix_Var_ , typename Return_Var_  = bool&gt; </div>
+<div class="memtemplate">
+template&lt;typename Matrix_Var2_ , typename Matrix_ , typename Matrix2_ , typename... Args&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr Return_Var_ <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html">dtl::utility::DrawJagged</a>&lt; Derived, Matrix_Var_, Return_Var_ &gt;::drawOther </td>
+          <td>(</td>
+          <td class="paramtype">Matrix_ &amp;&#160;</td>
+          <td class="paramname"><em>matrix_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Matrix2_ &amp;&#160;</td>
+          <td class="paramname"><em>matrix2_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args &amp;&amp;...&#160;</td>
+          <td class="paramname"><em>args</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4c1737343110f1b81e41b1ecff2b4f22" name="a4c1737343110f1b81e41b1ecff2b4f22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c1737343110f1b81e41b1ecff2b4f22">&#9670;&#160;</a></span>operator()()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Derived , typename Matrix_Var_ , typename Return_Var_  = bool&gt; </div>
+<div class="memtemplate">
+template&lt;typename Matrix_ , typename ... Args_&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr Return_Var_ <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html">dtl::utility::DrawJagged</a>&lt; Derived, Matrix_Var_, Return_Var_ &gt;::operator() </td>
+          <td>(</td>
+          <td class="paramtype">Matrix_ &amp;&#160;</td>
+          <td class="paramname"><em>matrix_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args_ &amp;&amp;...&#160;</td>
+          <td class="paramname"><em>args_</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="MeshVfxRenderBatch_8cpp.html#a90ba9e50cca44205ade0c723c61f20ad">draw</a>.</p>
+
+</div>
+</div>
+<a id="af7edd1d9fe13c318e949beae239e3f52" name="af7edd1d9fe13c318e949beae239e3f52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7edd1d9fe13c318e949beae239e3f52">&#9670;&#160;</a></span>redraw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Derived , typename Matrix_Var_ , typename Return_Var_  = bool&gt; </div>
+<div class="memtemplate">
+template&lt;typename Matrix_ , typename... Args&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr Return_Var_ <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html">dtl::utility::DrawJagged</a>&lt; Derived, Matrix_Var_, Return_Var_ &gt;::redraw </td>
+          <td>(</td>
+          <td class="paramtype">const Matrix_Var_ &amp;&#160;</td>
+          <td class="paramname"><em>init_value_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Matrix_ &amp;&#160;</td>
+          <td class="paramname"><em>matrix_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Args &amp;&amp;...&#160;</td>
+          <td class="paramname"><em>args</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/modules/procgen/dtl_compat/DTL/Utility/<a class="el" href="DrawJagged_8hpp.html">DrawJagged.hpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

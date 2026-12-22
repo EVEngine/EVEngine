@@ -1,0 +1,436 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::SubjectRef类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="#friends">友元</a> &#124;
+<a href="classeve_1_1SubjectRef-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::SubjectRef类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Strong, domain-neutral reference to a runtime subject.  
+ <a href="classeve_1_1SubjectRef.html#details">更多...</a></p>
+
+<p><code>#include &lt;SubjectRef.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:ab164f15657d7481963a7c11eb342a887" id="r_ab164f15657d7481963a7c11eb342a887"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1SubjectRef.html#ab164f15657d7481963a7c11eb342a887">SubjectRef</a> ()=default</td></tr>
+<tr class="memdesc:ab164f15657d7481963a7c11eb342a887"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an invalid nil reference.  <br /></td></tr>
+<tr class="separator:ab164f15657d7481963a7c11eb342a887"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb1cb6a613d35e0c38fdf44fe89a284c" id="r_aeb1cb6a613d35e0c38fdf44fe89a284c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1SubjectRef.html#aeb1cb6a613d35e0c38fdf44fe89a284c">isValid</a> () const noexcept</td></tr>
+<tr class="memdesc:aeb1cb6a613d35e0c38fdf44fe89a284c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return whether this reference is valid and non-nil.  <br /></td></tr>
+<tr class="separator:aeb1cb6a613d35e0c38fdf44fe89a284c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a45f0e2f52eed8c8c17232094d1d9706a" id="r_a45f0e2f52eed8c8c17232094d1d9706a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1SubjectRef.html#a45f0e2f52eed8c8c17232094d1d9706a">persistentId</a> () const noexcept</td></tr>
+<tr class="memdesc:a45f0e2f52eed8c8c17232094d1d9706a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the wrapped persistent identity.  <br /></td></tr>
+<tr class="separator:a45f0e2f52eed8c8c17232094d1d9706a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1721b1ec7ee428cee7928b4f7c9b3cb" id="r_ae1721b1ec7ee428cee7928b4f7c9b3cb"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1SubjectRef.html#ae1721b1ec7ee428cee7928b4f7c9b3cb">format</a> () const</td></tr>
+<tr class="memdesc:ae1721b1ec7ee428cee7928b4f7c9b3cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the canonical lower-case UUID spelling.  <br /></td></tr>
+<tr class="separator:ae1721b1ec7ee428cee7928b4f7c9b3cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a5fd377bc8433d080ceabad1bd5166fd6" id="r_a5fd377bc8433d080ceabad1bd5166fd6"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1SubjectRef.html#a5fd377bc8433d080ceabad1bd5166fd6">fromPersistentId</a> (<a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) noexcept</td></tr>
+<tr class="memdesc:a5fd377bc8433d080ceabad1bd5166fd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wrap a persistent identity without changing its bytes.  <br /></td></tr>
+<tr class="separator:a5fd377bc8433d080ceabad1bd5166fd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba72f44b0396c61577016f83a0ad43a5" id="r_aba72f44b0396c61577016f83a0ad43a5"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1SubjectRef.html#aba72f44b0396c61577016f83a0ad43a5">nil</a> () noexcept</td></tr>
+<tr class="memdesc:aba72f44b0396c61577016f83a0ad43a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the invalid nil reference.  <br /></td></tr>
+<tr class="separator:aba72f44b0396c61577016f83a0ad43a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+友元</h2></td></tr>
+<tr class="memitem:a4f0a97ca9bce3cb0bc397ef08d56ff8f" id="r_a4f0a97ca9bce3cb0bc397ef08d56ff8f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1SubjectRef.html#a4f0a97ca9bce3cb0bc397ef08d56ff8f">operator==</a> (const <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> &amp;, const <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> &amp;) noexcept=default</td></tr>
+<tr class="separator:a4f0a97ca9bce3cb0bc397ef08d56ff8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Strong, domain-neutral reference to a runtime subject. </p>
+<p>A nil reference is invalid. There is deliberately no implicit conversion to PersistentId so call sites cannot accidentally mix subject, asset and definition identities. </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="ab164f15657d7481963a7c11eb342a887" name="ab164f15657d7481963a7c11eb342a887"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab164f15657d7481963a7c11eb342a887">&#9670;&#160;</a></span>SubjectRef()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::SubjectRef::SubjectRef </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct an invalid nil reference. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1SubjectRef.html#a5fd377bc8433d080ceabad1bd5166fd6">fromPersistentId()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="ae1721b1ec7ee428cee7928b4f7c9b3cb" name="ae1721b1ec7ee428cee7928b4f7c9b3cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1721b1ec7ee428cee7928b4f7c9b3cb">&#9670;&#160;</a></span>format()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::SubjectRef::format </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the canonical lower-case UUID spelling. </p>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1detail_1_1Id128.html#a01bf434ebd585bb785eb5dfa53af33fc">eve::detail::Id128&lt; Tag &gt;::format()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#aa0ec3478423d2bfc00dd06a89029b13c">eve::tactics::BattleSystem::acceptReaction()</a>, <a class="el" href="classeve_1_1rpg_1_1BattleControl.html#a4a7605de0b173937afd628bfb59660cc">eve::rpg::BattleControl::advanceGameplay()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a30472e790016362d90a27a36473ef10b">eve::rts::RTS::gameplayEvents()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a2b754e7048046bf40570d9086bb7c626">eve::rts::RTS::queueScriptUnit()</a>, <a class="el" href="classeve_1_1rpg_1_1ActionKillReward.html#a1346e6dd28dea4a4560b6259cf54be72">eve::rpg::ActionKillReward::settle()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a22666ea6da0a25175e4dfbf88f5381a3">eve::rts::RTS::submitGameplay()</a>, <a class="el" href="classeve_1_1tactics_1_1Tactics.html#a285e869b992cce5c2d1540f9b89de00d">eve::tactics::Tactics::submitGameplay()</a>, <a class="el" href="classeve_1_1rpg_1_1RPG.html#a864f0017009adb5808ab2dac753497fc">eve::rpg::RPG::unpublishBattleGameplay()</a>, <a class="el" href="classeve_1_1rpg_1_1RPG.html#a5e99669e6752001f54c0c48541d83b4d">eve::rpg::RPG::unpublishProductGameplay()</a> , 以及 <a class="el" href="classeve_1_1sensing_1_1SensingCandidateProvider.html#a6f125985d6edfdc153294960b85ba0d8">eve::sensing::SensingCandidateProvider::upsert()</a>.</p>
+
+</div>
+</div>
+<a id="a5fd377bc8433d080ceabad1bd5166fd6" name="a5fd377bc8433d080ceabad1bd5166fd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fd377bc8433d080ceabad1bd5166fd6">&#9670;&#160;</a></span>fromPersistentId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> eve::SubjectRef::fromPersistentId </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Wrap a persistent identity without changing its bytes. </p>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1SubjectRef.html#ab164f15657d7481963a7c11eb342a887">SubjectRef()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1Battle.html#a0eef2771b780661d2cd145c1d709042f">eve::rpg::Battle::addActor()</a>, <a class="el" href="classeve_1_1card_1_1CardEffectExecutor.html#a5b7debd8bc8654cb30c583b8369bb3af">eve::card::CardEffectExecutor::applyImmediate()</a>, <a class="el" href="classeve_1_1rpg_1_1ActionEncounter.html#abebe0aaca7f67a92b78d9b24435468e6">eve::rpg::ActionEncounter::bind()</a>, <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#a981066e367bc893ce1dbccad8d606fe3">eve::rts_spawn::RTSSpawnFactory::capture()</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#aaabda3add669a35e4111d4e64c413cfd">eve::rpg_spawn::RPGSpawnFactory::collectLifecycle()</a>, <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#a6d6ff7d137c31c6be27fe08fe9474d3d">eve::rts_spawn::RTSSpawnFactory::collectLifecycle()</a>, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#a5cac0189fb8f376a2dd67bd930db1b6c">eve::rts_spawn::RTSSpawnFactory::Impl::Prepared::commit()</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1MapRPGSpawn_1_1Impl.html#aa3e25e4620914fdedb4b36753340b932">eve::map_rpg_spawn::MapRPGSpawn::Impl::damage()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnRestoreState.html#a94b9b15b25182fe578451490b247bb5a">eve::spawn::SpawnRestoreState::decode()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae95855ba91aea86b8f564399204730aa">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::defeatPreviewUnit()</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnArchive.html#a89c416a282ab9c36e2f625ea183d9184">eve::rpg_spawn::RPGSpawnArchive::parse()</a>, <a class="el" href="classeve_1_1rts_1_1RTSActionCapture.html#a84b80f7c336bad8ef21da00e1423236e">eve::rts::RTSActionCapture::parse()</a>, <a class="el" href="classeve_1_1rts_1_1RTSUnitAttributeCapture.html#ac7b0031ff2a16af8d3ffaef5d0740249">eve::rts::RTSUnitAttributeCapture::parse()</a>, <a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html#a560d19cf94582d5ca8a9fe31e0077093">eve::rts::RTSWeaponCapture::parse()</a>, <a class="el" href="namespaceeve_1_1rts_1_1script__internal.html#a22188e8836eee27cbdc73fff56df79af">eve::rts::script_internal::parseScriptSubject()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a513c1a9fa3ee4f11e5fd44ae8bc8f7b1">eve::map_rts_spawn::MapRTSSpawn::Impl::prepare()</a>, <a class="el" href="namespaceeve_1_1rpg.html#a381e06d6b6d1dcafa3e4394f27a29b8c">eve::rpg::prepareCastingState()</a>, <a class="el" href="classeve_1_1weapon_1_1WeaponCapture.html#adb835b95465bcdab77dd3e9cfeb37c4b">eve::weapon::WeaponCapture::prepareState()</a>, <a class="el" href="structeve_1_1rts_1_1RTSOrderState.html#acf77f8730cd0d654ebbd7725ced340cc">eve::rts::RTSOrderState::prepareState()</a>, <a class="el" href="classeve_1_1rpg_1_1RPG.html#adc23849452b9651b779d70a8f265482c">eve::rpg::RPG::publishBattleGameplay()</a>, <a class="el" href="classeve_1_1dialogue_1_1DialogueFlow.html#adcb4d535df2e19b641a37e6b9973f60d">eve::dialogue::DialogueFlow::publishGameplay()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a9eea289d70807c98e1c68907dfb3249d">eve::inventory::Inventory::publishGameplay()</a>, <a class="el" href="classeve_1_1card_1_1Card.html#a89acbbd0c959f97b3888f2e91ecf0aab">eve::card::Card::publishGameplay()</a>, <a class="el" href="classeve_1_1economy_1_1Economy.html#ace82efa330de27bc3a967e695d3ee012">eve::economy::Economy::publishGameplay()</a>, <a class="el" href="classeve_1_1rpg_1_1RPG.html#afd9d253731328f750118209699346285">eve::rpg::RPG::publishProductGameplay()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorldCandidateProvider.html#ab21cf4c3a3a1648672c31a4de5e35285">eve::sensing::SensingWorldCandidateProvider::query()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnWorld.html#aa55659a0a5b45f13d17628a1003a518d">eve::spawn::SpawnWorld::restoreBindings()</a>, <a class="el" href="classeve_1_1card_1_1CardEffectExecutor.html#a3f00f5e483817284c17a03255680284f">eve::card::CardEffectExecutor::settle()</a>, <a class="el" href="classeve_1_1rpg_1_1BattleControl.html#add7fdf2c11227cb205bc772dc8498bd2">eve::rpg::BattleControl::submitGameplay()</a>, <a class="el" href="classeve_1_1spawn_1_1SourceLease.html#accb04378348d0d70996f4eae7287262e">eve::spawn::SourceLease::unitIdentity()</a>, <a class="el" href="classeve_1_1rpg_1_1RPG.html#a864f0017009adb5808ab2dac753497fc">eve::rpg::RPG::unpublishBattleGameplay()</a>, <a class="el" href="classeve_1_1card_1_1Card.html#a894edf9dda0ee71fcf0e4ba676e22c4b">eve::card::Card::unpublishGameplay()</a>, <a class="el" href="classeve_1_1dialogue_1_1DialogueFlow.html#af73d59d6a8789137241c1eee2e2c49d4">eve::dialogue::DialogueFlow::unpublishGameplay()</a>, <a class="el" href="classeve_1_1economy_1_1Economy.html#a3d67b4bba023d75f54fbc255ae851663">eve::economy::Economy::unpublishGameplay()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a36e9860af768419007c3d3dabb13958c">eve::inventory::Inventory::unpublishGameplay()</a> , 以及 <a class="el" href="classeve_1_1rpg_1_1RPG.html#a5e99669e6752001f54c0c48541d83b4d">eve::rpg::RPG::unpublishProductGameplay()</a>.</p>
+
+</div>
+</div>
+<a id="aeb1cb6a613d35e0c38fdf44fe89a284c" name="aeb1cb6a613d35e0c38fdf44fe89a284c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb1cb6a613d35e0c38fdf44fe89a284c">&#9670;&#160;</a></span>isValid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::SubjectRef::isValid </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return whether this reference is valid and non-nil. </p>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1detail_1_1Id128.html#a58004ac8af7d8af2511c04500d7b4862">eve::detail::Id128&lt; Tag &gt;::isNil()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a2d7d6e254584735ecbd1db1f92f51323">eve::tactics::BattleSystem::addObjective()</a>, <a class="el" href="classeve_1_1combat_1_1CombatLoopRuntime.html#abdcfe00d86edf638ddeb72c54a7c15cb">eve::combat::CombatLoopRuntime::advance()</a>, <a class="el" href="classeve_1_1rts_1_1RTSEffectComponent.html#a4e9c3f958f59faa358d09ddcaac66001">eve::rts::RTSEffectComponent::apply()</a>, <a class="el" href="classeve_1_1rpg_1_1ActionEncounter.html#abebe0aaca7f67a92b78d9b24435468e6">eve::rpg::ActionEncounter::bind()</a>, <a class="el" href="classeve_1_1rpg_1_1BattleControl.html#a182856dc9b300db22587eed8ca236b40">eve::rpg::BattleControl::bindParticipant()</a>, <a class="el" href="classeve_1_1rts_1_1RTSEffectComponent.html#aaca4b66b57185e7c4723a4d1a4188828">eve::rts::RTSEffectComponent::bindSubject()</a>, <a class="el" href="classeve_1_1combat_1_1GuardWindowState.html#a61489a5e9ad2136eaaf7cc6003bbccb3">eve::combat::GuardWindowState::evaluate()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingControl.html#a41619c2d33dfd9b5245ddc39e7e9825b">eve::climbing::ClimbingControl::gameplayInstances()</a>, <a class="el" href="classeve_1_1rpg_1_1BattleControl.html#a0ec777a4080a725b1086687977b453f7">eve::rpg::BattleControl::gameplayInstances()</a>, <a class="el" href="classeve_1_1rpg_1_1ProductControl.html#ab427f6f0cee211c25f2a644dab2b1428">eve::rpg::ProductControl::gameplayInstances()</a>, <a class="el" href="classeve_1_1weapon_1_1WeaponControl.html#a361c1ed8053a933324d715ae4c83b8c2">eve::weapon::WeaponControl::gameplayInstances()</a>, <a class="el" href="classeve_1_1tactics_1_1Tactics.html#a7134edc6e21bc24603e3387cc607e3a7">eve::tactics::Tactics::interactionContext()</a>, <a class="el" href="namespaceeve_1_1tactics.html#a5b5dace6f142ffa77937ada0dfd707e2">eve::tactics::makeSettlementRequest()</a>, <a class="el" href="classeve_1_1rpg_1_1RPG.html#affeb5bd5183e9c6642af53df6d7af4eb">eve::rpg::RPG::newBattleControl()</a>, <a class="el" href="classeve_1_1rpg_1_1RPG.html#a8f5132a561f0b5545a27a19a5f3be998">eve::rpg::RPG::newProductControl()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingControl.html#a37c8d5f0ab7fe6dac4a2ea3bcd84337e">eve::climbing::ClimbingControl::observeGameplay()</a>, <a class="el" href="classeve_1_1rpg_1_1BattleControl.html#a419bf40e4c2ef12481acdec7c495ed88">eve::rpg::BattleControl::observeGameplay()</a>, <a class="el" href="classeve_1_1rpg_1_1ProductControl.html#a0b39b69d7c35209edba14cce474a3188">eve::rpg::ProductControl::observeGameplay()</a>, <a class="el" href="classeve_1_1weapon_1_1WeaponControl.html#ac8600211afa77e8946b68dea0a5074a4">eve::weapon::WeaponControl::observeGameplay()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#acb8f7725bb65385b927cae0025ac1bcd">eve::rts::RTS::prepareScriptUnit()</a>, <a class="el" href="classeve_1_1dialogue_1_1DialogueControl.html#a86fad1b895b759bf03eda6e85e219bae">eve::dialogue::DialogueControl::publish()</a>, <a class="el" href="classeve_1_1inventory_1_1InventoryControl.html#ac37bd51aefbd02514004d7ea1c4672f1">eve::inventory::InventoryControl::publish()</a>, <a class="el" href="classeve_1_1card_1_1CardControl.html#a0c15bb01cc28c320c8cb4e720e7208a2">eve::card::CardControl::publish()</a>, <a class="el" href="classeve_1_1economy_1_1EconomyControl.html#a6552b96d0707422e6c4eff53327c2ff9">eve::economy::EconomyControl::publish()</a>, <a class="el" href="classeve_1_1rts_1_1RTSCommandLog.html#ad2dfbb3a1d96477886611f349315d073">eve::rts::RTSCommandLog::queue()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a7b2dd514b20b0a1f8f804b049b8f8c2b">eve::rts::RTS::queueScriptReinforcement()</a>, <a class="el" href="classeve_1_1rpg_1_1ActionKillReward.html#a1346e6dd28dea4a4560b6259cf54be72">eve::rpg::ActionKillReward::settle()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#aec9f5044422b31d2738256b75c6b8c1b">eve::rts::RTS::startScriptConstruction()</a>, <a class="el" href="classeve_1_1rts_1_1TacticsSystem.html#ae6242556ab8a92a90ba58217ed8e4baf">eve::rts::TacticsSystem::step()</a>, <a class="el" href="classeve_1_1tactics_1_1Tactics.html#a285e869b992cce5c2d1540f9b89de00d">eve::tactics::Tactics::submitGameplay()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingCandidateProvider.html#a6f125985d6edfdc153294960b85ba0d8">eve::sensing::SensingCandidateProvider::upsert()</a>, <a class="el" href="structeve_1_1combat_1_1CombatCharacterDefinition.html#aae949acc97d52c05886dddcc49e6130e">eve::combat::CombatCharacterDefinition::validate()</a>, <a class="el" href="structeve_1_1combat_1_1CombatEnemyDefinition.html#a07a7bc96d12ecc8037ff1bcdd65d2d8a">eve::combat::CombatEnemyDefinition::validate()</a>, <a class="el" href="structeve_1_1combat_1_1CombatLocomotionDefinition.html#a89b23c81b1de54bd598a7cc558ee8e91">eve::combat::CombatLocomotionDefinition::validate()</a>, <a class="el" href="structeve_1_1combat_1_1CombatState.html#a04c802daa6856e10f808909043ecc226">eve::combat::CombatState::validate()</a>, <a class="el" href="structeve_1_1combat_1_1DamageRequest.html#a9bf3513c81a8930ef24000b0cfadaead">eve::combat::DamageRequest::validate()</a>, <a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a3f08dcdc8355a3f2b7b2b4b85e1fcfda">eve::combat::HitFeelRequest::validate()</a>, <a class="el" href="structeve_1_1combat_1_1MeleeHurtboxDefinition.html#a7ca2a41822d974452c2bc3adbd103792">eve::combat::MeleeHurtboxDefinition::validate()</a>, <a class="el" href="structeve_1_1sensing_1_1TargetingQuery.html#a8ee4b45470493124934e50d172e37055">eve::sensing::TargetingQuery::validate()</a> , 以及 <a class="el" href="namespaceeve_1_1tactics.html#a1f175ebf354b110b12580dbaabfb9417">eve::tactics::validateAbility()</a>.</p>
+
+</div>
+</div>
+<a id="aba72f44b0396c61577016f83a0ad43a5" name="aba72f44b0396c61577016f83a0ad43a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba72f44b0396c61577016f83a0ad43a5">&#9670;&#160;</a></span>nil()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> eve::SubjectRef::nil </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the invalid nil reference. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1combat_1_1CombatActionDamageSink.html#a3297cc1976b118fc412b2fe26680d565">eve::combat::CombatActionDamageSink::apply()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGActionDamageSink.html#a4bec828ea0af91709f0acc78bba81e06">eve::rpg::RPGActionDamageSink::apply()</a> , 以及 <a class="el" href="classeve_1_1action_1_1game__event__adapter_1_1ActionGameEventSink.html#a7c744da5bb0ba8295e9ecda894f3cc11">eve::action::game_event_adapter::ActionGameEventSink::emit()</a>.</p>
+
+</div>
+</div>
+<a id="a45f0e2f52eed8c8c17232094d1d9706a" name="a45f0e2f52eed8c8c17232094d1d9706a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45f0e2f52eed8c8c17232094d1d9706a">&#9670;&#160;</a></span>persistentId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> eve::SubjectRef::persistentId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the wrapped persistent identity. </p>
+
+</div>
+</div>
+<h2 class="groupheader">友元及相关函数文档</h2>
+<a id="a4f0a97ca9bce3cb0bc397ef08d56ff8f" name="a4f0a97ca9bce3cb0bc397ef08d56ff8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f0a97ca9bce3cb0bc397ef08d56ff8f">&#9670;&#160;</a></span>operator==</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> &amp;&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/engine/common/<a class="el" href="SubjectRef_8h.html">SubjectRef.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

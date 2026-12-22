@@ -1,0 +1,458 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::weapon::PreparedWeaponRestore Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1weapon.html">weapon</a></li><li class="navelem"><a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html">PreparedWeaponRestore</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1weapon_1_1PreparedWeaponRestore-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::weapon::PreparedWeaponRestore Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Unpublished complete weapon facts weakly bound to one actual destination incarnation. @ownership Owns immutable definition/stages and native attribute candidate. Retains no source or target owner. @thread Owner thread outside Views/callbacks; no time advancement, logic or event sinks execute.  
+ <a href="classeve_1_1weapon_1_1PreparedWeaponRestore.html#details">More...</a></p>
+
+<p><code>#include &lt;WeaponRestore.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1PreparedWeaponRestore_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a1c7751b87f2b28abe2e8e22367cad151" id="r_a1c7751b87f2b28abe2e8e22367cad151"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html#a1c7751b87f2b28abe2e8e22367cad151">~PreparedWeaponRestore</a> ()</td></tr>
+<tr class="memdesc:a1c7751b87f2b28abe2e8e22367cad151"><td class="mdescLeft">&#160;</td><td class="mdescRight">Discard unpublished facts.  <br /></td></tr>
+<tr class="separator:a1c7751b87f2b28abe2e8e22367cad151"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a28e5ce75b34cf6b4210a5f10ae4b867b" id="r_a28e5ce75b34cf6b4210a5f10ae4b867b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html#a28e5ce75b34cf6b4210a5f10ae4b867b">PreparedWeaponRestore</a> (<a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html">PreparedWeaponRestore</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a28e5ce75b34cf6b4210a5f10ae4b867b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer candidate.  <br /></td></tr>
+<tr class="separator:a28e5ce75b34cf6b4210a5f10ae4b867b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af09ad43f4d0b371079927ba25cbee3af" id="r_af09ad43f4d0b371079927ba25cbee3af"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html">PreparedWeaponRestore</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html#af09ad43f4d0b371079927ba25cbee3af">operator=</a> (<a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html">PreparedWeaponRestore</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:af09ad43f4d0b371079927ba25cbee3af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace candidate.  <br /></td></tr>
+<tr class="separator:af09ad43f4d0b371079927ba25cbee3af"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaabb98d1bf7750950292004fbf118e7a" id="r_aaabb98d1bf7750950292004fbf118e7a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html#aaabb98d1bf7750950292004fbf118e7a">PreparedWeaponRestore</a> (const <a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html">PreparedWeaponRestore</a> &amp;)=delete</td></tr>
+<tr class="separator:aaabb98d1bf7750950292004fbf118e7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a66b8b9706e617feeec93454353cfb0" id="r_a2a66b8b9706e617feeec93454353cfb0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html">PreparedWeaponRestore</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html#a2a66b8b9706e617feeec93454353cfb0">operator=</a> (const <a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html">PreparedWeaponRestore</a> &amp;)=delete</td></tr>
+<tr class="separator:a2a66b8b9706e617feeec93454353cfb0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a3af29a7b0d5b7430aa3554790e2902" id="r_a6a3af29a7b0d5b7430aa3554790e2902"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html#a6a3af29a7b0d5b7430aa3554790e2902">commit</a> ()</td></tr>
+<tr class="memdesc:a6a3af29a7b0d5b7430aa3554790e2902"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publish definition/binding, resource/phase/request/pool link, aim, identity and exact attributes.  <br /></td></tr>
+<tr class="separator:a6a3af29a7b0d5b7430aa3554790e2902"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a304d4f281fc49753602651d64cd83d67" id="r_a304d4f281fc49753602651d64cd83d67"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html">PreparedWeaponRestore</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html#a304d4f281fc49753602651d64cd83d67">prepare</a> (const <a class="el" href="classeve_1_1weapon_1_1WeaponCapture.html">WeaponCapture</a> &amp;captured, std::shared_ptr&lt; ecs::Table &gt; <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, <a class="el" href="classeve_1_1weapon_1_1WeaponEntity.html">WeaponEntity</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, std::span&lt; const <a class="el" href="structeve_1_1weapon_1_1WeaponCaptureTarget.html">WeaponCaptureTarget</a> &gt; <a class="el" href="AnimFullBodyIK_8cpp.html#a2827044fc17d4978ea1418c5b7c8c1d2">targets</a>, std::span&lt; const <a class="el" href="structeve_1_1weapon_1_1WeaponRestorePool.html">WeaponRestorePool</a> &gt; <a class="el" href="BarrelExplosion_8cpp.html#a910d83b5570c00dd109cf0b389d883a7">pools</a>)</td></tr>
+<tr class="memdesc:a304d4f281fc49753602651d64cd83d67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare full native facts and explicit links for an existing canonical weapon or blank placeholder.  <br /></td></tr>
+<tr class="separator:a304d4f281fc49753602651d64cd83d67"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a1d7a7fe53f1f14cbd9af759a706efde8" id="r_a1d7a7fe53f1f14cbd9af759a706efde8"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html#a1d7a7fe53f1f14cbd9af759a706efde8">PreparedWeaponGraphRestore</a></td></tr>
+<tr class="separator:a1d7a7fe53f1f14cbd9af759a706efde8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Unpublished complete weapon facts weakly bound to one actual destination incarnation. @ownership Owns immutable definition/stages and native attribute candidate. Retains no source or target owner. @thread Owner thread outside Views/callbacks; no time advancement, logic or event sinks execute. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a1c7751b87f2b28abe2e8e22367cad151" name="a1c7751b87f2b28abe2e8e22367cad151"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c7751b87f2b28abe2e8e22367cad151">&#9670;&#160;</a></span>~PreparedWeaponRestore()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::weapon::PreparedWeaponRestore::~PreparedWeaponRestore </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Discard unpublished facts. </p>
+
+</div>
+</div>
+<a id="a28e5ce75b34cf6b4210a5f10ae4b867b" name="a28e5ce75b34cf6b4210a5f10ae4b867b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28e5ce75b34cf6b4210a5f10ae4b867b">&#9670;&#160;</a></span>PreparedWeaponRestore() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::weapon::PreparedWeaponRestore::PreparedWeaponRestore </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html">PreparedWeaponRestore</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer candidate. </p>
+
+</div>
+</div>
+<a id="aaabb98d1bf7750950292004fbf118e7a" name="aaabb98d1bf7750950292004fbf118e7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaabb98d1bf7750950292004fbf118e7a">&#9670;&#160;</a></span>PreparedWeaponRestore() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::weapon::PreparedWeaponRestore::PreparedWeaponRestore </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html">PreparedWeaponRestore</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a6a3af29a7b0d5b7430aa3554790e2902" name="a6a3af29a7b0d5b7430aa3554790e2902"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a3af29a7b0d5b7430aa3554790e2902">&#9670;&#160;</a></span>commit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::weapon::PreparedWeaponRestore::commit </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Publish definition/binding, resource/phase/request/pool link, aim, identity and exact attributes. </p>
+<dl class="section return"><dt>Returns</dt><dd>Applied or stale/conflicting/busy target. Rejection leaves target and candidate intact. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>May create or remove the optional Attributes component outside Views. New-component construction rolls back on failure. Pool facts are checked but never changed; coordinator joins roots, owner indices, clocks and services. @cost Allocates only when materializing missing Attributes; remaining publication swaps owned storage. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Target remains unchanged and candidate can retry. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, and <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="a2a66b8b9706e617feeec93454353cfb0" name="a2a66b8b9706e617feeec93454353cfb0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a66b8b9706e617feeec93454353cfb0">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html">PreparedWeaponRestore</a> &amp; eve::weapon::PreparedWeaponRestore::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html">PreparedWeaponRestore</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af09ad43f4d0b371079927ba25cbee3af" name="af09ad43f4d0b371079927ba25cbee3af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af09ad43f4d0b371079927ba25cbee3af">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html">PreparedWeaponRestore</a> &amp; eve::weapon::PreparedWeaponRestore::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html">PreparedWeaponRestore</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replace candidate. </p>
+
+</div>
+</div>
+<a id="a304d4f281fc49753602651d64cd83d67" name="a304d4f281fc49753602651d64cd83d67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a304d4f281fc49753602651d64cd83d67">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html">PreparedWeaponRestore</a> &gt; eve::weapon::PreparedWeaponRestore::prepare </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1weapon_1_1WeaponCapture.html">WeaponCapture</a> &amp;&#160;</td>
+          <td class="paramname"><em>captured</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; ecs::Table &gt;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1weapon_1_1WeaponEntity.html">WeaponEntity</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1weapon_1_1WeaponCaptureTarget.html">WeaponCaptureTarget</a> &gt;&#160;</td>
+          <td class="paramname"><em>targets</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1weapon_1_1WeaponRestorePool.html">WeaponRestorePool</a> &gt;&#160;</td>
+          <td class="paramname"><em>pools</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare full native facts and explicit links for an existing canonical weapon or blank placeholder. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">captured</td><td>Detached source; no source lifetime is retained. </td></tr>
+    <tr><td class="paramname">world</td><td>Actual owned destination Table; result observes it weakly, never fabricates ownership. </td></tr>
+    <tr><td class="paramname">target</td><td>Actual destination weapon. A non-nil existing instance id must match the captured instance; nil requires unclaimed identity/definition metadata. </td></tr>
+    <tr><td class="paramname">targets</td><td>Authoritative domain identities mapped to live destination incarnations. Coordinator keeps identity correspondence valid until publication; weapon validates world/generation only. </td></tr>
+    <tr><td class="paramname">pools</td><td>Authoritative archive mappings to already restored pool facts in this Table. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Candidate or moved source, busy/stale/foreign/conflicting target or missing links/components. @cost Copies definition, metadata and complete native attributes once per weapon restore attempt. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Preparation leaves source and destination unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="BarrelExplosion_8cpp.html#a910d83b5570c00dd109cf0b389d883a7">pools</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="AnimFullBodyIK_8cpp.html#a2827044fc17d4978ea1418c5b7c8c1d2">targets</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, and <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a1d7a7fe53f1f14cbd9af759a706efde8" name="a1d7a7fe53f1f14cbd9af759a706efde8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d7a7fe53f1f14cbd9af759a706efde8">&#9670;&#160;</a></span>PreparedWeaponGraphRestore</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1weapon_1_1PreparedWeaponGraphRestore.html">PreparedWeaponGraphRestore</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/weapon/<a class="el" href="WeaponRestore_8h.html">WeaponRestore.h</a></li>
+<li>src/modules/weapon/<a class="el" href="WeaponRestore_8cpp.html">WeaponRestore.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::PixelFxProjectileSettings Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html">PixelFxProjectileSettings</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1stylize_1_1PixelFxProjectileSettings-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::PixelFxProjectileSettings Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning projectile material ramps and wind tint, resolved during configuration preparation.  
+ <a href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html#details">More...</a></p>
+
+<p><code>#include &lt;PixelFx.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ac163992939eea444db16350157854558" id="r_ac163992939eea444db16350157854558"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html#ac163992939eea444db16350157854558">wood</a></td></tr>
+<tr class="separator:ac163992939eea444db16350157854558"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91a094e53ca0f7563bc70aa460ab5336" id="r_a91a094e53ca0f7563bc70aa460ab5336"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html#a91a094e53ca0f7563bc70aa460ab5336">steel</a></td></tr>
+<tr class="separator:a91a094e53ca0f7563bc70aa460ab5336"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad13bc9bfc4a96a54033f3a31a48c5e26" id="r_ad13bc9bfc4a96a54033f3a31a48c5e26"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html#ad13bc9bfc4a96a54033f3a31a48c5e26">smoke</a></td></tr>
+<tr class="separator:ad13bc9bfc4a96a54033f3a31a48c5e26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0792b77d3ef4b763407aad8342a02b24" id="r_a0792b77d3ef4b763407aad8342a02b24"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html#a0792b77d3ef4b763407aad8342a02b24">brass</a></td></tr>
+<tr class="separator:a0792b77d3ef4b763407aad8342a02b24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad024e39a2dc728d352c5a3ff02662ae6" id="r_ad024e39a2dc728d352c5a3ff02662ae6"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html#ad024e39a2dc728d352c5a3ff02662ae6">shell</a></td></tr>
+<tr class="separator:ad024e39a2dc728d352c5a3ff02662ae6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6cc83dae9efd648c9e027ee851e1cc66" id="r_a6cc83dae9efd648c9e027ee851e1cc66"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html#a6cc83dae9efd648c9e027ee851e1cc66">iron</a></td></tr>
+<tr class="separator:a6cc83dae9efd648c9e027ee851e1cc66"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafe27a9cea8d8341ee77d3546e9263d9" id="r_aafe27a9cea8d8341ee77d3546e9263d9"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html#aafe27a9cea8d8341ee77d3546e9263d9">metal</a></td></tr>
+<tr class="separator:aafe27a9cea8d8341ee77d3546e9263d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a4c0c49e9daa69da6f1a21e15ec6f00" id="r_a1a4c0c49e9daa69da6f1a21e15ec6f00"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html#a1a4c0c49e9daa69da6f1a21e15ec6f00">paint</a></td></tr>
+<tr class="separator:a1a4c0c49e9daa69da6f1a21e15ec6f00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9091cbb150101e3e81398da954b45849" id="r_a9091cbb150101e3e81398da954b45849"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html#a9091cbb150101e3e81398da954b45849">size</a> = 9</td></tr>
+<tr class="separator:a9091cbb150101e3e81398da954b45849"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40d1a4b31af204c3a230f81facc39e46" id="r_a40d1a4b31af204c3a230f81facc39e46"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html#a40d1a4b31af204c3a230f81facc39e46">speed</a> = 220</td></tr>
+<tr class="separator:a40d1a4b31af204c3a230f81facc39e46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94a0e8ad9e9be159572e37d40334744d" id="r_a94a0e8ad9e9be159572e37d40334744d"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html#a94a0e8ad9e9be159572e37d40334744d">height</a> = 26</td></tr>
+<tr class="separator:a94a0e8ad9e9be159572e37d40334744d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8bb2c0c7064ab6d74317e508bfda35e9" id="r_a8bb2c0c7064ab6d74317e508bfda35e9"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html#a8bb2c0c7064ab6d74317e508bfda35e9">reach</a> = 112</td></tr>
+<tr class="separator:a8bb2c0c7064ab6d74317e508bfda35e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8593fb79562ee181c41079e88a4301ae" id="r_a8593fb79562ee181c41079e88a4301ae"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html#a8593fb79562ee181c41079e88a4301ae">teeth</a> = 8</td></tr>
+<tr class="separator:a8593fb79562ee181c41079e88a4301ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a554aec5c037fdd695ae689c076d62a77" id="r_a554aec5c037fdd695ae689c076d62a77"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html#a554aec5c037fdd695ae689c076d62a77">wind</a> = 0xffe8c8b8u</td></tr>
+<tr class="separator:a554aec5c037fdd695ae689c076d62a77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4602a02266a3fb17b63b7a97e0068c3f" id="r_a4602a02266a3fb17b63b7a97e0068c3f"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html#a4602a02266a3fb17b63b7a97e0068c3f">stone</a> = 0xff693f4au</td></tr>
+<tr class="separator:a4602a02266a3fb17b63b7a97e0068c3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning projectile material ramps and wind tint, resolved during configuration preparation. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a0792b77d3ef4b763407aad8342a02b24" name="a0792b77d3ef4b763407aad8342a02b24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0792b77d3ef4b763407aad8342a02b24">&#9670;&#160;</a></span>brass</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint32_t&gt; eve::stylize::PixelFxProjectileSettings::brass</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a508605ab2a2bcacaa5c1a66eaf95c978">eve::stylize::pixelfx::muzzlePistolDescriptor()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ac3baf904bba1c9db2430587f832641f9">eve::stylize::pixelfx::muzzleSmgDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a94a0e8ad9e9be159572e37d40334744d" name="a94a0e8ad9e9be159572e37d40334744d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94a0e8ad9e9be159572e37d40334744d">&#9670;&#160;</a></span>height</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::PixelFxProjectileSettings::height = 26</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a7d4d5cd9cd61dfc697d2045d0d201fc1">eve::stylize::pixelfx::cannonballDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#af00e5bb3fb8963089d3d02ec625d8737">eve::stylize::pixelfx::magicMissileDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a508605ab2a2bcacaa5c1a66eaf95c978">eve::stylize::pixelfx::muzzlePistolDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ae0e71868d106e72620483b0b2381468b">eve::stylize::pixelfx::muzzleShotgunDescriptor()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ac3baf904bba1c9db2430587f832641f9">eve::stylize::pixelfx::muzzleSmgDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a6cc83dae9efd648c9e027ee851e1cc66" name="a6cc83dae9efd648c9e027ee851e1cc66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cc83dae9efd648c9e027ee851e1cc66">&#9670;&#160;</a></span>iron</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint32_t&gt; eve::stylize::PixelFxProjectileSettings::iron</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a7d4d5cd9cd61dfc697d2045d0d201fc1">eve::stylize::pixelfx::cannonballDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="aafe27a9cea8d8341ee77d3546e9263d9" name="aafe27a9cea8d8341ee77d3546e9263d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafe27a9cea8d8341ee77d3546e9263d9">&#9670;&#160;</a></span>metal</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint32_t&gt; eve::stylize::PixelFxProjectileSettings::metal</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a270d2d0f4fe5b7aace3c0bc077cdec06">eve::stylize::pixelfx::homingMissileDescriptor()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a5584208e529f375679ccce7f7d7fb1cc">eve::stylize::pixelfx::rocketDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a1a4c0c49e9daa69da6f1a21e15ec6f00" name="a1a4c0c49e9daa69da6f1a21e15ec6f00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a4c0c49e9daa69da6f1a21e15ec6f00">&#9670;&#160;</a></span>paint</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint32_t&gt; eve::stylize::PixelFxProjectileSettings::paint</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a5584208e529f375679ccce7f7d7fb1cc">eve::stylize::pixelfx::rocketDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a8bb2c0c7064ab6d74317e508bfda35e9" name="a8bb2c0c7064ab6d74317e508bfda35e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8bb2c0c7064ab6d74317e508bfda35e9">&#9670;&#160;</a></span>reach</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::PixelFxProjectileSettings::reach = 112</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#af00e5bb3fb8963089d3d02ec625d8737">eve::stylize::pixelfx::magicMissileDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="ad024e39a2dc728d352c5a3ff02662ae6" name="ad024e39a2dc728d352c5a3ff02662ae6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad024e39a2dc728d352c5a3ff02662ae6">&#9670;&#160;</a></span>shell</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint32_t&gt; eve::stylize::PixelFxProjectileSettings::shell</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ae0e71868d106e72620483b0b2381468b">eve::stylize::pixelfx::muzzleShotgunDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a9091cbb150101e3e81398da954b45849" name="a9091cbb150101e3e81398da954b45849"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9091cbb150101e3e81398da954b45849">&#9670;&#160;</a></span>size</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::PixelFxProjectileSettings::size = 9</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a698f6ddfdce48958c0f3e87ccb362fee">eve::stylize::pixelfx::energyDiscDescriptor()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab30260b0a8fcc5a69e432b003ae36a4e">eve::stylize::pixelfx::plasmaShotDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="ad13bc9bfc4a96a54033f3a31a48c5e26" name="ad13bc9bfc4a96a54033f3a31a48c5e26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad13bc9bfc4a96a54033f3a31a48c5e26">&#9670;&#160;</a></span>smoke</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint32_t&gt; eve::stylize::PixelFxProjectileSettings::smoke</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aecde0b2f1a2c53deeb192b2a8046d3e0">eve::stylize::pixelfx::bulletTracerDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a7d4d5cd9cd61dfc697d2045d0d201fc1">eve::stylize::pixelfx::cannonballDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a270d2d0f4fe5b7aace3c0bc077cdec06">eve::stylize::pixelfx::homingMissileDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a508605ab2a2bcacaa5c1a66eaf95c978">eve::stylize::pixelfx::muzzlePistolDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ae0e71868d106e72620483b0b2381468b">eve::stylize::pixelfx::muzzleShotgunDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ac3baf904bba1c9db2430587f832641f9">eve::stylize::pixelfx::muzzleSmgDescriptor()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a5584208e529f375679ccce7f7d7fb1cc">eve::stylize::pixelfx::rocketDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a40d1a4b31af204c3a230f81facc39e46" name="a40d1a4b31af204c3a230f81facc39e46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40d1a4b31af204c3a230f81facc39e46">&#9670;&#160;</a></span>speed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::PixelFxProjectileSettings::speed = 220</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aecde0b2f1a2c53deeb192b2a8046d3e0">eve::stylize::pixelfx::bulletTracerDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a698f6ddfdce48958c0f3e87ccb362fee">eve::stylize::pixelfx::energyDiscDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab30260b0a8fcc5a69e432b003ae36a4e">eve::stylize::pixelfx::plasmaShotDescriptor()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a5584208e529f375679ccce7f7d7fb1cc">eve::stylize::pixelfx::rocketDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a91a094e53ca0f7563bc70aa460ab5336" name="a91a094e53ca0f7563bc70aa460ab5336"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91a094e53ca0f7563bc70aa460ab5336">&#9670;&#160;</a></span>steel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint32_t&gt; eve::stylize::PixelFxProjectileSettings::steel</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a5b2c7acff02f5de5df826be0467c3552">eve::stylize::pixelfx::arrowDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a4602a02266a3fb17b63b7a97e0068c3f" name="a4602a02266a3fb17b63b7a97e0068c3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4602a02266a3fb17b63b7a97e0068c3f">&#9670;&#160;</a></span>stone</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::stylize::PixelFxProjectileSettings::stone = 0xff693f4au</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a270d2d0f4fe5b7aace3c0bc077cdec06">eve::stylize::pixelfx::homingMissileDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a8593fb79562ee181c41079e88a4301ae" name="a8593fb79562ee181c41079e88a4301ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8593fb79562ee181c41079e88a4301ae">&#9670;&#160;</a></span>teeth</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::stylize::PixelFxProjectileSettings::teeth = 8</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a698f6ddfdce48958c0f3e87ccb362fee">eve::stylize::pixelfx::energyDiscDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a554aec5c037fdd695ae689c076d62a77" name="a554aec5c037fdd695ae689c076d62a77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a554aec5c037fdd695ae689c076d62a77">&#9670;&#160;</a></span>wind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::stylize::PixelFxProjectileSettings::wind = 0xffe8c8b8u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a5b2c7acff02f5de5df826be0467c3552">eve::stylize::pixelfx::arrowDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="ac163992939eea444db16350157854558" name="ac163992939eea444db16350157854558"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac163992939eea444db16350157854558">&#9670;&#160;</a></span>wood</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint32_t&gt; eve::stylize::PixelFxProjectileSettings::wood</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a5b2c7acff02f5de5df826be0467c3552">eve::stylize::pixelfx::arrowDescriptor()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/stylize/<a class="el" href="PixelFx_8h.html">PixelFx.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

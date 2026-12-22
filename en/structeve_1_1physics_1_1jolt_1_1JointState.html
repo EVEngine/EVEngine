@@ -1,0 +1,426 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::physics::jolt::JointState Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics.html">physics</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html">jolt</a></li><li class="navelem"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html">JointState</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1physics_1_1jolt_1_1JointState-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::physics::jolt::JointState Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;JoltJoint.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ae39c808c2b995a9cb5dd50db23dad90c" id="r_ae39c808c2b995a9cb5dd50db23dad90c"><td class="memItemLeft" align="right" valign="top">std::weak_ptr&lt; <a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html">State</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html#ae39c808c2b995a9cb5dd50db23dad90c">world</a></td></tr>
+<tr class="separator:ae39c808c2b995a9cb5dd50db23dad90c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a274700c591ebe9d22aac562b4f760123" id="r_a274700c591ebe9d22aac562b4f760123"><td class="memItemLeft" align="right" valign="top">std::weak_ptr&lt; <a class="el" href="structeve_1_1physics_1_1jolt_1_1BodyState.html">BodyState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html#a274700c591ebe9d22aac562b4f760123">a</a></td></tr>
+<tr class="separator:a274700c591ebe9d22aac562b4f760123"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5a7d9618c75c38946cdd1ec3f73dfa36" id="r_a5a7d9618c75c38946cdd1ec3f73dfa36"><td class="memItemLeft" align="right" valign="top">std::weak_ptr&lt; <a class="el" href="structeve_1_1physics_1_1jolt_1_1BodyState.html">BodyState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html#a5a7d9618c75c38946cdd1ec3f73dfa36">b</a></td></tr>
+<tr class="separator:a5a7d9618c75c38946cdd1ec3f73dfa36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a646ef71f994097f12c98f5008bc8ed30" id="r_a646ef71f994097f12c98f5008bc8ed30"><td class="memItemLeft" align="right" valign="top">JPH::Ref&lt; JPH::TwoBodyConstraint &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html#a646ef71f994097f12c98f5008bc8ed30">native</a></td></tr>
+<tr class="separator:a646ef71f994097f12c98f5008bc8ed30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca81a1388e8d96577f073ad1a6024021" id="r_aca81a1388e8d96577f073ad1a6024021"><td class="memItemLeft" align="right" valign="top">JPH::Ref&lt; JPH::SixDOFConstraint &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html#aca81a1388e8d96577f073ad1a6024021">velocity</a></td></tr>
+<tr class="separator:aca81a1388e8d96577f073ad1a6024021"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2c154f93461ab327a29535049de7e0f5" id="r_a2c154f93461ab327a29535049de7e0f5"><td class="memItemLeft" align="right" valign="top">JPH::Vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html#a2c154f93461ab327a29535049de7e0f5">worldLinearVelocity</a> = JPH::Vec3::sZero()</td></tr>
+<tr class="separator:a2c154f93461ab327a29535049de7e0f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a69d9ee55684fc306d26320b675bbfb0c" id="r_a69d9ee55684fc306d26320b675bbfb0c"><td class="memItemLeft" align="right" valign="top">JPH::Vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html#a69d9ee55684fc306d26320b675bbfb0c">worldAngularVelocity</a> = JPH::Vec3::sZero()</td></tr>
+<tr class="separator:a69d9ee55684fc306d26320b675bbfb0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad7dabe87ed450b5bf203977ff7bae95a" id="r_ad7dabe87ed450b5bf203977ff7bae95a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html#ad7dabe87ed450b5bf203977ff7bae95a">maxVelocityForce</a> = 0</td></tr>
+<tr class="separator:ad7dabe87ed450b5bf203977ff7bae95a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afb32e1d007a11d850e2a7382ad9a6407" id="r_afb32e1d007a11d850e2a7382ad9a6407"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html#afb32e1d007a11d850e2a7382ad9a6407">maxVelocityTorque</a> = 0</td></tr>
+<tr class="separator:afb32e1d007a11d850e2a7382ad9a6407"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a87aca0fd30db8e052e7cc413774bb953" id="r_a87aca0fd30db8e052e7cc413774bb953"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1physics_1_1JointFrames3D.html">JointFrames3D</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html#a87aca0fd30db8e052e7cc413774bb953">frames</a></td></tr>
+<tr class="separator:a87aca0fd30db8e052e7cc413774bb953"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a42497bbc2d739f388240d0d36a19a2d3" id="r_a42497bbc2d739f388240d0d36a19a2d3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1physics.html#afd233582abf17207b98d5ee6bc1b2f05">JointKind3D</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html#a42497bbc2d739f388240d0d36a19a2d3">kind</a></td></tr>
+<tr class="separator:a42497bbc2d739f388240d0d36a19a2d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad82c874695e4ff7c1f405dee97f5396c" id="r_ad82c874695e4ff7c1f405dee97f5396c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">Joint3D</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html#ad82c874695e4ff7c1f405dee97f5396c">owner</a> = nullptr</td></tr>
+<tr class="separator:ad82c874695e4ff7c1f405dee97f5396c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a20194ed2bb7dbc7119c5f3f356096689" id="r_a20194ed2bb7dbc7119c5f3f356096689"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html#a20194ed2bb7dbc7119c5f3f356096689">alive</a> = true</td></tr>
+<tr class="separator:a20194ed2bb7dbc7119c5f3f356096689"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9fa0c0c75bd8c0dff18609bb6327da20" id="r_a9fa0c0c75bd8c0dff18609bb6327da20"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html#a9fa0c0c75bd8c0dff18609bb6327da20">collide</a> = false</td></tr>
+<tr class="separator:a9fa0c0c75bd8c0dff18609bb6327da20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aab3c1efd324c5db61b56dad3ce16afd8" id="r_aab3c1efd324c5db61b56dad3ce16afd8"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html#aab3c1efd324c5db61b56dad3ce16afd8">length</a> = 0</td></tr>
+<tr class="separator:aab3c1efd324c5db61b56dad3ce16afd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec1fda8f90a248bcfc59bc5c9efa303d" id="r_aec1fda8f90a248bcfc59bc5c9efa303d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html#aec1fda8f90a248bcfc59bc5c9efa303d">forceThreshold</a> = FLT_MAX</td></tr>
+<tr class="separator:aec1fda8f90a248bcfc59bc5c9efa303d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f7d0d2d76c0e43fc8524780cbe848ff" id="r_a9f7d0d2d76c0e43fc8524780cbe848ff"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1JointState.html#a9f7d0d2d76c0e43fc8524780cbe848ff">torqueThreshold</a> = FLT_MAX</td></tr>
+<tr class="separator:a9f7d0d2d76c0e43fc8524780cbe848ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a274700c591ebe9d22aac562b4f760123" name="a274700c591ebe9d22aac562b4f760123"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a274700c591ebe9d22aac562b4f760123">&#9670;&#160;</a></span>a</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::weak_ptr&lt;<a class="el" href="structeve_1_1physics_1_1jolt_1_1BodyState.html">BodyState</a>&gt; eve::physics::jolt::JointState::a</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a20194ed2bb7dbc7119c5f3f356096689" name="a20194ed2bb7dbc7119c5f3f356096689"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20194ed2bb7dbc7119c5f3f356096689">&#9670;&#160;</a></span>alive</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::physics::jolt::JointState::alive = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5a7d9618c75c38946cdd1ec3f73dfa36" name="a5a7d9618c75c38946cdd1ec3f73dfa36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a7d9618c75c38946cdd1ec3f73dfa36">&#9670;&#160;</a></span>b</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::weak_ptr&lt;<a class="el" href="structeve_1_1physics_1_1jolt_1_1BodyState.html">BodyState</a>&gt; eve::physics::jolt::JointState::b</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9fa0c0c75bd8c0dff18609bb6327da20" name="a9fa0c0c75bd8c0dff18609bb6327da20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fa0c0c75bd8c0dff18609bb6327da20">&#9670;&#160;</a></span>collide</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::physics::jolt::JointState::collide = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aec1fda8f90a248bcfc59bc5c9efa303d" name="aec1fda8f90a248bcfc59bc5c9efa303d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec1fda8f90a248bcfc59bc5c9efa303d">&#9670;&#160;</a></span>forceThreshold</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::jolt::JointState::forceThreshold = FLT_MAX</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a87aca0fd30db8e052e7cc413774bb953" name="a87aca0fd30db8e052e7cc413774bb953"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87aca0fd30db8e052e7cc413774bb953">&#9670;&#160;</a></span>frames</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1physics_1_1JointFrames3D.html">JointFrames3D</a> eve::physics::jolt::JointState::frames</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a42497bbc2d739f388240d0d36a19a2d3" name="a42497bbc2d739f388240d0d36a19a2d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42497bbc2d739f388240d0d36a19a2d3">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1physics.html#afd233582abf17207b98d5ee6bc1b2f05">JointKind3D</a> eve::physics::jolt::JointState::kind</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aab3c1efd324c5db61b56dad3ce16afd8" name="aab3c1efd324c5db61b56dad3ce16afd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab3c1efd324c5db61b56dad3ce16afd8">&#9670;&#160;</a></span>length</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::jolt::JointState::length = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad7dabe87ed450b5bf203977ff7bae95a" name="ad7dabe87ed450b5bf203977ff7bae95a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7dabe87ed450b5bf203977ff7bae95a">&#9670;&#160;</a></span>maxVelocityForce</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::jolt::JointState::maxVelocityForce = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afb32e1d007a11d850e2a7382ad9a6407" name="afb32e1d007a11d850e2a7382ad9a6407"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb32e1d007a11d850e2a7382ad9a6407">&#9670;&#160;</a></span>maxVelocityTorque</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::jolt::JointState::maxVelocityTorque = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a646ef71f994097f12c98f5008bc8ed30" name="a646ef71f994097f12c98f5008bc8ed30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a646ef71f994097f12c98f5008bc8ed30">&#9670;&#160;</a></span>native</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">JPH::Ref&lt;JPH::TwoBodyConstraint&gt; eve::physics::jolt::JointState::native</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad82c874695e4ff7c1f405dee97f5396c" name="ad82c874695e4ff7c1f405dee97f5396c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad82c874695e4ff7c1f405dee97f5396c">&#9670;&#160;</a></span>owner</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">Joint3D</a>* eve::physics::jolt::JointState::owner = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9f7d0d2d76c0e43fc8524780cbe848ff" name="a9f7d0d2d76c0e43fc8524780cbe848ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f7d0d2d76c0e43fc8524780cbe848ff">&#9670;&#160;</a></span>torqueThreshold</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::jolt::JointState::torqueThreshold = FLT_MAX</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aca81a1388e8d96577f073ad1a6024021" name="aca81a1388e8d96577f073ad1a6024021"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca81a1388e8d96577f073ad1a6024021">&#9670;&#160;</a></span>velocity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">JPH::Ref&lt;JPH::SixDOFConstraint&gt; eve::physics::jolt::JointState::velocity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae39c808c2b995a9cb5dd50db23dad90c" name="ae39c808c2b995a9cb5dd50db23dad90c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae39c808c2b995a9cb5dd50db23dad90c">&#9670;&#160;</a></span>world</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::weak_ptr&lt;<a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html">State</a>&gt; eve::physics::jolt::JointState::world</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a69d9ee55684fc306d26320b675bbfb0c" name="a69d9ee55684fc306d26320b675bbfb0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69d9ee55684fc306d26320b675bbfb0c">&#9670;&#160;</a></span>worldAngularVelocity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">JPH::Vec3 eve::physics::jolt::JointState::worldAngularVelocity = JPH::Vec3::sZero()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2c154f93461ab327a29535049de7e0f5" name="a2c154f93461ab327a29535049de7e0f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c154f93461ab327a29535049de7e0f5">&#9670;&#160;</a></span>worldLinearVelocity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">JPH::Vec3 eve::physics::jolt::JointState::worldLinearVelocity = JPH::Vec3::sZero()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/physics/jolt/<a class="el" href="JoltJoint_8h.html">JoltJoint.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

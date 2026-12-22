@@ -1,0 +1,231 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::asset_import::ImportPackageIdentity Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1asset__import.html">asset_import</a></li><li class="navelem"><a class="el" href="structeve_1_1asset__import_1_1ImportPackageIdentity.html">ImportPackageIdentity</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1asset__import_1_1ImportPackageIdentity-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::asset_import::ImportPackageIdentity Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Common stable package metadata supplied by an import transaction.  
+ <a href="structeve_1_1asset__import_1_1ImportPackageIdentity.html#details">More...</a></p>
+
+<p><code>#include &lt;AssetImporter.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a16a82afdbf02aa31312a75501e054225" id="r_a16a82afdbf02aa31312a75501e054225"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__import_1_1ImportPackageIdentity.html#a16a82afdbf02aa31312a75501e054225">packageId</a></td></tr>
+<tr class="separator:a16a82afdbf02aa31312a75501e054225"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a32a6628dddf3ca4e36c43e364bfdd382" id="r_a32a6628dddf3ca4e36c43e364bfdd382"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__import_1_1ImportPackageIdentity.html#a32a6628dddf3ca4e36c43e364bfdd382">packageName</a></td></tr>
+<tr class="separator:a32a6628dddf3ca4e36c43e364bfdd382"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8417107a50db8157e1119acd8381aacc" id="r_a8417107a50db8157e1119acd8381aacc"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__import_1_1ImportPackageIdentity.html#a8417107a50db8157e1119acd8381aacc">packageVersion</a></td></tr>
+<tr class="separator:a8417107a50db8157e1119acd8381aacc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37a809be70c7d587b6bc17988807ffdc" id="r_a37a809be70c7d587b6bc17988807ffdc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__import_1_1ImportPackageIdentity.html#a37a809be70c7d587b6bc17988807ffdc">provenance</a></td></tr>
+<tr class="separator:a37a809be70c7d587b6bc17988807ffdc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Common stable package metadata supplied by an import transaction. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a16a82afdbf02aa31312a75501e054225" name="a16a82afdbf02aa31312a75501e054225"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16a82afdbf02aa31312a75501e054225">&#9670;&#160;</a></span>packageId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> eve::asset_import::ImportPackageIdentity::packageId</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1asset__import_1_1detail.html#abd13cb28f9a5f3555a5db9f2497206a5">eve::asset_import::detail::baseManifest()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#adc1b3252f5953bcc52cd63ffb6483592">eve::asset_import::bindUnityRenderers()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a060f62191e8cc80146c4abb3012d378d">eve::asset_import::prepareCanonicalTerrainImport()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#aec8cb4ae4eddbd7ea13dadc73c2073be">eve::asset_import::prepareGltfImport()</a>, <a class="el" href="namespaceeve_1_1asset__procgen.html#a22c08421e506f3c255c6c072caffb377">eve::asset_procgen::prepareGtsTerrainLodPackage()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#adce1b9dcc49c61d13207726c9a864ce0">eve::asset_import::prepareImageImport()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a15aaeaab7a8df646cf251fba1feaaf45">eve::asset_import::prepareLegacyAnimationImport()</a>, <a class="el" href="namespaceeve_1_1asset__stylize.html#a1b4b1f4e1be316609939ce47ae58eecf">eve::asset_stylize::prepareMeshVfxPackage()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a708ba1dcd62baed17ce4f16a02edd8b7">eve::asset_import::prepareShaderImport()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#adea4896421a2f30ab23ce3448a57c351">eve::asset_import::prepareUnityNativeMesh()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a9f946f61eea28f59163958b07acfb9b3">eve::asset_import::prepareUnityNativeTexture()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a6b918e52edb90035e63c9348b2d1a297">eve::asset_import::prepareUnityNativeVolumeTexture()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#abe589a2b04b5134a02cee8ca1f665647">eve::asset_import::prepareUnitySpriteAnimation()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a81df5ee8aaf006c2f939ad10d13730d0">eve::asset_import::prepareUnityVegetationMaterial()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a7c5abb0b03747110415cbce823b67ad9">eve::asset_import::prepareUnityVegetationPreset()</a>, and <a class="el" href="namespaceeve_1_1asset__import.html#a692fb5ef1d52852d6320ec0244976a6c">eve::asset_import::prepareUnityVegetationScene()</a>.</p>
+
+</div>
+</div>
+<a id="a32a6628dddf3ca4e36c43e364bfdd382" name="a32a6628dddf3ca4e36c43e364bfdd382"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32a6628dddf3ca4e36c43e364bfdd382">&#9670;&#160;</a></span>packageName</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::asset_import::ImportPackageIdentity::packageName</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1asset__import_1_1detail.html#abd13cb28f9a5f3555a5db9f2497206a5">eve::asset_import::detail::baseManifest()</a>, and <a class="el" href="namespaceeve_1_1asset__import_1_1detail.html#a9fa3df8cd3518e8cb0306547f321d960">eve::asset_import::detail::finalizeImportReport()</a>.</p>
+
+</div>
+</div>
+<a id="a8417107a50db8157e1119acd8381aacc" name="a8417107a50db8157e1119acd8381aacc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8417107a50db8157e1119acd8381aacc">&#9670;&#160;</a></span>packageVersion</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::asset_import::ImportPackageIdentity::packageVersion</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1asset__import_1_1detail.html#abd13cb28f9a5f3555a5db9f2497206a5">eve::asset_import::detail::baseManifest()</a>, and <a class="el" href="namespaceeve_1_1asset__import_1_1detail.html#a9fa3df8cd3518e8cb0306547f321d960">eve::asset_import::detail::finalizeImportReport()</a>.</p>
+
+</div>
+</div>
+<a id="a37a809be70c7d587b6bc17988807ffdc" name="a37a809be70c7d587b6bc17988807ffdc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37a809be70c7d587b6bc17988807ffdc">&#9670;&#160;</a></span>provenance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a> eve::asset_import::ImportPackageIdentity::provenance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1asset__import_1_1detail.html#abd13cb28f9a5f3555a5db9f2497206a5">eve::asset_import::detail::baseManifest()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/asset/import/<a class="el" href="AssetImporter_8h.html">AssetImporter.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

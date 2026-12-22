@@ -1,0 +1,483 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::MeshRecipeRegistry Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html">MeshRecipeRegistry</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1procgen_1_1MeshRecipeRegistry-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::MeshRecipeRegistry Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>EVENGINE_API_DOMAINS public API.  
+ <a href="classeve_1_1procgen_1_1MeshRecipeRegistry.html#details">More...</a></p>
+
+<p><code>#include &lt;MarchingCubes.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a276784e26b24b87b02dce72e2ff2dd01" id="r_a276784e26b24b87b02dce72e2ff2dd01"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html#a276784e26b24b87b02dce72e2ff2dd01">registerRecipe</a> (const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="namespaceeve_1_1procgen.html#a447c351bfd65bd4bac981ea2ad46d267">MeshRecipeFn</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:a276784e26b24b87b02dce72e2ff2dd01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register a recipe without metadata.  <br /></td></tr>
+<tr class="separator:a276784e26b24b87b02dce72e2ff2dd01"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa08bb2e86751569ce4edce8552980d67" id="r_aa08bb2e86751569ce4edce8552980d67"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html#aa08bb2e86751569ce4edce8552980d67">registerRecipe</a> (<a class="el" href="structeve_1_1procgen_1_1RecipeDescriptor.html">RecipeDescriptor</a> <a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html#aad98be9a161778d4ed7dd6d066ee9f3b">descriptor</a>, <a class="el" href="namespaceeve_1_1procgen.html#a447c351bfd65bd4bac981ea2ad46d267">MeshRecipeFn</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:aa08bb2e86751569ce4edce8552980d67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register a recipe with reusable metadata.  <br /></td></tr>
+<tr class="separator:aa08bb2e86751569ce4edce8552980d67"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafa99a7ba2d687c12b9ed75a253a01de" id="r_aafa99a7ba2d687c12b9ed75a253a01de"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html#aafa99a7ba2d687c12b9ed75a253a01de">has</a> (const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const</td></tr>
+<tr class="memdesc:aafa99a7ba2d687c12b9ed75a253a01de"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when active.  <br /></td></tr>
+<tr class="separator:aafa99a7ba2d687c12b9ed75a253a01de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0feaafc07add84d87714cdf58107fb4" id="r_ab0feaafc07add84d87714cdf58107fb4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html#ab0feaafc07add84d87714cdf58107fb4">generate</a> (const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, const <a class="el" href="classeve_1_1procgen_1_1Params.html">Params</a> &amp;<a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, std::string &amp;<a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>) const</td></tr>
+<tr class="memdesc:ab0feaafc07add84d87714cdf58107fb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate.  <br /></td></tr>
+<tr class="separator:ab0feaafc07add84d87714cdf58107fb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4df626b1b4e86265e7fb9a83c7d93ce5" id="r_a4df626b1b4e86265e7fb9a83c7d93ce5"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html#a4df626b1b4e86265e7fb9a83c7d93ce5">list</a> () const</td></tr>
+<tr class="memdesc:a4df626b1b4e86265e7fb9a83c7d93ce5"><td class="mdescLeft">&#160;</td><td class="mdescRight">List.  <br /></td></tr>
+<tr class="separator:a4df626b1b4e86265e7fb9a83c7d93ce5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aad98be9a161778d4ed7dd6d066ee9f3b" id="r_aad98be9a161778d4ed7dd6d066ee9f3b"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1procgen_1_1RecipeDescriptor.html">RecipeDescriptor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html#aad98be9a161778d4ed7dd6d066ee9f3b">descriptor</a> (const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const</td></tr>
+<tr class="memdesc:aad98be9a161778d4ed7dd6d066ee9f3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Look up recipe metadata.  <br /></td></tr>
+<tr class="separator:aad98be9a161778d4ed7dd6d066ee9f3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66e42c5598e24012f5ad0fdbc195f7b7" id="r_a66e42c5598e24012f5ad0fdbc195f7b7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html#a66e42c5598e24012f5ad0fdbc195f7b7">applyDefaults</a> (const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="classeve_1_1procgen_1_1Params.html">Params</a> &amp;<a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>) const</td></tr>
+<tr class="memdesc:a66e42c5598e24012f5ad0fdbc195f7b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill missing values from metadata.  <br /></td></tr>
+<tr class="separator:a66e42c5598e24012f5ad0fdbc195f7b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67ee1c64b5132b3bdfe0112236fe920c" id="r_a67ee1c64b5132b3bdfe0112236fe920c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html#a67ee1c64b5132b3bdfe0112236fe920c">registerBuiltins</a> ()</td></tr>
+<tr class="memdesc:a67ee1c64b5132b3bdfe0112236fe920c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers builtins.  <br /></td></tr>
+<tr class="separator:a67ee1c64b5132b3bdfe0112236fe920c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a69d31ca250ab21da3a23dd8fd2d703df" id="r_a69d31ca250ab21da3a23dd8fd2d703df"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html">MeshRecipeRegistry</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html#a69d31ca250ab21da3a23dd8fd2d703df">instance</a> ()</td></tr>
+<tr class="memdesc:a69d31ca250ab21da3a23dd8fd2d703df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Access the process-wide mesh recipe registry.  <br /></td></tr>
+<tr class="separator:a69d31ca250ab21da3a23dd8fd2d703df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>EVENGINE_API_DOMAINS public API. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a66e42c5598e24012f5ad0fdbc195f7b7" name="a66e42c5598e24012f5ad0fdbc195f7b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66e42c5598e24012f5ad0fdbc195f7b7">&#9670;&#160;</a></span>applyDefaults()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::MeshRecipeRegistry::applyDefaults </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1Params.html">Params</a> &amp;&#160;</td>
+          <td class="paramname"><em>params</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fill missing values from metadata. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Recipe id.</td></tr>
+    <tr><td class="paramname">params</td><td>Values to update. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>False for an unknown recipe. </dd></dl>
+
+<p class="reference">References <a class="el" href="Coupling3DStep_8cpp.html#abcdfbe97af1ae63e815a492500972673">applied</a>, <a class="el" href="structeve_1_1procgen_1_1RecipeDescriptor.html#abdb7ab396f52106fb392ae43e2b7040c">eve::procgen::RecipeDescriptor::applyDefaults()</a>, <a class="el" href="AssetCommand_8cpp.html#a834ec2851d25006c87763cec4bedd900">descriptor</a>, and <a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>.</p>
+
+</div>
+</div>
+<a id="aad98be9a161778d4ed7dd6d066ee9f3b" name="aad98be9a161778d4ed7dd6d066ee9f3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad98be9a161778d4ed7dd6d066ee9f3b">&#9670;&#160;</a></span>descriptor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1procgen_1_1RecipeDescriptor.html">RecipeDescriptor</a> * eve::procgen::MeshRecipeRegistry::descriptor </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Look up recipe metadata. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Recipe id. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Registry-owned schema or nullptr. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1procgen_1_1RecipeDescriptor.html#a6647e7de825221dcf5e00aeabf128936">eve::procgen::RecipeDescriptor::find()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1ProcgenRecipeOps.html#acd8a3ac3126b0ef3610ee9b9881476ca">eve::procgen::ProcgenRecipeOps::getMeshRecipeSchema()</a>.</p>
+
+</div>
+</div>
+<a id="ab0feaafc07add84d87714cdf58107fb4" name="ab0feaafc07add84d87714cdf58107fb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0feaafc07add84d87714cdf58107fb4">&#9670;&#160;</a></span>generate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::MeshRecipeRegistry::generate </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Params.html">Params</a> &amp;&#160;</td>
+          <td class="paramname"><em>params</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp;&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string &amp;&#160;</td>
+          <td class="paramname"><em>error</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Generate. </p>
+
+<p class="reference">References <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, and <a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>.</p>
+
+</div>
+</div>
+<a id="aafa99a7ba2d687c12b9ed75a253a01de" name="aafa99a7ba2d687c12b9ed75a253a01de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafa99a7ba2d687c12b9ed75a253a01de">&#9670;&#160;</a></span>has()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::MeshRecipeRegistry::has </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True when active. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1Procgen.html#ad58e11f06d7d0d839f045d94cf90f07d">eve::procgen::Procgen::hasMeshRecipe()</a>.</p>
+
+</div>
+</div>
+<a id="a69d31ca250ab21da3a23dd8fd2d703df" name="a69d31ca250ab21da3a23dd8fd2d703df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69d31ca250ab21da3a23dd8fd2d703df">&#9670;&#160;</a></span>instance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html">MeshRecipeRegistry</a> &amp; eve::procgen::MeshRecipeRegistry::instance </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Access the process-wide mesh recipe registry. </p>
+<dl class="section return"><dt>Returns</dt><dd>Registry instance. </dd></dl>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a4f8be91bb73fbd9604d38c9a3a01bbe1">eve::procgen::Procgen::applyMeshRecipeDefaults()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ac52ebf3daf91e068bfac1969e5fbe74a">eve::procgen::generateMeshArtifact()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#aa3431f3661c672d04ea9676ed5c7d3a1">eve::procgen::Procgen::getMeshRecipeCount()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a91d73e1c5bc62aa0dbe2ee3c46633727">eve::procgen::Procgen::getMeshRecipeId()</a>, <a class="el" href="structeve_1_1procgen_1_1ProcgenRecipeOps.html#acd8a3ac3126b0ef3610ee9b9881476ca">eve::procgen::ProcgenRecipeOps::getMeshRecipeSchema()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#ad58e11f06d7d0d839f045d94cf90f07d">eve::procgen::Procgen::hasMeshRecipe()</a>, and <a class="el" href="classeve_1_1procgen_1_1Procgen.html#acd93ae539b8439a115275e32b13d2d46">eve::procgen::Procgen::Procgen()</a>.</p>
+
+</div>
+</div>
+<a id="a4df626b1b4e86265e7fb9a83c7d93ce5" name="a4df626b1b4e86265e7fb9a83c7d93ce5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4df626b1b4e86265e7fb9a83c7d93ce5">&#9670;&#160;</a></span>list()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; eve::procgen::MeshRecipeRegistry::list </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>List. </p>
+
+<p class="reference">References <a class="el" href="devtools_2Snapshot_8cpp.html#a7d0eed72cfcad01584d5826f98ff249d">ids</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1Procgen.html#aa3431f3661c672d04ea9676ed5c7d3a1">eve::procgen::Procgen::getMeshRecipeCount()</a>, and <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a91d73e1c5bc62aa0dbe2ee3c46633727">eve::procgen::Procgen::getMeshRecipeId()</a>.</p>
+
+</div>
+</div>
+<a id="a67ee1c64b5132b3bdfe0112236fe920c" name="a67ee1c64b5132b3bdfe0112236fe920c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67ee1c64b5132b3bdfe0112236fe920c">&#9670;&#160;</a></span>registerBuiltins()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::MeshRecipeRegistry::registerBuiltins </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registers builtins. </p>
+
+<p class="reference">References <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3bd0fbd84da754dd6c8b77de9c3bf48f">eve::procgen::generateBushMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa72c756a9a92a8940bb85e548344c93b">eve::procgen::generateFlowerMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a28f6cb029e6125a4a3144d26abf23c0f">eve::procgen::generateHexPlanetMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3f63f4cf82973fd2f2d95d6db756b3b2">eve::procgen::generateHexTerrainMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ac353fc2e27d38bd2053a48f306bf0887">eve::procgen::generateMarchingCubesMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#afbd105fa7617076ac1c39c5fd366474c">eve::procgen::generateRockMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#afd215c835b5f8da38095dd2ce93e9e39">eve::procgen::generateSkyscraperMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa328908cdb7dcd5d553cad7241cfd933">eve::procgen::generateTreeMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab8037d016194565b103b642504cc59a5">eve::procgen::generateWaterSplashMesh()</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a55139a87ffac9b4f63e8c424b9d090b1">mesh</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>, <a class="el" href="structeve_1_1procgen_1_1RecipeDescriptor.html#aa218539902f2b84c0b47f622ee2c3245">eve::procgen::RecipeDescriptor::params</a>, <a class="el" href="namespaceeve_1_1procgen.html#a14913456c4f46867d1c7dba052ddb15e">eve::procgen::registerCabinetRecipe()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a2680509ad134da70e2821180e560c6b1">eve::procgen::registerCableChainRopeRecipes()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a296fc5e50bacf88a6379a23d95b42bee">eve::procgen::registerCastleMeshRecipe()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a519e43f0f4f67d67e6cbca36ad7bc649">eve::procgen::registerCaveMeshRecipe()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a9bc1bbbcd3b1db220290950250fc87d7">eve::procgen::registerLinearStructureRecipes()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab30f29e623ba576f6082e360405655c0">eve::procgen::registerLSystemRecipes()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a578016ad25628e18472fe246a93483f8">eve::procgen::registerMeshDeformationGeometryRecipes()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aae6b7c75edd63d2a83aaa3317e986e0e">eve::procgen::registerPrototypePieceRecipes()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a78633d4ed73d364a3e9b41c7329faf83">eve::procgen::registerVesselRecipes()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="SpellFragmentCompiler_8cpp.html#a554c71da9b550f2b47a2e322f35e3c45">splash</a>, <a class="el" href="AssetCommand_8cpp.html#ab2a3d0d88ca0598e78bd62e7d03ca6a1">terrain</a>, and <a class="el" href="LightningStrike_8cpp.html#ad7cac446e43c98bdafd1146ef06963b7">tree</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a4f8be91bb73fbd9604d38c9a3a01bbe1">eve::procgen::Procgen::applyMeshRecipeDefaults()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ac52ebf3daf91e068bfac1969e5fbe74a">eve::procgen::generateMeshArtifact()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#aa3431f3661c672d04ea9676ed5c7d3a1">eve::procgen::Procgen::getMeshRecipeCount()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a91d73e1c5bc62aa0dbe2ee3c46633727">eve::procgen::Procgen::getMeshRecipeId()</a>, <a class="el" href="structeve_1_1procgen_1_1ProcgenRecipeOps.html#acd8a3ac3126b0ef3610ee9b9881476ca">eve::procgen::ProcgenRecipeOps::getMeshRecipeSchema()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#ad58e11f06d7d0d839f045d94cf90f07d">eve::procgen::Procgen::hasMeshRecipe()</a>, and <a class="el" href="classeve_1_1procgen_1_1Procgen.html#acd93ae539b8439a115275e32b13d2d46">eve::procgen::Procgen::Procgen()</a>.</p>
+
+</div>
+</div>
+<a id="a276784e26b24b87b02dce72e2ff2dd01" name="a276784e26b24b87b02dce72e2ff2dd01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a276784e26b24b87b02dce72e2ff2dd01">&#9670;&#160;</a></span>registerRecipe() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::MeshRecipeRegistry::registerRecipe </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1procgen.html#a447c351bfd65bd4bac981ea2ad46d267">MeshRecipeFn</a>&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Register a recipe without metadata. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Recipe id.</td></tr>
+    <tr><td class="paramname">fn</td><td>Generator callback. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="AssetCommand_8cpp.html#a834ec2851d25006c87763cec4bedd900">descriptor</a>, <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, and <a class="el" href="structeve_1_1procgen_1_1RecipeDescriptor.html#a967beded2146229440430a44c744a1ba">eve::procgen::RecipeDescriptor::id</a>.</p>
+
+</div>
+</div>
+<a id="aa08bb2e86751569ce4edce8552980d67" name="aa08bb2e86751569ce4edce8552980d67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa08bb2e86751569ce4edce8552980d67">&#9670;&#160;</a></span>registerRecipe() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::MeshRecipeRegistry::registerRecipe </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1RecipeDescriptor.html">RecipeDescriptor</a>&#160;</td>
+          <td class="paramname"><em>descriptor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1procgen.html#a447c351bfd65bd4bac981ea2ad46d267">MeshRecipeFn</a>&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Register a recipe with reusable metadata. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">descriptor</td><td>Recipe schema.</td></tr>
+    <tr><td class="paramname">fn</td><td>Generator callback. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="AssetCommand_8cpp.html#a834ec2851d25006c87763cec4bedd900">descriptor</a>, <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>, and <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/procgen/algorithms/<a class="el" href="MarchingCubes_8h.html">MarchingCubes.h</a></li>
+<li>src/modules/procgen/algorithms/<a class="el" href="MarchingCubes_8cpp.html">MarchingCubes.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

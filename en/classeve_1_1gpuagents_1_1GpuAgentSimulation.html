@@ -1,0 +1,600 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::gpuagents::GpuAgentSimulation Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1gpuagents.html">gpuagents</a></li><li class="navelem"><a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html">GpuAgentSimulation</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1gpuagents_1_1GpuAgentSimulation-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::gpuagents::GpuAgentSimulation Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Fixed-step, double-buffered agent simulation owner.  
+ <a href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#details">More...</a></p>
+
+<p><code>#include &lt;GpuAgentSimulation.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a3d73b0cffcd8d0c81fa2b43a2036c8a3" id="r_a3d73b0cffcd8d0c81fa2b43a2036c8a3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#a3d73b0cffcd8d0c81fa2b43a2036c8a3">GpuAgentSimulation</a> ()=default</td></tr>
+<tr class="memdesc:a3d73b0cffcd8d0c81fa2b43a2036c8a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gpu agent simulation.  <br /></td></tr>
+<tr class="separator:a3d73b0cffcd8d0c81fa2b43a2036c8a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa2c1278b8522e0ec7c1dd83e6aa11cc" id="r_aaa2c1278b8522e0ec7c1dd83e6aa11cc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#aaa2c1278b8522e0ec7c1dd83e6aa11cc">configure</a> (const <a class="el" href="structeve_1_1gpuagents_1_1EffectProfile.html">EffectProfile</a> &amp;<a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#a1a57c63ea5f37d575b7db59defa95427">profile</a>)</td></tr>
+<tr class="memdesc:aaa2c1278b8522e0ec7c1dd83e6aa11cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure capacity and bind a solver for the profile kind.  <br /></td></tr>
+<tr class="separator:aaa2c1278b8522e0ec7c1dd83e6aa11cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41d724c5e6d381af9d360b285880f25f" id="r_a41d724c5e6d381af9d360b285880f25f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#a41d724c5e6d381af9d360b285880f25f">setSolver</a> (std::unique_ptr&lt; <a class="el" href="classeve_1_1gpuagents_1_1IAgentSolver.html">IAgentSolver</a> &gt; solver)</td></tr>
+<tr class="memdesc:a41d724c5e6d381af9d360b285880f25f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the solver instance (tests / custom kernels). @ownership Simulation takes ownership.  <br /></td></tr>
+<tr class="separator:a41d724c5e6d381af9d360b285880f25f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e388206acd09cae9a8ee33623f3f42a" id="r_a6e388206acd09cae9a8ee33623f3f42a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#a6e388206acd09cae9a8ee33623f3f42a">initialize</a> (int <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, const std::function&lt; <a class="el" href="structeve_1_1gpuagents_1_1AgentState.html">AgentState</a>(int)&gt; &amp;spawnFn)</td></tr>
+<tr class="memdesc:a6e388206acd09cae9a8ee33623f3f42a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawn <code>count</code> alive agents using <code>spawnFn(index) -&gt; <a class="el" href="structeve_1_1gpuagents_1_1AgentState.html" title="Standardized per-agent simulation output shared by all effect kinds.">AgentState</a></code>.  <br /></td></tr>
+<tr class="separator:a6e388206acd09cae9a8ee33623f3f42a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a892eb327b6404fa5f08959921d7a3ffe" id="r_a892eb327b6404fa5f08959921d7a3ffe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#a892eb327b6404fa5f08959921d7a3ffe">reset</a> ()</td></tr>
+<tr class="memdesc:a892eb327b6404fa5f08959921d7a3ffe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear all agents and the time accumulator.  <br /></td></tr>
+<tr class="separator:a892eb327b6404fa5f08959921d7a3ffe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc31b379760260891c61938c3f669853" id="r_adc31b379760260891c61938c3f669853"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#adc31b379760260891c61938c3f669853">step</a> (float <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, const <a class="el" href="structeve_1_1gpuagents_1_1EnvironmentSnapshot.html">EnvironmentSnapshot</a> &amp;env)</td></tr>
+<tr class="memdesc:adc31b379760260891c61938c3f669853"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance wall-clock <code>dt</code> via fixed substeps.  <br /></td></tr>
+<tr class="separator:adc31b379760260891c61938c3f669853"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9caf759eac8893a78464b525b08cc425" id="r_a9caf759eac8893a78464b525b08cc425"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#a9caf759eac8893a78464b525b08cc425">capacity</a> () const</td></tr>
+<tr class="memdesc:a9caf759eac8893a78464b525b08cc425"><td class="mdescLeft">&#160;</td><td class="mdescRight">Active agent capacity.  <br /></td></tr>
+<tr class="separator:a9caf759eac8893a78464b525b08cc425"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b6536d4241f6a56fe804a02b98bb9de" id="r_a9b6536d4241f6a56fe804a02b98bb9de"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#a9b6536d4241f6a56fe804a02b98bb9de">aliveCount</a> () const</td></tr>
+<tr class="memdesc:a9b6536d4241f6a56fe804a02b98bb9de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of alive agents.  <br /></td></tr>
+<tr class="separator:a9b6536d4241f6a56fe804a02b98bb9de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba759c641a7f4e383b1ee0a3d7adda5e" id="r_aba759c641a7f4e383b1ee0a3d7adda5e"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="structeve_1_1gpuagents_1_1AgentState.html">AgentState</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#aba759c641a7f4e383b1ee0a3d7adda5e">states</a> () const</td></tr>
+<tr class="memdesc:aba759c641a7f4e383b1ee0a3d7adda5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current front-buffer states (read-only).  <br /></td></tr>
+<tr class="separator:aba759c641a7f4e383b1ee0a3d7adda5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd21ba66e0dc5d240e981d2392d66f3c" id="r_acd21ba66e0dc5d240e981d2392d66f3c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1gpuagents_1_1AgentState.html">AgentState</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#acd21ba66e0dc5d240e981d2392d66f3c">states</a> ()</td></tr>
+<tr class="memdesc:acd21ba66e0dc5d240e981d2392d66f3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mutable front buffer (editor preview / tests).  <br /></td></tr>
+<tr class="separator:acd21ba66e0dc5d240e981d2392d66f3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a57c63ea5f37d575b7db59defa95427" id="r_a1a57c63ea5f37d575b7db59defa95427"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1gpuagents_1_1EffectProfile.html">EffectProfile</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#a1a57c63ea5f37d575b7db59defa95427">profile</a> () const</td></tr>
+<tr class="memdesc:a1a57c63ea5f37d575b7db59defa95427"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bound profile.  <br /></td></tr>
+<tr class="separator:a1a57c63ea5f37d575b7db59defa95427"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5faee1224080b2cf07cb3bbef209eee" id="r_ab5faee1224080b2cf07cb3bbef209eee"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#ab5faee1224080b2cf07cb3bbef209eee">isConfigured</a> () const</td></tr>
+<tr class="memdesc:ab5faee1224080b2cf07cb3bbef209eee"><td class="mdescLeft">&#160;</td><td class="mdescRight">True after successful configure.  <br /></td></tr>
+<tr class="separator:ab5faee1224080b2cf07cb3bbef209eee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98851181841c6d62a9facdaf401f7ae4" id="r_a98851181841c6d62a9facdaf401f7ae4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#a98851181841c6d62a9facdaf401f7ae4">simTime</a> () const</td></tr>
+<tr class="memdesc:a98851181841c6d62a9facdaf401f7ae4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accumulated simulation time in seconds.  <br /></td></tr>
+<tr class="separator:a98851181841c6d62a9facdaf401f7ae4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad3287b813789671f798b2c79ce4eaa74" id="r_ad3287b813789671f798b2c79ce4eaa74"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#ad3287b813789671f798b2c79ce4eaa74">stepCount</a> () const</td></tr>
+<tr class="memdesc:ad3287b813789671f798b2c79ce4eaa74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Completed fixed substeps.  <br /></td></tr>
+<tr class="separator:ad3287b813789671f798b2c79ce4eaa74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Fixed-step, double-buffered agent simulation owner. </p>
+<p>Owns agent capacity, ping/pong state buffers, accumulator, and the active solver. Does not own World environment data — callers pass an <a class="el" href="structeve_1_1gpuagents_1_1EnvironmentSnapshot.html" title="Read-only environment semantics prepared by GpuAgentWorld each tick.">EnvironmentSnapshot</a> each step. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a3d73b0cffcd8d0c81fa2b43a2036c8a3" name="a3d73b0cffcd8d0c81fa2b43a2036c8a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d73b0cffcd8d0c81fa2b43a2036c8a3">&#9670;&#160;</a></span>GpuAgentSimulation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::gpuagents::GpuAgentSimulation::GpuAgentSimulation </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gpu agent simulation. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a9b6536d4241f6a56fe804a02b98bb9de" name="a9b6536d4241f6a56fe804a02b98bb9de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b6536d4241f6a56fe804a02b98bb9de">&#9670;&#160;</a></span>aliveCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::gpuagents::GpuAgentSimulation::aliveCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Number of alive agents. </p>
+
+<p class="reference">References <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, and <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>.</p>
+
+</div>
+</div>
+<a id="a9caf759eac8893a78464b525b08cc425" name="a9caf759eac8893a78464b525b08cc425"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9caf759eac8893a78464b525b08cc425">&#9670;&#160;</a></span>capacity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::gpuagents::GpuAgentSimulation::capacity </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Active agent capacity. </p>
+
+</div>
+</div>
+<a id="aaa2c1278b8522e0ec7c1dd83e6aa11cc" name="aaa2c1278b8522e0ec7c1dd83e6aa11cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa2c1278b8522e0ec7c1dd83e6aa11cc">&#9670;&#160;</a></span>configure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::gpuagents::GpuAgentSimulation::configure </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1gpuagents_1_1EffectProfile.html">EffectProfile</a> &amp;&#160;</td>
+          <td class="paramname"><em>profile</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configure capacity and bind a solver for the profile kind. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">profile</td><td>Effect parameters (copied). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Ok or InvalidArgument when capacity / kind is illegal. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1gpuagents_1_1EffectProfile.html#a3bc7182cff53bc6a99b212e19411b389">eve::gpuagents::EffectProfile::base()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1gpuagents_1_1EffectProfileBase.html#a6416d7a8c1412be66a65410fcdc18b36">eve::gpuagents::EffectProfileBase::fixedDt</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1gpuagents_1_1EffectProfileBase.html#a73335d034fa9f236699472a66f3adbb0">eve::gpuagents::EffectProfileBase::maxAgents</a>, <a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#a1a57c63ea5f37d575b7db59defa95427">profile()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1gpuagents_1_1EffectBackend.html#a38488fb64fd1555cb3ec4d01a64c4b2c">eve::gpuagents::EffectBackend::configure()</a>.</p>
+
+</div>
+</div>
+<a id="a6e388206acd09cae9a8ee33623f3f42a" name="a6e388206acd09cae9a8ee33623f3f42a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e388206acd09cae9a8ee33623f3f42a">&#9670;&#160;</a></span>initialize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::gpuagents::GpuAgentSimulation::initialize </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::function&lt; <a class="el" href="structeve_1_1gpuagents_1_1AgentState.html">AgentState</a>(int)&gt; &amp;&#160;</td>
+          <td class="paramname"><em>spawnFn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Spawn <code>count</code> alive agents using <code>spawnFn(index) -&gt; <a class="el" href="structeve_1_1gpuagents_1_1AgentState.html" title="Standardized per-agent simulation output shared by all effect kinds.">AgentState</a></code>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">count</td><td>Number of agents to activate (≤ capacity). </td></tr>
+    <tr><td class="paramname">spawnFn</td><td>Per-index initializer; age/alive filled if left zero. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ab5faee1224080b2cf07cb3bbef209eee" name="ab5faee1224080b2cf07cb3bbef209eee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5faee1224080b2cf07cb3bbef209eee">&#9670;&#160;</a></span>isConfigured()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::gpuagents::GpuAgentSimulation::isConfigured </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True after successful configure. </p>
+
+</div>
+</div>
+<a id="a1a57c63ea5f37d575b7db59defa95427" name="a1a57c63ea5f37d575b7db59defa95427"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a57c63ea5f37d575b7db59defa95427">&#9670;&#160;</a></span>profile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1gpuagents_1_1EffectProfile.html">EffectProfile</a> &amp; eve::gpuagents::GpuAgentSimulation::profile </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bound profile. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1gpuagents_1_1GpuAgentSimulation.html#aaa2c1278b8522e0ec7c1dd83e6aa11cc">configure()</a>.</p>
+
+</div>
+</div>
+<a id="a892eb327b6404fa5f08959921d7a3ffe" name="a892eb327b6404fa5f08959921d7a3ffe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a892eb327b6404fa5f08959921d7a3ffe">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::gpuagents::GpuAgentSimulation::reset </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clear all agents and the time accumulator. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, and <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>.</p>
+
+</div>
+</div>
+<a id="a41d724c5e6d381af9d360b285880f25f" name="a41d724c5e6d381af9d360b285880f25f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41d724c5e6d381af9d360b285880f25f">&#9670;&#160;</a></span>setSolver()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::gpuagents::GpuAgentSimulation::setSolver </td>
+          <td>(</td>
+          <td class="paramtype">std::unique_ptr&lt; <a class="el" href="classeve_1_1gpuagents_1_1IAgentSolver.html">IAgentSolver</a> &gt;&#160;</td>
+          <td class="paramname"><em>solver</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace the solver instance (tests / custom kernels). @ownership Simulation takes ownership. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1gpuagents_1_1EffectProfile.html#a705a476067b80064a3c82f312810bcd9">eve::gpuagents::EffectProfile::kind</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a98851181841c6d62a9facdaf401f7ae4" name="a98851181841c6d62a9facdaf401f7ae4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98851181841c6d62a9facdaf401f7ae4">&#9670;&#160;</a></span>simTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::gpuagents::GpuAgentSimulation::simTime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Accumulated simulation time in seconds. </p>
+
+</div>
+</div>
+<a id="acd21ba66e0dc5d240e981d2392d66f3c" name="acd21ba66e0dc5d240e981d2392d66f3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd21ba66e0dc5d240e981d2392d66f3c">&#9670;&#160;</a></span>states() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1gpuagents_1_1AgentState.html">AgentState</a> &gt; &amp; eve::gpuagents::GpuAgentSimulation::states </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mutable front buffer (editor preview / tests). </p>
+
+</div>
+</div>
+<a id="aba759c641a7f4e383b1ee0a3d7adda5e" name="aba759c641a7f4e383b1ee0a3d7adda5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba759c641a7f4e383b1ee0a3d7adda5e">&#9670;&#160;</a></span>states() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; <a class="el" href="structeve_1_1gpuagents_1_1AgentState.html">AgentState</a> &gt; &amp; eve::gpuagents::GpuAgentSimulation::states </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Current front-buffer states (read-only). </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1gpuagents_1_1EffectBackend.html#a38488fb64fd1555cb3ec4d01a64c4b2c">eve::gpuagents::EffectBackend::configure()</a>, and <a class="el" href="classeve_1_1gpuagents_1_1EffectBackend.html#aaf022c871e37adb71ff166841a3650dc">eve::gpuagents::EffectBackend::step()</a>.</p>
+
+</div>
+</div>
+<a id="adc31b379760260891c61938c3f669853" name="adc31b379760260891c61938c3f669853"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc31b379760260891c61938c3f669853">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::gpuagents::GpuAgentSimulation::step </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1gpuagents_1_1EnvironmentSnapshot.html">EnvironmentSnapshot</a> &amp;&#160;</td>
+          <td class="paramname"><em>env</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advance wall-clock <code>dt</code> via fixed substeps. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dt</td><td>Non-negative frame delta seconds. </td></tr>
+    <tr><td class="paramname">env</td><td>Environment snapshot for this tick. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Ok, or FailedPrecondition when unconfigured. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1gpuagents_1_1EffectProfile.html#a3bc7182cff53bc6a99b212e19411b389">eve::gpuagents::EffectProfile::base()</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="Assert_8h.html#aea3f8f4629b6e05814f9228e022d10fd">EV_PARAM_CHECK</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1gpuagents_1_1EffectProfileBase.html#a6416d7a8c1412be66a65410fcdc18b36">eve::gpuagents::EffectProfileBase::fixedDt</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="Joint3DParameters_8cpp.html#ab40c1099e863fc0aad1fbcfefbd24611">read</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="Joint3DParameters_8cpp.html#a2089d60f6abd322a352489f9969dfbfd">write</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1gpuagents_1_1EffectBackend.html#aaf022c871e37adb71ff166841a3650dc">eve::gpuagents::EffectBackend::step()</a>.</p>
+
+</div>
+</div>
+<a id="ad3287b813789671f798b2c79ce4eaa74" name="ad3287b813789671f798b2c79ce4eaa74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3287b813789671f798b2c79ce4eaa74">&#9670;&#160;</a></span>stepCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::gpuagents::GpuAgentSimulation::stepCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Completed fixed substeps. </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/gpuagents/<a class="el" href="GpuAgentSimulation_8h.html">GpuAgentSimulation.h</a></li>
+<li>src/modules/gpuagents/<a class="el" href="GpuAgentSimulation_8cpp.html">GpuAgentSimulation.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

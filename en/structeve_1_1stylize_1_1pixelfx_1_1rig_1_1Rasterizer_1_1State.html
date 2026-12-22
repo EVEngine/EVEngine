@@ -1,0 +1,1054 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::rig::Rasterizer::State Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html">rig</a></li><li class="navelem"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer.html">Rasterizer</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html">State</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::rig::Rasterizer::State Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State_1_1Along.html">Along</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a49fceacd22e4202d16fb995d4beed50e" id="r_a49fceacd22e4202d16fb995d4beed50e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a49fceacd22e4202d16fb995d4beed50e">State</a> ()</td></tr>
+<tr class="separator:a49fceacd22e4202d16fb995d4beed50e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af0c7affcc24040ec303778a8ce4627c9" id="r_af0c7affcc24040ec303778a8ce4627c9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#af0c7affcc24040ec303778a8ce4627c9">reset</a> ()</td></tr>
+<tr class="separator:af0c7affcc24040ec303778a8ce4627c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a81fc31490623a09275c9ea821e13e135" id="r_a81fc31490623a09275c9ea821e13e135"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a81fc31490623a09275c9ea821e13e135">plot</a> (int <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, int <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, int mat, int <a class="el" href="PortableWorldSnapshot_8cpp.html#a40083d5d71ff675499a8d392ff75f401">wx</a>, int <a class="el" href="PortableWorldSnapshot_8cpp.html#ae05e525eb10e278f769ff1bc049eec10">wy</a>, uint32_t <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>)</td></tr>
+<tr class="separator:a81fc31490623a09275c9ea821e13e135"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad681d46646afde4ca9c357073630184b" id="r_ad681d46646afde4ca9c357073630184b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ad681d46646afde4ca9c357073630184b">sphere</a> (<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a> <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, double <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, int <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, int mat)</td></tr>
+<tr class="separator:ad681d46646afde4ca9c357073630184b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace0e72313336cbb4736b4354d3703b0c" id="r_ace0e72313336cbb4736b4354d3703b0c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ace0e72313336cbb4736b4354d3703b0c">sweep</a> (<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a> <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a> <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, double ra, double rb, int <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, int mat, double bulge=0)</td></tr>
+<tr class="separator:ace0e72313336cbb4736b4354d3703b0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae099d3e577c0f2d7a9227dc582d1fb09" id="r_ae099d3e577c0f2d7a9227dc582d1fb09"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ae099d3e577c0f2d7a9227dc582d1fb09">ellipsoid</a> (<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a> <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, const <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a7241b5b0e850bb564ba8743ed71b83f9">Mat</a> &amp;<a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a> <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, int <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, int mat)</td></tr>
+<tr class="separator:ae099d3e577c0f2d7a9227dc582d1fb09"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf37dc6a40f624b170602bd252f18f14" id="r_aaf37dc6a40f624b170602bd252f18f14"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#aaf37dc6a40f624b170602bd252f18f14">use</a> (<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22">Bone</a> <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>)</td></tr>
+<tr class="separator:aaf37dc6a40f624b170602bd252f18f14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca11dbb5faf9f3cd6d162cac4b331097" id="r_aca11dbb5faf9f3cd6d162cac4b331097"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#aca11dbb5faf9f3cd6d162cac4b331097">body</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html">Solved</a> &amp;<a class="el" href="Boulder_8cpp.html#a98d18a4a54d1290a3f277a1fb514e8d9">S</a>)</td></tr>
+<tr class="separator:aca11dbb5faf9f3cd6d162cac4b331097"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5399eb80a355bbfda9c1a948050deb50" id="r_a5399eb80a355bbfda9c1a948050deb50"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a5399eb80a355bbfda9c1a948050deb50">haft</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State_1_1Along.html">Along</a> &amp;<a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>, double <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, double <a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>, uint32_t <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, uint32_t <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, double <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>=.8)</td></tr>
+<tr class="separator:a5399eb80a355bbfda9c1a948050deb50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a01b51df7e692e2f278dc7f4fd6a94406" id="r_a01b51df7e692e2f278dc7f4fd6a94406"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a01b51df7e692e2f278dc7f4fd6a94406">blade</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State_1_1Along.html">Along</a> &amp;<a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>, double <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, double <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, double <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>)</td></tr>
+<tr class="separator:a01b51df7e692e2f278dc7f4fd6a94406"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb1c7ac965eea3b0ebc7a74d102f9727" id="r_acb1c7ac965eea3b0ebc7a74d102f9727"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#acb1c7ac965eea3b0ebc7a74d102f9727">weapon</a> (<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033">Weapon</a> <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State_1_1Along.html">Along</a> &amp;<a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>, const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a> &amp;<a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a> <a class="el" href="GlitchWipe_8cpp.html#a348186c87fd8e36f1be6117710cfd185">off</a>)</td></tr>
+<tr class="separator:acb1c7ac965eea3b0ebc7a74d102f9727"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e03063a5ce83c3cb94b7e94c7127e16" id="r_a6e03063a5ce83c3cb94b7e94c7127e16"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pixels.html">Pixels</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a6e03063a5ce83c3cb94b7e94c7127e16">finish</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html">Solved</a> &amp;<a class="el" href="Boulder_8cpp.html#a98d18a4a54d1290a3f277a1fb514e8d9">S</a>)</td></tr>
+<tr class="separator:a6e03063a5ce83c3cb94b7e94c7127e16"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ad1e339a51e4faef734389596a00a40b2" id="r_ad1e339a51e4faef734389596a00a40b2"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ad1e339a51e4faef734389596a00a40b2">depth</a> = std::vector&lt;float&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>)</td></tr>
+<tr class="separator:ad1e339a51e4faef734389596a00a40b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2faf75dfa42b6abd32b38e855fa74a0e" id="r_a2faf75dfa42b6abd32b38e855fa74a0e"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a2faf75dfa42b6abd32b38e855fa74a0e">tone</a> = std::vector&lt;float&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>)</td></tr>
+<tr class="separator:a2faf75dfa42b6abd32b38e855fa74a0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a42f934560a278ee14d45c18f0ae3a9aa" id="r_a42f934560a278ee14d45c18f0ae3a9aa"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a42f934560a278ee14d45c18f0ae3a9aa">part</a> = std::vector&lt;int8_t&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>)</td></tr>
+<tr class="separator:a42f934560a278ee14d45c18f0ae3a9aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3da6bd76fb12927553106a527186fcd8" id="r_a3da6bd76fb12927553106a527186fcd8"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a3da6bd76fb12927553106a527186fcd8">material</a> = std::vector&lt;int8_t&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>)</td></tr>
+<tr class="separator:a3da6bd76fb12927553106a527186fcd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a172dcd69eb9ac269439a8f6e565d3181" id="r_a172dcd69eb9ac269439a8f6e565d3181"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a172dcd69eb9ac269439a8f6e565d3181">frame</a> = std::vector&lt;int8_t&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>)</td></tr>
+<tr class="separator:a172dcd69eb9ac269439a8f6e565d3181"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab68386e13f8fad009af11ec7d18d9a91" id="r_ab68386e13f8fad009af11ec7d18d9a91"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ab68386e13f8fad009af11ec7d18d9a91">color</a> = std::vector&lt;uint32_t&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>)</td></tr>
+<tr class="separator:ab68386e13f8fad009af11ec7d18d9a91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a750ca63b25a11137a728bdce77757c94" id="r_a750ca63b25a11137a728bdce77757c94"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a750ca63b25a11137a728bdce77757c94">marks</a> = std::vector&lt;uint32_t&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>)</td></tr>
+<tr class="separator:a750ca63b25a11137a728bdce77757c94"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc54f029c715134d0329a36f084467fc" id="r_abc54f029c715134d0329a36f084467fc"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#abc54f029c715134d0329a36f084467fc">touched</a></td></tr>
+<tr class="separator:abc54f029c715134d0329a36f084467fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a29609390e2d27b237991f2adf57bc4c6" id="r_a29609390e2d27b237991f2adf57bc4c6"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a29609390e2d27b237991f2adf57bc4c6">ring</a></td></tr>
+<tr class="separator:a29609390e2d27b237991f2adf57bc4c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab63452a294e1aaaf5e6e1149a405b07d" id="r_ab63452a294e1aaaf5e6e1149a405b07d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ab63452a294e1aaaf5e6e1149a405b07d">ringFrom</a> = std::vector&lt;int&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>, -1)</td></tr>
+<tr class="separator:ab63452a294e1aaaf5e6e1149a405b07d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0dac862234377e20486561603c3f49f9" id="r_a0dac862234377e20486561603c3f49f9"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a0dac862234377e20486561603c3f49f9">tones</a> = std::vector&lt;int&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>, -1)</td></tr>
+<tr class="separator:a0dac862234377e20486561603c3f49f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf3212f3894317020aa3e921a6260bc5" id="r_aaf3212f3894317020aa3e921a6260bc5"><td class="memItemLeft" align="right" valign="top">std::array&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Frame.html">Frame</a>, size_t(<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ae93f994f01c537c4e2f7d8528c3eb5e9">Bone::Count</a>)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#aaf3212f3894317020aa3e921a6260bc5">rest</a> {}</td></tr>
+<tr class="separator:aaf3212f3894317020aa3e921a6260bc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a713a60f53d0f13bed68510624c151252" id="r_a713a60f53d0f13bed68510624c151252"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a713a60f53d0f13bed68510624c151252">clipBody</a> = false</td></tr>
+<tr class="separator:a713a60f53d0f13bed68510624c151252"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa58044d4aa4eaeeb2487a6589279f9fb" id="r_aa58044d4aa4eaeeb2487a6589279f9fb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#aa58044d4aa4eaeeb2487a6589279f9fb">clipWeapon</a> = false</td></tr>
+<tr class="separator:aa58044d4aa4eaeeb2487a6589279f9fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d5ee9caf24c8db0400bae83f9b99d54" id="r_a6d5ee9caf24c8db0400bae83f9b99d54"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a6d5ee9caf24c8db0400bae83f9b99d54">outside</a> = false</td></tr>
+<tr class="separator:a6d5ee9caf24c8db0400bae83f9b99d54"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad251c097f8b1ee8b07c44b6d14f4b0bd" id="r_ad251c097f8b1ee8b07c44b6d14f4b0bd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ad251c097f8b1ee8b07c44b6d14f4b0bd">currentFrame</a> = 0</td></tr>
+<tr class="separator:ad251c097f8b1ee8b07c44b6d14f4b0bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a15627b4b5a6e6c22aa33b696fd3bf210" id="r_a15627b4b5a6e6c22aa33b696fd3bf210"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a15627b4b5a6e6c22aa33b696fd3bf210">onlyPart</a> = 0</td></tr>
+<tr class="separator:a15627b4b5a6e6c22aa33b696fd3bf210"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a49fceacd22e4202d16fb995d4beed50e" name="a49fceacd22e4202d16fb995d4beed50e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49fceacd22e4202d16fb995d4beed50e">&#9670;&#160;</a></span>State()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::pixelfx::rig::Rasterizer::State::State </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#aaf3212f3894317020aa3e921a6260bc5">rest</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a29609390e2d27b237991f2adf57bc4c6">ring</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a4eeb9573532c91aea1054cdfeff2854f">eve::stylize::pixelfx::rig::solve()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#abc54f029c715134d0329a36f084467fc">touched</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a01b51df7e692e2f278dc7f4fd6a94406" name="a01b51df7e692e2f278dc7f4fd6a94406"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01b51df7e692e2f278dc7f4fd6a94406">&#9670;&#160;</a></span>blade()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::rig::Rasterizer::State::blade </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State_1_1Along.html">Along</a> &amp;&#160;</td>
+          <td class="paramname"><em>T</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>length</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>w</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="BurnAway_8cpp.html#a186da13e70f9f18c313243d23b2308d0">A</a>, <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>, and <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#acb1c7ac965eea3b0ebc7a74d102f9727">weapon()</a>.</p>
+
+</div>
+</div>
+<a id="aca11dbb5faf9f3cd6d162cac4b331097" name="aca11dbb5faf9f3cd6d162cac4b331097"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca11dbb5faf9f3cd6d162cac4b331097">&#9670;&#160;</a></span>body()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::rig::Rasterizer::State::body </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html">Solved</a> &amp;&#160;</td>
+          <td class="paramname"><em>S</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="Bat_8cpp.html#adf5c4f1626d773d6235569afab27ff80">arm</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a080a546abcbea74459f27ba33313993d">eve::stylize::pixelfx::rig::Chest</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ae099d3e577c0f2d7a9227dc582d1fb09">ellipsoid()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Limb.html#a52f4c18f7a0b741ad22ccd8f05558166">eve::stylize::pixelfx::rig::Limb::end</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22adcd7a1438fbaccc335b48b7b6a6c1e23">eve::stylize::pixelfx::rig::FootF</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22af6f4409fe8dd678ba3e84f2ffaa8fc22">eve::stylize::pixelfx::rig::FootN</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ac0d3bb0c6b1259dabc6f95ad25f4993e">eve::stylize::pixelfx::rig::ForeF</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a294a51fa571d30ccfb1d649d68751cd2">eve::stylize::pixelfx::rig::ForeN</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a98921133d10fbdb0fb6dbb7b2648befe">eve::stylize::pixelfx::rig::Head</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Limb.html#aa429c130d32465fdc05416ea64c262be">eve::stylize::pixelfx::rig::Limb::joint</a>, <a class="el" href="Freeze_8cpp.html#a61b43f3326e96036caf1c76875b794cc">L</a>, <a class="el" href="Frog_8cpp.html#ae9466e5f8d16530c215c3c542f06184f">leg</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a6833e5c3ce1911011c2bb97d48a0a24b">eve::stylize::pixelfx::rig::Neck</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ad34d4761444db085a989bca5da9be02b">eve::stylize::pixelfx::rig::Pelvis</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="Boulder_8cpp.html#a98d18a4a54d1290a3f277a1fb514e8d9">S</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a999d4ae624c3fbd00e7e2f6d3178ac5b">eve::stylize::pixelfx::rig::ShinF</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22afcabd2e4c5456b85758b9dd9b659a336">eve::stylize::pixelfx::rig::ShinN</a>, <a class="el" href="Bat_8cpp.html#add91a8c25070b42064145eefea3db728">shoulder</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ad681d46646afde4ca9c357073630184b">sphere()</a>, <a class="el" href="SwordSlash_8cpp.html#a501ac5b1120094d60b95c24dd1575fd2">sweep</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a4fcad56b06be36579e384c1b198a52bc">eve::stylize::pixelfx::rig::ThighF</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a86cfe0ca3c4264bf50f5b30c56d7d6e3">eve::stylize::pixelfx::rig::ThighN</a>, <a class="el" href="HexSphereMesh_8cpp.html#a3ac73cb3882ce4d27f939ed60e19fdae">up</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ac7c4d821c0b1a4c3133afab9e066bd4b">eve::stylize::pixelfx::rig::UpperF</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22abe18bedf9b820d0c602f07b73e4efc2d">eve::stylize::pixelfx::rig::UpperN</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#aaf37dc6a40f624b170602bd252f18f14">use()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ad96414f5cfbd621bb6368bb260d5240c">eve::stylize::pixelfx::rig::Waist</a>.</p>
+
+</div>
+</div>
+<a id="ae099d3e577c0f2d7a9227dc582d1fb09" name="ae099d3e577c0f2d7a9227dc582d1fb09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae099d3e577c0f2d7a9227dc582d1fb09">&#9670;&#160;</a></span>ellipsoid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::rig::Rasterizer::State::ellipsoid </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a>&#160;</td>
+          <td class="paramname"><em>c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a7241b5b0e850bb564ba8743ed71b83f9">Mat</a> &amp;&#160;</td>
+          <td class="paramname"><em>R</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a>&#160;</td>
+          <td class="paramname"><em>r</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>mat</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ActRuntime_8cpp.html#a2d0a683e15fdbbecd712d466098909ae">big</a>, <a class="el" href="RespawnBeam_8cpp.html#aa306c37950020437810fec6def33d28b">BW</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a713a60f53d0f13bed68510624c151252">clipBody</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="SceneAuthoring_8cpp.html#ac3db921d23125e124ca75a6f8a203b12">matrix</a>, <a class="el" href="ModelRenderer_8cpp.html#a7fc298ed6f70a0822720769c13216978">normal</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a81fc31490623a09275c9ea821e13e135">plot()</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a40083d5d71ff675499a8d392ff75f401">wx</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#ae05e525eb10e278f769ff1bc049eec10">wy</a>, <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, <a class="el" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a>, <a class="el" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a>, and <a class="el" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#aca11dbb5faf9f3cd6d162cac4b331097">body()</a>.</p>
+
+</div>
+</div>
+<a id="a6e03063a5ce83c3cb94b7e94c7127e16" name="a6e03063a5ce83c3cb94b7e94c7127e16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e03063a5ce83c3cb94b7e94c7127e16">&#9670;&#160;</a></span>finish()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pixels.html">Pixels</a> eve::stylize::pixelfx::rig::Rasterizer::State::finish </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html">Solved</a> &amp;&#160;</td>
+          <td class="paramname"><em>S</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="RespawnBeam_8cpp.html#aa306c37950020437810fec6def33d28b">BW</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a080a546abcbea74459f27ba33313993d">eve::stylize::pixelfx::rig::Chest</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ab68386e13f8fad009af11ec7d18d9a91">color</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ad1e339a51e4faef734389596a00a40b2">depth</a>, <a class="el" href="PoisonCloud_8cpp.html#a70b5e28b5bc3d1b63a7435c5fe50b837">dim</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="HolyPillar_8cpp.html#add1a608db25e8e3befb6775a16867611">far</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a172dcd69eb9ac269439a8f6e565d3181">frame</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Blinds_8cpp.html#a1be330f59eae6e036a01918d8ef15911">ink</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#af627b9ca58e4007ea07e806c7bf5080c">eve::stylize::pixelfx::INK</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">eve::stylize::pixelfx::jsRound()</a>, <a class="el" href="LanguageIndex_8cpp.html#a8a71cf98f1ad6795a6d5c2397672e40d">local</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a750ca63b25a11137a728bdce77757c94">marks</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a3da6bd76fb12927553106a527186fcd8">material</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a42f934560a278ee14d45c18f0ae3a9aa">part</a>, <a class="el" href="ActRuntime_8cpp.html#abb392cd39076e3378bae50deb740759e">push</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#aaf3212f3894317020aa3e921a6260bc5">rest</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a29609390e2d27b237991f2adf57bc4c6">ring</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ab63452a294e1aaaf5e6e1149a405b07d">ringFrom</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, <a class="el" href="Boulder_8cpp.html#a98d18a4a54d1290a3f277a1fb514e8d9">S</a>, <a class="el" href="Achievement_8cpp.html#a020c193a82d20482db5e835758dbdd9c">sub</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a2faf75dfa42b6abd32b38e855fa74a0e">tone</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a0dac862234377e20486561603c3f49f9">tones</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#abc54f029c715134d0329a36f084467fc">touched</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pixels.html#a463e516b40c43fa65249645eb8fefebf">eve::stylize::pixelfx::rig::Pixels::xs</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a5399eb80a355bbfda9c1a948050deb50" name="a5399eb80a355bbfda9c1a948050deb50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5399eb80a355bbfda9c1a948050deb50">&#9670;&#160;</a></span>haft()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::rig::Rasterizer::State::haft </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State_1_1Along.html">Along</a> &amp;&#160;</td>
+          <td class="paramname"><em>T</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>d</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>r</em> = <code>.8</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>, and <a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#acb1c7ac965eea3b0ebc7a74d102f9727">weapon()</a>.</p>
+
+</div>
+</div>
+<a id="a81fc31490623a09275c9ea821e13e135" name="a81fc31490623a09275c9ea821e13e135"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81fc31490623a09275c9ea821e13e135">&#9670;&#160;</a></span>plot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::rig::Rasterizer::State::plot </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>i</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>mat</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>wx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>wy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>c</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="UnityVegetationPreset_8cpp.html#af1f11291c39b6010d450a6cc8b755b99">at</a>, <a class="el" href="RespawnBeam_8cpp.html#aa306c37950020437810fec6def33d28b">BW</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ab68386e13f8fad009af11ec7d18d9a91">color</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ad251c097f8b1ee8b07c44b6d14f4b0bd">currentFrame</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ad1e339a51e4faef734389596a00a40b2">depth</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a172dcd69eb9ac269439a8f6e565d3181">frame</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a3da6bd76fb12927553106a527186fcd8">material</a>, <a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a15627b4b5a6e6c22aa33b696fd3bf210">onlyPart</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a6d5ee9caf24c8db0400bae83f9b99d54">outside</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a42f934560a278ee14d45c18f0ae3a9aa">part</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a2faf75dfa42b6abd32b38e855fa74a0e">tone</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#abc54f029c715134d0329a36f084467fc">touched</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#ae05e525eb10e278f769ff1bc049eec10">wy</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ae099d3e577c0f2d7a9227dc582d1fb09">ellipsoid()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State_1_1Along.html#a7f8f438e5f37c7b012e0a6e630c1bb48">eve::stylize::pixelfx::rig::Rasterizer::State::Along::operator()()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ad681d46646afde4ca9c357073630184b">sphere()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#acb1c7ac965eea3b0ebc7a74d102f9727">weapon()</a>.</p>
+
+</div>
+</div>
+<a id="af0c7affcc24040ec303778a8ce4627c9" name="af0c7affcc24040ec303778a8ce4627c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0c7affcc24040ec303778a8ce4627c9">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::rig::Rasterizer::State::reset </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a750ca63b25a11137a728bdce77757c94">marks</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a6d5ee9caf24c8db0400bae83f9b99d54">outside</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a42f934560a278ee14d45c18f0ae3a9aa">part</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a29609390e2d27b237991f2adf57bc4c6">ring</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ab63452a294e1aaaf5e6e1149a405b07d">ringFrom</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a0dac862234377e20486561603c3f49f9">tones</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#abc54f029c715134d0329a36f084467fc">touched</a>.</p>
+
+</div>
+</div>
+<a id="ad681d46646afde4ca9c357073630184b" name="ad681d46646afde4ca9c357073630184b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad681d46646afde4ca9c357073630184b">&#9670;&#160;</a></span>sphere()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::rig::Rasterizer::State::sphere </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a>&#160;</td>
+          <td class="paramname"><em>c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>r</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>mat</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="RespawnBeam_8cpp.html#aa306c37950020437810fec6def33d28b">BW</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a713a60f53d0f13bed68510624c151252">clipBody</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a81fc31490623a09275c9ea821e13e135">plot()</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a40083d5d71ff675499a8d392ff75f401">wx</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#ae05e525eb10e278f769ff1bc049eec10">wy</a>, <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, <a class="el" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a>, <a class="el" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a>, and <a class="el" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#aca11dbb5faf9f3cd6d162cac4b331097">body()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ace0e72313336cbb4736b4354d3703b0c">sweep()</a>.</p>
+
+</div>
+</div>
+<a id="ace0e72313336cbb4736b4354d3703b0c" name="ace0e72313336cbb4736b4354d3703b0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace0e72313336cbb4736b4354d3703b0c">&#9670;&#160;</a></span>sweep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::rig::Rasterizer::State::sweep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a>&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a>&#160;</td>
+          <td class="paramname"><em>b</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>ra</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rb</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>mat</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>bulge</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="Freeze_8cpp.html#ad4bd51cdbe6ba41894905207ed94974f">len</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#adb223317c7f30bc6cd60b70657ecf13d">eve::stylize::pixelfx::PI</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ad681d46646afde4ca9c357073630184b">sphere()</a>, <a class="el" href="Achievement_8cpp.html#a020c193a82d20482db5e835758dbdd9c">sub</a>, and <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>.</p>
+
+</div>
+</div>
+<a id="aaf37dc6a40f624b170602bd252f18f14" name="aaf37dc6a40f624b170602bd252f18f14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf37dc6a40f624b170602bd252f18f14">&#9670;&#160;</a></span>use()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::rig::Rasterizer::State::use </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22">Bone</a>&#160;</td>
+          <td class="paramname"><em>f</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ad251c097f8b1ee8b07c44b6d14f4b0bd">currentFrame</a>, and <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#aca11dbb5faf9f3cd6d162cac4b331097">body()</a>.</p>
+
+</div>
+</div>
+<a id="acb1c7ac965eea3b0ebc7a74d102f9727" name="acb1c7ac965eea3b0ebc7a74d102f9727"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb1c7ac965eea3b0ebc7a74d102f9727">&#9670;&#160;</a></span>weapon()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::rig::Rasterizer::State::weapon </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033">Weapon</a>&#160;</td>
+          <td class="paramname"><em>kind</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State_1_1Along.html">Along</a> &amp;&#160;</td>
+          <td class="paramname"><em>T</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a> &amp;&#160;</td>
+          <td class="paramname"><em>q</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a>&#160;</td>
+          <td class="paramname"><em>off</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="BurnAway_8cpp.html#a186da13e70f9f18c313243d23b2308d0">A</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="Achievement_8cpp.html#ac9130d1aee637c5335caeca697cb9b19">B</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a01b51df7e692e2f278dc7f4fd6a94406">blade()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033a48fce5d02f6935e50f256d5dedac4437">eve::stylize::pixelfx::rig::Bow</a>, <a class="el" href="RespawnBeam_8cpp.html#aa306c37950020437810fec6def33d28b">BW</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033a734cef5e5aac0f9756c9ea6b28500840">eve::stylize::pixelfx::rig::Claw</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ad251c097f8b1ee8b07c44b6d14f4b0bd">currentFrame</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033a1c5c62b5cff296764b792468a69fa041">eve::stylize::pixelfx::rig::Dagger</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033ae2369bbd0b9c9a40268c8a5a11e40668">eve::stylize::pixelfx::rig::Greatsword</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a5399eb80a355bbfda9c1a948050deb50">haft()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033ae16aadf94681c0f97fa7a25d37e3c8c9">eve::stylize::pixelfx::rig::Hammer</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033ac0eab4629ee23a645d4747074335ba60">eve::stylize::pixelfx::rig::Handle</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">eve::stylize::pixelfx::jsRound()</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033a14f571fdbfded75cb6d48e6645da7934">eve::stylize::pixelfx::rig::Launcher</a>, <a class="el" href="Freeze_8cpp.html#ad4bd51cdbe6ba41894905207ed94974f">len</a>, <a class="el" href="Bat_8cpp.html#a0135de314be8f4ce4d84b72957d4582c">lift</a>, <a class="el" href="ScriptStructure_8cpp.html#a05ef0c4dbeec4fc8ccb225de9c26d896">line</a>, <a class="el" href="AnimSmr_8cpp.html#a50cb91e41ad7e1631895177b9ce32457">mid</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033a6adf97f83acf6453d4a6a4b1070f3754">eve::stylize::pixelfx::rig::None</a>, <a class="el" href="GlitchWipe_8cpp.html#a348186c87fd8e36f1be6117710cfd185">off</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033a524b64722661b303ed5754c492c0ef14">eve::stylize::pixelfx::rig::Pistol</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a81fc31490623a09275c9ea821e13e135">plot()</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <a class="el" href="FrostNova_8cpp.html#af78e01584d17aa54e682e77150c634c0">q0</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033aba29015816109e1654fa7dedd0ef5e08">eve::stylize::pixelfx::rig::Scythe</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033a1b84a9aa056c2d10119875c2508983ec">eve::stylize::pixelfx::rig::Spear</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>, <a class="el" href="Achievement_8cpp.html#a020c193a82d20482db5e835758dbdd9c">sub</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033a6c198603789a4928477eccd5d550b6b2">eve::stylize::pixelfx::rig::Sword</a>, <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a40083d5d71ff675499a8d392ff75f401">wx</a>, and <a class="el" href="PortableWorldSnapshot_8cpp.html#ae05e525eb10e278f769ff1bc049eec10">wy</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a713a60f53d0f13bed68510624c151252" name="a713a60f53d0f13bed68510624c151252"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a713a60f53d0f13bed68510624c151252">&#9670;&#160;</a></span>clipBody</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::stylize::pixelfx::rig::Rasterizer::State::clipBody = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ae099d3e577c0f2d7a9227dc582d1fb09">ellipsoid()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ad681d46646afde4ca9c357073630184b">sphere()</a>.</p>
+
+</div>
+</div>
+<a id="aa58044d4aa4eaeeb2487a6589279f9fb" name="aa58044d4aa4eaeeb2487a6589279f9fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa58044d4aa4eaeeb2487a6589279f9fb">&#9670;&#160;</a></span>clipWeapon</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::stylize::pixelfx::rig::Rasterizer::State::clipWeapon = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State_1_1Along.html#a7f8f438e5f37c7b012e0a6e630c1bb48">eve::stylize::pixelfx::rig::Rasterizer::State::Along::operator()()</a>.</p>
+
+</div>
+</div>
+<a id="ab68386e13f8fad009af11ec7d18d9a91" name="ab68386e13f8fad009af11ec7d18d9a91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab68386e13f8fad009af11ec7d18d9a91">&#9670;&#160;</a></span>color</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint32_t&gt; eve::stylize::pixelfx::rig::Rasterizer::State::color = std::vector&lt;uint32_t&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a6e03063a5ce83c3cb94b7e94c7127e16">finish()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a81fc31490623a09275c9ea821e13e135">plot()</a>.</p>
+
+</div>
+</div>
+<a id="ad251c097f8b1ee8b07c44b6d14f4b0bd" name="ad251c097f8b1ee8b07c44b6d14f4b0bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad251c097f8b1ee8b07c44b6d14f4b0bd">&#9670;&#160;</a></span>currentFrame</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::stylize::pixelfx::rig::Rasterizer::State::currentFrame = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State_1_1Along.html#a7f8f438e5f37c7b012e0a6e630c1bb48">eve::stylize::pixelfx::rig::Rasterizer::State::Along::operator()()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a81fc31490623a09275c9ea821e13e135">plot()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#aaf37dc6a40f624b170602bd252f18f14">use()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#acb1c7ac965eea3b0ebc7a74d102f9727">weapon()</a>.</p>
+
+</div>
+</div>
+<a id="ad1e339a51e4faef734389596a00a40b2" name="ad1e339a51e4faef734389596a00a40b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1e339a51e4faef734389596a00a40b2">&#9670;&#160;</a></span>depth</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; eve::stylize::pixelfx::rig::Rasterizer::State::depth = std::vector&lt;float&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a6e03063a5ce83c3cb94b7e94c7127e16">finish()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a81fc31490623a09275c9ea821e13e135">plot()</a>.</p>
+
+</div>
+</div>
+<a id="a172dcd69eb9ac269439a8f6e565d3181" name="a172dcd69eb9ac269439a8f6e565d3181"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a172dcd69eb9ac269439a8f6e565d3181">&#9670;&#160;</a></span>frame</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;int8_t&gt; eve::stylize::pixelfx::rig::Rasterizer::State::frame = std::vector&lt;int8_t&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a6e03063a5ce83c3cb94b7e94c7127e16">finish()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a81fc31490623a09275c9ea821e13e135">plot()</a>.</p>
+
+</div>
+</div>
+<a id="a750ca63b25a11137a728bdce77757c94" name="a750ca63b25a11137a728bdce77757c94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a750ca63b25a11137a728bdce77757c94">&#9670;&#160;</a></span>marks</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint32_t&gt; eve::stylize::pixelfx::rig::Rasterizer::State::marks = std::vector&lt;uint32_t&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a6e03063a5ce83c3cb94b7e94c7127e16">finish()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#af0c7affcc24040ec303778a8ce4627c9">reset()</a>.</p>
+
+</div>
+</div>
+<a id="a3da6bd76fb12927553106a527186fcd8" name="a3da6bd76fb12927553106a527186fcd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3da6bd76fb12927553106a527186fcd8">&#9670;&#160;</a></span>material</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;int8_t&gt; eve::stylize::pixelfx::rig::Rasterizer::State::material = std::vector&lt;int8_t&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a6e03063a5ce83c3cb94b7e94c7127e16">finish()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a81fc31490623a09275c9ea821e13e135">plot()</a>.</p>
+
+</div>
+</div>
+<a id="a15627b4b5a6e6c22aa33b696fd3bf210" name="a15627b4b5a6e6c22aa33b696fd3bf210"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15627b4b5a6e6c22aa33b696fd3bf210">&#9670;&#160;</a></span>onlyPart</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::stylize::pixelfx::rig::Rasterizer::State::onlyPart = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a81fc31490623a09275c9ea821e13e135">plot()</a>.</p>
+
+</div>
+</div>
+<a id="a6d5ee9caf24c8db0400bae83f9b99d54" name="a6d5ee9caf24c8db0400bae83f9b99d54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d5ee9caf24c8db0400bae83f9b99d54">&#9670;&#160;</a></span>outside</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::stylize::pixelfx::rig::Rasterizer::State::outside = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a81fc31490623a09275c9ea821e13e135">plot()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#af0c7affcc24040ec303778a8ce4627c9">reset()</a>.</p>
+
+</div>
+</div>
+<a id="a42f934560a278ee14d45c18f0ae3a9aa" name="a42f934560a278ee14d45c18f0ae3a9aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42f934560a278ee14d45c18f0ae3a9aa">&#9670;&#160;</a></span>part</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;int8_t&gt; eve::stylize::pixelfx::rig::Rasterizer::State::part = std::vector&lt;int8_t&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a6e03063a5ce83c3cb94b7e94c7127e16">finish()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a81fc31490623a09275c9ea821e13e135">plot()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#af0c7affcc24040ec303778a8ce4627c9">reset()</a>.</p>
+
+</div>
+</div>
+<a id="aaf3212f3894317020aa3e921a6260bc5" name="aaf3212f3894317020aa3e921a6260bc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf3212f3894317020aa3e921a6260bc5">&#9670;&#160;</a></span>rest</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Frame.html">Frame</a>, size_t(<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ae93f994f01c537c4e2f7d8528c3eb5e9">Bone::Count</a>)&gt; eve::stylize::pixelfx::rig::Rasterizer::State::rest {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a6e03063a5ce83c3cb94b7e94c7127e16">finish()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a49fceacd22e4202d16fb995d4beed50e">State()</a>.</p>
+
+</div>
+</div>
+<a id="a29609390e2d27b237991f2adf57bc4c6" name="a29609390e2d27b237991f2adf57bc4c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29609390e2d27b237991f2adf57bc4c6">&#9670;&#160;</a></span>ring</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;int&gt; eve::stylize::pixelfx::rig::Rasterizer::State::ring</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a6e03063a5ce83c3cb94b7e94c7127e16">finish()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#af0c7affcc24040ec303778a8ce4627c9">reset()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a49fceacd22e4202d16fb995d4beed50e">State()</a>.</p>
+
+</div>
+</div>
+<a id="ab63452a294e1aaaf5e6e1149a405b07d" name="ab63452a294e1aaaf5e6e1149a405b07d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab63452a294e1aaaf5e6e1149a405b07d">&#9670;&#160;</a></span>ringFrom</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;int&gt; eve::stylize::pixelfx::rig::Rasterizer::State::ringFrom = std::vector&lt;int&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>, -1)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a6e03063a5ce83c3cb94b7e94c7127e16">finish()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#af0c7affcc24040ec303778a8ce4627c9">reset()</a>.</p>
+
+</div>
+</div>
+<a id="a2faf75dfa42b6abd32b38e855fa74a0e" name="a2faf75dfa42b6abd32b38e855fa74a0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2faf75dfa42b6abd32b38e855fa74a0e">&#9670;&#160;</a></span>tone</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; eve::stylize::pixelfx::rig::Rasterizer::State::tone = std::vector&lt;float&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a6e03063a5ce83c3cb94b7e94c7127e16">finish()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a81fc31490623a09275c9ea821e13e135">plot()</a>.</p>
+
+</div>
+</div>
+<a id="a0dac862234377e20486561603c3f49f9" name="a0dac862234377e20486561603c3f49f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0dac862234377e20486561603c3f49f9">&#9670;&#160;</a></span>tones</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;int&gt; eve::stylize::pixelfx::rig::Rasterizer::State::tones = std::vector&lt;int&gt;(<a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>, -1)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a6e03063a5ce83c3cb94b7e94c7127e16">finish()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#af0c7affcc24040ec303778a8ce4627c9">reset()</a>.</p>
+
+</div>
+</div>
+<a id="abc54f029c715134d0329a36f084467fc" name="abc54f029c715134d0329a36f084467fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc54f029c715134d0329a36f084467fc">&#9670;&#160;</a></span>touched</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;int&gt; eve::stylize::pixelfx::rig::Rasterizer::State::touched</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a6e03063a5ce83c3cb94b7e94c7127e16">finish()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a81fc31490623a09275c9ea821e13e135">plot()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#af0c7affcc24040ec303778a8ce4627c9">reset()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a49fceacd22e4202d16fb995d4beed50e">State()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/stylize/pixelfx/<a class="el" href="Rig_8cpp.html">Rig.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

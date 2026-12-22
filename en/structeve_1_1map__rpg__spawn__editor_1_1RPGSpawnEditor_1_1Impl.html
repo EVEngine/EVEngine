@@ -1,0 +1,1367 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1map__rpg__spawn__editor.html">map_rpg_spawn_editor</a></li><li class="navelem"><a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.html">RPGSpawnEditor</a></li><li class="navelem"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html">Impl</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl Struct Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+<div class="dynheader">
+Inheritance diagram for eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.png" usemap="#eve::map_5Frpg_5Fspawn_5Feditor::RPGSpawnEditor::Impl_map" alt=""/>
+  <map id="eve::map_5Frpg_5Fspawn_5Feditor::RPGSpawnEditor::Impl_map" name="eve::map_5Frpg_5Fspawn_5Feditor::RPGSpawnEditor::Impl_map">
+<area href="classeve_1_1platform__event_1_1IPlatformEventSink.html" title="EVENGINE_API_FOUNDATION public API." alt="eve::platform_event::IPlatformEventSink" shape="rect" coords="0,0,300,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a06f2976b6c04619d34d7eeadeebc2f4e" id="r_a06f2976b6c04619d34d7eeadeebc2f4e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a06f2976b6c04619d34d7eeadeebc2f4e">Impl</a> ()</td></tr>
+<tr class="separator:a06f2976b6c04619d34d7eeadeebc2f4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ae1ae166794b5e0b84422f7d70c0bc5" id="r_a8ae1ae166794b5e0b84422f7d70c0bc5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a8ae1ae166794b5e0b84422f7d70c0bc5">~Impl</a> () override</td></tr>
+<tr class="separator:a8ae1ae166794b5e0b84422f7d70c0bc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7755287fbb57a6a7faf221ea928d19a9" id="r_a7755287fbb57a6a7faf221ea928d19a9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a7755287fbb57a6a7faf221ea928d19a9">retire</a> () noexcept</td></tr>
+<tr class="separator:a7755287fbb57a6a7faf221ea928d19a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d8409e3e43299be6e0e4e93cc848166" id="r_a5d8409e3e43299be6e0e4e93cc848166"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5d8409e3e43299be6e0e4e93cc848166">opened</a> () const noexcept</td></tr>
+<tr class="separator:a5d8409e3e43299be6e0e4e93cc848166"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaeaaf8645be43a45ed9e312d1df45381" id="r_aaeaaf8645be43a45ed9e312d1df45381"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; ecs::Table &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aaeaaf8645be43a45ed9e312d1df45381">world</a> () const noexcept</td></tr>
+<tr class="separator:aaeaaf8645be43a45ed9e312d1df45381"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add9307665ecb34df8a75cc203b654fe7" id="r_add9307665ecb34df8a75cc203b654fe7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#add9307665ecb34df8a75cc203b654fe7">cancel</a> (SDL_Window &amp;window)</td></tr>
+<tr class="separator:add9307665ecb34df8a75cc203b654fe7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a226470f9b05045974c9688e4b6e9a47b" id="r_a226470f9b05045974c9688e4b6e9a47b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a226470f9b05045974c9688e4b6e9a47b">checkClose</a> () const</td></tr>
+<tr class="separator:a226470f9b05045974c9688e4b6e9a47b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac242dfddee176ca6e1b54dd5596d85e7" id="r_ac242dfddee176ca6e1b54dd5596d85e7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac242dfddee176ca6e1b54dd5596d85e7">shouldConsumePlatformEvent</a> (const void *nativeEvent) override</td></tr>
+<tr class="separator:ac242dfddee176ca6e1b54dd5596d85e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af778482dfa3612edf61a1231b00cfbaa" id="r_af778482dfa3612edf61a1231b00cfbaa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#af778482dfa3612edf61a1231b00cfbaa">publish</a> (const std::string &amp;json, bool <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>)</td></tr>
+<tr class="separator:af778482dfa3612edf61a1231b00cfbaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04b2d014898a12b0189e103f628bfae5" id="r_a04b2d014898a12b0189e103f628bfae5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; SDL_Window * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a04b2d014898a12b0189e103f628bfae5">native</a> (<a class="el" href="classeve_1_1window_1_1Window.html">window::Window</a> *window) const</td></tr>
+<tr class="separator:a04b2d014898a12b0189e103f628bfae5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d1992d64e990e631a2f502ddb78fa05" id="r_a1d1992d64e990e631a2f502ddb78fa05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a1d1992d64e990e631a2f502ddb78fa05">open</a> (<a class="el" href="classeve_1_1window_1_1Window.html">window::Window</a> *window, <a class="el" href="classeve_1_1filesystem_1_1Filesystem.html">filesystem::Filesystem</a> *files, const std::string &amp;bindingJson, const std::string &amp;<a class="el" href="EnvironmentQuery_8cpp.html#abfd7512b7b220fc88152d2b2ca15d5cd">contract</a>, const std::string &amp;<a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, const std::string &amp;assetId, const std::string &amp;<a class="el" href="PrefabActionCapabilities_8cpp.html#a0b26cd6c56b8561ce83a9eff61dee7c0">uri</a>, const std::string &amp;exportPath, EditorKind <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>)</td></tr>
+<tr class="separator:a1d1992d64e990e631a2f502ddb78fa05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a862d69c25ac7fcf2fc002429365f0b4d" id="r_a862d69c25ac7fcf2fc002429365f0b4d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a862d69c25ac7fcf2fc002429365f0b4d">shutdown</a> (<a class="el" href="classeve_1_1window_1_1Window.html">window::Window</a> *window, const std::string &amp;policy)</td></tr>
+<tr class="separator:a862d69c25ac7fcf2fc002429365f0b4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e26b12d955bd572ef144dd41f1f77b5" id="r_a3e26b12d955bd572ef144dd41f1f77b5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a3e26b12d955bd572ef144dd41f1f77b5">update</a> (<a class="el" href="classeve_1_1window_1_1Window.html">window::Window</a> *window, <a class="el" href="classeve_1_1ui_1_1UI.html">ui::UI</a> *ui)</td></tr>
+<tr class="separator:a3e26b12d955bd572ef144dd41f1f77b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac13ec0864591183508c816892b57e4d8" id="r_ac13ec0864591183508c816892b57e4d8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac13ec0864591183508c816892b57e4d8">importResult</a> (<a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>)</td></tr>
+<tr class="separator:ac13ec0864591183508c816892b57e4d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1ff346fa496c68896bb136c1d2092bd" id="r_af1ff346fa496c68896bb136c1d2092bd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#af1ff346fa496c68896bb136c1d2092bd">prepareTiledImport</a> (<a class="el" href="classeve_1_1filesystem_1_1Filesystem.html">filesystem::Filesystem</a> *files, const std::string &amp;<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, const std::string &amp;sourceGuid, const std::string &amp;prototype)</td></tr>
+<tr class="separator:af1ff346fa496c68896bb136c1d2092bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a999c70eb0e669a0003b71052334a535e" id="r_a999c70eb0e669a0003b71052334a535e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a999c70eb0e669a0003b71052334a535e">commitTiledImport</a> ()</td></tr>
+<tr class="separator:a999c70eb0e669a0003b71052334a535e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0aeafab973f23c7d0d9f259c07bdc239" id="r_a0aeafab973f23c7d0d9f259c07bdc239"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a0aeafab973f23c7d0d9f259c07bdc239">cancelTiledImport</a> ()</td></tr>
+<tr class="separator:a0aeafab973f23c7d0d9f259c07bdc239"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d5b96d225fe8214b1fd406f3dd440db" id="r_a5d5b96d225fe8214b1fd406f3dd440db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5d5b96d225fe8214b1fd406f3dd440db">previewResult</a> (<a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>)</td></tr>
+<tr class="separator:a5d5b96d225fe8214b1fd406f3dd440db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73cd8d11ff39536bd374c7c3abfa0712" id="r_a73cd8d11ff39536bd374c7c3abfa0712"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a73cd8d11ff39536bd374c7c3abfa0712">startPreview</a> (<a class="el" href="classeve_1_1filesystem_1_1Filesystem.html">filesystem::Filesystem</a> *files, const std::string &amp;ownerText, std::int64_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, double <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>)</td></tr>
+<tr class="separator:a73cd8d11ff39536bd374c7c3abfa0712"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac10dcad972d9462c8114c20243e95d6c" id="r_ac10dcad972d9462c8114c20243e95d6c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac10dcad972d9462c8114c20243e95d6c">stepPreview</a> (std::int64_t nanoseconds, std::optional&lt; std::string_view &gt; event, std::optional&lt; std::string_view &gt; <a class="el" href="RPGMapRuntime_8cpp.html#ac51d260dc6c27001b47f2288c05ac91a">players</a>, std::optional&lt; <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> &gt; death)</td></tr>
+<tr class="separator:ac10dcad972d9462c8114c20243e95d6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae95855ba91aea86b8f564399204730aa" id="r_ae95855ba91aea86b8f564399204730aa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae95855ba91aea86b8f564399204730aa">defeatPreviewUnit</a> (std::string_view <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>)</td></tr>
+<tr class="separator:ae95855ba91aea86b8f564399204730aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab05e71d30ee8924e4a0a2ebe5cb33e6d" id="r_ab05e71d30ee8924e4a0a2ebe5cb33e6d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ab05e71d30ee8924e4a0a2ebe5cb33e6d">stopPreview</a> ()</td></tr>
+<tr class="separator:ab05e71d30ee8924e4a0a2ebe5cb33e6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21a08322af91226f3205f3a62b85d455" id="r_a21a08322af91226f3205f3a62b85d455"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1graphics_1_1PrimitiveCanvas2D.html">graphics::PrimitiveCanvas2D</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a21a08322af91226f3205f3a62b85d455">previewScene</a> (int <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, int <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>)</td></tr>
+<tr class="separator:a21a08322af91226f3205f3a62b85d455"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a861b78c05fb374af9542bf6bb04cebab" id="r_a861b78c05fb374af9542bf6bb04cebab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a861b78c05fb374af9542bf6bb04cebab">render</a> (<a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> *graphics, <a class="el" href="classeve_1_1graphics_1_1Canvas.html">graphics::Canvas</a> *<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="classeve_1_1ui_1_1UI.html">ui::UI</a> *ui)</td></tr>
+<tr class="separator:a861b78c05fb374af9542bf6bb04cebab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1platform__event_1_1IPlatformEventSink"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1platform__event_1_1IPlatformEventSink')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1platform__event_1_1IPlatformEventSink.html">eve::platform_event::IPlatformEventSink</a></td></tr>
+<tr class="memitem:a2d6047b9954301b33129763be0329f8e inherit pub_methods_classeve_1_1platform__event_1_1IPlatformEventSink" id="r_a2d6047b9954301b33129763be0329f8e"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1platform__event_1_1IPlatformEventSink.html#a2d6047b9954301b33129763be0329f8e">~IPlatformEventSink</a> ()=default</td></tr>
+<tr class="separator:a2d6047b9954301b33129763be0329f8e inherit pub_methods_classeve_1_1platform__event_1_1IPlatformEventSink"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a3e36bf42bd4a0218dd38cdf22656b9 inherit pub_methods_classeve_1_1platform__event_1_1IPlatformEventSink" id="r_a7a3e36bf42bd4a0218dd38cdf22656b9"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1platform__event_1_1Message.html">Message</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1platform__event_1_1IPlatformEventSink.html#a7a3e36bf42bd4a0218dd38cdf22656b9">translatePlatformEvent</a> (const void *nativeEvent)</td></tr>
+<tr class="separator:a7a3e36bf42bd4a0218dd38cdf22656b9 inherit pub_methods_classeve_1_1platform__event_1_1IPlatformEventSink"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78087fe16952b2682736e99e4e4ff7b3 inherit pub_methods_classeve_1_1platform__event_1_1IPlatformEventSink" id="r_a78087fe16952b2682736e99e4e4ff7b3"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1platform__event_1_1IPlatformEventSink.html#a78087fe16952b2682736e99e4e4ff7b3">onPumpFinished</a> ()</td></tr>
+<tr class="separator:a78087fe16952b2682736e99e4e4ff7b3 inherit pub_methods_classeve_1_1platform__event_1_1IPlatformEventSink"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:acf1901e92423584fd27e1f6529fa3d3c" id="r_acf1901e92423584fd27e1f6529fa3d3c"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; Content &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#acf1901e92423584fd27e1f6529fa3d3c">content</a> = std::make_shared&lt;Content&gt;()</td></tr>
+<tr class="separator:acf1901e92423584fd27e1f6529fa3d3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10536d29bc8b050587ee48a309f1f727" id="r_a10536d29bc8b050587ee48a309f1f727"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html">spawn_editor::SpawnEditorApplication</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a></td></tr>
+<tr class="separator:a10536d29bc8b050587ee48a309f1f727"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acafa0c4cd47753b102bf61cd7dddd28b" id="r_acafa0c4cd47753b102bf61cd7dddd28b"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; TemplateApp &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#acafa0c4cd47753b102bf61cd7dddd28b">templateApp</a></td></tr>
+<tr class="separator:acafa0c4cd47753b102bf61cd7dddd28b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae097d988389d8bfbe183978afb28631d" id="r_ae097d988389d8bfbe183978afb28631d"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; Controls &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae097d988389d8bfbe183978afb28631d">controls</a></td></tr>
+<tr class="separator:ae097d988389d8bfbe183978afb28631d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe0d28bf69ba76ac2365592874ece8ae" id="r_abe0d28bf69ba76ac2365592874ece8ae"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classeve_1_1ui_1_1UIAutomationWorld.html">ui::UIAutomationWorld</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#abe0d28bf69ba76ac2365592874ece8ae">automationWorld</a></td></tr>
+<tr class="separator:abe0d28bf69ba76ac2365592874ece8ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aded7aa828526795f41454b92b8272c39" id="r_aded7aa828526795f41454b92b8272c39"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; CloseMount &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aded7aa828526795f41454b92b8272c39">mount</a></td></tr>
+<tr class="separator:aded7aa828526795f41454b92b8272c39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac6620e7f2d7c05416789c4444b6728dc" id="r_ac6620e7f2d7c05416789c4444b6728dc"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; CloseMount &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac6620e7f2d7c05416789c4444b6728dc">previewMount</a></td></tr>
+<tr class="separator:ac6620e7f2d7c05416789c4444b6728dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e73941ea3bdef0133555697be0fb880" id="r_a2e73941ea3bdef0133555697be0fb880"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnPreview.html">RPGSpawnPreview</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a2e73941ea3bdef0133555697be0fb880">preview</a></td></tr>
+<tr class="separator:a2e73941ea3bdef0133555697be0fb880"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c0849ab75a409410636b96dc813ee27" id="r_a9c0849ab75a409410636b96dc813ee27"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a9c0849ab75a409410636b96dc813ee27">previewBinding</a></td></tr>
+<tr class="separator:a9c0849ab75a409410636b96dc813ee27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae4c3422d5eb53a5a7f8255bf3cbc6579" id="r_ae4c3422d5eb53a5a7f8255bf3cbc6579"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae4c3422d5eb53a5a7f8255bf3cbc6579">previewContract</a></td></tr>
+<tr class="separator:ae4c3422d5eb53a5a7f8255bf3cbc6579"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b95041e65e5403016ee994b4c748fc1" id="r_a5b95041e65e5403016ee994b4c748fc1"><td class="memItemLeft" align="right" valign="top">std::array&lt; SDL_Event, 1024 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5b95041e65e5403016ee994b4c748fc1">inbox</a></td></tr>
+<tr class="separator:a5b95041e65e5403016ee994b4c748fc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f017cdce7c38079e6875405424561bb" id="r_a6f017cdce7c38079e6875405424561bb"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a6f017cdce7c38079e6875405424561bb">count</a> = 0</td></tr>
+<tr class="separator:a6f017cdce7c38079e6875405424561bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0c98d785c6eb09212ac9974a87408a2" id="r_aa0c98d785c6eb09212ac9974a87408a2"><td class="memItemLeft" align="right" valign="top">std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aa0c98d785c6eb09212ac9974a87408a2">windowId</a> = 0</td></tr>
+<tr class="separator:aa0c98d785c6eb09212ac9974a87408a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec371155990dd8a17647b8cc859c1552" id="r_aec371155990dd8a17647b8cc859c1552"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aec371155990dd8a17647b8cc859c1552">overflow</a> = false</td></tr>
+<tr class="separator:aec371155990dd8a17647b8cc859c1552"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a523d7446978b7c42de1e1ca96e0e4404" id="r_a523d7446978b7c42de1e1ca96e0e4404"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a523d7446978b7c42de1e1ca96e0e4404">busy</a> = false</td></tr>
+<tr class="separator:a523d7446978b7c42de1e1ca96e0e4404"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
+Additional Inherited Members</h2></td></tr>
+<tr class="inherit_header pub_types_classeve_1_1platform__event_1_1IPlatformEventSink"><td colspan="2" onclick="javascript:toggleInherit('pub_types_classeve_1_1platform__event_1_1IPlatformEventSink')"><img src="closed.png" alt="-"/>&#160;Public Types inherited from <a class="el" href="classeve_1_1platform__event_1_1IPlatformEventSink.html">eve::platform_event::IPlatformEventSink</a></td></tr>
+<tr class="memitem:a158ba4f09ff4644786adf3b2560e7ecb inherit pub_types_classeve_1_1platform__event_1_1IPlatformEventSink" id="r_a158ba4f09ff4644786adf3b2560e7ecb"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1platform__event_1_1IPlatformEventSink.html#a158ba4f09ff4644786adf3b2560e7ecb">Priority</a> { <a class="el" href="classeve_1_1platform__event_1_1IPlatformEventSink.html#a158ba4f09ff4644786adf3b2560e7ecba697e12e2700829e6201ac15770fb13cc">kObserver</a> = 0
+, <a class="el" href="classeve_1_1platform__event_1_1IPlatformEventSink.html#a158ba4f09ff4644786adf3b2560e7ecbaff9b9be02eb3bd7ce4c847bb667a6863">kSurface</a> = 10
+, <a class="el" href="classeve_1_1platform__event_1_1IPlatformEventSink.html#a158ba4f09ff4644786adf3b2560e7ecba04b697fa7fc2810720bb399a4798f796">kInput</a> = 20
+ }</td></tr>
+<tr class="memdesc:a158ba4f09ff4644786adf3b2560e7ecb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Priority public API.  <a href="classeve_1_1platform__event_1_1IPlatformEventSink.html#a158ba4f09ff4644786adf3b2560e7ecb">More...</a><br /></td></tr>
+<tr class="separator:a158ba4f09ff4644786adf3b2560e7ecb inherit pub_types_classeve_1_1platform__event_1_1IPlatformEventSink"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_static_attribs_classeve_1_1platform__event_1_1IPlatformEventSink"><td colspan="2" onclick="javascript:toggleInherit('pub_static_attribs_classeve_1_1platform__event_1_1IPlatformEventSink')"><img src="closed.png" alt="-"/>&#160;Static Public Attributes inherited from <a class="el" href="classeve_1_1platform__event_1_1IPlatformEventSink.html">eve::platform_event::IPlatformEventSink</a></td></tr>
+<tr class="memitem:a828d327f636df9db1f82ccb9aafba08c inherit pub_static_attribs_classeve_1_1platform__event_1_1IPlatformEventSink" id="r_a828d327f636df9db1f82ccb9aafba08c"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1platform__event_1_1IPlatformEventSink.html#a828d327f636df9db1f82ccb9aafba08c">capabilityName</a> = &quot;eve.event.IPlatformEventSink&quot;</td></tr>
+<tr class="separator:a828d327f636df9db1f82ccb9aafba08c inherit pub_static_attribs_classeve_1_1platform__event_1_1IPlatformEventSink"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a06f2976b6c04619d34d7eeadeebc2f4e" name="a06f2976b6c04619d34d7eeadeebc2f4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06f2976b6c04619d34d7eeadeebc2f4e">&#9670;&#160;</a></span>Impl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::Impl </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1platform__event_1_1IPlatformEventSink.html#a158ba4f09ff4644786adf3b2560e7ecba697e12e2700829e6201ac15770fb13cc">eve::platform_event::IPlatformEventSink::kObserver</a>.</p>
+
+</div>
+</div>
+<a id="a8ae1ae166794b5e0b84422f7d70c0bc5" name="a8ae1ae166794b5e0b84422f7d70c0bc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ae1ae166794b5e0b84422f7d70c0bc5">&#9670;&#160;</a></span>~Impl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::~Impl </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a7755287fbb57a6a7faf221ea928d19a9">retire()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="add9307665ecb34df8a75cc203b654fe7" name="add9307665ecb34df8a75cc203b654fe7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add9307665ecb34df8a75cc203b654fe7">&#9670;&#160;</a></span>cancel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::cancel </td>
+          <td>(</td>
+          <td class="paramtype">SDL_Window &amp;&#160;</td>
+          <td class="paramname"><em>window</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a862d69c25ac7fcf2fc002429365f0b4d">shutdown()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a3e26b12d955bd572ef144dd41f1f77b5">update()</a>.</p>
+
+</div>
+</div>
+<a id="a0aeafab973f23c7d0d9f259c07bdc239" name="a0aeafab973f23c7d0d9f259c07bdc239"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0aeafab973f23c7d0d9f259c07bdc239">&#9670;&#160;</a></span>cancelTiledImport()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::cancelTiledImport </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a523d7446978b7c42de1e1ca96e0e4404">busy</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae097d988389d8bfbe183978afb28631d">controls</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac13ec0864591183508c816892b57e4d8">importResult()</a>.</p>
+
+</div>
+</div>
+<a id="a226470f9b05045974c9688e4b6e9a47b" name="a226470f9b05045974c9688e4b6e9a47b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a226470f9b05045974c9688e4b6e9a47b">&#9670;&#160;</a></span>checkClose()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::checkClose </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae097d988389d8bfbe183978afb28631d">controls</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#acafa0c4cd47753b102bf61cd7dddd28b">templateApp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a862d69c25ac7fcf2fc002429365f0b4d">shutdown()</a>.</p>
+
+</div>
+</div>
+<a id="a999c70eb0e669a0003b71052334a535e" name="a999c70eb0e669a0003b71052334a535e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a999c70eb0e669a0003b71052334a535e">&#9670;&#160;</a></span>commitTiledImport()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::commitTiledImport </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a>, <a class="el" href="Coupling3DStep_8cpp.html#abcdfbe97af1ae63e815a492500972673">applied</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a523d7446978b7c42de1e1ca96e0e4404">busy</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae097d988389d8bfbe183978afb28631d">controls</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac13ec0864591183508c816892b57e4d8">importResult()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a2e73941ea3bdef0133555697be0fb880">preview</a>.</p>
+
+</div>
+</div>
+<a id="ae95855ba91aea86b8f564399204730aa" name="ae95855ba91aea86b8f564399204730aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae95855ba91aea86b8f564399204730aa">&#9670;&#160;</a></span>defeatPreviewUnit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::defeatPreviewUnit </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>subject</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a523d7446978b7c42de1e1ca96e0e4404">busy</a>, <a class="el" href="classeve_1_1SubjectRef.html#a5fd377bc8433d080ceabad1bd5166fd6">eve::SubjectRef::fromPersistentId()</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a7fcee5707bbd522a569a36747b885fdd">eve::detail::Id128&lt; Tag &gt;::parse()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a2e73941ea3bdef0133555697be0fb880">preview</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5d5b96d225fe8214b1fd406f3dd440db">previewResult()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac10dcad972d9462c8114c20243e95d6c">stepPreview()</a>, and <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>.</p>
+
+</div>
+</div>
+<a id="ac13ec0864591183508c816892b57e4d8" name="ac13ec0864591183508c816892b57e4d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac13ec0864591183508c816892b57e4d8">&#9670;&#160;</a></span>importResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::importResult </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td>
+          <td class="paramname"><em>result</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae097d988389d8bfbe183978afb28631d">controls</a>, <a class="el" href="classeve_1_1Status.html#a7947ff2cb964ce98b6fb52987f11bd76">eve::Status::describe()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="classeve_1_1Result_3_01void_01_4.html#af856437b28bbe86ddc3f674ea09d3cc2">eve::Result&lt; void &gt;::status()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a0aeafab973f23c7d0d9f259c07bdc239">cancelTiledImport()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a999c70eb0e669a0003b71052334a535e">commitTiledImport()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#af1ff346fa496c68896bb136c1d2092bd">prepareTiledImport()</a>.</p>
+
+</div>
+</div>
+<a id="a04b2d014898a12b0189e103f628bfae5" name="a04b2d014898a12b0189e103f628bfae5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04b2d014898a12b0189e103f628bfae5">&#9670;&#160;</a></span>native()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; SDL_Window * &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::native </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1window_1_1Window.html">window::Window</a> *&#160;</td>
+          <td class="paramname"><em>window</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aa0c98d785c6eb09212ac9974a87408a2">windowId</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a1d1992d64e990e631a2f502ddb78fa05">open()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a862d69c25ac7fcf2fc002429365f0b4d">shutdown()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a3e26b12d955bd572ef144dd41f1f77b5">update()</a>.</p>
+
+</div>
+</div>
+<a id="a1d1992d64e990e631a2f502ddb78fa05" name="a1d1992d64e990e631a2f502ddb78fa05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d1992d64e990e631a2f502ddb78fa05">&#9670;&#160;</a></span>open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1window_1_1Window.html">window::Window</a> *&#160;</td>
+          <td class="paramname"><em>window</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1filesystem_1_1Filesystem.html">filesystem::Filesystem</a> *&#160;</td>
+          <td class="paramname"><em>files</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>bindingJson</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>contract</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>root</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>assetId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>uri</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>exportPath</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">EditorKind&#160;</td>
+          <td class="paramname"><em>kind</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#abe0d28bf69ba76ac2365592874ece8ae">automationWorld</a>, <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a523d7446978b7c42de1e1ca96e0e4404">busy</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#acf1901e92423584fd27e1f6529fa3d3c">content</a>, <a class="el" href="EnvironmentQuery_8cpp.html#abfd7512b7b220fc88152d2b2ca15d5cd">contract</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae097d988389d8bfbe183978afb28631d">controls</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="FloorTextures_8cpp.html#accc3e5dba688a899c37c57e53edddb7f">layout</a>, <a class="el" href="ClimbingServices_8cpp.html#a7a4b77771014f8d8727fe84f51158bca">live</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aded7aa828526795f41454b92b8272c39">mount</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a04b2d014898a12b0189e103f628bfae5">native()</a>, <a class="el" href="classeve_1_1ui_1_1UIAutomationWorld.html#aada6c5d029c32cc086bcb65200587b06">eve::ui::UIAutomationWorld::observe()</a>, <a class="el" href="classeve_1_1filesystem_1_1Filesystem.html#a7adf029c6401c1f607726a845732134a">eve::filesystem::Filesystem::observeAtomicWrites()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#a8fc3b9d78961363606da952fcddb540c">eve::spawn_editor::SpawnEditorApplication::open()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5d8409e3e43299be6e0e4e93cc848166">opened()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a9c0849ab75a409410636b96dc813ee27">previewBinding</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae4c3422d5eb53a5a7f8255bf3cbc6579">previewContract</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac6620e7f2d7c05416789c4444b6728dc">previewMount</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#acafa0c4cd47753b102bf61cd7dddd28b">templateApp</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#a0b26cd6c56b8561ce83a9eff61dee7c0">uri</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aa0c98d785c6eb09212ac9974a87408a2">windowId</a>.</p>
+
+</div>
+</div>
+<a id="a5d8409e3e43299be6e0e4e93cc848166" name="a5d8409e3e43299be6e0e4e93cc848166"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d8409e3e43299be6e0e4e93cc848166">&#9670;&#160;</a></span>opened()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::opened </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#acafa0c4cd47753b102bf61cd7dddd28b">templateApp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a1d1992d64e990e631a2f502ddb78fa05">open()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#af778482dfa3612edf61a1231b00cfbaa">publish()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a861b78c05fb374af9542bf6bb04cebab">render()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac242dfddee176ca6e1b54dd5596d85e7">shouldConsumePlatformEvent()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a862d69c25ac7fcf2fc002429365f0b4d">shutdown()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a3e26b12d955bd572ef144dd41f1f77b5">update()</a>.</p>
+
+</div>
+</div>
+<a id="af1ff346fa496c68896bb136c1d2092bd" name="af1ff346fa496c68896bb136c1d2092bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1ff346fa496c68896bb136c1d2092bd">&#9670;&#160;</a></span>prepareTiledImport()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::prepareTiledImport </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1filesystem_1_1Filesystem.html">filesystem::Filesystem</a> *&#160;</td>
+          <td class="paramname"><em>files</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>sourceGuid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>prototype</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a523d7446978b7c42de1e1ca96e0e4404">busy</a>, <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#acf1901e92423584fd27e1f6529fa3d3c">content</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae097d988389d8bfbe183978afb28631d">controls</a>, <a class="el" href="ECS_8cpp.html#a109fe3813d449335d4179e5d01425077">defaults</a>, <a class="el" href="ECS_8cpp.html#acf26f1505f276ea0dbf631c4bf19727a">fields</a>, <a class="el" href="classeve_1_1Value.html#afd64facea7492338bd76d36768d7c788">eve::Value::find()</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a2113398ef2bfe23c836b0452ffa9c6a4">form</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="classeve_1_1Value.html#ad40218aab1f03170b5739b0bc7b1bd3a">eve::Value::getIf()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac13ec0864591183508c816892b57e4d8">importResult()</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a7fcee5707bbd522a569a36747b885fdd">eve::detail::Id128&lt; Tag &gt;::parse()</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="classeve_1_1spawn__editor_1_1PreparedTiledSpawnImport.html#a292134fd4866595f65530e09d50a290e">eve::spawn_editor::PreparedTiledSpawnImport::prepare()</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a2e73941ea3bdef0133555697be0fb880">preview</a>, <a class="el" href="classeve_1_1filesystem_1_1Filesystem.html#a9f4e5fc70de82bb26ed421c78579285f">eve::filesystem::Filesystem::readFile()</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a5d5b96d225fe8214b1fd406f3dd440db" name="a5d5b96d225fe8214b1fd406f3dd440db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d5b96d225fe8214b1fd406f3dd440db">&#9670;&#160;</a></span>previewResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::previewResult </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td>
+          <td class="paramname"><em>result</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae097d988389d8bfbe183978afb28631d">controls</a>, <a class="el" href="classeve_1_1Status.html#a7947ff2cb964ce98b6fb52987f11bd76">eve::Status::describe()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="classeve_1_1Result_3_01void_01_4.html#af856437b28bbe86ddc3f674ea09d3cc2">eve::Result&lt; void &gt;::status()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae95855ba91aea86b8f564399204730aa">defeatPreviewUnit()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a73cd8d11ff39536bd374c7c3abfa0712">startPreview()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac10dcad972d9462c8114c20243e95d6c">stepPreview()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ab05e71d30ee8924e4a0a2ebe5cb33e6d">stopPreview()</a>.</p>
+
+</div>
+</div>
+<a id="a21a08322af91226f3205f3a62b85d455" name="a21a08322af91226f3205f3a62b85d455"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21a08322af91226f3205f3a62b85d455">&#9670;&#160;</a></span>previewScene()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1graphics_1_1PrimitiveCanvas2D.html">graphics::PrimitiveCanvas2D</a> &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::previewScene </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>height</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1ActorStyle.html#a4896f2e48e2e3d19ed9e3c10ef977323">eve::map_rpg_spawn::ActorStyle::blue</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1ActorStyle.html#a8e3b67ce30cc02c6f7183005970c1c32">eve::map_rpg_spawn::ActorStyle::green</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a2e73941ea3bdef0133555697be0fb880">preview</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1ActorStyle.html#aa33ddec007816b09e2fc7207eac22a47">eve::map_rpg_spawn::ActorStyle::red</a>, <a class="el" href="Agent_8cpp.html#ae975eceec8a4bdcc279a02759aada6b7">trace</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#aedb84a3304a1f92760028ff28a37cee3">viewport</a>, and <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a861b78c05fb374af9542bf6bb04cebab">render()</a>.</p>
+
+</div>
+</div>
+<a id="af778482dfa3612edf61a1231b00cfbaa" name="af778482dfa3612edf61a1231b00cfbaa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af778482dfa3612edf61a1231b00cfbaa">&#9670;&#160;</a></span>publish()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::publish </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>json</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>unit</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a523d7446978b7c42de1e1ca96e0e4404">busy</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#acf1901e92423584fd27e1f6529fa3d3c">content</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5d8409e3e43299be6e0e4e93cc848166">opened()</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, and <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>.</p>
+
+</div>
+</div>
+<a id="a861b78c05fb374af9542bf6bb04cebab" name="a861b78c05fb374af9542bf6bb04cebab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a861b78c05fb374af9542bf6bb04cebab">&#9670;&#160;</a></span>render()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::render </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> *&#160;</td>
+          <td class="paramname"><em>graphics</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Canvas.html">graphics::Canvas</a> *&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1ui_1_1UI.html">ui::UI</a> *&#160;</td>
+          <td class="paramname"><em>ui</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a6d4127f4ea3c07723102e9448b8449fb">eve::ui::UI::beginFrameAndRender()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a523d7446978b7c42de1e1ca96e0e4404">busy</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae097d988389d8bfbe183978afb28631d">controls</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a9e751d738de44e9cfbf4693e6a08cbda">diagnostics</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="SceneVisibilityProvider_8cpp.html#a7b4888a79ec6bf11e4dab85b0657ac78">graphics</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a12c60df5f0b1760e563cb41f3c94a58a">eve::ui::UI::initBackend()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a842b51198f51d4acea9e31f94a023796">eve::ui::UI::isBackendReady()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aded7aa828526795f41454b92b8272c39">mount</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5d8409e3e43299be6e0e4e93cc848166">opened()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a21a08322af91226f3205f3a62b85d455">previewScene()</a>, <a class="el" href="SpawnEditorHost_8cpp.html#aad434d84bf2eb1e26e14050d95b576e4">rect</a>, <a class="el" href="PrimitivePath_8cpp.html#a5b83fac640501a116489fd013eab82db">scene</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aaeaaf8645be43a45ed9e312d1df45381">world()</a>.</p>
+
+</div>
+</div>
+<a id="a7755287fbb57a6a7faf221ea928d19a9" name="a7755287fbb57a6a7faf221ea928d19a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7755287fbb57a6a7faf221ea928d19a9">&#9670;&#160;</a></span>retire()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::retire </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#abe0d28bf69ba76ac2365592874ece8ae">automationWorld</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae097d988389d8bfbe183978afb28631d">controls</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a6f017cdce7c38079e6875405424561bb">count</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aded7aa828526795f41454b92b8272c39">mount</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aec371155990dd8a17647b8cc859c1552">overflow</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a2e73941ea3bdef0133555697be0fb880">preview</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a9c0849ab75a409410636b96dc813ee27">previewBinding</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae4c3422d5eb53a5a7f8255bf3cbc6579">previewContract</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac6620e7f2d7c05416789c4444b6728dc">previewMount</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#acafa0c4cd47753b102bf61cd7dddd28b">templateApp</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aa0c98d785c6eb09212ac9974a87408a2">windowId</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a862d69c25ac7fcf2fc002429365f0b4d">shutdown()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a8ae1ae166794b5e0b84422f7d70c0bc5">~Impl()</a>.</p>
+
+</div>
+</div>
+<a id="ac242dfddee176ca6e1b54dd5596d85e7" name="ac242dfddee176ca6e1b54dd5596d85e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac242dfddee176ca6e1b54dd5596d85e7">&#9670;&#160;</a></span>shouldConsumePlatformEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::shouldConsumePlatformEvent </td>
+          <td>(</td>
+          <td class="paramtype">const void *&#160;</td>
+          <td class="paramname"><em>nativeEvent</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Inspect an event before translation. Return true to consume it, so no later sink sees it and no Message is queued. @ownership nativeEvent is borrowed from the platform pump; the sink never owns it. @lifetime nativeEvent is valid only for this synchronous call. </p>
+
+<p>Reimplemented from <a class="el" href="classeve_1_1platform__event_1_1IPlatformEventSink.html#a295e268c56423ea67b9e7686f6a607d2">eve::platform_event::IPlatformEventSink</a>.</p>
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae097d988389d8bfbe183978afb28631d">controls</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a6f017cdce7c38079e6875405424561bb">count</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5b95041e65e5403016ee994b4c748fc1">inbox</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5d8409e3e43299be6e0e4e93cc848166">opened()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aec371155990dd8a17647b8cc859c1552">overflow</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aa0c98d785c6eb09212ac9974a87408a2">windowId</a>.</p>
+
+</div>
+</div>
+<a id="a862d69c25ac7fcf2fc002429365f0b4d" name="a862d69c25ac7fcf2fc002429365f0b4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a862d69c25ac7fcf2fc002429365f0b4d">&#9670;&#160;</a></span>shutdown()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::shutdown </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1window_1_1Window.html">window::Window</a> *&#160;</td>
+          <td class="paramname"><em>window</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>policy</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a523d7446978b7c42de1e1ca96e0e4404">busy</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#add9307665ecb34df8a75cc203b654fe7">cancel()</a>, <a class="el" href="McpFrameCapture_8cpp.html#a9a82369b06b23b2d77b9b8a8c491647d">cancelled</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a226470f9b05045974c9688e4b6e9a47b">checkClose()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a04b2d014898a12b0189e103f628bfae5">native()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5d8409e3e43299be6e0e4e93cc848166">opened()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a2e73941ea3bdef0133555697be0fb880">preview</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a7755287fbb57a6a7faf221ea928d19a9">retire()</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aa0c98d785c6eb09212ac9974a87408a2">windowId</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a3e26b12d955bd572ef144dd41f1f77b5">update()</a>.</p>
+
+</div>
+</div>
+<a id="a73cd8d11ff39536bd374c7c3abfa0712" name="a73cd8d11ff39536bd374c7c3abfa0712"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73cd8d11ff39536bd374c7c3abfa0712">&#9670;&#160;</a></span>startPreview()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::startPreview </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1filesystem_1_1Filesystem.html">filesystem::Filesystem</a> *&#160;</td>
+          <td class="paramname"><em>files</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>ownerText</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>seed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>radius</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a523d7446978b7c42de1e1ca96e0e4404">busy</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#acf1901e92423584fd27e1f6529fa3d3c">content</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae097d988389d8bfbe183978afb28631d">controls</a>, <a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnPreview.html#afcb4cf62a7941906d4743a8ea0838d28">eve::map_rpg_spawn_editor::RPGSpawnPreview::create()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnDiagnosticsPanel.html#a8e1144f9d1b6607741299031597a98bf">eve::spawn_editor::SpawnDiagnosticsPanel::create()</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#ade18eb9009fc889d77a70c613765a147">panel</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a7fcee5707bbd522a569a36747b885fdd">eve::detail::Id128&lt; Tag &gt;::parse()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a2e73941ea3bdef0133555697be0fb880">preview</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a9c0849ab75a409410636b96dc813ee27">previewBinding</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae4c3422d5eb53a5a7f8255bf3cbc6579">previewContract</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5d5b96d225fe8214b1fd406f3dd440db">previewResult()</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ac10dcad972d9462c8114c20243e95d6c" name="ac10dcad972d9462c8114c20243e95d6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac10dcad972d9462c8114c20243e95d6c">&#9670;&#160;</a></span>stepPreview()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::stepPreview </td>
+          <td>(</td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>nanoseconds</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; std::string_view &gt;&#160;</td>
+          <td class="paramname"><em>event</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; std::string_view &gt;&#160;</td>
+          <td class="paramname"><em>players</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> &gt;&#160;</td>
+          <td class="paramname"><em>death</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a523d7446978b7c42de1e1ca96e0e4404">busy</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae097d988389d8bfbe183978afb28631d">controls</a>, <a class="el" href="namespaceeve_1_1spawn.html#a059d5a171a7c95b813d241bfa83b7d0f">eve::spawn::decodePlayerFrame()</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="classeve_1_1Duration.html#a3623bb018fddaebe73fe6646d1ea3ebe">eve::Duration::fromNanoseconds()</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="RPGMapRuntime_8cpp.html#ac51d260dc6c27001b47f2288c05ac91a">players</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a2e73941ea3bdef0133555697be0fb880">preview</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5d5b96d225fe8214b1fd406f3dd440db">previewResult()</a>, <a class="el" href="structeve_1_1spawn_1_1WorkLimits.html#a12d62262df256c70e2372a7fde6a1267">eve::spawn::WorkLimits::queuedCommands</a>, <a class="el" href="AnimClip_8cpp.html#a53f27a3f1c01ff9b1949c52d887c92a5">report</a>, <a class="el" href="OceanSprayBindings_8cpp.html#ad6dfd92ccf0feac258295f908b682fdf">sources</a>, <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="Agent_8cpp.html#ae975eceec8a4bdcc279a02759aada6b7">trace</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae95855ba91aea86b8f564399204730aa">defeatPreviewUnit()</a>.</p>
+
+</div>
+</div>
+<a id="ab05e71d30ee8924e4a0a2ebe5cb33e6d" name="ab05e71d30ee8924e4a0a2ebe5cb33e6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab05e71d30ee8924e4a0a2ebe5cb33e6d">&#9670;&#160;</a></span>stopPreview()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::stopPreview </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a523d7446978b7c42de1e1ca96e0e4404">busy</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae097d988389d8bfbe183978afb28631d">controls</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a2e73941ea3bdef0133555697be0fb880">preview</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5d5b96d225fe8214b1fd406f3dd440db">previewResult()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a3e26b12d955bd572ef144dd41f1f77b5" name="a3e26b12d955bd572ef144dd41f1f77b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e26b12d955bd572ef144dd41f1f77b5">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::update </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1window_1_1Window.html">window::Window</a> *&#160;</td>
+          <td class="paramname"><em>window</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1ui_1_1UI.html">ui::UI</a> *&#160;</td>
+          <td class="paramname"><em>ui</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="PlayHost_8cpp.html#a057699cf114942bd42087102f39351f4">action</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a523d7446978b7c42de1e1ca96e0e4404">busy</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#add9307665ecb34df8a75cc203b654fe7">cancel()</a>, <a class="el" href="McpFrameCapture_8cpp.html#a9a82369b06b23b2d77b9b8a8c491647d">cancelled</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a624c24d3973e790d23212b57f13e894b">closed</a>, <a class="el" href="classeve_1_1Status.html#a3609b7840f18ef1535611c4f6aff584c">eve::Status::code()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae097d988389d8bfbe183978afb28631d">controls</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a6f017cdce7c38079e6875405424561bb">count</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a99d77d9dc4b9f80f014f532c3800672a">decision</a>, <a class="el" href="classeve_1_1Status.html#a7947ff2cb964ce98b6fb52987f11bd76">eve::Status::describe()</a>, <a class="el" href="classeve_1_1Status.html#ac47382faedc698e315de8c27bd965f09">eve::Status::diagnostics()</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a9e751d738de44e9cfbf4693e6a08cbda">diagnostics</a>, <a class="el" href="GraphicsParticles_8cpp.html#aa59c255861ac897fc1fff8a46854930f">dropped</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Status.html#af690431c5a78ab4182c39ccffc24095a">eve::Status::failure()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5b95041e65e5403016ee994b4c748fc1">inbox</a>, <a class="el" href="classeve_1_1Status.html#a6f1b482acd42892c88922cfa3c9d10e3">eve::Status::isSuccess()</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aded7aa828526795f41454b92b8272c39">mount</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a04b2d014898a12b0189e103f628bfae5">native()</a>, <a class="el" href="classeve_1_1Value.html#aec1ab0607c4131a57cf5d0a706aa5d92">eve::Value::object()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5d8409e3e43299be6e0e4e93cc848166">opened()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aec371155990dd8a17647b8cc859c1552">overflow</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1Value.html#a6d3dd714c94ba8391f6cc0fec9b5ca6c">eve::Value::set()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a862d69c25ac7fcf2fc002429365f0b4d">shutdown()</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="classeve_1_1Result_3_01void_01_4.html#af856437b28bbe86ddc3f674ea09d3cc2">eve::Result&lt; void &gt;::status()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a0ad8becedc6e55209928ea015892222e">eve::ui::UI::wantCaptureKeyboard()</a>, and <a class="el" href="classeve_1_1ui_1_1UI.html#ad64d7b25ac72f3d448d965cbf26bdf33">eve::ui::UI::wantCaptureMouse()</a>.</p>
+
+</div>
+</div>
+<a id="aaeaaf8645be43a45ed9e312d1df45381" name="aaeaaf8645be43a45ed9e312d1df45381"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaeaaf8645be43a45ed9e312d1df45381">&#9670;&#160;</a></span>world()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; ecs::Table &gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::world </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a10536d29bc8b050587ee48a309f1f727">app</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#acafa0c4cd47753b102bf61cd7dddd28b">templateApp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a861b78c05fb374af9542bf6bb04cebab">render()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a10536d29bc8b050587ee48a309f1f727" name="a10536d29bc8b050587ee48a309f1f727"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10536d29bc8b050587ee48a309f1f727">&#9670;&#160;</a></span>app</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html">spawn_editor::SpawnEditorApplication</a>&gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::app</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#add9307665ecb34df8a75cc203b654fe7">cancel()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a0aeafab973f23c7d0d9f259c07bdc239">cancelTiledImport()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a226470f9b05045974c9688e4b6e9a47b">checkClose()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a999c70eb0e669a0003b71052334a535e">commitTiledImport()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae95855ba91aea86b8f564399204730aa">defeatPreviewUnit()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a1d1992d64e990e631a2f502ddb78fa05">open()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5d8409e3e43299be6e0e4e93cc848166">opened()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#af1ff346fa496c68896bb136c1d2092bd">prepareTiledImport()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a21a08322af91226f3205f3a62b85d455">previewScene()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a861b78c05fb374af9542bf6bb04cebab">render()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a7755287fbb57a6a7faf221ea928d19a9">retire()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a862d69c25ac7fcf2fc002429365f0b4d">shutdown()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a73cd8d11ff39536bd374c7c3abfa0712">startPreview()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac10dcad972d9462c8114c20243e95d6c">stepPreview()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ab05e71d30ee8924e4a0a2ebe5cb33e6d">stopPreview()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a3e26b12d955bd572ef144dd41f1f77b5">update()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aaeaaf8645be43a45ed9e312d1df45381">world()</a>.</p>
+
+</div>
+</div>
+<a id="abe0d28bf69ba76ac2365592874ece8ae" name="abe0d28bf69ba76ac2365592874ece8ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe0d28bf69ba76ac2365592874ece8ae">&#9670;&#160;</a></span>automationWorld</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="classeve_1_1ui_1_1UIAutomationWorld.html">ui::UIAutomationWorld</a>&gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::automationWorld</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a1d1992d64e990e631a2f502ddb78fa05">open()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a7755287fbb57a6a7faf221ea928d19a9">retire()</a>.</p>
+
+</div>
+</div>
+<a id="a523d7446978b7c42de1e1ca96e0e4404" name="a523d7446978b7c42de1e1ca96e0e4404"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a523d7446978b7c42de1e1ca96e0e4404">&#9670;&#160;</a></span>busy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::busy = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a0aeafab973f23c7d0d9f259c07bdc239">cancelTiledImport()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a999c70eb0e669a0003b71052334a535e">commitTiledImport()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae95855ba91aea86b8f564399204730aa">defeatPreviewUnit()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a1d1992d64e990e631a2f502ddb78fa05">open()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#af1ff346fa496c68896bb136c1d2092bd">prepareTiledImport()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#af778482dfa3612edf61a1231b00cfbaa">publish()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a861b78c05fb374af9542bf6bb04cebab">render()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a862d69c25ac7fcf2fc002429365f0b4d">shutdown()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a73cd8d11ff39536bd374c7c3abfa0712">startPreview()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac10dcad972d9462c8114c20243e95d6c">stepPreview()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ab05e71d30ee8924e4a0a2ebe5cb33e6d">stopPreview()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a3e26b12d955bd572ef144dd41f1f77b5">update()</a>.</p>
+
+</div>
+</div>
+<a id="acf1901e92423584fd27e1f6529fa3d3c" name="acf1901e92423584fd27e1f6529fa3d3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf1901e92423584fd27e1f6529fa3d3c">&#9670;&#160;</a></span>content</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;Content&gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::content = std::make_shared&lt;Content&gt;()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a1d1992d64e990e631a2f502ddb78fa05">open()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#af1ff346fa496c68896bb136c1d2092bd">prepareTiledImport()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#af778482dfa3612edf61a1231b00cfbaa">publish()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a73cd8d11ff39536bd374c7c3abfa0712">startPreview()</a>.</p>
+
+</div>
+</div>
+<a id="ae097d988389d8bfbe183978afb28631d" name="ae097d988389d8bfbe183978afb28631d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae097d988389d8bfbe183978afb28631d">&#9670;&#160;</a></span>controls</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;Controls&gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::controls</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a0aeafab973f23c7d0d9f259c07bdc239">cancelTiledImport()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a226470f9b05045974c9688e4b6e9a47b">checkClose()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a999c70eb0e669a0003b71052334a535e">commitTiledImport()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac13ec0864591183508c816892b57e4d8">importResult()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a1d1992d64e990e631a2f502ddb78fa05">open()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#af1ff346fa496c68896bb136c1d2092bd">prepareTiledImport()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5d5b96d225fe8214b1fd406f3dd440db">previewResult()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a861b78c05fb374af9542bf6bb04cebab">render()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a7755287fbb57a6a7faf221ea928d19a9">retire()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac242dfddee176ca6e1b54dd5596d85e7">shouldConsumePlatformEvent()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a73cd8d11ff39536bd374c7c3abfa0712">startPreview()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac10dcad972d9462c8114c20243e95d6c">stepPreview()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ab05e71d30ee8924e4a0a2ebe5cb33e6d">stopPreview()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a3e26b12d955bd572ef144dd41f1f77b5">update()</a>.</p>
+
+</div>
+</div>
+<a id="a6f017cdce7c38079e6875405424561bb" name="a6f017cdce7c38079e6875405424561bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f017cdce7c38079e6875405424561bb">&#9670;&#160;</a></span>count</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::count = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a7755287fbb57a6a7faf221ea928d19a9">retire()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac242dfddee176ca6e1b54dd5596d85e7">shouldConsumePlatformEvent()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a3e26b12d955bd572ef144dd41f1f77b5">update()</a>.</p>
+
+</div>
+</div>
+<a id="a5b95041e65e5403016ee994b4c748fc1" name="a5b95041e65e5403016ee994b4c748fc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b95041e65e5403016ee994b4c748fc1">&#9670;&#160;</a></span>inbox</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;SDL_Event, 1024&gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::inbox</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac242dfddee176ca6e1b54dd5596d85e7">shouldConsumePlatformEvent()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a3e26b12d955bd572ef144dd41f1f77b5">update()</a>.</p>
+
+</div>
+</div>
+<a id="aded7aa828526795f41454b92b8272c39" name="aded7aa828526795f41454b92b8272c39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aded7aa828526795f41454b92b8272c39">&#9670;&#160;</a></span>mount</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;CloseMount&gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::mount</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a1d1992d64e990e631a2f502ddb78fa05">open()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a861b78c05fb374af9542bf6bb04cebab">render()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a7755287fbb57a6a7faf221ea928d19a9">retire()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a3e26b12d955bd572ef144dd41f1f77b5">update()</a>.</p>
+
+</div>
+</div>
+<a id="aec371155990dd8a17647b8cc859c1552" name="aec371155990dd8a17647b8cc859c1552"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec371155990dd8a17647b8cc859c1552">&#9670;&#160;</a></span>overflow</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::overflow = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a7755287fbb57a6a7faf221ea928d19a9">retire()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac242dfddee176ca6e1b54dd5596d85e7">shouldConsumePlatformEvent()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a3e26b12d955bd572ef144dd41f1f77b5">update()</a>.</p>
+
+</div>
+</div>
+<a id="a2e73941ea3bdef0133555697be0fb880" name="a2e73941ea3bdef0133555697be0fb880"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e73941ea3bdef0133555697be0fb880">&#9670;&#160;</a></span>preview</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnPreview.html">RPGSpawnPreview</a>&gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::preview</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a999c70eb0e669a0003b71052334a535e">commitTiledImport()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae95855ba91aea86b8f564399204730aa">defeatPreviewUnit()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#af1ff346fa496c68896bb136c1d2092bd">prepareTiledImport()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a21a08322af91226f3205f3a62b85d455">previewScene()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a7755287fbb57a6a7faf221ea928d19a9">retire()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a862d69c25ac7fcf2fc002429365f0b4d">shutdown()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a73cd8d11ff39536bd374c7c3abfa0712">startPreview()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac10dcad972d9462c8114c20243e95d6c">stepPreview()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ab05e71d30ee8924e4a0a2ebe5cb33e6d">stopPreview()</a>.</p>
+
+</div>
+</div>
+<a id="a9c0849ab75a409410636b96dc813ee27" name="a9c0849ab75a409410636b96dc813ee27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c0849ab75a409410636b96dc813ee27">&#9670;&#160;</a></span>previewBinding</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::previewBinding</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a1d1992d64e990e631a2f502ddb78fa05">open()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a7755287fbb57a6a7faf221ea928d19a9">retire()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a73cd8d11ff39536bd374c7c3abfa0712">startPreview()</a>.</p>
+
+</div>
+</div>
+<a id="ae4c3422d5eb53a5a7f8255bf3cbc6579" name="ae4c3422d5eb53a5a7f8255bf3cbc6579"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4c3422d5eb53a5a7f8255bf3cbc6579">&#9670;&#160;</a></span>previewContract</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::previewContract</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a1d1992d64e990e631a2f502ddb78fa05">open()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a7755287fbb57a6a7faf221ea928d19a9">retire()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a73cd8d11ff39536bd374c7c3abfa0712">startPreview()</a>.</p>
+
+</div>
+</div>
+<a id="ac6620e7f2d7c05416789c4444b6728dc" name="ac6620e7f2d7c05416789c4444b6728dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6620e7f2d7c05416789c4444b6728dc">&#9670;&#160;</a></span>previewMount</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;CloseMount&gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::previewMount</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a1d1992d64e990e631a2f502ddb78fa05">open()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a7755287fbb57a6a7faf221ea928d19a9">retire()</a>.</p>
+
+</div>
+</div>
+<a id="acafa0c4cd47753b102bf61cd7dddd28b" name="acafa0c4cd47753b102bf61cd7dddd28b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acafa0c4cd47753b102bf61cd7dddd28b">&#9670;&#160;</a></span>templateApp</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;TemplateApp&gt; eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::templateApp</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a226470f9b05045974c9688e4b6e9a47b">checkClose()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a1d1992d64e990e631a2f502ddb78fa05">open()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5d8409e3e43299be6e0e4e93cc848166">opened()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a7755287fbb57a6a7faf221ea928d19a9">retire()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#aaeaaf8645be43a45ed9e312d1df45381">world()</a>.</p>
+
+</div>
+</div>
+<a id="aa0c98d785c6eb09212ac9974a87408a2" name="aa0c98d785c6eb09212ac9974a87408a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0c98d785c6eb09212ac9974a87408a2">&#9670;&#160;</a></span>windowId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint32_t eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::windowId = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a04b2d014898a12b0189e103f628bfae5">native()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a1d1992d64e990e631a2f502ddb78fa05">open()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a7755287fbb57a6a7faf221ea928d19a9">retire()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac242dfddee176ca6e1b54dd5596d85e7">shouldConsumePlatformEvent()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a862d69c25ac7fcf2fc002429365f0b4d">shutdown()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/map/rpg_spawn/editor/<a class="el" href="RPGSpawnEditor_8cpp.html">RPGSpawnEditor.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/engine/devtools/McpScriptTools.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_2052808828190f934b76e979ee65af8a.html">engine</a></li><li class="navelem"><a class="el" href="dir_3a7b6b76fa35de02dad03b6cb9ae0de0.html">devtools</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">McpScriptTools.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="McpScriptTools_8hpp.html">devtools/McpScriptTools.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="McpToolFamilies_8hpp.html">devtools/McpToolFamilies.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="EditorMcpAttach_8h.html">common/EditorMcpAttach.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ScriptError_8h.html">common/ScriptError.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ConsolePanel_8hpp.html">devtools/ConsolePanel.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="McpJson_8hpp.html">devtools/McpJson.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="McpSquirrelJson_8hpp.html">devtools/McpSquirrelJson.hpp</a>&quot;</code><br />
+<code>#include &lt;Poco/Dynamic/Var.h&gt;</code><br />
+<code>#include &lt;Poco/JSON/Array.h&gt;</code><br />
+<code>#include &lt;Poco/JSON/Object.h&gt;</code><br />
+<code>#include &lt;simplesquirrel/simplesquirrel.hpp&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cstddef&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;mutex&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1dev" id="r_namespaceeve_1_1dev"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dev.html">eve::dev</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a075e25c4b7ad6a5ff67780478aeb4c36" id="r_a075e25c4b7ad6a5ff67780478aeb4c36"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dev.html#a075e25c4b7ad6a5ff67780478aeb4c36">eve::dev::isValidScriptToolName</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a075e25c4b7ad6a5ff67780478aeb4c36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate an exported tool name.  <br /></td></tr>
+<tr class="separator:a075e25c4b7ad6a5ff67780478aeb4c36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad94312a28f8455d82229120df749d6dc" id="r_ad94312a28f8455d82229120df749d6dc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dev.html#ad94312a28f8455d82229120df749d6dc">eve::dev::isScriptTool</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:ad94312a28f8455d82229120df749d6dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <code>name</code> is exported by the project script registry.  <br /></td></tr>
+<tr class="separator:ad94312a28f8455d82229120df749d6dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a472c894b6e8c0984a984a06d457e788d" id="r_a472c894b6e8c0984a984a06d457e788d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dev.html#a472c894b6e8c0984a984a06d457e788d">eve::dev::scriptToolNames</a> ()</td></tr>
+<tr class="memdesc:a472c894b6e8c0984a984a06d457e788d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exported tool names in registration order.  <br /></td></tr>
+<tr class="separator:a472c894b6e8c0984a984a06d457e788d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a14afd88b48049a55ecb27507bd0cf681" id="r_a14afd88b48049a55ecb27507bd0cf681"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dev.html#a14afd88b48049a55ecb27507bd0cf681">eve::dev::scriptToolCount</a> ()</td></tr>
+<tr class="memdesc:a14afd88b48049a55ecb27507bd0cf681"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of exported tools (for <code>eve_status</code>).  <br /></td></tr>
+<tr class="separator:a14afd88b48049a55ecb27507bd0cf681"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa195ec7dc81cbe3d1ddcd73d00e600fc" id="r_aa195ec7dc81cbe3d1ddcd73d00e600fc"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dev.html#aa195ec7dc81cbe3d1ddcd73d00e600fc">eve::dev::scriptToolSchemas</a> ()</td></tr>
+<tr class="memdesc:aa195ec7dc81cbe3d1ddcd73d00e600fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comma-free MCP tool schema fragments for every exported tool.  <br /></td></tr>
+<tr class="separator:aa195ec7dc81cbe3d1ddcd73d00e600fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a56ebcbfe5bb98310797c1b91ef5fff" id="r_a3a56ebcbfe5bb98310797c1b91ef5fff"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dev.html#a3a56ebcbfe5bb98310797c1b91ef5fff">eve::dev::callScriptTool</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, Poco::JSON::Object::Ptr args)</td></tr>
+<tr class="memdesc:a3a56ebcbfe5bb98310797c1b91ef5fff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Invoke one exported tool.  <br /></td></tr>
+<tr class="separator:a3a56ebcbfe5bb98310797c1b91ef5fff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a45801290c1b542ef6304f01aba412f74" id="r_a45801290c1b542ef6304f01aba412f74"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dev.html#a45801290c1b542ef6304f01aba412f74">eve::dev::clearScriptTools</a> (<a class="el" href="ConsolePanel_8hpp.html#a9118df9c000fff034a7b410b6de3443c">HSQUIRRELVM</a> <a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>)</td></tr>
+<tr class="memdesc:a45801290c1b542ef6304f01aba412f74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop registry entries owned by <code>owner</code>.  <br /></td></tr>
+<tr class="separator:a45801290c1b542ef6304f01aba412f74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb9489bead91f8b8f087ff7541a78a30" id="r_abb9489bead91f8b8f087ff7541a78a30"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dev.html#abb9489bead91f8b8f087ff7541a78a30">eve::dev::exposeMcpScriptApi</a> (ssq::VM &amp;<a class="el" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>)</td></tr>
+<tr class="memdesc:abb9489bead91f8b8f087ff7541a78a30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expose <code>eve.mcp.tool/remove/tools/clear/attachEditor/detachEditor</code> on a VM.  <br /></td></tr>
+<tr class="separator:abb9489bead91f8b8f087ff7541a78a30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="a2e1454f6988673f814408646edaeb320" name="a2e1454f6988673f814408646edaeb320"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e1454f6988673f814408646edaeb320">&#9670;&#160;</a></span>description</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string description</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7a3867dc9cbde6b5fbe3e46574df9627" name="a7a3867dc9cbde6b5fbe3e46574df9627"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a3867dc9cbde6b5fbe3e46574df9627">&#9670;&#160;</a></span>handler</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">HSQOBJECT handler {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1action_1_1ActionNotifyRegistry.html#aacdf668601ea4566edca27ff01d6bb3e">eve::action::ActionNotifyRegistry::advanceHandlers()</a>, <a class="el" href="namespaceeve_1_1dev.html#a3a56ebcbfe5bb98310797c1b91ef5fff">eve::dev::callScriptTool()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#ad53b8d4f5b098b4b38fc9042471a51bc">eve::ui::UI::componentClearHandlers()</a>, <a class="el" href="classeve_1_1action_1_1ActionNotifyRegistry.html#ab4c2df9db927f8db225aae35980baf8a">eve::action::ActionNotifyRegistry::dispatch()</a>, <a class="el" href="classeve_1_1dnut_1_1StepKindRegistry.html#a0cc79c09bafeccfc90ece9093c2e9c06">eve::dnut::StepKindRegistry::dispatch()</a>, <a class="el" href="classeve_1_1ui_1_1UISystem.html#a8b72d22309f6e7dc3c6bd4997d113bd1">eve::ui::UISystem::dispatchEvents()</a>, <a class="el" href="classeve_1_1action_1_1ActionNotifyRegistry.html#a11ae3762c13e5c3d7f249d596905e523">eve::action::ActionNotifyRegistry::dispatchSample()</a>, <a class="el" href="classeve_1_1action_1_1ActionNotifyRegistry.html#a897dd1dde5eb656e729a8698bfcde01f">eve::action::ActionNotifyRegistry::dispatchUpdate()</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html#a15f3fe2f9ac791be8f2f1e026d2ee06e">eve::image::ImageData::encode()</a>, <a class="el" href="classeve_1_1image_1_1Image.html#a8dc777886fdc08a22cb5bfb50f60701a">eve::image::Image::isCompressed()</a>, <a class="el" href="structeve_1_1cmd_1_1Register.html#a4f879a3450ff68bb1bda078385f8b163">eve::cmd::Register::Register()</a>, <a class="el" href="classeve_1_1cmd_1_1Cmdline.html#abc070b6a407654c21d8b2309405a4279">eve::cmd::Cmdline::registerCmd()</a>, <a class="el" href="classeve_1_1editor_1_1EditorCommandService.html#a8b8203927475094f43837372c31970df">eve::editor::EditorCommandService::registerCommand()</a>, <a class="el" href="classeve_1_1editor_1_1EditorExtensionRegistry.html#a7dfbe95111f2ad61e3ea31c08557a814">eve::editor::EditorExtensionRegistry::registerCommand()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#aa64e8a8ca7f0afbb4926c51b1618afac">eve::dnut::SequenceRuntime::registerCommand()</a>, <a class="el" href="classeve_1_1action_1_1ActionNotifyRegistry.html#a00fb2f3e0ba2a517f90932c959dbd8fc">eve::action::ActionNotifyRegistry::registerHandler()</a>, <a class="el" href="classeve_1_1dnut_1_1StepKindRegistry.html#a2881a05f735d31fa19cc480031a7b5db">eve::dnut::StepKindRegistry::registerHandler()</a>, <a class="el" href="classeve_1_1Runtime.html#a29881d56b5b9894efadf8e1cb8faeb8e">eve::Runtime::setErrorHandler()</a>, <a class="el" href="classeve_1_1Runtime.html#af9376dd4a0af2a23a3cb9911fd09b31a">eve::Runtime::setLifecycleHandler()</a>, and <a class="el" href="classeve_1_1ui_1_1ScenePanel.html#af1864184ff73888da64eaff7c82dd4d8">eve::ui::ScenePanel::setPickHandler()</a>.</p>
+
+</div>
+</div>
+<a id="a528abd4ef14f808925a751c56940a96a" name="a528abd4ef14f808925a751c56940a96a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a528abd4ef14f808925a751c56940a96a">&#9670;&#160;</a></span>inputSchemaJson</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string inputSchemaJson</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9b45b3e13bd9167aab02e17e08916231" name="a9b45b3e13bd9167aab02e17e08916231"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b45b3e13bd9167aab02e17e08916231">&#9670;&#160;</a></span>name</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string name</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a02347a3d911f31a15d03c50c85070bfe" name="a02347a3d911f31a15d03c50c85070bfe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02347a3d911f31a15d03c50c85070bfe">&#9670;&#160;</a></span>vm</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="ConsolePanel_8hpp.html#a9118df9c000fff034a7b410b6de3443c">HSQUIRRELVM</a> vm = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

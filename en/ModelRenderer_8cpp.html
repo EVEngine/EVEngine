@@ -1,0 +1,405 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/model3d/ModelRenderer.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_b99705db17efdedd7514aeec310cf9fc.html">model3d</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">ModelRenderer.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="ModelRenderer_8h.html">model3d/ModelRenderer.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Mesh_8h.html">graphics/Mesh.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ModelData_8h.html">model3d/ModelData.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="FileData_8h.html">filesystem/FileData.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Filesystem_8h.html">filesystem/Filesystem.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="IResourceFactory_8h.html">graphics/IResourceFactory.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Material_8h.html">graphics/Material.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="RenderSystem3D_8h.html">graphics/RenderSystem3D.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Texture_8h.html">graphics/Texture.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Image_8h.html">image/Image.h</a>&quot;</code><br />
+<code>#include &lt;assimp/GltfMaterial.h&gt;</code><br />
+<code>#include &lt;assimp/material.h&gt;</code><br />
+<code>#include &lt;assimp/matrix4x4.h&gt;</code><br />
+<code>#include &lt;assimp/mesh.h&gt;</code><br />
+<code>#include &lt;assimp/scene.h&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstdio&gt;</code><br />
+<code>#include &lt;glm/mat4x4.hpp&gt;</code><br />
+<code>#include &quot;<a class="el" href="Exception_8h.html">common/Exception.h</a>&quot;</code><br />
+<code>#include &lt;filesystem&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;unordered_map&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1model3d" id="r_namespaceeve_1_1model3d"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1model3d.html">eve::model3d</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ae430b7b65b7d4b946b86c5399f9f6445" id="r_ae430b7b65b7d4b946b86c5399f9f6445"><td class="memItemLeft" align="right" valign="top">Renderable3D *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1model3d.html#ae430b7b65b7d4b946b86c5399f9f6445">eve::model3d::buildRenderable</a> (IResourceFactory &amp;gfx, <a class="el" href="classeve_1_1model3d_1_1ModelData.html">ModelData</a> *<a class="el" href="RenderSystem3D_8cpp.html#ade56622421c713a8290c025626759118">model</a>, int meshIndex, const <a class="el" href="structeve_1_1model3d_1_1ModelRenderOptions.html">ModelRenderOptions</a> &amp;<a class="el" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>)</td></tr>
+<tr class="separator:ae430b7b65b7d4b946b86c5399f9f6445"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af450611dfc21bbf86a73c3e90e43cd3c" id="r_af450611dfc21bbf86a73c3e90e43cd3c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; Renderable3D * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1model3d.html#af450611dfc21bbf86a73c3e90e43cd3c">eve::model3d::buildRenderables</a> (IResourceFactory &amp;gfx, <a class="el" href="classeve_1_1model3d_1_1ModelData.html">ModelData</a> *<a class="el" href="RenderSystem3D_8cpp.html#ade56622421c713a8290c025626759118">model</a>, const <a class="el" href="structeve_1_1model3d_1_1ModelRenderOptions.html">ModelRenderOptions</a> &amp;<a class="el" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>)</td></tr>
+<tr class="separator:af450611dfc21bbf86a73c3e90e43cd3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d996c9d72dcd7da6fdc560da08c1097" id="r_a2d996c9d72dcd7da6fdc560da08c1097"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1model3d.html#a2d996c9d72dcd7da6fdc560da08c1097">eve::model3d::prepareFoliageDeformation</a> (<a class="el" href="classeve_1_1model3d_1_1ModelData.html">ModelData</a> &amp;<a class="el" href="RenderSystem3D_8cpp.html#ade56622421c713a8290c025626759118">model</a>, int meshIndex, Renderable3D &amp;renderable)</td></tr>
+<tr class="separator:a2d996c9d72dcd7da6fdc560da08c1097"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="ab7584fa1f0ea319cb0ecfaf835116c72" name="ab7584fa1f0ea319cb0ecfaf835116c72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7584fa1f0ea319cb0ecfaf835116c72">&#9670;&#160;</a></span>albedo</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Texture* albedo = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9f66ca965efc25d7ea1a3bd788aa0420" name="a9f66ca965efc25d7ea1a3bd788aa0420"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f66ca965efc25d7ea1a3bd788aa0420">&#9670;&#160;</a></span>alphaCutoff</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float alphaCutoff = 0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a79d1cd048bbac4759f9eb6469439224c">eve::graphics::vulkan::Graphics::setMesh3DSurface()</a>, and <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#af0195d729589bc874c7c7083bb20d3d5">eve::graphics::webgpu::Graphics::setMesh3DSurface()</a>.</p>
+
+</div>
+</div>
+<a id="a8bfb1dc5ca307eeecd0835abd4acdb29" name="a8bfb1dc5ca307eeecd0835abd4acdb29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8bfb1dc5ca307eeecd0835abd4acdb29">&#9670;&#160;</a></span>alphaMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string alphaMode = &quot;OPAQUE&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a792e1d28c18ee6a846936726a800c988" name="a792e1d28c18ee6a846936726a800c988"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a792e1d28c18ee6a846936726a800c988">&#9670;&#160;</a></span>doubleSided</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool doubleSided = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#ac68ad2c935321dfe78cd300b07f7f5c0">eve::graphics::vulkan::Graphics::configureMeshShaderSurface()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a83d7529310719689b1e8441b011160c2">eve::graphics::webgpu::Graphics::configureMeshShaderSurface()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a9bed673ec3cc567e8e3ef2604c44bbb2">eve::graphics::vulkan::Graphics::drawMeshShadow()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#aa37dcc5d9d08a0e25e4444a5962fe740">eve::graphics::webgpu::Graphics::drawMeshShadow()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a204faf6064c6d389840fc095326421f4">eve::graphics::vulkan::Graphics::drawMeshShadowAlpha()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#ab298a660a1aa4e55d0903924f63a62e0">eve::graphics::webgpu::Graphics::drawMeshShadowAlpha()</a>, <a class="el" href="classeve_1_1asset__graphics_1_1EvpackStaticPrefab.html#af01719aa8058a18d5502ada66b3cc553">eve::asset_graphics::EvpackStaticPrefab::drawShadow()</a>, <a class="el" href="namespaceeve_1_1graphics.html#aa1508a4d7b736b2c4b31103a1f88bf61">eve::graphics::exposeShaderScriptBindings()</a>, <a class="el" href="namespaceeve_1_1graphics_1_1webgpu_1_1detail.html#af774e8bb4dd6e08141ef20e5b56d488a">eve::graphics::webgpu::detail::meshPipelineIndex()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a79d1cd048bbac4759f9eb6469439224c">eve::graphics::vulkan::Graphics::setMesh3DSurface()</a>, and <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#af0195d729589bc874c7c7083bb20d3d5">eve::graphics::webgpu::Graphics::setMesh3DSurface()</a>.</p>
+
+</div>
+</div>
+<a id="afb7ee71f57bbd9d7e20d1f913d518277" name="afb7ee71f57bbd9d7e20d1f913d518277"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb7ee71f57bbd9d7e20d1f913d518277">&#9670;&#160;</a></span>extendedPbr</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool extendedPbr = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aed2932ee423fce48bc275150f9d19945" name="aed2932ee423fce48bc275150f9d19945"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed2932ee423fce48bc275150f9d19945">&#9670;&#160;</a></span>height</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Texture* height = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abf199fccc6834e86bd7ca4693eba27bb" name="abf199fccc6834e86bd7ca4693eba27bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf199fccc6834e86bd7ca4693eba27bb">&#9670;&#160;</a></span>metallic</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float metallic = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1asset__procgen.html#a20491fe2ae75a7d6a8f8e58e3403be4a">eve::asset_procgen::bindTerrainMaterialGroup()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a35d18fac971caf181fa02949a9de7665">eve::graphics::vulkan::Graphics::drawMeshGBuffer()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#ad5a77cea7cb9dbeba3ded3ed013bdef4">eve::graphics::webgpu::Graphics::drawMeshGBuffer()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#af09d7455d630760b36356b54f3ecc23b">eve::graphics::vulkan::Graphics::drawMeshGBufferAlpha()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#ac912e492f7799beafd0be3e170cd39ca">eve::graphics::webgpu::Graphics::drawMeshGBufferAlpha()</a>, <a class="el" href="classeve_1_1model3d_1_1ModelData.html#a1a23bb559285f710210295ec136b8794">eve::model3d::ModelData::getMaterialMetallicFactor()</a>, <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a83e71e3c3ae960c852f89ff26d81192c">eve::procgen::PbrTextureSet::getMetallic()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackTerrainMaterialLoader.html#a824070e1aa19815e14eca482f406948c">eve::asset_procgen::EvpackTerrainMaterialLoader::load()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a3b19d02738de3e6f8fcf3225e941c0b7">eve::asset_import::prepareUnityMaterial()</a>, <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aa013d51c66825c9ded728bdb912a1fab">eve::graphics::RenderSystem3D::render()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#af6df3334412a55fb2fe62184a985e6f4">eve::graphics::vulkan::Graphics::setMesh3DMaterial()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a56dd5ef89ae6058f0fd2e7c710530d83">eve::graphics::webgpu::Graphics::setMesh3DMaterial()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#a3ee7db87d9ccb8be4beb6d8bd29429c2">eve::graphics::Material::setMetallic()</a>, and <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a635d0d71859a921f3437761fd3ebeed8">eve::graphics::Renderable3D::setMetallic()</a>.</p>
+
+</div>
+</div>
+<a id="a7fc298ed6f70a0822720769c13216978" name="a7fc298ed6f70a0822720769c13216978"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7fc298ed6f70a0822720769c13216978">&#9670;&#160;</a></span>normal</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Texture* normal = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1prototype__detail.html#a8cdfe0c197833e34012c0bb203ada943">eve::procgen::prototype_detail::addCylinder()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1cave__detail.html#a0d4d65e626217bdd4b786f09f363a3be">eve::procgen::cave_detail::addFacetedTriangle()</a>, <a class="el" href="classeve_1_1physics_1_1Rope3D.html#ac50f179d9fe1694b6b70e22879b07aaa">eve::physics::Rope3D::addPlaneCollider()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a3e19c1a5d0a6742eaa5b688854a1073d">eve::climbing::ClimbingRuntime::advance()</a>, <a class="el" href="classeve_1_1combat_1_1MeleeHitRuntime.html#ac71fc5bc6ad8007eec5a9c078a4e4109">eve::combat::MeleeHitRuntime::advance()</a>, <a class="el" href="classeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend.html#a3e25c3dfdd916b11f1a1cffe136bda5e">eve::scene_editor::ScenePhysicsPlacementBackend::alignHandleToSurface()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#adaed4c7c489cf028b08014e2f20e4112">eve::procgen::road::detail::appendOrientedQuad()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a7af264ba0f48fda7b616e0e7ecfaf979">eve::procgen::road::detail::appendOrientedTri()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a6657327799dd5120f7c6fe0b027176b4">eve::procgen::road::detail::appendStripQuad()</a>, <a class="el" href="namespaceeve_1_1asset__import_1_1structured__detail.html#a3d5b2a759ec06bb3d66e262127beb3e6">eve::asset_import::structured_detail::appendTriangle()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab2010be900fbb69330040a16c02163c7">eve::procgen::applyTerrainObjectsMultiTile()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a7e7169dac6b0131dd0c4d231c4506868">eve::procgen::road::bakeBridge()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a0804e6df43f7d7855c9fc5fcf76f814e">eve::climbing::bakeClimbingAnchorGraph()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a10dd22df1c1cdbad342eca6f728608b2">eve::procgen::road::detail::bakeFacilityPrefab()</a>, <a class="el" href="classeve_1_1graphics_1_1GrassField.html#a139fc0872da33aad3930f1f9fd4e0a66">eve::graphics::GrassField::bakeFoliagePoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae23b77edf3e94a82952510e2dcc0f5bd">eve::procgen::bakeGtsDetailSurface()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a66838f3e56aca534908ff6c2c648e6ba">eve::procgen::bakeGtsGeologicalSurface()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ac0db7a1b123034a3885014f4e3415afb">eve::procgen::bakeGtsWeatherPbr()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa72d57e4e5439e3abe4f8774a69e8bc7">eve::procgen::bakeTerrainGrassFoliage()</a>, <a class="el" href="classeve_1_1fluids_1_1OceanHullMaskBuilder.html#a5f62614cb334da6b59403e09b6c76361">eve::fluids::OceanHullMaskBuilder::build()</a>, <a class="el" href="classeve_1_1fluids_1_1OceanMeshFrameBuilder.html#a55e717004f67fe3f2eed330aa52298da">eve::fluids::OceanMeshFrameBuilder::build()</a>, <a class="el" href="classeve_1_1decal__editing_1_1DecalGizmoPreviewService.html#aa98ddf0764b0ef611d960e0eec0f2b10">eve::decal_editing::DecalGizmoPreviewService::build()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainMeshBuilder.html#a0992ecb955b7a593e95b853b5754a535">eve::procgen::TerrainMeshBuilder::build()</a>, <a class="el" href="classeve_1_1procgen_1_1ArrowGenerator.html#a31f16c43b8a15760f8adb88aca14aac2">eve::procgen::ArrowGenerator::buildMeshResult()</a>, <a class="el" href="classeve_1_1graphics_1_1VirtualTextureBlend.html#ad0628774000ec8ade947adeb99e5c4aa">eve::graphics::VirtualTextureBlend::buildResidentSet()</a>, <a class="el" href="classeve_1_1buildingfx_1_1BuildingFx.html#a5441d7de7c0908dd08b8f0d5d374631e">eve::buildingfx::BuildingFx::buildSurfaceCurveMesh()</a>, <a class="el" href="namespaceeve_1_1asset__procgen.html#ac1384e3ecbd9f20e07d44d25df40a6b0">eve::asset_procgen::buildTerrainMaterialAtlases()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a29c7b6ac65fba9924b63a4364978a3f0">eve::graphics::vulkan::Graphics::captureVisibilityPixels()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ad7aaff73315e34bfe566c94534987b78">eve::physics::jolt::WorldBackend::closestPoint()</a>, <a class="el" href="classeve_1_1physics_1_1box3d_1_1WorldBackend.html#a9d750983c10627a40a87b9744727ae34">eve::physics::box3d::WorldBackend::collectEvents()</a>, <a class="el" href="classeve_1_1asset__graphics_1_1VegetationAsset.html#aa27c7fdec0e75f92d7158db9c4871014">eve::asset_graphics::VegetationAsset::createGpuFieldMesh()</a>, <a class="el" href="classeve_1_1physics_1_1SoftBody3DRenderer.html#a40da0c1e91ed04ae2de141d11db37a81">eve::physics::SoftBody3DRenderer::draw()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#ab0544949ae904031bdb690352f0d075c">eve::graphics::PrimitiveSceneCanvas3D::drawArc()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#afc10ead6537b53d9ff34220962369069">eve::graphics::vulkan::Graphics::drawDecal()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a0487cc12a54ed53f62c14d000ad022df">eve::graphics::webgpu::Graphics::drawDecal()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#ac5442a53cfd60befbe7e85bfe9101831">eve::graphics::PrimitiveSceneCanvas3D::drawDisk()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a35d18fac971caf181fa02949a9de7665">eve::graphics::vulkan::Graphics::drawMeshGBuffer()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#af09d7455d630760b36356b54f3ecc23b">eve::graphics::vulkan::Graphics::drawMeshGBufferAlpha()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a20c514094a809d16b93fefca510b8908">eve::graphics::vulkan::Graphics::drawTexturedRectLitUV()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a2cc5391405052f6778900162bd35ce3a">eve::graphics::webgpu::Graphics::drawTexturedRectLitUV()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a929b7f274ac6e4ce0ba6c0090c47e026">eve::graphics::vulkan::Graphics::drawTexturedRectLitUVRotated()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a0bbbd8ddc926e482dfba97a3279dfd17">eve::graphics::webgpu::Graphics::drawTexturedRectLitUVRotated()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#ae099d3e577c0f2d7a9227dc582d1fb09">eve::stylize::pixelfx::rig::Rasterizer::State::ellipsoid()</a>, <a class="el" href="namespaceeve_1_1asset__graphics.html#a2fbd7a524fc4b4ba8586de5365162487">eve::asset_graphics::evaluateVegetationSceneElementPixel()</a>, <a class="el" href="namespaceeve_1_1procgen.html#add2f3396b7222f74f65994b04c76c4a7">eve::procgen::exportTerrainObjectPoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a45ae80ec3f8ddf5e19c6a36802076450">eve::procgen::exposeTerrainGrassAdapter()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ae832b2a400139d48edcab45cd7be4a0b">eve::graphics::vulkan::Graphics::InspectionService::freeze()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1GuideCaptureService.html#aeb04c02d0499f0bdb9406023c9e6fc56">eve::graphics::vulkan::Graphics::GuideCaptureService::freeze()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3bd0fbd84da754dd6c8b77de9c3bf48f">eve::procgen::generateBushMesh()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a66d2039121c6fa10a4956dafa4c9dd4b">eve::procgen::Procgen::generateNormalImageHandle()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a75d26eb5719d118e963c5d5d644334d1">eve::procgen::urban::generateUrbanMesh()</a>, <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a82c4edf591f13fda833d3f5bec87ee42">eve::procgen::PbrTextureSet::getNormal()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackTerrainMaterialLoader.html#a824070e1aa19815e14eca482f406948c">eve::asset_procgen::EvpackTerrainMaterialLoader::load()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#aa1e3fd43c8672e1d1e8fa7df89d74f4b">eve::procgen::road::detail::loftProfileClean()</a>, <a class="el" href="classeve_1_1card_1_1CardPlaneMapper.html#a807951f9945e732c227a337433985e20">eve::card::CardPlaneMapper::mapRay()</a>, <a class="el" href="classeve_1_1physics_1_1DistanceField3D.html#a1ed8d6250b16de3e252f2959aaa75231">eve::physics::DistanceField3D::moveCapsule()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a412987d93918d5ebf6f24a0ca2e35057">eve::physics::jolt::WorldBackend::moveCapsuleOwned()</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a49df93f4dc8cd8ba6d07e77998da792b">eve::physics::jolt::Listener::OnContactSolved()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1ShapeBackend.html#ad38b65e57e60826c03cc2982b12ce7c7">eve::physics::jolt::ShapeBackend::oneWayPlane()</a>, <a class="el" href="classeve_1_1physics_1_1World.html#aa1991947d4d77c329673bd8250b91f06">eve::physics::World::pointProbe()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ab39c614ed0f5475a9210e06aa8e458ba">eve::physics::jolt::WorldBackend::pointProbeFiltered()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a4eb2b6c60067f5a8a005ddd830ab5bda">eve::procgen::potteryTextureDefinitions()</a>, <a class="el" href="namespaceeve_1_1stylize.html#a103e08984d793e67bef4e72cf3b89433">eve::stylize::prepareTrailUpload()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#ae46f06c76302928f599aeea5f7357f6a">eve::asset_import::prepareUnrealM4Import()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#aa3598ccdc4c05d75a7ff6d62fa00142a">eve::climbing::ClimbingRuntime::probeInto()</a>, <a class="el" href="classeve_1_1decal__editing_1_1DecalRuntimeBinding.html#a30227be78736959ea255d2cad8ec98b7">eve::decal_editing::DecalRuntimeBinding::publish()</a>, <a class="el" href="classeve_1_1fluids_1_1OceanRenderer.html#af913d71f4dde0444d0b8c76c4265c6dd">eve::fluids::OceanRenderer::publish()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a7aabd2b8366a163554357956d6449e9b">eve::fluids::VolumeFluid::queryBatch()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a3d0d8fe77f80347ccf25a0e2463ffd10">eve::fluids::VolumeFluid::queryBox()</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a855e75ffa9cd0b1750ce978e34931bfa">eve::physics::jolt::queryHit()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#aadef2a517026200da3066587b224e8af">eve::fluids::VolumeFluid::querySphere()</a>, <a class="el" href="classeve_1_1physics_1_1World.html#ad0150b0cafa2585778083a27c8f3d58d">eve::physics::World::rayCast()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#afa51580269741040282227e9000af4af">eve::fluids::VolumeFluid::raycast()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a98571c0e1c3309c13950eb16e6606c5d">eve::physics::jolt::WorldBackend::rayCastOwned()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#aae5affc26d4d9e7fb2d258248e23a750">eve::climbing::ClimbingAnchorGraphInstance::resolveNodeKinematics()</a>, <a class="el" href="namespaceeve_1_1graphics.html#ab6f803157222ea480d9a587de35a5e6f">eve::graphics::resolvePrimitiveStrokes3D()</a>, <a class="el" href="classeve_1_1building_1_1StaticMeshSurface.html#a588ea0ec71bbf5cc21c37fa7eb6dcc7e">eve::building::StaticMeshSurface::sample()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#ae069909d369e06956340abc2431a7703">eve::graphics::vulkan::Graphics::setMesh3DNormalTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a27a971aaca499a6d72d7c0a5a1d9352f">eve::graphics::webgpu::Graphics::setMesh3DNormalTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1GBuffer.html#ac45b091a6d639723621f1ff1c7b39a99">eve::graphics::GBuffer::setTargets()</a>, <a class="el" href="classeve_1_1decal_1_1Decal.html#a742960708e3a35bd65826e9a3a5bd999">eve::decal::Decal::setTextures()</a>, <a class="el" href="classeve_1_1decal_1_1DecalManager.html#a0a10e5f1b034e19afc121d321da22e32">eve::decal::DecalManager::setTextures()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a85fecca1f3b3008feb3cf7521f1cc944">eve::procgen::road::detail::sideTerrainNormal()</a>, <a class="el" href="namespaceeve_1_1model3d_1_1detail.html#a2bc2a5bdfe35ec66cd6eddc2f6094e81">eve::model3d::detail::smoothNormals()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#ae17cfb1dfa39bbcb0d5a894410e0ed67">eve::physics::jolt::WorldBackend::sphereCast()</a>, <a class="el" href="classeve_1_1gpuagents_1_1PetalSolver.html#aea268b3e49da1eb56ae39ee11b3edc72">eve::gpuagents::PetalSolver::step()</a>, <a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#a9b62292aec3a23077ae99d07eb1d7c32">eve::vehicle::tire_detail::submit3D()</a>, <a class="el" href="classeve_1_1graphics_1_1VirtualTextureStreaming.html#acbca741c86655b4a6e6010fd015ccb4d">eve::graphics::VirtualTextureStreaming::syncToMaterial()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluidShadowCaster.html#a2404344937a756833e31bfc86d849b99">eve::fluids::VolumeFluidShadowCaster::update()</a>, <a class="el" href="classeve_1_1decal__editing_1_1DecalDocumentTarget.html#af802287097037bc50c0135b49639c69e">eve::decal_editing::DecalDocumentTarget::validate()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a81a285c26e9c8cfaad8bcc99f4b24e6d">eve::procgen::road::detail::validateConnectionAsset()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a6c077ba5fd033791a289eac93eafeefd">eve::procgen::road::detail::validateFacilityPrefab()</a>, and <a class="el" href="namespaceeve_1_1graphics.html#a78e94c4a95d3537a50977ff3a1b8b745">eve::graphics::validatePbrSurface()</a>.</p>
+
+</div>
+</div>
+<a id="a43d0dc2f6c95e3722c6ef40478b049ac" name="a43d0dc2f6c95e3722c6ef40478b049ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43d0dc2f6c95e3722c6ef40478b049ac">&#9670;&#160;</a></span>pbr</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">graphics::PbrSurface pbr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#a22e34e555a92dc748f3e16f5da9d786d">eve::graphics::applyVegetationSurface()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#ad5a77cea7cb9dbeba3ded3ed013bdef4">eve::graphics::webgpu::Graphics::drawMeshGBuffer()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#ac912e492f7799beafd0be3e170cd39ca">eve::graphics::webgpu::Graphics::drawMeshGBufferAlpha()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a76dea2ff637560b0d41622d74dee9b13">eve::procgen::exposePbrMaterial()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aaeaf153a8c2c1669efbac890e48970f5">eve::procgen::generatePbrSet()</a>, and <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>.</p>
+
+</div>
+</div>
+<a id="a2c76422d3e436164284a7dba0b8a9cc4" name="a2c76422d3e436164284a7dba0b8a9cc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c76422d3e436164284a7dba0b8a9cc4">&#9670;&#160;</a></span>roughness</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float roughness = 0.45<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1decal.html#a6cf897ba61f621cf2703e554c36cd522">eve::decal::bakeProceduralDecal()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a17abf3a867199b7494a4f2be3aeee49f">eve::graphics::buildGgxCubemapMipChain()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a0867c9f155b840e1f1e2c0bf02b560ee">eve::procgen::closeCaveDensityBoundary()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a35d18fac971caf181fa02949a9de7665">eve::graphics::vulkan::Graphics::drawMeshGBuffer()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#ad5a77cea7cb9dbeba3ded3ed013bdef4">eve::graphics::webgpu::Graphics::drawMeshGBuffer()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#af09d7455d630760b36356b54f3ecc23b">eve::graphics::vulkan::Graphics::drawMeshGBufferAlpha()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#ac912e492f7799beafd0be3e170cd39ca">eve::graphics::webgpu::Graphics::drawMeshGBufferAlpha()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a4859e17ae46bf001bef046a3d7b03aaf">eve::graphics::vulkan::Graphics::filterHDRReflectionCubemap()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#abcaf4fc799057a9b0f6d993e63c315da">eve::graphics::webgpu::Graphics::filterHDRReflectionCubemap()</a>, <a class="el" href="classeve_1_1procgen_1_1EverydayMaterials.html#a3b687113490b094c430affa78753f525">eve::procgen::EverydayMaterials::generate()</a>, <a class="el" href="classeve_1_1model3d_1_1ModelData.html#ae0a2cc41dac83a2046d29665eff425ca">eve::model3d::ModelData::getMaterialRoughnessFactor()</a>, <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a068066fce8737aa49a222f2234c4669d">eve::procgen::PbrTextureSet::getRoughness()</a>, <a class="el" href="namespaceeve_1_1graphics_1_1cubemap__prefilter__detail.html#a0323a6850ed46be327960cd08681938d">eve::graphics::cubemap_prefilter_detail::importanceSample()</a>, <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aa013d51c66825c9ded728bdb912a1fab">eve::graphics::RenderSystem3D::render()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#a9f3cac29b2ff48223d02cd0e9c5eae48">eve::graphics::Material::setClearcoat()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#af6df3334412a55fb2fe62184a985e6f4">eve::graphics::vulkan::Graphics::setMesh3DMaterial()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a56dd5ef89ae6058f0fd2e7c710530d83">eve::graphics::webgpu::Graphics::setMesh3DMaterial()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#a6c0411b6e2991ada8e6c2225d6ae5bee">eve::graphics::Material::setRoughness()</a>, and <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#aebe5c72c86d2ab36ddbd96a4a6ec15e1">eve::graphics::Renderable3D::setRoughness()</a>.</p>
+
+</div>
+</div>
+<a id="ab8a5847c143ce0d354b712b9536d69d1" name="ab8a5847c143ce0d354b712b9536d69d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8a5847c143ce0d354b712b9536d69d1">&#9670;&#160;</a></span>ta</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float ta = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#a420f1e151cdc0b747cee32ec60c28468">eve::tensor::onnx_detail::executeNumeric()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a468cf7b89c99f0fd96ead8574ec43194">eve::stylize::pixelfx::fireball()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aaaa504041e6608d57429557be12fbb55">eve::stylize::pixelfx::fireBreath()</a>, <a class="el" href="classeve_1_1model3d_1_1ModelData.html#ad564c58c30d4f3ac487c856fc1e6fe43">eve::model3d::ModelData::mapSurfacePointToUv()</a>, and <a class="el" href="classeve_1_1fluids_1_1OceanGpuFrameBuilder.html#af61f7e6a34116f7bd9149f4a5224515c">eve::fluids::OceanGpuFrameBuilder::submit()</a>.</p>
+
+</div>
+</div>
+<a id="a3a397b4495287360ab2bac7dd3042cbc" name="a3a397b4495287360ab2bac7dd3042cbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a397b4495287360ab2bac7dd3042cbc">&#9670;&#160;</a></span>tb</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float tb = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#a420f1e151cdc0b747cee32ec60c28468">eve::tensor::onnx_detail::executeNumeric()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aaaa504041e6608d57429557be12fbb55">eve::stylize::pixelfx::fireBreath()</a>, <a class="el" href="classeve_1_1prof_1_1Profiler.html#aa03263b417367d6378db3eee6f6d70b0">eve::prof::Profiler::frameMark()</a>, <a class="el" href="classeve_1_1model3d_1_1ModelData.html#ad564c58c30d4f3ac487c856fc1e6fe43">eve::model3d::ModelData::mapSurfacePointToUv()</a>, <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aa013d51c66825c9ded728bdb912a1fab">eve::graphics::RenderSystem3D::render()</a>, <a class="el" href="classeve_1_1prof_1_1Profiler.html#aa1d28d45704fb5863ffb2863071f67a1">eve::prof::Profiler::reset()</a>, <a class="el" href="classeve_1_1fluids_1_1OceanGpuFrameBuilder.html#af61f7e6a34116f7bd9149f4a5224515c">eve::fluids::OceanGpuFrameBuilder::submit()</a>, <a class="el" href="classeve_1_1graphics_1_1Mesh.html#aed600db39cddc7bfde20e066c2ca10fe">eve::graphics::Mesh::validateTangentFrame()</a>, <a class="el" href="classeve_1_1prof_1_1Profiler.html#a5bbf2df0b3930694cef1036b6b036deb">eve::prof::Profiler::zoneBegin()</a>, and <a class="el" href="classeve_1_1prof_1_1Profiler.html#ab424244e87f87f080032bb7062de1817">eve::prof::Profiler::zoneEnd()</a>.</p>
+
+</div>
+</div>
+<a id="a96c66ecd344c0867e1f7ddf84c8c0fe9" name="a96c66ecd344c0867e1f7ddf84c8c0fe9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96c66ecd344c0867e1f7ddf84c8c0fe9">&#9670;&#160;</a></span>tg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float tg = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aa013d51c66825c9ded728bdb912a1fab">eve::graphics::RenderSystem3D::render()</a>.</p>
+
+</div>
+</div>
+<a id="a6af87187b494e66b82de2561eaa5f93a" name="a6af87187b494e66b82de2561eaa5f93a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6af87187b494e66b82de2561eaa5f93a">&#9670;&#160;</a></span>tr</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float tr = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1AnimStateMachine.html#a5af30f52304707bddb5850d1f8c0520a">eve::animation::AnimStateMachine::addBoolCondition()</a>, <a class="el" href="classeve_1_1animation_1_1AnimStateMachine.html#a8affc280618842163a6fd3ec22cee39e">eve::animation::AnimStateMachine::addFloatCondition()</a>, <a class="el" href="classeve_1_1graphics_1_1Batcher.html#a2a037e74dcf25188bed7051f99d1a4a1">eve::graphics::Batcher::addRectRotated()</a>, <a class="el" href="classeve_1_1graphics_1_1Batcher.html#a53bb7230d0dbcec21f2a8591b58ccb9d">eve::graphics::Batcher::addTexturedRectRotated()</a>, <a class="el" href="classeve_1_1animation_1_1AnimStateMachine.html#a208fd4db8d3c016125fbaa601b950bff">eve::animation::AnimStateMachine::addTransition()</a>, <a class="el" href="classeve_1_1animation_1_1AnimStateMachine.html#a2aa53207ed6b635c7923ee077342c461">eve::animation::AnimStateMachine::addTriggerCondition()</a>, <a class="el" href="classeve_1_1buildingfx_1_1BuildingFx.html#aa4409a3b0845592488fde0ce6bb2ba19">eve::buildingfx::BuildingFx::drawGrid3D()</a>, <a class="el" href="namespaceeve_1_1map.html#a188defc75ef6d0b6ba582e23a733b8d4">eve::map::dualGridMaskAt()</a>, <a class="el" href="namespaceeve_1_1map.html#a463c955a1d7d3ee3ae2e0836a56cbaab">eve::map::dualGridMaskFromCorners()</a>, <a class="el" href="classeve_1_1animation_1_1Tween.html#a9cf26292b4e7e3966b590872cec77e80">eve::animation::Tween::evaluate()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a52f4af256db05a0b7f712736955e7142">eve::procgen::generateCastleMesh()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ae21f4d312383915c3adcbb0bd4c17d69">eve::procgen::urban::generateSplitCandidates()</a>, <a class="el" href="classeve_1_1animation_1_1Tween.html#a7e7747190a8bc09302f7487c04ba9299">eve::animation::Tween::get()</a>, <a class="el" href="classeve_1_1animation_1_1Tween.html#aece6fc483aebed9e92d5e6e45a0bc3f8">eve::animation::Tween::getDelta()</a>, <a class="el" href="classeve_1_1animation_1_1Tween.html#aa4bbc9c86d2e0fd691b3e84baa6cd4dc">eve::animation::Tween::getFrom()</a>, <a class="el" href="classeve_1_1animation_1_1Tween.html#ad26915aa816b5bf5a280776e8caa180e">eve::animation::Tween::getTo()</a>, <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aa013d51c66825c9ded728bdb912a1fab">eve::graphics::RenderSystem3D::render()</a>, <a class="el" href="classeve_1_1animation_1_1Tween.html#a61c73c132163cc48114aa785f17c8cc3">eve::animation::Tween::reset()</a>, <a class="el" href="classeve_1_1npc__ai_1_1DecisionContext.html#a0ba23bc2600cf419654a123d3e84b3d6">eve::npc_ai::DecisionContext::restoreJson()</a>, <a class="el" href="classeve_1_1animation_1_1Tween.html#ad1154a5aeca6a2e68e44f10d369b57b6">eve::animation::Tween::setDelta()</a>, <a class="el" href="classeve_1_1animation_1_1Tween.html#a309aa472631dc3b4937968daea15783d">eve::animation::Tween::setDeltaAngle()</a>, <a class="el" href="classeve_1_1animation_1_1AnimStateMachine.html#aee99485ed1fbd6cde59ce2e4e1dd1c26">eve::animation::AnimStateMachine::setExitTime()</a>, <a class="el" href="classeve_1_1animation_1_1Tween.html#a083335ed9baecf2c41552654b761ef2e">eve::animation::Tween::setFrom()</a>, <a class="el" href="classeve_1_1animation_1_1Tween.html#a75490c0ac699e6f32c0e4463682358c1">eve::animation::Tween::setFromAngle()</a>, <a class="el" href="classeve_1_1animation_1_1Tween.html#adc515c0701b096f153c3d41339d8a75c">eve::animation::Tween::setTo()</a>, <a class="el" href="classeve_1_1animation_1_1Tween.html#a3906ccba0a80bcb728fe8b2f49499058">eve::animation::Tween::setToAngle()</a>, <a class="el" href="classeve_1_1gpuagents_1_1AgentInstanceRenderer.html#a47100f07f9d6f1d2ad6033ae428de9eb">eve::gpuagents::AgentInstanceRenderer::sync()</a>, and <a class="el" href="classeve_1_1buildingfx_1_1BuildingFx.html#ad1f28be496cb7efbe5b1b9fa4f4199c8">eve::buildingfx::BuildingFx::updateGhost()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

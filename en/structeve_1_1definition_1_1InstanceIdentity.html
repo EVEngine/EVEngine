@@ -1,0 +1,393 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::definition::InstanceIdentity Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1definition.html">definition</a></li><li class="navelem"><a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html">InstanceIdentity</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="structeve_1_1definition_1_1InstanceIdentity-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::definition::InstanceIdentity Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Canonical identity carried by every typed runtime instance.  
+ <a href="structeve_1_1definition_1_1InstanceIdentity.html#details">More...</a></p>
+
+<p><code>#include &lt;DefinitionRuntime.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ac06975d49567f3bc6a4f768e151066da" id="r_ac06975d49567f3bc6a4f768e151066da"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1definition_1_1DefinitionHandle.html">DefinitionHandle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#ac06975d49567f3bc6a4f768e151066da">definitionHandle</a> () const noexcept</td></tr>
+<tr class="memdesc:ac06975d49567f3bc6a4f768e151066da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert the logical reference and generation into a checked handle.  <br /></td></tr>
+<tr class="separator:ac06975d49567f3bc6a4f768e151066da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a72b9c0a8379a914016cff613fb16c5ae" id="r_a72b9c0a8379a914016cff613fb16c5ae"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#a72b9c0a8379a914016cff613fb16c5ae">isValid</a> () const noexcept</td></tr>
+<tr class="memdesc:a72b9c0a8379a914016cff613fb16c5ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this identity has all required non-zero fields.  <br /></td></tr>
+<tr class="separator:a72b9c0a8379a914016cff613fb16c5ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:ad009c1ee9989e5491b4d6a8a91e2f250" id="r_ad009c1ee9989e5491b4d6a8a91e2f250"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html">InstanceIdentity</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#ad009c1ee9989e5491b4d6a8a91e2f250">create</a> (<a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">eve::PersistentId</a> <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#a6b2b4c87e5abc6c86eee84a21b86191c">instanceId</a>, <a class="el" href="classeve_1_1DefinitionRef.html">eve::DefinitionRef</a> <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#a3d01e39c353fca1c4f62bdc5b8ebf482">definition</a>, <a class="el" href="namespaceeve.html#a20904870079a4f75791c4511a6954313">eve::Generation</a> <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#ae1ab39d8cf25598d3b55bba7a2874feb">definitionGeneration</a>)</td></tr>
+<tr class="memdesc:ad009c1ee9989e5491b4d6a8a91e2f250"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct and validate one complete instance identity.  <br /></td></tr>
+<tr class="separator:ad009c1ee9989e5491b4d6a8a91e2f250"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a6b2b4c87e5abc6c86eee84a21b86191c" id="r_a6b2b4c87e5abc6c86eee84a21b86191c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">eve::PersistentId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#a6b2b4c87e5abc6c86eee84a21b86191c">instanceId</a></td></tr>
+<tr class="separator:a6b2b4c87e5abc6c86eee84a21b86191c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d01e39c353fca1c4f62bdc5b8ebf482" id="r_a3d01e39c353fca1c4f62bdc5b8ebf482"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1DefinitionRef.html">eve::DefinitionRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#a3d01e39c353fca1c4f62bdc5b8ebf482">definition</a></td></tr>
+<tr class="separator:a3d01e39c353fca1c4f62bdc5b8ebf482"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1ab39d8cf25598d3b55bba7a2874feb" id="r_ae1ab39d8cf25598d3b55bba7a2874feb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a20904870079a4f75791c4511a6954313">eve::Generation</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#ae1ab39d8cf25598d3b55bba7a2874feb">definitionGeneration</a></td></tr>
+<tr class="separator:ae1ab39d8cf25598d3b55bba7a2874feb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:ace842047d2453457541943286778f304" id="r_ace842047d2453457541943286778f304"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#ace842047d2453457541943286778f304">operator==</a> (const <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html">InstanceIdentity</a> &amp;, const <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html">InstanceIdentity</a> &amp;) noexcept=default</td></tr>
+<tr class="memdesc:ace842047d2453457541943286778f304"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator ==.  <br /></td></tr>
+<tr class="separator:ace842047d2453457541943286778f304"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Canonical identity carried by every typed runtime instance. </p>
+<p><code>instanceId</code> remains stable through a hot reload or instance rebuild; <code>definition</code> remains the logical name; <code>definitionGeneration</code> records the exact definition used by the current state. A runtime instance is invalid when any of these fields is missing. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="ad009c1ee9989e5491b4d6a8a91e2f250" name="ad009c1ee9989e5491b4d6a8a91e2f250"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad009c1ee9989e5491b4d6a8a91e2f250">&#9670;&#160;</a></span>create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html">InstanceIdentity</a> &gt; eve::definition::InstanceIdentity::create </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">eve::PersistentId</a>&#160;</td>
+          <td class="paramname"><em>instanceId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1DefinitionRef.html">eve::DefinitionRef</a>&#160;</td>
+          <td class="paramname"><em>definition</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a20904870079a4f75791c4511a6954313">eve::Generation</a>&#160;</td>
+          <td class="paramname"><em>definitionGeneration</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct and validate one complete instance identity. </p>
+<p>Failure.</p>
+<p>Failure.</p>
+<p>Error.</p>
+<p>Failure.</p>
+<p>Success.</p>
+
+<p class="reference">References <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#a3d01e39c353fca1c4f62bdc5b8ebf482">definition</a>, <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#ae1ab39d8cf25598d3b55bba7a2874feb">definitionGeneration</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1DefinitionRef.html#afd7329dd5c44f06493195a3ecb514022">eve::DefinitionRef::id()</a>, <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#a6b2b4c87e5abc6c86eee84a21b86191c">instanceId</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a58004ac8af7d8af2511c04500d7b4862">eve::detail::Id128&lt; Tag &gt;::isNil()</a>, <a class="el" href="classeve_1_1LogicalId.html#ab7ae520145a31b265000d6d930682ad2">eve::LogicalId::isValid()</a>, <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#ac462d732a1c94f60944b884ac9fdc83d">eve::detail::StrongUint64&lt; Tag &gt;::isZero()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1definition_1_1RuntimeInstance.html#a8cd549986d976be4fb79608f79626767">eve::definition::RuntimeInstance&lt; State &gt;::create()</a>, and <a class="el" href="classeve_1_1weapon_1_1WeaponCapture.html#adb835b95465bcdab77dd3e9cfeb37c4b">eve::weapon::WeaponCapture::prepareState()</a>.</p>
+
+</div>
+</div>
+<a id="ac06975d49567f3bc6a4f768e151066da" name="ac06975d49567f3bc6a4f768e151066da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac06975d49567f3bc6a4f768e151066da">&#9670;&#160;</a></span>definitionHandle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1definition_1_1DefinitionHandle.html">DefinitionHandle</a> eve::definition::InstanceIdentity::definitionHandle </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Convert the logical reference and generation into a checked handle. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#a3d01e39c353fca1c4f62bdc5b8ebf482">definition</a>, and <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#ae1ab39d8cf25598d3b55bba7a2874feb">definitionGeneration</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1definition_1_1RuntimeInstanceCore.html#a6819883fd3ac3efddf2bf9ed0fec860a">eve::definition::RuntimeInstanceCore::checkDefinition()</a>.</p>
+
+</div>
+</div>
+<a id="a72b9c0a8379a914016cff613fb16c5ae" name="a72b9c0a8379a914016cff613fb16c5ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72b9c0a8379a914016cff613fb16c5ae">&#9670;&#160;</a></span>isValid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::definition::InstanceIdentity::isValid </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether this identity has all required non-zero fields. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#a3d01e39c353fca1c4f62bdc5b8ebf482">definition</a>, <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#ae1ab39d8cf25598d3b55bba7a2874feb">definitionGeneration</a>, <a class="el" href="classeve_1_1DefinitionRef.html#afd7329dd5c44f06493195a3ecb514022">eve::DefinitionRef::id()</a>, <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#a6b2b4c87e5abc6c86eee84a21b86191c">instanceId</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a58004ac8af7d8af2511c04500d7b4862">eve::detail::Id128&lt; Tag &gt;::isNil()</a>, <a class="el" href="classeve_1_1LogicalId.html#ab7ae520145a31b265000d6d930682ad2">eve::LogicalId::isValid()</a>, and <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#ac462d732a1c94f60944b884ac9fdc83d">eve::detail::StrongUint64&lt; Tag &gt;::isZero()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1definition_1_1RuntimeInstanceCore.html#a7bc2613da72495df8432783a7a5a6191">eve::definition::RuntimeInstanceCore::restoreExact()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="ace842047d2453457541943286778f304" name="ace842047d2453457541943286778f304"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace842047d2453457541943286778f304">&#9670;&#160;</a></span>operator==</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html">InstanceIdentity</a> &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html">InstanceIdentity</a> &amp;&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator ==. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a3d01e39c353fca1c4f62bdc5b8ebf482" name="a3d01e39c353fca1c4f62bdc5b8ebf482"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d01e39c353fca1c4f62bdc5b8ebf482">&#9670;&#160;</a></span>definition</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1DefinitionRef.html">eve::DefinitionRef</a> eve::definition::InstanceIdentity::definition</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1card_1_1CardDefinitionRuntime.html#a63f091ca5666f73cb0202c2ea19a8f39">eve::card::CardDefinitionRuntime::applyTo()</a>, <a class="el" href="classeve_1_1effects_1_1EffectDefinitionRuntime.html#aa6a57dd14e5247402662806dc63e2ff8">eve::effects::EffectDefinitionRuntime::applyTo()</a>, <a class="el" href="classeve_1_1vehicle_1_1VehicleDefinitionRuntime.html#ab113742a41fa4eb136d98ac18cbe9591">eve::vehicle::VehicleDefinitionRuntime::applyTo()</a>, <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#ad009c1ee9989e5491b4d6a8a91e2f250">create()</a>, <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#ac06975d49567f3bc6a4f768e151066da">definitionHandle()</a>, <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#a72b9c0a8379a914016cff613fb16c5ae">isValid()</a>, <a class="el" href="classeve_1_1definition_1_1RuntimeInstanceCore.html#a33fb290271c97b4b86d8ab05cf5b6d30">eve::definition::RuntimeInstanceCore::reload()</a>, and <a class="el" href="classeve_1_1definition_1_1RuntimeInstanceCore.html#a7bc2613da72495df8432783a7a5a6191">eve::definition::RuntimeInstanceCore::restoreExact()</a>.</p>
+
+</div>
+</div>
+<a id="ae1ab39d8cf25598d3b55bba7a2874feb" name="ae1ab39d8cf25598d3b55bba7a2874feb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1ab39d8cf25598d3b55bba7a2874feb">&#9670;&#160;</a></span>definitionGeneration</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a20904870079a4f75791c4511a6954313">eve::Generation</a> eve::definition::InstanceIdentity::definitionGeneration</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#ad009c1ee9989e5491b4d6a8a91e2f250">create()</a>, <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#ac06975d49567f3bc6a4f768e151066da">definitionHandle()</a>, <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#a72b9c0a8379a914016cff613fb16c5ae">isValid()</a>, <a class="el" href="classeve_1_1definition_1_1RuntimeInstanceCore.html#a33fb290271c97b4b86d8ab05cf5b6d30">eve::definition::RuntimeInstanceCore::reload()</a>, and <a class="el" href="classeve_1_1definition_1_1RuntimeInstanceCore.html#a7bc2613da72495df8432783a7a5a6191">eve::definition::RuntimeInstanceCore::restoreExact()</a>.</p>
+
+</div>
+</div>
+<a id="a6b2b4c87e5abc6c86eee84a21b86191c" name="a6b2b4c87e5abc6c86eee84a21b86191c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b2b4c87e5abc6c86eee84a21b86191c">&#9670;&#160;</a></span>instanceId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">eve::PersistentId</a> eve::definition::InstanceIdentity::instanceId</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1effects_1_1EffectDefinitionRuntime.html#aa6a57dd14e5247402662806dc63e2ff8">eve::effects::EffectDefinitionRuntime::applyTo()</a>, <a class="el" href="classeve_1_1vehicle_1_1VehicleDefinitionRuntime.html#ab113742a41fa4eb136d98ac18cbe9591">eve::vehicle::VehicleDefinitionRuntime::applyTo()</a>, <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#ad009c1ee9989e5491b4d6a8a91e2f250">create()</a>, <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#a72b9c0a8379a914016cff613fb16c5ae">isValid()</a>, <a class="el" href="classeve_1_1definition_1_1RuntimeInstanceCore.html#a33fb290271c97b4b86d8ab05cf5b6d30">eve::definition::RuntimeInstanceCore::reload()</a>, and <a class="el" href="classeve_1_1definition_1_1RuntimeInstanceCore.html#a7bc2613da72495df8432783a7a5a6191">eve::definition::RuntimeInstanceCore::restoreExact()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/engine/common/definitions/<a class="el" href="DefinitionRuntime_8h.html">DefinitionRuntime.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

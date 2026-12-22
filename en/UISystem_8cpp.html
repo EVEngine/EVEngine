@@ -1,0 +1,454 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/ui/UISystem.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_25338c1645a7f1506f8143527df34a10.html">ui</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a>  </div>
+  <div class="headertitle"><div class="title">UISystem.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="UISystem_8h.html">ui/UISystem.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Component_8h.html">ui/Component.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ControlPrimitives_8h.html">ui/ControlPrimitives.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="HudGeometry_8h.html">ui/HudGeometry.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Icons_8h.html">ui/Icons.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Layout_8h.html">ui/Layout.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Theme_8h.html">ui/Theme.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="UIBackend_8h.html">ui/UIBackend.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="WorldAnchorProjection_8h.html">ui/WorldAnchorProjection.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Module_8h.html">common/Module.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Profile_8h.html">common/Profile.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Graphics_8h.html">graphics/Graphics.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ClipSpace_8h.html">graphics/ClipSpace.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="RenderSystem3D_8h.html">graphics/RenderSystem3D.h</a>&quot;</code><br />
+<code>#include &lt;imgui.h&gt;</code><br />
+<code>#include &lt;imgui_internal.h&gt;</code><br />
+<code>#include &lt;glm/mat4x4.hpp&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cfloat&gt;</code><br />
+<code>#include &lt;chrono&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstdio&gt;</code><br />
+<code>#include &lt;cstring&gt;</code><br />
+<code>#include &lt;iterator&gt;</code><br />
+<code>#include &lt;map&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1ui" id="r_namespaceeve_1_1ui"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1ui.html">eve::ui</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="a4aec1a5be9d9a4a394a2e49e9744286e" name="a4aec1a5be9d9a4a394a2e49e9744286e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4aec1a5be9d9a4a394a2e49e9744286e">&#9670;&#160;</a></span>a</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float a = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a03c996f9fcf0e10baeb3e700be0c409a" name="a03c996f9fcf0e10baeb3e700be0c409a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03c996f9fcf0e10baeb3e700be0c409a">&#9670;&#160;</a></span>active</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool active = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a83fc1af92e29717b4513d121b0c72c7d" name="a83fc1af92e29717b4513d121b0c72c7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83fc1af92e29717b4513d121b0c72c7d">&#9670;&#160;</a></span>b</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float b = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8cf17d727651616de6f2b79ef32170cd" name="a8cf17d727651616de6f2b79ef32170cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cf17d727651616de6f2b79ef32170cd">&#9670;&#160;</a></span>g</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float g = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa8a7616c55f93ab5e9c779555a5f2bb9" name="aa8a7616c55f93ab5e9c779555a5f2bb9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8a7616c55f93ab5e9c779555a5f2bb9">&#9670;&#160;</a></span>host</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">UIHost&amp; host</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a87f18c5fa95b66e66b8f7fa7f0f86898" name="a87f18c5fa95b66e66b8f7fa7f0f86898"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87f18c5fa95b66e66b8f7fa7f0f86898">&#9670;&#160;</a></span>payloadText</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string payloadText</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UI.html#a0aa105f23d819b663f56dbc61950fef4">eve::ui::UI::setItemDragSource()</a>, and <a class="el" href="structeve_1_1ui_1_1WidgetDesc.html#aacc45191d21a1989de3bdc2fa596c25d">eve::ui::WidgetDesc::withDragSource()</a>.</p>
+
+</div>
+</div>
+<a id="a7eabb2226f426364576ff85a8a16115e" name="a7eabb2226f426364576ff85a8a16115e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7eabb2226f426364576ff85a8a16115e">&#9670;&#160;</a></span>payloadType</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string payloadType</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UI.html#a0aa105f23d819b663f56dbc61950fef4">eve::ui::UI::setItemDragSource()</a>, and <a class="el" href="structeve_1_1ui_1_1WidgetDesc.html#aacc45191d21a1989de3bdc2fa596c25d">eve::ui::WidgetDesc::withDragSource()</a>.</p>
+
+</div>
+</div>
+<a id="a5cbbd58466f601d913684fe117dc08db" name="a5cbbd58466f601d913684fe117dc08db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cbbd58466f601d913684fe117dc08db">&#9670;&#160;</a></span>previousConfigFlags</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ImGuiConfigFlags previousConfigFlags = ImGuiConfigFlags_None</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8aae459217daf14defe85a9009255574" name="a8aae459217daf14defe85a9009255574"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8aae459217daf14defe85a9009255574">&#9670;&#160;</a></span>previousFontScale</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float previousFontScale = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a946f5aee98e1119944e2746118308bd9" name="a946f5aee98e1119944e2746118308bd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a946f5aee98e1119944e2746118308bd9">&#9670;&#160;</a></span>previousStyle</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ImGuiStyle previousStyle</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4788d82c901b9367dd5c0daff8a7616b" name="a4788d82c901b9367dd5c0daff8a7616b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4788d82c901b9367dd5c0daff8a7616b">&#9670;&#160;</a></span>r</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float r = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae46e42f5b59b420caf436ce9bf8ef46f" name="ae46e42f5b59b420caf436ce9bf8ef46f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae46e42f5b59b420caf436ce9bf8ef46f">&#9670;&#160;</a></span>savedFontScale</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float savedFontScale = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a37e5cc4e577ce76439cb0e6a12608bcf" name="a37e5cc4e577ce76439cb0e6a12608bcf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37e5cc4e577ce76439cb0e6a12608bcf">&#9670;&#160;</a></span>savedHudScale</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float savedHudScale = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6f45bc671be376be00a0cfc2930de494" name="a6f45bc671be376be00a0cfc2930de494"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f45bc671be376be00a0cfc2930de494">&#9670;&#160;</a></span>savedMeta</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;float, 6&gt; savedMeta {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac3d6d860d55b1f8b935fac1460f8060b" name="ac3d6d860d55b1f8b935fac1460f8060b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3d6d860d55b1f8b935fac1460f8060b">&#9670;&#160;</a></span>savedStyle</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ImGuiStyle savedStyle</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a869463949d4367d2bbe13b418952b1f4" name="a869463949d4367d2bbe13b418952b1f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a869463949d4367d2bbe13b418952b1f4">&#9670;&#160;</a></span>savedWriteAccessed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool savedWriteAccessed = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a30305f07f280a176d5b34814b8c67efc" name="a30305f07f280a176d5b34814b8c67efc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30305f07f280a176d5b34814b8c67efc">&#9670;&#160;</a></span>serial</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t serial = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorHost.html#aee423e5a0131739a391e864dd1d90ad1">eve::spawn_editor::SpawnEditorHost::create()</a>, <a class="el" href="namespaceeve_1_1container.html#ab6b7495a5e8ac1e09c96bb36181dbd2c">eve::container::deterministicContainerEventId()</a>, <a class="el" href="classeve_1_1vehicle_1_1VehicleSeatContainerAdapter.html#ad8a8fd3537d3601bd72f19f1d7f37abb">eve::vehicle::VehicleSeatContainerAdapter::enter()</a>, <a class="el" href="classeve_1_1building_1_1BuildingGarrisonContainerAdapter.html#af3f92469c4d4d2bd70a8388dcfd52916">eve::building::BuildingGarrisonContainerAdapter::enter()</a>, <a class="el" href="classeve_1_1building_1_1BuildingGarrisonContainerAdapter.html#a563bb23a40e4b6467952b8c885176778">eve::building::BuildingGarrisonContainerAdapter::exit()</a>, <a class="el" href="classeve_1_1vehicle_1_1VehicleSeatContainerAdapter.html#ac37cf883cd59cb881d5334501087228d">eve::vehicle::VehicleSeatContainerAdapter::exit()</a>, and <a class="el" href="namespaceeve_1_1physics_1_1detail.html#a8dda730dd487deb4c74318f99f8952e6">eve::physics::detail::makePhysicsWorldPersistentId()</a>.</p>
+
+</div>
+</div>
+<a id="aa71c145de71b9707f1350ad7fe0b117a" name="aa71c145de71b9707f1350ad7fe0b117a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa71c145de71b9707f1350ad7fe0b117a">&#9670;&#160;</a></span>sourceHostName</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string sourceHostName</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa0999cda455bf4d355c24195389eca3b" name="aa0999cda455bf4d355c24195389eca3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0999cda455bf4d355c24195389eca3b">&#9670;&#160;</a></span>sourceNodeId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string sourceNodeId</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#aa04e1b4f16b2b3e30462cc5731552e5a">eve::procgen_editing::RoadNetworkEditTarget::makeConnectNodeAtPosition()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing.html#a5e8312e6a48b5a29f6aae8bd9fdb7cba">eve::procgen_editing::registerRoadNetworkEditingCommands()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

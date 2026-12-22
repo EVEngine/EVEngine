@@ -1,0 +1,229 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/procgen/ProcgenBindingsClass.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_b9cecc0e175b6763f5f5f897464db2c3.html">procgen</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a>  </div>
+  <div class="headertitle"><div class="title">ProcgenBindingsClass.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="Biome_8h.html">procgen/Biome.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="GridGraph_8h.html">procgen/GridGraph.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="MeshGraph_8h.html">procgen/MeshGraph.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="OutputSpec_8h.html">procgen/OutputSpec.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="PointDelta_8h.html">procgen/PointDelta.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="PointGraph_8h.html">procgen/PointGraph.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Procgen_8h.html">procgen/Procgen.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ProcgenArtifacts_8h.html">procgen/ProcgenArtifacts.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ProcgenLive_8h.html">procgen/ProcgenLive.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ProcgenRecipes_8h.html">procgen/ProcgenRecipes.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ProcgenScriptSupport_8h.html">procgen/ProcgenScriptSupport.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="RuntimeGeneration_8h.html">procgen/RuntimeGeneration.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ShapeGrammar_8h.html">procgen/ShapeGrammar.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="SpatialData_8h.html">procgen/SpatialData.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="LSystem_8h.html">procgen/algorithms/LSystem.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Heightmap_8h.html">procgen/heightmap/Heightmap.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TerrainSampler_8h.html">procgen/heightmap/TerrainSampler.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="mesh_2MeshModifierGraph_8h.html">procgen/mesh/MeshModifierGraph.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="SplinePath_8h.html">procgen/spline/SplinePath.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="CloudField_8h.html">procgen/texture/CloudField.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="CloudShadow_8h.html">procgen/texture/CloudShadow.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Capability_8h.html">common/Capability.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="SquirrelBinding_8h.html">common/SquirrelBinding.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="BiomeScript_8h.html">procgen/BiomeScript.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="GridMeshGraphScript_8h.html">procgen/GridMeshGraphScript.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ModuleAssemblyScript_8h.html">procgen/ModuleAssemblyScript.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="PointGraphScript_8h.html">procgen/PointGraphScript.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ProcgenCapabilities_8h.html">procgen/ProcgenCapabilities.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ProcgenScriptObjects_8h.html">procgen/ProcgenScriptObjects.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="RuntimeGenerationScript_8h.html">procgen/RuntimeGenerationScript.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ScriptGeneratorHost_8h.html">procgen/ScriptGeneratorHost.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ShapeGrammarScript_8h.html">procgen/ShapeGrammarScript.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="HexTerrainBindings_8h.html">procgen/algorithms/HexTerrainBindings.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="DynamicMeshUvPaintSession_8h.html">procgen/mesh/DynamicMeshUvPaintSession.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="MeshAdhereLive_8h.html">procgen/mesh/MeshAdhereLive.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="MeshMerge_8h.html">procgen/mesh/MeshMerge.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="MeshModifierGraphScript_8h.html">procgen/mesh/MeshModifierGraphScript.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ImageData_8h.html">image/ImageData.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="GeneratorRegistry_8h.html">procgen/GeneratorRegistry.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="GtsMeshSplitter_8h.html">procgen/GtsMeshSplitter.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="GtsTerrainExportSettings_8h.html">procgen/GtsTerrainExportSettings.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="GtsTerrainLod_8h.html">procgen/GtsTerrainLod.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="GtsTerrainLodRuntime_8h.html">procgen/GtsTerrainLodRuntime.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="JsonExport_8h.html">procgen/JsonExport.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="PcgFrameRateManager_8h.html">procgen/PcgFrameRateManager.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="PcgMeshLod_8h.html">procgen/PcgMeshLod.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="PcgMeshLodBackup_8h.html">procgen/PcgMeshLodBackup.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="PcgTaskQueue_8h.html">procgen/PcgTaskQueue.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Semantic_8h.html">procgen/Semantic.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="MarchingCubes_8h.html">procgen/algorithms/MarchingCubes.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="RoguelikeGenerator_8h.html">procgen/algorithms/RoguelikeGenerator.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TerrainAsset_8h.html">procgen/heightmap/TerrainAsset.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TerrainCurveTexture_8h.html">procgen/heightmap/TerrainCurveTexture.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TerrainFile_8h.html">procgen/heightmap/TerrainFile.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TerrainGrassAdapter_8h.html">procgen/heightmap/TerrainGrassAdapter.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TerrainImageAdapter_8h.html">procgen/heightmap/TerrainImageAdapter.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TerrainStampScript_8h.html">procgen/heightmap/TerrainStampScript.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="HouseGen_8h.html">procgen/house/HouseGen.h</a>&quot;</code><br />
+<code>#include &quot;procgen/shaders/terrain_material_compat_frag_spv.inc&quot;</code><br />
+<code>#include &quot;procgen/shaders/terrain_water_compat_frag_spv.inc&quot;</code><br />
+<code>#include &quot;<a class="el" href="PbrMaterial_8h.html">procgen/texture/PbrMaterial.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TextureRecipe_8h.html">procgen/texture/TextureRecipe.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ByteData_8h.html">data/ByteData.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Graphics_8h.html">graphics/Graphics.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="RenderSystem3D_8h.html">graphics/RenderSystem3D.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Mesh_8h.html">graphics/Mesh.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Texture_8h.html">graphics/Texture.h</a>&quot;</code><br />
+<code>#include &lt;simplesquirrel/simplesquirrel.hpp&gt;</code><br />
+<code>#include &lt;charconv&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;functional&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;sstream&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;unordered_map&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1procgen" id="r_namespaceeve_1_1procgen"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html">eve::procgen</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,497 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::TerrainPipeline类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html">TerrainPipeline</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="classeve_1_1procgen_1_1TerrainPipeline-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::TerrainPipeline类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Deterministic CPU terrain baking stages shared by editors and runtime tools.  
+ <a href="classeve_1_1procgen_1_1TerrainPipeline.html#details">更多...</a></p>
+
+<p><code>#include &lt;TerrainPipeline.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a85c1e4c150b48a1020d5a0901abc01fc" id="r_a85c1e4c150b48a1020d5a0901abc01fc"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a85c1e4c150b48a1020d5a0901abc01fc">erodeThermal</a> (<a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heightmap, const <a class="el" href="structeve_1_1procgen_1_1ThermalErosionSettings.html">ThermalErosionSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>={})</td></tr>
+<tr class="memdesc:a85c1e4c150b48a1020d5a0901abc01fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Relax slopes exceeding the configured talus angle while conserving mass.  <br /></td></tr>
+<tr class="separator:a85c1e4c150b48a1020d5a0901abc01fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2ea59d5ce3e283f07180ee2d84c53e7c" id="r_a2ea59d5ce3e283f07180ee2d84c53e7c"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a2ea59d5ce3e283f07180ee2d84c53e7c">erodeHydraulic</a> (<a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heightmap, const <a class="el" href="structeve_1_1procgen_1_1HydraulicErosionSettings.html">HydraulicErosionSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>={})</td></tr>
+<tr class="memdesc:a2ea59d5ce3e283f07180ee2d84c53e7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Grid-based water/sediment simulation that carves channels and deposits sediment.  <br /></td></tr>
+<tr class="separator:a2ea59d5ce3e283f07180ee2d84c53e7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa940ce3c8bdd716a369425fc40909c66" id="r_aa940ce3c8bdd716a369425fc40909c66"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#aa940ce3c8bdd716a369425fc40909c66">erodeFluvial</a> (<a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heightmap, const <a class="el" href="structeve_1_1procgen_1_1FluvialErosionSettings.html">FluvialErosionSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>={})</td></tr>
+<tr class="memdesc:aa940ce3c8bdd716a369425fc40909c66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cut branching river valleys using depression-free drainage and stream power.  <br /></td></tr>
+<tr class="separator:aa940ce3c8bdd716a369425fc40909c66"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d9ffee678870c9d606cd92f65a2eb1e" id="r_a2d9ffee678870c9d606cd92f65a2eb1e"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1procgen_1_1TerrainErosionMap.html">TerrainErosionMap</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a2d9ffee678870c9d606cd92f65a2eb1e">erodeFluvialDetailed</a> (<a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heightmap, const <a class="el" href="structeve_1_1procgen_1_1FluvialErosionSettings.html">FluvialErosionSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>={})</td></tr>
+<tr class="memdesc:a2d9ffee678870c9d606cd92f65a2eb1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cut river valleys and return wear, deposition, and net-change diagnostic layers.  <br /></td></tr>
+<tr class="separator:a2d9ffee678870c9d606cd92f65a2eb1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34ddf4b16b1832e9b65e98464f8ffad0" id="r_a34ddf4b16b1832e9b65e98464f8ffad0"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html">HydrologyMap</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a34ddf4b16b1832e9b65e98464f8ffad0">buildHydrology</a> (const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heightmap, float riverThreshold=0.025<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, float seaLevel=0.25<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, float coordinateScale=1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, bool classifyLakes=true)</td></tr>
+<tr class="memdesc:a34ddf4b16b1832e9b65e98464f8ffad0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute D8 drainage, upstream contributing area, and a thresholded river mask.  <br /></td></tr>
+<tr class="separator:a34ddf4b16b1832e9b65e98464f8ffad0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82a5d0d3398f29d5fba36983ce945264" id="r_a82a5d0d3398f29d5fba36983ce945264"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1procgen_1_1ClimateMap.html">ClimateMap</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a82a5d0d3398f29d5fba36983ce945264">buildClimate</a> (const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heightmap, const <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html">HydrologyMap</a> &amp;hydrology, float seaLevel=0.25<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, float latitude=0.35<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, float coordinateScale=1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>)</td></tr>
+<tr class="memdesc:a82a5d0d3398f29d5fba36983ce945264"><td class="mdescLeft">&#160;</td><td class="mdescRight">Derive temperature, moisture, and biome layers from terrain and hydrology.  <br /></td></tr>
+<tr class="separator:a82a5d0d3398f29d5fba36983ce945264"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Deterministic CPU terrain baking stages shared by editors and runtime tools. </p>
+</div><h2 class="groupheader">成员函数说明</h2>
+<a id="a82a5d0d3398f29d5fba36983ce945264" name="a82a5d0d3398f29d5fba36983ce945264"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82a5d0d3398f29d5fba36983ce945264">&#9670;&#160;</a></span>buildClimate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1procgen_1_1ClimateMap.html">ClimateMap</a> eve::procgen::TerrainPipeline::buildClimate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>heightmap</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html">HydrologyMap</a> &amp;&#160;</td>
+          <td class="paramname"><em>hydrology</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>seaLevel</em> = <code>0.25<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>latitude</em> = <code>0.35<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>coordinateScale</em> = <code>1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Derive temperature, moisture, and biome layers from terrain and hydrology. </p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1procgen.html#a81730403b809c329037b9d6859d9b3bea45a94c5ae2df00c49cca09d7d26c06ec">eve::procgen::Alpine</a>, <a class="el" href="UnityVegetationPreset_8cpp.html#af1f11291c39b6010d450a6cc8b755b99">at</a>, <a class="el" href="namespaceeve_1_1procgen.html#a81730403b809c329037b9d6859d9b3bea1e7f72cb01415f5e800f3e1e32f91ee9">eve::procgen::Beach</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#a471826694bbbe6ff5975f5d0a03efc79">eve::procgen::Heightmap::data()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a81730403b809c329037b9d6859d9b3bea000c016d34ff41e245b69c67f22c83ff">eve::procgen::Desert</a>, <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a34989108671c77a77a9971eed6f01719">eve::procgen::HydrologyMap::flowAccumulation</a>, <a class="el" href="namespaceeve_1_1procgen.html#a81730403b809c329037b9d6859d9b3beaac12ee4aedb176eb73ce3f6c0d1e9036">eve::procgen::Forest</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#a14a4d05fb5bc0e9f5791ec98449c7856">eve::procgen::Heightmap::getHeight()</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#aefd7ef06b9f8ebf2c63b8548741dfe27">eve::procgen::Heightmap::getWidth()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a81730403b809c329037b9d6859d9b3bead4e3b74fb352a9f0977f9b86258daddb">eve::procgen::Grassland</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="HexTerrain_8cpp.html#ab28b55ad58cd09258fe6a4a10f5ff82e">lake</a>, <a class="el" href="namespaceeve_1_1procgen.html#a81730403b809c329037b9d6859d9b3beabc03219e367d3a4b7b1758c8af598174">eve::procgen::Lake</a>, <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#aab876c554e82673418459af6bef38db8">eve::procgen::HydrologyMap::lakeDepth</a>, <a class="el" href="ForceField_8cpp.html#a7972334534f68166121a6e51b0aac2d6">lat</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a74d17801d3876700834f1b5eca4605f7">nx</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a9c79b33ae8c9c2a5388a32077d5eed37">ny</a>, <a class="el" href="namespaceeve_1_1procgen.html#a81730403b809c329037b9d6859d9b3beaf41054884f4a8c8cb596222e2a31f098">eve::procgen::Ocean</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="namespaceeve_1_1procgen.html#a81730403b809c329037b9d6859d9b3bea7e47816dafd5d9ccbc6918a723fcab0a">eve::procgen::Rainforest</a>, <a class="el" href="HexTerrain_8cpp.html#a91fab79569c1773a6a8b182efd213f8c">river</a>, <a class="el" href="namespaceeve_1_1procgen.html#a81730403b809c329037b9d6859d9b3bea149529f6dcbcc198787e69a11235422e">eve::procgen::River</a>, <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a2954fff4daf4ee3e1646ed0022f016f5">eve::procgen::HydrologyMap::rivers</a>, <a class="el" href="namespaceeve_1_1procgen.html#a81730403b809c329037b9d6859d9b3bea32864c09ef538453b4d8110734ee355b">eve::procgen::Taiga</a>, <a class="el" href="namespaceeve_1_1procgen.html#a81730403b809c329037b9d6859d9b3beac63e2bf2eb1c92832e0a76fb3734abe8">eve::procgen::Tundra</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="namespaceeve_1_1procgen.html#a81730403b809c329037b9d6859d9b3beaa585e582cd0441f88d3b0aaa10790112">eve::procgen::Wetland</a>, <a class="el" href="structeve_1_1procgen_1_1ClimateMap.html#a8d9a4fd037a22d3d86e5f469c2256be5">eve::procgen::ClimateMap::width</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a3d2925caaeb0a71101114b3484b07cb3">eve::procgen::Procgen::analyzeTerrainScaled()</a>.</p>
+
+</div>
+</div>
+<a id="a34ddf4b16b1832e9b65e98464f8ffad0" name="a34ddf4b16b1832e9b65e98464f8ffad0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34ddf4b16b1832e9b65e98464f8ffad0">&#9670;&#160;</a></span>buildHydrology()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html">HydrologyMap</a> eve::procgen::TerrainPipeline::buildHydrology </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>heightmap</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>riverThreshold</em> = <code>0.025<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>seaLevel</em> = <code>0.25<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>coordinateScale</em> = <code>1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>classifyLakes</em> = <code>true</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compute D8 drainage, upstream contributing area, and a thresholded river mask. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="UnityVegetationPreset_8cpp.html#af1f11291c39b6010d450a6cc8b755b99">at</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="BluntHit_8cpp.html#aa8bbbd283efb54effa8595a2dcbd37ef">back</a>, <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#a471826694bbbe6ff5975f5d0a03efc79">eve::procgen::Heightmap::data()</a>, <a class="el" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a>, <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="HexTerrain_8cpp.html#a1c921d7f2f6a29b15d709c49d2df1797">elevation</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#a14a4d05fb5bc0e9f5791ec98449c7856">eve::procgen::Heightmap::getHeight()</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#aefd7ef06b9f8ebf2c63b8548741dfe27">eve::procgen::Heightmap::getWidth()</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="Frozen_8cpp.html#a1a26b21d47f9ac2fa4565692cd1951e3">mouth</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a74d17801d3876700834f1b5eca4605f7">nx</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a9c79b33ae8c9c2a5388a32077d5eed37">ny</a>, <a class="el" href="MeshContactBlend_8cpp.html#a60a7fb4d9322c3ce2c36a55154a398bd">order</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="Agent_8cpp.html#a40a24ec85daa9ac70aa74e4ca744f838">score</a>, <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, <a class="el" href="Aurora_8cpp.html#a723974ead8c85a6b9c70c6e018cb64c1">slope</a>, <a class="el" href="PrototypeKit_8cpp.html#ab4ae7205573977222eadd0795db193e2">steps</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="UnityVegetationScene_8cpp.html#a99108733d00274978a4979dc072bd513">weight</a>, <a class="el" href="TerrainImageAdapter_8cpp.html#a633d91a1601098fad1287d3764b947f4">weights</a>, <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#abc2df82583eaa558691ff2439b704847">eve::procgen::HydrologyMap::width</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a3d2925caaeb0a71101114b3484b07cb3">eve::procgen::Procgen::analyzeTerrainScaled()</a> , 以及 <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a2d9ffee678870c9d606cd92f65a2eb1e">erodeFluvialDetailed()</a>.</p>
+
+</div>
+</div>
+<a id="aa940ce3c8bdd716a369425fc40909c66" name="aa940ce3c8bdd716a369425fc40909c66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa940ce3c8bdd716a369425fc40909c66">&#9670;&#160;</a></span>erodeFluvial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::TerrainPipeline::erodeFluvial </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>heightmap</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1FluvialErosionSettings.html">FluvialErosionSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>settings</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cut branching river valleys using depression-free drainage and stream power. </p>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a2d9ffee678870c9d606cd92f65a2eb1e">erodeFluvialDetailed()</a> , 以及 <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a0db11cb6209a464f44b4f761e9cf7aa0">eve::procgen::Procgen::erodeTerrainFluvialScaled()</a>.</p>
+
+</div>
+</div>
+<a id="a2d9ffee678870c9d606cd92f65a2eb1e" name="a2d9ffee678870c9d606cd92f65a2eb1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d9ffee678870c9d606cd92f65a2eb1e">&#9670;&#160;</a></span>erodeFluvialDetailed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1procgen_1_1TerrainErosionMap.html">TerrainErosionMap</a> eve::procgen::TerrainPipeline::erodeFluvialDetailed </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>heightmap</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1FluvialErosionSettings.html">FluvialErosionSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>settings</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cut river valleys and return wear, deposition, and net-change diagnostic layers. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>, <a class="el" href="UnityVegetationPreset_8cpp.html#af1f11291c39b6010d450a6cc8b755b99">at</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a34ddf4b16b1832e9b65e98464f8ffad0">buildHydrology()</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#a471826694bbbe6ff5975f5d0a03efc79">eve::procgen::Heightmap::data()</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a9e751d738de44e9cfbf4693e6a08cbda">diagnostics</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="Freeze_8cpp.html#af65dfb764f1f675c93f027fa5fb27f3d">floor</a>, <a class="el" href="PoisonCloud_8cpp.html#a3a44e2579abfd2c9e9cd570a78b01282">flow</a>, <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a34989108671c77a77a9971eed6f01719">eve::procgen::HydrologyMap::flowAccumulation</a>, <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a6d67c93ccb2373ebdf8af60f3cdd14fa">eve::procgen::HydrologyMap::flowDirection</a>, <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a285359e87e38fe4cfc5810ec3b93d12c">eve::procgen::HydrologyMap::flowVectorX</a>, <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a444996607a7a0fa23ff2e8af4447ed3d">eve::procgen::HydrologyMap::flowVectorY</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#a14a4d05fb5bc0e9f5791ec98449c7856">eve::procgen::Heightmap::getHeight()</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#aefd7ef06b9f8ebf2c63b8548741dfe27">eve::procgen::Heightmap::getWidth()</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#aab876c554e82673418459af6bef38db8">eve::procgen::HydrologyMap::lakeDepth</a>, <a class="el" href="ArrowGenerator_8cpp.html#afc5ccde6408c786d0970383f966e8d29">lateral</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a74d17801d3876700834f1b5eca4605f7">nx</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a9c79b33ae8c9c2a5388a32077d5eed37">ny</a>, <a class="el" href="MeshContactBlend_8cpp.html#a60a7fb4d9322c3ce2c36a55154a398bd">order</a>, <a class="el" href="UrbanCrossField_8cpp.html#afc4e3a3e65efe3b49e37f2168bc9295d">ox</a>, <a class="el" href="UrbanCrossField_8cpp.html#a19a570f18d48a461a6e612b886dd2925">oy</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="Portal_8cpp.html#a7fcdc676efc52d3bc1359eb1490ebe81">rx</a>, <a class="el" href="Portal_8cpp.html#a03e8e5cd4bdc88ed7aac05700bb3aadd">ry</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="OceanSurface_8cpp.html#af13a775ec8f9718305096294046d798c">tangentX</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="AssetCommand_8cpp.html#ab2a3d0d88ca0598e78bd62e7d03ca6a1">terrain</a>, <a class="el" href="Meteor_8cpp.html#a5f127b0b0891390272955da622cad7e6">ux</a>, <a class="el" href="Meteor_8cpp.html#aada8003d93b74a0f839bdfcc7875e0d9">uy</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="UnityVegetationScene_8cpp.html#a99108733d00274978a4979dc072bd513">weight</a>, <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#aa940ce3c8bdd716a369425fc40909c66">erodeFluvial()</a> , 以及 <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a7d90d89707f8b86fb3e95da474c4f4d1">eve::procgen::Procgen::erodeTerrainFluvialDetailed()</a>.</p>
+
+</div>
+</div>
+<a id="a2ea59d5ce3e283f07180ee2d84c53e7c" name="a2ea59d5ce3e283f07180ee2d84c53e7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ea59d5ce3e283f07180ee2d84c53e7c">&#9670;&#160;</a></span>erodeHydraulic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::TerrainPipeline::erodeHydraulic </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>heightmap</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1HydraulicErosionSettings.html">HydraulicErosionSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>settings</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Grid-based water/sediment simulation that carves channels and deposits sediment. </p>
+
+<p class="reference">引用了 <a class="el" href="UnityVegetationPreset_8cpp.html#af1f11291c39b6010d450a6cc8b755b99">at</a>, <a class="el" href="TacticsPath_8cpp.html#afb5c888046070dcfd5008e34354b90d6">best</a>, <a class="el" href="GraphicsParticles_8cpp.html#ac6929dd676d28e30e74a1624a9324cc7">capacity</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#a471826694bbbe6ff5975f5d0a03efc79">eve::procgen::Heightmap::data()</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#a14a4d05fb5bc0e9f5791ec98449c7856">eve::procgen::Heightmap::getHeight()</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#aefd7ef06b9f8ebf2c63b8548741dfe27">eve::procgen::Heightmap::getWidth()</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a74d17801d3876700834f1b5eca4605f7">nx</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a9c79b33ae8c9c2a5388a32077d5eed37">ny</a>, <a class="el" href="SpawnEditorHost_8cpp.html#aa422b0077d0c570937a73aa5b8eb4440">ratio</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="TerrainGenerationSession_8cpp.html#af9e7f534ea5badd816197740ff5e739a">sediment</a>, <a class="el" href="AssetCommand_8cpp.html#ab2a3d0d88ca0598e78bd62e7d03ca6a1">terrain</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a3f21f5c1341d26ce06612af232be6091">water</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a036d636ca85f098bb18ff2b625ae34d7">eve::procgen::Procgen::erodeTerrainHydraulic()</a>.</p>
+
+</div>
+</div>
+<a id="a85c1e4c150b48a1020d5a0901abc01fc" name="a85c1e4c150b48a1020d5a0901abc01fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85c1e4c150b48a1020d5a0901abc01fc">&#9670;&#160;</a></span>erodeThermal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::TerrainPipeline::erodeThermal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>heightmap</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1ThermalErosionSettings.html">ThermalErosionSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>settings</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Relax slopes exceeding the configured talus angle while conserving mass. </p>
+
+<p class="reference">引用了 <a class="el" href="UnityVegetationPreset_8cpp.html#af1f11291c39b6010d450a6cc8b755b99">at</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#a471826694bbbe6ff5975f5d0a03efc79">eve::procgen::Heightmap::data()</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#a14a4d05fb5bc0e9f5791ec98449c7856">eve::procgen::Heightmap::getHeight()</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#aefd7ef06b9f8ebf2c63b8548741dfe27">eve::procgen::Heightmap::getWidth()</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a74d17801d3876700834f1b5eca4605f7">nx</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a9c79b33ae8c9c2a5388a32077d5eed37">ny</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a48a9aed8f0d725f26c16c3587f5d8d3d">eve::procgen::Procgen::erodeTerrainThermal()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/procgen/heightmap/<a class="el" href="TerrainPipeline_8h.html">TerrainPipeline.h</a></li>
+<li>src/modules/procgen/heightmap/<a class="el" href="TerrainPipeline_8cpp.html">TerrainPipeline.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

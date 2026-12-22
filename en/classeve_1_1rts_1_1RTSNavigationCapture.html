@@ -1,0 +1,533 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rts::RTSNavigationCapture Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rts.html">rts</a></li><li class="navelem"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">RTSNavigationCapture</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1rts_1_1RTSNavigationCapture-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rts::RTSNavigationCapture Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Immutable map-provider facts and desired/last-published <a class="el" href="classeve_1_1rts_1_1RTS.html" title="Owns RTS root entities and coordinates the phase-one systems.">RTS</a> surface tracking state. @ownership Contains no live provider, layer, Table or callback; source owners may die after capture. @thread Synchronous simulation-owner capture; detached reads do not advance time or invoke services.  
+ <a href="classeve_1_1rts_1_1RTSNavigationCapture.html#details">More...</a></p>
+
+<p><code>#include &lt;RTSNavigationCapture.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSNavigationCapture_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a82e1903138773ed74bef0e24eafb0a1e" id="r_a82e1903138773ed74bef0e24eafb0a1e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#a82e1903138773ed74bef0e24eafb0a1e">~RTSNavigationCapture</a> ()</td></tr>
+<tr class="memdesc:a82e1903138773ed74bef0e24eafb0a1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release detached CPU facts.  <br /></td></tr>
+<tr class="separator:a82e1903138773ed74bef0e24eafb0a1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a62455e3826f1901a8a80dad7fd10bef2" id="r_a62455e3826f1901a8a80dad7fd10bef2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#a62455e3826f1901a8a80dad7fd10bef2">RTSNavigationCapture</a> (<a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">RTSNavigationCapture</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a62455e3826f1901a8a80dad7fd10bef2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer detached facts.  <br /></td></tr>
+<tr class="separator:a62455e3826f1901a8a80dad7fd10bef2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e207da52e444eb6c52f0d34d3621485" id="r_a0e207da52e444eb6c52f0d34d3621485"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">RTSNavigationCapture</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#a0e207da52e444eb6c52f0d34d3621485">operator=</a> (<a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">RTSNavigationCapture</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a0e207da52e444eb6c52f0d34d3621485"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace detached facts.  <br /></td></tr>
+<tr class="separator:a0e207da52e444eb6c52f0d34d3621485"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8a7bb0e5c08b6ae3263d1d2d2ad11b0" id="r_ab8a7bb0e5c08b6ae3263d1d2d2ad11b0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#ab8a7bb0e5c08b6ae3263d1d2d2ad11b0">RTSNavigationCapture</a> (const <a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">RTSNavigationCapture</a> &amp;)=delete</td></tr>
+<tr class="separator:ab8a7bb0e5c08b6ae3263d1d2d2ad11b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acfec7181e3abbbb6c8ada69a5b0b8c7b" id="r_acfec7181e3abbbb6c8ada69a5b0b8c7b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">RTSNavigationCapture</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#acfec7181e3abbbb6c8ada69a5b0b8c7b">operator=</a> (const <a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">RTSNavigationCapture</a> &amp;)=delete</td></tr>
+<tr class="separator:acfec7181e3abbbb6c8ada69a5b0b8c7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3df70693ec94e412581d3d80bd7f2118" id="r_a3df70693ec94e412581d3d80bd7f2118"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#a3df70693ec94e412581d3d80bd7f2118">saveEpoch</a> () const noexcept</td></tr>
+<tr class="memdesc:a3df70693ec94e412581d3d80bd7f2118"><td class="mdescLeft">&#160;</td><td class="mdescRight">Joint epoch, or nil after move.  <br /></td></tr>
+<tr class="separator:a3df70693ec94e412581d3d80bd7f2118"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a00e35a5c1cd9eefdb6f81be9650709d1" id="r_a00e35a5c1cd9eefdb6f81be9650709d1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">OptionalRef</a>&lt; const <a class="el" href="classeve_1_1map_1_1PathfinderState.html">map::PathfinderState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#a00e35a5c1cd9eefdb6f81be9650709d1">provider</a> () const noexcept</td></tr>
+<tr class="memdesc:a00e35a5c1cd9eefdb6f81be9650709d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow native provider facts until move/destruction; absent after move.  <br /></td></tr>
+<tr class="separator:a00e35a5c1cd9eefdb6f81be9650709d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af828036ade774e2005f33f6472f5735c" id="r_af828036ade774e2005f33f6472f5735c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#af828036ade774e2005f33f6472f5735c">seal</a> (<a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a> <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;<a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>) const</td></tr>
+<tr class="memdesc:af828036ade774e2005f33f6472f5735c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seal exact provider and publication tracking facts as <a class="el" href="namespaceeve_1_1rts.html">eve.rts</a>-navigation / rts:navigation v1.  <br /></td></tr>
+<tr class="separator:af828036ade774e2005f33f6472f5735c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a53848cbc372ab520008e08ae63336915" id="r_a53848cbc372ab520008e08ae63336915"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">RTSNavigationCapture</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#a53848cbc372ab520008e08ae63336915">parse</a> (<a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> snapshot, <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;<a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>)</td></tr>
+<tr class="memdesc:a53848cbc372ab520008e08ae63336915"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admit strict v1 provider/tracker data without creating or claiming a provider.  <br /></td></tr>
+<tr class="separator:a53848cbc372ab520008e08ae63336915"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:afa9664bf30e4dfcf6f47572fdf0bb79e" id="r_afa9664bf30e4dfcf6f47572fdf0bb79e"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#afa9664bf30e4dfcf6f47572fdf0bb79e">RTS</a></td></tr>
+<tr class="separator:afa9664bf30e4dfcf6f47572fdf0bb79e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Immutable map-provider facts and desired/last-published <a class="el" href="classeve_1_1rts_1_1RTS.html" title="Owns RTS root entities and coordinates the phase-one systems.">RTS</a> surface tracking state. @ownership Contains no live provider, layer, Table or callback; source owners may die after capture. @thread Synchronous simulation-owner capture; detached reads do not advance time or invoke services. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a82e1903138773ed74bef0e24eafb0a1e" name="a82e1903138773ed74bef0e24eafb0a1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82e1903138773ed74bef0e24eafb0a1e">&#9670;&#160;</a></span>~RTSNavigationCapture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rts::RTSNavigationCapture::~RTSNavigationCapture </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release detached CPU facts. </p>
+
+</div>
+</div>
+<a id="a62455e3826f1901a8a80dad7fd10bef2" name="a62455e3826f1901a8a80dad7fd10bef2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62455e3826f1901a8a80dad7fd10bef2">&#9670;&#160;</a></span>RTSNavigationCapture() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rts::RTSNavigationCapture::RTSNavigationCapture </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">RTSNavigationCapture</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer detached facts. </p>
+
+</div>
+</div>
+<a id="ab8a7bb0e5c08b6ae3263d1d2d2ad11b0" name="ab8a7bb0e5c08b6ae3263d1d2d2ad11b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8a7bb0e5c08b6ae3263d1d2d2ad11b0">&#9670;&#160;</a></span>RTSNavigationCapture() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rts::RTSNavigationCapture::RTSNavigationCapture </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">RTSNavigationCapture</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="acfec7181e3abbbb6c8ada69a5b0b8c7b" name="acfec7181e3abbbb6c8ada69a5b0b8c7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfec7181e3abbbb6c8ada69a5b0b8c7b">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">RTSNavigationCapture</a> &amp; eve::rts::RTSNavigationCapture::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">RTSNavigationCapture</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0e207da52e444eb6c52f0d34d3621485" name="a0e207da52e444eb6c52f0d34d3621485"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e207da52e444eb6c52f0d34d3621485">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">RTSNavigationCapture</a> &amp; eve::rts::RTSNavigationCapture::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">RTSNavigationCapture</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replace detached facts. </p>
+
+</div>
+</div>
+<a id="a53848cbc372ab520008e08ae63336915" name="a53848cbc372ab520008e08ae63336915"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53848cbc372ab520008e08ae63336915">&#9670;&#160;</a></span>parse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">RTSNavigationCapture</a> &gt; eve::rts::RTSNavigationCapture::parse </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a>&#160;</td>
+          <td class="paramname"><em>snapshot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>epoch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hash</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Admit strict v1 provider/tracker data without creating or claiming a provider. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">snapshot</td><td>Owned envelope; epoch must match its nonnil instance identity. </td></tr>
+    <tr><td class="paramname">hash</td><td>Synchronous verifier; never retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Detached state or unknown version/fields, malformed values, boundary or invariant failure. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Initial v1 has no implicit migration. Map/Crowd state and clocks still require joint admission; <a class="el" href="classeve_1_1rts_1_1RTS.html#a9f854a94b7c737df838a200cd069b07b" title="Bind a pristine restored provider and the captured tracker without publishing a new surface.">RTS::restoreNavigation</a> requires the exact provider prepared from this admitted provider state. @thread Pure CPU admission; no simulation, projection, registration or surface publication. @cost Verifies and copies full provider grids/caches per explicit load. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Input and live worlds remain unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1LogicalId.html#a0845c85926edc2b5f12f82f472ea0c6f">eve::LogicalId::fromParts()</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="classeve_1_1map_1_1PathfinderState.html#a63f450bd2107a5374cb7a30f5ccc1b16">eve::map::PathfinderState::prepareState()</a>, <a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#a00e35a5c1cd9eefdb6f81be9650709d1">provider()</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a44766ce89c0a6bd59c7e1860e782fc78">eve::UnknownVersion</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, and <a class="el" href="namespaceeve.html#ad5d8395b0fceb7a8575aedbc1eaf7111">eve::verifySnapshotEnvelope()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint.html#a103a81ae3ab553634ee72d36fbd5cbb9">eve::map_rts_spawn::RTSRuntimeCheckpoint::parse()</a>.</p>
+
+</div>
+</div>
+<a id="a00e35a5c1cd9eefdb6f81be9650709d1" name="a00e35a5c1cd9eefdb6f81be9650709d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00e35a5c1cd9eefdb6f81be9650709d1">&#9670;&#160;</a></span>provider()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">OptionalRef</a>&lt; const <a class="el" href="classeve_1_1map_1_1PathfinderState.html">map::PathfinderState</a> &gt; eve::rts::RTSNavigationCapture::provider </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow native provider facts until move/destruction; absent after move. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#a53848cbc372ab520008e08ae63336915">parse()</a>, and <a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#af828036ade774e2005f33f6472f5735c">seal()</a>.</p>
+
+</div>
+</div>
+<a id="a3df70693ec94e412581d3d80bd7f2118" name="a3df70693ec94e412581d3d80bd7f2118"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3df70693ec94e412581d3d80bd7f2118">&#9670;&#160;</a></span>saveEpoch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> eve::rts::RTSNavigationCapture::saveEpoch </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Joint epoch, or nil after move. </p>
+
+</div>
+</div>
+<a id="af828036ade774e2005f33f6472f5735c" name="af828036ade774e2005f33f6472f5735c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af828036ade774e2005f33f6472f5735c">&#9670;&#160;</a></span>seal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt; eve::rts::RTSNavigationCapture::seal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a>&#160;</td>
+          <td class="paramname"><em>revision</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hash</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Seal exact provider and publication tracking facts as <a class="el" href="namespaceeve_1_1rts.html">eve.rts</a>-navigation / rts:navigation v1. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">revision</td><td>Nonzero joint-save revision. </td></tr>
+    <tr><td class="paramname">tick</td><td>Caller-coordinated simulation boundary, not a wall clock. </td></tr>
+    <tr><td class="paramname">hash</td><td>Synchronous digest provider; never retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Owning envelope with complete map.pathfinder-state and nullable tracker, or invalid facts. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Copies all facts before invoking hash; does not synchronize or publish a navigation surface. @thread Immutable CPU encoding; caller synchronizes moves. No locks or gameplay callbacks. @cost Copies full provider grids/caches and tracking facts once per explicit joint save. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Source and live worlds remain unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1LogicalId.html#a0845c85926edc2b5f12f82f472ea0c6f">eve::LogicalId::fromParts()</a>, <a class="el" href="namespaceeve.html#ac76179e8dadfe597a5c1a225b67e551b">eve::makeSnapshotEnvelope()</a>, <a class="el" href="classeve_1_1Value.html#aec1ab0607c4131a57cf5d0a706aa5d92">eve::Value::object()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#a00e35a5c1cd9eefdb6f81be9650709d1">provider()</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, and <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="afa9664bf30e4dfcf6f47572fdf0bb79e" name="afa9664bf30e4dfcf6f47572fdf0bb79e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa9664bf30e4dfcf6f47572fdf0bb79e">&#9670;&#160;</a></span>RTS</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1rts_1_1RTS.html">RTS</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/rts/<a class="el" href="RTSNavigationCapture_8h.html">RTSNavigationCapture.h</a></li>
+<li>src/modules/rts/<a class="el" href="RTSCrowdSurfaceRuntime_8cpp.html">RTSCrowdSurfaceRuntime.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

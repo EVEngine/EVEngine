@@ -1,0 +1,619 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::map_rts_spawn::MapRTSSpawn::Impl结构体 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1map__rts__spawn.html">map_rts_spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1map__rts__spawn_1_1MapRTSSpawn.html">MapRTSSpawn</a></li><li class="navelem"><a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html">Impl</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-attribs">Public 属性</a> &#124;
+<a href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::map_rts_spawn::MapRTSSpawn::Impl结构体 参考</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a513c1a9fa3ee4f11e5fd44ae8bc8f7b1" id="r_a513c1a9fa3ee4f11e5fd44ae8bc8f7b1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a513c1a9fa3ee4f11e5fd44ae8bc8f7b1">prepare</a> (const std::string &amp;content, const std::string &amp;templateJson, const std::string &amp;bindingJson, const std::string &amp;ownerText, const std::string &amp;factionText, std::int64_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, float <a class="el" href="StylizeAttackVfx_8cpp.html#a5516cb7e2fddc92ffa1e3668e4250079">targetX</a>, float targetY)</td></tr>
+<tr class="separator:a513c1a9fa3ee4f11e5fd44ae8bc8f7b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af44673e5ebf0a2898bf76a10cc91d137" id="r_af44673e5ebf0a2898bf76a10cc91d137"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#af44673e5ebf0a2898bf76a10cc91d137">commit</a> ()</td></tr>
+<tr class="separator:af44673e5ebf0a2898bf76a10cc91d137"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ad0d77ebedbeef504849e29b30c25b3" id="r_a4ad0d77ebedbeef504849e29b30c25b3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a4ad0d77ebedbeef504849e29b30c25b3">advance</a> (std::int64_t <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, std::int64_t nanoseconds)</td></tr>
+<tr class="separator:a4ad0d77ebedbeef504849e29b30c25b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6a1b23b9b78c014d5351458c0e2fd8d" id="r_aa6a1b23b9b78c014d5351458c0e2fd8d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#aa6a1b23b9b78c014d5351458c0e2fd8d">captureState</a> () const</td></tr>
+<tr class="separator:aa6a1b23b9b78c014d5351458c0e2fd8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af260278555574718c4ea366afd197d02" id="r_af260278555574718c4ea366afd197d02"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#af260278555574718c4ea366afd197d02">freezeRuntime</a> (const std::string &amp;epochText, std::int64_t <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>)</td></tr>
+<tr class="separator:af260278555574718c4ea366afd197d02"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58a5d9017c980288b153d677fa84f37d" id="r_a58a5d9017c980288b153d677fa84f37d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a58a5d9017c980288b153d677fa84f37d">sealRuntime</a> ()</td></tr>
+<tr class="separator:a58a5d9017c980288b153d677fa84f37d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd26713a9f1663fb738dce9950e540cc" id="r_afd26713a9f1663fb738dce9950e540cc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#afd26713a9f1663fb738dce9950e540cc">prepareRuntimeRestore</a> (const std::string &amp;<a class="el" href="ProjectIndexAutomatic_8cpp.html#aefc35c7944eed319c89bc1b399f0eb67">file</a>, const std::string &amp;epochText)</td></tr>
+<tr class="separator:afd26713a9f1663fb738dce9950e540cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd639037aab7b8d310844d158ce00edc" id="r_afd639037aab7b8d310844d158ce00edc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#afd639037aab7b8d310844d158ce00edc">commitRuntimeRestore</a> ()</td></tr>
+<tr class="separator:afd639037aab7b8d310844d158ce00edc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24a018ca28eef6dc5ed44a89838f4ae7" id="r_a24a018ca28eef6dc5ed44a89838f4ae7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a24a018ca28eef6dc5ed44a89838f4ae7">close</a> ()</td></tr>
+<tr class="separator:a24a018ca28eef6dc5ed44a89838f4ae7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:a27df858a152808752ff554c6136e9902" id="r_a27df858a152808752ff554c6136e9902"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapRuntime.html">RTSMapRuntime</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a27df858a152808752ff554c6136e9902">candidate</a></td></tr>
+<tr class="separator:a27df858a152808752ff554c6136e9902"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe0f7d352a7a73e077d887ce771528eb" id="r_abe0f7d352a7a73e077d887ce771528eb"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapRuntime.html">RTSMapRuntime</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#abe0f7d352a7a73e077d887ce771528eb">runtime</a></td></tr>
+<tr class="separator:abe0f7d352a7a73e077d887ce771528eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9ce7483a09dca2ff3f847281c6821c4f" id="r_a9ce7483a09dca2ff3f847281c6821c4f"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; const <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint.html">RTSRuntimeCheckpoint</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a9ce7483a09dca2ff3f847281c6821c4f">checkpoint</a></td></tr>
+<tr class="separator:a9ce7483a09dca2ff3f847281c6821c4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6023454e527df86964de78196c75dfbe" id="r_a6023454e527df86964de78196c75dfbe"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html">PreparedRTSRuntimeRestore</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a6023454e527df86964de78196c75dfbe">restoration</a></td></tr>
+<tr class="separator:a6023454e527df86964de78196c75dfbe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac7bf4de7f1a35c53a2c44cd4e4910c50" id="r_ac7bf4de7f1a35c53a2c44cd4e4910c50"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#ac7bf4de7f1a35c53a2c44cd4e4910c50">busy</a> = false</td></tr>
+<tr class="separator:ac7bf4de7f1a35c53a2c44cd4e4910c50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a4ad0d77ebedbeef504849e29b30c25b3" name="a4ad0d77ebedbeef504849e29b30c25b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ad0d77ebedbeef504849e29b30c25b3">&#9670;&#160;</a></span>advance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::map_rts_spawn::MapRTSSpawn::Impl::advance </td>
+          <td>(</td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>tick</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>nanoseconds</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#ac7bf4de7f1a35c53a2c44cd4e4910c50">busy</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1Value.html#aec1ab0607c4131a57cf5d0a706aa5d92">eve::Value::object()</a>, <a class="el" href="AnimClip_8cpp.html#a53f27a3f1c01ff9b1949c52d887c92a5">report</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#abe0f7d352a7a73e077d887ce771528eb">runtime</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>.</p>
+
+</div>
+</div>
+<a id="aa6a1b23b9b78c014d5351458c0e2fd8d" name="aa6a1b23b9b78c014d5351458c0e2fd8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6a1b23b9b78c014d5351458c0e2fd8d">&#9670;&#160;</a></span>captureState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::map_rts_spawn::MapRTSSpawn::Impl::captureState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#ac7bf4de7f1a35c53a2c44cd4e4910c50">busy</a> , 以及 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#abe0f7d352a7a73e077d887ce771528eb">runtime</a>.</p>
+
+</div>
+</div>
+<a id="a24a018ca28eef6dc5ed44a89838f4ae7" name="a24a018ca28eef6dc5ed44a89838f4ae7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24a018ca28eef6dc5ed44a89838f4ae7">&#9670;&#160;</a></span>close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rts_spawn::MapRTSSpawn::Impl::close </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#ac7bf4de7f1a35c53a2c44cd4e4910c50">busy</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a27df858a152808752ff554c6136e9902">candidate</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a624c24d3973e790d23212b57f13e894b">closed</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a6023454e527df86964de78196c75dfbe">restoration</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#abe0f7d352a7a73e077d887ce771528eb">runtime</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="af44673e5ebf0a2898bf76a10cc91d137" name="af44673e5ebf0a2898bf76a10cc91d137"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af44673e5ebf0a2898bf76a10cc91d137">&#9670;&#160;</a></span>commit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rts_spawn::MapRTSSpawn::Impl::commit </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#ac7bf4de7f1a35c53a2c44cd4e4910c50">busy</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a27df858a152808752ff554c6136e9902">candidate</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#abe0f7d352a7a73e077d887ce771528eb">runtime</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="afd639037aab7b8d310844d158ce00edc" name="afd639037aab7b8d310844d158ce00edc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd639037aab7b8d310844d158ce00edc">&#9670;&#160;</a></span>commitRuntimeRestore()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rts_spawn::MapRTSSpawn::Impl::commitRuntimeRestore </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#ac7bf4de7f1a35c53a2c44cd4e4910c50">busy</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a27df858a152808752ff554c6136e9902">candidate</a>, <a class="el" href="Coupling3DStep_8cpp.html#a28712f511a3687635fff96e084fdab9a">committed</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a6023454e527df86964de78196c75dfbe">restoration</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#abe0f7d352a7a73e077d887ce771528eb">runtime</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="af260278555574718c4ea366afd197d02" name="af260278555574718c4ea366afd197d02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af260278555574718c4ea366afd197d02">&#9670;&#160;</a></span>freezeRuntime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rts_spawn::MapRTSSpawn::Impl::freezeRuntime </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>epochText</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>revision</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#ac7bf4de7f1a35c53a2c44cd4e4910c50">busy</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a9ce7483a09dca2ff3f847281c6821c4f">checkpoint</a>, <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="TimeStop_8cpp.html#a9ec42de702ac1fcf2d7307c5a2415b94">frozen</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a7fcee5707bbd522a569a36747b885fdd">eve::detail::Id128&lt; Tag &gt;::parse()</a>, <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#abe0f7d352a7a73e077d887ce771528eb">runtime</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a513c1a9fa3ee4f11e5fd44ae8bc8f7b1" name="a513c1a9fa3ee4f11e5fd44ae8bc8f7b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a513c1a9fa3ee4f11e5fd44ae8bc8f7b1">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rts_spawn::MapRTSSpawn::Impl::prepare </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>content</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>templateJson</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>bindingJson</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>ownerText</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>factionText</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>seed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>targetX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>targetY</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1rts.html#a6dd5454eb67a8ce170d34106833c4884a364dce30a8b9b040a3938b09d9932a4a">eve::rts::AttackMove</a>, <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#ac7bf4de7f1a35c53a2c44cd4e4910c50">busy</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a27df858a152808752ff554c6136e9902">candidate</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="classeve_1_1SubjectRef.html#a5fd377bc8433d080ceabad1bd5166fd6">eve::SubjectRef::fromPersistentId()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a7fcee5707bbd522a569a36747b885fdd">eve::detail::Id128&lt; Tag &gt;::parse()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapRuntime.html#a0a06bc7fb3295d2ef2e9d1e6f3f149d4">eve::map_rts_spawn::RTSMapRuntime::prepare()</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a6023454e527df86964de78196c75dfbe">restoration</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#abe0f7d352a7a73e077d887ce771528eb">runtime</a>, <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="StylizeAttackVfx_8cpp.html#a5516cb7e2fddc92ffa1e3668e4250079">targetX</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a161aa3c0b31ba6ea5afb6bbc7d8c64cd">templates</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a> , 以及 <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>.</p>
+
+</div>
+</div>
+<a id="afd26713a9f1663fb738dce9950e540cc" name="afd26713a9f1663fb738dce9950e540cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd26713a9f1663fb738dce9950e540cc">&#9670;&#160;</a></span>prepareRuntimeRestore()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rts_spawn::MapRTSSpawn::Impl::prepareRuntimeRestore </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>file</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>epochText</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#ac7bf4de7f1a35c53a2c44cd4e4910c50">busy</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a27df858a152808752ff554c6136e9902">candidate</a>, <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#aefc35c7944eed319c89bc1b399f0eb67">file</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint.html#a103a81ae3ab553634ee72d36fbd5cbb9">eve::map_rts_spawn::RTSRuntimeCheckpoint::parse()</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a7fcee5707bbd522a569a36747b885fdd">eve::detail::Id128&lt; Tag &gt;::parse()</a>, <a class="el" href="namespaceeve.html#a621af260c952e45ba0ff99974db42cd7">eve::parseSnapshotEnvelope()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html#a3d2aee1b99864924111d5b08dcd44a3c">eve::map_rts_spawn::PreparedRTSRuntimeRestore::prepare()</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a6023454e527df86964de78196c75dfbe">restoration</a>, <a class="el" href="namespaceeve.html#ab018e7d181b1bc3474a356f0948121ec">eve::snapshotContentHashProvider()</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a58a5d9017c980288b153d677fa84f37d" name="a58a5d9017c980288b153d677fa84f37d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58a5d9017c980288b153d677fa84f37d">&#9670;&#160;</a></span>sealRuntime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::map_rts_spawn::MapRTSSpawn::Impl::sealRuntime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#ac7bf4de7f1a35c53a2c44cd4e4910c50">busy</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a9ce7483a09dca2ff3f847281c6821c4f">checkpoint</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Freeze_8cpp.html#afc4201e3327a27220311b799ff2b9e55">sealed</a>, <a class="el" href="namespaceeve.html#a88fa47382a7db88ab2831d1433518549">eve::serializeSnapshotEnvelope()</a> , 以及 <a class="el" href="namespaceeve.html#ab018e7d181b1bc3474a356f0948121ec">eve::snapshotContentHashProvider()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">类成员变量说明</h2>
+<a id="ac7bf4de7f1a35c53a2c44cd4e4910c50" name="ac7bf4de7f1a35c53a2c44cd4e4910c50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7bf4de7f1a35c53a2c44cd4e4910c50">&#9670;&#160;</a></span>busy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::map_rts_spawn::MapRTSSpawn::Impl::busy = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a4ad0d77ebedbeef504849e29b30c25b3">advance()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#aa6a1b23b9b78c014d5351458c0e2fd8d">captureState()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a24a018ca28eef6dc5ed44a89838f4ae7">close()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#af44673e5ebf0a2898bf76a10cc91d137">commit()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#afd639037aab7b8d310844d158ce00edc">commitRuntimeRestore()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#af260278555574718c4ea366afd197d02">freezeRuntime()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a513c1a9fa3ee4f11e5fd44ae8bc8f7b1">prepare()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#afd26713a9f1663fb738dce9950e540cc">prepareRuntimeRestore()</a> , 以及 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a58a5d9017c980288b153d677fa84f37d">sealRuntime()</a>.</p>
+
+</div>
+</div>
+<a id="a27df858a152808752ff554c6136e9902" name="a27df858a152808752ff554c6136e9902"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27df858a152808752ff554c6136e9902">&#9670;&#160;</a></span>candidate</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapRuntime.html">RTSMapRuntime</a>&gt; eve::map_rts_spawn::MapRTSSpawn::Impl::candidate</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a24a018ca28eef6dc5ed44a89838f4ae7">close()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#af44673e5ebf0a2898bf76a10cc91d137">commit()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#afd639037aab7b8d310844d158ce00edc">commitRuntimeRestore()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a513c1a9fa3ee4f11e5fd44ae8bc8f7b1">prepare()</a> , 以及 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#afd26713a9f1663fb738dce9950e540cc">prepareRuntimeRestore()</a>.</p>
+
+</div>
+</div>
+<a id="a9ce7483a09dca2ff3f847281c6821c4f" name="a9ce7483a09dca2ff3f847281c6821c4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ce7483a09dca2ff3f847281c6821c4f">&#9670;&#160;</a></span>checkpoint</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;const <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint.html">RTSRuntimeCheckpoint</a>&gt; eve::map_rts_spawn::MapRTSSpawn::Impl::checkpoint</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#af260278555574718c4ea366afd197d02">freezeRuntime()</a> , 以及 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a58a5d9017c980288b153d677fa84f37d">sealRuntime()</a>.</p>
+
+</div>
+</div>
+<a id="a6023454e527df86964de78196c75dfbe" name="a6023454e527df86964de78196c75dfbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6023454e527df86964de78196c75dfbe">&#9670;&#160;</a></span>restoration</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html">PreparedRTSRuntimeRestore</a>&gt; eve::map_rts_spawn::MapRTSSpawn::Impl::restoration</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a24a018ca28eef6dc5ed44a89838f4ae7">close()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#afd639037aab7b8d310844d158ce00edc">commitRuntimeRestore()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a513c1a9fa3ee4f11e5fd44ae8bc8f7b1">prepare()</a> , 以及 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#afd26713a9f1663fb738dce9950e540cc">prepareRuntimeRestore()</a>.</p>
+
+</div>
+</div>
+<a id="abe0f7d352a7a73e077d887ce771528eb" name="abe0f7d352a7a73e077d887ce771528eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe0f7d352a7a73e077d887ce771528eb">&#9670;&#160;</a></span>runtime</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapRuntime.html">RTSMapRuntime</a>&gt; eve::map_rts_spawn::MapRTSSpawn::Impl::runtime</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a4ad0d77ebedbeef504849e29b30c25b3">advance()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#aa6a1b23b9b78c014d5351458c0e2fd8d">captureState()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a24a018ca28eef6dc5ed44a89838f4ae7">close()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#af44673e5ebf0a2898bf76a10cc91d137">commit()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#afd639037aab7b8d310844d158ce00edc">commitRuntimeRestore()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#af260278555574718c4ea366afd197d02">freezeRuntime()</a> , 以及 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a513c1a9fa3ee4f11e5fd44ae8bc8f7b1">prepare()</a>.</p>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li>src/modules/map/rts_spawn/<a class="el" href="MapRTSSpawn_8cpp.html">MapRTSSpawn.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

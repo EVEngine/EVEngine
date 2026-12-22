@@ -1,0 +1,424 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::TerrainStampSettings Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html">TerrainStampSettings</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1procgen_1_1TerrainStampSettings-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::TerrainStampSettings Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a> configuration for a rectangular stamp in world X/Z coordinates.  
+ <a href="structeve_1_1procgen_1_1TerrainStampSettings.html#details">More...</a></p>
+
+<p><code>#include &lt;TerrainStamp.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ab59f6b4bf277f8bb1816bcabff699a05" id="r_ab59f6b4bf277f8bb1816bcabff699a05"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html#ab59f6b4bf277f8bb1816bcabff699a05">originX</a> = 0</td></tr>
+<tr class="separator:ab59f6b4bf277f8bb1816bcabff699a05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab04d06be8c803bce553ecf1335a732ad" id="r_ab04d06be8c803bce553ecf1335a732ad"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html#ab04d06be8c803bce553ecf1335a732ad">originZ</a> = 0</td></tr>
+<tr class="separator:ab04d06be8c803bce553ecf1335a732ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4cf779ff2cf068d40a337538cc4fe1b3" id="r_a4cf779ff2cf068d40a337538cc4fe1b3"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html#a4cf779ff2cf068d40a337538cc4fe1b3">spacingX</a> = 1</td></tr>
+<tr class="separator:a4cf779ff2cf068d40a337538cc4fe1b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8dc058da3d30f03639a50b94bfe01808" id="r_a8dc058da3d30f03639a50b94bfe01808"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html#a8dc058da3d30f03639a50b94bfe01808">spacingZ</a> = 1</td></tr>
+<tr class="separator:a8dc058da3d30f03639a50b94bfe01808"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2643a08ea9ff2c6ff5728c62cc5c47b7" id="r_a2643a08ea9ff2c6ff5728c62cc5c47b7"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html#a2643a08ea9ff2c6ff5728c62cc5c47b7">centerX</a> = 0</td></tr>
+<tr class="separator:a2643a08ea9ff2c6ff5728c62cc5c47b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06cf4c291a28655ec9295337104b15c8" id="r_a06cf4c291a28655ec9295337104b15c8"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html#a06cf4c291a28655ec9295337104b15c8">centerZ</a> = 0</td></tr>
+<tr class="separator:a06cf4c291a28655ec9295337104b15c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf1b87f8ba2fc6474821c2111d3e702e" id="r_adf1b87f8ba2fc6474821c2111d3e702e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html#adf1b87f8ba2fc6474821c2111d3e702e">width</a> = 1</td></tr>
+<tr class="separator:adf1b87f8ba2fc6474821c2111d3e702e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c98d9f76bf092ebff181871724c112f" id="r_a4c98d9f76bf092ebff181871724c112f"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html#a4c98d9f76bf092ebff181871724c112f">depth</a> = 1</td></tr>
+<tr class="separator:a4c98d9f76bf092ebff181871724c112f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4c45b3352f8ca9d938ff9305c88e587" id="r_af4c45b3352f8ca9d938ff9305c88e587"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html#af4c45b3352f8ca9d938ff9305c88e587">rotation</a> = 0</td></tr>
+<tr class="separator:af4c45b3352f8ca9d938ff9305c88e587"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64255a9804e26ca0abc74e954d2c167e" id="r_a64255a9804e26ca0abc74e954d2c167e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html#a64255a9804e26ca0abc74e954d2c167e">amplitude</a> = 1</td></tr>
+<tr class="separator:a64255a9804e26ca0abc74e954d2c167e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a756c32d93376acb378ef3b5d24e8c379" id="r_a756c32d93376acb378ef3b5d24e8c379"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html#a756c32d93376acb378ef3b5d24e8c379">baseHeight</a> = 0</td></tr>
+<tr class="separator:a756c32d93376acb378ef3b5d24e8c379"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd9efcdb5d3fd234764986c822a69de4" id="r_afd9efcdb5d3fd234764986c822a69de4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html#afd9efcdb5d3fd234764986c822a69de4">blendStrength</a> = 0.5<a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a></td></tr>
+<tr class="separator:afd9efcdb5d3fd234764986c822a69de4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac06f53f5419259827083061ae166bbc9" id="r_ac06f53f5419259827083061ae166bbc9"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html#ac06f53f5419259827083061ae166bbc9">smoothWidth</a> = 0</td></tr>
+<tr class="memdesc:ac06f53f5419259827083061ae166bbc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">SmoothRaise height-difference band in height units; zero is hard max.  <br /></td></tr>
+<tr class="separator:ac06f53f5419259827083061ae166bbc9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adbc88b1bb7f859f766fc7e2518f23dde" id="r_adbc88b1bb7f859f766fc7e2518f23dde"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html#adbc88b1bb7f859f766fc7e2518f23dde">edgeFade</a> = 0</td></tr>
+<tr class="memdesc:adbc88b1bb7f859f766fc7e2518f23dde"><td class="mdescLeft">&#160;</td><td class="mdescRight">SmoothRaise fade distance inward from each rectangle edge, in world X/Z units; zero disables fade.  <br /></td></tr>
+<tr class="separator:adbc88b1bb7f859f766fc7e2518f23dde"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aabaf5e9f4cc169b41c29238985b019ba" id="r_aabaf5e9f4cc169b41c29238985b019ba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1procgen.html#accb1a6caf9344b443b234e40cdc2123c">TerrainStampOperation</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1TerrainStampSettings.html#aabaf5e9f4cc169b41c29238985b019ba">operation</a> = <a class="el" href="namespaceeve_1_1procgen.html#accb1a6caf9344b443b234e40cdc2123ca36ec8dc76bf55896199b1276242944af">TerrainStampOperation::Raise</a></td></tr>
+<tr class="separator:aabaf5e9f4cc169b41c29238985b019ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a> configuration for a rectangular stamp in world X/Z coordinates. </p>
+<p>Terrain sample (x,y) is at (originX+x*spacingX, originZ+y*spacingZ). Stamp width/depth span its first and last texel. Positive rotation is counterclockwise in the X/Z plane; radians. No time or randomness is used. Heights are finite, unbounded world heights, not normalized/packed values. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a64255a9804e26ca0abc74e954d2c167e" name="a64255a9804e26ca0abc74e954d2c167e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64255a9804e26ca0abc74e954d2c167e">&#9670;&#160;</a></span>amplitude</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::TerrainStampSettings::amplitude = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a8de7051b8d0cf29773029d06c4d8990e">eve::procgen::exposeTerrainStampSettings()</a>.</p>
+
+</div>
+</div>
+<a id="a756c32d93376acb378ef3b5d24e8c379" name="a756c32d93376acb378ef3b5d24e8c379"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a756c32d93376acb378ef3b5d24e8c379">&#9670;&#160;</a></span>baseHeight</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::TerrainStampSettings::baseHeight = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a8de7051b8d0cf29773029d06c4d8990e">eve::procgen::exposeTerrainStampSettings()</a>.</p>
+
+</div>
+</div>
+<a id="afd9efcdb5d3fd234764986c822a69de4" name="afd9efcdb5d3fd234764986c822a69de4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd9efcdb5d3fd234764986c822a69de4">&#9670;&#160;</a></span>blendStrength</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::TerrainStampSettings::blendStrength = 0.5<a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a8de7051b8d0cf29773029d06c4d8990e">eve::procgen::exposeTerrainStampSettings()</a>.</p>
+
+</div>
+</div>
+<a id="a2643a08ea9ff2c6ff5728c62cc5c47b7" name="a2643a08ea9ff2c6ff5728c62cc5c47b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2643a08ea9ff2c6ff5728c62cc5c47b7">&#9670;&#160;</a></span>centerX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::TerrainStampSettings::centerX = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a06cf4c291a28655ec9295337104b15c8" name="a06cf4c291a28655ec9295337104b15c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06cf4c291a28655ec9295337104b15c8">&#9670;&#160;</a></span>centerZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::TerrainStampSettings::centerZ = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4c98d9f76bf092ebff181871724c112f" name="a4c98d9f76bf092ebff181871724c112f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c98d9f76bf092ebff181871724c112f">&#9670;&#160;</a></span>depth</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::TerrainStampSettings::depth = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adbc88b1bb7f859f766fc7e2518f23dde" name="adbc88b1bb7f859f766fc7e2518f23dde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbc88b1bb7f859f766fc7e2518f23dde">&#9670;&#160;</a></span>edgeFade</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::TerrainStampSettings::edgeFade = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>SmoothRaise fade distance inward from each rectangle edge, in world X/Z units; zero disables fade. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a8de7051b8d0cf29773029d06c4d8990e">eve::procgen::exposeTerrainStampSettings()</a>.</p>
+
+</div>
+</div>
+<a id="aabaf5e9f4cc169b41c29238985b019ba" name="aabaf5e9f4cc169b41c29238985b019ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabaf5e9f4cc169b41c29238985b019ba">&#9670;&#160;</a></span>operation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1procgen.html#accb1a6caf9344b443b234e40cdc2123c">TerrainStampOperation</a> eve::procgen::TerrainStampSettings::operation = <a class="el" href="namespaceeve_1_1procgen.html#accb1a6caf9344b443b234e40cdc2123ca36ec8dc76bf55896199b1276242944af">TerrainStampOperation::Raise</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab59f6b4bf277f8bb1816bcabff699a05" name="ab59f6b4bf277f8bb1816bcabff699a05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab59f6b4bf277f8bb1816bcabff699a05">&#9670;&#160;</a></span>originX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::TerrainStampSettings::originX = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a23bfb193d513bad27ffcd93b273ea77a">eve::procgen::applyTerrainStampMultiTile()</a>, and <a class="el" href="classeve_1_1procgen_1_1PcgRuntimeStamper.html#aeb63885dedfd037d166f0b9faed7b09b">eve::procgen::PcgRuntimeStamper::execute()</a>.</p>
+
+</div>
+</div>
+<a id="ab04d06be8c803bce553ecf1335a732ad" name="ab04d06be8c803bce553ecf1335a732ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab04d06be8c803bce553ecf1335a732ad">&#9670;&#160;</a></span>originZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::TerrainStampSettings::originZ = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a23bfb193d513bad27ffcd93b273ea77a">eve::procgen::applyTerrainStampMultiTile()</a>.</p>
+
+</div>
+</div>
+<a id="af4c45b3352f8ca9d938ff9305c88e587" name="af4c45b3352f8ca9d938ff9305c88e587"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4c45b3352f8ca9d938ff9305c88e587">&#9670;&#160;</a></span>rotation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::TerrainStampSettings::rotation = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac06f53f5419259827083061ae166bbc9" name="ac06f53f5419259827083061ae166bbc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac06f53f5419259827083061ae166bbc9">&#9670;&#160;</a></span>smoothWidth</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::TerrainStampSettings::smoothWidth = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>SmoothRaise height-difference band in height units; zero is hard max. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a8de7051b8d0cf29773029d06c4d8990e">eve::procgen::exposeTerrainStampSettings()</a>.</p>
+
+</div>
+</div>
+<a id="a4cf779ff2cf068d40a337538cc4fe1b3" name="a4cf779ff2cf068d40a337538cc4fe1b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cf779ff2cf068d40a337538cc4fe1b3">&#9670;&#160;</a></span>spacingX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::TerrainStampSettings::spacingX = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a23bfb193d513bad27ffcd93b273ea77a">eve::procgen::applyTerrainStampMultiTile()</a>.</p>
+
+</div>
+</div>
+<a id="a8dc058da3d30f03639a50b94bfe01808" name="a8dc058da3d30f03639a50b94bfe01808"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8dc058da3d30f03639a50b94bfe01808">&#9670;&#160;</a></span>spacingZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::TerrainStampSettings::spacingZ = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a23bfb193d513bad27ffcd93b273ea77a">eve::procgen::applyTerrainStampMultiTile()</a>.</p>
+
+</div>
+</div>
+<a id="adf1b87f8ba2fc6474821c2111d3e702e" name="adf1b87f8ba2fc6474821c2111d3e702e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf1b87f8ba2fc6474821c2111d3e702e">&#9670;&#160;</a></span>width</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::TerrainStampSettings::width = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/procgen/heightmap/<a class="el" href="TerrainStamp_8h.html">TerrainStamp.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

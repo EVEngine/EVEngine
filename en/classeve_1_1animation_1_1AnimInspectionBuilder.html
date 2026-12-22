@@ -1,0 +1,244 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::animation::AnimInspectionBuilder Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation.html">animation</a></li><li class="navelem"><a class="el" href="classeve_1_1animation_1_1AnimInspectionBuilder.html">AnimInspectionBuilder</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1animation_1_1AnimInspectionBuilder-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::animation::AnimInspectionBuilder Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Build independent clip poses without changing playback, events, root motion or skin caches.  
+ <a href="classeve_1_1animation_1_1AnimInspectionBuilder.html#details">More...</a></p>
+
+<p><code>#include &lt;AnimInspection.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a9dd190665f0e3f51506dcc8f857e9502" id="r_a9dd190665f0e3f51506dcc8f857e9502"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1AnimInspectionBuilder.html#a9dd190665f0e3f51506dcc8f857e9502">AnimInspectionBuilder</a> (std::vector&lt; <a class="el" href="structeve_1_1animation_1_1AnimInspectionTime.html">AnimInspectionTime</a> &gt; times)</td></tr>
+<tr class="memdesc:a9dd190665f0e3f51506dcc8f857e9502"><td class="mdescLeft">&#160;</td><td class="mdescRight">Own an explicit schedule; validation happens atomically in <a class="el" href="RPGBalance_8cpp.html#a0f20070157861960141245e3d7018d1d">build()</a>.  <br /></td></tr>
+<tr class="separator:a9dd190665f0e3f51506dcc8f857e9502"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85b880b3b876e6526dec0179a04829b6" id="r_a85b880b3b876e6526dec0179a04829b6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1animation_1_1AnimInspectionFrame.html">AnimInspectionFrame</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1AnimInspectionBuilder.html#a85b880b3b876e6526dec0179a04829b6">build</a> (const <a class="el" href="classeve_1_1animation_1_1AnimClip.html">AnimClip</a> &amp;<a class="el" href="GraphicsVirtualGeometry_8cpp.html#a30a948bc4ba3defbec563e070a66fbc6">clip</a>, const <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> &amp;skeleton, const <a class="el" href="classeve_1_1animation_1_1AnimSkin.html">AnimSkin</a> &amp;<a class="el" href="ActRuntime_8cpp.html#a5d4e3793fe01f776a52f797f47fc42a0">skin</a>) const</td></tr>
+<tr class="memdesc:a85b880b3b876e6526dec0179a04829b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate all requested poses into independent palettes or return a diagnostic.  <br /></td></tr>
+<tr class="separator:a85b880b3b876e6526dec0179a04829b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Build independent clip poses without changing playback, events, root motion or skin caches. </p>
+<p>Times are explicit: callers resolve fps and looping before construction. Up to 16 samples, 4096 skeleton bones and 4096 skin joints. Clamped clip endpoints include the final pose even for a looping source clip. Root motion stays in the sampled pose; no graph, IK or procedural solver runs. @thread Owner thread with immutable inputs for the entire build; no callbacks or retained references. @lifetime The builder owns its schedule; returned frames own all data and survive source destruction. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a9dd190665f0e3f51506dcc8f857e9502" name="a9dd190665f0e3f51506dcc8f857e9502"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9dd190665f0e3f51506dcc8f857e9502">&#9670;&#160;</a></span>AnimInspectionBuilder()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::animation::AnimInspectionBuilder::AnimInspectionBuilder </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1animation_1_1AnimInspectionTime.html">AnimInspectionTime</a> &gt;&#160;</td>
+          <td class="paramname"><em>times</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Own an explicit schedule; validation happens atomically in <a class="el" href="RPGBalance_8cpp.html#a0f20070157861960141245e3d7018d1d">build()</a>. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a85b880b3b876e6526dec0179a04829b6" name="a85b880b3b876e6526dec0179a04829b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85b880b3b876e6526dec0179a04829b6">&#9670;&#160;</a></span>build()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1animation_1_1AnimInspectionFrame.html">AnimInspectionFrame</a> &gt; &gt; eve::animation::AnimInspectionBuilder::build </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimClip.html">AnimClip</a> &amp;&#160;</td>
+          <td class="paramname"><em>clip</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> &amp;&#160;</td>
+          <td class="paramname"><em>skeleton</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimSkin.html">AnimSkin</a> &amp;&#160;</td>
+          <td class="paramname"><em>skin</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Evaluate all requested poses into independent palettes or return a diagnostic. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">clip</td><td>Borrowed clip, authored against the supplied skeleton's track indices. </td></tr>
+    <tr><td class="paramname">skeleton</td><td>Borrowed skeleton; all skin joint indices and names must match it. </td></tr>
+    <tr><td class="paramname">skin</td><td>Borrowed skin binding; its mutable palette and deformation caches remain unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Fully owning frames, or InvalidArgument for time, identity, size or finite-value violations. @cost Up to 16 pose evaluations plus joint matrix products per build; reuse the returned frames. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Same inputs are repeatable within a build; cross-platform float comparisons use tolerance. </dd></dl>
+
+<p class="reference">References <a class="el" href="AnimFullBodyIK_8cpp.html#a879433977cf1b60713c6a31704c91ab6">bone</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a58fb98effd5fe6180e79cd9cfc3fd6de">bones</a>, <a class="el" href="GraphicsVirtualGeometry_8cpp.html#a30a948bc4ba3defbec563e070a66fbc6">clip</a>, <a class="el" href="SpellFragmentCompiler_8cpp.html#a4edccbdb3071d02294d441b32afd6472">element</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>, <a class="el" href="structeve_1_1animation_1_1Mat4.html#ad146c8f5918bfd9cd50b766878ad34a5">eve::animation::Mat4::fromTRS()</a>, <a class="el" href="structeve_1_1animation_1_1Mat4.html#aaa416a8d97f04f4eface5ef63c650d52">eve::animation::Mat4::identity()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="SceneAuthoring_8cpp.html#ac3db921d23125e124ca75a6f8a203b12">matrix</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="structeve_1_1animation_1_1Mat4.html#ae1b780215fcedb4e81a9d1fb12f66a02">eve::animation::Mat4::mul()</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="ActRuntime_8cpp.html#a5d4e3793fe01f776a52f797f47fc42a0">skin</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/animation/<a class="el" href="AnimInspection_8h.html">AnimInspection.h</a></li>
+<li>src/modules/animation/<a class="el" href="AnimInspection_8cpp.html">AnimInspection.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

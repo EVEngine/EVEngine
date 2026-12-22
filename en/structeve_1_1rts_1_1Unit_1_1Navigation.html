@@ -1,0 +1,430 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rts::Unit::Navigation Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rts.html">rts</a></li><li class="navelem"><a class="el" href="classeve_1_1rts_1_1Unit.html">Unit</a></li><li class="navelem"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Navigation.html">Navigation</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1rts_1_1Unit_1_1Navigation-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rts::Unit::Navigation Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="classeve_1_1rts_1_1RTS.html" title="Owns RTS root entities and coordinates the phase-one systems.">RTS</a> projection of a canonical map path; the map provider remains the grid authority.  
+ <a href="structeve_1_1rts_1_1Unit_1_1Navigation.html#details">More...</a></p>
+
+<p><code>#include &lt;RTSTypes.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a400fdfd034e649f64d88db7b24e84053" id="r_a400fdfd034e649f64d88db7b24e84053"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1rts_1_1WorldPosition.html">WorldPosition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Navigation.html#a400fdfd034e649f64d88db7b24e84053">waypoints</a></td></tr>
+<tr class="separator:a400fdfd034e649f64d88db7b24e84053"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abecd75ffb062db04ba684418a7217401" id="r_abecd75ffb062db04ba684418a7217401"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Navigation.html#abecd75ffb062db04ba684418a7217401">waypointIndex</a> = 0</td></tr>
+<tr class="separator:abecd75ffb062db04ba684418a7217401"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09f2a55f42fe115b3a434b4e93eea7b9" id="r_a09f2a55f42fe115b3a434b4e93eea7b9"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Navigation.html#a09f2a55f42fe115b3a434b4e93eea7b9">plannedOrderId</a></td></tr>
+<tr class="separator:a09f2a55f42fe115b3a434b4e93eea7b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a986d07119951e5269d6eb098edd44ab1" id="r_a986d07119951e5269d6eb098edd44ab1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1rts_1_1WorldPosition.html">WorldPosition</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Navigation.html#a986d07119951e5269d6eb098edd44ab1">plannedGoal</a></td></tr>
+<tr class="separator:a986d07119951e5269d6eb098edd44ab1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e378a4ed8ed1b88f0a2ac586308fe02" id="r_a2e378a4ed8ed1b88f0a2ac586308fe02"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1rts_1_1WorldPosition.html">WorldPosition</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Navigation.html#a2e378a4ed8ed1b88f0a2ac586308fe02">patrolOrigin</a></td></tr>
+<tr class="separator:a2e378a4ed8ed1b88f0a2ac586308fe02"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6dba3fdb8cb2a193afb2a3bb6622c239" id="r_a6dba3fdb8cb2a193afb2a3bb6622c239"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Navigation.html#a6dba3fdb8cb2a193afb2a3bb6622c239">movementPriority</a> = 0</td></tr>
+<tr class="separator:a6dba3fdb8cb2a193afb2a3bb6622c239"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5642618b8a202da1d974ceaf543eaddc" id="r_a5642618b8a202da1d974ceaf543eaddc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Navigation.html#a5642618b8a202da1d974ceaf543eaddc">patrolInitialized</a> = false</td></tr>
+<tr class="separator:a5642618b8a202da1d974ceaf543eaddc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a684818bc2c5ca4f2f01cb928e10364f1" id="r_a684818bc2c5ca4f2f01cb928e10364f1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Navigation.html#a684818bc2c5ca4f2f01cb928e10364f1">patrolTowardTarget</a> = true</td></tr>
+<tr class="separator:a684818bc2c5ca4f2f01cb928e10364f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2cc72ba3047b614e7668d789860f7b0f" id="r_a2cc72ba3047b614e7668d789860f7b0f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Navigation.html#a2cc72ba3047b614e7668d789860f7b0f">trafficWaiting</a> = false</td></tr>
+<tr class="separator:a2cc72ba3047b614e7668d789860f7b0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99e966af9f528cceef809706c46e38ef" id="r_a99e966af9f528cceef809706c46e38ef"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Navigation.html#a99e966af9f528cceef809706c46e38ef">unreachable</a> = false</td></tr>
+<tr class="separator:a99e966af9f528cceef809706c46e38ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60af9d5d0e525abe11c3b3e3551cb111" id="r_a60af9d5d0e525abe11c3b3e3551cb111"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Navigation.html#a60af9d5d0e525abe11c3b3e3551cb111">unreachableReported</a> = false</td></tr>
+<tr class="separator:a60af9d5d0e525abe11c3b3e3551cb111"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad3d506714cce7b44d159c763a6d91577" id="r_ad3d506714cce7b44d159c763a6d91577"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Navigation.html#ad3d506714cce7b44d159c763a6d91577">formationSpeedFactor</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:ad3d506714cce7b44d159c763a6d91577"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rebuilt movement-group projection; never an independent speed authority.  <br /></td></tr>
+<tr class="separator:ad3d506714cce7b44d159c763a6d91577"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a48bc8696350941843242a6057379fa03" id="r_a48bc8696350941843242a6057379fa03"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structeve_1_1rts_1_1WorldPosition.html">WorldPosition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Navigation.html#a48bc8696350941843242a6057379fa03">formationTarget</a></td></tr>
+<tr class="memdesc:a48bc8696350941843242a6057379fa03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Derived moving slot; rebuilt each step, excluded from saves.  <br /></td></tr>
+<tr class="separator:a48bc8696350941843242a6057379fa03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a89357611da0d72534964145a182d29c0" id="r_a89357611da0d72534964145a182d29c0"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structeve_1_1rts_1_1WorldPosition.html">WorldPosition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Navigation.html#a89357611da0d72534964145a182d29c0">combatSlotTarget</a></td></tr>
+<tr class="memdesc:a89357611da0d72534964145a182d29c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Derived infantry melee approach slot; expires each step, excluded from saves.  <br /></td></tr>
+<tr class="separator:a89357611da0d72534964145a182d29c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7ce78b6397e4ff08f130b4cc51738251" id="r_a7ce78b6397e4ff08f130b4cc51738251"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Navigation.html#a7ce78b6397e4ff08f130b4cc51738251">combatSlotWaiting</a> = false</td></tr>
+<tr class="memdesc:a7ce78b6397e4ff08f130b4cc51738251"><td class="mdescLeft">&#160;</td><td class="mdescRight">Derived rear-row admission; suppresses melee firing, not physical contact.  <br /></td></tr>
+<tr class="separator:a7ce78b6397e4ff08f130b4cc51738251"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd8b7f7e40c8dc5de4a18e9e112f2bfc" id="r_acd8b7f7e40c8dc5de4a18e9e112f2bfc"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structeve_1_1rts_1_1WorldPosition.html">WorldPosition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1Unit_1_1Navigation.html#acd8b7f7e40c8dc5de4a18e9e112f2bfc">trafficRecoveryTarget</a></td></tr>
+<tr class="memdesc:acd8b7f7e40c8dc5de4a18e9e112f2bfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Derived evacuation step; does not replace the order.  <br /></td></tr>
+<tr class="separator:acd8b7f7e40c8dc5de4a18e9e112f2bfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="classeve_1_1rts_1_1RTS.html" title="Owns RTS root entities and coordinates the phase-one systems.">RTS</a> projection of a canonical map path; the map provider remains the grid authority. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a89357611da0d72534964145a182d29c0" name="a89357611da0d72534964145a182d29c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89357611da0d72534964145a182d29c0">&#9670;&#160;</a></span>combatSlotTarget</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="structeve_1_1rts_1_1WorldPosition.html">WorldPosition</a>&gt; eve::rts::Unit::Navigation::combatSlotTarget</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Derived infantry melee approach slot; expires each step, excluded from saves. </p>
+
+</div>
+</div>
+<a id="a7ce78b6397e4ff08f130b4cc51738251" name="a7ce78b6397e4ff08f130b4cc51738251"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ce78b6397e4ff08f130b4cc51738251">&#9670;&#160;</a></span>combatSlotWaiting</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::Unit::Navigation::combatSlotWaiting = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Derived rear-row admission; suppresses melee firing, not physical contact. </p>
+
+</div>
+</div>
+<a id="ad3d506714cce7b44d159c763a6d91577" name="ad3d506714cce7b44d159c763a6d91577"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3d506714cce7b44d159c763a6d91577">&#9670;&#160;</a></span>formationSpeedFactor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::Unit::Navigation::formationSpeedFactor = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rebuilt movement-group projection; never an independent speed authority. </p>
+
+</div>
+</div>
+<a id="a48bc8696350941843242a6057379fa03" name="a48bc8696350941843242a6057379fa03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48bc8696350941843242a6057379fa03">&#9670;&#160;</a></span>formationTarget</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="structeve_1_1rts_1_1WorldPosition.html">WorldPosition</a>&gt; eve::rts::Unit::Navigation::formationTarget</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Derived moving slot; rebuilt each step, excluded from saves. </p>
+
+</div>
+</div>
+<a id="a6dba3fdb8cb2a193afb2a3bb6622c239" name="a6dba3fdb8cb2a193afb2a3bb6622c239"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6dba3fdb8cb2a193afb2a3bb6622c239">&#9670;&#160;</a></span>movementPriority</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rts::Unit::Navigation::movementPriority = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5642618b8a202da1d974ceaf543eaddc" name="a5642618b8a202da1d974ceaf543eaddc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5642618b8a202da1d974ceaf543eaddc">&#9670;&#160;</a></span>patrolInitialized</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::Unit::Navigation::patrolInitialized = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2e378a4ed8ed1b88f0a2ac586308fe02" name="a2e378a4ed8ed1b88f0a2ac586308fe02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e378a4ed8ed1b88f0a2ac586308fe02">&#9670;&#160;</a></span>patrolOrigin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1rts_1_1WorldPosition.html">WorldPosition</a> eve::rts::Unit::Navigation::patrolOrigin</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a684818bc2c5ca4f2f01cb928e10364f1" name="a684818bc2c5ca4f2f01cb928e10364f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a684818bc2c5ca4f2f01cb928e10364f1">&#9670;&#160;</a></span>patrolTowardTarget</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::Unit::Navigation::patrolTowardTarget = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a986d07119951e5269d6eb098edd44ab1" name="a986d07119951e5269d6eb098edd44ab1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a986d07119951e5269d6eb098edd44ab1">&#9670;&#160;</a></span>plannedGoal</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1rts_1_1WorldPosition.html">WorldPosition</a> eve::rts::Unit::Navigation::plannedGoal</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a09f2a55f42fe115b3a434b4e93eea7b9" name="a09f2a55f42fe115b3a434b4e93eea7b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09f2a55f42fe115b3a434b4e93eea7b9">&#9670;&#160;</a></span>plannedOrderId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rts::Unit::Navigation::plannedOrderId</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acd8b7f7e40c8dc5de4a18e9e112f2bfc" name="acd8b7f7e40c8dc5de4a18e9e112f2bfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd8b7f7e40c8dc5de4a18e9e112f2bfc">&#9670;&#160;</a></span>trafficRecoveryTarget</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="structeve_1_1rts_1_1WorldPosition.html">WorldPosition</a>&gt; eve::rts::Unit::Navigation::trafficRecoveryTarget</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Derived evacuation step; does not replace the order. </p>
+
+</div>
+</div>
+<a id="a2cc72ba3047b614e7668d789860f7b0f" name="a2cc72ba3047b614e7668d789860f7b0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cc72ba3047b614e7668d789860f7b0f">&#9670;&#160;</a></span>trafficWaiting</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::Unit::Navigation::trafficWaiting = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a99e966af9f528cceef809706c46e38ef" name="a99e966af9f528cceef809706c46e38ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99e966af9f528cceef809706c46e38ef">&#9670;&#160;</a></span>unreachable</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::Unit::Navigation::unreachable = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a60af9d5d0e525abe11c3b3e3551cb111" name="a60af9d5d0e525abe11c3b3e3551cb111"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60af9d5d0e525abe11c3b3e3551cb111">&#9670;&#160;</a></span>unreachableReported</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::Unit::Navigation::unreachableReported = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abecd75ffb062db04ba684418a7217401" name="abecd75ffb062db04ba684418a7217401"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abecd75ffb062db04ba684418a7217401">&#9670;&#160;</a></span>waypointIndex</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::rts::Unit::Navigation::waypointIndex = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a400fdfd034e649f64d88db7b24e84053" name="a400fdfd034e649f64d88db7b24e84053"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a400fdfd034e649f64d88db7b24e84053">&#9670;&#160;</a></span>waypoints</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1rts_1_1WorldPosition.html">WorldPosition</a>&gt; eve::rts::Unit::Navigation::waypoints</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/rts/<a class="el" href="RTSTypes_8h.html">RTSTypes.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,842 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::script::ScriptCompiler Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1script.html">script</a></li><li class="navelem"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html">ScriptCompiler</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1script_1_1ScriptCompiler-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::script::ScriptCompiler Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Unified <a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> compiler facade for metadata, diagnostics, and module preparation.  
+ <a href="classeve_1_1script_1_1ScriptCompiler.html#details">More...</a></p>
+
+<p><code>#include &lt;ScriptCompiler.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab183237a7d6eb79b169a988ea87f8567" id="r_ab183237a7d6eb79b169a988ea87f8567"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#ab183237a7d6eb79b169a988ea87f8567">ScriptCompiler</a> (ssq::VM &amp;<a class="el" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>, <a class="el" href="classeve_1_1script_1_1ScriptModuleResolver.html">ScriptModuleResolver</a> &amp;modules)</td></tr>
+<tr class="memdesc:ab183237a7d6eb79b169a988ea87f8567"><td class="mdescLeft">&#160;</td><td class="mdescRight">Script compiler.  <br /></td></tr>
+<tr class="separator:ab183237a7d6eb79b169a988ea87f8567"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a868e1ab05decffd04226155e26309ab4" id="r_a868e1ab05decffd04226155e26309ab4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#a868e1ab05decffd04226155e26309ab4">~ScriptCompiler</a> ()</td></tr>
+<tr class="memdesc:a868e1ab05decffd04226155e26309ab4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Script compiler.  <br /></td></tr>
+<tr class="separator:a868e1ab05decffd04226155e26309ab4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a899bec928ddac372858e46004ca74696" id="r_a899bec928ddac372858e46004ca74696"><td class="memItemLeft" align="right" valign="top">ssq::Script&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#a899bec928ddac372858e46004ca74696">compileSource</a> (std::string_view <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, std::string_view sourceName)</td></tr>
+<tr class="memdesc:a899bec928ddac372858e46004ca74696"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compiles UTF-8 source and records metadata under sourceName.  <br /></td></tr>
+<tr class="separator:a899bec928ddac372858e46004ca74696"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa324ead16a193e9344ddccdbb7c9f7bc" id="r_aa324ead16a193e9344ddccdbb7c9f7bc"><td class="memItemLeft" align="right" valign="top">ssq::Script&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#aa324ead16a193e9344ddccdbb7c9f7bc">compileFile</a> (std::string_view <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>)</td></tr>
+<tr class="memdesc:aa324ead16a193e9344ddccdbb7c9f7bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compiles a file through the VM and records its canonical identity.  <br /></td></tr>
+<tr class="separator:aa324ead16a193e9344ddccdbb7c9f7bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aabb1dbd169a360fbbe0d55180909fb06" id="r_aabb1dbd169a360fbbe0d55180909fb06"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">eve::OptionalRef</a>&lt; const <a class="el" href="structeve_1_1script_1_1ScriptMetadata.html">ScriptMetadata</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#aabb1dbd169a360fbbe0d55180909fb06">metadata</a> (std::string_view canonicalUri) const noexcept</td></tr>
+<tr class="memdesc:aabb1dbd169a360fbbe0d55180909fb06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrows metadata for the most recent successful compilation.  <br /></td></tr>
+<tr class="separator:aabb1dbd169a360fbbe0d55180909fb06"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91a59d9a37b70dc3a1c9be639b944dd8" id="r_a91a59d9a37b70dc3a1c9be639b944dd8"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1script_1_1ScriptMetadata.html">ScriptMetadata</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#a91a59d9a37b70dc3a1c9be639b944dd8">metadataSnapshot</a> () const</td></tr>
+<tr class="memdesc:a91a59d9a37b70dc3a1c9be639b944dd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns all successful compilation metadata sorted by URI.  <br /></td></tr>
+<tr class="separator:a91a59d9a37b70dc3a1c9be639b944dd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a377d452a16feeee23b1c89dc9d605f8f" id="r_a377d452a16feeee23b1c89dc9d605f8f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1script_1_1BindingContractRegistry.html">BindingContractRegistry</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#a377d452a16feeee23b1c89dc9d605f8f">bindings</a> () noexcept</td></tr>
+<tr class="memdesc:a377d452a16feeee23b1c89dc9d605f8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Native binding contracts used by semantic checks and tools.  <br /></td></tr>
+<tr class="separator:a377d452a16feeee23b1c89dc9d605f8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad6983b83dac425d785950552f46a1426" id="r_ad6983b83dac425d785950552f46a1426"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1script_1_1BindingContractRegistry.html">BindingContractRegistry</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#ad6983b83dac425d785950552f46a1426">bindings</a> () const noexcept</td></tr>
+<tr class="memdesc:ad6983b83dac425d785950552f46a1426"><td class="mdescLeft">&#160;</td><td class="mdescRight">Const native binding contract registry.  <br /></td></tr>
+<tr class="separator:ad6983b83dac425d785950552f46a1426"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61df0e504925b32c386b103455decb3f" id="r_a61df0e504925b32c386b103455decb3f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#a61df0e504925b32c386b103455decb3f">registerAnnotation</a> (std::string <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a61df0e504925b32c386b103455decb3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers one plugin annotation name accepted by the parser.  <br /></td></tr>
+<tr class="separator:a61df0e504925b32c386b103455decb3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad879912f4b378ae38bb7a20dd2d8a538" id="r_ad879912f4b378ae38bb7a20dd2d8a538"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#ad879912f4b378ae38bb7a20dd2d8a538">unregisterAnnotation</a> (std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:ad879912f4b378ae38bb7a20dd2d8a538"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes one plugin annotation name.  <br /></td></tr>
+<tr class="separator:ad879912f4b378ae38bb7a20dd2d8a538"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af14bb8d2c2a3671f4d870bd8bfe255fc" id="r_af14bb8d2c2a3671f4d870bd8bfe255fc"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1script_1_1ScriptCompletion.html">ScriptCompletion</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#af14bb8d2c2a3671f4d870bd8bfe255fc">completions</a> (std::string_view canonicalUri, std::string_view <a class="el" href="TiledSpawnImport_8cpp.html#a78fb15511f687fe7fdb8e3ba9613648b">prefix</a>={}) const</td></tr>
+<tr class="memdesc:af14bb8d2c2a3671f4d870bd8bfe255fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns completion candidates from script metadata and native contracts.  <br /></td></tr>
+<tr class="separator:af14bb8d2c2a3671f4d870bd8bfe255fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac5bc6ebced827e76a401ce90164fef68" id="r_ac5bc6ebced827e76a401ce90164fef68"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structeve_1_1script_1_1ScriptHover.html">ScriptHover</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#ac5bc6ebced827e76a401ce90164fef68">hover</a> (std::string_view canonicalUri, std::string_view symbol) const</td></tr>
+<tr class="memdesc:ac5bc6ebced827e76a401ce90164fef68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns hover information for a script or native symbol.  <br /></td></tr>
+<tr class="separator:ac5bc6ebced827e76a401ce90164fef68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fa3047d1fa32decc2f0525340157f5b" id="r_a0fa3047d1fa32decc2f0525340157f5b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1script_1_1ScriptDiagnostic.html">ScriptDiagnostic</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#a0fa3047d1fa32decc2f0525340157f5b">diagnostics</a> (std::string_view canonicalUri) const</td></tr>
+<tr class="memdesc:a0fa3047d1fa32decc2f0525340157f5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the latest diagnostics for one source unit.  <br /></td></tr>
+<tr class="separator:a0fa3047d1fa32decc2f0525340157f5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a198fbae8634f19e39fc8ef212bc73baa" id="r_a198fbae8634f19e39fc8ef212bc73baa"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#a198fbae8634f19e39fc8ef212bc73baa">setSourceMap</a> (std::string_view canonicalUri, <a class="el" href="structeve_1_1script_1_1ScriptSourceMap.html">ScriptSourceMap</a> sourceMap)</td></tr>
+<tr class="memdesc:a198fbae8634f19e39fc8ef212bc73baa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the source map retained for a compiled unit.  <br /></td></tr>
+<tr class="separator:a198fbae8634f19e39fc8ef212bc73baa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a68174f1f79c664e5faf1435686653149" id="r_a68174f1f79c664e5faf1435686653149"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1script_1_1ScriptSourcePosition.html">ScriptSourcePosition</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#a68174f1f79c664e5faf1435686653149">toOriginalPosition</a> (std::string_view <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="structeve_1_1script_1_1ScriptSourcePosition.html">ScriptSourcePosition</a> generated)</td></tr>
+<tr class="memdesc:a68174f1f79c664e5faf1435686653149"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps a VM/generated location through any active compiler metadata.  <br /></td></tr>
+<tr class="separator:a68174f1f79c664e5faf1435686653149"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9425dd919a7ed3ca1fa902e2a6096246" id="r_a9425dd919a7ed3ca1fa902e2a6096246"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1script_1_1ScriptSourcePosition.html">ScriptSourcePosition</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#a9425dd919a7ed3ca1fa902e2a6096246">toGeneratedPosition</a> (std::string_view <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="structeve_1_1script_1_1ScriptSourcePosition.html">ScriptSourcePosition</a> original)</td></tr>
+<tr class="memdesc:a9425dd919a7ed3ca1fa902e2a6096246"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps an IDE/original location to the VM location used for breakpoints.  <br /></td></tr>
+<tr class="separator:a9425dd919a7ed3ca1fa902e2a6096246"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abf45b4c9ed74185819befdb757787713" id="r_abf45b4c9ed74185819befdb757787713"><td class="memItemLeft" align="right" valign="top">static SQRESULT&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#abf45b4c9ed74185819befdb757787713">compileBuffer</a> (<a class="el" href="ConsolePanel_8hpp.html#a9118df9c000fff034a7b410b6de3443c">HSQUIRRELVM</a> <a class="el" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>, const SQChar *<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, SQInteger <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, const SQChar *sourceName, SQBool raiseError)</td></tr>
+<tr class="memdesc:abf45b4c9ed74185819befdb757787713"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unified raw-VM entry used by REPL, debugger, MCP, and editor adapters.  <br /></td></tr>
+<tr class="separator:abf45b4c9ed74185819befdb757787713"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0f49347532fa1f20fd29715dc0f4c71" id="r_ab0f49347532fa1f20fd29715dc0f4c71"><td class="memItemLeft" align="right" valign="top">static std::vector&lt; <a class="el" href="structeve_1_1script_1_1ScriptDiagnostic.html">ScriptDiagnostic</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#ab0f49347532fa1f20fd29715dc0f4c71">validateProjectConfig</a> (std::string_view <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, std::string_view canonicalUri, const std::vector&lt; std::string &gt; &amp;knownModules, const std::vector&lt; std::string &gt; &amp;activeModules)</td></tr>
+<tr class="memdesc:ab0f49347532fa1f20fd29715dc0f4c71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Statically checks literal config module lists without executing config.nut.  <br /></td></tr>
+<tr class="separator:ab0f49347532fa1f20fd29715dc0f4c71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f9ad027df7ae70ed69d68c93c0f41de" id="r_a1f9ad027df7ae70ed69d68c93c0f41de"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1script_1_1ScriptMetadata.html">ScriptMetadata</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1ScriptCompiler.html#a1f9ad027df7ae70ed69d68c93c0f41de">analyze</a> (std::string_view <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, std::string_view canonicalUri)</td></tr>
+<tr class="memdesc:a1f9ad027df7ae70ed69d68c93c0f41de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs source-only metadata extraction without executing code.  <br /></td></tr>
+<tr class="separator:a1f9ad027df7ae70ed69d68c93c0f41de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Unified <a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> compiler facade for metadata, diagnostics, and module preparation. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ab183237a7d6eb79b169a988ea87f8567" name="ab183237a7d6eb79b169a988ea87f8567"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab183237a7d6eb79b169a988ea87f8567">&#9670;&#160;</a></span>ScriptCompiler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::script::ScriptCompiler::ScriptCompiler </td>
+          <td>(</td>
+          <td class="paramtype">ssq::VM &amp;&#160;</td>
+          <td class="paramname"><em>vm</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1script_1_1ScriptModuleResolver.html">ScriptModuleResolver</a> &amp;&#160;</td>
+          <td class="paramname"><em>modules</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Script compiler. </p>
+
+<p class="reference">References <a class="el" href="MapObjectContract_8cpp.html#afc61633d2882ae8efad1625ac43e9951">choices</a>, <a class="el" href="namespaceeve_1_1script.html#aa98acd4e2a33fc3aa1ba851a5a433a6e">eve::script::generatedBindingContracts()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="RPGBalance_8cpp.html#a87357fc793f22ba01a78f0037cb06555">parameter</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a8f53a853d53616e68dce5e5688ea3311">top</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>, and <a class="el" href="RPGSpawnEditor_8cpp.html#aba36c5007a945a7f9081ad071a7928ec">units</a>.</p>
+
+</div>
+</div>
+<a id="a868e1ab05decffd04226155e26309ab4" name="a868e1ab05decffd04226155e26309ab4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a868e1ab05decffd04226155e26309ab4">&#9670;&#160;</a></span>~ScriptCompiler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::script::ScriptCompiler::~ScriptCompiler </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Script compiler. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a1f9ad027df7ae70ed69d68c93c0f41de" name="a1f9ad027df7ae70ed69d68c93c0f41de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f9ad027df7ae70ed69d68c93c0f41de">&#9670;&#160;</a></span>analyze()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1script_1_1ScriptMetadata.html">ScriptMetadata</a> eve::script::ScriptCompiler::analyze </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>canonicalUri</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Performs source-only metadata extraction without executing code. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1script.html#acdd50767a8e58004ce2bd01b8fb7fe65">eve::script::analyzeScriptStructure()</a>, <a class="el" href="SpawnEditorHost_8cpp.html#a767a3e8b4033c2c80c8e2f75a5dc31f6">annotations</a>, <a class="el" href="structeve_1_1script_1_1ScriptPropertyMetadata.html#adba44be9adf26087e88e73e475ff4549">eve::script::ScriptPropertyMetadata::attributes</a>, <a class="el" href="structeve_1_1script_1_1ScriptPropertyMetadata.html#a23936bc391d2f70d491067bb157f516f">eve::script::ScriptPropertyMetadata::choices</a>, <a class="el" href="GltfAnimation_8cpp.html#ae9304e5e48b5f29bd2351ffc45b2b11a">code</a>, <a class="el" href="structeve_1_1script_1_1ScriptPropertyMetadata.html#a69a7d067f10fad0a6d29213116ec310d">eve::script::ScriptPropertyMetadata::erasedType</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="structeve_1_1script_1_1ScriptPropertyMetadata.html#a709b4106385dd7ce98fd40a6b4a96957">eve::script::ScriptPropertyMetadata::name</a>, <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, <a class="el" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, and <a class="el" href="structeve_1_1script_1_1ScriptMetadata.html#a32c5723ca316e5709c1406ccea5118ee">eve::script::ScriptMetadata::structure</a>.</p>
+
+</div>
+</div>
+<a id="ad6983b83dac425d785950552f46a1426" name="ad6983b83dac425d785950552f46a1426"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6983b83dac425d785950552f46a1426">&#9670;&#160;</a></span>bindings() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1script_1_1BindingContractRegistry.html">BindingContractRegistry</a> &amp; eve::script::ScriptCompiler::bindings </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Const native binding contract registry. </p>
+
+</div>
+</div>
+<a id="a377d452a16feeee23b1c89dc9d605f8f" name="a377d452a16feeee23b1c89dc9d605f8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a377d452a16feeee23b1c89dc9d605f8f">&#9670;&#160;</a></span>bindings() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1script_1_1BindingContractRegistry.html">BindingContractRegistry</a> &amp; eve::script::ScriptCompiler::bindings </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Native binding contracts used by semantic checks and tools. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1dev_1_1LanguageServer_1_1Impl.html#ad47c8a641a91800f64b0ba281f48623f">eve::dev::LanguageServer::Impl::complete()</a>, and <a class="el" href="structeve_1_1dev_1_1LanguageServer_1_1Impl.html#a69b442364a5067ece28ec76387e687ee">eve::dev::LanguageServer::Impl::signatureHelp()</a>.</p>
+
+</div>
+</div>
+<a id="abf45b4c9ed74185819befdb757787713" name="abf45b4c9ed74185819befdb757787713"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf45b4c9ed74185819befdb757787713">&#9670;&#160;</a></span>compileBuffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">SQRESULT eve::script::ScriptCompiler::compileBuffer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ConsolePanel_8hpp.html#a9118df9c000fff034a7b410b6de3443c">HSQUIRRELVM</a>&#160;</td>
+          <td class="paramname"><em>vm</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const SQChar *&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">SQInteger&#160;</td>
+          <td class="paramname"><em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const SQChar *&#160;</td>
+          <td class="paramname"><em>sourceName</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">SQBool&#160;</td>
+          <td class="paramname"><em>raiseError</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Unified raw-VM entry used by REPL, debugger, MCP, and editor adapters. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1script.html#a9836f31fb054ba9cc70249fe9c38bb57">eve::script::captureCompileError()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a0b7d32cb3608edde1eeff7c201399fe8">eve::Diagnostic::code()</a>, <a class="el" href="OnnxGpgpu_8cpp.html#a590f530c59473dd9135ce1b17237fbcf">compiler</a>, <a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>, <a class="el" href="PluginProject_8cpp.html#a626fbf21737ffee7b3c1dbc7af729378">diagnostic</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="classeve_1_1Diagnostic.html#ae9eb3925b86e9a38a392bcdfad0a87db">eve::Diagnostic::message()</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="classeve_1_1Diagnostic.html#afc7a97ca9c7c84edbd431f7a6aec3b68">eve::Diagnostic::source()</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a8f53a853d53616e68dce5e5688ea3311">top</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#a0b26cd6c56b8561ce83a9eff61dee7c0">uri</a>, and <a class="el" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1ConsolePanel.html#a927e10a02213a01f2108217e661bd664">eve::dev::ConsolePanel::eval()</a>.</p>
+
+</div>
+</div>
+<a id="aa324ead16a193e9344ddccdbb7c9f7bc" name="aa324ead16a193e9344ddccdbb7c9f7bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa324ead16a193e9344ddccdbb7c9f7bc">&#9670;&#160;</a></span>compileFile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ssq::Script eve::script::ScriptCompiler::compileFile </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compiles a file through the VM and records its canonical identity. </p>
+
+<p class="reference">References <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, and <a class="el" href="PrefabActionCapabilities_8cpp.html#a0b26cd6c56b8561ce83a9eff61dee7c0">uri</a>.</p>
+
+</div>
+</div>
+<a id="a899bec928ddac372858e46004ca74696" name="a899bec928ddac372858e46004ca74696"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a899bec928ddac372858e46004ca74696">&#9670;&#160;</a></span>compileSource()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ssq::Script eve::script::ScriptCompiler::compileSource </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>sourceName</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compiles UTF-8 source and records metadata under sourceName. </p>
+
+<p class="reference">References <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, and <a class="el" href="PrefabActionCapabilities_8cpp.html#a0b26cd6c56b8561ce83a9eff61dee7c0">uri</a>.</p>
+
+</div>
+</div>
+<a id="af14bb8d2c2a3671f4d870bd8bfe255fc" name="af14bb8d2c2a3671f4d870bd8bfe255fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af14bb8d2c2a3671f4d870bd8bfe255fc">&#9670;&#160;</a></span>completions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1script_1_1ScriptCompletion.html">ScriptCompletion</a> &gt; eve::script::ScriptCompiler::completions </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>canonicalUri</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>prefix</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns completion candidates from script metadata and native contracts. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="TiledSpawnImport_8cpp.html#a78fb15511f687fe7fdb8e3ba9613648b">prefix</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1dev_1_1LanguageServer_1_1Impl.html#ad47c8a641a91800f64b0ba281f48623f">eve::dev::LanguageServer::Impl::complete()</a>.</p>
+
+</div>
+</div>
+<a id="a0fa3047d1fa32decc2f0525340157f5b" name="a0fa3047d1fa32decc2f0525340157f5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0fa3047d1fa32decc2f0525340157f5b">&#9670;&#160;</a></span>diagnostics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1script_1_1ScriptDiagnostic.html">ScriptDiagnostic</a> &gt; eve::script::ScriptCompiler::diagnostics </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>canonicalUri</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the latest diagnostics for one source unit. </p>
+
+<p class="reference">References <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1dev_1_1LanguageServer_1_1Impl.html#a50dc4d04a2a2b0953b0490aecb32b67c">eve::dev::LanguageServer::Impl::diagnostics()</a>.</p>
+
+</div>
+</div>
+<a id="ac5bc6ebced827e76a401ce90164fef68" name="ac5bc6ebced827e76a401ce90164fef68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5bc6ebced827e76a401ce90164fef68">&#9670;&#160;</a></span>hover()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="structeve_1_1script_1_1ScriptHover.html">ScriptHover</a> &gt; eve::script::ScriptCompiler::hover </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>canonicalUri</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>symbol</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns hover information for a script or native symbol. </p>
+
+<p class="reference">References <a class="el" href="EnvironmentQuery_8cpp.html#abfd7512b7b220fc88152d2b2ca15d5cd">contract</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1script_1_1ScriptHover.html#a7b45c07d49938951d5642f51d08febf5">eve::script::ScriptHover::position</a>, and <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1dev_1_1LanguageServer_1_1Impl.html#ac3c6fa907607fa338c21bf9287b7c5fb">eve::dev::LanguageServer::Impl::hover()</a>.</p>
+
+</div>
+</div>
+<a id="aabb1dbd169a360fbbe0d55180909fb06" name="aabb1dbd169a360fbbe0d55180909fb06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabb1dbd169a360fbbe0d55180909fb06">&#9670;&#160;</a></span>metadata()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">eve::OptionalRef</a>&lt; const <a class="el" href="structeve_1_1script_1_1ScriptMetadata.html">ScriptMetadata</a> &gt; eve::script::ScriptCompiler::metadata </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>canonicalUri</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrows metadata for the most recent successful compilation. </p>
+<dl class="section return"><dt>Returns</dt><dd>Empty when no compiled unit exists for the URI. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>The compiler owns the metadata. The reference is invalidated by the next compile or source-map update and by destruction of this compiler. It must not be retained across those operations or across threads. </dd></dl>
+
+<p class="reference">References <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1dev_1_1LanguageServer_1_1Impl.html#ad47c8a641a91800f64b0ba281f48623f">eve::dev::LanguageServer::Impl::complete()</a>.</p>
+
+</div>
+</div>
+<a id="a91a59d9a37b70dc3a1c9be639b944dd8" name="a91a59d9a37b70dc3a1c9be639b944dd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91a59d9a37b70dc3a1c9be639b944dd8">&#9670;&#160;</a></span>metadataSnapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1script_1_1ScriptMetadata.html">ScriptMetadata</a> &gt; eve::script::ScriptCompiler::metadataSnapshot </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns all successful compilation metadata sorted by URI. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, and <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<a id="a61df0e504925b32c386b103455decb3f" name="a61df0e504925b32c386b103455decb3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61df0e504925b32c386b103455decb3f">&#9670;&#160;</a></span>registerAnnotation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::script::ScriptCompiler::registerAnnotation </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registers one plugin annotation name accepted by the parser. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a198fbae8634f19e39fc8ef212bc73baa" name="a198fbae8634f19e39fc8ef212bc73baa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a198fbae8634f19e39fc8ef212bc73baa">&#9670;&#160;</a></span>setSourceMap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::script::ScriptCompiler::setSourceMap </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>canonicalUri</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1script_1_1ScriptSourceMap.html">ScriptSourceMap</a>&#160;</td>
+          <td class="paramname"><em>sourceMap</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replaces the source map retained for a compiled unit. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1script_1_1ScriptSourceMap.html#af37562ae1137525efb255e1a10f224ef">eve::script::ScriptSourceMap::canonicalUri</a>, and <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>.</p>
+
+</div>
+</div>
+<a id="a9425dd919a7ed3ca1fa902e2a6096246" name="a9425dd919a7ed3ca1fa902e2a6096246"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9425dd919a7ed3ca1fa902e2a6096246">&#9670;&#160;</a></span>toGeneratedPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1script_1_1ScriptSourcePosition.html">ScriptSourcePosition</a> eve::script::ScriptCompiler::toGeneratedPosition </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1script_1_1ScriptSourcePosition.html">ScriptSourcePosition</a>&#160;</td>
+          <td class="paramname"><em>original</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Maps an IDE/original location to the VM location used for breakpoints. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1script_1_1ScriptSourceMap.html#a51b52cc552d58642899052fa380f61ac">eve::script::ScriptSourceMap::generatedPosition()</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, and <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>.</p>
+
+</div>
+</div>
+<a id="a68174f1f79c664e5faf1435686653149" name="a68174f1f79c664e5faf1435686653149"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68174f1f79c664e5faf1435686653149">&#9670;&#160;</a></span>toOriginalPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1script_1_1ScriptSourcePosition.html">ScriptSourcePosition</a> eve::script::ScriptCompiler::toOriginalPosition </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1script_1_1ScriptSourcePosition.html">ScriptSourcePosition</a>&#160;</td>
+          <td class="paramname"><em>generated</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Maps a VM/generated location through any active compiler metadata. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1script_1_1ScriptSourceMap.html#adde296a3d51b3ba78e6e8cf1bfa2c497">eve::script::ScriptSourceMap::originalPosition()</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, and <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1DebugAdapter.html#adfd784500b06ecd743dcc8a606f59955">eve::dev::DebugAdapter::notifyStopped()</a>.</p>
+
+</div>
+</div>
+<a id="ad879912f4b378ae38bb7a20dd2d8a538" name="ad879912f4b378ae38bb7a20dd2d8a538"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad879912f4b378ae38bb7a20dd2d8a538">&#9670;&#160;</a></span>unregisterAnnotation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::script::ScriptCompiler::unregisterAnnotation </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Removes one plugin annotation name. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="ab0f49347532fa1f20fd29715dc0f4c71" name="ab0f49347532fa1f20fd29715dc0f4c71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0f49347532fa1f20fd29715dc0f4c71">&#9670;&#160;</a></span>validateProjectConfig()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1script_1_1ScriptDiagnostic.html">ScriptDiagnostic</a> &gt; eve::script::ScriptCompiler::validateProjectConfig </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>canonicalUri</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::string &gt; &amp;&#160;</td>
+          <td class="paramname"><em>knownModules</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::string &gt; &amp;&#160;</td>
+          <td class="paramname"><em>activeModules</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Statically checks literal config module lists without executing config.nut. </p>
+
+<p class="reference">References <a class="el" href="PlatformPluginRuntime_8cpp.html#a9fec294565128b5012cbe5fd8a566ac8">active</a>, <a class="el" href="classeve_1_1Diagnostic.html#a0b7d32cb3608edde1eeff7c201399fe8">eve::Diagnostic::code()</a>, <a class="el" href="PluginProject_8cpp.html#a626fbf21737ffee7b3c1dbc7af729378">diagnostic</a>, <a class="el" href="Thorns_8cpp.html#a1f9bb8f4924de20afffa3e797650981b">list</a>, <a class="el" href="classeve_1_1Diagnostic.html#ae9eb3925b86e9a38a392bcdfad0a87db">eve::Diagnostic::message()</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="MapObjectContract_8cpp.html#a89ebe0265f74c9919a622df7dccbfe5c">required</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1dev_1_1LanguageServer_1_1Impl.html#a50dc4d04a2a2b0953b0490aecb32b67c">eve::dev::LanguageServer::Impl::diagnostics()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/engine/common/<a class="el" href="ScriptCompiler_8h.html">ScriptCompiler.h</a></li>
+<li>src/engine/common/<a class="el" href="ScriptCompiler_8cpp.html">ScriptCompiler.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

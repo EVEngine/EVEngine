@@ -1,0 +1,177 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Namespace Members</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contents">
+<div class="textblock">Here is a list of all namespace functions with links to the namespace documentation for each function:</div>
+
+<h3><a id="index_n" name="index_n"></a>- n -</h3><ul>
+<li>namedTieValue()&#160;:&#160;<a class="el" href="namespaceeve_1_1crowd.html#ad36d461f67550db829a2359cf8463872">eve::crowd</a></li>
+<li>nativeProxyReference()&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen.html#a6efc2f30c8154504235c772a4efffb8f">eve::procgen</a></li>
+<li>nearestCavePassageFrame()&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen.html#aa8cc3fdc614678669da4e2e8ecb1efe8">eve::procgen</a></li>
+<li>necroSkullsDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ae12019d9a47ff9f0c1a66772cecd2a77">eve::stylize::pixelfx</a></li>
+<li>newCardMesh()&#160;:&#160;<a class="el" href="namespaceeve_1_1graphics_1_1hair.html#a6206cc08a57d131ede0baa162f511a0e">eve::graphics::hair</a></li>
+<li>newWaterfallShader()&#160;:&#160;<a class="el" href="namespaceeve_1_1graphics.html#a1ccb46485aab014aee59f06865e2617f">eve::graphics</a></li>
+<li>newWaterShader()&#160;:&#160;<a class="el" href="namespaceeve_1_1graphics.html#a6b871872774fd03f3dd68e04d72c2046">eve::graphics</a></li>
+<li>next()&#160;:&#160;<a class="el" href="namespaceeve_1_1hexmap.html#a9d811bb17cd693e49314a0862472d48b">eve::hexmap</a></li>
+<li>next2()&#160;:&#160;<a class="el" href="namespaceeve_1_1hexmap.html#ad4e088143d949993c442c34d54b5e103">eve::hexmap</a></li>
+<li>nextCodepointUtf8()&#160;:&#160;<a class="el" href="namespaceeve_1_1graphics.html#a713f9e0a4fb6ddd6e56f6cb888fa2406">eve::graphics</a></li>
+<li>nextEpoch()&#160;:&#160;<a class="el" href="namespaceeve_1_1building_1_1assembly__detail.html#a47fe59bd1a3692495640a2c6500b1401">eve::building::assembly_detail</a></li>
+<li>nextRandomDraw()&#160;:&#160;<a class="el" href="namespaceeve_1_1spawn.html#a909008dfa9e518492e358a8e9518da1d">eve::spawn</a></li>
+<li>nextRandomWord()&#160;:&#160;<a class="el" href="namespaceeve_1_1spawn.html#aaa83909d3aa5ae140cd44dc1ea938fc2">eve::spawn</a></li>
+<li>nextRegistryEventSequence()&#160;:&#160;<a class="el" href="namespaceeve_1_1detail.html#a2d57e2ee1a40b87b226fd5a302aba9a2">eve::detail</a></li>
+<li>nextRegistryGeneration()&#160;:&#160;<a class="el" href="namespaceeve_1_1detail.html#af8e5c18356b32bce2656d463c90de363">eve::detail</a></li>
+<li>nextSpawnIncarnation()&#160;:&#160;<a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a71b420782fb4a59d15e7f67e942e91e2">eve::spawn::detail</a></li>
+<li>ngon()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a00ec643a2d94d32ca0f563d131c591e6">eve::stylize::pixelfx</a></li>
+<li>ninePatchAxis()&#160;:&#160;<a class="el" href="namespaceeve_1_1ui.html#aa3bb8400ddb93714c395f7f19348253a">eve::ui</a></li>
+<li>ninePatchPanel()&#160;:&#160;<a class="el" href="namespaceeve_1_1ui.html#a86531cc99648cef4d4f28529b0b2ad61">eve::ui</a></li>
+<li>noBlend()&#160;:&#160;<a class="el" href="namespaceeve_1_1graphics_1_1webgpu_1_1detail.html#a56044d35409ba5933d023463dc69df72">eve::graphics::webgpu::detail</a></li>
+<li>node()&#160;:&#160;<a class="el" href="namespaceeve_1_1scene.html#a563edf8ee3b0ea36422c240f9861a45d">eve::scene</a></li>
+<li>nodeKindName()&#160;:&#160;<a class="el" href="namespaceeve_1_1archspace.html#af74cb51374a7c37f2a59524adc4a4460">eve::archspace</a></li>
+<li>noise()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#acd141d89154838e995e4f53467de1d49">eve::stylize::pixelfx</a></li>
+<li>noise2()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ae0f9d4c6ebca1803666a33050c1f7863">eve::stylize::pixelfx</a></li>
+<li>noisePointFloatAttribute()&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen.html#a680d059794a24fb1bca0f3b882c4edaf">eve::procgen</a></li>
+<li>noOp()&#160;:&#160;<a class="el" href="namespaceeve_1_1editing.html#ac47a05926d5cb9b5531d89b68505abde">eve::editing</a></li>
+<li>normalize()&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#ae3368879245b6851c438a1228c2e7abd">eve::procgen::road::detail</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a7e72a289370e7236563fd0efdf389a26">eve::procgen::urban</a></li>
+<li>normalizedHorizontal()&#160;:&#160;<a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#a58bb59cd09c7e3a6ceb760878f31ccb8">eve::climbing::runtime_detail</a></li>
+<li>normalizedQueryQuat()&#160;:&#160;<a class="el" href="namespaceeve_1_1physics_1_1world3d__detail.html#a8a763cdeca50ac1bbf46da45e216b407">eve::physics::world3d_detail</a></li>
+<li>normalizeMarketConfig()&#160;:&#160;<a class="el" href="namespaceeve_1_1economy.html#a725dd0fbf8197d3723272f75976b8783">eve::economy</a></li>
+<li>normalizeOptions()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a0a7544b692a7dbfac011f395668b99a8">eve::stylize::pixelfx</a></li>
+<li>normalizeSpeciesDef()&#160;:&#160;<a class="el" href="namespaceeve_1_1growth.html#a8ef698a2e360e7123fca436c0ae9dcc1">eve::growth</a></li>
+<li>normalizeSurfaceFrame()&#160;:&#160;<a class="el" href="namespaceeve_1_1building_1_1placement__detail.html#a6b7871422fa72bf83804a01ec3d9c53a">eve::building::placement_detail</a></li>
+<li>notifyJointShapeChanged()&#160;:&#160;<a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a0ca986a82beef1b0a161aa9bb10885e1">eve::physics::jolt</a></li>
+<li>npcAiSystemContracts()&#160;:&#160;<a class="el" href="namespaceeve_1_1npc__ai.html#a3abb3f01489b85217ba0fc7f7d6d09fc">eve::npc_ai</a></li>
+<li>nukeDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aa285688274b51f6b1ff164921c55d84c">eve::stylize::pixelfx</a></li>
+<li>number()&#160;:&#160;<a class="el" href="namespaceeve_1_1fluids_1_1ocean__codec.html#a2eade46e1e72e5ea4efab16850b2c127">eve::fluids::ocean_codec</a>, <a class="el" href="namespaceeve_1_1material__editing.html#a8a3625e81925364070fbc9da24ebc1dd">eve::material_editing</a></li>
+<li>numberArray()&#160;:&#160;<a class="el" href="namespaceeve_1_1building_1_1codec.html#a768e449563b24e06db666e1f3c7d0a8a">eve::building::codec</a></li>
+<li>numericValue()&#160;:&#160;<a class="el" href="namespaceeve_1_1editing.html#ad44b6f92a98b088e77d977c070b66240">eve::editing</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

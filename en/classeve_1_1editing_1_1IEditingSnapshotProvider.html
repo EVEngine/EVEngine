@@ -1,0 +1,278 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editing::IEditingSnapshotProvider Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editing.html">editing</a></li><li class="navelem"><a class="el" href="classeve_1_1editing_1_1IEditingSnapshotProvider.html">IEditingSnapshotProvider</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1editing_1_1IEditingSnapshotProvider-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editing::IEditingSnapshotProvider Class Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Optional capability exposing a deterministic, persistence-safe editing snapshot.  
+ <a href="classeve_1_1editing_1_1IEditingSnapshotProvider.html#details">More...</a></p>
+
+<p><code>#include &lt;EditableTarget.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::editing::IEditingSnapshotProvider:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1editing_1_1IEditingSnapshotProvider.png" usemap="#eve::editing::IEditingSnapshotProvider_map" alt=""/>
+  <map id="eve::editing::IEditingSnapshotProvider_map" name="eve::editing::IEditingSnapshotProvider_map">
+<area href="classeve_1_1animation__editing_1_1AnimationClipDocumentTarget.html" title="UI-neutral animation clip document with reversible stable-id timeline edits." alt="eve::animation_editing::AnimationClipDocumentTarget" shape="rect" coords="333,56,656,80"/>
+<area href="structeve_1_1animation__editor_1_1ControlRigEditor_1_1Impl_1_1LiveTarget.html" alt="eve::animation_editor::ControlRigEditor::Impl::LiveTarget" shape="rect" coords="333,112,656,136"/>
+<area href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html" title="Revisioned ArchSpace document target for Inspector, tools and automation." alt="eve::archspace_editing::ArchSpaceDocumentTarget" shape="rect" coords="333,168,656,192"/>
+<area href="classeve_1_1audio__editing_1_1AudioSourceTarget.html" title="Serializable audio-source authoring target independent of OpenAL handles." alt="eve::audio_editing::AudioSourceTarget" shape="rect" coords="333,224,656,248"/>
+<area href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html" title="Revisioned BiomeRules asset." alt="eve::biome_editing::BiomeDocumentTarget" shape="rect" coords="333,280,656,304"/>
+<area href="classeve_1_1editor_1_1ActionTimelineTarget.html" title="Authoritative editor target for one action timeline asset." alt="eve::editor::ActionTimelineTarget" shape="rect" coords="333,336,656,360"/>
+<area href="classeve_1_1material__editing_1_1MaterialBatchTarget.html" title="One editor transaction target for mixed-value, multi-material property editing. Owns all authoring do..." alt="eve::material_editing::MaterialBatchTarget" shape="rect" coords="333,392,656,416"/>
+<area href="classeve_1_1material__editing_1_1MaterialDocumentTarget.html" title="UI-neutral, serializable material authoring target." alt="eve::material_editing::MaterialDocumentTarget" shape="rect" coords="333,448,656,472"/>
+<area href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html" title="Transaction target that edits stable RoadNetwork node/edge ids." alt="eve::procgen_editing::RoadNetworkEditTarget" shape="rect" coords="333,504,656,528"/>
+<area href="classeve_1_1scene__editing_1_1SceneTargetBase.html" title="Shared in-memory scene target implementation for document/runtime adapters." alt="eve::scene_editing::SceneTargetBase" shape="rect" coords="333,560,656,584"/>
+<area href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html" title="Serializable catalog of named UI themes with one active publication slot." alt="eve::ui_editing::UiThemeCatalogTarget" shape="rect" coords="333,616,656,640"/>
+<area href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html" title="Revisioned project of MagicaVoxel-style sculpted models." alt="eve::voxel_editing::VoxelCatalogTarget" shape="rect" coords="333,672,656,696"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aa00a32f2caa4773935cb1e420cb556f4" id="r_aa00a32f2caa4773935cb1e420cb556f4"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditingSnapshotProvider.html#aa00a32f2caa4773935cb1e420cb556f4">~IEditingSnapshotProvider</a> ()=default</td></tr>
+<tr class="memdesc:aa00a32f2caa4773935cb1e420cb556f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1editing_1_1IEditingSnapshotProvider.html" title="Optional capability exposing a deterministic, persistence-safe editing snapshot.">IEditingSnapshotProvider</a> resources.  <br /></td></tr>
+<tr class="separator:aa00a32f2caa4773935cb1e420cb556f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91414d122d58ade824a03fe4e8578a55" id="r_a91414d122d58ade824a03fe4e8578a55"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1editing_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditingSnapshotProvider.html#a91414d122d58ade824a03fe4e8578a55">snapshotValue</a> () const =0</td></tr>
+<tr class="memdesc:a91414d122d58ade824a03fe4e8578a55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capture the target without exposing mutable runtime storage.  <br /></td></tr>
+<tr class="separator:a91414d122d58ade824a03fe4e8578a55"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a4662234a5db91e86c8be8df9d88ebd53" id="r_a4662234a5db91e86c8be8df9d88ebd53"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespaceeve_1_1editing.html#a80e450b5eb4cf0da7c013972cc572568">CapabilityId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditingSnapshotProvider.html#a4662234a5db91e86c8be8df9d88ebd53">editingCapabilityId</a> ()</td></tr>
+<tr class="memdesc:a4662234a5db91e86c8be8df9d88ebd53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable capability identity shared by every editable domain target.  <br /></td></tr>
+<tr class="separator:a4662234a5db91e86c8be8df9d88ebd53"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Optional capability exposing a deterministic, persistence-safe editing snapshot. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aa00a32f2caa4773935cb1e420cb556f4" name="aa00a32f2caa4773935cb1e420cb556f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa00a32f2caa4773935cb1e420cb556f4">&#9670;&#160;</a></span>~IEditingSnapshotProvider()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual eve::editing::IEditingSnapshotProvider::~IEditingSnapshotProvider </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Releases <a class="el" href="classeve_1_1editing_1_1IEditingSnapshotProvider.html" title="Optional capability exposing a deterministic, persistence-safe editing snapshot.">IEditingSnapshotProvider</a> resources. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a4662234a5db91e86c8be8df9d88ebd53" name="a4662234a5db91e86c8be8df9d88ebd53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4662234a5db91e86c8be8df9d88ebd53">&#9670;&#160;</a></span>editingCapabilityId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="namespaceeve_1_1editing.html#a80e450b5eb4cf0da7c013972cc572568">CapabilityId</a> eve::editing::IEditingSnapshotProvider::editingCapabilityId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stable capability identity shared by every editable domain target. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#a2b5748492277f5df781cd7c5d2e073c1">eve::editor::ActionTimelineTarget::describe()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationClipDocumentTarget.html#a6e353b52c6fd0912cf4fd897432762bc">eve::animation_editing::AnimationClipDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a44a88232e6d09f9bb3916312d863eeba">eve::archspace_editing::ArchSpaceDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html#aca70123bc5bd6bb95382256ae1c41f04">eve::audio_editing::AudioSourceTarget::describe()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialBatchTarget.html#ab355aa8513a69a12f425220926a0d5ce">eve::material_editing::MaterialBatchTarget::describe()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialDocumentTarget.html#a3b2de491ab38c7ad7c3be0239e611878">eve::material_editing::MaterialDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#af42e10dbe9c695bd9139b8fc6a5b4cfb">eve::biome_editing::BiomeDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a2fff4d151e5ea0818f1518f5097286e2">eve::procgen_editing::RoadNetworkEditTarget::describe()</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneTargetBase.html#a1a34709153e9585e4427b0b0869b0c8f">eve::scene_editing::SceneTargetBase::describe()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#aee6d87a0d1631f2aa3c4c415d9e882fb">eve::ui_editing::UiThemeCatalogTarget::describe()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html#ae551fc6dc622fa7bf02d26368f8e4900">eve::voxel_editing::VoxelCatalogTarget::describe()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#aef22f3d850211f447152f741c72a9272">eve::biome_editing::BiomeDocumentTarget::queryCapability()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html#ad404fd6676e24473299cedfed14618e0">eve::voxel_editing::VoxelCatalogTarget::queryCapability()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#a1cbdd74f0e15d09855f3ddcd76167633">eve::editor::ActionTimelineTarget::queryCapability()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationClipDocumentTarget.html#ac3174f52888ff0a77335a0fc04287a30">eve::animation_editing::AnimationClipDocumentTarget::queryCapability()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a6b752254de27f89eaa6ae70600acf7ca">eve::archspace_editing::ArchSpaceDocumentTarget::queryCapability()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html#a6edc06148b0d1d95a4e223f109a8f252">eve::audio_editing::AudioSourceTarget::queryCapability()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialBatchTarget.html#ae2eec064d513c8bb0c8f981124c0254c">eve::material_editing::MaterialBatchTarget::queryCapability()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialDocumentTarget.html#ab42b75a1b81be85fc2770d8278fb28a2">eve::material_editing::MaterialDocumentTarget::queryCapability()</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneTargetBase.html#a69645a079e18526b8c0fda8acec8b061">eve::scene_editing::SceneTargetBase::queryCapability()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#a05bfbaa3ea488d43e05095edf881c6db">eve::ui_editing::UiThemeCatalogTarget::queryCapability()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#aa1c5b1a2f5ec277fea2905a9b8195042">eve::procgen_editing::RoadNetworkEditTarget::queryCapability()</a>.</p>
+
+</div>
+</div>
+<a id="a91414d122d58ade824a03fe4e8578a55" name="a91414d122d58ade824a03fe4e8578a55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91414d122d58ade824a03fe4e8578a55">&#9670;&#160;</a></span>snapshotValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1editing_1_1Value.html">Value</a> eve::editing::IEditingSnapshotProvider::snapshotValue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Capture the target without exposing mutable runtime storage. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#a2c01b31701b7984a632498dfc85f4c6c">eve::editor::ActionTimelineTarget</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationClipDocumentTarget.html#a758994e1eae97ec51aa345717bb7b4bd">eve::animation_editing::AnimationClipDocumentTarget</a>, <a class="el" href="structeve_1_1animation__editor_1_1ControlRigEditor_1_1Impl_1_1LiveTarget.html#ad309c1a5356071209b2c5302ca141611">eve::animation_editor::ControlRigEditor::Impl::LiveTarget</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a001f3fb87ce7134757544947b3a61f90">eve::archspace_editing::ArchSpaceDocumentTarget</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html#acaaa3e7fdf1af12cc4041ef1c052140d">eve::audio_editing::AudioSourceTarget</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialBatchTarget.html#a4c64a4a5385c250376c55548146a6f53">eve::material_editing::MaterialBatchTarget</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialDocumentTarget.html#ab866c397113b2955921ad28c27424fa5">eve::material_editing::MaterialDocumentTarget</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#a1a8959b01478cd53c5e742ec775840f8">eve::biome_editing::BiomeDocumentTarget</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a8875b198c5ce265cb453bac6b30598ee">eve::procgen_editing::RoadNetworkEditTarget</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneAuthoringDocumentTarget.html#a90c8be451e5d35c3cf9ac0c19807a7ab">eve::scene_editing::SceneAuthoringDocumentTarget</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneTargetBase.html#ac7c6ddcd07a2ab6de5485d49f49fe7cb">eve::scene_editing::SceneTargetBase</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#a2674ca4ea4151a1746d3782aba81a705">eve::ui_editing::UiThemeCatalogTarget</a>, and <a class="el" href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html#a528af1b4b45fca5b044aa4d11c646463">eve::voxel_editing::VoxelCatalogTarget</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/modules/editing/<a class="el" href="EditableTarget_8h.html">EditableTarget.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

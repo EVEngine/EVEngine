@@ -1,0 +1,1201 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen_editing::ProcgenScriptDocumentTarget Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen__editing.html">procgen_editing</a></li><li class="navelem"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html">ProcgenScriptDocumentTarget</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen_editing::ProcgenScriptDocumentTarget Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Revisioned Params document for a script-hosted procedural generator.  
+ <a href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#details">More...</a></p>
+
+<p><code>#include &lt;ProcgenScriptTarget.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::procgen_editing::ProcgenScriptDocumentTarget:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.png" usemap="#eve::procgen_5Fediting::ProcgenScriptDocumentTarget_map" alt=""/>
+  <map id="eve::procgen_5Fediting::ProcgenScriptDocumentTarget_map" name="eve::procgen_5Fediting::ProcgenScriptDocumentTarget_map">
+<area href="classeve_1_1editing_1_1IEditableTarget.html" title="IEditableTarget public API." alt="eve::editing::IEditableTarget" shape="rect" coords="0,56,309,80"/>
+<area href="classeve_1_1editing_1_1IDomainOperationTarget.html" title="Editable-target capability that applies owning domain operations." alt="eve::editing::IDomainOperationTarget" shape="rect" coords="319,56,628,80"/>
+<area href="classeve_1_1editing_1_1IDomainOperationTargetStaging.html" title="Optional candidate/publish capability for atomic domain operations." alt="eve::editing::IDomainOperationTargetStaging" shape="rect" coords="638,56,947,80"/>
+<area href="classeve_1_1editing_1_1IPropertyProvider.html" title="UI-independent property access for an immutable selection snapshot." alt="eve::editing::IPropertyProvider" shape="rect" coords="957,56,1266,80"/>
+<area href="classeve_1_1editing_1_1IEditableTarget.html" title="IEditableTarget public API." alt="eve::editing::IEditableTarget" shape="rect" coords="319,0,628,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:afac0a0c12707544e0baa514df610e451" id="r_afac0a0c12707544e0baa514df610e451"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#afac0a0c12707544e0baa514df610e451">ProcgenScriptDocumentTarget</a> (std::string <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:afac0a0c12707544e0baa514df610e451"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an empty generator document.  <br /></td></tr>
+<tr class="separator:afac0a0c12707544e0baa514df610e451"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a699db72099265fe1b119a85ffd663336" id="r_a699db72099265fe1b119a85ffd663336"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a2b0f525a0b733bb08ccf8109b114213b">editing::TargetId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a699db72099265fe1b119a85ffd663336">targetId</a> () const override</td></tr>
+<tr class="memdesc:a699db72099265fe1b119a85ffd663336"><td class="mdescLeft">&#160;</td><td class="mdescRight">Target id.  <br /></td></tr>
+<tr class="separator:a699db72099265fe1b119a85ffd663336"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7adcc529d029efddd446b115877ddd6d" id="r_a7adcc529d029efddd446b115877ddd6d"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a7adcc529d029efddd446b115877ddd6d">revision</a> () const override</td></tr>
+<tr class="memdesc:a7adcc529d029efddd446b115877ddd6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Revision.  <br /></td></tr>
+<tr class="separator:a7adcc529d029efddd446b115877ddd6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f1d30c7d35623683cd769552177bf91" id="r_a0f1d30c7d35623683cd769552177bf91"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1editing_1_1EditRegion.html">editing::EditRegion</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a0f1d30c7d35623683cd769552177bf91">dirtyRegion</a> () const override</td></tr>
+<tr class="memdesc:a0f1d30c7d35623683cd769552177bf91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dirty region.  <br /></td></tr>
+<tr class="separator:a0f1d30c7d35623683cd769552177bf91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5de71b01fb89571c10bcd7f3fe0df533" id="r_a5de71b01fb89571c10bcd7f3fe0df533"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a5de71b01fb89571c10bcd7f3fe0df533">clearDirtyRegion</a> () override</td></tr>
+<tr class="memdesc:a5de71b01fb89571c10bcd7f3fe0df533"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears dirty region.  <br /></td></tr>
+<tr class="separator:a5de71b01fb89571c10bcd7f3fe0df533"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afb28a6366a82a27abccfb3728b46ba03" id="r_afb28a6366a82a27abccfb3728b46ba03"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1editing_1_1TargetDescriptor.html">editing::TargetDescriptor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#afb28a6366a82a27abccfb3728b46ba03">describe</a> () const override</td></tr>
+<tr class="memdesc:afb28a6366a82a27abccfb3728b46ba03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Describe.  <br /></td></tr>
+<tr class="separator:afb28a6366a82a27abccfb3728b46ba03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac78af003eb68f407f8a9af8d4c587785" id="r_ac78af003eb68f407f8a9af8d4c587785"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#ac78af003eb68f407f8a9af8d4c587785">queryCapability</a> (const <a class="el" href="namespaceeve_1_1editing.html#a80e450b5eb4cf0da7c013972cc572568">editing::CapabilityId</a> &amp;) override</td></tr>
+<tr class="memdesc:ac78af003eb68f407f8a9af8d4c587785"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query Inspector property capability.  <br /></td></tr>
+<tr class="separator:ac78af003eb68f407f8a9af8d4c587785"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a11c2f53d7b055926b03354426037aa07" id="r_a11c2f53d7b055926b03354426037aa07"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a11c2f53d7b055926b03354426037aa07">applyDomainOperation</a> (const <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">editing::DomainOperation</a> &amp;) override</td></tr>
+<tr class="memdesc:a11c2f53d7b055926b03354426037aa07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies domain operation.  <br /></td></tr>
+<tr class="separator:a11c2f53d7b055926b03354426037aa07"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8f7adecccaf8427ffc031f65fc0fbe47" id="r_a8f7adecccaf8427ffc031f65fc0fbe47"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classeve_1_1editing_1_1IDomainOperationTarget.html">editing::IDomainOperationTarget</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a8f7adecccaf8427ffc031f65fc0fbe47">cloneDomainState</a> () const override</td></tr>
+<tr class="memdesc:a8f7adecccaf8427ffc031f65fc0fbe47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clones domain state.  <br /></td></tr>
+<tr class="separator:a8f7adecccaf8427ffc031f65fc0fbe47"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaec362808544fea80601d4a823a9bff7" id="r_aaec362808544fea80601d4a823a9bff7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#aaec362808544fea80601d4a823a9bff7">commitDomainState</a> (std::unique_ptr&lt; <a class="el" href="classeve_1_1editing_1_1IDomainOperationTarget.html">editing::IDomainOperationTarget</a> &gt;) override</td></tr>
+<tr class="memdesc:aaec362808544fea80601d4a823a9bff7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Commits domain state.  <br /></td></tr>
+<tr class="separator:aaec362808544fea80601d4a823a9bff7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a47c8dccb055a288400c3527632c4d0e5" id="r_a47c8dccb055a288400c3527632c4d0e5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">eve::Revision</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a47c8dccb055a288400c3527632c4d0e5">currentRevision</a> (const <a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html">editing::SelectionSnapshot</a> &amp;) const override</td></tr>
+<tr class="memdesc:a47c8dccb055a288400c3527632c4d0e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current revision.  <br /></td></tr>
+<tr class="separator:a47c8dccb055a288400c3527632c4d0e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78fbcb634f2d91175f6bb52000da8330" id="r_a78fbcb634f2d91175f6bb52000da8330"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1editing_1_1PropertySchema.html">editing::PropertySchema</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a78fbcb634f2d91175f6bb52000da8330">schema</a> (const <a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html">editing::SelectionSnapshot</a> &amp;) const override</td></tr>
+<tr class="memdesc:a78fbcb634f2d91175f6bb52000da8330"><td class="mdescLeft">&#160;</td><td class="mdescRight">Schema.  <br /></td></tr>
+<tr class="separator:a78fbcb634f2d91175f6bb52000da8330"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abbbe4d3c1fab86cc694f7d7d65885bb2" id="r_abbbe4d3c1fab86cc694f7d7d65885bb2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1editing_1_1PropertyReadResult.html">editing::PropertyReadResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#abbbe4d3c1fab86cc694f7d7d65885bb2">read</a> (const <a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html">editing::SelectionSnapshot</a> &amp;, const <a class="el" href="classeve_1_1editing_1_1PropertyPath.html">editing::PropertyPath</a> &amp;) const override</td></tr>
+<tr class="memdesc:abbbe4d3c1fab86cc694f7d7d65885bb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads .  <br /></td></tr>
+<tr class="separator:abbbe4d3c1fab86cc694f7d7d65885bb2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3b3228f52734b02d0bd9ed9bf98d22ec" id="r_a3b3228f52734b02d0bd9ed9bf98d22ec"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">editing::DomainOperation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a3b3228f52734b02d0bd9ed9bf98d22ec">makeSet</a> (const <a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html">editing::SelectionSnapshot</a> &amp;, const <a class="el" href="classeve_1_1editing_1_1PropertyPath.html">editing::PropertyPath</a> &amp;, const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;, <a class="el" href="namespaceeve_1_1editing.html#a642f65bf61b271dc4b599f4069b93060">editing::PropertySetMode</a>) const override</td></tr>
+<tr class="memdesc:a3b3228f52734b02d0bd9ed9bf98d22ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make set.  <br /></td></tr>
+<tr class="separator:a3b3228f52734b02d0bd9ed9bf98d22ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1a43ba1d65c8a32f8e3524389adab53" id="r_ae1a43ba1d65c8a32f8e3524389adab53"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">editing::DomainOperation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#ae1a43ba1d65c8a32f8e3524389adab53">makeReset</a> (const <a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html">editing::SelectionSnapshot</a> &amp;, const <a class="el" href="classeve_1_1editing_1_1PropertyPath.html">editing::PropertyPath</a> &amp;) const override</td></tr>
+<tr class="memdesc:ae1a43ba1d65c8a32f8e3524389adab53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make reset.  <br /></td></tr>
+<tr class="separator:ae1a43ba1d65c8a32f8e3524389adab53"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41b1b9fff8274551fba5d9c0858fd7d7" id="r_a41b1b9fff8274551fba5d9c0858fd7d7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">editing::DomainOperation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a41b1b9fff8274551fba5d9c0858fd7d7">makeLoadModule</a> (<a class="el" href="structeve_1_1procgen__editing_1_1ProcgenScriptModuleSpec.html">ProcgenScriptModuleSpec</a> <a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>) const</td></tr>
+<tr class="memdesc:a41b1b9fff8274551fba5d9c0858fd7d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace module identity and schema, remapping values (drop unknown, fill defaults).  <br /></td></tr>
+<tr class="separator:a41b1b9fff8274551fba5d9c0858fd7d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad0f87b9ab0aac91a352d2719b3bc9fa9" id="r_ad0f87b9ab0aac91a352d2719b3bc9fa9"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#ad0f87b9ab0aac91a352d2719b3bc9fa9">uri</a> () const</td></tr>
+<tr class="memdesc:ad0f87b9ab0aac91a352d2719b3bc9fa9"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Uri.html" title="An immutable, canonical URI value.">Uri</a>.  <br /></td></tr>
+<tr class="separator:ad0f87b9ab0aac91a352d2719b3bc9fa9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a63160edfc115dae6d426eb4a92f464f9" id="r_a63160edfc115dae6d426eb4a92f464f9"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a63160edfc115dae6d426eb4a92f464f9">moduleId</a> () const</td></tr>
+<tr class="memdesc:a63160edfc115dae6d426eb4a92f464f9"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Module.html" title="EVENGINE_API_FOUNDATION public API.">Module</a> id.  <br /></td></tr>
+<tr class="separator:a63160edfc115dae6d426eb4a92f464f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a934f96ffded5d38c15a714e4e6a46ea8" id="r_a934f96ffded5d38c15a714e4e6a46ea8"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a934f96ffded5d38c15a714e4e6a46ea8">displayName</a> () const</td></tr>
+<tr class="memdesc:a934f96ffded5d38c15a714e4e6a46ea8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Display name.  <br /></td></tr>
+<tr class="separator:a934f96ffded5d38c15a714e4e6a46ea8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f70fc1f85859fcc05ab011d80c9514d" id="r_a6f70fc1f85859fcc05ab011d80c9514d"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a6f70fc1f85859fcc05ab011d80c9514d">kind</a> () const</td></tr>
+<tr class="memdesc:a6f70fc1f85859fcc05ab011d80c9514d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kind.  <br /></td></tr>
+<tr class="separator:a6f70fc1f85859fcc05ab011d80c9514d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea63a51e35ae0a8c5803efdaf65675d7" id="r_aea63a51e35ae0a8c5803efdaf65675d7"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html">procgen::ParamDescriptor</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#aea63a51e35ae0a8c5803efdaf65675d7">params</a> () const</td></tr>
+<tr class="memdesc:aea63a51e35ae0a8c5803efdaf65675d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Params.  <br /></td></tr>
+<tr class="separator:aea63a51e35ae0a8c5803efdaf65675d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abf63ed8bc045a23a1b121d64202f9a88" id="r_abf63ed8bc045a23a1b121d64202f9a88"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1editing_1_1Value.html#a71ec87a639bfcbcc701be7a93446a558">EditorValue::Object</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#abf63ed8bc045a23a1b121d64202f9a88">values</a> () const</td></tr>
+<tr class="memdesc:abf63ed8bc045a23a1b121d64202f9a88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Values.  <br /></td></tr>
+<tr class="separator:abf63ed8bc045a23a1b121d64202f9a88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5355954ee8123e59017c6fad402d2c35" id="r_a5355954ee8123e59017c6fad402d2c35"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html">procgen::ParamDescriptor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a5355954ee8123e59017c6fad402d2c35">findParam</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>) const</td></tr>
+<tr class="memdesc:a5355954ee8123e59017c6fad402d2c35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find one reflected parameter by stable key.  <br /></td></tr>
+<tr class="separator:a5355954ee8123e59017c6fad402d2c35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc99491eb002ba239b384ee5ca1b491c" id="r_abc99491eb002ba239b384ee5ca1b491c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="namespaceeve_1_1procgen__editing.html#a45b269580142c257bab5989fe084ff14">EditorDiagnostic</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#abc99491eb002ba239b384ee5ca1b491c">validate</a> () const</td></tr>
+<tr class="memdesc:abc99491eb002ba239b384ee5ca1b491c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate.  <br /></td></tr>
+<tr class="separator:abc99491eb002ba239b384ee5ca1b491c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd14d2df25d049cbb5b6d5e905fd717e" id="r_abd14d2df25d049cbb5b6d5e905fd717e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#abd14d2df25d049cbb5b6d5e905fd717e">snapshotValue</a> () const</td></tr>
+<tr class="memdesc:abd14d2df25d049cbb5b6d5e905fd717e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Snapshot value.  <br /></td></tr>
+<tr class="separator:abd14d2df25d049cbb5b6d5e905fd717e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a249f97f754490212342aac56cd9e26e1" id="r_a249f97f754490212342aac56cd9e26e1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a249f97f754490212342aac56cd9e26e1">loadSnapshot</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;)</td></tr>
+<tr class="memdesc:a249f97f754490212342aac56cd9e26e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads snapshot.  <br /></td></tr>
+<tr class="separator:a249f97f754490212342aac56cd9e26e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1editing_1_1IEditableTarget"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1editing_1_1IEditableTarget')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html">eve::editing::IEditableTarget</a></td></tr>
+<tr class="memitem:aef4699204241c733a4ea7ae39bfdb9fc inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_aef4699204241c733a4ea7ae39bfdb9fc"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#aef4699204241c733a4ea7ae39bfdb9fc">~IEditableTarget</a> ()=default</td></tr>
+<tr class="memdesc:aef4699204241c733a4ea7ae39bfdb9fc inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html" title="IEditableTarget public API.">IEditableTarget</a> resources.  <br /></td></tr>
+<tr class="separator:aef4699204241c733a4ea7ae39bfdb9fc inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e541660312c789b59e0a247f6e614ac inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_a1e541660312c789b59e0a247f6e614ac"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </td></tr>
+<tr class="memitem:a1e541660312c789b59e0a247f6e614ac inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">eve::OptionalRef</a>&lt; <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#a1e541660312c789b59e0a247f6e614ac">capability</a> ()</td></tr>
+<tr class="memdesc:a1e541660312c789b59e0a247f6e614ac inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query a capability through its interface-owned stable identity.  <br /></td></tr>
+<tr class="separator:a1e541660312c789b59e0a247f6e614ac inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9b1ff8c3e6303775341b3ef9a4cf804 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_ac9b1ff8c3e6303775341b3ef9a4cf804"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </td></tr>
+<tr class="memitem:ac9b1ff8c3e6303775341b3ef9a4cf804 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">eve::OptionalRef</a>&lt; const <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#ac9b1ff8c3e6303775341b3ef9a4cf804">capability</a> () const</td></tr>
+<tr class="memdesc:ac9b1ff8c3e6303775341b3ef9a4cf804 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capability.  <br /></td></tr>
+<tr class="separator:ac9b1ff8c3e6303775341b3ef9a4cf804 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0f1bd1f6a96f49d37c185f6a3579d6c inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_ab0f1bd1f6a96f49d37c185f6a3579d6c"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </td></tr>
+<tr class="memitem:ab0f1bd1f6a96f49d37c185f6a3579d6c inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#ab0f1bd1f6a96f49d37c185f6a3579d6c">query</a> ()</td></tr>
+<tr class="memdesc:ab0f1bd1f6a96f49d37c185f6a3579d6c inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queries query.  <br /></td></tr>
+<tr class="separator:ab0f1bd1f6a96f49d37c185f6a3579d6c inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac235d153455fc2615a8857551d588812 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_ac235d153455fc2615a8857551d588812"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </td></tr>
+<tr class="memitem:ac235d153455fc2615a8857551d588812 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memTemplItemLeft" align="right" valign="top">const <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#ac235d153455fc2615a8857551d588812">query</a> () const</td></tr>
+<tr class="memdesc:ac235d153455fc2615a8857551d588812 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queries query.  <br /></td></tr>
+<tr class="separator:ac235d153455fc2615a8857551d588812 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1editing_1_1IDomainOperationTarget"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1editing_1_1IDomainOperationTarget')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1editing_1_1IDomainOperationTarget.html">eve::editing::IDomainOperationTarget</a></td></tr>
+<tr class="memitem:a2c13b149a0b37ca54f14636232983fb7 inherit pub_methods_classeve_1_1editing_1_1IDomainOperationTarget" id="r_a2c13b149a0b37ca54f14636232983fb7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IDomainOperationTarget.html#a2c13b149a0b37ca54f14636232983fb7">~IDomainOperationTarget</a> () override=default</td></tr>
+<tr class="memdesc:a2c13b149a0b37ca54f14636232983fb7 inherit pub_methods_classeve_1_1editing_1_1IDomainOperationTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1editing_1_1IDomainOperationTarget.html" title="Editable-target capability that applies owning domain operations.">IDomainOperationTarget</a> resources.  <br /></td></tr>
+<tr class="separator:a2c13b149a0b37ca54f14636232983fb7 inherit pub_methods_classeve_1_1editing_1_1IDomainOperationTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1editing_1_1IDomainOperationTargetStaging"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1editing_1_1IDomainOperationTargetStaging')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1editing_1_1IDomainOperationTargetStaging.html">eve::editing::IDomainOperationTargetStaging</a></td></tr>
+<tr class="memitem:aac59f1484d9f3abf0013d03b3b95779e inherit pub_methods_classeve_1_1editing_1_1IDomainOperationTargetStaging" id="r_aac59f1484d9f3abf0013d03b3b95779e"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IDomainOperationTargetStaging.html#aac59f1484d9f3abf0013d03b3b95779e">~IDomainOperationTargetStaging</a> ()=default</td></tr>
+<tr class="memdesc:aac59f1484d9f3abf0013d03b3b95779e inherit pub_methods_classeve_1_1editing_1_1IDomainOperationTargetStaging"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1editing_1_1IDomainOperationTargetStaging.html" title="Optional candidate/publish capability for atomic domain operations.">IDomainOperationTargetStaging</a> resources.  <br /></td></tr>
+<tr class="separator:aac59f1484d9f3abf0013d03b3b95779e inherit pub_methods_classeve_1_1editing_1_1IDomainOperationTargetStaging"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa89a3f39369f32d299d4aa6f2f4aa670 inherit pub_methods_classeve_1_1editing_1_1IDomainOperationTargetStaging" id="r_aa89a3f39369f32d299d4aa6f2f4aa670"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="namespaceeve_1_1editing.html#a941124259061002fa1f7ca0b17cb6026">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IDomainOperationTargetStaging.html#aa89a3f39369f32d299d4aa6f2f4aa670">commitDomainState</a> (std::unique_ptr&lt; <a class="el" href="classeve_1_1editing_1_1IDomainOperationTarget.html">IDomainOperationTarget</a> &gt; candidate)=0</td></tr>
+<tr class="memdesc:aa89a3f39369f32d299d4aa6f2f4aa670 inherit pub_methods_classeve_1_1editing_1_1IDomainOperationTargetStaging"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically publish a validated candidate state.  <br /></td></tr>
+<tr class="separator:aa89a3f39369f32d299d4aa6f2f4aa670 inherit pub_methods_classeve_1_1editing_1_1IDomainOperationTargetStaging"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1editing_1_1IPropertyProvider"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1editing_1_1IPropertyProvider')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1editing_1_1IPropertyProvider.html">eve::editing::IPropertyProvider</a></td></tr>
+<tr class="memitem:a1a2687f093acd0ca7f4f93af7ff93090 inherit pub_methods_classeve_1_1editing_1_1IPropertyProvider" id="r_a1a2687f093acd0ca7f4f93af7ff93090"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IPropertyProvider.html#a1a2687f093acd0ca7f4f93af7ff93090">~IPropertyProvider</a> ()=default</td></tr>
+<tr class="memdesc:a1a2687f093acd0ca7f4f93af7ff93090 inherit pub_methods_classeve_1_1editing_1_1IPropertyProvider"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1editing_1_1IPropertyProvider.html" title="UI-independent property access for an immutable selection snapshot.">IPropertyProvider</a> resources.  <br /></td></tr>
+<tr class="separator:a1a2687f093acd0ca7f4f93af7ff93090 inherit pub_methods_classeve_1_1editing_1_1IPropertyProvider"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:abc41b386721a047aa767e2808de876b8" id="r_abc41b386721a047aa767e2808de876b8"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespaceeve_1_1editing.html#a80e450b5eb4cf0da7c013972cc572568">editing::CapabilityId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#abc41b386721a047aa767e2808de876b8">propertyCapabilityId</a> ()</td></tr>
+<tr class="memdesc:abc41b386721a047aa767e2808de876b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capability identity published by <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#afb28a6366a82a27abccfb3728b46ba03" title="Describe.">describe()</a> for Inspector editing.  <br /></td></tr>
+<tr class="separator:abc41b386721a047aa767e2808de876b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee5c73797d8316f047a6474445303034" id="r_aee5c73797d8316f047a6474445303034"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1procgen__editing_1_1ProcgenScriptModuleSpec.html">ProcgenScriptModuleSpec</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#aee5c73797d8316f047a6474445303034">parseSpec</a> (std::string <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#ad0f87b9ab0aac91a352d2719b3bc9fa9">uri</a>, std::string <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, std::string <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a934f96ffded5d38c15a714e4e6a46ea8">displayName</a>, std::string <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a6f70fc1f85859fcc05ab011d80c9514d">kind</a>, const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a78fbcb634f2d91175f6bb52000da8330">schema</a>)</td></tr>
+<tr class="memdesc:aee5c73797d8316f047a6474445303034"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse a schema array into a module spec.  <br /></td></tr>
+<tr class="separator:aee5c73797d8316f047a6474445303034"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_static_methods_classeve_1_1editing_1_1IPropertyProvider"><td colspan="2" onclick="javascript:toggleInherit('pub_static_methods_classeve_1_1editing_1_1IPropertyProvider')"><img src="closed.png" alt="-"/>&#160;Static Public Member Functions inherited from <a class="el" href="classeve_1_1editing_1_1IPropertyProvider.html">eve::editing::IPropertyProvider</a></td></tr>
+<tr class="memitem:aa07e163a9dafdd187f5e74a2208192e5 inherit pub_static_methods_classeve_1_1editing_1_1IPropertyProvider" id="r_aa07e163a9dafdd187f5e74a2208192e5"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespaceeve_1_1editing.html#a80e450b5eb4cf0da7c013972cc572568">CapabilityId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IPropertyProvider.html#aa07e163a9dafdd187f5e74a2208192e5">editingCapabilityId</a> ()</td></tr>
+<tr class="memdesc:aa07e163a9dafdd187f5e74a2208192e5 inherit pub_static_methods_classeve_1_1editing_1_1IPropertyProvider"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable capability identity for generic property editing.  <br /></td></tr>
+<tr class="separator:aa07e163a9dafdd187f5e74a2208192e5 inherit pub_static_methods_classeve_1_1editing_1_1IPropertyProvider"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Revisioned Params document for a script-hosted procedural generator. </p>
+<p>The document is the unique owner of parameter values. Preview PointSets are not stored here; the editor copies them after a successful script rebuild.</p>
+<p>@ownership Document owns schema and values. Snapshots are copied trees. @threadaffinity Owner thread only. @reentrancy No unknown callbacks. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="afac0a0c12707544e0baa514df610e451" name="afac0a0c12707544e0baa514df610e451"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afac0a0c12707544e0baa514df610e451">&#9670;&#160;</a></span>ProcgenScriptDocumentTarget()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::procgen_editing::ProcgenScriptDocumentTarget::ProcgenScriptDocumentTarget </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct an empty generator document. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Stable target identity. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a11c2f53d7b055926b03354426037aa07" name="a11c2f53d7b055926b03354426037aa07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11c2f53d7b055926b03354426037aa07">&#9670;&#160;</a></span>applyDomainOperation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen_editing::ProcgenScriptDocumentTarget::applyDomainOperation </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">editing::DomainOperation</a> &amp;&#160;</td>
+          <td class="paramname"><em>operation</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Applies domain operation. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IDomainOperationTarget.html#a99935ff065354cd9e92b13ce3d5dd47a">eve::editing::IDomainOperationTarget</a>.</p>
+
+<p class="reference">References <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="classeve_1_1editing_1_1Value.html#af38afcaa2d6048edb43ecc098158a3f2">eve::editing::Value::getIf()</a>, <a class="el" href="structeve_1_1editing_1_1EditRegion.html#a9d2752bc34216dcca944fba17340ad68">eve::editing::EditRegion::include()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#aee5c73797d8316f047a6474445303034">parseSpec()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#abc99491eb002ba239b384ee5ca1b491c">validate()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#abf63ed8bc045a23a1b121d64202f9a88">values()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a249f97f754490212342aac56cd9e26e1">loadSnapshot()</a>.</p>
+
+</div>
+</div>
+<a id="a5de71b01fb89571c10bcd7f3fe0df533" name="a5de71b01fb89571c10bcd7f3fe0df533"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5de71b01fb89571c10bcd7f3fe0df533">&#9670;&#160;</a></span>clearDirtyRegion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen_editing::ProcgenScriptDocumentTarget::clearDirtyRegion </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clears dirty region. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#ae43ff3afd87b4ddbaced52ce78884f50">eve::editing::IEditableTarget</a>.</p>
+
+</div>
+</div>
+<a id="a8f7adecccaf8427ffc031f65fc0fbe47" name="a8f7adecccaf8427ffc031f65fc0fbe47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f7adecccaf8427ffc031f65fc0fbe47">&#9670;&#160;</a></span>cloneDomainState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="classeve_1_1editing_1_1IDomainOperationTarget.html">editing::IDomainOperationTarget</a> &gt; eve::procgen_editing::ProcgenScriptDocumentTarget::cloneDomainState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clones domain state. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IDomainOperationTargetStaging.html#a38fa0bcf976ff809974f54c41c284c00">eve::editing::IDomainOperationTargetStaging</a>.</p>
+
+</div>
+</div>
+<a id="aaec362808544fea80601d4a823a9bff7" name="aaec362808544fea80601d4a823a9bff7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaec362808544fea80601d4a823a9bff7">&#9670;&#160;</a></span>commitDomainState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen_editing::ProcgenScriptDocumentTarget::commitDomainState </td>
+          <td>(</td>
+          <td class="paramtype">std::unique_ptr&lt; <a class="el" href="classeve_1_1editing_1_1IDomainOperationTarget.html">editing::IDomainOperationTarget</a> &gt;&#160;</td>
+          <td class="paramname"><em>candidate</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Commits domain state. </p>
+
+</div>
+</div>
+<a id="a47c8dccb055a288400c3527632c4d0e5" name="a47c8dccb055a288400c3527632c4d0e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47c8dccb055a288400c3527632c4d0e5">&#9670;&#160;</a></span>currentRevision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">eve::Revision</a> &gt; eve::procgen_editing::ProcgenScriptDocumentTarget::currentRevision </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html">editing::SelectionSnapshot</a> &amp;&#160;</td>
+          <td class="paramname"><em>selection</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Current revision. </p>
+
+<p>Reimplemented from <a class="el" href="classeve_1_1editing_1_1IPropertyProvider.html#a5aa963e389bf3586ffa808670142c379">eve::editing::IPropertyProvider</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="afb28a6366a82a27abccfb3728b46ba03" name="afb28a6366a82a27abccfb3728b46ba03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb28a6366a82a27abccfb3728b46ba03">&#9670;&#160;</a></span>describe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1editing_1_1TargetDescriptor.html">editing::TargetDescriptor</a> eve::procgen_editing::ProcgenScriptDocumentTarget::describe </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Describe. </p>
+
+<p>Reimplemented from <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#af13b7927d4f01f4fe487f199b42bf5ae">eve::editing::IEditableTarget</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#abc41b386721a047aa767e2808de876b8">propertyCapabilityId()</a>.</p>
+
+</div>
+</div>
+<a id="a0f1d30c7d35623683cd769552177bf91" name="a0f1d30c7d35623683cd769552177bf91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f1d30c7d35623683cd769552177bf91">&#9670;&#160;</a></span>dirtyRegion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1editing_1_1EditRegion.html">editing::EditRegion</a> eve::procgen_editing::ProcgenScriptDocumentTarget::dirtyRegion </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Dirty region. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#aeac913a69164ac273c8461e47baaa237">eve::editing::IEditableTarget</a>.</p>
+
+</div>
+</div>
+<a id="a934f96ffded5d38c15a714e4e6a46ea8" name="a934f96ffded5d38c15a714e4e6a46ea8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a934f96ffded5d38c15a714e4e6a46ea8">&#9670;&#160;</a></span>displayName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string &amp; eve::procgen_editing::ProcgenScriptDocumentTarget::displayName </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Display name. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#aee5c73797d8316f047a6474445303034">parseSpec()</a>.</p>
+
+</div>
+</div>
+<a id="a5355954ee8123e59017c6fad402d2c35" name="a5355954ee8123e59017c6fad402d2c35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5355954ee8123e59017c6fad402d2c35">&#9670;&#160;</a></span>findParam()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html">procgen::ParamDescriptor</a> * eve::procgen_editing::ProcgenScriptDocumentTarget::findParam </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>key</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Find one reflected parameter by stable key. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>Parameter key from the loaded schema. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed schema descriptor owned by this document, or null when absent. @ownership Borrowed; callers must not delete the pointer. @lifetime Valid until this document is destroyed or loadModule/applyDomainOperation mutates schema. @nullable Yes when the key is unknown. </dd></dl>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, and <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a492cc079f2b29f9d1bc2e449938d5618">eve::procgen::ParamDescriptor::key</a>.</p>
+
+</div>
+</div>
+<a id="a6f70fc1f85859fcc05ab011d80c9514d" name="a6f70fc1f85859fcc05ab011d80c9514d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f70fc1f85859fcc05ab011d80c9514d">&#9670;&#160;</a></span>kind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string &amp; eve::procgen_editing::ProcgenScriptDocumentTarget::kind </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Kind. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#aee5c73797d8316f047a6474445303034">parseSpec()</a>.</p>
+
+</div>
+</div>
+<a id="a249f97f754490212342aac56cd9e26e1" name="a249f97f754490212342aac56cd9e26e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a249f97f754490212342aac56cd9e26e1">&#9670;&#160;</a></span>loadSnapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen_editing::ProcgenScriptDocumentTarget::loadSnapshot </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>snapshot</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Loads snapshot. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a11c2f53d7b055926b03354426037aa07">applyDomainOperation()</a>, <a class="el" href="structeve_1_1editing_1_1EditRegion.html#acc33c22f9fc876d717944a1fe94a932c">eve::editing::EditRegion::clear()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="classeve_1_1editing_1_1Value.html#af38afcaa2d6048edb43ecc098158a3f2">eve::editing::Value::getIf()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, <a class="el" href="structeve_1_1editing_1_1DomainOperation.html#aaa62c37b7885f279874c56f7f5d96022">eve::editing::DomainOperation::target</a>, and <a class="el" href="PluginProject_8cpp.html#a728b969e374aba4020e39aea7e02e64f">version</a>.</p>
+
+</div>
+</div>
+<a id="a41b1b9fff8274551fba5d9c0858fd7d7" name="a41b1b9fff8274551fba5d9c0858fd7d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41b1b9fff8274551fba5d9c0858fd7d7">&#9670;&#160;</a></span>makeLoadModule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">editing::DomainOperation</a> &gt; eve::procgen_editing::ProcgenScriptDocumentTarget::makeLoadModule </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen__editing_1_1ProcgenScriptModuleSpec.html">ProcgenScriptModuleSpec</a>&#160;</td>
+          <td class="paramname"><em>spec</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace module identity and schema, remapping values (drop unknown, fill defaults). </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1editing.html#a83865aba834953a9f457b8e13da9ab1c">eve::editing::applied()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>, <a class="el" href="structeve_1_1editing_1_1DomainOperation.html#a3494c9a2a799765f02e0dd075a639aa4">eve::editing::DomainOperation::type</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#abc99491eb002ba239b384ee5ca1b491c">validate()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editor_1_1ProcgenScriptEditor.html#af34fad06a93eae36c9f77c876aa0b6e8">eve::procgen_editor::ProcgenScriptEditor::loadModule()</a>.</p>
+
+</div>
+</div>
+<a id="ae1a43ba1d65c8a32f8e3524389adab53" name="ae1a43ba1d65c8a32f8e3524389adab53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1a43ba1d65c8a32f8e3524389adab53">&#9670;&#160;</a></span>makeReset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">editing::DomainOperation</a> &gt; eve::procgen_editing::ProcgenScriptDocumentTarget::makeReset </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html">editing::SelectionSnapshot</a> &amp;&#160;</td>
+          <td class="paramname"><em>selection</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1editing_1_1PropertyPath.html">editing::PropertyPath</a> &amp;&#160;</td>
+          <td class="paramname"><em>path</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Make reset. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IPropertyProvider.html#a6175bdd491af083643d6cac008e99851">eve::editing::IPropertyProvider</a>.</p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1editing.html#a642f65bf61b271dc4b599f4069b93060ab51ca26c6c89cfc9bec338f7a0d3e0c8">eve::editing::Absolute</a>, <a class="el" href="AssetCommand_8cpp.html#a834ec2851d25006c87763cec4bedd900">descriptor</a>, <a class="el" href="structeve_1_1editing_1_1PropertySchema.html#adb1650e8152384b2ff5123013b25ccce">eve::editing::PropertySchema::find()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a3b3228f52734b02d0bd9ed9bf98d22ec">makeSet()</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a78fbcb634f2d91175f6bb52000da8330">schema()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a3b3228f52734b02d0bd9ed9bf98d22ec">makeSet()</a>.</p>
+
+</div>
+</div>
+<a id="a3b3228f52734b02d0bd9ed9bf98d22ec" name="a3b3228f52734b02d0bd9ed9bf98d22ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b3228f52734b02d0bd9ed9bf98d22ec">&#9670;&#160;</a></span>makeSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">editing::DomainOperation</a> &gt; eve::procgen_editing::ProcgenScriptDocumentTarget::makeSet </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html">editing::SelectionSnapshot</a> &amp;&#160;</td>
+          <td class="paramname"><em>selection</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1editing_1_1PropertyPath.html">editing::PropertyPath</a> &amp;&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1editing.html#a642f65bf61b271dc4b599f4069b93060">editing::PropertySetMode</a>&#160;</td>
+          <td class="paramname"><em>mode</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Make set. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IPropertyProvider.html#a37fd27faadd63ce4dd990ff525b10cc5">eve::editing::IPropertyProvider</a>.</p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1editing.html#a642f65bf61b271dc4b599f4069b93060ab51ca26c6c89cfc9bec338f7a0d3e0c8">eve::editing::Absolute</a>, <a class="el" href="namespaceeve_1_1editing.html#a83865aba834953a9f457b8e13da9ab1c">eve::editing::applied()</a>, <a class="el" href="AssetCommand_8cpp.html#a834ec2851d25006c87763cec4bedd900">descriptor</a>, <a class="el" href="structeve_1_1editing_1_1PropertySchema.html#adb1650e8152384b2ff5123013b25ccce">eve::editing::PropertySchema::find()</a>, <a class="el" href="classeve_1_1editing_1_1Value.html#af38afcaa2d6048edb43ecc098158a3f2">eve::editing::Value::getIf()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#ae1a43ba1d65c8a32f8e3524389adab53">makeReset()</a>, <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, <a class="el" href="UdpLink_8cpp.html#a1d67bd6634a9002df97231d8c8dbc66c">ok</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>, <a class="el" href="namespaceeve_1_1editing.html#a642f65bf61b271dc4b599f4069b93060a526d688f37a86d3c3f27d0c5016eb71d">eve::editing::Reset</a>, <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a78fbcb634f2d91175f6bb52000da8330">schema()</a>, <a class="el" href="structeve_1_1editing_1_1DomainOperation.html#a3494c9a2a799765f02e0dd075a639aa4">eve::editing::DomainOperation::type</a>, <a class="el" href="namespaceeve_1_1editing.html#aaf9844da29a0141199bf103de6e00e95">eve::editing::validatePropertyValue()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#abf63ed8bc045a23a1b121d64202f9a88">values()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#ae1a43ba1d65c8a32f8e3524389adab53">makeReset()</a>, and <a class="el" href="classeve_1_1procgen__editor_1_1ProcgenScriptEditor.html#a704d5adab9a7ceadaff0a4dde4bccd93">eve::procgen_editor::ProcgenScriptEditor::setParam()</a>.</p>
+
+</div>
+</div>
+<a id="a63160edfc115dae6d426eb4a92f464f9" name="a63160edfc115dae6d426eb4a92f464f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63160edfc115dae6d426eb4a92f464f9">&#9670;&#160;</a></span>moduleId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string &amp; eve::procgen_editing::ProcgenScriptDocumentTarget::moduleId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1Module.html" title="EVENGINE_API_FOUNDATION public API.">Module</a> id. </p>
+
+</div>
+</div>
+<a id="aea63a51e35ae0a8c5803efdaf65675d7" name="aea63a51e35ae0a8c5803efdaf65675d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea63a51e35ae0a8c5803efdaf65675d7">&#9670;&#160;</a></span>params()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html">procgen::ParamDescriptor</a> &gt; &amp; eve::procgen_editing::ProcgenScriptDocumentTarget::params </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Params. </p>
+
+</div>
+</div>
+<a id="aee5c73797d8316f047a6474445303034" name="aee5c73797d8316f047a6474445303034"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee5c73797d8316f047a6474445303034">&#9670;&#160;</a></span>parseSpec()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1procgen__editing_1_1ProcgenScriptModuleSpec.html">ProcgenScriptModuleSpec</a> &gt; eve::procgen_editing::ProcgenScriptDocumentTarget::parseSpec </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>uri</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>displayName</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>kind</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>schema</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Parse a schema array into a module spec. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">schema</td><td>Array of parameter objects with key/kind/default metadata. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a4632df8740d29dd7bffdd6efe7ec9103">eve::procgen::ParamDescriptor::advanced</a>, <a class="el" href="namespaceeve_1_1editing.html#a83865aba834953a9f457b8e13da9ab1c">eve::editing::applied()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab639f8be33d9ffdd8a4640a7d3a60c73a27226c864bac7454a8504f8edb15d95b">eve::procgen::Boolean</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a37b2d58e7d77dc0ee6d333642296f78f">eve::procgen::ParamDescriptor::category</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab639f8be33d9ffdd8a4640a7d3a60c73a458b9dcc0921f46b1192427426d59c10">eve::procgen::Choice</a>, <a class="el" href="MapObjectContract_8cpp.html#afc61633d2882ae8efad1625ac43e9951">choices</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a43c7f443efdaa425d3b6abc4069ce69e">eve::procgen::ParamDescriptor::choices</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#ac44a43cba6a33e34c1868ac4116689c1">eve::procgen::ParamDescriptor::defaultValue</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#ac3a2ae1ef90a23186092053bfc975436">eve::procgen::ParamDescriptor::description</a>, <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a934f96ffded5d38c15a714e4e6a46ea8">displayName()</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a1abeb235743bd6f366512153399c7ba0">eve::procgen::ParamDescriptor::displayName</a>, <a class="el" href="TiledSpawnImport_8cpp.html#a121f5baa8b18e4788f879d4eb687e731">existing</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="RPGSpawnSession_8cpp.html#a3c83caf4edb832178a58839197fbe677">flag</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab639f8be33d9ffdd8a4640a7d3a60c73a22ae0e2b89e5e3d477f988cc36d3272b">eve::procgen::Float</a>, <a class="el" href="classeve_1_1editing_1_1Value.html#af38afcaa2d6048edb43ecc098158a3f2">eve::editing::Value::getIf()</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#aa1d84bb6f85bc98f84cf67961eda5150">eve::procgen::ParamDescriptor::hasMaximum</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a1a301a43001346aa9b9e9a6c3372b8de">eve::procgen::ParamDescriptor::hasMinimum</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab639f8be33d9ffdd8a4640a7d3a60c73aa0faef0851b4294c06f2b94bb1cb2044">eve::procgen::Integer</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a492cc079f2b29f9d1bc2e449938d5618">eve::procgen::ParamDescriptor::key</a>, <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a6f70fc1f85859fcc05ab011d80c9514d">kind()</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a1aaaab4a15f41b30b088739297a9a106">eve::procgen::ParamDescriptor::kind</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a17b12616033f758344f78e24abe4442f">eve::procgen::ParamDescriptor::maximum</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a67837a8a1aa4ce13d819271c112bca85">eve::procgen::ParamDescriptor::minimum</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a>, <a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a772908ec9a894d62d1d3ad66b6028f56">eve::procgen::ParamDescriptor::step</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab639f8be33d9ffdd8a4640a7d3a60c73a27118326006d3829667a400ad23d5d98">eve::procgen::String</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, <a class="el" href="structeve_1_1procgen__editing_1_1ProcgenScriptModuleSpec.html#ae76b7e91a2b4bc2ec9e5cf898a74e89c">eve::procgen_editing::ProcgenScriptModuleSpec::uri</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#ad0f87b9ab0aac91a352d2719b3bc9fa9">uri()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a11c2f53d7b055926b03354426037aa07">applyDomainOperation()</a>, and <a class="el" href="classeve_1_1procgen__editor_1_1ProcgenScriptEditor.html#af4e9e5efcd2772a39da8ec71d45eeba3">eve::procgen_editor::ProcgenScriptEditor::loadModule()</a>.</p>
+
+</div>
+</div>
+<a id="abc41b386721a047aa767e2808de876b8" name="abc41b386721a047aa767e2808de876b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc41b386721a047aa767e2808de876b8">&#9670;&#160;</a></span>propertyCapabilityId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="namespaceeve_1_1editing.html#a80e450b5eb4cf0da7c013972cc572568">editing::CapabilityId</a> eve::procgen_editing::ProcgenScriptDocumentTarget::propertyCapabilityId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Capability identity published by <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#afb28a6366a82a27abccfb3728b46ba03" title="Describe.">describe()</a> for Inspector editing. </p>
+<p>Capability id.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#afb28a6366a82a27abccfb3728b46ba03">describe()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#ac78af003eb68f407f8a9af8d4c587785">queryCapability()</a>.</p>
+
+</div>
+</div>
+<a id="ac78af003eb68f407f8a9af8d4c587785" name="ac78af003eb68f407f8a9af8d4c587785"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac78af003eb68f407f8a9af8d4c587785">&#9670;&#160;</a></span>queryCapability()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * eve::procgen_editing::ProcgenScriptDocumentTarget::queryCapability </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a80e450b5eb4cf0da7c013972cc572568">editing::CapabilityId</a> &amp;&#160;</td>
+          <td class="paramname"><em>capability</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Query Inspector property capability. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed pointer owned by this target, or null. @lifetime Valid until this target is destroyed or replaced by commitDomainState. </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#a3e202dd6b1ca3b75e726a90a82081653">eve::editing::IEditableTarget</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#a1e541660312c789b59e0a247f6e614ac">eve::editing::IEditableTarget::capability()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#abc41b386721a047aa767e2808de876b8">propertyCapabilityId()</a>.</p>
+
+</div>
+</div>
+<a id="abbbe4d3c1fab86cc694f7d7d65885bb2" name="abbbe4d3c1fab86cc694f7d7d65885bb2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbbe4d3c1fab86cc694f7d7d65885bb2">&#9670;&#160;</a></span>read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1editing_1_1PropertyReadResult.html">editing::PropertyReadResult</a> eve::procgen_editing::ProcgenScriptDocumentTarget::read </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html">editing::SelectionSnapshot</a> &amp;&#160;</td>
+          <td class="paramname"><em>selection</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1editing_1_1PropertyPath.html">editing::PropertyPath</a> &amp;&#160;</td>
+          <td class="paramname"><em>path</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reads . </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IPropertyProvider.html#a416f8e8d2ee0880822430acea12f55d8">eve::editing::IPropertyProvider</a>.</p>
+
+<p class="reference">References <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, and <a class="el" href="namespaceeve_1_1editing.html#adf7f3c9a6b52b9fef00e69977bcc967ca689202409e48743b914713f96d93947c">eve::editing::Value</a>.</p>
+
+</div>
+</div>
+<a id="a7adcc529d029efddd446b115877ddd6d" name="a7adcc529d029efddd446b115877ddd6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7adcc529d029efddd446b115877ddd6d">&#9670;&#160;</a></span>revision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::procgen_editing::ProcgenScriptDocumentTarget::revision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Revision. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#af0b05b2d46d2bef1c3fdc3d8bc6e56ad">eve::editing::IEditableTarget</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editor_1_1ProcgenScriptEditor.html#aace3ab01e71d5566c1499ce8f56ecc07">eve::procgen_editor::ProcgenScriptEditor::failPreview()</a>, and <a class="el" href="classeve_1_1procgen__editor_1_1ProcgenScriptEditor.html#a9a5fcb73ab99ed5b5e5e10109545ff02">eve::procgen_editor::ProcgenScriptEditor::publishPreview()</a>.</p>
+
+</div>
+</div>
+<a id="a78fbcb634f2d91175f6bb52000da8330" name="a78fbcb634f2d91175f6bb52000da8330"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78fbcb634f2d91175f6bb52000da8330">&#9670;&#160;</a></span>schema()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1editing_1_1PropertySchema.html">editing::PropertySchema</a> eve::procgen_editing::ProcgenScriptDocumentTarget::schema </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html">editing::SelectionSnapshot</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Schema. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IPropertyProvider.html#aad2055c613e332305f14ecfd7c3ece44">eve::editing::IPropertyProvider</a>.</p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1editing.html#a6b666ee248ddad9eae1806fb3fc78818a9b6545e4cea9b4ad4979d41bb9170e2b">eve::editing::Advanced</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a4632df8740d29dd7bffdd6efe7ec9103">eve::procgen::ParamDescriptor::advanced</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a37b2d58e7d77dc0ee6d333642296f78f">eve::procgen::ParamDescriptor::category</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a43c7f443efdaa425d3b6abc4069ce69e">eve::procgen::ParamDescriptor::choices</a>, <a class="el" href="McpRecipeTools_8cpp.html#a0010408a6eef5dc04b7e0b93571d7314">defaultValue</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#ac3a2ae1ef90a23186092053bfc975436">eve::procgen::ParamDescriptor::description</a>, <a class="el" href="AssetCommand_8cpp.html#a834ec2851d25006c87763cec4bedd900">descriptor</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a1abeb235743bd6f366512153399c7ba0">eve::procgen::ParamDescriptor::displayName</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#aa1d84bb6f85bc98f84cf67961eda5150">eve::procgen::ParamDescriptor::hasMaximum</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a1a301a43001346aa9b9e9a6c3372b8de">eve::procgen::ParamDescriptor::hasMinimum</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a492cc079f2b29f9d1bc2e449938d5618">eve::procgen::ParamDescriptor::key</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a1aaaab4a15f41b30b088739297a9a106">eve::procgen::ParamDescriptor::kind</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a17b12616033f758344f78e24abe4442f">eve::procgen::ParamDescriptor::maximum</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a67837a8a1aa4ce13d819271c112bca85">eve::procgen::ParamDescriptor::minimum</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="structeve_1_1editing_1_1PropertyDescriptor.html#afeb357a9fc3ae63077778e960f5c1f46">eve::editing::PropertyDescriptor::path</a>, <a class="el" href="namespaceeve_1_1editing.html#a6b666ee248ddad9eae1806fb3fc78818abc366f2d0ba3d681e7a3899917c5d3de">eve::editing::Runtime</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a772908ec9a894d62d1d3ad66b6028f56">eve::procgen::ParamDescriptor::step</a>, and <a class="el" href="structeve_1_1editing_1_1PropertySchema.html#a90f289676e4f9869039bc1f0c2126457">eve::editing::PropertySchema::typeId</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#ae1a43ba1d65c8a32f8e3524389adab53">makeReset()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a3b3228f52734b02d0bd9ed9bf98d22ec">makeSet()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#abc99491eb002ba239b384ee5ca1b491c">validate()</a>.</p>
+
+</div>
+</div>
+<a id="abd14d2df25d049cbb5b6d5e905fd717e" name="abd14d2df25d049cbb5b6d5e905fd717e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd14d2df25d049cbb5b6d5e905fd717e">&#9670;&#160;</a></span>snapshotValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::ProcgenScriptDocumentTarget::snapshotValue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Snapshot value. </p>
+
+</div>
+</div>
+<a id="a699db72099265fe1b119a85ffd663336" name="a699db72099265fe1b119a85ffd663336"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a699db72099265fe1b119a85ffd663336">&#9670;&#160;</a></span>targetId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a2b0f525a0b733bb08ccf8109b114213b">editing::TargetId</a> eve::procgen_editing::ProcgenScriptDocumentTarget::targetId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Target id. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#a06480dbea1cae62902c62fcd7a5ac194">eve::editing::IEditableTarget</a>.</p>
+
+</div>
+</div>
+<a id="ad0f87b9ab0aac91a352d2719b3bc9fa9" name="ad0f87b9ab0aac91a352d2719b3bc9fa9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0f87b9ab0aac91a352d2719b3bc9fa9">&#9670;&#160;</a></span>uri()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string &amp; eve::procgen_editing::ProcgenScriptDocumentTarget::uri </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1Uri.html" title="An immutable, canonical URI value.">Uri</a>. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#aee5c73797d8316f047a6474445303034">parseSpec()</a>.</p>
+
+</div>
+</div>
+<a id="abc99491eb002ba239b384ee5ca1b491c" name="abc99491eb002ba239b384ee5ca1b491c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc99491eb002ba239b384ee5ca1b491c">&#9670;&#160;</a></span>validate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="namespaceeve_1_1procgen__editing.html#a45b269580142c257bab5989fe084ff14">EditorDiagnostic</a> &gt; eve::procgen_editing::ProcgenScriptDocumentTarget::validate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate. </p>
+
+<p class="reference">References <a class="el" href="AssetCommand_8cpp.html#a834ec2851d25006c87763cec4bedd900">descriptor</a>, <a class="el" href="PluginProject_8cpp.html#a626fbf21737ffee7b3c1dbc7af729378">diagnostic</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a9e751d738de44e9cfbf4693e6a08cbda">diagnostics</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a492cc079f2b29f9d1bc2e449938d5618">eve::procgen::ParamDescriptor::key</a>, <a class="el" href="classeve_1_1Result_3_01void_01_4.html#a18d816508fd802a87608171ce0c67354">eve::Result&lt; void &gt;::ok()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a78fbcb634f2d91175f6bb52000da8330">schema()</a>, and <a class="el" href="namespaceeve_1_1editing.html#aaf9844da29a0141199bf103de6e00e95">eve::editing::validatePropertyValue()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a11c2f53d7b055926b03354426037aa07">applyDomainOperation()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a41b1b9fff8274551fba5d9c0858fd7d7">makeLoadModule()</a>.</p>
+
+</div>
+</div>
+<a id="abf63ed8bc045a23a1b121d64202f9a88" name="abf63ed8bc045a23a1b121d64202f9a88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf63ed8bc045a23a1b121d64202f9a88">&#9670;&#160;</a></span>values()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1editing_1_1Value.html#a71ec87a639bfcbcc701be7a93446a558">EditorValue::Object</a> &amp; eve::procgen_editing::ProcgenScriptDocumentTarget::values </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Values. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a11c2f53d7b055926b03354426037aa07">applyDomainOperation()</a>, <a class="el" href="classeve_1_1procgen__editor_1_1ProcgenScriptEditor.html#ab991ad686fe47b81ac84b9c508438765">eve::procgen_editor::ProcgenScriptEditor::getBool()</a>, <a class="el" href="classeve_1_1procgen__editor_1_1ProcgenScriptEditor.html#a7c54c21f7ceb82242c8cf6ecc4c8465f">eve::procgen_editor::ProcgenScriptEditor::getFloat()</a>, <a class="el" href="classeve_1_1procgen__editor_1_1ProcgenScriptEditor.html#a10c5101ad20d0027829b090182fd50bd">eve::procgen_editor::ProcgenScriptEditor::getInt()</a>, <a class="el" href="classeve_1_1procgen__editor_1_1ProcgenScriptEditor.html#a2e2e73f148c9732622b98bfc0d7be40a">eve::procgen_editor::ProcgenScriptEditor::getString()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a3b3228f52734b02d0bd9ed9bf98d22ec">makeSet()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/procgen/editing/<a class="el" href="ProcgenScriptTarget_8h.html">ProcgenScriptTarget.h</a></li>
+<li>src/modules/procgen/editing/<a class="el" href="ProcgenScriptTarget_8cpp.html">ProcgenScriptTarget.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

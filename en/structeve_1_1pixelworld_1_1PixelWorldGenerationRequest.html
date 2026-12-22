@@ -1,0 +1,320 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::pixelworld::PixelWorldGenerationRequest Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1pixelworld.html">pixelworld</a></li><li class="navelem"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorldGenerationRequest.html">PixelWorldGenerationRequest</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
+<a href="structeve_1_1pixelworld_1_1PixelWorldGenerationRequest-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::pixelworld::PixelWorldGenerationRequest Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Versioned bounded request for deterministic biome and cave generation.  
+ <a href="structeve_1_1pixelworld_1_1PixelWorldGenerationRequest.html#details">More...</a></p>
+
+<p><code>#include &lt;PixelWorldGeneration.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a5257db5e7be5625b7ed492bce8acbcd3" id="r_a5257db5e7be5625b7ed492bce8acbcd3"><td class="memItemLeft" align="right" valign="top">std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorldGenerationRequest.html#a5257db5e7be5625b7ed492bce8acbcd3">schemaVersion</a> = <a class="el" href="structeve_1_1pixelworld_1_1PixelWorldGenerationRequest.html#a996ab0b04945a8b838548a0c2c22803b">kSchemaVersion</a></td></tr>
+<tr class="separator:a5257db5e7be5625b7ed492bce8acbcd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a506d84ec2f553b72409d089a46c13fdb" id="r_a506d84ec2f553b72409d089a46c13fdb"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorldGenerationRequest.html#a506d84ec2f553b72409d089a46c13fdb">seed</a> = 1</td></tr>
+<tr class="separator:a506d84ec2f553b72409d089a46c13fdb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a909a4a21b4dbad27ba64e98c862fa9c4" id="r_a909a4a21b4dbad27ba64e98c862fa9c4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1pixelworld_1_1PixelChunkRegion.html">PixelChunkRegion</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorldGenerationRequest.html#a909a4a21b4dbad27ba64e98c862fa9c4">region</a></td></tr>
+<tr class="separator:a909a4a21b4dbad27ba64e98c862fa9c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a27e591c092212617b8ae1b3d2cd244" id="r_a2a27e591c092212617b8ae1b3d2cd244"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorldGenerationRequest.html#a2a27e591c092212617b8ae1b3d2cd244">surfaceY</a> = 0</td></tr>
+<tr class="separator:a2a27e591c092212617b8ae1b3d2cd244"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab703ddf5beacc23195b246ed611cac46" id="r_ab703ddf5beacc23195b246ed611cac46"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorldGenerationRequest.html#ab703ddf5beacc23195b246ed611cac46">terrainAmplitude</a> = 24</td></tr>
+<tr class="separator:ab703ddf5beacc23195b246ed611cac46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3fc5017e175e76646419a3d6658c77b7" id="r_a3fc5017e175e76646419a3d6658c77b7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorldGenerationRequest.html#a3fc5017e175e76646419a3d6658c77b7">waterLevel</a> = 36</td></tr>
+<tr class="separator:a3fc5017e175e76646419a3d6658c77b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc7e30ac06049928e54e4da9fadd9bcd" id="r_acc7e30ac06049928e54e4da9fadd9bcd"><td class="memItemLeft" align="right" valign="top">std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorldGenerationRequest.html#acc7e30ac06049928e54e4da9fadd9bcd">caveThreshold</a> = 3600</td></tr>
+<tr class="memdesc:acc7e30ac06049928e54e4da9fadd9bcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cave admission threshold in [0, 10000]; larger values carve more cells.  <br /></td></tr>
+<tr class="separator:acc7e30ac06049928e54e4da9fadd9bcd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af7e9ae4d8aa0a9ad19180ec8e42b6118" id="r_af7e9ae4d8aa0a9ad19180ec8e42b6118"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1pixelworld_1_1PixelMaterialStamp.html">PixelMaterialStamp</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorldGenerationRequest.html#af7e9ae4d8aa0a9ad19180ec8e42b6118">stamps</a></td></tr>
+<tr class="separator:af7e9ae4d8aa0a9ad19180ec8e42b6118"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:a996ab0b04945a8b838548a0c2c22803b" id="r_a996ab0b04945a8b838548a0c2c22803b"><td class="memItemLeft" align="right" valign="top">static constexpr std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorldGenerationRequest.html#a996ab0b04945a8b838548a0c2c22803b">kSchemaVersion</a> = 1</td></tr>
+<tr class="separator:a996ab0b04945a8b838548a0c2c22803b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Versioned bounded request for deterministic biome and cave generation. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="acc7e30ac06049928e54e4da9fadd9bcd" name="acc7e30ac06049928e54e4da9fadd9bcd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc7e30ac06049928e54e4da9fadd9bcd">&#9670;&#160;</a></span>caveThreshold</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint32_t eve::pixelworld::PixelWorldGenerationRequest::caveThreshold = 3600</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cave admission threshold in [0, 10000]; larger values carve more cells. </p>
+
+</div>
+</div>
+<a id="a996ab0b04945a8b838548a0c2c22803b" name="a996ab0b04945a8b838548a0c2c22803b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a996ab0b04945a8b838548a0c2c22803b">&#9670;&#160;</a></span>kSchemaVersion</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::uint32_t eve::pixelworld::PixelWorldGenerationRequest::kSchemaVersion = 1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1pixelworld.html#ae25e5562c6f0961d1946074b412cbb66">eve::pixelworld::decodePixelWorldGenerationRequestJson()</a>, and <a class="el" href="namespaceeve_1_1pixelworld.html#a2bb8bb380033f3730b86719e8dbeb628">eve::pixelworld::generatePixelWorld()</a>.</p>
+
+</div>
+</div>
+<a id="a909a4a21b4dbad27ba64e98c862fa9c4" name="a909a4a21b4dbad27ba64e98c862fa9c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a909a4a21b4dbad27ba64e98c862fa9c4">&#9670;&#160;</a></span>region</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1pixelworld_1_1PixelChunkRegion.html">PixelChunkRegion</a> eve::pixelworld::PixelWorldGenerationRequest::region</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5257db5e7be5625b7ed492bce8acbcd3" name="a5257db5e7be5625b7ed492bce8acbcd3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5257db5e7be5625b7ed492bce8acbcd3">&#9670;&#160;</a></span>schemaVersion</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint32_t eve::pixelworld::PixelWorldGenerationRequest::schemaVersion = <a class="el" href="structeve_1_1pixelworld_1_1PixelWorldGenerationRequest.html#a996ab0b04945a8b838548a0c2c22803b">kSchemaVersion</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a506d84ec2f553b72409d089a46c13fdb" name="a506d84ec2f553b72409d089a46c13fdb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a506d84ec2f553b72409d089a46c13fdb">&#9670;&#160;</a></span>seed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::pixelworld::PixelWorldGenerationRequest::seed = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af7e9ae4d8aa0a9ad19180ec8e42b6118" name="af7e9ae4d8aa0a9ad19180ec8e42b6118"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7e9ae4d8aa0a9ad19180ec8e42b6118">&#9670;&#160;</a></span>stamps</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1pixelworld_1_1PixelMaterialStamp.html">PixelMaterialStamp</a>&gt; eve::pixelworld::PixelWorldGenerationRequest::stamps</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2a27e591c092212617b8ae1b3d2cd244" name="a2a27e591c092212617b8ae1b3d2cd244"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a27e591c092212617b8ae1b3d2cd244">&#9670;&#160;</a></span>surfaceY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::pixelworld::PixelWorldGenerationRequest::surfaceY = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab703ddf5beacc23195b246ed611cac46" name="ab703ddf5beacc23195b246ed611cac46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab703ddf5beacc23195b246ed611cac46">&#9670;&#160;</a></span>terrainAmplitude</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::pixelworld::PixelWorldGenerationRequest::terrainAmplitude = 24</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3fc5017e175e76646419a3d6658c77b7" name="a3fc5017e175e76646419a3d6658c77b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fc5017e175e76646419a3d6658c77b7">&#9670;&#160;</a></span>waterLevel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::pixelworld::PixelWorldGenerationRequest::waterLevel = 36</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/pixelworld/<a class="el" href="PixelWorldGeneration_8h.html">PixelWorldGeneration.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

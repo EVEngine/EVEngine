@@ -1,0 +1,537 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::statepatch::StatePatchStateAdapter Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1statepatch.html">statepatch</a></li><li class="navelem"><a class="el" href="classeve_1_1statepatch_1_1StatePatchStateAdapter.html">StatePatchStateAdapter</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1statepatch_1_1StatePatchStateAdapter-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::statepatch::StatePatchStateAdapter Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Adapts one persistent <a class="el" href="classeve_1_1statepatch_1_1Store.html" title="Deterministic subject-and-key JSON value store with atomic patching.">Store</a> to state queries and transactional writes.  
+ <a href="classeve_1_1statepatch_1_1StatePatchStateAdapter.html#details">More...</a></p>
+
+<p><code>#include &lt;StatePatchStateAccessAdapter.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::statepatch::StatePatchStateAdapter:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1statepatch_1_1StatePatchStateAdapter.png" usemap="#eve::statepatch::StatePatchStateAdapter_map" alt=""/>
+  <map id="eve::statepatch::StatePatchStateAdapter_map" name="eve::statepatch::StatePatchStateAdapter_map">
+<area href="classeve_1_1state_1_1IStateQuery.html" title="Read-only world-state boundary owned by consumers such as Dialogue." alt="eve::state::IStateQuery" shape="rect" coords="0,0,235,24"/>
+<area href="classeve_1_1state_1_1IStateMutation.html" title="All-or-nothing mutation boundary owned by the consumer." alt="eve::state::IStateMutation" shape="rect" coords="245,0,480,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a316183edc477be6f8571d3a130702aea" id="r_a316183edc477be6f8571d3a130702aea"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1statepatch_1_1StatePatchStateAdapter.html#a316183edc477be6f8571d3a130702aea">StatePatchStateAdapter</a> (<a class="el" href="classeve_1_1statepatch_1_1Store.html">Store</a> &amp;store) noexcept</td></tr>
+<tr class="memdesc:a316183edc477be6f8571d3a130702aea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind a borrowed authoritative persistent store.  <br /></td></tr>
+<tr class="separator:a316183edc477be6f8571d3a130702aea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a56ed1e9e3230f0d8db2ecf11e32d1916" id="r_a56ed1e9e3230f0d8db2ecf11e32d1916"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classeve_1_1Value.html">eve::Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1statepatch_1_1StatePatchStateAdapter.html#a56ed1e9e3230f0d8db2ecf11e32d1916">value</a> (std::string_view <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, std::string_view <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>) const override</td></tr>
+<tr class="memdesc:a56ed1e9e3230f0d8db2ecf11e32d1916"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query a generic world value.    <br /></td></tr>
+<tr class="separator:a56ed1e9e3230f0d8db2ecf11e32d1916"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e894b520535ec8a0ca747015e99e031" id="r_a8e894b520535ec8a0ca747015e99e031"><td class="memItemLeft" align="right" valign="top">std::optional&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1statepatch_1_1StatePatchStateAdapter.html#a8e894b520535ec8a0ca747015e99e031">hasTag</a> (std::string_view <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, std::string_view <a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>) const override</td></tr>
+<tr class="memdesc:a8e894b520535ec8a0ca747015e99e031"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query exact tag membership.    <br /></td></tr>
+<tr class="separator:a8e894b520535ec8a0ca747015e99e031"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ade720b9c5b93a0350478926a2a203a7c" id="r_ade720b9c5b93a0350478926a2a203a7c"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classeve_1_1Value.html">eve::Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1statepatch_1_1StatePatchStateAdapter.html#ade720b9c5b93a0350478926a2a203a7c">attribute</a> (std::string_view, std::string_view) const override</td></tr>
+<tr class="memdesc:ade720b9c5b93a0350478926a2a203a7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query a numeric or structured attribute.    <br /></td></tr>
+<tr class="separator:ade720b9c5b93a0350478926a2a203a7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa721b55b5db222f494b558f9b1aa2db2" id="r_aa721b55b5db222f494b558f9b1aa2db2"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classeve_1_1Value.html">eve::Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1statepatch_1_1StatePatchStateAdapter.html#aa721b55b5db222f494b558f9b1aa2db2">resource</a> (std::string_view, std::string_view) const override</td></tr>
+<tr class="memdesc:aa721b55b5db222f494b558f9b1aa2db2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query a resource value or marker.    <br /></td></tr>
+<tr class="separator:aa721b55b5db222f494b558f9b1aa2db2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a03eb79b303a23ff2a1340ee71b39d653" id="r_a03eb79b303a23ff2a1340ee71b39d653"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classeve_1_1Value.html">eve::Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1statepatch_1_1StatePatchStateAdapter.html#a03eb79b303a23ff2a1340ee71b39d653">state</a> (std::string_view <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, std::string_view <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>) const override</td></tr>
+<tr class="memdesc:a03eb79b303a23ff2a1340ee71b39d653"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query a persistent/world state value.    <br /></td></tr>
+<tr class="separator:a03eb79b303a23ff2a1340ee71b39d653"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37c3a778b1ccce6f3c61479ed0467b09" id="r_a37c3a778b1ccce6f3c61479ed0467b09"><td class="memItemLeft" align="right" valign="top">std::optional&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1statepatch_1_1StatePatchStateAdapter.html#a37c3a778b1ccce6f3c61479ed0467b09">authority</a> (std::string_view, std::string_view) const override</td></tr>
+<tr class="memdesc:a37c3a778b1ccce6f3c61479ed0467b09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query read-only authority for a scope.    <br /></td></tr>
+<tr class="separator:a37c3a778b1ccce6f3c61479ed0467b09"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab26ab1aaa74241f73e05075446eb50a4" id="r_ab26ab1aaa74241f73e05075446eb50a4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve.html#ab38e842d9d79c35b71063ab3c313dac8">eve::MutationReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1statepatch_1_1StatePatchStateAdapter.html#ab26ab1aaa74241f73e05075446eb50a4">apply</a> (std::span&lt; const <a class="el" href="namespaceeve.html#a93246655f5c13f17d1d74da3e98e4ad1">eve::StateMutation</a> &gt; mutations, const <a class="el" href="namespaceeve.html#a2b01035a575c0888f968644fa8966900">eve::MutationContext</a> &amp;<a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>) override</td></tr>
+<tr class="memdesc:ab26ab1aaa74241f73e05075446eb50a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply a complete mutation set atomically.    <br /></td></tr>
+<tr class="separator:ab26ab1aaa74241f73e05075446eb50a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1state_1_1IStateQuery"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1state_1_1IStateQuery')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1state_1_1IStateQuery.html">eve::state::IStateQuery</a></td></tr>
+<tr class="memitem:a47014047a2e06ce72269e51ec93c07eb inherit pub_methods_classeve_1_1state_1_1IStateQuery" id="r_a47014047a2e06ce72269e51ec93c07eb"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1state_1_1IStateQuery.html#a47014047a2e06ce72269e51ec93c07eb">~IStateQuery</a> ()=default</td></tr>
+<tr class="memdesc:a47014047a2e06ce72269e51ec93c07eb inherit pub_methods_classeve_1_1state_1_1IStateQuery"><td class="mdescLeft">&#160;</td><td class="mdescRight">I state query.  <br /></td></tr>
+<tr class="separator:a47014047a2e06ce72269e51ec93c07eb inherit pub_methods_classeve_1_1state_1_1IStateQuery"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1state_1_1IStateMutation"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1state_1_1IStateMutation')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1state_1_1IStateMutation.html">eve::state::IStateMutation</a></td></tr>
+<tr class="memitem:a3007870b8f017b7b57d06b0d3f79e96c inherit pub_methods_classeve_1_1state_1_1IStateMutation" id="r_a3007870b8f017b7b57d06b0d3f79e96c"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1state_1_1IStateMutation.html#a3007870b8f017b7b57d06b0d3f79e96c">~IStateMutation</a> ()=default</td></tr>
+<tr class="memdesc:a3007870b8f017b7b57d06b0d3f79e96c inherit pub_methods_classeve_1_1state_1_1IStateMutation"><td class="mdescLeft">&#160;</td><td class="mdescRight">I state mutation.  <br /></td></tr>
+<tr class="separator:a3007870b8f017b7b57d06b0d3f79e96c inherit pub_methods_classeve_1_1state_1_1IStateMutation"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac74f504c6f0e91c7a21238eb1439a6c0 inherit pub_methods_classeve_1_1state_1_1IStateMutation" id="r_ac74f504c6f0e91c7a21238eb1439a6c0"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1state_1_1MutationReceipt.html">MutationReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1state_1_1IStateMutation.html#ac74f504c6f0e91c7a21238eb1439a6c0">apply</a> (std::span&lt; const <a class="el" href="structeve_1_1state_1_1StateMutation.html">StateMutation</a> &gt; mutations, const <a class="el" href="structeve_1_1state_1_1MutationContext.html">MutationContext</a> &amp;<a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>)=0</td></tr>
+<tr class="memdesc:ac74f504c6f0e91c7a21238eb1439a6c0 inherit pub_methods_classeve_1_1state_1_1IStateMutation"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply a complete mutation set atomically.  <br /></td></tr>
+<tr class="separator:ac74f504c6f0e91c7a21238eb1439a6c0 inherit pub_methods_classeve_1_1state_1_1IStateMutation"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
+Additional Inherited Members</h2></td></tr>
+<tr class="inherit_header pub_static_attribs_classeve_1_1state_1_1IStateQuery"><td colspan="2" onclick="javascript:toggleInherit('pub_static_attribs_classeve_1_1state_1_1IStateQuery')"><img src="closed.png" alt="-"/>&#160;Static Public Attributes inherited from <a class="el" href="classeve_1_1state_1_1IStateQuery.html">eve::state::IStateQuery</a></td></tr>
+<tr class="memitem:a96318be37ede68c4ffb6906640f57bbe inherit pub_static_attribs_classeve_1_1state_1_1IStateQuery" id="r_a96318be37ede68c4ffb6906640f57bbe"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1state_1_1IStateQuery.html#a96318be37ede68c4ffb6906640f57bbe">capabilityName</a> = &quot;eve.state.IStateQuery&quot;</td></tr>
+<tr class="separator:a96318be37ede68c4ffb6906640f57bbe inherit pub_static_attribs_classeve_1_1state_1_1IStateQuery"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_static_attribs_classeve_1_1state_1_1IStateMutation"><td colspan="2" onclick="javascript:toggleInherit('pub_static_attribs_classeve_1_1state_1_1IStateMutation')"><img src="closed.png" alt="-"/>&#160;Static Public Attributes inherited from <a class="el" href="classeve_1_1state_1_1IStateMutation.html">eve::state::IStateMutation</a></td></tr>
+<tr class="memitem:add6345301ce191322fc62816cd3943db inherit pub_static_attribs_classeve_1_1state_1_1IStateMutation" id="r_add6345301ce191322fc62816cd3943db"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1state_1_1IStateMutation.html#add6345301ce191322fc62816cd3943db">capabilityName</a> = &quot;eve.state.IStateMutation&quot;</td></tr>
+<tr class="separator:add6345301ce191322fc62816cd3943db inherit pub_static_attribs_classeve_1_1state_1_1IStateMutation"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Adapts one persistent <a class="el" href="classeve_1_1statepatch_1_1Store.html" title="Deterministic subject-and-key JSON value store with atomic patching.">Store</a> to state queries and transactional writes. </p>
+<p>Every mutation is staged into a <a class="el" href="classeve_1_1statepatch_1_1StoreTransactionParticipant.html" title="Transaction participant that atomically applies one StatePatch batch.">StoreTransactionParticipant</a> and committed by the transaction Coordinator. A failed request therefore leaves the <a class="el" href="classeve_1_1statepatch_1_1Store.html" title="Deterministic subject-and-key JSON value store with atomic patching.">Store</a>, revision, dirty set, and change events unchanged. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a316183edc477be6f8571d3a130702aea" name="a316183edc477be6f8571d3a130702aea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a316183edc477be6f8571d3a130702aea">&#9670;&#160;</a></span>StatePatchStateAdapter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::statepatch::StatePatchStateAdapter::StatePatchStateAdapter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1statepatch_1_1Store.html">Store</a> &amp;&#160;</td>
+          <td class="paramname"><em>store</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bind a borrowed authoritative persistent store. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ab26ab1aaa74241f73e05075446eb50a4" name="ab26ab1aaa74241f73e05075446eb50a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab26ab1aaa74241f73e05075446eb50a4">&#9670;&#160;</a></span>apply()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve.html#ab38e842d9d79c35b71063ab3c313dac8">eve::MutationReceipt</a> &gt; eve::statepatch::StatePatchStateAdapter::apply </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="namespaceeve.html#a93246655f5c13f17d1d74da3e98e4ad1">eve::StateMutation</a> &gt;&#160;</td>
+          <td class="paramname"><em>mutations</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#a2b01035a575c0888f968644fa8966900">eve::MutationContext</a> &amp;&#160;</td>
+          <td class="paramname"><em>context</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Apply a complete mutation set atomically.   </p>
+<p>Applies . </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1statepatch.html#aa8b6252d141927c0112f52bd00b4d007a3da4dcc41ce276abc52ef0713c8aacb7">eve::statepatch::Appended</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="structeve_1_1statepatch_1_1PatchResult.html#a55d83c411f007f04e7a711c47e86e517">eve::statepatch::PatchResult::changedCount</a>, <a class="el" href="Coupling3DStep_8cpp.html#a28712f511a3687635fff96e084fdab9a">committed</a>, <a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>, <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="classeve_1_1transaction_1_1Coordinator.html#a06a5ca58eea11bc140867262ffa5f0c2">eve::transaction::Coordinator::execute()</a>, <a class="el" href="TiledSpawnImport_8cpp.html#a121f5baa8b18e4788f879d4eb687e731">existing</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="classeve_1_1statepatch_1_1Store.html#a05e5d14caf7c74e9d31377bda157575f">eve::statepatch::Store::has()</a>, <a class="el" href="classeve_1_1Result_3_01void_01_4.html#aa25a474a0e9b02d286999f1e9a50e10a">eve::Result&lt; void &gt;::ignore()</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="classeve_1_1statepatch_1_1Store.html#ad9e13882dd4cbc3a72abb6a263cca08d">eve::statepatch::Store::newBatch()</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa60832e2e4bbebccf26555b9ba658bad5">eve::NoOp</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a1dc9a436abd54baca15824359de55d16">pending</a>, <a class="el" href="classeve_1_1statepatch_1_1Store.html#a37370001ff53c6bc589f4c85885b4283">eve::statepatch::Store::releaseBatch()</a>, <a class="el" href="classeve_1_1statepatch_1_1Store.html#aa8a69852af0f77219e4816edf6b97e88">eve::statepatch::Store::resolveBatch()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a64353c9071b50ec2fe6b90ed122471a8">eve::SerializationError</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="structeve_1_1state_1_1MutationReceipt.html#aed973aa553fd82d06ca85845aab94555">eve::state::MutationReceipt::transactionId</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>.</p>
+
+</div>
+</div>
+<a id="ade720b9c5b93a0350478926a2a203a7c" name="ade720b9c5b93a0350478926a2a203a7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade720b9c5b93a0350478926a2a203a7c">&#9670;&#160;</a></span>attribute()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="classeve_1_1Value.html">eve::Value</a> &gt; eve::statepatch::StatePatchStateAdapter::attribute </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Query a numeric or structured attribute.   </p>
+<p>Attribute. </p>
+
+<p>Implements <a class="el" href="classeve_1_1state_1_1IStateQuery.html#aceef07f904c1f4e42bcf4960c55e9276">eve::state::IStateQuery</a>.</p>
+
+</div>
+</div>
+<a id="a37c3a778b1ccce6f3c61479ed0467b09" name="a37c3a778b1ccce6f3c61479ed0467b09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37c3a778b1ccce6f3c61479ed0467b09">&#9670;&#160;</a></span>authority()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; bool &gt; eve::statepatch::StatePatchStateAdapter::authority </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Query read-only authority for a scope.   </p>
+<p>Authority. </p>
+
+<p>Implements <a class="el" href="classeve_1_1state_1_1IStateQuery.html#a4cba0442b5cb0ad5d96f070184252c29">eve::state::IStateQuery</a>.</p>
+
+</div>
+</div>
+<a id="a8e894b520535ec8a0ca747015e99e031" name="a8e894b520535ec8a0ca747015e99e031"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e894b520535ec8a0ca747015e99e031">&#9670;&#160;</a></span>hasTag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; bool &gt; eve::statepatch::StatePatchStateAdapter::hasTag </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>subject</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>tag</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Query exact tag membership.   </p>
+<p>True when tag. </p>
+
+<p>Implements <a class="el" href="classeve_1_1state_1_1IStateQuery.html#a42eed774b0375a82ee4f5ba80340dd2d">eve::state::IStateQuery</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#ad1c168147f2abc635ef8bda108facd97">eve::Value::asBool()</a>, <a class="el" href="classeve_1_1statepatch_1_1Store.html#a05e5d14caf7c74e9d31377bda157575f">eve::statepatch::Store::has()</a>, <a class="el" href="classeve_1_1Value.html#ad894653c6c0d7110a090407b351c65bd">eve::Value::isBool()</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="aa721b55b5db222f494b558f9b1aa2db2" name="aa721b55b5db222f494b558f9b1aa2db2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa721b55b5db222f494b558f9b1aa2db2">&#9670;&#160;</a></span>resource()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="classeve_1_1Value.html">eve::Value</a> &gt; eve::statepatch::StatePatchStateAdapter::resource </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Query a resource value or marker.   </p>
+<p><a class="el" href="classeve_1_1Resource.html" title="Resource is a game object that is managed by the ResourceManager. It can be loaded from a file or gen...">Resource</a>. </p>
+
+<p>Implements <a class="el" href="classeve_1_1state_1_1IStateQuery.html#a4cb366f71d297d83b848619f797d0522">eve::state::IStateQuery</a>.</p>
+
+</div>
+</div>
+<a id="a03eb79b303a23ff2a1340ee71b39d653" name="a03eb79b303a23ff2a1340ee71b39d653"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03eb79b303a23ff2a1340ee71b39d653">&#9670;&#160;</a></span>state()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="classeve_1_1Value.html">eve::Value</a> &gt; eve::statepatch::StatePatchStateAdapter::state </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>subject</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>key</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Query a persistent/world state value.   </p>
+<p>State. </p>
+
+<p>Implements <a class="el" href="classeve_1_1state_1_1IStateQuery.html#a3f31dda5cfb1c2a6951279785c007a34">eve::state::IStateQuery</a>.</p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a56ed1e9e3230f0d8db2ecf11e32d1916" name="a56ed1e9e3230f0d8db2ecf11e32d1916"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56ed1e9e3230f0d8db2ecf11e32d1916">&#9670;&#160;</a></span>value()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="classeve_1_1Value.html">eve::Value</a> &gt; eve::statepatch::StatePatchStateAdapter::value </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>subject</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>key</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Query a generic world value.   </p>
+<p><a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a>. </p>
+
+<p>Implements <a class="el" href="classeve_1_1state_1_1IStateQuery.html#a4e5c167e98937a8ad98ab9ed6ba3c41d">eve::state::IStateQuery</a>.</p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/transaction/<a class="el" href="StatePatchStateAccessAdapter_8h.html">StatePatchStateAccessAdapter.h</a></li>
+<li>src/modules/transaction/<a class="el" href="StatePatchStateAccessAdapter_8cpp.html">StatePatchStateAccessAdapter.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

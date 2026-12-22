@@ -1,0 +1,704 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rpg_spawn::RPGSpawnFactory类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rpg__spawn.html">rpg_spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html">RPGSpawnFactory</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::rpg_spawn::RPGSpawnFactory类 参考<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Real RPG actor factory and stable-handle lifecycle bridge. @ownership Observes a weak domain table; content is shared with its owner. Tokens never retain actor pointers. @thread Domain ECS owner thread; prepare/commit/remove are non-reentrant and must run outside Views.  
+ <a href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#details">更多...</a></p>
+
+<p><code>#include &lt;RPGSpawnFactory.h&gt;</code></p>
+<div class="dynheader">
+类 eve::rpg_spawn::RPGSpawnFactory 继承关系图:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.png" usemap="#eve::rpg_5Fspawn::RPGSpawnFactory_map" alt=""/>
+  <map id="eve::rpg_5Fspawn::RPGSpawnFactory_map" name="eve::rpg_5Fspawn::RPGSpawnFactory_map">
+<area href="classeve_1_1spawn_1_1ISpawnFactory.html" title="Domain-owned hidden creation service with a lifetime-scoped read-only composition identity." alt="eve::spawn::ISpawnFactory" shape="rect" coords="0,0,214,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a739681fe3b4396b2321aa1e4d7424872" id="r_a739681fe3b4396b2321aa1e4d7424872"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#a739681fe3b4396b2321aa1e4d7424872">RPGSpawnFactory</a> (std::shared_ptr&lt; ecs::Table &gt; <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, std::shared_ptr&lt; <a class="el" href="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue.html">RPGUnitCatalogue</a> &gt; catalogue, std::shared_ptr&lt; const <a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">rpg::SkillConditionBindings</a> &gt; conditions={})</td></tr>
+<tr class="memdesc:a739681fe3b4396b2321aa1e4d7424872"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind a domain table, canonical content and optional actual immutable skill condition executors. @ownership Shares actual policy owner with prototypes and created actors; missing required policy bindings fail during prepare, before entities exist. No callback is invoked by factory preparation/commit.  <br /></td></tr>
+<tr class="separator:a739681fe3b4396b2321aa1e4d7424872"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e1d49d414b58c1489c76aaf709fc53d" id="r_a7e1d49d414b58c1489c76aaf709fc53d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#a7e1d49d414b58c1489c76aaf709fc53d">materializeSavedActors</a> (const <a class="el" href="classeve_1_1spawn_1_1SpawnWorld.html">spawn::SpawnWorld</a> &amp;<a class="el" href="FireworkBurst_8cpp.html#a97ca34e6974f66d594be51b7070d3774">core</a>, const <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnJointRestore.html">RPGSpawnJointRestore</a> &amp;admitted)</td></tr>
+<tr class="memdesc:a7e1d49d414b58c1489c76aaf709fc53d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Materialize all saved actors and source indexes as one transaction into this factory's empty domain.  <br /></td></tr>
+<tr class="separator:a7e1d49d414b58c1489c76aaf709fc53d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf00ddef4bf394a9e5824e9994bda8e5" id="r_aaf00ddef4bf394a9e5824e9994bda8e5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">RPGSpawnCapture</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#aaf00ddef4bf394a9e5824e9994bda8e5">capture</a> (<a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> saveEpoch, std::span&lt; const <a class="el" href="classeve_1_1DefinitionRef.html">DefinitionRef</a> &gt; references, std::span&lt; const std::string &gt; eventSkills={}, std::span&lt; const std::string &gt; eventEffects={}) const</td></tr>
+<tr class="memdesc:aaf00ddef4bf394a9e5824e9994bda8e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Freeze the actual domain table and this factory's exact future recipes/condition owner.  <br /></td></tr>
+<tr class="separator:aaf00ddef4bf394a9e5824e9994bda8e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a965758222b151403a322a1c6631cc613" id="r_a965758222b151403a322a1c6631cc613"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#a965758222b151403a322a1c6631cc613">~RPGSpawnFactory</a> () override</td></tr>
+<tr class="memdesc:a965758222b151403a322a1c6631cc613"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release derived indexes; actors remain owned by their domain table.  <br /></td></tr>
+<tr class="separator:a965758222b151403a322a1c6631cc613"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c1c196b593d4af8ec0dc4b0be7b2b6a" id="r_a1c1c196b593d4af8ec0dc4b0be7b2b6a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#a1c1c196b593d4af8ec0dc4b0be7b2b6a">RPGSpawnFactory</a> (const <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html">RPGSpawnFactory</a> &amp;)=delete</td></tr>
+<tr class="separator:a1c1c196b593d4af8ec0dc4b0be7b2b6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb732fe3c8a75648faf9809bcedf07ed" id="r_acb732fe3c8a75648faf9809bcedf07ed"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html">RPGSpawnFactory</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#acb732fe3c8a75648faf9809bcedf07ed">operator=</a> (const <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html">RPGSpawnFactory</a> &amp;)=delete</td></tr>
+<tr class="separator:acb732fe3c8a75648faf9809bcedf07ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c1629b7ba2d3826842f705f837c4e3c" id="r_a9c1629b7ba2d3826842f705f837c4e3c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1spawn.html#a35d73a8ec74f31eef2648b5a5b07a3a2">spawn::PrepareOutcome</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#a9c1629b7ba2d3826842f705f837c4e3c">prepare</a> (const <a class="el" href="structeve_1_1spawn_1_1BatchRequest.html">spawn::BatchRequest</a> &amp;<a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, std::span&lt; const <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> &gt; <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>) override</td></tr>
+<tr class="memdesc:a9c1629b7ba2d3826842f705f837c4e3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pin owning unit recipes and unpublished actor facts for an atomic creation.  <br /></td></tr>
+<tr class="separator:a9c1629b7ba2d3826842f705f837c4e3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51e6e6e733867cb6bbc2d1644318d224" id="r_a51e6e6e733867cb6bbc2d1644318d224"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1RemovalReceipt.html">spawn::RemovalReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#a51e6e6e733867cb6bbc2d1644318d224">remove</a> (const <a class="el" href="structeve_1_1spawn_1_1RemovalRequest.html">spawn::RemovalRequest</a> &amp;<a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>) override</td></tr>
+<tr class="memdesc:a51e6e6e733867cb6bbc2d1644318d224"><td class="mdescLeft">&#160;</td><td class="mdescRight">Idempotently remove actors or clear origin links; stale actors count as already absent.  <br /></td></tr>
+<tr class="separator:a51e6e6e733867cb6bbc2d1644318d224"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2b20a59235c91dabce7f3ae24bd9e8f" id="r_aa2b20a59235c91dabce7f3ae24bd9e8f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rpg__spawn_1_1ActorSnapshot.html">ActorSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#aa2b20a59235c91dabce7f3ae24bd9e8f">inspect</a> (<a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>) const</td></tr>
+<tr class="memdesc:aa2b20a59235c91dabce7f3ae24bd9e8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the actual live actor through its generation handle; failure never returns a borrowed pointer.  <br /></td></tr>
+<tr class="separator:aa2b20a59235c91dabce7f3ae24bd9e8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f561437dfc1e41bc9bdc2b36c9dde69" id="r_a1f561437dfc1e41bc9bdc2b36c9dde69"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#a1f561437dfc1e41bc9bdc2b36c9dde69">applyDamage</a> (<a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, double amount)</td></tr>
+<tr class="memdesc:a1f561437dfc1e41bc9bdc2b36c9dde69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply canonical HP damage to one currently source-owned actor by persistent identity.  <br /></td></tr>
+<tr class="separator:a1f561437dfc1e41bc9bdc2b36c9dde69"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaabda3add669a35e4111d4e64c413cfd" id="r_aaabda3add669a35e4111d4e64c413cfd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1LifecycleInput.html">spawn::LifecycleInput</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#aaabda3add669a35e4111d4e64c413cfd">collectLifecycle</a> (std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1VitalsEvent.html">rpg::VitalsEvent</a> &gt; <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>)</td></tr>
+<tr class="memdesc:aaabda3add669a35e4111d4e64c413cfd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Translate already-polled domain events and stale entities into ordered Spawn lifecycle facts.  <br /></td></tr>
+<tr class="separator:aaabda3add669a35e4111d4e64c413cfd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1spawn_1_1ISpawnFactory')"><img src="closed.png" alt="-"/>&#160;Public 成员函数 继承自 <a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html">eve::spawn::ISpawnFactory</a></td></tr>
+<tr class="memitem:a6551d92ec0b3929e72d6aaf9e168dd0d inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory" id="r_a6551d92ec0b3929e72d6aaf9e168dd0d"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html#a6551d92ec0b3929e72d6aaf9e168dd0d">~ISpawnFactory</a> ()=default</td></tr>
+<tr class="memdesc:a6551d92ec0b3929e72d6aaf9e168dd0d inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release the provider.  <br /></td></tr>
+<tr class="separator:a6551d92ec0b3929e72d6aaf9e168dd0d inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a747edf7ad3ca886b4ac9d8fbf46155f8 inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory" id="r_a747edf7ad3ca886b4ac9d8fbf46155f8"><td class="memItemLeft" align="right" valign="top">virtual const <a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html">ISpawnFactory</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html#a747edf7ad3ca886b4ac9d8fbf46155f8">domainFactory</a> () const noexcept</td></tr>
+<tr class="memdesc:a747edf7ad3ca886b4ac9d8fbf46155f8 inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the actual domain factory through synchronous admission decorators. @ownership Non-null borrow valid while this factory owner is retained; decorators retain their delegate.  <br /></td></tr>
+<tr class="separator:a747edf7ad3ca886b4ac9d8fbf46155f8 inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a418fc45ee1fb4d35fe5a58c90259fa2e inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory" id="r_a418fc45ee1fb4d35fe5a58c90259fa2e"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1spawn.html#a35d73a8ec74f31eef2648b5a5b07a3a2">PrepareOutcome</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html#a418fc45ee1fb4d35fe5a58c90259fa2e">prepare</a> (const <a class="el" href="structeve_1_1spawn_1_1BatchRequest.html">BatchRequest</a> &amp;<a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, std::span&lt; const <a class="el" href="structeve_1_1spawn_1_1Point.html">Point</a> &gt; <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>)=0</td></tr>
+<tr class="memdesc:a418fc45ee1fb4d35fe5a58c90259fa2e inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare hidden entities and projection storage; validate final spatial ownership. @cost Linear in batch size plus backend preparation, amortized per scheduled batch.  <br /></td></tr>
+<tr class="separator:a418fc45ee1fb4d35fe5a58c90259fa2e inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a39057d264027fe50aebd7d10fa099272" id="r_a39057d264027fe50aebd7d10fa099272"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html">RPGSpawnFactory</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#a39057d264027fe50aebd7d10fa099272">prepareRestored</a> (std::shared_ptr&lt; ecs::Table &gt; <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, std::shared_ptr&lt; const <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnRestoreState.html">RPGSpawnRestoreState</a> &gt; restored)</td></tr>
+<tr class="memdesc:a39057d264027fe50aebd7d10fa099272"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare a real factory using explicit archived future recipes instead of a live unit catalogue.  <br /></td></tr>
+<tr class="separator:a39057d264027fe50aebd7d10fa099272"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Real RPG actor factory and stable-handle lifecycle bridge. @ownership Observes a weak domain table; content is shared with its owner. Tokens never retain actor pointers. @thread Domain ECS owner thread; prepare/commit/remove are non-reentrant and must run outside Views. </p>
+<dl class="section remark"><dt>备注</dt><dd>CPU recipes and initial actor facts prepare without publishing actors. Commit copies an attempt batch first, then creates and initializes synchronously, rolls back the whole prefix on failure, then publishes preallocated identity indexes without callbacks. @cost Identity admission scans the current RPG roster per created actor, once per explicit batch; creation also copies each prepared body and admits its component storage. </dd></dl>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a739681fe3b4396b2321aa1e4d7424872" name="a739681fe3b4396b2321aa1e4d7424872"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a739681fe3b4396b2321aa1e4d7424872">&#9670;&#160;</a></span>RPGSpawnFactory() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg_spawn::RPGSpawnFactory::RPGSpawnFactory </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; ecs::Table &gt;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue.html">RPGUnitCatalogue</a> &gt;&#160;</td>
+          <td class="paramname"><em>catalogue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">rpg::SkillConditionBindings</a> &gt;&#160;</td>
+          <td class="paramname"><em>conditions</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bind a domain table, canonical content and optional actual immutable skill condition executors. @ownership Shares actual policy owner with prototypes and created actors; missing required policy bindings fail during prepare, before entities exist. No callback is invoked by factory preparation/commit. </p>
+
+<p class="reference">引用了 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="a965758222b151403a322a1c6631cc613" name="a965758222b151403a322a1c6631cc613"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a965758222b151403a322a1c6631cc613">&#9670;&#160;</a></span>~RPGSpawnFactory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg_spawn::RPGSpawnFactory::~RPGSpawnFactory </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release derived indexes; actors remain owned by their domain table. </p>
+
+</div>
+</div>
+<a id="a1c1c196b593d4af8ec0dc4b0be7b2b6a" name="a1c1c196b593d4af8ec0dc4b0be7b2b6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c1c196b593d4af8ec0dc4b0be7b2b6a">&#9670;&#160;</a></span>RPGSpawnFactory() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg_spawn::RPGSpawnFactory::RPGSpawnFactory </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html">RPGSpawnFactory</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a1f561437dfc1e41bc9bdc2b36c9dde69" name="a1f561437dfc1e41bc9bdc2b36c9dde69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f561437dfc1e41bc9bdc2b36c9dde69">&#9670;&#160;</a></span>applyDamage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; double &gt; eve::rpg_spawn::RPGSpawnFactory::applyDamage </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td>
+          <td class="paramname"><em>subject</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>amount</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply canonical HP damage to one currently source-owned actor by persistent identity. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">subject</td><td>Identity from a current spawn receipt/observation; stale sources or actors are rejected. </td></tr>
+    <tr><td class="paramname">amount</td><td>Finite nonnegative HP damage; zero and an already dead actor apply zero damage. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Actual damage, or validation/lifetime failure without mutation. @ownership Resolves a generation handle synchronously under the actual Table owner; no pointer escapes. @thread Domain owner thread outside Views; rejects reentry and holds no locks. @reentrancy Canonical attribute calculators may run; they must not mutate/destroy actor, Table or owners. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Publishes real VitalsEvents to the caller's active SimulationEventScope; caller owns event handoff. Canonical damage prepares events before HP mutation. This does not advance time or update spawn membership. @cost Logarithmic identity lookup plus canonical resource/event preparation per explicit damage action. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Event preparation failed before HP/event mutation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="ProcgenPrefabSceneSink_8cpp.html#a733c888a6836a715ceb585561bcf1f37">busy</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#aa2b20a59235c91dabce7f3ae24bd9e8f">inspect()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="classeve_1_1rpg_1_1VitalsSystem.html#a5239bccccf72912358e098f74909596d">eve::rpg::VitalsSystem::takeDamage()</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="aaf00ddef4bf394a9e5824e9994bda8e5" name="aaf00ddef4bf394a9e5824e9994bda8e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf00ddef4bf394a9e5824e9994bda8e5">&#9670;&#160;</a></span>capture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">RPGSpawnCapture</a> &gt; eve::rpg_spawn::RPGSpawnFactory::capture </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>saveEpoch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="classeve_1_1DefinitionRef.html">DefinitionRef</a> &gt;&#160;</td>
+          <td class="paramname"><em>references</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const std::string &gt;&#160;</td>
+          <td class="paramname"><em>eventSkills</em> = <code>{}</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const std::string &gt;&#160;</td>
+          <td class="paramname"><em>eventEffects</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Freeze the actual domain table and this factory's exact future recipes/condition owner. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">saveEpoch</td><td>Non-nil joint save identity. </td></tr>
+    <tr><td class="paramname">references</td><td>Sorted or unsorted core checkpoint references; duplicates are rejected, all must resolve. </td></tr>
+    <tr><td class="paramname">eventSkills</td><td>Canonical pending-event skill IDs, borrowed only for this call. </td></tr>
+    <tr><td class="paramname">eventEffects</td><td>Canonical pending-event effect IDs, borrowed only for this call. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Owning domain participant or failure without source mutation, entity creation or callbacks. @ownership Reads the actual catalogue/condition owner already installed in this factory; no caller-built recipe or substitute policy table can impersonate future execution bindings. Output retains no factory/Table. @thread Domain owner thread, outside Views and factory operations; failure retains live ownership. @cost Full table checkpoint capture plus canonical recipe/skill/effect closure per future reference, per save. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Local allocation failed without changing live state. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="ProcgenPrefabSceneSink_8cpp.html#a733c888a6836a715ceb585561bcf1f37">busy</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="McpFrameCapture_8cpp.html#aef57e93fe6f38c1f2d1c049103c14459">future</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a58004ac8af7d8af2511c04500d7b4862">eve::detail::Id128&lt; Tag &gt;::isNil()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="ParticleBakeRecording_8cpp.html#ab641a5e13bdc1be37aacbc14c3d4235a">recipe</a>, <a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="aaabda3add669a35e4111d4e64c413cfd" name="aaabda3add669a35e4111d4e64c413cfd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaabda3add669a35e4111d4e64c413cfd">&#9670;&#160;</a></span>collectLifecycle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1LifecycleInput.html">spawn::LifecycleInput</a> &gt; &gt; eve::rpg_spawn::RPGSpawnFactory::collectLifecycle </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1VitalsEvent.html">rpg::VitalsEvent</a> &gt;&#160;</td>
+          <td class="paramname"><em>events</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Translate already-polled domain events and stale entities into ordered Spawn lifecycle facts. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">events</td><td>Synchronously borrowed RPG event batch, shared by caller with other gameplay consumers. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Owning facts; death beats destruction when both appear in this batch; the queue is not stolen. @cost Linear in tracked actors and input events with logarithmic index lookup, once per simulation step. @thread Domain owner thread outside Views; no callbacks. Call once per event batch. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="namespaceeve_1_1spawn.html#ab0e7336af73ab0e122142a192766d0ada9ef15415f400d1d1a7b2c4d3e8879124">eve::spawn::Administrative</a>, <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="namespaceeve_1_1spawn.html#ab0e7336af73ab0e122142a192766d0ada6097f89e3092d4ccd249c9d479785c1f">eve::spawn::Death</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>, <a class="el" href="classeve_1_1SubjectRef.html#a5fd377bc8433d080ceabad1bd5166fd6">eve::SubjectRef::fromPersistentId()</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="ClimbingServices_8cpp.html#a7a610afa9ba24ee93c89fb822536d7de">retired</a>, <a class="el" href="RTSCrowdCapture_8cpp.html#a3541d1aa6893bead641309a163e45e6d">sequence</a>, <a class="el" href="namespaceeve_1_1spawn.html#ab0e7336af73ab0e122142a192766d0adaa5ae20aa7fda5bd38bf0dce98e65bd2d">eve::spawn::Unloaded</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="aa2b20a59235c91dabce7f3ae24bd9e8f" name="aa2b20a59235c91dabce7f3ae24bd9e8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2b20a59235c91dabce7f3ae24bd9e8f">&#9670;&#160;</a></span>inspect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rpg__spawn_1_1ActorSnapshot.html">ActorSnapshot</a> &gt; eve::rpg_spawn::RPGSpawnFactory::inspect </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td>
+          <td class="paramname"><em>subject</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Read the actual live actor through its generation handle; failure never returns a borrowed pointer. </p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="namespaceeve_1_1rpg.html#a10db625501834946ceaf77a642998328">eve::rpg::actorSubject()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad5577819bdd3dadf2ce8cd0c265ff6b5">eve::InvariantViolation</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#a1f561437dfc1e41bc9bdc2b36c9dde69">applyDamage()</a> , 以及 <a class="el" href="namespaceeve_1_1map__rpg__spawn.html#ac12718f32b8e6187aff321034b8d1b48">eve::map_rpg_spawn::drawActors()</a>.</p>
+
+</div>
+</div>
+<a id="a7e1d49d414b58c1489c76aaf709fc53d" name="a7e1d49d414b58c1489c76aaf709fc53d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e1d49d414b58c1489c76aaf709fc53d">&#9670;&#160;</a></span>materializeSavedActors()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rpg_spawn::RPGSpawnFactory::materializeSavedActors </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1spawn_1_1SpawnWorld.html">spawn::SpawnWorld</a> &amp;&#160;</td>
+          <td class="paramname"><em>core</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnJointRestore.html">RPGSpawnJointRestore</a> &amp;&#160;</td>
+          <td class="paramname"><em>admitted</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Materialize all saved actors and source indexes as one transaction into this factory's empty domain. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">core</td><td>Idle reconstructed core; kept unchanged throughout this synchronous transaction. </td></tr>
+    <tr><td class="paramname">admitted</td><td>Same checked joint candidate whose domainOwner is installed in this factory; no external pending override is accepted. Candidate remains owning/reusable on either outcome. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Success or failure retaining archive/factory/core and rolling back every created actor. @ownership Requires an archive-backed pristine factory and a domain Table without RPG actors. Retained origin-free actors are restored in the Table, while only source-owned actors enter the routing index. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Revalidates source/membership/vital relations and exact actual content/code before creation. Installs retired operation floors and lifecycle sequence past core/pending. Old payloads below floors return StaleHandle, never fabricated replay receipts. This does not replace an old world or restore map participants. @thread Domain owner thread, outside Views and callbacks; no gameplay callbacks or events are emitted. @cost Whole archive member cloning plus ECS/component/index allocation per materialization attempt. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Local staging failed before publication; the same factory/archive may retry. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="namespaceeve_1_1rpg.html#a20e4ad096ac2aadbcefb5df26b0654e5">eve::rpg::bindActorIdentity()</a>, <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="PhysicsBakeGraphics_8cpp.html#ac375d0a1084ffbf7c3556ced958281f8">bindings</a>, <a class="el" href="GltfAnimation_8cpp.html#ae9304e5e48b5f29bd2351ffc45b2b11a">code</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="FireworkBurst_8cpp.html#a97ca34e6974f66d594be51b7070d3774">core</a>, <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a5e60092f746d92a47952cde7b485e672">eve::rpg::RPGActor::createActor()</a>, <a class="el" href="SceneCapabilities_8cpp.html#a368c5f76ae2a22edbe18b4d087195a3e">created</a>, <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnJointRestore.html#a97fd307969d481d17e1914c3a1a37633">eve::rpg_spawn::RPGSpawnJointRestore::domainOwner()</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="RPGSpawnSession_8cpp.html#a3c83caf4edb832178a58839197fbe677">flag</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a58004ac8af7d8af2511c04500d7b4862">eve::detail::Id128&lt; Tag &gt;::isNil()</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#ac1e879ba858768ec5f3c8454d722a29b">lease</a>, <a class="el" href="Joint2DBindings_8cpp.html#acb8c56924b6437938d12471ec2ccfe3c">lifetime</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a1dc9a436abd54baca15824359de55d16">pending</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnJointRestore.html#affc4ac837e38efebee12fcc61e572776">eve::rpg_spawn::RPGSpawnJointRestore::pendingLifecycle()</a>, <a class="el" href="structeve_1_1rpg__spawn_1_1SpawnedActorState.html#a05e68f768d0c00153bf49ce06182b063">eve::rpg_spawn::SpawnedActorState::position</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="ParticleBakeRecording_8cpp.html#ab641a5e13bdc1be37aacbc14c3d4235a">recipe</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, <a class="el" href="RTSRuntimePersistence_8cpp.html#ab63eba71edf4278df6c1f8de3daa796f">saved</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnJointRestore.html#a0b2f5eed29c151a2f5954ba8fe6d5ada">eve::rpg_spawn::RPGSpawnJointRestore::saveEpoch()</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a> , 以及 <a class="el" href="OceanSprayBindings_8cpp.html#a20f7a01c65e0cec1613314b7c3e174f2">view</a>.</p>
+
+</div>
+</div>
+<a id="acb732fe3c8a75648faf9809bcedf07ed" name="acb732fe3c8a75648faf9809bcedf07ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb732fe3c8a75648faf9809bcedf07ed">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html">RPGSpawnFactory</a> &amp; eve::rpg_spawn::RPGSpawnFactory::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html">RPGSpawnFactory</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9c1629b7ba2d3826842f705f837c4e3c" name="a9c1629b7ba2d3826842f705f837c4e3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c1629b7ba2d3826842f705f837c4e3c">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1spawn.html#a35d73a8ec74f31eef2648b5a5b07a3a2">spawn::PrepareOutcome</a> &gt; eve::rpg_spawn::RPGSpawnFactory::prepare </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1spawn_1_1BatchRequest.html">spawn::BatchRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> &gt;&#160;</td>
+          <td class="paramname"><em>positions</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pin owning unit recipes and unpublished actor facts for an atomic creation. </p>
+<dl class="section return"><dt>返回</dt><dd>Hidden transaction or structured failure. Latest identical receipt replays are no-ops; older ordinals return StaleHandle and never recreate units. Receipts are bounded per source and world epoch. @cost Linear in units, recipe resolution and prepared actor data, amortized per scheduled batch. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillRegistry.html#a0b0c2a7acd3a6a8fa23500b256e39c0c">eve::rpg::SkillRegistry::find()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#a817e9fc65e0dac60c421c836584c201d">identities</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="HouseLayoutModelImport_8cpp.html#a4fddba057fa279528b2af76cabef1a50">pinned</a>, <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="classeve_1_1rpg_1_1PreparedMemberActor.html#a3490e20bd765cc65b642c8133a55ab12">eve::rpg::PreparedMemberActor::prepare()</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="ParticleBakeRecording_8cpp.html#ab641a5e13bdc1be37aacbc14c3d4235a">recipe</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>, <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>, <a class="el" href="namespaceeve_1_1rpg.html#aa8cdb93c76da5ed6c023529ed2dcd34b">eve::rpg::validateSkillConditionBindings()</a>, <a class="el" href="classeve_1_1Result_3_01void_01_4.html#a76ad366b7c1159dfb21568c074d6fc58">eve::Result&lt; void &gt;::value()</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="a39057d264027fe50aebd7d10fa099272" name="a39057d264027fe50aebd7d10fa099272"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39057d264027fe50aebd7d10fa099272">&#9670;&#160;</a></span>prepareRestored()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html">RPGSpawnFactory</a> &gt; &gt; eve::rpg_spawn::RPGSpawnFactory::prepareRestored </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; ecs::Table &gt;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnRestoreState.html">RPGSpawnRestoreState</a> &gt;&#160;</td>
+          <td class="paramname"><em>restored</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare a real factory using explicit archived future recipes instead of a live unit catalogue. </p>
+<dl class="section return"><dt>返回</dt><dd>Unpublished factory or missing/consumed owner failure; no actor, lease or index is created. @ownership Observes world weakly and shares the complete immutable admitted state, including its condition executors. The caller may release its state owner after success; no latest-unit fallback is installed. @thread Domain owner thread, outside Views; no callbacks. Actual content/code is checked at commit/capture. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>This does not materialize saved actors, rebuild sources or publish a joint restored world. @cost Factory/index allocation per restored session; shared archive retains its admitted actor candidates. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Local allocation failed without publication. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1map__rpg__spawn_1_1PreparedRPGMapRestore.html#a794683ba812dd563b12a5791a58138d8">eve::map_rpg_spawn::PreparedRPGMapRestore::commit()</a> , 以及 <a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html#a40d98c59a9fd957f287e696b78bad361">eve::rpg_spawn::PreparedRPGSpawnSession::prepare()</a>.</p>
+
+</div>
+</div>
+<a id="a51e6e6e733867cb6bbc2d1644318d224" name="a51e6e6e733867cb6bbc2d1644318d224"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51e6e6e733867cb6bbc2d1644318d224">&#9670;&#160;</a></span>remove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1RemovalReceipt.html">spawn::RemovalReceipt</a> &gt; eve::rpg_spawn::RPGSpawnFactory::remove </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1spawn_1_1RemovalRequest.html">spawn::RemovalRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Idempotently remove actors or clear origin links; stale actors count as already absent. </p>
+<dl class="section return"><dt>返回</dt><dd>Complete receipt; invalid identity/source requests leave the domain untouched. @cost Linear in requested units plus index lookups, once per explicit detach. </dd></dl>
+
+<p>实现了 <a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html#aee98808c5a3d8f1d766764fd557f5584">eve::spawn::ISpawnFactory</a>.</p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="ProcgenPrefabSceneSink_8cpp.html#a733c888a6836a715ceb585561bcf1f37">busy</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1spawn.html#a70b1b5ad6fdf4dc7861d21b36063ec39a3ef0104bf9ac1cfa8be9e2e075597293">eve::spawn::KeepUnits</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="namespaceeve_1_1spawn.html#a70b1b5ad6fdf4dc7861d21b36063ec39ac21d99bf28a62c6b56bad0951356c636">eve::spawn::RemoveUnits</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/rpg/spawn/<a class="el" href="RPGSpawnFactory_8h.html">RPGSpawnFactory.h</a></li>
+<li>src/modules/rpg/spawn/<a class="el" href="RPGSpawnFactory_8cpp.html">RPGSpawnFactory.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

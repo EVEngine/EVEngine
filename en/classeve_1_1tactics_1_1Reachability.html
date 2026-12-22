@@ -1,0 +1,305 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::tactics::Reachability Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1tactics.html">tactics</a></li><li class="navelem"><a class="el" href="classeve_1_1tactics_1_1Reachability.html">Reachability</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1tactics_1_1Reachability-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::tactics::Reachability Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning result of one deterministic reachability query.  
+ <a href="classeve_1_1tactics_1_1Reachability.html#details">More...</a></p>
+
+<p><code>#include &lt;TacticsPath.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a3dea40338cb31de94ca269691de64991" id="r_a3dea40338cb31de94ca269691de64991"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="structeve_1_1tactics_1_1ReachableCell.html">ReachableCell</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tactics_1_1Reachability.html#a3dea40338cb31de94ca269691de64991">cells</a> () const noexcept</td></tr>
+<tr class="memdesc:a3dea40338cb31de94ca269691de64991"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return reachable cells in deterministic coordinate order.  <br /></td></tr>
+<tr class="separator:a3dea40338cb31de94ca269691de64991"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a12f365227f50bca5c745b00d5d89ec3b" id="r_a12f365227f50bca5c745b00d5d89ec3b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tactics_1_1Reachability.html#a12f365227f50bca5c745b00d5d89ec3b">contains</a> (<a class="el" href="structeve_1_1tactics_1_1Cell.html">Cell</a> <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>) const noexcept</td></tr>
+<tr class="memdesc:a12f365227f50bca5c745b00d5d89ec3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return whether a cell is reachable within the queried budget.  <br /></td></tr>
+<tr class="separator:a12f365227f50bca5c745b00d5d89ec3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a20b2a073479572ec8716ad1fc9408b1e" id="r_a20b2a073479572ec8716ad1fc9408b1e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tactics_1_1Reachability.html#a20b2a073479572ec8716ad1fc9408b1e">cost</a> (<a class="el" href="structeve_1_1tactics_1_1Cell.html">Cell</a> <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>) const</td></tr>
+<tr class="memdesc:a20b2a073479572ec8716ad1fc9408b1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the minimum cost for a reachable cell, or NotFound.  <br /></td></tr>
+<tr class="separator:a20b2a073479572ec8716ad1fc9408b1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60c84ca2807527f78cc5d54ad74a7093" id="r_a60c84ca2807527f78cc5d54ad74a7093"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1tactics_1_1Cell.html">Cell</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tactics_1_1Reachability.html#a60c84ca2807527f78cc5d54ad74a7093">pathTo</a> (<a class="el" href="structeve_1_1tactics_1_1Cell.html">Cell</a> <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>) const</td></tr>
+<tr class="memdesc:a60c84ca2807527f78cc5d54ad74a7093"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reconstruct an origin-to-target path, or NotFound.  <br /></td></tr>
+<tr class="separator:a60c84ca2807527f78cc5d54ad74a7093"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:aa8bbcb1229f028c58e5824ddd8feeb37" id="r_aa8bbcb1229f028c58e5824ddd8feeb37"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tactics_1_1Reachability.html#aa8bbcb1229f028c58e5824ddd8feeb37">PathQuery</a></td></tr>
+<tr class="separator:aa8bbcb1229f028c58e5824ddd8feeb37"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning result of one deterministic reachability query. </p>
+<p>Results are ordered by <a class="el" href="structeve_1_1tactics_1_1Cell.html" title="Logical board coordinate independent of rendering projection.">Cell</a> coordinates. They remain valid independently of subsequent board mutations, but represent only the board revision observed during the query and must be recomputed before a state-changing commit. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a3dea40338cb31de94ca269691de64991" name="a3dea40338cb31de94ca269691de64991"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3dea40338cb31de94ca269691de64991">&#9670;&#160;</a></span>cells()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; <a class="el" href="structeve_1_1tactics_1_1ReachableCell.html">ReachableCell</a> &gt; &amp; eve::tactics::Reachability::cells </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return reachable cells in deterministic coordinate order. </p>
+
+</div>
+</div>
+<a id="a12f365227f50bca5c745b00d5d89ec3b" name="a12f365227f50bca5c745b00d5d89ec3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12f365227f50bca5c745b00d5d89ec3b">&#9670;&#160;</a></span>contains()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::tactics::Reachability::contains </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1tactics_1_1Cell.html">Cell</a>&#160;</td>
+          <td class="paramname"><em>cell</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return whether a cell is reachable within the queried budget. </p>
+
+<p class="reference">References <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tactics_1_1Reachability.html#a60c84ca2807527f78cc5d54ad74a7093">pathTo()</a>.</p>
+
+</div>
+</div>
+<a id="a20b2a073479572ec8716ad1fc9408b1e" name="a20b2a073479572ec8716ad1fc9408b1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20b2a073479572ec8716ad1fc9408b1e">&#9670;&#160;</a></span>cost()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt; eve::tactics::Reachability::cost </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1tactics_1_1Cell.html">Cell</a>&#160;</td>
+          <td class="paramname"><em>cell</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the minimum cost for a reachable cell, or NotFound. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a60c84ca2807527f78cc5d54ad74a7093" name="a60c84ca2807527f78cc5d54ad74a7093"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60c84ca2807527f78cc5d54ad74a7093">&#9670;&#160;</a></span>pathTo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1tactics_1_1Cell.html">Cell</a> &gt; &gt; eve::tactics::Reachability::pathTo </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1tactics_1_1Cell.html">Cell</a>&#160;</td>
+          <td class="paramname"><em>target</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reconstruct an origin-to-target path, or NotFound. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1tactics_1_1Reachability.html#a12f365227f50bca5c745b00d5d89ec3b">contains()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad5577819bdd3dadf2ce8cd0c265ff6b5">eve::InvariantViolation</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="aa8bbcb1229f028c58e5824ddd8feeb37" name="aa8bbcb1229f028c58e5824ddd8feeb37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8bbcb1229f028c58e5824ddd8feeb37">&#9670;&#160;</a></span>PathQuery</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1tactics_1_1PathQuery.html">PathQuery</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/tactics/<a class="el" href="TacticsPath_8h.html">TacticsPath.h</a></li>
+<li>src/modules/tactics/<a class="el" href="TacticsPath_8cpp.html">TacticsPath.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

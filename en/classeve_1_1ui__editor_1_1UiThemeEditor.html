@@ -1,0 +1,977 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::ui_editor::UiThemeEditor Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1ui__editor.html">ui_editor</a></li><li class="navelem"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html">UiThemeEditor</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1ui__editor_1_1UiThemeEditor-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::ui_editor::UiThemeEditor Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Workspace controller for one authored UI theme catalog.  
+ <a href="classeve_1_1ui__editor_1_1UiThemeEditor.html#details">More...</a></p>
+
+<p><code>#include &lt;UiThemeEditor.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:abd9743601e065ce206f8b2da965c84aa" id="r_abd9743601e065ce206f8b2da965c84aa"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#abd9743601e065ce206f8b2da965c84aa">UiThemeEditor</a> (std::string <a class="el" href="PrefabAttackVfx_8cpp.html#a60525233dee63f097b8685c39c476e06">targetId</a>)</td></tr>
+<tr class="memdesc:abd9743601e065ce206f8b2da965c84aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a catalog seeded with built-in Dark and Light assets.  <br /></td></tr>
+<tr class="separator:abd9743601e065ce206f8b2da965c84aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af5917ecbc3460a9676b6c724dd31954a" id="r_af5917ecbc3460a9676b6c724dd31954a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#af5917ecbc3460a9676b6c724dd31954a">UiThemeEditor</a> (const <a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html">UiThemeEditor</a> &amp;)=delete</td></tr>
+<tr class="separator:af5917ecbc3460a9676b6c724dd31954a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3350889421578633944707aa44f9829d" id="r_a3350889421578633944707aa44f9829d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html">UiThemeEditor</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#a3350889421578633944707aa44f9829d">operator=</a> (const <a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html">UiThemeEditor</a> &amp;)=delete</td></tr>
+<tr class="separator:a3350889421578633944707aa44f9829d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f8dcb755785b032d9ff605bdb08f0a2" id="r_a3f8dcb755785b032d9ff605bdb08f0a2"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html">ui_editing::UiThemeCatalogTarget</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#a3f8dcb755785b032d9ff605bdb08f0a2">target</a> () const noexcept</td></tr>
+<tr class="memdesc:a3f8dcb755785b032d9ff605bdb08f0a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the authoritative theme catalog.  <br /></td></tr>
+<tr class="separator:a3f8dcb755785b032d9ff605bdb08f0a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a8b044ed21f5ff97c20a2c5fc880409" id="r_a2a8b044ed21f5ff97c20a2c5fc880409"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#a2a8b044ed21f5ff97c20a2c5fc880409">configureWorkspace</a> (<a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html">editor::EditorWorkspace</a> &amp;workspace) const</td></tr>
+<tr class="memdesc:a2a8b044ed21f5ff97c20a2c5fc880409"><td class="mdescLeft">&#160;</td><td class="mdescRight">Install Themes / Preview / Inspector panels.  <br /></td></tr>
+<tr class="separator:a2a8b044ed21f5ff97c20a2c5fc880409"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afc772dcf8cdb1bc845de435a0bed7d59" id="r_afc772dcf8cdb1bc845de435a0bed7d59"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#afc772dcf8cdb1bc845de435a0bed7d59">selectTheme</a> (std::string <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="separator:afc772dcf8cdb1bc845de435a0bed7d59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa13b24ca4939358d0fdf1b02a2804348" id="r_aa13b24ca4939358d0fdf1b02a2804348"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#aa13b24ca4939358d0fdf1b02a2804348">createFromPreset</a> (std::string <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, std::string <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, std::string preset)</td></tr>
+<tr class="separator:aa13b24ca4939358d0fdf1b02a2804348"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06c1508a2446c1d3266980192b7e1024" id="r_a06c1508a2446c1d3266980192b7e1024"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#a06c1508a2446c1d3266980192b7e1024">duplicateSelected</a> (std::string <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, std::string <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="separator:a06c1508a2446c1d3266980192b7e1024"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24be3d428c0019b4e8f1ec80421dd888" id="r_a24be3d428c0019b4e8f1ec80421dd888"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#a24be3d428c0019b4e8f1ec80421dd888">deleteSelected</a> ()</td></tr>
+<tr class="separator:a24be3d428c0019b4e8f1ec80421dd888"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6de3c520dce50ad176a259e225a5cf8b" id="r_a6de3c520dce50ad176a259e225a5cf8b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#a6de3c520dce50ad176a259e225a5cf8b">setActiveSelected</a> ()</td></tr>
+<tr class="separator:a6de3c520dce50ad176a259e225a5cf8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acbf75adbf115856eb83461c59b764bab" id="r_acbf75adbf115856eb83461c59b764bab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#acbf75adbf115856eb83461c59b764bab">resetSelectedToBase</a> ()</td></tr>
+<tr class="separator:acbf75adbf115856eb83461c59b764bab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d6f697046a2a96dc5ff5fb7e2c207c0" id="r_a5d6f697046a2a96dc5ff5fb7e2c207c0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#a5d6f697046a2a96dc5ff5fb7e2c207c0">setToken</a> (const std::string &amp;<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, const <a class="el" href="namespaceeve_1_1ui__editing.html#acbb46089960a179349ff347d9081673e">ui_editing::EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="separator:a5d6f697046a2a96dc5ff5fb7e2c207c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada47c48f1d9117bbc34c47300421c72c" id="r_ada47c48f1d9117bbc34c47300421c72c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#a8e400d2cbd322a16daa9d448db1cd327">editor::TransactionReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#ada47c48f1d9117bbc34c47300421c72c">undo</a> ()</td></tr>
+<tr class="separator:ada47c48f1d9117bbc34c47300421c72c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a976755e3217d68a4f16595491a8e28ba" id="r_a976755e3217d68a4f16595491a8e28ba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#a8e400d2cbd322a16daa9d448db1cd327">editor::TransactionReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#a976755e3217d68a4f16595491a8e28ba">redo</a> ()</td></tr>
+<tr class="separator:a976755e3217d68a4f16595491a8e28ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0c50443b92cc5e6433ffb1b0a3f1ff6" id="r_aa0c50443b92cc5e6433ffb1b0a3f1ff6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#aa0c50443b92cc5e6433ffb1b0a3f1ff6">applyPreviewHost</a> (const std::string &amp;hostName)</td></tr>
+<tr class="memdesc:aa0c50443b92cc5e6433ffb1b0a3f1ff6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the selected theme onto a live UIHost without changing globalTheme.  <br /></td></tr>
+<tr class="separator:aa0c50443b92cc5e6433ffb1b0a3f1ff6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aefb24b2055a58c4d88b5d7c9ebb9b947" id="r_aefb24b2055a58c4d88b5d7c9ebb9b947"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#aefb24b2055a58c4d88b5d7c9ebb9b947">canUndo</a> () const noexcept</td></tr>
+<tr class="separator:aefb24b2055a58c4d88b5d7c9ebb9b947"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98df13ca7de3bae2f6a377228a83f68a" id="r_a98df13ca7de3bae2f6a377228a83f68a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#a98df13ca7de3bae2f6a377228a83f68a">canRedo</a> () const noexcept</td></tr>
+<tr class="memdesc:a98df13ca7de3bae2f6a377228a83f68a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Can redo.  <br /></td></tr>
+<tr class="separator:a98df13ca7de3bae2f6a377228a83f68a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0921249a35d099e6fc78075c670a3f7" id="r_ae0921249a35d099e6fc78075c670a3f7"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#ae0921249a35d099e6fc78075c670a3f7">revision</a> () const noexcept</td></tr>
+<tr class="memdesc:ae0921249a35d099e6fc78075c670a3f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Revision.  <br /></td></tr>
+<tr class="separator:ae0921249a35d099e6fc78075c670a3f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afddea90674a2bde9c788669936eee7f0" id="r_afddea90674a2bde9c788669936eee7f0"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#afddea90674a2bde9c788669936eee7f0">previewRevision</a> () const noexcept</td></tr>
+<tr class="memdesc:afddea90674a2bde9c788669936eee7f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preview revision.  <br /></td></tr>
+<tr class="separator:afddea90674a2bde9c788669936eee7f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d5de109520342e5d12d376decbd6cab" id="r_a5d5de109520342e5d12d376decbd6cab"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#a5d5de109520342e5d12d376decbd6cab">selectedId</a> () const</td></tr>
+<tr class="memdesc:a5d5de109520342e5d12d376decbd6cab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selected id.  <br /></td></tr>
+<tr class="separator:a5d5de109520342e5d12d376decbd6cab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac39dae0f5848d9ae2584e928e6b11210" id="r_ac39dae0f5848d9ae2584e928e6b11210"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#ac39dae0f5848d9ae2584e928e6b11210">activeId</a> () const</td></tr>
+<tr class="memdesc:ac39dae0f5848d9ae2584e928e6b11210"><td class="mdescLeft">&#160;</td><td class="mdescRight">Active id.  <br /></td></tr>
+<tr class="separator:ac39dae0f5848d9ae2584e928e6b11210"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0802bbe9586b189c008db5446bf590ca" id="r_a0802bbe9586b189c008db5446bf590ca"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#a0802bbe9586b189c008db5446bf590ca">previewRuntimeName</a> () const</td></tr>
+<tr class="memdesc:a0802bbe9586b189c008db5446bf590ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preview runtime name.  <br /></td></tr>
+<tr class="separator:a0802bbe9586b189c008db5446bf590ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3c26b23873e11ca03dcb6afb279eb72a" id="r_a3c26b23873e11ca03dcb6afb279eb72a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#a3c26b23873e11ca03dcb6afb279eb72a">themeCount</a> () const</td></tr>
+<tr class="memdesc:a3c26b23873e11ca03dcb6afb279eb72a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Theme count.  <br /></td></tr>
+<tr class="separator:a3c26b23873e11ca03dcb6afb279eb72a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24f34458a556a86e503df45bf8951adf" id="r_a24f34458a556a86e503df45bf8951adf"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#a24f34458a556a86e503df45bf8951adf">themeId</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a24f34458a556a86e503df45bf8951adf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Theme id.  <br /></td></tr>
+<tr class="separator:a24f34458a556a86e503df45bf8951adf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad8a799c75f9c99753c89828132825ee0" id="r_ad8a799c75f9c99753c89828132825ee0"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#ad8a799c75f9c99753c89828132825ee0">themeName</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:ad8a799c75f9c99753c89828132825ee0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Theme name.  <br /></td></tr>
+<tr class="separator:ad8a799c75f9c99753c89828132825ee0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afb6817a509a93f9655686309d4e71b7f" id="r_afb6817a509a93f9655686309d4e71b7f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#afb6817a509a93f9655686309d4e71b7f">isThemeSelected</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:afb6817a509a93f9655686309d4e71b7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when theme selected.  <br /></td></tr>
+<tr class="separator:afb6817a509a93f9655686309d4e71b7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a938d6139a34277d1ecdfae23692b1353" id="r_a938d6139a34277d1ecdfae23692b1353"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#a938d6139a34277d1ecdfae23692b1353">isThemeActive</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a938d6139a34277d1ecdfae23692b1353"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when theme active.  <br /></td></tr>
+<tr class="separator:a938d6139a34277d1ecdfae23692b1353"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf34e657440316b4e1d621c60990b24c" id="r_adf34e657440316b4e1d621c60990b24c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#adf34e657440316b4e1d621c60990b24c">getColorChannel</a> (const std::string &amp;<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, int channel) const</td></tr>
+<tr class="memdesc:adf34e657440316b4e1d621c60990b24c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the color channel.  <br /></td></tr>
+<tr class="separator:adf34e657440316b4e1d621c60990b24c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a243f9269f83fbafbbb52a70d052cda" id="r_a7a243f9269f83fbafbbb52a70d052cda"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#a7a243f9269f83fbafbbb52a70d052cda">getFloat</a> (const std::string &amp;<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>) const</td></tr>
+<tr class="memdesc:a7a243f9269f83fbafbbb52a70d052cda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the float.  <br /></td></tr>
+<tr class="separator:a7a243f9269f83fbafbbb52a70d052cda"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Workspace controller for one authored UI theme catalog. </p>
+<p>Owns the catalog, local undo and a revision-bound Theme preview copy. Gallery hosts consume the preview through a host-local Theme override; process globalTheme() changes only after a successful setActive publish.</p>
+<p>@ownership Editor owns the catalog. Preview getters copy values. @threadaffinity Owner thread only. @reentrancy No unknown callbacks. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="abd9743601e065ce206f8b2da965c84aa" name="abd9743601e065ce206f8b2da965c84aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd9743601e065ce206f8b2da965c84aa">&#9670;&#160;</a></span>UiThemeEditor() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::ui_editor::UiThemeEditor::UiThemeEditor </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>targetId</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a catalog seeded with built-in Dark and Light assets. </p>
+
+</div>
+</div>
+<a id="af5917ecbc3460a9676b6c724dd31954a" name="af5917ecbc3460a9676b6c724dd31954a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5917ecbc3460a9676b6c724dd31954a">&#9670;&#160;</a></span>UiThemeEditor() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::ui_editor::UiThemeEditor::UiThemeEditor </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html">UiThemeEditor</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ac39dae0f5848d9ae2584e928e6b11210" name="ac39dae0f5848d9ae2584e928e6b11210"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac39dae0f5848d9ae2584e928e6b11210">&#9670;&#160;</a></span>activeId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::ui_editor::UiThemeEditor::activeId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Active id. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#a9a62c16b6e8214ea298e673bd220b13e">eve::ui_editing::UiThemeCatalogTarget::activeId()</a>.</p>
+
+</div>
+</div>
+<a id="aa0c50443b92cc5e6433ffb1b0a3f1ff6" name="aa0c50443b92cc5e6433ffb1b0a3f1ff6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0c50443b92cc5e6433ffb1b0a3f1ff6">&#9670;&#160;</a></span>applyPreviewHost()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt; eve::ui_editor::UiThemeEditor::applyPreviewHost </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>hostName</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy the selected theme onto a live UIHost without changing globalTheme. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hostName</td><td>Retained UI host name (typically the preview panel id). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1ui__editing_1_1UiThemePreviewSnapshot.html#a28c1e10e07b8663a8bc5d0e957ab0b49">eve::ui_editing::UiThemePreviewSnapshot::documentRevision</a>, <a class="el" href="classeve_1_1ui_1_1UISystem.html#a73f95ddb771380476327f9776c18e8e1">eve::ui::UISystem::findHost()</a>, <a class="el" href="UIAutomationCapabilities_8cpp.html#a746317fdab8614a8048746f94bdacdab">host</a>, <a class="el" href="classeve_1_1ui_1_1UIHost.html#adc95e606214c703f5715ae14f10e4d29">eve::ui::UIHost::resolve()</a>, <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ac367ba5b7c9c3b66876251c418432c84">eve::editing::EditableTargetState::revision()</a>, <a class="el" href="structeve_1_1ui__editing_1_1UiThemePreviewSnapshot.html#ab426195c22d6fa5aec9281aa044a143b">eve::ui_editing::UiThemePreviewSnapshot::status</a>, and <a class="el" href="structeve_1_1ui__editing_1_1UiThemePreviewSnapshot.html#a443fe88807c8ce382f2dd567dfd9969c">eve::ui_editing::UiThemePreviewSnapshot::theme</a>.</p>
+
+</div>
+</div>
+<a id="a98df13ca7de3bae2f6a377228a83f68a" name="a98df13ca7de3bae2f6a377228a83f68a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98df13ca7de3bae2f6a377228a83f68a">&#9670;&#160;</a></span>canRedo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::ui_editor::UiThemeEditor::canRedo </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Can redo. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editor_1_1LocalTransactionBackend.html#a62575ad2a85d85e3db52506d063b4c50">eve::editor::LocalTransactionBackend::canRedo()</a>.</p>
+
+</div>
+</div>
+<a id="aefb24b2055a58c4d88b5d7c9ebb9b947" name="aefb24b2055a58c4d88b5d7c9ebb9b947"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefb24b2055a58c4d88b5d7c9ebb9b947">&#9670;&#160;</a></span>canUndo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::ui_editor::UiThemeEditor::canUndo </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1editor_1_1LocalTransactionBackend.html#a0dd6d55178eedcc43704e2a044fb8dd7">eve::editor::LocalTransactionBackend::canUndo()</a>.</p>
+
+</div>
+</div>
+<a id="a2a8b044ed21f5ff97c20a2c5fc880409" name="a2a8b044ed21f5ff97c20a2c5fc880409"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a8b044ed21f5ff97c20a2c5fc880409">&#9670;&#160;</a></span>configureWorkspace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt; eve::ui_editor::UiThemeEditor::configureWorkspace </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html">editor::EditorWorkspace</a> &amp;&#160;</td>
+          <td class="paramname"><em>workspace</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Install Themes / Preview / Inspector panels. </p>
+<dl class="section note"><dt>Note</dt><dd>Does not retain <code>workspace</code>. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#a8c81e1ffaf371835c3b9bdc72ba35cd5">eve::editor::EditorWorkspace::activatePanel()</a>, <a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="MeshContactBlend_8cpp.html#a60a7fb4d9322c3ce2c36a55154a398bd">order</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#ade18eb9009fc889d77a70c613765a147">panel</a>, <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>, <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#a683fd37e0e50108da19eced8a264ac57">eve::editor::EditorWorkspace::registerPanel()</a>, <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#ac8fdba22133aea1ee0ec94532656fd21">eve::editor::EditorWorkspace::setPanelCapability()</a>, <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#a47a87ccb618c59e58483c8a40f06c701">eve::editor::EditorWorkspace::setPanelContext()</a>, and <a class="el" href="ConversationImporter_8cpp.html#ac30fed21fe991cc8475ce543929f8b72">title</a>.</p>
+
+</div>
+</div>
+<a id="aa13b24ca4939358d0fdf1b02a2804348" name="aa13b24ca4939358d0fdf1b02a2804348"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa13b24ca4939358d0fdf1b02a2804348">&#9670;&#160;</a></span>createFromPreset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt; eve::ui_editor::UiThemeEditor::createFromPreset </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>preset</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="SceneCapabilities_8cpp.html#a368c5f76ae2a22edbe18b4d087195a3e">created</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#ac52068d804cc0de46ecc9ddabfc584be">eve::ui_editing::UiThemeCatalogTarget::makeCreateFromPreset()</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a24be3d428c0019b4e8f1ec80421dd888" name="a24be3d428c0019b4e8f1ec80421dd888"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24be3d428c0019b4e8f1ec80421dd888">&#9670;&#160;</a></span>deleteSelected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt; eve::ui_editor::UiThemeEditor::deleteSelected </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#a9a62c16b6e8214ea298e673bd220b13e">eve::ui_editing::UiThemeCatalogTarget::activeId()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#a07c50c564f5ff40868516ba361b8adde">eve::ui_editing::UiThemeCatalogTarget::makeDelete()</a>, and <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#aee803a537bacf775ea96a15c57c326b4">eve::ui_editing::UiThemeCatalogTarget::themes()</a>.</p>
+
+</div>
+</div>
+<a id="a06c1508a2446c1d3266980192b7e1024" name="a06c1508a2446c1d3266980192b7e1024"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06c1508a2446c1d3266980192b7e1024">&#9670;&#160;</a></span>duplicateSelected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt; eve::ui_editor::UiThemeEditor::duplicateSelected </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#afccf5baf364f03deb4e89221d0b5c0e2">eve::ui_editing::UiThemeCatalogTarget::makeDuplicate()</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="adf34e657440316b4e1d621c60990b24c" name="adf34e657440316b4e1d621c60990b24c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf34e657440316b4e1d621c60990b24c">&#9670;&#160;</a></span>getColorChannel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui_editor::UiThemeEditor::getColorChannel </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>channel</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the color channel. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editing_1_1Value.html#af38afcaa2d6048edb43ecc098158a3f2">eve::editing::Value::getIf()</a>, <a class="el" href="RpgDialect_8cpp.html#a01b4671c6b7cc8f831c951c000a37735">number</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#ac4d7f43266de5c24d920f8fdfd13b8f1">eve::ui_editing::UiThemeCatalogTarget::read()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="structeve_1_1editing_1_1PropertyReadResult.html#affe798c18fccda6c78b8c80d74ced138">eve::editing::PropertyReadResult::value</a>.</p>
+
+</div>
+</div>
+<a id="a7a243f9269f83fbafbbb52a70d052cda" name="a7a243f9269f83fbafbbb52a70d052cda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a243f9269f83fbafbbb52a70d052cda">&#9670;&#160;</a></span>getFloat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui_editor::UiThemeEditor::getFloat </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the float. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editing_1_1Value.html#af38afcaa2d6048edb43ecc098158a3f2">eve::editing::Value::getIf()</a>, <a class="el" href="RpgDialect_8cpp.html#a01b4671c6b7cc8f831c951c000a37735">number</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#ac4d7f43266de5c24d920f8fdfd13b8f1">eve::ui_editing::UiThemeCatalogTarget::read()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="structeve_1_1editing_1_1PropertyReadResult.html#affe798c18fccda6c78b8c80d74ced138">eve::editing::PropertyReadResult::value</a>.</p>
+
+</div>
+</div>
+<a id="a938d6139a34277d1ecdfae23692b1353" name="a938d6139a34277d1ecdfae23692b1353"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a938d6139a34277d1ecdfae23692b1353">&#9670;&#160;</a></span>isThemeActive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::ui_editor::UiThemeEditor::isThemeActive </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True when theme active. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#a9a62c16b6e8214ea298e673bd220b13e">eve::ui_editing::UiThemeCatalogTarget::activeId()</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#aa9c65a8aa22c57435fe20bfa8fee4e8a">asset</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="afb6817a509a93f9655686309d4e71b7f" name="afb6817a509a93f9655686309d4e71b7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb6817a509a93f9655686309d4e71b7f">&#9670;&#160;</a></span>isThemeSelected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::ui_editor::UiThemeEditor::isThemeSelected </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True when theme selected. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnEditor_8cpp.html#aa9c65a8aa22c57435fe20bfa8fee4e8a">asset</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="a3350889421578633944707aa44f9829d" name="a3350889421578633944707aa44f9829d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3350889421578633944707aa44f9829d">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html">UiThemeEditor</a> &amp; eve::ui_editor::UiThemeEditor::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html">UiThemeEditor</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afddea90674a2bde9c788669936eee7f0" name="afddea90674a2bde9c788669936eee7f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afddea90674a2bde9c788669936eee7f0">&#9670;&#160;</a></span>previewRevision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::ui_editor::UiThemeEditor::previewRevision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Preview revision. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1ui__editing_1_1UiThemePreviewSnapshot.html#a28c1e10e07b8663a8bc5d0e957ab0b49">eve::ui_editing::UiThemePreviewSnapshot::documentRevision</a>.</p>
+
+</div>
+</div>
+<a id="a0802bbe9586b189c008db5446bf590ca" name="a0802bbe9586b189c008db5446bf590ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0802bbe9586b189c008db5446bf590ca">&#9670;&#160;</a></span>previewRuntimeName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::ui_editor::UiThemeEditor::previewRuntimeName </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Preview runtime name. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1ui__editing_1_1UiThemePreviewSnapshot.html#accaf96c8a79c1558d2bd5aa929bddf79">eve::ui_editing::UiThemePreviewSnapshot::runtimeName</a>.</p>
+
+</div>
+</div>
+<a id="a976755e3217d68a4f16595491a8e28ba" name="a976755e3217d68a4f16595491a8e28ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a976755e3217d68a4f16595491a8e28ba">&#9670;&#160;</a></span>redo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#a8e400d2cbd322a16daa9d448db1cd327">editor::TransactionReceipt</a> &gt; eve::ui_editor::UiThemeEditor::redo </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, and <a class="el" href="classeve_1_1editor_1_1LocalTransactionBackend.html#abee9266ef0ffa9e46794c07a54714613">eve::editor::LocalTransactionBackend::redo()</a>.</p>
+
+</div>
+</div>
+<a id="acbf75adbf115856eb83461c59b764bab" name="acbf75adbf115856eb83461c59b764bab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbf75adbf115856eb83461c59b764bab">&#9670;&#160;</a></span>resetSelectedToBase()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt; eve::ui_editor::UiThemeEditor::resetSelectedToBase </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#a124087abb26395d183c194ef857cc52e">eve::ui_editing::UiThemeCatalogTarget::makeResetToBase()</a>.</p>
+
+</div>
+</div>
+<a id="ae0921249a35d099e6fc78075c670a3f7" name="ae0921249a35d099e6fc78075c670a3f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0921249a35d099e6fc78075c670a3f7">&#9670;&#160;</a></span>revision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::ui_editor::UiThemeEditor::revision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Revision. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ac367ba5b7c9c3b66876251c418432c84">eve::editing::EditableTargetState::revision()</a>.</p>
+
+</div>
+</div>
+<a id="a5d5de109520342e5d12d376decbd6cab" name="a5d5de109520342e5d12d376decbd6cab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d5de109520342e5d12d376decbd6cab">&#9670;&#160;</a></span>selectedId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::ui_editor::UiThemeEditor::selectedId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Selected id. </p>
+
+</div>
+</div>
+<a id="afc772dcf8cdb1bc845de435a0bed7d59" name="afc772dcf8cdb1bc845de435a0bed7d59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc772dcf8cdb1bc845de435a0bed7d59">&#9670;&#160;</a></span>selectTheme()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt; eve::ui_editor::UiThemeEditor::selectTheme </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="RPGSpawnEditor_8cpp.html#aa9c65a8aa22c57435fe20bfa8fee4e8a">asset</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, and <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#ac238f847128eaf4d134661f724f60d1b">eve::ui_editing::UiThemeCatalogTarget::theme()</a>.</p>
+
+</div>
+</div>
+<a id="a6de3c520dce50ad176a259e225a5cf8b" name="a6de3c520dce50ad176a259e225a5cf8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6de3c520dce50ad176a259e225a5cf8b">&#9670;&#160;</a></span>setActiveSelected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt; eve::ui_editor::UiThemeEditor::setActiveSelected </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#a0c9b9dc913531e2a4b21f0ed67ba6766">eve::ui_editing::UiThemeCatalogTarget::makeSetActive()</a>, and <a class="el" href="classeve_1_1ui__editing_1_1UiThemeRuntimePublisher.html#aabf72bd34b35b762759b1a735fa9c5cf">eve::ui_editing::UiThemeRuntimePublisher::publish()</a>.</p>
+
+</div>
+</div>
+<a id="a5d6f697046a2a96dc5ff5fb7e2c207c0" name="a5d6f697046a2a96dc5ff5fb7e2c207c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d6f697046a2a96dc5ff5fb7e2c207c0">&#9670;&#160;</a></span>setToken()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; void &gt; eve::ui_editor::UiThemeEditor::setToken </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1ui__editing.html#acbb46089960a179349ff347d9081673e">ui_editing::EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#ad3adc55aa08bdb51f5bfc6a3a88d1961">eve::ui_editing::UiThemeCatalogTarget::makeSet()</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a3f8dcb755785b032d9ff605bdb08f0a2" name="a3f8dcb755785b032d9ff605bdb08f0a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f8dcb755785b032d9ff605bdb08f0a2">&#9670;&#160;</a></span>target()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html">ui_editing::UiThemeCatalogTarget</a> &amp; eve::ui_editor::UiThemeEditor::target </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the authoritative theme catalog. </p>
+
+</div>
+</div>
+<a id="a3c26b23873e11ca03dcb6afb279eb72a" name="a3c26b23873e11ca03dcb6afb279eb72a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c26b23873e11ca03dcb6afb279eb72a">&#9670;&#160;</a></span>themeCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::ui_editor::UiThemeEditor::themeCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Theme count. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#aee803a537bacf775ea96a15c57c326b4">eve::ui_editing::UiThemeCatalogTarget::themes()</a>.</p>
+
+</div>
+</div>
+<a id="a24f34458a556a86e503df45bf8951adf" name="a24f34458a556a86e503df45bf8951adf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24f34458a556a86e503df45bf8951adf">&#9670;&#160;</a></span>themeId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::ui_editor::UiThemeEditor::themeId </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Theme id. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnEditor_8cpp.html#aa9c65a8aa22c57435fe20bfa8fee4e8a">asset</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="ad8a799c75f9c99753c89828132825ee0" name="ad8a799c75f9c99753c89828132825ee0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8a799c75f9c99753c89828132825ee0">&#9670;&#160;</a></span>themeName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::ui_editor::UiThemeEditor::themeName </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Theme name. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnEditor_8cpp.html#aa9c65a8aa22c57435fe20bfa8fee4e8a">asset</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="ada47c48f1d9117bbc34c47300421c72c" name="ada47c48f1d9117bbc34c47300421c72c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada47c48f1d9117bbc34c47300421c72c">&#9670;&#160;</a></span>undo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">ui_editing::Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#a8e400d2cbd322a16daa9d448db1cd327">editor::TransactionReceipt</a> &gt; eve::ui_editor::UiThemeEditor::undo </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#ac238f847128eaf4d134661f724f60d1b">eve::ui_editing::UiThemeCatalogTarget::theme()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#aee803a537bacf775ea96a15c57c326b4">eve::ui_editing::UiThemeCatalogTarget::themes()</a>, and <a class="el" href="classeve_1_1editor_1_1LocalTransactionBackend.html#a4f82577222930a122b70dddcc0fb0e3e">eve::editor::LocalTransactionBackend::undo()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/ui/editor/<a class="el" href="UiThemeEditor_8h.html">UiThemeEditor.h</a></li>
+<li>src/modules/ui/editor/<a class="el" href="UiEditorModule_8cpp.html">UiEditorModule.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

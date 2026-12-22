@@ -1,0 +1,187 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/pixelfx/StatusVisual.h File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li><li class="navelem"><a class="el" href="dir_cbebcd77d9716f882f0771f4906a603e.html">pixelfx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">StatusVisual.h File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;array&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;optional&gt;</code><br />
+<code>#include &lt;span&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &quot;<a class="el" href="Painter_8h.html">stylize/pixelfx/Painter.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize" id="r_namespaceeve_1_1stylize"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html">eve::stylize</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize_1_1pixelfx" id="r_namespaceeve_1_1stylize_1_1pixelfx"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">eve::stylize::pixelfx</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize_1_1pixelfx_1_1status" id="r_namespaceeve_1_1stylize_1_1pixelfx_1_1status"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1status.html">eve::stylize::pixelfx::status</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a7ef3e706139b23114467c65eab2b79fd" id="r_a7ef3e706139b23114467c65eab2b79fd"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1status.html#a7ef3e706139b23114467c65eab2b79fd">eve::stylize::pixelfx::status::bitmap</a> (std::span&lt; const std::string_view &gt; <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a>, int <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, int <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, int <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a25dd6d6fc478776908cd59aff9bababe">scale</a>=1, bool <a class="el" href="Confetti_8cpp.html#ada66c900584e48fc4139414d5738ba5c">flip</a>=false)</td></tr>
+<tr class="memdesc:a7ef3e706139b23114467c65eab2b79fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample a borrowed immutable character mask synchronously; zero denotes an empty cell.  <br /></td></tr>
+<tr class="separator:a7ef3e706139b23114467c65eab2b79fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98d922dcaca1719f0694dd127a267f43" id="r_a98d922dcaca1719f0694dd127a267f43"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="namespaceeve.html#ab674b2e37d2932e74a4f57dc007a154fa9b6d3000134648fc9f1e71094ae0847d">Inside</a> , class <a class="el" href="namespaceeve.html#aa24f76aa08bfbd65db55962a5177d8ef">Color</a> &gt; </td></tr>
+<tr class="memitem:a98d922dcaca1719f0694dd127a267f43"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1status.html#a98d922dcaca1719f0694dd127a267f43">eve::stylize::pixelfx::status::icon</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, int <a class="el" href="PoisonCloud_8cpp.html#a1a8824054e488441c39a48434d2c45d1">extent</a>, <a class="el" href="namespaceeve.html#ab674b2e37d2932e74a4f57dc007a154fa9b6d3000134648fc9f1e71094ae0847d">Inside</a> <a class="el" href="UrbanCrossField_8cpp.html#aac826de644f6d8b5f194b2b4fd0faa09">inside</a>, const std::array&lt; uint32_t, 4 &gt; &amp;<a class="el" href="IceShatter_8cpp.html#abbd628111342a0d31f1ebc073b90fbff">ramp</a>, double <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>, <a class="el" href="namespaceeve.html#aa24f76aa08bfbd65db55962a5177d8ef">Color</a> <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>)</td></tr>
+<tr class="memdesc:a98d922dcaca1719f0694dd127a267f43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the source outlined/shaded icon with synchronous non-retained typed shape/color callbacks.  <br /></td></tr>
+<tr class="separator:a98d922dcaca1719f0694dd127a267f43"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4fe4b72a17df8392f8b39bf350d7f22d" id="r_a4fe4b72a17df8392f8b39bf350d7f22d"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="namespaceeve.html#ab674b2e37d2932e74a4f57dc007a154fa9b6d3000134648fc9f1e71094ae0847d">Inside</a> &gt; </td></tr>
+<tr class="memitem:a4fe4b72a17df8392f8b39bf350d7f22d"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1status.html#a4fe4b72a17df8392f8b39bf350d7f22d">eve::stylize::pixelfx::status::icon</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, int <a class="el" href="PoisonCloud_8cpp.html#a1a8824054e488441c39a48434d2c45d1">extent</a>, <a class="el" href="namespaceeve.html#ab674b2e37d2932e74a4f57dc007a154fa9b6d3000134648fc9f1e71094ae0847d">Inside</a> <a class="el" href="UrbanCrossField_8cpp.html#aac826de644f6d8b5f194b2b4fd0faa09">inside</a>, const std::array&lt; uint32_t, 4 &gt; &amp;<a class="el" href="IceShatter_8cpp.html#abbd628111342a0d31f1ebc073b90fbff">ramp</a>, double <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>=1)</td></tr>
+<tr class="memdesc:a4fe4b72a17df8392f8b39bf350d7f22d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the source shaded icon without special character recoloring; callback borrows are synchronous. @cost Raster work quadratic in authored logical extent per draw, amortized by logical pixel rendering.  <br /></td></tr>
+<tr class="separator:a4fe4b72a17df8392f8b39bf350d7f22d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4115fd2086582697e132ae7c399d4790" id="r_a4115fd2086582697e132ae7c399d4790"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html">Shape</a> &gt; </td></tr>
+<tr class="memitem:a4115fd2086582697e132ae7c399d4790"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1status.html#a4115fd2086582697e132ae7c399d4790">eve::stylize::pixelfx::status::shaped</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html">Shape</a> <a class="el" href="GraphicsShaderResources_8cpp.html#ac49da6a9b4532c873ea3cd746ab99862">shape</a>, double <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a25dd6d6fc478776908cd59aff9bababe">scale</a>, double <a class="el" href="PortableWorldSnapshot_8cpp.html#ab8ef1bf8a70cc07c6d55823c390a7e76">angle</a>=0)</td></tr>
+<tr class="memdesc:a4115fd2086582697e132ae7c399d4790"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare a cheap, allocation-free transformed predicate for one synchronous icon draw.  <br /></td></tr>
+<tr class="separator:a4115fd2086582697e132ae7c399d4790"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05b3f56a4b3f009e70e2b28cba5978a4" id="r_a05b3f56a4b3f009e70e2b28cba5978a4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1status.html#a05b3f56a4b3f009e70e2b28cba5978a4">eve::stylize::pixelfx::status::isInsideStar</a> (double <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, double <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, double <a class="el" href="ImpactFrame_8cpp.html#a0243bba2167b2e826597d060f34f3f2e">inner</a>=.45)</td></tr>
+<tr class="memdesc:a05b3f56a4b3f009e70e2b28cba5978a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the source five-point star in unit space, with injected inner radius.  <br /></td></tr>
+<tr class="separator:a05b3f56a4b3f009e70e2b28cba5978a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1fdb150c83837916090bc713f9e82e4" id="r_af1fdb150c83837916090bc713f9e82e4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1status.html#af1fdb150c83837916090bc713f9e82e4">eve::stylize::pixelfx::status::isInsideHeart</a> (double <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, double <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="memdesc:af1fdb150c83837916090bc713f9e82e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the source two-lobe heart in unit space; NaN comparisons preserve source non-writes.  <br /></td></tr>
+<tr class="separator:af1fdb150c83837916090bc713f9e82e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

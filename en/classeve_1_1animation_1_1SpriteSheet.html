@@ -1,0 +1,916 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::animation::SpriteSheet Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation.html">animation</a></li><li class="navelem"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html">SpriteSheet</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1animation_1_1SpriteSheet-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::animation::SpriteSheet Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Sprite-sheet / texture-atlas frame table (pixel rects).  
+ <a href="classeve_1_1animation_1_1SpriteSheet.html#details">More...</a></p>
+
+<p><code>#include &lt;SpriteSheet.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a0c438d6c43d5dfeee979e42b1b3e4319" id="r_a0c438d6c43d5dfeee979e42b1b3e4319"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a0c438d6c43d5dfeee979e42b1b3e4319">SpriteSheet</a> ()=default</td></tr>
+<tr class="memdesc:a0c438d6c43d5dfeee979e42b1b3e4319"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sprite sheet.  <br /></td></tr>
+<tr class="separator:a0c438d6c43d5dfeee979e42b1b3e4319"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f2faa81e8f2eb0febb7b59cef90b211" id="r_a7f2faa81e8f2eb0febb7b59cef90b211"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a7f2faa81e8f2eb0febb7b59cef90b211">~SpriteSheet</a> ()=default</td></tr>
+<tr class="memdesc:a7f2faa81e8f2eb0febb7b59cef90b211"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sprite sheet.  <br /></td></tr>
+<tr class="separator:a7f2faa81e8f2eb0febb7b59cef90b211"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5a2aa94cec50f3f95b5a822a100577b2" id="r_a5a2aa94cec50f3f95b5a822a100577b2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a5a2aa94cec50f3f95b5a822a100577b2">SpriteSheet</a> (const <a class="el" href="classeve_1_1animation_1_1SpriteSheet.html">SpriteSheet</a> &amp;)=delete</td></tr>
+<tr class="separator:a5a2aa94cec50f3f95b5a822a100577b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79332e6ca63013846803338927826f9e" id="r_a79332e6ca63013846803338927826f9e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html">SpriteSheet</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a79332e6ca63013846803338927826f9e">operator=</a> (const <a class="el" href="classeve_1_1animation_1_1SpriteSheet.html">SpriteSheet</a> &amp;)=delete</td></tr>
+<tr class="separator:a79332e6ca63013846803338927826f9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5cd10c275d2971d40d257419225bcee7" id="r_a5cd10c275d2971d40d257419225bcee7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a5cd10c275d2971d40d257419225bcee7">addFrame</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, int <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, int <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>)</td></tr>
+<tr class="memdesc:a5cd10c275d2971d40d257419225bcee7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a named frame. Returns frame index. Empty name → "frameN".  <br /></td></tr>
+<tr class="separator:a5cd10c275d2971d40d257419225bcee7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff935016f3c0eab38dddd9ec36460eac" id="r_aff935016f3c0eab38dddd9ec36460eac"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#aff935016f3c0eab38dddd9ec36460eac">addFrameTrimmed</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, int <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, int <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, int sourceW, int sourceH, int <a class="el" href="TileConfig_8cpp.html#a40e27a95878bc0a443bac4815628f3e2">offsetX</a>, int <a class="el" href="TileConfig_8cpp.html#a577cbd3610eed001754028f74db1dd02">offsetY</a>)</td></tr>
+<tr class="memdesc:aff935016f3c0eab38dddd9ec36460eac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append a trimmed frame with original canvas size and content offset.  <br /></td></tr>
+<tr class="separator:aff935016f3c0eab38dddd9ec36460eac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a62a779a5880d449df85d50b03455465d" id="r_a62a779a5880d449df85d50b03455465d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a62a779a5880d449df85d50b03455465d">setGrid</a> (int <a class="el" href="TileConfig_8cpp.html#a341d2f00089fffc71eb6dbfd29f56c89">columns</a>, int <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a>, int frameW, int frameH, int <a class="el" href="TileConfig_8cpp.html#a863a6ce49a581dba9da9e7def06f2e1c">margin</a>=0, int <a class="el" href="TileConfig_8cpp.html#a12acf4cc0533ead229b8b9f6c86b7fe6">spacing</a>=0, int <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>=0, int <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>=0)</td></tr>
+<tr class="memdesc:a62a779a5880d449df85d50b03455465d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate frames in row-major order from a grid. frameW/frameH are cell sizes; margin is outer padding; spacing is gap between cells. Returns number of frames added.  <br /></td></tr>
+<tr class="separator:a62a779a5880d449df85d50b03455465d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab472a7b8a72253415a8c86b3876135da" id="r_ab472a7b8a72253415a8c86b3876135da"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#ab472a7b8a72253415a8c86b3876135da">clear</a> ()</td></tr>
+<tr class="memdesc:ab472a7b8a72253415a8c86b3876135da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears .  <br /></td></tr>
+<tr class="separator:ab472a7b8a72253415a8c86b3876135da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a651c37997a89c6ab6ce6d030aaa67f34" id="r_a651c37997a89c6ab6ce6d030aaa67f34"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a651c37997a89c6ab6ce6d030aaa67f34">setTexture</a> (<a class="el" href="classeve_1_1graphics_1_1Texture.html">graphics::Texture</a> *<a class="el" href="PathSceneCapture_8cpp.html#ac077b6d1fa4f51507f0079e18bd9fb19">texture</a>)</td></tr>
+<tr class="memdesc:a651c37997a89c6ab6ce6d030aaa67f34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional atlas texture produced by a sequence loader or assigned by the user.  <br /></td></tr>
+<tr class="separator:a651c37997a89c6ab6ce6d030aaa67f34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3ea84fe02a55bbd89a1365725cb31501" id="r_a3ea84fe02a55bbd89a1365725cb31501"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1Texture.html">graphics::Texture</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a3ea84fe02a55bbd89a1365725cb31501">getTexture</a> () const</td></tr>
+<tr class="memdesc:a3ea84fe02a55bbd89a1365725cb31501"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the optional atlas texture without transferring ownership.  <br /></td></tr>
+<tr class="separator:a3ea84fe02a55bbd89a1365725cb31501"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30bb42b117cc678ef729d7b6650950c8" id="r_a30bb42b117cc678ef729d7b6650950c8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a30bb42b117cc678ef729d7b6650950c8">getFrameCount</a> () const</td></tr>
+<tr class="memdesc:a30bb42b117cc678ef729d7b6650950c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the frame count.  <br /></td></tr>
+<tr class="separator:a30bb42b117cc678ef729d7b6650950c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3c575ac7be5ca72284c9c9acb855036" id="r_ac3c575ac7be5ca72284c9c9acb855036"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#ac3c575ac7be5ca72284c9c9acb855036">findFrame</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="memdesc:ac3c575ac7be5ca72284c9c9acb855036"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds frame.  <br /></td></tr>
+<tr class="separator:ac3c575ac7be5ca72284c9c9acb855036"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6ec132fdf8ddef1000bcd11e81c25aff" id="r_a6ec132fdf8ddef1000bcd11e81c25aff"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a6ec132fdf8ddef1000bcd11e81c25aff">getFrameName</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a6ec132fdf8ddef1000bcd11e81c25aff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the frame name.  <br /></td></tr>
+<tr class="separator:a6ec132fdf8ddef1000bcd11e81c25aff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3b3205f2907d39ff9f42e94706934de0" id="r_a3b3205f2907d39ff9f42e94706934de0"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a3b3205f2907d39ff9f42e94706934de0">getFrameX</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a3b3205f2907d39ff9f42e94706934de0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the frame x.  <br /></td></tr>
+<tr class="separator:a3b3205f2907d39ff9f42e94706934de0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1ebad46e68ecd56816579a503edcbfe" id="r_ab1ebad46e68ecd56816579a503edcbfe"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#ab1ebad46e68ecd56816579a503edcbfe">getFrameY</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:ab1ebad46e68ecd56816579a503edcbfe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the frame y.  <br /></td></tr>
+<tr class="separator:ab1ebad46e68ecd56816579a503edcbfe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f7dfcfc60f68ee0c57c0a306f924fef" id="r_a6f7dfcfc60f68ee0c57c0a306f924fef"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a6f7dfcfc60f68ee0c57c0a306f924fef">getFrameWidth</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a6f7dfcfc60f68ee0c57c0a306f924fef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the frame width.  <br /></td></tr>
+<tr class="separator:a6f7dfcfc60f68ee0c57c0a306f924fef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90bf1cc0b14b9abd8ad677e0819f363d" id="r_a90bf1cc0b14b9abd8ad677e0819f363d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a90bf1cc0b14b9abd8ad677e0819f363d">getFrameHeight</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a90bf1cc0b14b9abd8ad677e0819f363d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the frame height.  <br /></td></tr>
+<tr class="separator:a90bf1cc0b14b9abd8ad677e0819f363d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a605a0252f4b298ccf8bdacaead1256e2" id="r_a605a0252f4b298ccf8bdacaead1256e2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a605a0252f4b298ccf8bdacaead1256e2">getFrameSourceWidth</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a605a0252f4b298ccf8bdacaead1256e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the frame source width.  <br /></td></tr>
+<tr class="separator:a605a0252f4b298ccf8bdacaead1256e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeefdc3d38a194a8bb228e4de7f83517b" id="r_aeefdc3d38a194a8bb228e4de7f83517b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#aeefdc3d38a194a8bb228e4de7f83517b">getFrameSourceHeight</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:aeefdc3d38a194a8bb228e4de7f83517b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the frame source height.  <br /></td></tr>
+<tr class="separator:aeefdc3d38a194a8bb228e4de7f83517b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43953e170fb3c240ed655bcadcd93f21" id="r_a43953e170fb3c240ed655bcadcd93f21"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a43953e170fb3c240ed655bcadcd93f21">getFrameOffsetX</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a43953e170fb3c240ed655bcadcd93f21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the frame offset x.  <br /></td></tr>
+<tr class="separator:a43953e170fb3c240ed655bcadcd93f21"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac273cdc23734ed237508d46c591a535b" id="r_ac273cdc23734ed237508d46c591a535b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#ac273cdc23734ed237508d46c591a535b">getFrameOffsetY</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:ac273cdc23734ed237508d46c591a535b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the frame offset y.  <br /></td></tr>
+<tr class="separator:ac273cdc23734ed237508d46c591a535b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac707e38b45530fcced089ebbb1d3345c" id="r_ac707e38b45530fcced089ebbb1d3345c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#ac707e38b45530fcced089ebbb1d3345c">applyToQuad</a> (<a class="el" href="classeve_1_1graphics_1_1Quad.html">graphics::Quad</a> *quad, int frameIndex) const</td></tr>
+<tr class="memdesc:ac707e38b45530fcced089ebbb1d3345c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write pixel viewport into an existing Quad (does not allocate).  <br /></td></tr>
+<tr class="separator:ac707e38b45530fcced089ebbb1d3345c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a88c500d73e9fbc814419b1a1e87181a8" id="r_a88c500d73e9fbc814419b1a1e87181a8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html">SpriteSheet</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a88c500d73e9fbc814419b1a1e87181a8">clone</a> () const</td></tr>
+<tr class="memdesc:a88c500d73e9fbc814419b1a1e87181a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Duplicate frame metadata while sharing the borrowed atlas texture.  <br /></td></tr>
+<tr class="separator:a88c500d73e9fbc814419b1a1e87181a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Sprite-sheet / texture-atlas frame table (pixel rects). </p>
+<p>Frames may be added by name or generated from a uniform grid. Does not own a Texture — pair with Graphics textures in script. Script type: <code><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html" title="Sprite-sheet / texture-atlas frame table (pixel rects).">SpriteSheet</a></code>. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a0c438d6c43d5dfeee979e42b1b3e4319" name="a0c438d6c43d5dfeee979e42b1b3e4319"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c438d6c43d5dfeee979e42b1b3e4319">&#9670;&#160;</a></span>SpriteSheet() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::animation::SpriteSheet::SpriteSheet </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sprite sheet. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a88c500d73e9fbc814419b1a1e87181a8">clone()</a>.</p>
+
+</div>
+</div>
+<a id="a7f2faa81e8f2eb0febb7b59cef90b211" name="a7f2faa81e8f2eb0febb7b59cef90b211"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f2faa81e8f2eb0febb7b59cef90b211">&#9670;&#160;</a></span>~SpriteSheet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::animation::SpriteSheet::~SpriteSheet </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sprite sheet. </p>
+
+</div>
+</div>
+<a id="a5a2aa94cec50f3f95b5a822a100577b2" name="a5a2aa94cec50f3f95b5a822a100577b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a2aa94cec50f3f95b5a822a100577b2">&#9670;&#160;</a></span>SpriteSheet() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::animation::SpriteSheet::SpriteSheet </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1SpriteSheet.html">SpriteSheet</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a5cd10c275d2971d40d257419225bcee7" name="a5cd10c275d2971d40d257419225bcee7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cd10c275d2971d40d257419225bcee7">&#9670;&#160;</a></span>addFrame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::SpriteSheet::addFrame </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>h</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append a named frame. Returns frame index. Empty name → "frameN". </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#aff935016f3c0eab38dddd9ec36460eac">addFrameTrimmed()</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a62a779a5880d449df85d50b03455465d">setGrid()</a>.</p>
+
+</div>
+</div>
+<a id="aff935016f3c0eab38dddd9ec36460eac" name="aff935016f3c0eab38dddd9ec36460eac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff935016f3c0eab38dddd9ec36460eac">&#9670;&#160;</a></span>addFrameTrimmed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::SpriteSheet::addFrameTrimmed </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>h</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>sourceW</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>sourceH</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>offsetX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>offsetY</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append a trimmed frame with original canvas size and content offset. </p>
+
+<p class="reference">References <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="Pathfinder_8cpp.html#ae40354a1051342eb5a9db005715dcfa9">idx</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="TileConfig_8cpp.html#a40e27a95878bc0a443bac4815628f3e2">offsetX</a>, <a class="el" href="TileConfig_8cpp.html#a577cbd3610eed001754028f74db1dd02">offsetY</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a5cd10c275d2971d40d257419225bcee7">addFrame()</a>.</p>
+
+</div>
+</div>
+<a id="ac707e38b45530fcced089ebbb1d3345c" name="ac707e38b45530fcced089ebbb1d3345c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac707e38b45530fcced089ebbb1d3345c">&#9670;&#160;</a></span>applyToQuad()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::SpriteSheet::applyToQuad </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Quad.html">graphics::Quad</a> *&#160;</td>
+          <td class="paramname"><em>quad</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>frameIndex</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Write pixel viewport into an existing Quad (does not allocate). </p>
+
+<p class="reference">References <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, and <a class="el" href="classeve_1_1graphics_1_1Quad.html#afe38c1b64cce1bcc176bc67892b1b8be">eve::graphics::Quad::setViewport()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpriteAnim.html#a6ec49ab67236c3b47be041eb8adc657e">eve::animation::SpriteAnim::applyToQuad()</a>.</p>
+
+</div>
+</div>
+<a id="ab472a7b8a72253415a8c86b3876135da" name="ab472a7b8a72253415a8c86b3876135da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab472a7b8a72253415a8c86b3876135da">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::SpriteSheet::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clears . </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a62a779a5880d449df85d50b03455465d">setGrid()</a>.</p>
+
+</div>
+</div>
+<a id="a88c500d73e9fbc814419b1a1e87181a8" name="a88c500d73e9fbc814419b1a1e87181a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88c500d73e9fbc814419b1a1e87181a8">&#9670;&#160;</a></span>clone()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html">SpriteSheet</a> * eve::animation::SpriteSheet::clone </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Duplicate frame metadata while sharing the borrowed atlas texture. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a0c438d6c43d5dfeee979e42b1b3e4319">SpriteSheet()</a>.</p>
+
+</div>
+</div>
+<a id="ac3c575ac7be5ca72284c9c9acb855036" name="ac3c575ac7be5ca72284c9c9acb855036"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3c575ac7be5ca72284c9c9acb855036">&#9670;&#160;</a></span>findFrame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::SpriteSheet::findFrame </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds frame. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpriteClip.html#a8e4e6a2fa0d2d064098110a4847a1b7d">eve::animation::SpriteClip::addFrameByName()</a>.</p>
+
+</div>
+</div>
+<a id="a30bb42b117cc678ef729d7b6650950c8" name="a30bb42b117cc678ef729d7b6650950c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30bb42b117cc678ef729d7b6650950c8">&#9670;&#160;</a></span>getFrameCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::SpriteSheet::getFrameCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the frame count. </p>
+
+</div>
+</div>
+<a id="a90bf1cc0b14b9abd8ad677e0819f363d" name="a90bf1cc0b14b9abd8ad677e0819f363d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90bf1cc0b14b9abd8ad677e0819f363d">&#9670;&#160;</a></span>getFrameHeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::SpriteSheet::getFrameHeight </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the frame height. </p>
+
+<p class="reference">References <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="a6ec132fdf8ddef1000bcd11e81c25aff" name="a6ec132fdf8ddef1000bcd11e81c25aff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ec132fdf8ddef1000bcd11e81c25aff">&#9670;&#160;</a></span>getFrameName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::animation::SpriteSheet::getFrameName </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the frame name. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a43953e170fb3c240ed655bcadcd93f21" name="a43953e170fb3c240ed655bcadcd93f21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43953e170fb3c240ed655bcadcd93f21">&#9670;&#160;</a></span>getFrameOffsetX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::SpriteSheet::getFrameOffsetX </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the frame offset x. </p>
+
+<p class="reference">References <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>.</p>
+
+</div>
+</div>
+<a id="ac273cdc23734ed237508d46c591a535b" name="ac273cdc23734ed237508d46c591a535b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac273cdc23734ed237508d46c591a535b">&#9670;&#160;</a></span>getFrameOffsetY()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::SpriteSheet::getFrameOffsetY </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the frame offset y. </p>
+
+<p class="reference">References <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>.</p>
+
+</div>
+</div>
+<a id="aeefdc3d38a194a8bb228e4de7f83517b" name="aeefdc3d38a194a8bb228e4de7f83517b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeefdc3d38a194a8bb228e4de7f83517b">&#9670;&#160;</a></span>getFrameSourceHeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::SpriteSheet::getFrameSourceHeight </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the frame source height. </p>
+
+<p class="reference">References <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>.</p>
+
+</div>
+</div>
+<a id="a605a0252f4b298ccf8bdacaead1256e2" name="a605a0252f4b298ccf8bdacaead1256e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a605a0252f4b298ccf8bdacaead1256e2">&#9670;&#160;</a></span>getFrameSourceWidth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::SpriteSheet::getFrameSourceWidth </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the frame source width. </p>
+
+<p class="reference">References <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>.</p>
+
+</div>
+</div>
+<a id="a6f7dfcfc60f68ee0c57c0a306f924fef" name="a6f7dfcfc60f68ee0c57c0a306f924fef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f7dfcfc60f68ee0c57c0a306f924fef">&#9670;&#160;</a></span>getFrameWidth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::SpriteSheet::getFrameWidth </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the frame width. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, and <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>.</p>
+
+</div>
+</div>
+<a id="a3b3205f2907d39ff9f42e94706934de0" name="a3b3205f2907d39ff9f42e94706934de0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b3205f2907d39ff9f42e94706934de0">&#9670;&#160;</a></span>getFrameX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::SpriteSheet::getFrameX </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the frame x. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, and <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+</div>
+</div>
+<a id="ab1ebad46e68ecd56816579a503edcbfe" name="ab1ebad46e68ecd56816579a503edcbfe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1ebad46e68ecd56816579a503edcbfe">&#9670;&#160;</a></span>getFrameY()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::SpriteSheet::getFrameY </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the frame y. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a3ea84fe02a55bbd89a1365725cb31501" name="a3ea84fe02a55bbd89a1365725cb31501"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ea84fe02a55bbd89a1365725cb31501">&#9670;&#160;</a></span>getTexture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1Texture.html">graphics::Texture</a> * eve::animation::SpriteSheet::getTexture </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the optional atlas texture without transferring ownership. </p>
+
+</div>
+</div>
+<a id="a79332e6ca63013846803338927826f9e" name="a79332e6ca63013846803338927826f9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79332e6ca63013846803338927826f9e">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1SpriteSheet.html">SpriteSheet</a> &amp; eve::animation::SpriteSheet::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1SpriteSheet.html">SpriteSheet</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a62a779a5880d449df85d50b03455465d" name="a62a779a5880d449df85d50b03455465d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62a779a5880d449df85d50b03455465d">&#9670;&#160;</a></span>setGrid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::SpriteSheet::setGrid </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>columns</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>rows</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>frameW</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>frameH</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>margin</em> = <code>0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>spacing</em> = <code>0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>originX</em> = <code>0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>originY</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Generate frames in row-major order from a grid. frameW/frameH are cell sizes; margin is outer padding; spacing is gap between cells. Returns number of frames added. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a5cd10c275d2971d40d257419225bcee7">addFrame()</a>, <a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#ab472a7b8a72253415a8c86b3876135da">clear()</a>, <a class="el" href="Blizzard_8cpp.html#a46dc68d3ad0ce52b079edf24b466ed58">col</a>, <a class="el" href="TileConfig_8cpp.html#a341d2f00089fffc71eb6dbfd29f56c89">columns</a>, <a class="el" href="TileConfig_8cpp.html#a863a6ce49a581dba9da9e7def06f2e1c">margin</a>, <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>, <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a>, <a class="el" href="TileConfig_8cpp.html#a12acf4cc0533ead229b8b9f6c86b7fe6">spacing</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a651c37997a89c6ab6ce6d030aaa67f34" name="a651c37997a89c6ab6ce6d030aaa67f34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a651c37997a89c6ab6ce6d030aaa67f34">&#9670;&#160;</a></span>setTexture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::SpriteSheet::setTexture </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Texture.html">graphics::Texture</a> *&#160;</td>
+          <td class="paramname"><em>texture</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Optional atlas texture produced by a sequence loader or assigned by the user. </p>
+
+<p class="reference">References <a class="el" href="PathSceneCapture_8cpp.html#ac077b6d1fa4f51507f0079e18bd9fb19">texture</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/animation/<a class="el" href="SpriteSheet_8h.html">SpriteSheet.h</a></li>
+<li>src/modules/animation/<a class="el" href="SpriteAnim_8cpp.html">SpriteAnim.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

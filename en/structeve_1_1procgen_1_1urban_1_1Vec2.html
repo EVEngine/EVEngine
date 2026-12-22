@@ -1,0 +1,428 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::urban::Vec2 Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html">urban</a></li><li class="navelem"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1procgen_1_1urban_1_1Vec2-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::urban::Vec2 Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Minimal 2D vector used by the urban layout algorithms (paper coordinates).  
+ <a href="structeve_1_1procgen_1_1urban_1_1Vec2.html#details">More...</a></p>
+
+<p><code>#include &lt;UrbanTypes.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a18489d5e1adde2794fcf6e4e227ba5e9" id="r_a18489d5e1adde2794fcf6e4e227ba5e9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a18489d5e1adde2794fcf6e4e227ba5e9">operator+</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;o) const</td></tr>
+<tr class="memdesc:a18489d5e1adde2794fcf6e4e227ba5e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator +.  <br /></td></tr>
+<tr class="separator:a18489d5e1adde2794fcf6e4e227ba5e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b8c4339235397cd73fde173f69199ca" id="r_a4b8c4339235397cd73fde173f69199ca"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a4b8c4339235397cd73fde173f69199ca">operator-</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;o) const</td></tr>
+<tr class="memdesc:a4b8c4339235397cd73fde173f69199ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator -.  <br /></td></tr>
+<tr class="separator:a4b8c4339235397cd73fde173f69199ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7961b36e6a5ba45f7bec6a31a4b6c5c8" id="r_a7961b36e6a5ba45f7bec6a31a4b6c5c8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a7961b36e6a5ba45f7bec6a31a4b6c5c8">operator*</a> (double <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>) const</td></tr>
+<tr class="memdesc:a7961b36e6a5ba45f7bec6a31a4b6c5c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator *.  <br /></td></tr>
+<tr class="separator:a7961b36e6a5ba45f7bec6a31a4b6c5c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60790e5f55491316ca87f96e573fbe22" id="r_a60790e5f55491316ca87f96e573fbe22"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a60790e5f55491316ca87f96e573fbe22">operator/</a> (double <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>) const</td></tr>
+<tr class="memdesc:a60790e5f55491316ca87f96e573fbe22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator /.  <br /></td></tr>
+<tr class="separator:a60790e5f55491316ca87f96e573fbe22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac651d837a797875662a662dd1ed2c22d" id="r_ac651d837a797875662a662dd1ed2c22d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#ac651d837a797875662a662dd1ed2c22d">operator-</a> () const</td></tr>
+<tr class="memdesc:ac651d837a797875662a662dd1ed2c22d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator -.  <br /></td></tr>
+<tr class="separator:ac651d837a797875662a662dd1ed2c22d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78ac4728ef283a5ca03d61c38ae67737" id="r_a78ac4728ef283a5ca03d61c38ae67737"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a78ac4728ef283a5ca03d61c38ae67737">operator==</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;o) const</td></tr>
+<tr class="memdesc:a78ac4728ef283a5ca03d61c38ae67737"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator ==.  <br /></td></tr>
+<tr class="separator:a78ac4728ef283a5ca03d61c38ae67737"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b8ea6fcd61a8311c72e60172096d47a" id="r_a8b8ea6fcd61a8311c72e60172096d47a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a8b8ea6fcd61a8311c72e60172096d47a">operator!=</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;o) const</td></tr>
+<tr class="memdesc:a8b8ea6fcd61a8311c72e60172096d47a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator !=.  <br /></td></tr>
+<tr class="separator:a8b8ea6fcd61a8311c72e60172096d47a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:af09c8231410c1045a3f1f38840c4fed8" id="r_af09c8231410c1045a3f1f38840c4fed8"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#af09c8231410c1045a3f1f38840c4fed8">x</a> = 0.0</td></tr>
+<tr class="separator:af09c8231410c1045a3f1f38840c4fed8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a97fb26efadd0532cee95a1519f16cd40" id="r_a97fb26efadd0532cee95a1519f16cd40"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a97fb26efadd0532cee95a1519f16cd40">y</a> = 0.0</td></tr>
+<tr class="separator:a97fb26efadd0532cee95a1519f16cd40"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Minimal 2D vector used by the urban layout algorithms (paper coordinates). </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a8b8ea6fcd61a8311c72e60172096d47a" name="a8b8ea6fcd61a8311c72e60172096d47a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b8ea6fcd61a8311c72e60172096d47a">&#9670;&#160;</a></span>operator!=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::urban::Vec2::operator!= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>o</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator !=. </p>
+
+</div>
+</div>
+<a id="a7961b36e6a5ba45f7bec6a31a4b6c5c8" name="a7961b36e6a5ba45f7bec6a31a4b6c5c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7961b36e6a5ba45f7bec6a31a4b6c5c8">&#9670;&#160;</a></span>operator*()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> eve::procgen::urban::Vec2::operator* </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>s</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator *. </p>
+
+<p class="reference">References <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#af09c8231410c1045a3f1f38840c4fed8">x</a>, and <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a97fb26efadd0532cee95a1519f16cd40">y</a>.</p>
+
+</div>
+</div>
+<a id="a18489d5e1adde2794fcf6e4e227ba5e9" name="a18489d5e1adde2794fcf6e4e227ba5e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18489d5e1adde2794fcf6e4e227ba5e9">&#9670;&#160;</a></span>operator+()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> eve::procgen::urban::Vec2::operator+ </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>o</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator +. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#af09c8231410c1045a3f1f38840c4fed8">x</a>, and <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a97fb26efadd0532cee95a1519f16cd40">y</a>.</p>
+
+</div>
+</div>
+<a id="ac651d837a797875662a662dd1ed2c22d" name="ac651d837a797875662a662dd1ed2c22d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac651d837a797875662a662dd1ed2c22d">&#9670;&#160;</a></span>operator-() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> eve::procgen::urban::Vec2::operator- </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator -. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#af09c8231410c1045a3f1f38840c4fed8">x</a>, and <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a97fb26efadd0532cee95a1519f16cd40">y</a>.</p>
+
+</div>
+</div>
+<a id="a4b8c4339235397cd73fde173f69199ca" name="a4b8c4339235397cd73fde173f69199ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b8c4339235397cd73fde173f69199ca">&#9670;&#160;</a></span>operator-() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> eve::procgen::urban::Vec2::operator- </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>o</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator -. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#af09c8231410c1045a3f1f38840c4fed8">x</a>, and <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a97fb26efadd0532cee95a1519f16cd40">y</a>.</p>
+
+</div>
+</div>
+<a id="a60790e5f55491316ca87f96e573fbe22" name="a60790e5f55491316ca87f96e573fbe22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60790e5f55491316ca87f96e573fbe22">&#9670;&#160;</a></span>operator/()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> eve::procgen::urban::Vec2::operator/ </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>s</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator /. </p>
+
+<p class="reference">References <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#af09c8231410c1045a3f1f38840c4fed8">x</a>, and <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a97fb26efadd0532cee95a1519f16cd40">y</a>.</p>
+
+</div>
+</div>
+<a id="a78ac4728ef283a5ca03d61c38ae67737" name="a78ac4728ef283a5ca03d61c38ae67737"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78ac4728ef283a5ca03d61c38ae67737">&#9670;&#160;</a></span>operator==()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::urban::Vec2::operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>o</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator ==. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#af09c8231410c1045a3f1f38840c4fed8">x</a>, and <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a97fb26efadd0532cee95a1519f16cd40">y</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="af09c8231410c1045a3f1f38840c4fed8" name="af09c8231410c1045a3f1f38840c4fed8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af09c8231410c1045a3f1f38840c4fed8">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::urban::Vec2::x = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a75d26eb5719d118e963c5d5d644334d1">eve::procgen::urban::generateUrbanMesh()</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a7961b36e6a5ba45f7bec6a31a4b6c5c8">operator*()</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a18489d5e1adde2794fcf6e4e227ba5e9">operator+()</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#ac651d837a797875662a662dd1ed2c22d">operator-()</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a4b8c4339235397cd73fde173f69199ca">operator-()</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a60790e5f55491316ca87f96e573fbe22">operator/()</a>, and <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a78ac4728ef283a5ca03d61c38ae67737">operator==()</a>.</p>
+
+</div>
+</div>
+<a id="a97fb26efadd0532cee95a1519f16cd40" name="a97fb26efadd0532cee95a1519f16cd40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97fb26efadd0532cee95a1519f16cd40">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::urban::Vec2::y = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a7961b36e6a5ba45f7bec6a31a4b6c5c8">operator*()</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a18489d5e1adde2794fcf6e4e227ba5e9">operator+()</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#ac651d837a797875662a662dd1ed2c22d">operator-()</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a4b8c4339235397cd73fde173f69199ca">operator-()</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a60790e5f55491316ca87f96e573fbe22">operator/()</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a78ac4728ef283a5ca03d61c38ae67737">operator==()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a18037652f594ad233c54287902ff6d65">eve::procgen::urban::perpendicular()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/procgen/urban/<a class="el" href="UrbanTypes_8h.html">UrbanTypes.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

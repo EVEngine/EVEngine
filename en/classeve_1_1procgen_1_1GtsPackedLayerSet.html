@@ -1,0 +1,665 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::GtsPackedLayerSet Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1procgen_1_1GtsPackedLayerSet-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::GtsPackedLayerSet Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning ordered GTS packed albedo/height and normal/AO/smoothness texture layers.  
+ <a href="classeve_1_1procgen_1_1GtsPackedLayerSet.html#details">More...</a></p>
+
+<p><code>#include &lt;TerrainImageAdapter.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1GtsPackedLayerSet_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a0941692e95690020d37753d8fce32d8a" id="r_a0941692e95690020d37753d8fce32d8a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html#a0941692e95690020d37753d8fce32d8a">GtsPackedLayerSet</a> ()</td></tr>
+<tr class="memdesc:a0941692e95690020d37753d8fce32d8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gts packed layer set.  <br /></td></tr>
+<tr class="separator:a0941692e95690020d37753d8fce32d8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae459e2c793fdb45c3b6851f9e49da30a" id="r_ae459e2c793fdb45c3b6851f9e49da30a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html#ae459e2c793fdb45c3b6851f9e49da30a">~GtsPackedLayerSet</a> ()</td></tr>
+<tr class="memdesc:ae459e2c793fdb45c3b6851f9e49da30a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gts packed layer set.  <br /></td></tr>
+<tr class="separator:ae459e2c793fdb45c3b6851f9e49da30a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab9f6a313f2bf86ce2d0a1154b6dfba34" id="r_ab9f6a313f2bf86ce2d0a1154b6dfba34"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html#ab9f6a313f2bf86ce2d0a1154b6dfba34">GtsPackedLayerSet</a> (<a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:ab9f6a313f2bf86ce2d0a1154b6dfba34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gts packed layer set.  <br /></td></tr>
+<tr class="separator:ab9f6a313f2bf86ce2d0a1154b6dfba34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae633f02828d243b1aa8eda13500b3fad" id="r_ae633f02828d243b1aa8eda13500b3fad"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html#ae633f02828d243b1aa8eda13500b3fad">operator=</a> (<a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:ae633f02828d243b1aa8eda13500b3fad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator =.  <br /></td></tr>
+<tr class="separator:ae633f02828d243b1aa8eda13500b3fad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6ee485ad2492f11ff4bbc58f4c9799db" id="r_a6ee485ad2492f11ff4bbc58f4c9799db"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html#a6ee485ad2492f11ff4bbc58f4c9799db">GtsPackedLayerSet</a> (const <a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp;)=delete</td></tr>
+<tr class="separator:a6ee485ad2492f11ff4bbc58f4c9799db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9caae1c9586f8b5b51b82f8ea08496fc" id="r_a9caae1c9586f8b5b51b82f8ea08496fc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html#a9caae1c9586f8b5b51b82f8ea08496fc">operator=</a> (const <a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp;)=delete</td></tr>
+<tr class="separator:a9caae1c9586f8b5b51b82f8ea08496fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae25ffa169d4b4a3845a03dd2f0b1c9c9" id="r_ae25ffa169d4b4a3845a03dd2f0b1c9c9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html#ae25ffa169d4b4a3845a03dd2f0b1c9c9">addLayer</a> (const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;albedoHeight, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;normalMask, const <a class="el" href="structeve_1_1procgen_1_1GtsPackedLayerSettings.html">GtsPackedLayerSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>)</td></tr>
+<tr class="memdesc:ae25ffa169d4b4a3845a03dd2f0b1c9c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy and append one readable packed texture pair and its finite settings.  <br /></td></tr>
+<tr class="separator:ae25ffa169d4b4a3845a03dd2f0b1c9c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a567607b640f090203da5c5e34b4de802" id="r_a567607b640f090203da5c5e34b4de802"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html#a567607b640f090203da5c5e34b4de802">getLayerCount</a> () const noexcept</td></tr>
+<tr class="memdesc:a567607b640f090203da5c5e34b4de802"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the number of owned packed layers.  <br /></td></tr>
+<tr class="separator:a567607b640f090203da5c5e34b4de802"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a98ef048cb9f63afdec7abb57f56d36d5" id="r_a98ef048cb9f63afdec7abb57f56d36d5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html#a98ef048cb9f63afdec7abb57f56d36d5">bakeGtsPackedLayers</a> (<a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;, <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;, const <a class="el" href="classeve_1_1procgen_1_1TerrainSplatmap.html">TerrainSplatmap</a> &amp;, const <a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp;, double, double, double, double, double)</td></tr>
+<tr class="memdesc:a98ef048cb9f63afdec7abb57f56d36d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bake planar, stochastic or triplanar GTS packed layers using one normalized splatmap.  <br /></td></tr>
+<tr class="separator:a98ef048cb9f63afdec7abb57f56d36d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a33c91c731d5b896e3ae80fdff112c0ab" id="r_a33c91c731d5b896e3ae80fdff112c0ab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html#a33c91c731d5b896e3ae80fdff112c0ab">bakeGtsPackedLayerDisplacement</a> (<a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;, const <a class="el" href="classeve_1_1procgen_1_1TerrainSplatmap.html">TerrainSplatmap</a> &amp;, const <a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp;, double, double, double, double, double, double, double, double, double)</td></tr>
+<tr class="memdesc:a33c91c731d5b896e3ae80fdff112c0ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bake GTS planar top-four layer displacement and tessellation with its camera cutoff.  <br /></td></tr>
+<tr class="separator:a33c91c731d5b896e3ae80fdff112c0ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning ordered GTS packed albedo/height and normal/AO/smoothness texture layers. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a0941692e95690020d37753d8fce32d8a" name="a0941692e95690020d37753d8fce32d8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0941692e95690020d37753d8fce32d8a">&#9670;&#160;</a></span>GtsPackedLayerSet() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::procgen::GtsPackedLayerSet::GtsPackedLayerSet </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gts packed layer set. </p>
+
+</div>
+</div>
+<a id="ae459e2c793fdb45c3b6851f9e49da30a" name="ae459e2c793fdb45c3b6851f9e49da30a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae459e2c793fdb45c3b6851f9e49da30a">&#9670;&#160;</a></span>~GtsPackedLayerSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::procgen::GtsPackedLayerSet::~GtsPackedLayerSet </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gts packed layer set. </p>
+
+</div>
+</div>
+<a id="ab9f6a313f2bf86ce2d0a1154b6dfba34" name="ab9f6a313f2bf86ce2d0a1154b6dfba34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9f6a313f2bf86ce2d0a1154b6dfba34">&#9670;&#160;</a></span>GtsPackedLayerSet() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::procgen::GtsPackedLayerSet::GtsPackedLayerSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gts packed layer set. </p>
+
+</div>
+</div>
+<a id="a6ee485ad2492f11ff4bbc58f4c9799db" name="a6ee485ad2492f11ff4bbc58f4c9799db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ee485ad2492f11ff4bbc58f4c9799db">&#9670;&#160;</a></span>GtsPackedLayerSet() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::procgen::GtsPackedLayerSet::GtsPackedLayerSet </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ae25ffa169d4b4a3845a03dd2f0b1c9c9" name="ae25ffa169d4b4a3845a03dd2f0b1c9c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae25ffa169d4b4a3845a03dd2f0b1c9c9">&#9670;&#160;</a></span>addLayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt; eve::procgen::GtsPackedLayerSet::addLayer </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;&#160;</td>
+          <td class="paramname"><em>albedoHeight</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;&#160;</td>
+          <td class="paramname"><em>normalMask</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1GtsPackedLayerSettings.html">GtsPackedLayerSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>settings</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy and append one readable packed texture pair and its finite settings. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen_1_1raster__detail.html#ac70ee5cf2b438340799cdb35f5fd4165">eve::procgen::raster_detail::invalid()</a>, <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, and <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>.</p>
+
+</div>
+</div>
+<a id="a567607b640f090203da5c5e34b4de802" name="a567607b640f090203da5c5e34b4de802"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a567607b640f090203da5c5e34b4de802">&#9670;&#160;</a></span>getLayerCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::GtsPackedLayerSet::getLayerCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the number of owned packed layers. </p>
+
+</div>
+</div>
+<a id="a9caae1c9586f8b5b51b82f8ea08496fc" name="a9caae1c9586f8b5b51b82f8ea08496fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9caae1c9586f8b5b51b82f8ea08496fc">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp; eve::procgen::GtsPackedLayerSet::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae633f02828d243b1aa8eda13500b3fad" name="ae633f02828d243b1aa8eda13500b3fad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae633f02828d243b1aa8eda13500b3fad">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp; eve::procgen::GtsPackedLayerSet::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator =. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a33c91c731d5b896e3ae80fdff112c0ab" name="a33c91c731d5b896e3ae80fdff112c0ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33c91c731d5b896e3ae80fdff112c0ab">&#9670;&#160;</a></span>bakeGtsPackedLayerDisplacement</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt; bakeGtsPackedLayerDisplacement </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1TerrainSplatmap.html">TerrainSplatmap</a> &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bake GTS planar top-four layer displacement and tessellation with its camera cutoff. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">displacement</td><td>Matching mutable scalar displacement output. </td></tr>
+    <tr><td class="paramname">tessellation</td><td>Matching mutable scalar tessellation output. </td></tr>
+    <tr><td class="paramname">heights</td><td>Borrowed matching local terrain heights used to form world positions. </td></tr>
+    <tr><td class="paramname">splatmap</td><td>Borrowed authoritative normalized layer weights. </td></tr>
+    <tr><td class="paramname">layers</td><td>Borrowed owning packed layer set in splat order. </td></tr>
+    <tr><td class="paramname">cameraX</td><td>Explicit world camera X. </td></tr>
+    <tr><td class="paramname">cameraY</td><td>Explicit world camera Y. </td></tr>
+    <tr><td class="paramname">cameraZ</td><td>Explicit world camera Z. </td></tr>
+    <tr><td class="paramname">tessellationMultiplier</td><td>Finite final multiplier corresponding to GTS _TessellationMultiplier. </td></tr>
+    <tr><td class="paramname">originX</td><td>World X of sample (0,0). </td></tr>
+    <tr><td class="paramname">originY</td><td>World elevation added to local heights. </td></tr>
+    <tr><td class="paramname">originZ</td><td>World Z of sample (0,0). </td></tr>
+    <tr><td class="paramname">spacingX</td><td>Positive world X sample spacing. </td></tr>
+    <tr><td class="paramname">spacingZ</td><td>Positive world Z sample spacing. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Total changed samples or InvalidArgument; both outputs remain unchanged on failure. @thread Synchronous exclusive output access; inputs are borrowed only for the call. </dd></dl>
+
+</div>
+</div>
+<a id="a98ef048cb9f63afdec7abb57f56d36d5" name="a98ef048cb9f63afdec7abb57f56d36d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98ef048cb9f63afdec7abb57f56d36d5">&#9670;&#160;</a></span>bakeGtsPackedLayers</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt; bakeGtsPackedLayers </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1TerrainSplatmap.html">TerrainSplatmap</a> &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bake planar, stochastic or triplanar GTS packed layers using one normalized splatmap. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">albedo</td><td>Matching writable color output. </td></tr>
+    <tr><td class="paramname">packedNormal</td><td>Matching writable tangent-normal, AO and smoothness output. </td></tr>
+    <tr><td class="paramname">geoStrength</td><td>Matching mutable geological-strength raster. </td></tr>
+    <tr><td class="paramname">detailStrength</td><td>Matching mutable detail-strength raster. </td></tr>
+    <tr><td class="paramname">heights</td><td>Borrowed local heights used for world positions and triplanar weights. </td></tr>
+    <tr><td class="paramname">splatmap</td><td>Borrowed authoritative normalized layer weights. </td></tr>
+    <tr><td class="paramname">layers</td><td>Borrowed owning packed layer set in splat order. </td></tr>
+    <tr><td class="paramname">originX</td><td>World terrain origin X. </td></tr>
+    <tr><td class="paramname">originY</td><td>World terrain elevation. </td></tr>
+    <tr><td class="paramname">originZ</td><td>World terrain origin Z. </td></tr>
+    <tr><td class="paramname">spacingX</td><td>Positive world X sample spacing. </td></tr>
+    <tr><td class="paramname">spacingZ</td><td>Positive world Z sample spacing. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Total changed samples or InvalidArgument; all four outputs remain unchanged on failure. @thread Synchronous exclusive output access; no borrow survives the call. </dd></dl>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/procgen/heightmap/<a class="el" href="TerrainImageAdapter_8h.html">TerrainImageAdapter.h</a></li>
+<li>src/modules/procgen/heightmap/<a class="el" href="TerrainImageAdapter_8cpp.html">TerrainImageAdapter.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

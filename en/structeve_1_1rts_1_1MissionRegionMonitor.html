@@ -1,0 +1,324 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rts::MissionRegionMonitor Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rts.html">rts</a></li><li class="navelem"><a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html">MissionRegionMonitor</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1rts_1_1MissionRegionMonitor-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rts::MissionRegionMonitor Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Axis-aligned world region that emits enter/exit events for live subjects.  
+ <a href="structeve_1_1rts_1_1MissionRegionMonitor.html#details">More...</a></p>
+
+<p><code>#include &lt;RTSTypes.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ac57adf6789d3e18809b045bb2320fd3a" id="r_ac57adf6789d3e18809b045bb2320fd3a"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#ac57adf6789d3e18809b045bb2320fd3a">id</a></td></tr>
+<tr class="separator:ac57adf6789d3e18809b045bb2320fd3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a38f40838b507e92ff932b28a3a65da" id="r_a2a38f40838b507e92ff932b28a3a65da"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#a2a38f40838b507e92ff932b28a3a65da">enabled</a> = true</td></tr>
+<tr class="separator:a2a38f40838b507e92ff932b28a3a65da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8449de73f5683a57bd6d84a582b3f011" id="r_a8449de73f5683a57bd6d84a582b3f011"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#a8449de73f5683a57bd6d84a582b3f011">minX</a> = 0.0f</td></tr>
+<tr class="separator:a8449de73f5683a57bd6d84a582b3f011"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a998be9b0b1735da9a5448cd2f504ed62" id="r_a998be9b0b1735da9a5448cd2f504ed62"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#a998be9b0b1735da9a5448cd2f504ed62">minY</a> = 0.0f</td></tr>
+<tr class="separator:a998be9b0b1735da9a5448cd2f504ed62"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90c839dc73b87f085c1ef8bbde5a3522" id="r_a90c839dc73b87f085c1ef8bbde5a3522"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#a90c839dc73b87f085c1ef8bbde5a3522">maxX</a> = 0.0f</td></tr>
+<tr class="separator:a90c839dc73b87f085c1ef8bbde5a3522"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafa8e1a6b7327c126ad4fa00b330a85f" id="r_aafa8e1a6b7327c126ad4fa00b330a85f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#aafa8e1a6b7327c126ad4fa00b330a85f">maxY</a> = 0.0f</td></tr>
+<tr class="separator:aafa8e1a6b7327c126ad4fa00b330a85f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aab77887109b7883d306c549fef20fded" id="r_aab77887109b7883d306c549fef20fded"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#aab77887109b7883d306c549fef20fded">faction</a></td></tr>
+<tr class="separator:aab77887109b7883d306c549fef20fded"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afcfd2459cdcfd34f4b161c292437394f" id="r_afcfd2459cdcfd34f4b161c292437394f"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#afcfd2459cdcfd34f4b161c292437394f">subjects</a></td></tr>
+<tr class="separator:afcfd2459cdcfd34f4b161c292437394f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67bfe5f00bb8896d61b591b530e90e04" id="r_a67bfe5f00bb8896d61b591b530e90e04"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#a67bfe5f00bb8896d61b591b530e90e04">occupants</a></td></tr>
+<tr class="memdesc:a67bfe5f00bb8896d61b591b530e90e04"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> occupants discovered on the previous step.  <br /></td></tr>
+<tr class="separator:a67bfe5f00bb8896d61b591b530e90e04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Axis-aligned world region that emits enter/exit events for live subjects. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a2a38f40838b507e92ff932b28a3a65da" name="a2a38f40838b507e92ff932b28a3a65da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a38f40838b507e92ff932b28a3a65da">&#9670;&#160;</a></span>enabled</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::MissionRegionMonitor::enabled = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#ad01ee0a8ce8672c6bb6b276c7e53143e">eve::rts::MissionScriptSystem::parseMonitorJson()</a>.</p>
+
+</div>
+</div>
+<a id="aab77887109b7883d306c549fef20fded" name="aab77887109b7883d306c549fef20fded"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab77887109b7883d306c549fef20fded">&#9670;&#160;</a></span>faction</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> eve::rts::MissionRegionMonitor::faction</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#ad01ee0a8ce8672c6bb6b276c7e53143e">eve::rts::MissionScriptSystem::parseMonitorJson()</a>.</p>
+
+</div>
+</div>
+<a id="ac57adf6789d3e18809b045bb2320fd3a" name="ac57adf6789d3e18809b045bb2320fd3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac57adf6789d3e18809b045bb2320fd3a">&#9670;&#160;</a></span>id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rts::MissionRegionMonitor::id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#a3faaa09ed375eaa4fcd3ec7f8504625f">eve::rts::MissionScriptSystem::addMonitor()</a>, and <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#ad01ee0a8ce8672c6bb6b276c7e53143e">eve::rts::MissionScriptSystem::parseMonitorJson()</a>.</p>
+
+</div>
+</div>
+<a id="a90c839dc73b87f085c1ef8bbde5a3522" name="a90c839dc73b87f085c1ef8bbde5a3522"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90c839dc73b87f085c1ef8bbde5a3522">&#9670;&#160;</a></span>maxX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::MissionRegionMonitor::maxX = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#a3faaa09ed375eaa4fcd3ec7f8504625f">eve::rts::MissionScriptSystem::addMonitor()</a>, and <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#ad01ee0a8ce8672c6bb6b276c7e53143e">eve::rts::MissionScriptSystem::parseMonitorJson()</a>.</p>
+
+</div>
+</div>
+<a id="aafa8e1a6b7327c126ad4fa00b330a85f" name="aafa8e1a6b7327c126ad4fa00b330a85f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafa8e1a6b7327c126ad4fa00b330a85f">&#9670;&#160;</a></span>maxY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::MissionRegionMonitor::maxY = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#a3faaa09ed375eaa4fcd3ec7f8504625f">eve::rts::MissionScriptSystem::addMonitor()</a>, and <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#ad01ee0a8ce8672c6bb6b276c7e53143e">eve::rts::MissionScriptSystem::parseMonitorJson()</a>.</p>
+
+</div>
+</div>
+<a id="a8449de73f5683a57bd6d84a582b3f011" name="a8449de73f5683a57bd6d84a582b3f011"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8449de73f5683a57bd6d84a582b3f011">&#9670;&#160;</a></span>minX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::MissionRegionMonitor::minX = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#a3faaa09ed375eaa4fcd3ec7f8504625f">eve::rts::MissionScriptSystem::addMonitor()</a>, and <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#ad01ee0a8ce8672c6bb6b276c7e53143e">eve::rts::MissionScriptSystem::parseMonitorJson()</a>.</p>
+
+</div>
+</div>
+<a id="a998be9b0b1735da9a5448cd2f504ed62" name="a998be9b0b1735da9a5448cd2f504ed62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a998be9b0b1735da9a5448cd2f504ed62">&#9670;&#160;</a></span>minY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::MissionRegionMonitor::minY = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#a3faaa09ed375eaa4fcd3ec7f8504625f">eve::rts::MissionScriptSystem::addMonitor()</a>, and <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#ad01ee0a8ce8672c6bb6b276c7e53143e">eve::rts::MissionScriptSystem::parseMonitorJson()</a>.</p>
+
+</div>
+</div>
+<a id="a67bfe5f00bb8896d61b591b530e90e04" name="a67bfe5f00bb8896d61b591b530e90e04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67bfe5f00bb8896d61b591b530e90e04">&#9670;&#160;</a></span>occupants</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&gt; eve::rts::MissionRegionMonitor::occupants</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> occupants discovered on the previous step. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#a3faaa09ed375eaa4fcd3ec7f8504625f">eve::rts::MissionScriptSystem::addMonitor()</a>.</p>
+
+</div>
+</div>
+<a id="afcfd2459cdcfd34f4b161c292437394f" name="afcfd2459cdcfd34f4b161c292437394f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcfd2459cdcfd34f4b161c292437394f">&#9670;&#160;</a></span>subjects</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&gt; eve::rts::MissionRegionMonitor::subjects</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#a3faaa09ed375eaa4fcd3ec7f8504625f">eve::rts::MissionScriptSystem::addMonitor()</a>, and <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#ad01ee0a8ce8672c6bb6b276c7e53143e">eve::rts::MissionScriptSystem::parseMonitorJson()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/rts/<a class="el" href="RTSTypes_8h.html">RTSTypes.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

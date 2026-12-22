@@ -1,0 +1,337 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/spawn/SpawnWorld.h File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_dee1f3359ca870dd180e18e14241b3fc.html">spawn</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">SpawnWorld.h File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Spawn module-interface: simulation ownership, typed events and deferred control.  
+<a href="#details">More...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="SpawnSavedState_8h.html">spawn/SpawnSavedState.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="EventSequence_8h.html">common/EventSequence.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="RuntimeHandle_8h.html">common/RuntimeHandle.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="SubjectRef_8h.html">common/SubjectRef.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Subscription_8h.html">common/Subscription.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="SpawnCheckpoint_8h.html">spawn/SpawnCheckpoint.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="SpawnMap_8h.html">spawn/SpawnMap.h</a>&quot;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;span&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnerTag.html">eve::spawn::SpawnerTag</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Domain of generation-qualified spawner slots.  <a href="structeve_1_1spawn_1_1SpawnerTag.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1WorldIncarnationTag.html">eve::spawn::WorldIncarnationTag</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process-local world identity, independent from saved deterministic identity.  <a href="structeve_1_1spawn_1_1WorldIncarnationTag.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnerHandle.html">eve::spawn::SpawnerHandle</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owner-, epoch- and incarnation-qualified process-local instance reference.  <a href="structeve_1_1spawn_1_1SpawnerHandle.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1CheckpointSubject.html">eve::spawn::CheckpointSubject</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detached capture-time membership; source is an observed runtime identity, never a persistent lease.  <a href="structeve_1_1spawn_1_1CheckpointSubject.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1LifecycleInput.html">eve::spawn::LifecycleInput</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Domain lifecycle input; globally monotonic sequence within one world epoch.  <a href="structeve_1_1spawn_1_1LifecycleInput.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1OperationOrdinalTag.html">eve::spawn::OperationOrdinalTag</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Strong source-local operation order used to bound domain idempotency receipts.  <a href="structeve_1_1spawn_1_1OperationOrdinalTag.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1SourceLease.html">eve::spawn::SourceLease</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Revocable source lifetime observation; copies retain only a weak marker, never the source.  <a href="classeve_1_1spawn_1_1SourceLease.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1UnitRequest.html">eve::spawn::UnitRequest</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reserved, deterministic unit identity and definition in one unpublished batch.  <a href="structeve_1_1spawn_1_1UnitRequest.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1BatchRequest.html">eve::spawn::BatchRequest</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning creation intent, stable across placement retries.  <a href="structeve_1_1spawn_1_1BatchRequest.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1PlacementBlocked.html">eve::spawn::PlacementBlocked</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spatial plan can be blocked without treating normal contention as failure.  <a href="structeve_1_1spawn_1_1PlacementBlocked.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1ISpawnPlacement.html">eve::spawn::ISpawnPlacement</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bounded space provider; requests are borrowed only for this call.  <a href="classeve_1_1spawn_1_1ISpawnPlacement.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1IPreparedSpawn.html">eve::spawn::IPreparedSpawn</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning prepared domain transaction; destruction cancels unpublished local resources noexcept.  <a href="classeve_1_1spawn_1_1IPreparedSpawn.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1RemovalRequest.html">eve::spawn::RemovalRequest</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Idempotent domain cleanup request; subjects and source are borrowed only during remove.  <a href="structeve_1_1spawn_1_1RemovalRequest.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1RemovalReceipt.html">eve::spawn::RemovalReceipt</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Proof that every requested subject was removed or released (including already absent units).  <a href="structeve_1_1spawn_1_1RemovalReceipt.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html">eve::spawn::ISpawnFactory</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Domain-owned hidden creation service with a lifetime-scoped read-only composition identity.  <a href="classeve_1_1spawn_1_1ISpawnFactory.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnProviders.html">eve::spawn::SpawnProviders</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shared provider lifetime lease; host owns the session, world keeps only a weak observation.  <a href="structeve_1_1spawn_1_1SpawnProviders.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SourceRestoreBinding.html">eve::spawn::SourceRestoreBinding</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Observed source authority and the last ordinal that cannot be prepared again after restoration.  <a href="structeve_1_1spawn_1_1SourceRestoreBinding.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnRestoreBindings.html">eve::spawn::SpawnRestoreBindings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning synchronous projection for a domain restore coordinator; never a persistent format. @ownership Membership/progress is copied; leases weakly observe this world and are revoked by detach/destruction.  <a href="structeve_1_1spawn_1_1SpawnRestoreBindings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1ISpawnProviderSource.html">eve::spawn::ISpawnProviderSource</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Composition-root service providing a map-scoped owning provider session.  <a href="classeve_1_1spawn_1_1ISpawnProviderSource.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1ActivationFrame.html">eve::spawn::ActivationFrame</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrowed activation facts for one advance; no references survive the call.  <a href="structeve_1_1spawn_1_1ActivationFrame.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1WorkLimits.html">eve::spawn::WorkLimits</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Work caps validated before execution; larger batches fail admission.  <a href="structeve_1_1spawn_1_1WorkLimits.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnEvent.html">eve::spawn::SpawnEvent</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning typed event; source identities remain diagnostic values after detach.  <a href="structeve_1_1spawn_1_1SpawnEvent.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1ControlCommand.html">eve::spawn::ControlCommand</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning deferred control request.  <a href="structeve_1_1spawn_1_1ControlCommand.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1DetachReceipt.html">eve::spawn::DetachReceipt</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning detach proof; the source handle is stale after success.  <a href="structeve_1_1spawn_1_1DetachReceipt.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnerSnapshot.html">eve::spawn::SpawnerSnapshot</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning read-only per-instance diagnostics; no getters advance simulation.  <a href="structeve_1_1spawn_1_1SpawnerSnapshot.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1AdvanceReport.html">eve::spawn::AdvanceReport</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning batch execution observations; per-instance failures do not roll back other commits.  <a href="structeve_1_1spawn_1_1AdvanceReport.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1SpawnWorld.html">eve::spawn::SpawnWorld</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simulation-thread registry owning all spawn progress and source relationships.  <a href="classeve_1_1spawn_1_1SpawnWorld.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1spawn" id="r_namespaceeve_1_1spawn"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html">eve::spawn</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:afc14161c8ce93eef9565f8b1cf1ddbf5" id="r_afc14161c8ce93eef9565f8b1cf1ddbf5"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#afc14161c8ce93eef9565f8b1cf1ddbf5">eve::spawn::WorldIncarnation</a> = <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">eve::detail::StrongUint64</a>&lt; <a class="el" href="structeve_1_1spawn_1_1WorldIncarnationTag.html">WorldIncarnationTag</a> &gt;</td></tr>
+<tr class="separator:afc14161c8ce93eef9565f8b1cf1ddbf5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af55d622e906aad964be22ccf87c8d1b8" id="r_af55d622e906aad964be22ccf87c8d1b8"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#af55d622e906aad964be22ccf87c8d1b8">eve::spawn::OperationOrdinal</a> = <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">eve::detail::StrongUint64</a>&lt; <a class="el" href="structeve_1_1spawn_1_1OperationOrdinalTag.html">OperationOrdinalTag</a> &gt;</td></tr>
+<tr class="separator:af55d622e906aad964be22ccf87c8d1b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79a2b0f9b0ee8be8da77d781395caef4" id="r_a79a2b0f9b0ee8be8da77d781395caef4"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a79a2b0f9b0ee8be8da77d781395caef4">eve::spawn::PlacementOutcome</a> = std::variant&lt; <a class="el" href="structeve_1_1spawn_1_1PlacementBlocked.html">PlacementBlocked</a>, std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1Point.html">Point</a> &gt; &gt;</td></tr>
+<tr class="memdesc:a79a2b0f9b0ee8be8da77d781395caef4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning final candidate positions or normal temporary blocking.  <br /></td></tr>
+<tr class="separator:a79a2b0f9b0ee8be8da77d781395caef4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35d73a8ec74f31eef2648b5a5b07a3a2" id="r_a35d73a8ec74f31eef2648b5a5b07a3a2"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a35d73a8ec74f31eef2648b5a5b07a3a2">eve::spawn::PrepareOutcome</a> = std::variant&lt; <a class="el" href="structeve_1_1spawn_1_1PlacementBlocked.html">PlacementBlocked</a>, std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn_1_1IPreparedSpawn.html">IPreparedSpawn</a> &gt; &gt;</td></tr>
+<tr class="memdesc:a35d73a8ec74f31eef2648b5a5b07a3a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preparation either reserves a complete hidden batch or reports ordinary spatial contention.  <br /></td></tr>
+<tr class="separator:a35d73a8ec74f31eef2648b5a5b07a3a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a63eaedbb591b6e1f3992d9afbae7581d" id="r_a63eaedbb591b6e1f3992d9afbae7581d"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581d">eve::spawn::Phase</a> { <a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581da2b46dc67347bda7f95a4d24afc40771e">eve::spawn::Dormant</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581da5bda814c4aedb126839228f1a3d92f09">eve::spawn::Running</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581da07ca5050e697392c9ed47e6453f1453f">eve::spawn::Completed</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581da2b310d05c23325e2935ec87b25a60b8f">eve::spawn::Faulted</a>
+ }</td></tr>
+<tr class="memdesc:a63eaedbb591b6e1f3992d9afbae7581d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Observable scheduler phase, independent from transient blocking.  <a href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581d">More...</a><br /></td></tr>
+<tr class="separator:a63eaedbb591b6e1f3992d9afbae7581d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac6a23409ca08a535219ff0316d52b0de" id="r_ac6a23409ca08a535219ff0316d52b0de"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0de">eve::spawn::BlockReason</a> { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0dea6adf97f83acf6453d4a6a4b1070f3754">eve::spawn::None</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0dead3500e2e64843dc39009613e6db80887">eve::spawn::BudgetFull</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0dea35977b5b9dd557247c2b9ec1b7c1e198">eve::spawn::PlacementBlocked</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0dea2a3d67f9ba1535393ea9b671153fbe87">eve::spawn::ProviderUnavailable</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0deabf6519de58730c044ef9a4ad601e7581">eve::spawn::FactoryFailed</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0dea858397b54e1884143cde63cc40462042">eve::spawn::UnexpectedRemoval</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0dea74948d2cbeaf62316c4fda9166a1ff72">eve::spawn::ArithmeticOverflow</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ac6a23409ca08a535219ff0316d52b0de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Observable reason why a scheduled batch cannot publish.  <a href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0de">More...</a><br /></td></tr>
+<tr class="separator:ac6a23409ca08a535219ff0316d52b0de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3dcefbf786f3ee0d632a16a728b1e14d" id="r_a3dcefbf786f3ee0d632a16a728b1e14d"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a3dcefbf786f3ee0d632a16a728b1e14d">eve::spawn::CommitOutcome</a> { <a class="el" href="namespaceeve_1_1spawn.html#a3dcefbf786f3ee0d632a16a728b1e14dafd8f656590df4b2d2b217b060b7204d3">eve::spawn::Committed</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3dcefbf786f3ee0d632a16a728b1e14da35977b5b9dd557247c2b9ec1b7c1e198">eve::spawn::PlacementBlocked</a>
+ }</td></tr>
+<tr class="memdesc:a3dcefbf786f3ee0d632a16a728b1e14d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Final publication either commits the whole batch or leaves it hidden for spatial retry.  <a href="namespaceeve_1_1spawn.html#a3dcefbf786f3ee0d632a16a728b1e14d">More...</a><br /></td></tr>
+<tr class="separator:a3dcefbf786f3ee0d632a16a728b1e14d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70b1b5ad6fdf4dc7861d21b36063ec39" id="r_a70b1b5ad6fdf4dc7861d21b36063ec39"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a70b1b5ad6fdf4dc7861d21b36063ec39">eve::spawn::DetachPolicy</a> { <a class="el" href="namespaceeve_1_1spawn.html#a70b1b5ad6fdf4dc7861d21b36063ec39a3ef0104bf9ac1cfa8be9e2e075597293">eve::spawn::KeepUnits</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a70b1b5ad6fdf4dc7861d21b36063ec39ac21d99bf28a62c6b56bad0951356c636">eve::spawn::RemoveUnits</a>
+ }</td></tr>
+<tr class="memdesc:a70b1b5ad6fdf4dc7861d21b36063ec39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit ownership decision when removing a source relationship.  <a href="namespaceeve_1_1spawn.html#a70b1b5ad6fdf4dc7861d21b36063ec39">More...</a><br /></td></tr>
+<tr class="separator:a70b1b5ad6fdf4dc7861d21b36063ec39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3ecdcf1dcd064906df806db84b3ea94c" id="r_a3ecdcf1dcd064906df806db84b3ea94c"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94c">eve::spawn::SpawnEventKind</a> { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94cacb456215c3333db0551bd0788bc258c7">eve::spawn::Activated</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94cae99180abf47a8b3a856e0bcb2656990a">eve::spawn::Paused</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94cae00e1f97ff50d4245cffa2b3893e2c16">eve::spawn::BatchCommitted</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94ca4ecc0d90eec1cea3e9db96583a1bb9c2">eve::spawn::Blocked</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94cabaeee1d95b5b14d3339468ff14b8a583">eve::spawn::Unblocked</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94ca5c93f87fdf3b9354524485e3a3926bd5">eve::spawn::WaveCompleted</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94ca07ca5050e697392c9ed47e6453f1453f">eve::spawn::Completed</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94ca2b310d05c23325e2935ec87b25a60b8f">eve::spawn::Faulted</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94ca41cc07ca5bb4a5988322245a665a16f8">eve::spawn::Detached</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94ca279dc75d9cdde59345864c6bf38fd4b3">eve::spawn::Reconciled</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94ca9ed6d45deb83d5a551994fb6a66bd74a">eve::spawn::RetryRequested</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a3ecdcf1dcd064906df806db84b3ea94c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Typed lifecycle observation published after the complete simulation step.  <a href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94c">More...</a><br /></td></tr>
+<tr class="separator:a3ecdcf1dcd064906df806db84b3ea94c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fdd763e8674cf8b32fa1872e6b33ac3" id="r_a0fdd763e8674cf8b32fa1872e6b33ac3"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a0fdd763e8674cf8b32fa1872e6b33ac3">eve::spawn::ControlKind</a> { <a class="el" href="namespaceeve_1_1spawn.html#a0fdd763e8674cf8b32fa1872e6b33ac3aa13367a8e2a3f3bf4f3409079e3fdf87">eve::spawn::Activate</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a0fdd763e8674cf8b32fa1872e6b33ac3a105b296a83f9c105355403f3332af50f">eve::spawn::Pause</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a0fdd763e8674cf8b32fa1872e6b33ac3ab94479b8428b09f55babebb4471142bb">eve::spawn::ReconcilePopulation</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a0fdd763e8674cf8b32fa1872e6b33ac3a2f48a8568f113c8834ba8c5ec8a181e9">eve::spawn::RetryFault</a>
+ }</td></tr>
+<tr class="memdesc:a0fdd763e8674cf8b32fa1872e6b33ac3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Control applied at the next advance boundary; callbacks never mutate the current step.  <a href="namespaceeve_1_1spawn.html#a0fdd763e8674cf8b32fa1872e6b33ac3">More...</a><br /></td></tr>
+<tr class="separator:a0fdd763e8674cf8b32fa1872e6b33ac3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae363104224ee53c1712a57bf5b47a3d" id="r_aae363104224ee53c1712a57bf5b47a3d"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#aae363104224ee53c1712a57bf5b47a3d">eve::spawn::Change</a> { <a class="el" href="namespaceeve_1_1spawn.html#aae363104224ee53c1712a57bf5b47a3da820dbd2b8f606aff866c0bbfb6b737c1">eve::spawn::Changed</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#aae363104224ee53c1712a57bf5b47a3da5ff3c6978f87d96febfdc8ed3899a97e">eve::spawn::Unchanged</a>
+ }</td></tr>
+<tr class="memdesc:aae363104224ee53c1712a57bf5b47a3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit change status; unchanged operations have no backend effects.  <a href="namespaceeve_1_1spawn.html#aae363104224ee53c1712a57bf5b47a3d">More...</a><br /></td></tr>
+<tr class="separator:aae363104224ee53c1712a57bf5b47a3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ad895c00bf4adfdee3533eca6bf3d712d" id="r_ad895c00bf4adfdee3533eca6bf3d712d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::shared_ptr&lt; <a class="el" href="structeve_1_1spawn_1_1SpawnProviders.html">SpawnProviders</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#ad895c00bf4adfdee3533eca6bf3d712d">eve::spawn::bindSpawnProviders</a> ()</td></tr>
+<tr class="memdesc:ad895c00bf4adfdee3533eca6bf3d712d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind the registered provider source once at map composition time.  <br /></td></tr>
+<tr class="separator:ad895c00bf4adfdee3533eca6bf3d712d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Spawn module-interface: simulation ownership, typed events and deferred control. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Capability input is ISpawnProviderSource; no ECS inheritance or upward domain includes. Event output uses SpawnEvent/Subscription. Persistence capture uses SnapshotEnvelope; domain restoration and script/tool adapters remain separate boundaries. </dd></dl>
+</div></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

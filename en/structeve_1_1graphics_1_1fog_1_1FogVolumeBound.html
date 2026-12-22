@@ -1,0 +1,361 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::fog::FogVolumeBound Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics_1_1fog.html">fog</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html">FogVolumeBound</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::fog::FogVolumeBound Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Analytic volume used to bound a camera ray before sampling.  
+ <a href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#details">More...</a></p>
+
+<p><code>#include &lt;FogRayMarch.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a65a750f921f4d7dc24d2961d566368c9" id="r_a65a750f921f4d7dc24d2961d566368c9"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a65a750f921f4d7dc24d2961d566368c9">Kind</a> : uint8_t { <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a65a750f921f4d7dc24d2961d566368c9a0db6bf01596c85705a208af5d8de2433">SkyShell</a>
+, <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a65a750f921f4d7dc24d2961d566368c9a60c31128d23ad7eb3208a4398c4d2ed1">HeightLayer</a>
+, <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a65a750f921f4d7dc24d2961d566368c9a7a0d970e032aaceb39c4da7736d2dcf8">Obb</a>
+ }</td></tr>
+<tr class="memdesc:a65a750f921f4d7dc24d2961d566368c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kind public API.  <a href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a65a750f921f4d7dc24d2961d566368c9">More...</a><br /></td></tr>
+<tr class="separator:a65a750f921f4d7dc24d2961d566368c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a0495e567d4573679647f5a986a1d168e" id="r_a0495e567d4573679647f5a986a1d168e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a65a750f921f4d7dc24d2961d566368c9">Kind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a0495e567d4573679647f5a986a1d168e">kind</a> = <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a65a750f921f4d7dc24d2961d566368c9a60c31128d23ad7eb3208a4398c4d2ed1">Kind::HeightLayer</a></td></tr>
+<tr class="separator:a0495e567d4573679647f5a986a1d168e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a438d827fc7c895ecb6929f7550a633ad" id="r_a438d827fc7c895ecb6929f7550a633ad"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a438d827fc7c895ecb6929f7550a633ad">skyRadius</a> = 200.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a438d827fc7c895ecb6929f7550a633ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa59a17eadbef1ba6d254535718530e4b" id="r_aa59a17eadbef1ba6d254535718530e4b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#aa59a17eadbef1ba6d254535718530e4b">heightMin</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:aa59a17eadbef1ba6d254535718530e4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aded39fc062ed21e099ebe81cfccf4602" id="r_aded39fc062ed21e099ebe81cfccf4602"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#aded39fc062ed21e099ebe81cfccf4602">heightMax</a> = 8.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:aded39fc062ed21e099ebe81cfccf4602"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa26c20da04f8eeba0ae85c543d17f820" id="r_aa26c20da04f8eeba0ae85c543d17f820"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#aa26c20da04f8eeba0ae85c543d17f820">obbCenter</a> {0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:aa26c20da04f8eeba0ae85c543d17f820"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab463db2c9e0c84586f2f5497b7d45f64" id="r_ab463db2c9e0c84586f2f5497b7d45f64"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#ab463db2c9e0c84586f2f5497b7d45f64">obbHalfExtents</a> {4.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:ab463db2c9e0c84586f2f5497b7d45f64"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad96b467cfb4d1a4e155ac6f4fa81e78b" id="r_ad96b467cfb4d1a4e155ac6f4fa81e78b"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#ad96b467cfb4d1a4e155ac6f4fa81e78b">obbAxisX</a> {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:ad96b467cfb4d1a4e155ac6f4fa81e78b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99157293b12322a8bf65a59bb5b4457f" id="r_a99157293b12322a8bf65a59bb5b4457f"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a99157293b12322a8bf65a59bb5b4457f">obbAxisY</a> {0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:a99157293b12322a8bf65a59bb5b4457f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af7febeccd5afbd6108397feb6fe39280" id="r_af7febeccd5afbd6108397feb6fe39280"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#af7febeccd5afbd6108397feb6fe39280">obbAxisZ</a> {0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:af7febeccd5afbd6108397feb6fe39280"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Analytic volume used to bound a camera ray before sampling. </p>
+</div><h2 class="groupheader">Member Enumeration Documentation</h2>
+<a id="a65a750f921f4d7dc24d2961d566368c9" name="a65a750f921f4d7dc24d2961d566368c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65a750f921f4d7dc24d2961d566368c9">&#9670;&#160;</a></span>Kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a65a750f921f4d7dc24d2961d566368c9">eve::graphics::fog::FogVolumeBound::Kind</a> : uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Kind public API. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a65a750f921f4d7dc24d2961d566368c9a0db6bf01596c85705a208af5d8de2433" name="a65a750f921f4d7dc24d2961d566368c9a0db6bf01596c85705a208af5d8de2433"></a>SkyShell&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a65a750f921f4d7dc24d2961d566368c9a60c31128d23ad7eb3208a4398c4d2ed1" name="a65a750f921f4d7dc24d2961d566368c9a60c31128d23ad7eb3208a4398c4d2ed1"></a>HeightLayer&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a65a750f921f4d7dc24d2961d566368c9a7a0d970e032aaceb39c4da7736d2dcf8" name="a65a750f921f4d7dc24d2961d566368c9a7a0d970e032aaceb39c4da7736d2dcf8"></a>Obb&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="aded39fc062ed21e099ebe81cfccf4602" name="aded39fc062ed21e099ebe81cfccf4602"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aded39fc062ed21e099ebe81cfccf4602">&#9670;&#160;</a></span>heightMax</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::fog::FogVolumeBound::heightMax = 8.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogRayMarch.html#a3b84db3507bcfbbfe3088551759d84c1">eve::graphics::fog::FogRayMarch::intersectBound()</a>.</p>
+
+</div>
+</div>
+<a id="aa59a17eadbef1ba6d254535718530e4b" name="aa59a17eadbef1ba6d254535718530e4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa59a17eadbef1ba6d254535718530e4b">&#9670;&#160;</a></span>heightMin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::fog::FogVolumeBound::heightMin = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogRayMarch.html#a3b84db3507bcfbbfe3088551759d84c1">eve::graphics::fog::FogRayMarch::intersectBound()</a>.</p>
+
+</div>
+</div>
+<a id="a0495e567d4573679647f5a986a1d168e" name="a0495e567d4573679647f5a986a1d168e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0495e567d4573679647f5a986a1d168e">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a65a750f921f4d7dc24d2961d566368c9">Kind</a> eve::graphics::fog::FogVolumeBound::kind = <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a65a750f921f4d7dc24d2961d566368c9a60c31128d23ad7eb3208a4398c4d2ed1">Kind::HeightLayer</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogRayMarch.html#a3b84db3507bcfbbfe3088551759d84c1">eve::graphics::fog::FogRayMarch::intersectBound()</a>.</p>
+
+</div>
+</div>
+<a id="ad96b467cfb4d1a4e155ac6f4fa81e78b" name="ad96b467cfb4d1a4e155ac6f4fa81e78b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad96b467cfb4d1a4e155ac6f4fa81e78b">&#9670;&#160;</a></span>obbAxisX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 eve::graphics::fog::FogVolumeBound::obbAxisX {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogRayMarch.html#a3b84db3507bcfbbfe3088551759d84c1">eve::graphics::fog::FogRayMarch::intersectBound()</a>.</p>
+
+</div>
+</div>
+<a id="a99157293b12322a8bf65a59bb5b4457f" name="a99157293b12322a8bf65a59bb5b4457f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99157293b12322a8bf65a59bb5b4457f">&#9670;&#160;</a></span>obbAxisY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 eve::graphics::fog::FogVolumeBound::obbAxisY {0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogRayMarch.html#a3b84db3507bcfbbfe3088551759d84c1">eve::graphics::fog::FogRayMarch::intersectBound()</a>.</p>
+
+</div>
+</div>
+<a id="af7febeccd5afbd6108397feb6fe39280" name="af7febeccd5afbd6108397feb6fe39280"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7febeccd5afbd6108397feb6fe39280">&#9670;&#160;</a></span>obbAxisZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 eve::graphics::fog::FogVolumeBound::obbAxisZ {0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogRayMarch.html#a3b84db3507bcfbbfe3088551759d84c1">eve::graphics::fog::FogRayMarch::intersectBound()</a>.</p>
+
+</div>
+</div>
+<a id="aa26c20da04f8eeba0ae85c543d17f820" name="aa26c20da04f8eeba0ae85c543d17f820"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa26c20da04f8eeba0ae85c543d17f820">&#9670;&#160;</a></span>obbCenter</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 eve::graphics::fog::FogVolumeBound::obbCenter {0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogRayMarch.html#a3b84db3507bcfbbfe3088551759d84c1">eve::graphics::fog::FogRayMarch::intersectBound()</a>.</p>
+
+</div>
+</div>
+<a id="ab463db2c9e0c84586f2f5497b7d45f64" name="ab463db2c9e0c84586f2f5497b7d45f64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab463db2c9e0c84586f2f5497b7d45f64">&#9670;&#160;</a></span>obbHalfExtents</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 eve::graphics::fog::FogVolumeBound::obbHalfExtents {4.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogRayMarch.html#a3b84db3507bcfbbfe3088551759d84c1">eve::graphics::fog::FogRayMarch::intersectBound()</a>.</p>
+
+</div>
+</div>
+<a id="a438d827fc7c895ecb6929f7550a633ad" name="a438d827fc7c895ecb6929f7550a633ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a438d827fc7c895ecb6929f7550a633ad">&#9670;&#160;</a></span>skyRadius</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::fog::FogVolumeBound::skyRadius = 200.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogRayMarch.html#a3b84db3507bcfbbfe3088551759d84c1">eve::graphics::fog::FogRayMarch::intersectBound()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/graphics/fog/<a class="el" href="FogRayMarch_8h.html">FogRayMarch.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

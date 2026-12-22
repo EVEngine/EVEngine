@@ -1,0 +1,369 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::PixelFxImpactSettings Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1PixelFxImpactSettings.html">PixelFxImpactSettings</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1stylize_1_1PixelFxImpactSettings-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::PixelFxImpactSettings Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Impact-family options owned by each configuration; caller-thread affine.  
+ <a href="structeve_1_1stylize_1_1PixelFxImpactSettings.html#details">More...</a></p>
+
+<p><code>#include &lt;PixelFx.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ac84b92a25672460faae1aa15c7d3fb20" id="r_ac84b92a25672460faae1aa15c7d3fb20"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxImpactSettings.html#ac84b92a25672460faae1aa15c7d3fb20">warm</a> = 0xff8ac9ffu</td></tr>
+<tr class="memdesc:ac84b92a25672460faae1aa15c7d3fb20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blunt-hit pool light, validated as opaque packed RGBA.  <br /></td></tr>
+<tr class="separator:ac84b92a25672460faae1aa15c7d3fb20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1580379524d5eb17b8f0ace2b8649b9" id="r_ab1580379524d5eb17b8f0ace2b8649b9"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxImpactSettings.html#ab1580379524d5eb17b8f0ace2b8649b9">dust</a> = 0xffa6a8b7u</td></tr>
+<tr class="memdesc:ab1580379524d5eb17b8f0ace2b8649b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blunt-hit dust material, validated as opaque packed RGBA.  <br /></td></tr>
+<tr class="separator:ab1580379524d5eb17b8f0ace2b8649b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1533ed14dfae509cf2a531fef2897d2" id="r_af1533ed14dfae509cf2a531fef2897d2"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxImpactSettings.html#af1533ed14dfae509cf2a531fef2897d2">clod</a> = 0xff5a5a6eu</td></tr>
+<tr class="memdesc:af1533ed14dfae509cf2a531fef2897d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Faceted clod body material, validated as opaque packed RGBA.  <br /></td></tr>
+<tr class="separator:af1533ed14dfae509cf2a531fef2897d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5060d77f65cc48d93a35d5dcf235f059" id="r_a5060d77f65cc48d93a35d5dcf235f059"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxImpactSettings.html#a5060d77f65cc48d93a35d5dcf235f059">stone</a> = 0xff79505bu</td></tr>
+<tr class="memdesc:a5060d77f65cc48d93a35d5dcf235f059"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bullet-impact wall stone material, validated as opaque packed RGBA.  <br /></td></tr>
+<tr class="separator:a5060d77f65cc48d93a35d5dcf235f059"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aadd1606744184ba527bb005b52398936" id="r_aadd1606744184ba527bb005b52398936"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxImpactSettings.html#aadd1606744184ba527bb005b52398936">aim</a> = .12</td></tr>
+<tr class="memdesc:aadd1606744184ba527bb005b52398936"><td class="mdescLeft">&#160;</td><td class="mdescRight">Directional impact aim in radians, validated in-2pi..2pi.  <br /></td></tr>
+<tr class="separator:aadd1606744184ba527bb005b52398936"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac7be3ccb3fe30f8f3ebc6d2cd0cece8f" id="r_ac7be3ccb3fe30f8f3ebc6d2cd0cece8f"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxImpactSettings.html#ac7be3ccb3fe30f8f3ebc6d2cd0cece8f">height</a> = 22</td></tr>
+<tr class="memdesc:ac7be3ccb3fe30f8f3ebc6d2cd0cece8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Impact height above the floor in logical pixels, validated in0..256.  <br /></td></tr>
+<tr class="separator:ac7be3ccb3fe30f8f3ebc6d2cd0cece8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16f808d95874836b3693d819958ebdfb" id="r_a16f808d95874836b3693d819958ebdfb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxImpactSettings.html#a16f808d95874836b3693d819958ebdfb">lines</a> = 7</td></tr>
+<tr class="memdesc:a16f808d95874836b3693d819958ebdfb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comic hit-line count, validated in0..128 at configuration preparation.  <br /></td></tr>
+<tr class="separator:a16f808d95874836b3693d819958ebdfb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d3cb20c7beecb7775bdf74e92ab42b3" id="r_a9d3cb20c7beecb7775bdf74e92ab42b3"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxImpactSettings.html#a9d3cb20c7beecb7775bdf74e92ab42b3">side</a> = 1</td></tr>
+<tr class="memdesc:a9d3cb20c7beecb7775bdf74e92ab42b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blow-side chest offset multiplier, validated in-8..8; one unit is12logical pixels.  <br /></td></tr>
+<tr class="separator:a9d3cb20c7beecb7775bdf74e92ab42b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8abcac0cbb3c7909df6352cb0f8ab9e5" id="r_a8abcac0cbb3c7909df6352cb0f8ab9e5"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxImpactSettings.html#a8abcac0cbb3c7909df6352cb0f8ab9e5">reach</a> = 104</td></tr>
+<tr class="memdesc:a8abcac0cbb3c7909df6352cb0f8ab9e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ground-slam shock-front reach in logical pixels, validated in0..512.  <br /></td></tr>
+<tr class="separator:a8abcac0cbb3c7909df6352cb0f8ab9e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae220fcd118f954a73503f67a7bdb278a" id="r_ae220fcd118f954a73503f67a7bdb278a"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxImpactSettings.html#ae220fcd118f954a73503f67a7bdb278a">sparks</a> = {0xffa6f3ffu, 0xff6be2ffu, 0xff2a8affu, 0xff1d56f2u}</td></tr>
+<tr class="memdesc:ae220fcd118f954a73503f67a7bdb278a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shield glancing-spark ramp, bounded to1..64stops and normalized to4during preparation.  <br /></td></tr>
+<tr class="separator:ae220fcd118f954a73503f67a7bdb278a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Impact-family options owned by each configuration; caller-thread affine. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="aadd1606744184ba527bb005b52398936" name="aadd1606744184ba527bb005b52398936"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aadd1606744184ba527bb005b52398936">&#9670;&#160;</a></span>aim</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::PixelFxImpactSettings::aim = .12</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Directional impact aim in radians, validated in-2pi..2pi. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ae18ad042371d4e1c5cccecc28b8f107d">eve::stylize::pixelfx::critHitDescriptor()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#afa358ed96328e059e47ceb57713b2311">eve::stylize::pixelfx::hitSparkDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="af1533ed14dfae509cf2a531fef2897d2" name="af1533ed14dfae509cf2a531fef2897d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1533ed14dfae509cf2a531fef2897d2">&#9670;&#160;</a></span>clod</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::stylize::PixelFxImpactSettings::clod = 0xff5a5a6eu</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Faceted clod body material, validated as opaque packed RGBA. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a82dfbd1526332f2052e6b5d8f0976d84">eve::stylize::pixelfx::bluntHitDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="ab1580379524d5eb17b8f0ace2b8649b9" name="ab1580379524d5eb17b8f0ace2b8649b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1580379524d5eb17b8f0ace2b8649b9">&#9670;&#160;</a></span>dust</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::stylize::PixelFxImpactSettings::dust = 0xffa6a8b7u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Blunt-hit dust material, validated as opaque packed RGBA. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a82dfbd1526332f2052e6b5d8f0976d84">eve::stylize::pixelfx::bluntHitDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="ac7be3ccb3fe30f8f3ebc6d2cd0cece8f" name="ac7be3ccb3fe30f8f3ebc6d2cd0cece8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7be3ccb3fe30f8f3ebc6d2cd0cece8f">&#9670;&#160;</a></span>height</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::PixelFxImpactSettings::height = 22</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Impact height above the floor in logical pixels, validated in0..256. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a82dfbd1526332f2052e6b5d8f0976d84">eve::stylize::pixelfx::bluntHitDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a0d52303019396c4afe42991f37220b97">eve::stylize::pixelfx::bulletImpactDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ae18ad042371d4e1c5cccecc28b8f107d">eve::stylize::pixelfx::critHitDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#afa358ed96328e059e47ceb57713b2311">eve::stylize::pixelfx::hitSparkDescriptor()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a7641d800362d8b4a15da4ed499d50017">eve::stylize::pixelfx::parryDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a16f808d95874836b3693d819958ebdfb" name="a16f808d95874836b3693d819958ebdfb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16f808d95874836b3693d819958ebdfb">&#9670;&#160;</a></span>lines</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::stylize::PixelFxImpactSettings::lines = 7</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comic hit-line count, validated in0..128 at configuration preparation. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a8d006c02520625316df061bb02764b1a">eve::stylize::pixelfx::hitFlashDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a8abcac0cbb3c7909df6352cb0f8ab9e5" name="a8abcac0cbb3c7909df6352cb0f8ab9e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8abcac0cbb3c7909df6352cb0f8ab9e5">&#9670;&#160;</a></span>reach</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::PixelFxImpactSettings::reach = 104</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ground-slam shock-front reach in logical pixels, validated in0..512. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aac3ace834497a870e20f2f17e60527f4">eve::stylize::pixelfx::groundSlamDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a9d3cb20c7beecb7775bdf74e92ab42b3" name="a9d3cb20c7beecb7775bdf74e92ab42b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d3cb20c7beecb7775bdf74e92ab42b3">&#9670;&#160;</a></span>side</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::PixelFxImpactSettings::side = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Blow-side chest offset multiplier, validated in-8..8; one unit is12logical pixels. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a8d006c02520625316df061bb02764b1a">eve::stylize::pixelfx::hitFlashDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="ae220fcd118f954a73503f67a7bdb278a" name="ae220fcd118f954a73503f67a7bdb278a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae220fcd118f954a73503f67a7bdb278a">&#9670;&#160;</a></span>sparks</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint32_t&gt; eve::stylize::PixelFxImpactSettings::sparks = {0xffa6f3ffu, 0xff6be2ffu, 0xff2a8affu, 0xff1d56f2u}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Shield glancing-spark ramp, bounded to1..64stops and normalized to4during preparation. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a93cd24e0eee370a09bf26e6a1e3537fb">eve::stylize::pixelfx::shieldBlockDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a5060d77f65cc48d93a35d5dcf235f059" name="a5060d77f65cc48d93a35d5dcf235f059"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5060d77f65cc48d93a35d5dcf235f059">&#9670;&#160;</a></span>stone</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::stylize::PixelFxImpactSettings::stone = 0xff79505bu</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bullet-impact wall stone material, validated as opaque packed RGBA. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a0d52303019396c4afe42991f37220b97">eve::stylize::pixelfx::bulletImpactDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aac3ace834497a870e20f2f17e60527f4">eve::stylize::pixelfx::groundSlamDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#af4ce50d2cab2c66cf99b7c791663cedc">eve::stylize::pixelfx::heavyLandingDescriptor()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a5976aad9877b4cb338f0163e4086c4e7">eve::stylize::pixelfx::ricochetDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="ac84b92a25672460faae1aa15c7d3fb20" name="ac84b92a25672460faae1aa15c7d3fb20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac84b92a25672460faae1aa15c7d3fb20">&#9670;&#160;</a></span>warm</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::stylize::PixelFxImpactSettings::warm = 0xff8ac9ffu</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Blunt-hit pool light, validated as opaque packed RGBA. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a82dfbd1526332f2052e6b5d8f0976d84">eve::stylize::pixelfx::bluntHitDescriptor()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/stylize/<a class="el" href="PixelFx_8h.html">PixelFx.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

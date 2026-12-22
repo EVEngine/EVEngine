@@ -1,0 +1,427 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::TemporalObjectHistory Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html">TemporalObjectHistory</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1graphics_1_1TemporalObjectHistory-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::TemporalObjectHistory Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Entity-owned, derived/local/transient transform history. @ownership Contains values only. Entity destruction, world restore and component replacement discard history. Copying starts empty; moving preserves relocation. @thread Render thread only; no callbacks. No structural ECS mutations.  
+ <a href="classeve_1_1graphics_1_1TemporalObjectHistory.html#details">More...</a></p>
+
+<p><code>#include &lt;TemporalHistory.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a4e6a7b4437fa223c57a4baa73d866185" id="r_a4e6a7b4437fa223c57a4baa73d866185"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html#a4e6a7b4437fa223c57a4baa73d866185">TemporalObjectHistory</a> ()=default</td></tr>
+<tr class="separator:a4e6a7b4437fa223c57a4baa73d866185"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee76805608a9f3544458707fa0cb3234" id="r_aee76805608a9f3544458707fa0cb3234"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html#aee76805608a9f3544458707fa0cb3234">TemporalObjectHistory</a> (const <a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html">TemporalObjectHistory</a> &amp;)</td></tr>
+<tr class="separator:aee76805608a9f3544458707fa0cb3234"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a01653654fe73208522ffbc8b096ff0a4" id="r_a01653654fe73208522ffbc8b096ff0a4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html">TemporalObjectHistory</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html#a01653654fe73208522ffbc8b096ff0a4">operator=</a> (const <a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html">TemporalObjectHistory</a> &amp;)</td></tr>
+<tr class="separator:a01653654fe73208522ffbc8b096ff0a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a975ebfadcba5f37c3b16dcd2d5d6ad12" id="r_a975ebfadcba5f37c3b16dcd2d5d6ad12"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html#a975ebfadcba5f37c3b16dcd2d5d6ad12">TemporalObjectHistory</a> (<a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html">TemporalObjectHistory</a> &amp;&amp;)=default</td></tr>
+<tr class="separator:a975ebfadcba5f37c3b16dcd2d5d6ad12"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a259af1ca46dce60e2b776b5fb629ea0a" id="r_a259af1ca46dce60e2b776b5fb629ea0a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html">TemporalObjectHistory</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html#a259af1ca46dce60e2b776b5fb629ea0a">operator=</a> (<a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html">TemporalObjectHistory</a> &amp;&amp;)=default</td></tr>
+<tr class="separator:a259af1ca46dce60e2b776b5fb629ea0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adde3e10a7cfef33fa1cad9d96e5cffba" id="r_adde3e10a7cfef33fa1cad9d96e5cffba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1graphics_1_1TemporalTransforms.html">TemporalTransforms</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html#adde3e10a7cfef33fa1cad9d96e5cffba">sample</a> (<a class="el" href="structeve_1_1graphics_1_1TemporalFrameStamp.html">TemporalFrameStamp</a> <a class="el" href="SpawnEditorWorkspace_8cpp.html#ad8c923afdedc7160d7cee2e212b9339d">stamp</a>, const glm::mat4 &amp;<a class="el" href="RenderSystem3D_8cpp.html#ade56622421c713a8290c025626759118">model</a>)</td></tr>
+<tr class="memdesc:adde3e10a7cfef33fa1cad9d96e5cffba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capture once per frame; repeated part draws reuse the same prior transform.  <br /></td></tr>
+<tr class="separator:adde3e10a7cfef33fa1cad9d96e5cffba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad563c0f3c27242aaf3266a28eb342059" id="r_ad563c0f3c27242aaf3266a28eb342059"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1graphics_1_1TemporalSurfaceMotion.html">TemporalSurfaceMotion</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html#ad563c0f3c27242aaf3266a28eb342059">sampleSurface</a> (<a class="el" href="structeve_1_1graphics_1_1TemporalFrameStamp.html">TemporalFrameStamp</a> <a class="el" href="SpawnEditorWorkspace_8cpp.html#ad8c923afdedc7160d7cee2e212b9339d">stamp</a>, const glm::mat4 &amp;<a class="el" href="RenderSystem3D_8cpp.html#ade56622421c713a8290c025626759118">model</a>, const glm::mat4 &amp;previousViewProj, uint64_t geometryGeneration, std::span&lt; const float &gt; <a class="el" href="FloorTextures_8cpp.html#ac92a942e4a459af30d01ef0fc9c7f2ec">palette</a>)</td></tr>
+<tr class="memdesc:ad563c0f3c27242aaf3266a28eb342059"><td class="mdescLeft">&#160;</td><td class="mdescRight">Snapshot this surface's palette and prepare matrix reprojection.  <br /></td></tr>
+<tr class="separator:ad563c0f3c27242aaf3266a28eb342059"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Entity-owned, derived/local/transient transform history. @ownership Contains values only. Entity destruction, world restore and component replacement discard history. Copying starts empty; moving preserves relocation. @thread Render thread only; no callbacks. No structural ECS mutations. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a4e6a7b4437fa223c57a4baa73d866185" name="a4e6a7b4437fa223c57a4baa73d866185"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e6a7b4437fa223c57a4baa73d866185">&#9670;&#160;</a></span>TemporalObjectHistory() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::TemporalObjectHistory::TemporalObjectHistory </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aee76805608a9f3544458707fa0cb3234" name="aee76805608a9f3544458707fa0cb3234"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee76805608a9f3544458707fa0cb3234">&#9670;&#160;</a></span>TemporalObjectHistory() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::TemporalObjectHistory::TemporalObjectHistory </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html">TemporalObjectHistory</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a975ebfadcba5f37c3b16dcd2d5d6ad12" name="a975ebfadcba5f37c3b16dcd2d5d6ad12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a975ebfadcba5f37c3b16dcd2d5d6ad12">&#9670;&#160;</a></span>TemporalObjectHistory() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::TemporalObjectHistory::TemporalObjectHistory </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html">TemporalObjectHistory</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a01653654fe73208522ffbc8b096ff0a4" name="a01653654fe73208522ffbc8b096ff0a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01653654fe73208522ffbc8b096ff0a4">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html">TemporalObjectHistory</a> &amp; eve::graphics::TemporalObjectHistory::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html">TemporalObjectHistory</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a259af1ca46dce60e2b776b5fb629ea0a" name="a259af1ca46dce60e2b776b5fb629ea0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a259af1ca46dce60e2b776b5fb629ea0a">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html">TemporalObjectHistory</a> &amp; eve::graphics::TemporalObjectHistory::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html">TemporalObjectHistory</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adde3e10a7cfef33fa1cad9d96e5cffba" name="adde3e10a7cfef33fa1cad9d96e5cffba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adde3e10a7cfef33fa1cad9d96e5cffba">&#9670;&#160;</a></span>sample()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1graphics_1_1TemporalTransforms.html">TemporalTransforms</a> eve::graphics::TemporalObjectHistory::sample </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1graphics_1_1TemporalFrameStamp.html">TemporalFrameStamp</a>&#160;</td>
+          <td class="paramname"><em>stamp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::mat4 &amp;&#160;</td>
+          <td class="paramname"><em>model</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Capture once per frame; repeated part draws reuse the same prior transform. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stamp</td><td>View owner, invalidation epoch and monotonic frame supplied by the resolver. </td></tr>
+    <tr><td class="paramname">model</td><td>Current model transform, copied during this call. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Owning snapshots; valid only after consecutive frames in the same epoch. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1graphics_1_1TemporalTransforms.html#a16a9a98c49d1b0cd7a542388070dea67">eve::graphics::TemporalTransforms::current</a>, <a class="el" href="structeve_1_1graphics_1_1TemporalFrameStamp.html#a9d2448775da8014099db40518aec8365">eve::graphics::TemporalFrameStamp::epoch</a>, <a class="el" href="structeve_1_1graphics_1_1TemporalFrameStamp.html#a1044d752afa70092a6678694a948c23d">eve::graphics::TemporalFrameStamp::frame</a>, <a class="el" href="RenderSystem3D_8cpp.html#ade56622421c713a8290c025626759118">model</a>, <a class="el" href="structeve_1_1graphics_1_1TemporalFrameStamp.html#a2c28736c7f83ff0797b7ab210042a566">eve::graphics::TemporalFrameStamp::owner</a>, <a class="el" href="structeve_1_1graphics_1_1TemporalTransforms.html#abe2db3c14460239d3d0cc72d38a2a03b">eve::graphics::TemporalTransforms::previous</a>, <a class="el" href="SpawnEditorWorkspace_8cpp.html#ad8c923afdedc7160d7cee2e212b9339d">stamp</a>, and <a class="el" href="structeve_1_1graphics_1_1TemporalTransforms.html#ae84017a3231da38832da2b10d78520c7">eve::graphics::TemporalTransforms::valid</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html#ad563c0f3c27242aaf3266a28eb342059">sampleSurface()</a>.</p>
+
+</div>
+</div>
+<a id="ad563c0f3c27242aaf3266a28eb342059" name="ad563c0f3c27242aaf3266a28eb342059"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad563c0f3c27242aaf3266a28eb342059">&#9670;&#160;</a></span>sampleSurface()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1graphics_1_1TemporalSurfaceMotion.html">TemporalSurfaceMotion</a> eve::graphics::TemporalObjectHistory::sampleSurface </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1graphics_1_1TemporalFrameStamp.html">TemporalFrameStamp</a>&#160;</td>
+          <td class="paramname"><em>stamp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::mat4 &amp;&#160;</td>
+          <td class="paramname"><em>model</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::mat4 &amp;&#160;</td>
+          <td class="paramname"><em>previousViewProj</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>geometryGeneration</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const float &gt;&#160;</td>
+          <td class="paramname"><em>palette</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Snapshot this surface's palette and prepare matrix reprojection. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stamp</td><td>Resolver continuity stamp. </td></tr>
+    <tr><td class="paramname">model</td><td>Current model transform. </td></tr>
+    <tr><td class="paramname">previousViewProj</td><td>Previous view's projection, including its jitter. </td></tr>
+    <tr><td class="paramname">geometryGeneration</td><td>Globally unique <a class="el" href="classeve_1_1graphics_1_1Mesh.html" title="GPU mesh handle (+ optional CPU morph targets).">Mesh</a> upload generation; zero rejects history. </td></tr>
+    <tr><td class="paramname">palette</td><td>Current packed bone matrices, borrowed for this call. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Matrix values and a palette borrow valid until this object's next surface update. @cost Copies bone matrices per visible surface/frame; retains capacity between frames. </dd></dl>
+
+<p class="reference">References <a class="el" href="RenderSystem3D_8cpp.html#ade56622421c713a8290c025626759118">model</a>, <a class="el" href="FloorTextures_8cpp.html#ac92a942e4a459af30d01ef0fc9c7f2ec">palette</a>, <a class="el" href="classeve_1_1graphics_1_1TemporalObjectHistory.html#adde3e10a7cfef33fa1cad9d96e5cffba">sample()</a>, and <a class="el" href="SpawnEditorWorkspace_8cpp.html#ad8c923afdedc7160d7cee2e212b9339d">stamp</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1AntiAliasing.html#a106366318381faf53a88505e294dbe37">eve::graphics::AntiAliasing::prepareTemporalSurfaceMotion()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/modules/graphics/<a class="el" href="TemporalHistory_8h.html">TemporalHistory.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

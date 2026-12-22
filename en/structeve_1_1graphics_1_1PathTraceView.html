@@ -1,0 +1,325 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::PathTraceView Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics_1_1PathTraceView.html">PathTraceView</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1graphics_1_1PathTraceView-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::PathTraceView Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Deterministic path sample batch. Zero history starts a new accumulation.  
+ <a href="structeve_1_1graphics_1_1PathTraceView.html#details">More...</a></p>
+
+<p><code>#include &lt;PathTracing.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a0d03b3aded723c6843176d9ba2c9f1bc" id="r_a0d03b3aded723c6843176d9ba2c9f1bc"><td class="memItemLeft" align="right" valign="top">glm::mat4&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathTraceView.html#a0d03b3aded723c6843176d9ba2c9f1bc">invViewProj</a> {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:a0d03b3aded723c6843176d9ba2c9f1bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bb7259d8d9387d82e12fe5fb2f1a87a" id="r_a1bb7259d8d9387d82e12fe5fb2f1a87a"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathTraceView.html#a1bb7259d8d9387d82e12fe5fb2f1a87a">eye</a> {0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:a1bb7259d8d9387d82e12fe5fb2f1a87a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40e6d774111d63d6245f028bbdea640a" id="r_a40e6d774111d63d6245f028bbdea640a"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathTraceView.html#a40e6d774111d63d6245f028bbdea640a">environment</a> {0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:a40e6d774111d63d6245f028bbdea640a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a31aeb4876daef6b1a09f4fa6c9a9a0" id="r_a7a31aeb4876daef6b1a09f4fa6c9a9a0"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathTraceView.html#a7a31aeb4876daef6b1a09f4fa6c9a9a0">firstSample</a> = 0</td></tr>
+<tr class="separator:a7a31aeb4876daef6b1a09f4fa6c9a9a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0d0867610d5e14e7f2117d0af33eea11" id="r_a0d0867610d5e14e7f2117d0af33eea11"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathTraceView.html#a0d0867610d5e14e7f2117d0af33eea11">samples</a> = 1</td></tr>
+<tr class="separator:a0d0867610d5e14e7f2117d0af33eea11"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64e903e60b9c55dd6aa72a0c08c0b22b" id="r_a64e903e60b9c55dd6aa72a0c08c0b22b"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathTraceView.html#a64e903e60b9c55dd6aa72a0c08c0b22b">maxBounces</a> = 4</td></tr>
+<tr class="separator:a64e903e60b9c55dd6aa72a0c08c0b22b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab79f075fd803143c2bf17f24e396b8d7" id="r_ab79f075fd803143c2bf17f24e396b8d7"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathTraceView.html#ab79f075fd803143c2bf17f24e396b8d7">seed</a> = 0</td></tr>
+<tr class="separator:ab79f075fd803143c2bf17f24e396b8d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0e49723f6b20f5e69ecea63e8883f22" id="r_ac0e49723f6b20f5e69ecea63e8883f22"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathTraceView.html#ac0e49723f6b20f5e69ecea63e8883f22">historySamples</a> = 0</td></tr>
+<tr class="separator:ac0e49723f6b20f5e69ecea63e8883f22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c1ad6f2e51da034ca58cec6829410dd" id="r_a8c1ad6f2e51da034ca58cec6829410dd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1graphics.html#a234e24440027f92320eccea8fe4b42be">PathDenoise</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathTraceView.html#a8c1ad6f2e51da034ca58cec6829410dd">denoise</a> = <a class="el" href="namespaceeve_1_1graphics.html#a234e24440027f92320eccea8fe4b42bea6adf97f83acf6453d4a6a4b1070f3754">PathDenoise::None</a></td></tr>
+<tr class="separator:a8c1ad6f2e51da034ca58cec6829410dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d102dfcf6bb91274055ed229c5e8bdd" id="r_a9d102dfcf6bb91274055ed229c5e8bdd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathTraceView.html#a9d102dfcf6bb91274055ed229c5e8bdd">resetTemporalHistory</a> = false</td></tr>
+<tr class="memdesc:a9d102dfcf6bb91274055ed229c5e8bdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Discard temporal reconstruction history for this batch (for example an explicit camera cut). Temporal mode requires historySamples=0 and consecutive absolute sample indices. It automatically resets on scene/size/environment/seed/bounce changes; moving-instance scenes currently reset globally. It reprojects static-world history across camera motion and applies spatial filtering afterwards.  <br /></td></tr>
+<tr class="separator:a9d102dfcf6bb91274055ed229c5e8bdd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Deterministic path sample batch. Zero history starts a new accumulation. </p>
+<p>Caller supplies absolute sample index and exact prior sample count. Reset history after camera, environment, seed, or scene changes. Matrices use RH/ZO projection. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a8c1ad6f2e51da034ca58cec6829410dd" name="a8c1ad6f2e51da034ca58cec6829410dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c1ad6f2e51da034ca58cec6829410dd">&#9670;&#160;</a></span>denoise</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1graphics.html#a234e24440027f92320eccea8fe4b42be">PathDenoise</a> eve::graphics::PathTraceView::denoise = <a class="el" href="namespaceeve_1_1graphics.html#a234e24440027f92320eccea8fe4b42bea6adf97f83acf6453d4a6a4b1070f3754">PathDenoise::None</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a40e6d774111d63d6245f028bbdea640a" name="a40e6d774111d63d6245f028bbdea640a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40e6d774111d63d6245f028bbdea640a">&#9670;&#160;</a></span>environment</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 eve::graphics::PathTraceView::environment {0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1bb7259d8d9387d82e12fe5fb2f1a87a" name="a1bb7259d8d9387d82e12fe5fb2f1a87a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bb7259d8d9387d82e12fe5fb2f1a87a">&#9670;&#160;</a></span>eye</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 eve::graphics::PathTraceView::eye {0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aa013d51c66825c9ded728bdb912a1fab">eve::graphics::RenderSystem3D::render()</a>.</p>
+
+</div>
+</div>
+<a id="a7a31aeb4876daef6b1a09f4fa6c9a9a0" name="a7a31aeb4876daef6b1a09f4fa6c9a9a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a31aeb4876daef6b1a09f4fa6c9a9a0">&#9670;&#160;</a></span>firstSample</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::graphics::PathTraceView::firstSample = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac0e49723f6b20f5e69ecea63e8883f22" name="ac0e49723f6b20f5e69ecea63e8883f22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0e49723f6b20f5e69ecea63e8883f22">&#9670;&#160;</a></span>historySamples</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::graphics::PathTraceView::historySamples = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0d03b3aded723c6843176d9ba2c9f1bc" name="a0d03b3aded723c6843176d9ba2c9f1bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d03b3aded723c6843176d9ba2c9f1bc">&#9670;&#160;</a></span>invViewProj</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::mat4 eve::graphics::PathTraceView::invViewProj {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a64e903e60b9c55dd6aa72a0c08c0b22b" name="a64e903e60b9c55dd6aa72a0c08c0b22b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64e903e60b9c55dd6aa72a0c08c0b22b">&#9670;&#160;</a></span>maxBounces</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::graphics::PathTraceView::maxBounces = 4</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9d102dfcf6bb91274055ed229c5e8bdd" name="a9d102dfcf6bb91274055ed229c5e8bdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d102dfcf6bb91274055ed229c5e8bdd">&#9670;&#160;</a></span>resetTemporalHistory</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::PathTraceView::resetTemporalHistory = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Discard temporal reconstruction history for this batch (for example an explicit camera cut). Temporal mode requires historySamples=0 and consecutive absolute sample indices. It automatically resets on scene/size/environment/seed/bounce changes; moving-instance scenes currently reset globally. It reprojects static-world history across camera motion and applies spatial filtering afterwards. </p>
+
+</div>
+</div>
+<a id="a0d0867610d5e14e7f2117d0af33eea11" name="a0d0867610d5e14e7f2117d0af33eea11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d0867610d5e14e7f2117d0af33eea11">&#9670;&#160;</a></span>samples</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::graphics::PathTraceView::samples = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab79f075fd803143c2bf17f24e396b8d7" name="ab79f075fd803143c2bf17f24e396b8d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab79f075fd803143c2bf17f24e396b8d7">&#9670;&#160;</a></span>seed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::graphics::PathTraceView::seed = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/graphics/<a class="el" href="PathTracing_8h.html">PathTracing.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::fluids::VolumeFluidEmitterCheckpoint Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1fluids.html">fluids</a></li><li class="navelem"><a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmitterCheckpoint.html">VolumeFluidEmitterCheckpoint</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1fluids_1_1VolumeFluidEmitterCheckpoint-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::fluids::VolumeFluidEmitterCheckpoint Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Version-1 owning atomic checkpoint for a solver, emission description and controller.  
+ <a href="structeve_1_1fluids_1_1VolumeFluidEmitterCheckpoint.html#details">More...</a></p>
+
+<p><code>#include &lt;VolumeFluidEmitter.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a91cfea42b90ec373c95ca4d0b28a9a39" id="r_a91cfea42b90ec373c95ca4d0b28a9a39"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmitterCheckpoint.html#a91cfea42b90ec373c95ca4d0b28a9a39">schema</a> = &quot;eve.volume-fluid-<a class="el" href="StylizeAttackVfx_8cpp.html#a597de2084235ba1d769706f8969902be">emitter</a>-<a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">checkpoint&quot;</a></td></tr>
+<tr class="separator:a91cfea42b90ec373c95ca4d0b28a9a39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99034012c65dccdb740e703a6d97db31" id="r_a99034012c65dccdb740e703a6d97db31"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">unsigned</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmitterCheckpoint.html#a99034012c65dccdb740e703a6d97db31">version</a> = 1</td></tr>
+<tr class="separator:a99034012c65dccdb740e703a6d97db31"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e86ea2fb0e70bd7c2744646399a92df" id="r_a5e86ea2fb0e70bd7c2744646399a92df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1fluids_1_1VolumeFluidSnapshot.html">VolumeFluidSnapshot</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmitterCheckpoint.html#a5e86ea2fb0e70bd7c2744646399a92df">solver</a></td></tr>
+<tr class="separator:a5e86ea2fb0e70bd7c2744646399a92df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4656669d872ad7445a751b5ca46b6845" id="r_a4656669d872ad7445a751b5ca46b6845"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmission.html">VolumeFluidEmission</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmitterCheckpoint.html#a4656669d872ad7445a751b5ca46b6845">emission</a></td></tr>
+<tr class="separator:a4656669d872ad7445a751b5ca46b6845"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6af95ab6404f4fcf17c9748e98e129a0" id="r_a6af95ab6404f4fcf17c9748e98e129a0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmitterSnapshot.html">VolumeFluidEmitterSnapshot</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmitterCheckpoint.html#a6af95ab6404f4fcf17c9748e98e129a0">controller</a></td></tr>
+<tr class="separator:a6af95ab6404f4fcf17c9748e98e129a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Version-1 owning atomic checkpoint for a solver, emission description and controller. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a6af95ab6404f4fcf17c9748e98e129a0" name="a6af95ab6404f4fcf17c9748e98e129a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6af95ab6404f4fcf17c9748e98e129a0">&#9670;&#160;</a></span>controller</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmitterSnapshot.html">VolumeFluidEmitterSnapshot</a> eve::fluids::VolumeFluidEmitterCheckpoint::controller</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1fluids.html#adbaf36c0fa3f52f57c5b395e96ca9e98">eve::fluids::encodeVolumeFluidEmitterCheckpoint()</a>.</p>
+
+</div>
+</div>
+<a id="a4656669d872ad7445a751b5ca46b6845" name="a4656669d872ad7445a751b5ca46b6845"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4656669d872ad7445a751b5ca46b6845">&#9670;&#160;</a></span>emission</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmission.html">VolumeFluidEmission</a> eve::fluids::VolumeFluidEmitterCheckpoint::emission</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1fluids.html#adbaf36c0fa3f52f57c5b395e96ca9e98">eve::fluids::encodeVolumeFluidEmitterCheckpoint()</a>.</p>
+
+</div>
+</div>
+<a id="a91cfea42b90ec373c95ca4d0b28a9a39" name="a91cfea42b90ec373c95ca4d0b28a9a39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91cfea42b90ec373c95ca4d0b28a9a39">&#9670;&#160;</a></span>schema</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::fluids::VolumeFluidEmitterCheckpoint::schema = &quot;eve.volume-fluid-<a class="el" href="StylizeAttackVfx_8cpp.html#a597de2084235ba1d769706f8969902be">emitter</a>-<a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">checkpoint&quot;</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1fluids.html#adbaf36c0fa3f52f57c5b395e96ca9e98">eve::fluids::encodeVolumeFluidEmitterCheckpoint()</a>.</p>
+
+</div>
+</div>
+<a id="a5e86ea2fb0e70bd7c2744646399a92df" name="a5e86ea2fb0e70bd7c2744646399a92df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e86ea2fb0e70bd7c2744646399a92df">&#9670;&#160;</a></span>solver</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1fluids_1_1VolumeFluidSnapshot.html">VolumeFluidSnapshot</a> eve::fluids::VolumeFluidEmitterCheckpoint::solver</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1fluids.html#adbaf36c0fa3f52f57c5b395e96ca9e98">eve::fluids::encodeVolumeFluidEmitterCheckpoint()</a>.</p>
+
+</div>
+</div>
+<a id="a99034012c65dccdb740e703a6d97db31" name="a99034012c65dccdb740e703a6d97db31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99034012c65dccdb740e703a6d97db31">&#9670;&#160;</a></span>version</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">unsigned</a> eve::fluids::VolumeFluidEmitterCheckpoint::version = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1fluids.html#adbaf36c0fa3f52f57c5b395e96ca9e98">eve::fluids::encodeVolumeFluidEmitterCheckpoint()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/fluids/<a class="el" href="VolumeFluidEmitter_8h.html">VolumeFluidEmitter.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,1469 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::physics::snapshot_detail Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics.html">physics</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html">snapshot_detail</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#func-members">Functions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle"><div class="title">eve::physics::snapshot_detail Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1Body2DState.html">Body2DState</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1Body3DState.html">Body3DState</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1ObservationState.html">ObservationState</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:aa92b99071adf8dbfbd3bd1d1a8020273" id="r_aa92b99071adf8dbfbd3bd1d1a8020273"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aa92b99071adf8dbfbd3bd1d1a8020273">captureJoint3DParameters</a> (b3JointId <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:aa92b99071adf8dbfbd3bd1d1a8020273"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capture solver-owned parameters on the physics owner thread into an owning value.  <br /></td></tr>
+<tr class="separator:aa92b99071adf8dbfbd3bd1d1a8020273"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d1e6db4aaf1252a56ff21d891883ff2" id="r_a6d1e6db4aaf1252a56ff21d891883ff2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a6d1e6db4aaf1252a56ff21d891883ff2">restoreJoint3DParameters</a> (b3JointId <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a6d1e6db4aaf1252a56ff21d891883ff2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate the complete parameter object before updating a live candidate joint; no retained references.  <br /></td></tr>
+<tr class="separator:a6d1e6db4aaf1252a56ff21d891883ff2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0f879ca3fe1b738366e8cf01a2afb18" id="r_ae0f879ca3fe1b738366e8cf01a2afb18"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ae0f879ca3fe1b738366e8cf01a2afb18">fixtureMaterialValue</a> (const b2Fixture &amp;fixture)</td></tr>
+<tr class="memdesc:ae0f879ca3fe1b738366e8cf01a2afb18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning material/filter projection from a synchronous backend observation.  <br /></td></tr>
+<tr class="separator:ae0f879ca3fe1b738366e8cf01a2afb18"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a28890957adfeff5f8f8d1ac7eb3800bf" id="r_a28890957adfeff5f8f8d1ac7eb3800bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a28890957adfeff5f8f8d1ac7eb3800bf">restoreFixtureMaterial</a> (<a class="el" href="classeve_1_1physics_1_1Fixture.html">Fixture</a> &amp;fixture, const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a28890957adfeff5f8f8d1ac7eb3800bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate material fields before applying them to a detached fixture.  <br /></td></tr>
+<tr class="separator:a28890957adfeff5f8f8d1ac7eb3800bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb6d1817ff434f741425b81595c045cc" id="r_abb6d1817ff434f741425b81595c045cc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#abb6d1817ff434f741425b81595c045cc">migratePlanarV2</a> (<a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>)</td></tr>
+<tr class="memdesc:abb6d1817ff434f741425b81595c045cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Migrate previous schema with explicit defaults for previously omitted state.  <br /></td></tr>
+<tr class="separator:abb6d1817ff434f741425b81595c045cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7099e1f2da630c8beb22a044ce1fa68" id="r_aa7099e1f2da630c8beb22a044ce1fa68"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1LogicalId.html">eve::LogicalId</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aa7099e1f2da630c8beb22a044ce1fa68">snapshotSchema</a> (std::string_view <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>)</td></tr>
+<tr class="separator:aa7099e1f2da630c8beb22a044ce1fa68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad0db7f9b208cf584c393cbca381c5013" id="r_ad0db7f9b208cf584c393cbca381c5013"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ad0db7f9b208cf584c393cbca381c5013">checkEnvelope</a> (const <a class="el" href="structeve_1_1SnapshotEnvelope.html">eve::SnapshotEnvelope</a> &amp;snapshot, std::string_view <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, std::string_view schema)</td></tr>
+<tr class="separator:ad0db7f9b208cf584c393cbca381c5013"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1832ae96613378d339b16d33276bdd2" id="r_af1832ae96613378d339b16d33276bdd2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1ObservationState.html">ObservationState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#af1832ae96613378d339b16d33276bdd2">parseObservation</a> (const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> &amp;<a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, const <a class="el" href="structeve_1_1SnapshotEnvelope.html">eve::SnapshotEnvelope</a> &amp;snapshot)</td></tr>
+<tr class="separator:af1832ae96613378d339b16d33276bdd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb4a2e8b17ba04eb3b0a616a8b92958f" id="r_aeb4a2e8b17ba04eb3b0a616a8b92958f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aeb4a2e8b17ba04eb3b0a616a8b92958f">validBodyType</a> (const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>)</td></tr>
+<tr class="separator:aeb4a2e8b17ba04eb3b0a616a8b92958f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa4287b40495fffbeb3aa895c086aaebc" id="r_aa4287b40495fffbeb3aa895c086aaebc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1Body2DState.html">Body2DState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aa4287b40495fffbeb3aa895c086aaebc">parseBody2D</a> (const <a class="el" href="classeve_1_1Value.html">eve::Value</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="separator:aa4287b40495fffbeb3aa895c086aaebc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add90aa838b4d3369bb507ab7dc0b06fa" id="r_add90aa838b4d3369bb507ab7dc0b06fa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1Body3DState.html">Body3DState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#add90aa838b4d3369bb507ab7dc0b06fa">parseBody3D</a> (const <a class="el" href="classeve_1_1Value.html">eve::Value</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="separator:add90aa838b4d3369bb507ab7dc0b06fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb2fd0b78f2b76b8aa15b9c01123c21a" id="r_aeb2fd0b78f2b76b8aa15b9c01123c21a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">eve::Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aeb2fd0b78f2b76b8aa15b9c01123c21a">bodyValue</a> (const <a class="el" href="classeve_1_1physics_1_1Body.html">Body</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>)</td></tr>
+<tr class="separator:aeb2fd0b78f2b76b8aa15b9c01123c21a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb3f0bc54d098f190c486b5ffa5e44b7" id="r_abb3f0bc54d098f190c486b5ffa5e44b7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">eve::Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#abb3f0bc54d098f190c486b5ffa5e44b7">bodyValue</a> (const <a class="el" href="classeve_1_1physics_1_1Body3D.html">Body3D</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>)</td></tr>
+<tr class="separator:abb3f0bc54d098f190c486b5ffa5e44b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a669fc260e65d7da36c34ca54d63277b8" id="r_a669fc260e65d7da36c34ca54d63277b8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">eve::Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a669fc260e65d7da36c34ca54d63277b8">fixtureTopologyValue</a> (const <a class="el" href="classeve_1_1physics_1_1Body.html">Body</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>)</td></tr>
+<tr class="separator:a669fc260e65d7da36c34ca54d63277b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a1a39830572c3e70c770ba613397b61" id="r_a3a1a39830572c3e70c770ba613397b61"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">eve::Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a3a1a39830572c3e70c770ba613397b61">shapesTopologyValue</a> (const std::vector&lt; <a class="el" href="classeve_1_1physics_1_1Shape3D.html">Shape3D</a> * &gt; &amp;shapes)</td></tr>
+<tr class="separator:a3a1a39830572c3e70c770ba613397b61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5036cce6ef2b221c50be0d802a984a50" id="r_a5036cce6ef2b221c50be0d802a984a50"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">eve::Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a5036cce6ef2b221c50be0d802a984a50">jointsTopologyValue</a> (const std::vector&lt; <a class="el" href="classeve_1_1physics_1_1Joint3D.html">Joint3D</a> * &gt; &amp;joints)</td></tr>
+<tr class="separator:a5036cce6ef2b221c50be0d802a984a50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a520e8a946ddbebba416a0422358219e0" id="r_a520e8a946ddbebba416a0422358219e0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a520e8a946ddbebba416a0422358219e0">observationFields</a> (const <a class="el" href="structeve_1_1physics_1_1SimulationObservation.html">SimulationObservation</a> &amp;observation, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>)</td></tr>
+<tr class="separator:a520e8a946ddbebba416a0422358219e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3ddcfe278a0d599ea5d95c36af2fa2f3" id="r_a3ddcfe278a0d599ea5d95c36af2fa2f3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">eve::Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a3ddcfe278a0d599ea5d95c36af2fa2f3">make2DPayload</a> (const <a class="el" href="classeve_1_1physics_1_1World.html">World</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, const std::vector&lt; <a class="el" href="classeve_1_1physics_1_1Body.html">Body</a> * &gt; &amp;bodies)</td></tr>
+<tr class="separator:a3ddcfe278a0d599ea5d95c36af2fa2f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8aa04648b6bb8310a314a11e8a51150a" id="r_a8aa04648b6bb8310a314a11e8a51150a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">eve::Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a8aa04648b6bb8310a314a11e8a51150a">make3DPayload</a> (const <a class="el" href="classeve_1_1physics_1_1World3D.html">World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, const std::vector&lt; <a class="el" href="classeve_1_1physics_1_1Body3D.html">Body3D</a> * &gt; &amp;bodies, const std::vector&lt; <a class="el" href="classeve_1_1physics_1_1Shape3D.html">Shape3D</a> * &gt; &amp;shapes, const std::vector&lt; <a class="el" href="classeve_1_1physics_1_1Joint3D.html">Joint3D</a> * &gt; &amp;joints)</td></tr>
+<tr class="separator:a8aa04648b6bb8310a314a11e8a51150a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac81d2bb537de02dbab57beb2cbd41fab" id="r_ac81d2bb537de02dbab57beb2cbd41fab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1Body2DState.html">Body2DState</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ac81d2bb537de02dbab57beb2cbd41fab">parseBodies2D</a> (const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> &amp;<a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>)</td></tr>
+<tr class="separator:ac81d2bb537de02dbab57beb2cbd41fab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4728357e4d6e242e2153fb8523c2f83" id="r_ad4728357e4d6e242e2153fb8523c2f83"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1Body3DState.html">Body3DState</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ad4728357e4d6e242e2153fb8523c2f83">parseBodies3D</a> (const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> &amp;<a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>)</td></tr>
+<tr class="separator:ad4728357e4d6e242e2153fb8523c2f83"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac64ed593b77f8919e531c181f8cbbd35" id="r_ac64ed593b77f8919e531c181f8cbbd35"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1World.html">World</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ac64ed593b77f8919e531c181f8cbbd35">prepareWorld2D</a> (const std::vector&lt; <a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1Body2DState.html">Body2DState</a> &gt; &amp;<a class="el" href="ShatterWipe_8cpp.html#ad74acfda3423e942f8a87b71e3c45189">states</a>, float gravityX, float gravityY, float meter, const <a class="el" href="structeve_1_1physics_1_1SimulationObservation.html">SimulationObservation</a> &amp;observation, <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">eve::PersistentId</a> <a class="el" href="EquipmentUpgrade_8cpp.html#a9c5c9e76be01f674256a46aacab950d0">instanceId</a>)</td></tr>
+<tr class="separator:ac64ed593b77f8919e531c181f8cbbd35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a975bd347039f93c69f226d900a15804a" id="r_a975bd347039f93c69f226d900a15804a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::vector&lt; float &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a975bd347039f93c69f226d900a15804a">readFloatArray</a> (const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a> &amp;<a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a975bd347039f93c69f226d900a15804a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read a finite float array, rejecting missing or malformed elements.  <br /></td></tr>
+<tr class="separator:a975bd347039f93c69f226d900a15804a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d89b77c6ee6dbf58be802801c73bdea" id="r_a9d89b77c6ee6dbf58be802801c73bdea"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::vector&lt; std::int32_t &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a9d89b77c6ee6dbf58be802801c73bdea">readIntArray</a> (const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> &amp;<a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="separator:a9d89b77c6ee6dbf58be802801c73bdea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a091b11c851544a095fcb4013c2668a2f" id="r_a091b11c851544a095fcb4013c2668a2f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1World3D.html">World3D</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a091b11c851544a095fcb4013c2668a2f">prepareWorld3D</a> (const std::vector&lt; <a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1Body3DState.html">Body3DState</a> &gt; &amp;<a class="el" href="ShatterWipe_8cpp.html#ad74acfda3423e942f8a87b71e3c45189">states</a>, const <a class="el" href="classeve_1_1Value.html#ab1d85b7f682f864577d9030a3e7ea6c5">eve::Value::Array</a> &amp;shapes, const <a class="el" href="classeve_1_1Value.html#ab1d85b7f682f864577d9030a3e7ea6c5">eve::Value::Array</a> &amp;joints, float gravityX, float gravityY, float gravityZ, const <a class="el" href="structeve_1_1physics_1_1SimulationObservation.html">SimulationObservation</a> &amp;observation, <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">eve::PersistentId</a> <a class="el" href="EquipmentUpgrade_8cpp.html#a9c5c9e76be01f674256a46aacab950d0">instanceId</a>, bool legacyParameters, bool allowSleep)</td></tr>
+<tr class="separator:a091b11c851544a095fcb4013c2668a2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa4fff2682f22ed831e46a0bba42789b9" id="r_aa4fff2682f22ed831e46a0bba42789b9"><td class="memTemplParams" colspan="2">template&lt;typename BodyState &gt; </td></tr>
+<tr class="memitem:aa4fff2682f22ed831e46a0bba42789b9"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aa4fff2682f22ed831e46a0bba42789b9">matchBodyIds</a> (const std::vector&lt; BodyState &gt; &amp;<a class="el" href="ShatterWipe_8cpp.html#ad74acfda3423e942f8a87b71e3c45189">states</a>, std::set&lt; int &gt; &amp;<a class="el" href="devtools_2Snapshot_8cpp.html#a7d0eed72cfcad01584d5826f98ff249d">ids</a>)</td></tr>
+<tr class="separator:aa4fff2682f22ed831e46a0bba42789b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d5ec03306a21535a2cfcc1a0594a24a" id="r_a5d5ec03306a21535a2cfcc1a0594a24a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a5d5ec03306a21535a2cfcc1a0594a24a">hasExactFields</a> (const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a> &amp;<a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, std::initializer_list&lt; std::string_view &gt; expected)</td></tr>
+<tr class="memdesc:a5d5ec03306a21535a2cfcc1a0594a24a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Internal exact-field schema predicate.  <br /></td></tr>
+<tr class="separator:a5d5ec03306a21535a2cfcc1a0594a24a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2acf05bfc47b86a1f53507f1c1c3fd4a" id="r_a2acf05bfc47b86a1f53507f1c1c3fd4a"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1Value.html">Value</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a2acf05bfc47b86a1f53507f1c1c3fd4a">field</a> (const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a> &amp;<a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a2acf05bfc47b86a1f53507f1c1c3fd4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow an optional field only during the current synchronous codec call. @ownership Object owns the result; nullable on absence, invalid after object mutation/destruction. @thread Calling thread; no callbacks or retained references.  <br /></td></tr>
+<tr class="separator:a2acf05bfc47b86a1f53507f1c1c3fd4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8151421ca59c31584959d386cfca116c" id="r_a8151421ca59c31584959d386cfca116c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::uint64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a8151421ca59c31584959d386cfca116c">readUint64</a> (const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> &amp;<a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a8151421ca59c31584959d386cfca116c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a required unsigned decimal integer string.  <br /></td></tr>
+<tr class="separator:a8151421ca59c31584959d386cfca116c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a935036c994e41bfcef40186eed597069" id="r_a935036c994e41bfcef40186eed597069"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::int64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a935036c994e41bfcef40186eed597069">readInt64</a> (const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> &amp;<a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a935036c994e41bfcef40186eed597069"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a required signed decimal integer string.  <br /></td></tr>
+<tr class="separator:a935036c994e41bfcef40186eed597069"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a054e49131dd1f993d4f332f275a53c39" id="r_a054e49131dd1f993d4f332f275a53c39"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a054e49131dd1f993d4f332f275a53c39">readFloat</a> (const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> &amp;<a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a054e49131dd1f993d4f332f275a53c39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a required finite number representable by float.  <br /></td></tr>
+<tr class="separator:a054e49131dd1f993d4f332f275a53c39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94cd04a749d4b0db912cbb4bde43343e" id="r_a94cd04a749d4b0db912cbb4bde43343e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a94cd04a749d4b0db912cbb4bde43343e">readBool</a> (const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> &amp;<a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a94cd04a749d4b0db912cbb4bde43343e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a required boolean.  <br /></td></tr>
+<tr class="separator:a94cd04a749d4b0db912cbb4bde43343e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeba527a22719d635508098283ad51667" id="r_aeba527a22719d635508098283ad51667"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aeba527a22719d635508098283ad51667">readString</a> (const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> &amp;<a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:aeba527a22719d635508098283ad51667"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a required owning string.  <br /></td></tr>
+<tr class="separator:aeba527a22719d635508098283ad51667"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba4a4ca530383a87f1ede6be741056a5" id="r_aba4a4ca530383a87f1ede6be741056a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aba4a4ca530383a87f1ede6be741056a5">readNumber</a> (const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> &amp;<a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:aba4a4ca530383a87f1ede6be741056a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads a required finite number.  <br /></td></tr>
+<tr class="separator:aba4a4ca530383a87f1ede6be741056a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a8e9e84dfd7445b44b548f45a53ea3ca0" id="r_a8e9e84dfd7445b44b548f45a53ea3ca0"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a8e9e84dfd7445b44b548f45a53ea3ca0">kWorld2DType</a> = &quot;physics.world2d&quot;</td></tr>
+<tr class="separator:a8e9e84dfd7445b44b548f45a53ea3ca0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0435d1f0e5e8dcba62d260c65af74824" id="r_a0435d1f0e5e8dcba62d260c65af74824"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a0435d1f0e5e8dcba62d260c65af74824">kWorld2DSchema</a> = &quot;physics:world2d&quot;</td></tr>
+<tr class="separator:a0435d1f0e5e8dcba62d260c65af74824"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a801963c6edbaa12c2dc9dbd40c194e1d" id="r_a801963c6edbaa12c2dc9dbd40c194e1d"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a801963c6edbaa12c2dc9dbd40c194e1d">kWorld3DType</a> = &quot;physics.world3d&quot;</td></tr>
+<tr class="separator:a801963c6edbaa12c2dc9dbd40c194e1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ff8040e514dbc9ca6c580965a5d49bc" id="r_a4ff8040e514dbc9ca6c580965a5d49bc"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a4ff8040e514dbc9ca6c580965a5d49bc">kWorld3DSchema</a> = &quot;physics:world3d&quot;</td></tr>
+<tr class="separator:a4ff8040e514dbc9ca6c580965a5d49bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24fe5ffca476afab66239ca84adea6dc" id="r_a24fe5ffca476afab66239ca84adea6dc"><td class="memItemLeft" align="right" valign="top">constexpr std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a24fe5ffca476afab66239ca84adea6dc">kSnapshotVersion</a> = 3</td></tr>
+<tr class="separator:a24fe5ffca476afab66239ca84adea6dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad5bb77e7263e6d38801e0763b5cbf655" id="r_ad5bb77e7263e6d38801e0763b5cbf655"><td class="memItemLeft" align="right" valign="top">constexpr std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ad5bb77e7263e6d38801e0763b5cbf655">kSnapshot2DVersion</a> = 3</td></tr>
+<tr class="separator:ad5bb77e7263e6d38801e0763b5cbf655"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="aeb2fd0b78f2b76b8aa15b9c01123c21a" name="aeb2fd0b78f2b76b8aa15b9c01123c21a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb2fd0b78f2b76b8aa15b9c01123c21a">&#9670;&#160;</a></span>bodyValue() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">eve::Value</a> eve::physics::snapshot_detail::bodyValue </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1physics_1_1Body.html">Body</a> &amp;&#160;</td>
+          <td class="paramname"><em>body</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, and <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a3ddcfe278a0d599ea5d95c36af2fa2f3">make2DPayload()</a>, and <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a8aa04648b6bb8310a314a11e8a51150a">make3DPayload()</a>.</p>
+
+</div>
+</div>
+<a id="abb3f0bc54d098f190c486b5ffa5e44b7" name="abb3f0bc54d098f190c486b5ffa5e44b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb3f0bc54d098f190c486b5ffa5e44b7">&#9670;&#160;</a></span>bodyValue() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">eve::Value</a> eve::physics::snapshot_detail::bodyValue </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1physics_1_1Body3D.html">Body3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>body</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="structeve_1_1physics_1_1box3d_1_1Access.html#a6292740abad1e0b738e3b3d0379127be">eve::physics::box3d::Access::bodyId()</a>, and <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>.</p>
+
+</div>
+</div>
+<a id="aa92b99071adf8dbfbd3bd1d1a8020273" name="aa92b99071adf8dbfbd3bd1d1a8020273"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa92b99071adf8dbfbd3bd1d1a8020273">&#9670;&#160;</a></span>captureJoint3DParameters()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> eve::physics::snapshot_detail::captureJoint3DParameters </td>
+          <td>(</td>
+          <td class="paramtype">b3JointId&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Capture solver-owned parameters on the physics owner thread into an owning value. </p>
+
+<p class="reference">References <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="ECS_8cpp.html#acf26f1505f276ea0dbf631c4bf19727a">fields</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>, and <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a5036cce6ef2b221c50be0d802a984a50">jointsTopologyValue()</a>.</p>
+
+</div>
+</div>
+<a id="ad0db7f9b208cf584c393cbca381c5013" name="ad0db7f9b208cf584c393cbca381c5013"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0db7f9b208cf584c393cbca381c5013">&#9670;&#160;</a></span>checkEnvelope()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::physics::snapshot_detail::checkEnvelope </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SnapshotEnvelope.html">eve::SnapshotEnvelope</a> &amp;&#160;</td>
+          <td class="paramname"><em>snapshot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>schema</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ad5bb77e7263e6d38801e0763b5cbf655">kSnapshot2DVersion</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a24fe5ffca476afab66239ca84adea6dc">kSnapshotVersion</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a8e9e84dfd7445b44b548f45a53ea3ca0">kWorld2DType</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a801963c6edbaa12c2dc9dbd40c194e1d">kWorld3DType</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a44766ce89c0a6bd59c7e1860e782fc78">eve::UnknownVersion</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World.html#a8e2101588809df071df0929a441e02c7">eve::physics::World::restore()</a>, and <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>.</p>
+
+</div>
+</div>
+<a id="a2acf05bfc47b86a1f53507f1c1c3fd4a" name="a2acf05bfc47b86a1f53507f1c1c3fd4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2acf05bfc47b86a1f53507f1c1c3fd4a">&#9670;&#160;</a></span>field()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1Value.html">eve::Value</a> * eve::physics::snapshot_detail::field </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> &amp;&#160;</td>
+          <td class="paramname"><em>object</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrow an optional field only during the current synchronous codec call. @ownership Object owns the result; nullable on absence, invalid after object mutation/destruction. @thread Calling thread; no callbacks or retained references. </p>
+<p>Finds a snapshot field without creating it.</p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed nullable pointer into object. @ownership The caller owns object and the returned value. @lifetime Until object is mutated or destroyed. @thread Call while object is not being mutated on another thread. @reentrancy No callbacks. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#afd64facea7492338bd76d36768d7c788">eve::Value::find()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="ae0f879ca3fe1b738366e8cf01a2afb18" name="ae0f879ca3fe1b738366e8cf01a2afb18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0f879ca3fe1b738366e8cf01a2afb18">&#9670;&#160;</a></span>fixtureMaterialValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> eve::physics::snapshot_detail::fixtureMaterialValue </td>
+          <td>(</td>
+          <td class="paramtype">const b2Fixture &amp;&#160;</td>
+          <td class="paramname"><em>fixture</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Owning material/filter projection from a synchronous backend observation. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a109fe3813d449335d4179e5d01425077">defaults</a>, <a class="el" href="SceneLoader_8cpp.html#a61e0e449fd7e8647d521cafd4f1d55a3">filter</a>, and <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a669fc260e65d7da36c34ca54d63277b8">fixtureTopologyValue()</a>.</p>
+
+</div>
+</div>
+<a id="a669fc260e65d7da36c34ca54d63277b8" name="a669fc260e65d7da36c34ca54d63277b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a669fc260e65d7da36c34ca54d63277b8">&#9670;&#160;</a></span>fixtureTopologyValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> eve::physics::snapshot_detail::fixtureTopologyValue </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1physics_1_1Body.html">Body</a> &amp;&#160;</td>
+          <td class="paramname"><em>body</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ae0f879ca3fe1b738366e8cf01a2afb18">fixtureMaterialValue()</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a09435c2d0085d470ed419ef5dbb325f5">fixtures</a>, <a class="el" href="MapSpawnLoad_8cpp.html#ae8531217a689c2601f981ebdc6af6b36">geometry</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, <a class="el" href="Bat_8cpp.html#a5b929dfd549827945e399edf27a86fc2">polygon</a>, and <a class="el" href="GraphicsShaderResources_8cpp.html#ac49da6a9b4532c873ea3cd746ab99862">shape</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a3ddcfe278a0d599ea5d95c36af2fa2f3">make2DPayload()</a>.</p>
+
+</div>
+</div>
+<a id="a5d5ec03306a21535a2cfcc1a0594a24a" name="a5d5ec03306a21535a2cfcc1a0594a24a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d5ec03306a21535a2cfcc1a0594a24a">&#9670;&#160;</a></span>hasExactFields()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::physics::snapshot_detail::hasExactFields </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a> &amp;&#160;</td>
+          <td class="paramname"><em>object</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::initializer_list&lt; std::string_view &gt;&#160;</td>
+          <td class="paramname"><em>expected</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Internal exact-field schema predicate. </p>
+<p>Checks the strict snapshot field set without mutating the payload. </p>
+
+<p class="reference">References <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, and <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1ClothModel.html#a0cc08d86e04a8761b389dd8faf7da0f0">eve::physics::ClothModel::fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1FractureRecipe.html#a646b55e4cfc672bb2a9e51f69296e1db">eve::physics::FractureRecipe::fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a5cfcb908d59d3f6d766b68e055f8d501">eve::physics::GeometryCollectionAsset::fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionInstanceSnapshot.html#adb5bbe8d139aec576f550978dbf992d1">eve::physics::GeometryCollectionInstanceSnapshot::fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">eve::physics::SoftBody3DDefinition::fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBodyModelDefinition.html#ad1c213b6193f83024d63a6f3bd992174">eve::physics::SoftBodyModelDefinition::fromValue()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#abb6d1817ff434f741425b81595c045cc">migratePlanarV2()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aa4287b40495fffbeb3aa895c086aaebc">parseBody2D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#add90aa838b4d3369bb507ab7dc0b06fa">parseBody3D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ac64ed593b77f8919e531c181f8cbbd35">prepareWorld2D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a091b11c851544a095fcb4013c2668a2f">prepareWorld3D()</a>, <a class="el" href="classeve_1_1physics_1_1World.html#a8e2101588809df071df0929a441e02c7">eve::physics::World::restore()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a6374e4781cb727c700ff9a7b3adf7480">eve::physics::WorldSnapshotAccess::restoreCouplings3D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a28890957adfeff5f8f8d1ac7eb3800bf">restoreFixtureMaterial()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a6339b4c16805adc1202e676eae11ae74">eve::physics::WorldSnapshotAccess::restoreJoints2D()</a>, and <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a934a0b55b84d2514960eb8f00169d1a5">eve::physics::WorldSnapshotAccess::restoreShapeContact()</a>.</p>
+
+</div>
+</div>
+<a id="a5036cce6ef2b221c50be0d802a984a50" name="a5036cce6ef2b221c50be0d802a984a50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5036cce6ef2b221c50be0d802a984a50">&#9670;&#160;</a></span>jointsTopologyValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> eve::physics::snapshot_detail::jointsTopologyValue </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classeve_1_1physics_1_1Joint3D.html">Joint3D</a> * &gt; &amp;&#160;</td>
+          <td class="paramname"><em>joints</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aa92b99071adf8dbfbd3bd1d1a8020273">captureJoint3DParameters()</a>, <a class="el" href="structeve_1_1physics_1_1box3d_1_1Access.html#afa86e9ca8ecbc7379bcaf7d5ef189a5c">eve::physics::box3d::Access::jointId()</a>, <a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, <a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, and <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a8aa04648b6bb8310a314a11e8a51150a">make3DPayload()</a>, and <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>.</p>
+
+</div>
+</div>
+<a id="a3ddcfe278a0d599ea5d95c36af2fa2f3" name="a3ddcfe278a0d599ea5d95c36af2fa2f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ddcfe278a0d599ea5d95c36af2fa2f3">&#9670;&#160;</a></span>make2DPayload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> eve::physics::snapshot_detail::make2DPayload </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1physics_1_1World.html">World</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classeve_1_1physics_1_1Body.html">Body</a> * &gt; &amp;&#160;</td>
+          <td class="paramname"><em>bodies</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aeb2fd0b78f2b76b8aa15b9c01123c21a">bodyValue()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a669fc260e65d7da36c34ca54d63277b8">fixtureTopologyValue()</a>, <a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a520e8a946ddbebba416a0422358219e0">observationFields()</a>, <a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>, and <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World.html#afc035e6e34907807e8a76d7c1e37cae9">eve::physics::World::snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="a8aa04648b6bb8310a314a11e8a51150a" name="a8aa04648b6bb8310a314a11e8a51150a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8aa04648b6bb8310a314a11e8a51150a">&#9670;&#160;</a></span>make3DPayload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> eve::physics::snapshot_detail::make3DPayload </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1physics_1_1World3D.html">World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classeve_1_1physics_1_1Body3D.html">Body3D</a> * &gt; &amp;&#160;</td>
+          <td class="paramname"><em>bodies</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classeve_1_1physics_1_1Shape3D.html">Shape3D</a> * &gt; &amp;&#160;</td>
+          <td class="paramname"><em>shapes</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classeve_1_1physics_1_1Joint3D.html">Joint3D</a> * &gt; &amp;&#160;</td>
+          <td class="paramname"><em>joints</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aeb2fd0b78f2b76b8aa15b9c01123c21a">bodyValue()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a5036cce6ef2b221c50be0d802a984a50">jointsTopologyValue()</a>, <a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a520e8a946ddbebba416a0422358219e0">observationFields()</a>, <a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a3a1a39830572c3e70c770ba613397b61">shapesTopologyValue()</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, and <a class="el" href="structeve_1_1physics_1_1box3d_1_1Access.html#a8fa7cc6ebee6b1549cfae6898bdddb21">eve::physics::box3d::Access::worldId()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World3D.html#a1389088e3478634fe7ea301c483281fb">eve::physics::World3D::snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="aa4fff2682f22ed831e46a0bba42789b9" name="aa4fff2682f22ed831e46a0bba42789b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4fff2682f22ed831e46a0bba42789b9">&#9670;&#160;</a></span>matchBodyIds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename BodyState &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::physics::snapshot_detail::matchBodyIds </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; BodyState &gt; &amp;&#160;</td>
+          <td class="paramname"><em>states</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::set&lt; int &gt; &amp;&#160;</td>
+          <td class="paramname"><em>ids</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a7d0eed72cfcad01584d5826f98ff249d">ids</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="ShatterWipe_8cpp.html#ad74acfda3423e942f8a87b71e3c45189">states</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World.html#a8e2101588809df071df0929a441e02c7">eve::physics::World::restore()</a>, and <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>.</p>
+
+</div>
+</div>
+<a id="abb6d1817ff434f741425b81595c045cc" name="abb6d1817ff434f741425b81595c045cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb6d1817ff434f741425b81595c045cc">&#9670;&#160;</a></span>migratePlanarV2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::physics::snapshot_detail::migratePlanarV2 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>payload</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Migrate previous schema with explicit defaults for previously omitted state. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="ECS_8cpp.html#a109fe3813d449335d4179e5d01425077">defaults</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Value.html#afd64facea7492338bd76d36768d7c788">eve::Value::find()</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a09435c2d0085d470ed419ef5dbb325f5">fixtures</a>, <a class="el" href="classeve_1_1Value.html#ad40218aab1f03170b5739b0bc7b1bd3a">eve::Value::getIf()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a5d5ec03306a21535a2cfcc1a0594a24a">hasExactFields()</a>, <a class="el" href="namespaceeve_1_1physics_1_1force__detail.html#ae1af57269024562e911b8a1a5b74eaad">eve::physics::force_detail::invalid()</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a935036c994e41bfcef40186eed597069">readInt64()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World.html#a8e2101588809df071df0929a441e02c7">eve::physics::World::restore()</a>.</p>
+
+</div>
+</div>
+<a id="a520e8a946ddbebba416a0422358219e0" name="a520e8a946ddbebba416a0422358219e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a520e8a946ddbebba416a0422358219e0">&#9670;&#160;</a></span>observationFields()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> eve::physics::snapshot_detail::observationFields </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1physics_1_1SimulationObservation.html">SimulationObservation</a> &amp;&#160;</td>
+          <td class="paramname"><em>observation</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1physics_1_1SimulationObservation.html#a9cd51d74e1fb45e1601a4970c8b86c19">eve::physics::SimulationObservation::lastDeltaSeconds</a>, <a class="el" href="classeve_1_1Duration.html#a02d5084448d69f89a9855498af98c43c">eve::Duration::nanoseconds()</a>, <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, <a class="el" href="structeve_1_1physics_1_1SimulationObservation.html#a7dc1c48646808cf0a5bc8432f957891d">eve::physics::SimulationObservation::simulatedDuration</a>, <a class="el" href="structeve_1_1physics_1_1SimulationObservation.html#aef8bfb5b7c40807e15064b3492c650a6">eve::physics::SimulationObservation::stepCount</a>, and <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a3ddcfe278a0d599ea5d95c36af2fa2f3">make2DPayload()</a>, and <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a8aa04648b6bb8310a314a11e8a51150a">make3DPayload()</a>.</p>
+
+</div>
+</div>
+<a id="ac81d2bb537de02dbab57beb2cbd41fab" name="ac81d2bb537de02dbab57beb2cbd41fab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac81d2bb537de02dbab57beb2cbd41fab">&#9670;&#160;</a></span>parseBodies2D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1Body2DState.html">Body2DState</a> &gt; &gt; eve::physics::snapshot_detail::parseBodies2D </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> &amp;&#160;</td>
+          <td class="paramname"><em>object</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aa4287b40495fffbeb3aa895c086aaebc">parseBody2D()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World.html#a8e2101588809df071df0929a441e02c7">eve::physics::World::restore()</a>.</p>
+
+</div>
+</div>
+<a id="ad4728357e4d6e242e2153fb8523c2f83" name="ad4728357e4d6e242e2153fb8523c2f83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4728357e4d6e242e2153fb8523c2f83">&#9670;&#160;</a></span>parseBodies3D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1Body3DState.html">Body3DState</a> &gt; &gt; eve::physics::snapshot_detail::parseBodies3D </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> &amp;&#160;</td>
+          <td class="paramname"><em>object</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#add90aa838b4d3369bb507ab7dc0b06fa">parseBody3D()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>.</p>
+
+</div>
+</div>
+<a id="aa4287b40495fffbeb3aa895c086aaebc" name="aa4287b40495fffbeb3aa895c086aaebc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4287b40495fffbeb3aa895c086aaebc">&#9670;&#160;</a></span>parseBody2D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1Body2DState.html">Body2DState</a> &gt; eve::physics::snapshot_detail::parseBody2D </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">eve::Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="PlatformPluginRuntime_8cpp.html#a9fec294565128b5012cbe5fd8a566ac8">active</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#ab8ef1bf8a70cc07c6d55823c390a7e76">angle</a>, <a class="el" href="Coupling3DStep_8cpp.html#a83b518b6e26e316f8a35eb923db25820">angular</a>, <a class="el" href="Coupling3DStep_8cpp.html#a7f1637b89298b9f11b8230ca06b72d90">awake</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#aea9c97c1578ff87a5a81aae47a10e7e5">bullet</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a09435c2d0085d470ed419ef5dbb325f5">fixtures</a>, <a class="el" href="ForceBindings_8cpp.html#a46334d4c03afc8e933d56dcb279f9c9c">gravity</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a5d5ec03306a21535a2cfcc1a0594a24a">hasExactFields()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1Value.html#a33a12500934e07c540012c03c9c4da61">eve::Value::isArray()</a>, <a class="el" href="ForceBindings_8cpp.html#aa7d568a84fe0f3179836f663743d6be2">linear</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a94cd04a749d4b0db912cbb4bde43343e">readBool()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a054e49131dd1f993d4f332f275a53c39">readFloat()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aeba527a22719d635508098283ad51667">readString()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a8151421ca59c31584959d386cfca116c">readUint64()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aeb4a2e8b17ba04eb3b0a616a8b92958f">validBodyType()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a81574a53ca33ab2f60f6481c61e3da21">vx</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a56ab444d63dfde57a24271cbe3097fdb">vy</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ac81d2bb537de02dbab57beb2cbd41fab">parseBodies2D()</a>.</p>
+
+</div>
+</div>
+<a id="add90aa838b4d3369bb507ab7dc0b06fa" name="add90aa838b4d3369bb507ab7dc0b06fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add90aa838b4d3369bb507ab7dc0b06fa">&#9670;&#160;</a></span>parseBody3D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1Body3DState.html">Body3DState</a> &gt; eve::physics::snapshot_detail::parseBody3D </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">eve::Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="PlatformPluginRuntime_8cpp.html#a9fec294565128b5012cbe5fd8a566ac8">active</a>, <a class="el" href="Coupling3DStep_8cpp.html#a7f1637b89298b9f11b8230ca06b72d90">awake</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#aea9c97c1578ff87a5a81aae47a10e7e5">bullet</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a024eeb94143577ec7a0f663b7f12bda9">EV_READ_BODY3D_BOOL</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a81cb129bec8b334454b17d4aa0fc8484">EV_READ_BODY3D_FLOAT</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#aa07f41348e2b8fe4dafcaf67273ca8bf">fixedRotation</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a5d5ec03306a21535a2cfcc1a0594a24a">hasExactFields()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#aa6a8fec8c4c87f4b62bd3d8ca1b76ec7">qw</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a98140a22cd03891977c8a250866529f8">qx</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a77559003eac11f329d36ea46935701ff">qy</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#acaf3a0afe6f4380cb5168e1fe888cfcd">qz</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a94cd04a749d4b0db912cbb4bde43343e">readBool()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a054e49131dd1f993d4f332f275a53c39">readFloat()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aeba527a22719d635508098283ad51667">readString()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a8151421ca59c31584959d386cfca116c">readUint64()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aeb4a2e8b17ba04eb3b0a616a8b92958f">validBodyType()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a81574a53ca33ab2f60f6481c61e3da21">vx</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a56ab444d63dfde57a24271cbe3097fdb">vy</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a2dc1a0fcac235a430dd8c493502e09e1">vz</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a40083d5d71ff675499a8d392ff75f401">wx</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#ae05e525eb10e278f769ff1bc049eec10">wy</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a3cc50c2a8b1ca44e2cd5c4ed748c610a">wz</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ad4728357e4d6e242e2153fb8523c2f83">parseBodies3D()</a>.</p>
+
+</div>
+</div>
+<a id="af1832ae96613378d339b16d33276bdd2" name="af1832ae96613378d339b16d33276bdd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1832ae96613378d339b16d33276bdd2">&#9670;&#160;</a></span>parseObservation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1ObservationState.html">ObservationState</a> &gt; eve::physics::snapshot_detail::parseObservation </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> &amp;&#160;</td>
+          <td class="paramname"><em>object</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SnapshotEnvelope.html">eve::SnapshotEnvelope</a> &amp;&#160;</td>
+          <td class="paramname"><em>snapshot</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Duration.html#a3623bb018fddaebe73fe6646d1ea3ebe">eve::Duration::fromNanoseconds()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a054e49131dd1f993d4f332f275a53c39">readFloat()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a935036c994e41bfcef40186eed597069">readInt64()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a8151421ca59c31584959d386cfca116c">readUint64()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, <a class="el" href="structeve_1_1physics_1_1SimulationObservation.html#aef8bfb5b7c40807e15064b3492c650a6">eve::physics::SimulationObservation::stepCount</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, and <a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1ObservationState.html#affa4f00d451e653bfc69fae0869683a7">eve::physics::snapshot_detail::ObservationState::value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World.html#a8e2101588809df071df0929a441e02c7">eve::physics::World::restore()</a>, and <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>.</p>
+
+</div>
+</div>
+<a id="ac64ed593b77f8919e531c181f8cbbd35" name="ac64ed593b77f8919e531c181f8cbbd35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac64ed593b77f8919e531c181f8cbbd35">&#9670;&#160;</a></span>prepareWorld2D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1World.html">World</a> &gt; &gt; eve::physics::snapshot_detail::prepareWorld2D </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1Body2DState.html">Body2DState</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>states</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>gravityX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>gravityY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>meter</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1physics_1_1SimulationObservation.html">SimulationObservation</a> &amp;&#160;</td>
+          <td class="paramname"><em>observation</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">eve::PersistentId</a>&#160;</td>
+          <td class="paramname"><em>instanceId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="SceneCapabilities_8cpp.html#a368c5f76ae2a22edbe18b4d087195a3e">created</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a79bdc69f414867ff22407e6eef63bd4e">eve::physics::WorldSnapshotAccess::finishPrepared()</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a09435c2d0085d470ed419ef5dbb325f5">fixtures</a>, <a class="el" href="MapSpawnLoad_8cpp.html#ae8531217a689c2601f981ebdc6af6b36">geometry</a>, <a class="el" href="classeve_1_1Value.html#ad40218aab1f03170b5739b0bc7b1bd3a">eve::Value::getIf()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a5d5ec03306a21535a2cfcc1a0594a24a">hasExactFields()</a>, <a class="el" href="EquipmentUpgrade_8cpp.html#a9c5c9e76be01f674256a46aacab950d0">instanceId</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a5ed2b25d9f2f070cb0ee764aa0985308">loop</a>, <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#aeeeed3ae28ef217ada995f37a3af2699">eve::physics::WorldSnapshotAccess::ownPreparedBody()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a53cb9ceee03849352defa4b176f634da">eve::physics::WorldSnapshotAccess::ownPreparedFixture()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a054e49131dd1f993d4f332f275a53c39">readFloat()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a935036c994e41bfcef40186eed597069">readInt64()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a28890957adfeff5f8f8d1ac7eb3800bf">restoreFixtureMaterial()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#af85433d7ba4de7333735a8812282e0e4">eve::physics::WorldSnapshotAccess::setBodyId()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="ShatterWipe_8cpp.html#ad74acfda3423e942f8a87b71e3c45189">states</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, and <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World.html#a8e2101588809df071df0929a441e02c7">eve::physics::World::restore()</a>.</p>
+
+</div>
+</div>
+<a id="a091b11c851544a095fcb4013c2668a2f" name="a091b11c851544a095fcb4013c2668a2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a091b11c851544a095fcb4013c2668a2f">&#9670;&#160;</a></span>prepareWorld3D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1World3D.html">World3D</a> &gt; &gt; eve::physics::snapshot_detail::prepareWorld3D </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1physics_1_1snapshot__detail_1_1Body3DState.html">Body3DState</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>states</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html#ab1d85b7f682f864577d9030a3e7ea6c5">eve::Value::Array</a> &amp;&#160;</td>
+          <td class="paramname"><em>shapes</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html#ab1d85b7f682f864577d9030a3e7ea6c5">eve::Value::Array</a> &amp;&#160;</td>
+          <td class="paramname"><em>joints</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>gravityX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>gravityY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>gravityZ</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1physics_1_1SimulationObservation.html">SimulationObservation</a> &amp;&#160;</td>
+          <td class="paramname"><em>observation</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">eve::PersistentId</a>&#160;</td>
+          <td class="paramname"><em>instanceId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>legacyParameters</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>allowSleep</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae79f47bc4b2cc9646d0cea3d1509b87b">anchorA</a>, <a class="el" href="Joint2DBindings_8cpp.html#a077aaf7035bac0dbfe1b8018701caca7">anchorB</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae10a8406c828c4e67a5a81a81280531f">axis</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="structeve_1_1physics_1_1box3d_1_1Access.html#a6292740abad1e0b738e3b3d0379127be">eve::physics::box3d::Access::bodyId()</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="VehicleTires3D_8cpp.html#a3459849ab29ad684658dbcd0cf8c5d5a">contact</a>, <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="ForceBindings_8cpp.html#af5d1a3cc4fffecd94d9cb9eb0096b071">density</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a6e1a666aaa9b44fde4499dd9e35b493f">edges</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a79bdc69f414867ff22407e6eef63bd4e">eve::physics::WorldSnapshotAccess::finishPrepared()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a1e6d4eab0046def34ab0371330845542">eve::physics::WorldSnapshotAccess::finishShapeMass()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a5d5ec03306a21535a2cfcc1a0594a24a">hasExactFields()</a>, <a class="el" href="HeightmapMesh_8cpp.html#a1c05ae841a0f4a10fbccd8a5438951a8">indices</a>, <a class="el" href="EquipmentUpgrade_8cpp.html#a9c5c9e76be01f674256a46aacab950d0">instanceId</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1physics_1_1box3d_1_1Access.html#afa86e9ca8ecbc7379bcaf7d5ef189a5c">eve::physics::box3d::Access::jointId()</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a19f1c5814b20f1454701f6830e0c1232">eve::physics::WorldSnapshotAccess::makeDetachedWorld3D()</a>, <a class="el" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#aeeeed3ae28ef217ada995f37a3af2699">eve::physics::WorldSnapshotAccess::ownPreparedBody()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#ae41fae41c5bef23980091441b4bf2dc2">eve::physics::WorldSnapshotAccess::ownPreparedJoint()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#ad23174b4f5ddf6e66a6a3d94f3168876">eve::physics::WorldSnapshotAccess::ownPreparedShape()</a>, <a class="el" href="PathSceneCapture_8cpp.html#aa4484673c30efa0d7e8501cb938f84bc">parameters</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a94cd04a749d4b0db912cbb4bde43343e">readBool()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a054e49131dd1f993d4f332f275a53c39">readFloat()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a975bd347039f93c69f226d900a15804a">readFloatArray()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a935036c994e41bfcef40186eed597069">readInt64()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a9d89b77c6ee6dbf58be802801c73bdea">readIntArray()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aeba527a22719d635508098283ad51667">readString()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a6d1e6db4aaf1252a56ff21d891883ff2">restoreJoint3DParameters()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a934a0b55b84d2514960eb8f00169d1a5">eve::physics::WorldSnapshotAccess::restoreShapeContact()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#af85433d7ba4de7333735a8812282e0e4">eve::physics::WorldSnapshotAccess::setBodyId()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a029c2d41531c60cb64b19c5d5d0fe812">eve::physics::WorldSnapshotAccess::setJointId()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a1c6b849434a5f859b251023078238e77">eve::physics::WorldSnapshotAccess::setShapeId()</a>, <a class="el" href="GraphicsShaderResources_8cpp.html#ac49da6a9b4532c873ea3cd746ab99862">shape</a>, <a class="el" href="structeve_1_1physics_1_1box3d_1_1Access.html#a958a623b1fa4fb38569730197d636b6c">eve::physics::box3d::Access::shapeId()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="ShatterWipe_8cpp.html#ad74acfda3423e942f8a87b71e3c45189">states</a>, <a class="el" href="ActionCapture_8cpp.html#ae29aa2d4ae440022daaed1107eb306b3">status</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#ae5a7fb9ce69778fd8de7ed7ca3d501ee">sx</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#ac6d32aabb85617974e6e5ac197bca39a">sz</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="SpawnEditorWorkspace_8cpp.html#a62d3ec5b37cb8287b054662430aee4c2">transform</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="TiledSpawnImport_8cpp.html#aeddd5dd3d53543294c9e0b15d98d33b3">vertices</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>.</p>
+
+</div>
+</div>
+<a id="a94cd04a749d4b0db912cbb4bde43343e" name="a94cd04a749d4b0db912cbb4bde43343e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94cd04a749d4b0db912cbb4bde43343e">&#9670;&#160;</a></span>readBool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; bool &gt; eve::physics::snapshot_detail::readBool </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a> &amp;&#160;</td>
+          <td class="paramname"><em>object</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads a required boolean. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aa4287b40495fffbeb3aa895c086aaebc">parseBody2D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#add90aa838b4d3369bb507ab7dc0b06fa">parseBody3D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a091b11c851544a095fcb4013c2668a2f">prepareWorld3D()</a>, <a class="el" href="classeve_1_1physics_1_1World.html#a8e2101588809df071df0929a441e02c7">eve::physics::World::restore()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a6374e4781cb727c700ff9a7b3adf7480">eve::physics::WorldSnapshotAccess::restoreCouplings3D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a28890957adfeff5f8f8d1ac7eb3800bf">restoreFixtureMaterial()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a6d1e6db4aaf1252a56ff21d891883ff2">restoreJoint3DParameters()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a6339b4c16805adc1202e676eae11ae74">eve::physics::WorldSnapshotAccess::restoreJoints2D()</a>, and <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a934a0b55b84d2514960eb8f00169d1a5">eve::physics::WorldSnapshotAccess::restoreShapeContact()</a>.</p>
+
+</div>
+</div>
+<a id="a054e49131dd1f993d4f332f275a53c39" name="a054e49131dd1f993d4f332f275a53c39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a054e49131dd1f993d4f332f275a53c39">&#9670;&#160;</a></span>readFloat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; float &gt; eve::physics::snapshot_detail::readFloat </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a> &amp;&#160;</td>
+          <td class="paramname"><em>object</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads a required finite number representable by float. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="RpgDialect_8cpp.html#a01b4671c6b7cc8f831c951c000a37735">number</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aba4a4ca530383a87f1ede6be741056a5">readNumber()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">eve::physics::SoftBody3DDefinition::fromValue()</a>, <a class="el" href="classeve_1_1physics_1_1CollapseAnimation.html#ae4e8ea971bfe111e0ec13b19fea30520">eve::physics::CollapseAnimation::load()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aa4287b40495fffbeb3aa895c086aaebc">parseBody2D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#add90aa838b4d3369bb507ab7dc0b06fa">parseBody3D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#af1832ae96613378d339b16d33276bdd2">parseObservation()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ac64ed593b77f8919e531c181f8cbbd35">prepareWorld2D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a091b11c851544a095fcb4013c2668a2f">prepareWorld3D()</a>, <a class="el" href="classeve_1_1physics_1_1World.html#a8e2101588809df071df0929a441e02c7">eve::physics::World::restore()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a6374e4781cb727c700ff9a7b3adf7480">eve::physics::WorldSnapshotAccess::restoreCouplings3D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a28890957adfeff5f8f8d1ac7eb3800bf">restoreFixtureMaterial()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a6339b4c16805adc1202e676eae11ae74">eve::physics::WorldSnapshotAccess::restoreJoints2D()</a>, and <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a934a0b55b84d2514960eb8f00169d1a5">eve::physics::WorldSnapshotAccess::restoreShapeContact()</a>.</p>
+
+</div>
+</div>
+<a id="a975bd347039f93c69f226d900a15804a" name="a975bd347039f93c69f226d900a15804a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a975bd347039f93c69f226d900a15804a">&#9670;&#160;</a></span>readFloatArray()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; float &gt; &gt; eve::physics::snapshot_detail::readFloatArray </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> &amp;&#160;</td>
+          <td class="paramname"><em>object</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Read a finite float array, rejecting missing or malformed elements. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="RpgDialect_8cpp.html#a01b4671c6b7cc8f831c951c000a37735">number</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a091b11c851544a095fcb4013c2668a2f">prepareWorld3D()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a6374e4781cb727c700ff9a7b3adf7480">eve::physics::WorldSnapshotAccess::restoreCouplings3D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a6d1e6db4aaf1252a56ff21d891883ff2">restoreJoint3DParameters()</a>, and <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a934a0b55b84d2514960eb8f00169d1a5">eve::physics::WorldSnapshotAccess::restoreShapeContact()</a>.</p>
+
+</div>
+</div>
+<a id="a935036c994e41bfcef40186eed597069" name="a935036c994e41bfcef40186eed597069"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a935036c994e41bfcef40186eed597069">&#9670;&#160;</a></span>readInt64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::int64_t &gt; eve::physics::snapshot_detail::readInt64 </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a> &amp;&#160;</td>
+          <td class="paramname"><em>object</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads a required signed decimal integer string. </p>
+
+<p class="reference">References <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aeba527a22719d635508098283ad51667">readString()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#abb6d1817ff434f741425b81595c045cc">migratePlanarV2()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#af1832ae96613378d339b16d33276bdd2">parseObservation()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ac64ed593b77f8919e531c181f8cbbd35">prepareWorld2D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a091b11c851544a095fcb4013c2668a2f">prepareWorld3D()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a6374e4781cb727c700ff9a7b3adf7480">eve::physics::WorldSnapshotAccess::restoreCouplings3D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a28890957adfeff5f8f8d1ac7eb3800bf">restoreFixtureMaterial()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a6339b4c16805adc1202e676eae11ae74">eve::physics::WorldSnapshotAccess::restoreJoints2D()</a>, and <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a934a0b55b84d2514960eb8f00169d1a5">eve::physics::WorldSnapshotAccess::restoreShapeContact()</a>.</p>
+
+</div>
+</div>
+<a id="a9d89b77c6ee6dbf58be802801c73bdea" name="a9d89b77c6ee6dbf58be802801c73bdea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d89b77c6ee6dbf58be802801c73bdea">&#9670;&#160;</a></span>readIntArray()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::vector&lt; std::int32_t &gt; &gt; eve::physics::snapshot_detail::readIntArray </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> &amp;&#160;</td>
+          <td class="paramname"><em>object</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a091b11c851544a095fcb4013c2668a2f">prepareWorld3D()</a>.</p>
+
+</div>
+</div>
+<a id="aba4a4ca530383a87f1ede6be741056a5" name="aba4a4ca530383a87f1ede6be741056a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba4a4ca530383a87f1ede6be741056a5">&#9670;&#160;</a></span>readNumber()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; double &gt; eve::physics::snapshot_detail::readNumber </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> &amp;&#160;</td>
+          <td class="paramname"><em>object</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads a required finite number. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a054e49131dd1f993d4f332f275a53c39">readFloat()</a>.</p>
+
+</div>
+</div>
+<a id="aeba527a22719d635508098283ad51667" name="aeba527a22719d635508098283ad51667"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeba527a22719d635508098283ad51667">&#9670;&#160;</a></span>readString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::string &gt; eve::physics::snapshot_detail::readString </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a> &amp;&#160;</td>
+          <td class="paramname"><em>object</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads a required owning string. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aa4287b40495fffbeb3aa895c086aaebc">parseBody2D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#add90aa838b4d3369bb507ab7dc0b06fa">parseBody3D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a091b11c851544a095fcb4013c2668a2f">prepareWorld3D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a935036c994e41bfcef40186eed597069">readInt64()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a8151421ca59c31584959d386cfca116c">readUint64()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a6374e4781cb727c700ff9a7b3adf7480">eve::physics::WorldSnapshotAccess::restoreCouplings3D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a28890957adfeff5f8f8d1ac7eb3800bf">restoreFixtureMaterial()</a>, and <a class="el" href="classeve_1_1physics_1_1PhysicsArtifactProvider.html#a3f250081dec5ac78fdc755744c903b0a">eve::physics::PhysicsArtifactProvider::restoreState()</a>.</p>
+
+</div>
+</div>
+<a id="a8151421ca59c31584959d386cfca116c" name="a8151421ca59c31584959d386cfca116c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8151421ca59c31584959d386cfca116c">&#9670;&#160;</a></span>readUint64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::uint64_t &gt; eve::physics::snapshot_detail::readUint64 </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a> &amp;&#160;</td>
+          <td class="paramname"><em>object</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads a required unsigned decimal integer string. </p>
+
+<p class="reference">References <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aeba527a22719d635508098283ad51667">readString()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aa4287b40495fffbeb3aa895c086aaebc">parseBody2D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#add90aa838b4d3369bb507ab7dc0b06fa">parseBody3D()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#af1832ae96613378d339b16d33276bdd2">parseObservation()</a>, and <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a934a0b55b84d2514960eb8f00169d1a5">eve::physics::WorldSnapshotAccess::restoreShapeContact()</a>.</p>
+
+</div>
+</div>
+<a id="a28890957adfeff5f8f8d1ac7eb3800bf" name="a28890957adfeff5f8f8d1ac7eb3800bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28890957adfeff5f8f8d1ac7eb3800bf">&#9670;&#160;</a></span>restoreFixtureMaterial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::physics::snapshot_detail::restoreFixtureMaterial </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1Fixture.html">Fixture</a> &amp;&#160;</td>
+          <td class="paramname"><em>fixture</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate material fields before applying them to a detached fixture. </p>
+
+<p class="reference">References <a class="el" href="UiPreview_8cpp.html#a125628117df0d6a7dd6caa43f2afa61c">category</a>, <a class="el" href="ForceBindings_8cpp.html#af5d1a3cc4fffecd94d9cb9eb0096b071">density</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ForceBindings_8cpp.html#a585bd15db005143bac988d78710e4e93">friction</a>, <a class="el" href="StandardAbilities_8cpp.html#a7b41888e3725e9b18cbb88bc14e557ff">group</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a5d5ec03306a21535a2cfcc1a0594a24a">hasExactFields()</a>, <a class="el" href="namespaceeve_1_1physics_1_1force__detail.html#ae1af57269024562e911b8a1a5b74eaad">eve::physics::force_detail::invalid()</a>, <a class="el" href="BuildingFx_8cpp.html#ab77cc972f3ee899689ba053015472ccd">mask</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a94cd04a749d4b0db912cbb4bde43343e">readBool()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a054e49131dd1f993d4f332f275a53c39">readFloat()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a935036c994e41bfcef40186eed597069">readInt64()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aeba527a22719d635508098283ad51667">readString()</a>, <a class="el" href="SpellFragmentCompiler_8cpp.html#a72a46b81dede0dfa3663da21d29d7933">restitution</a>, <a class="el" href="classeve_1_1physics_1_1Fixture.html#aba61f440ee48a84e12ef8d529b7fc230">eve::physics::Fixture::setCategoryBits()</a>, <a class="el" href="classeve_1_1physics_1_1Fixture.html#a77e40917a16d4a4e8af2ae0d32ca064c">eve::physics::Fixture::setDensity()</a>, <a class="el" href="classeve_1_1physics_1_1Fixture.html#a9cf2a85b2717c9c0e9025ed171e231a7">eve::physics::Fixture::setFriction()</a>, <a class="el" href="classeve_1_1physics_1_1Fixture.html#abaeff32d02ce5d474b8aa1a3d0badf87">eve::physics::Fixture::setGroupIndex()</a>, <a class="el" href="classeve_1_1physics_1_1Fixture.html#a64fba31a0ee807af35b2ff045488ddd3">eve::physics::Fixture::setMaskBits()</a>, <a class="el" href="classeve_1_1physics_1_1Fixture.html#afae3feddc01198eb7a2007ed61a0d457">eve::physics::Fixture::setRestitution()</a>, <a class="el" href="classeve_1_1physics_1_1Fixture.html#a0f7be22ac0d6494913a646c8831f6ffe">eve::physics::Fixture::setSensor()</a>, <a class="el" href="classeve_1_1physics_1_1Fixture.html#afaf827fd890809a1d2d0cb21d91357b1">eve::physics::Fixture::setTag()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ac64ed593b77f8919e531c181f8cbbd35">prepareWorld2D()</a>.</p>
+
+</div>
+</div>
+<a id="a6d1e6db4aaf1252a56ff21d891883ff2" name="a6d1e6db4aaf1252a56ff21d891883ff2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d1e6db4aaf1252a56ff21d891883ff2">&#9670;&#160;</a></span>restoreJoint3DParameters()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::physics::snapshot_detail::restoreJoint3DParameters </td>
+          <td>(</td>
+          <td class="paramtype">b3JointId&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate the complete parameter object before updating a live candidate joint; no retained references. </p>
+
+<p class="reference">References <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ECS_8cpp.html#acf26f1505f276ea0dbf631c4bf19727a">fields</a>, <a class="el" href="VulkanPathTracing_8cpp.html#a773b39d480759f67926cb18ae2219281">flags</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve_1_1physics_1_1force__detail.html#ae1af57269024562e911b8a1a5b74eaad">eve::physics::force_detail::invalid()</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="Joint3DParameters_8cpp.html#a45a662119334d3a9f01d11637ccd7cca">numbers</a>, <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a94cd04a749d4b0db912cbb4bde43343e">readBool()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a975bd347039f93c69f226d900a15804a">readFloatArray()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a091b11c851544a095fcb4013c2668a2f">prepareWorld3D()</a>.</p>
+
+</div>
+</div>
+<a id="a3a1a39830572c3e70c770ba613397b61" name="a3a1a39830572c3e70c770ba613397b61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a1a39830572c3e70c770ba613397b61">&#9670;&#160;</a></span>shapesTopologyValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> eve::physics::snapshot_detail::shapesTopologyValue </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classeve_1_1physics_1_1Shape3D.html">Shape3D</a> * &gt; &amp;&#160;</td>
+          <td class="paramname"><em>shapes</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, <a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, <a class="el" href="GraphicsShaderResources_8cpp.html#ac49da6a9b4532c873ea3cd746ab99862">shape</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a85c3a0ab4a6d1b35d3efe9a3c72185e2">eve::physics::WorldSnapshotAccess::shapeSource()</a>, and <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a8aa04648b6bb8310a314a11e8a51150a">make3DPayload()</a>, and <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>.</p>
+
+</div>
+</div>
+<a id="aa7099e1f2da630c8beb22a044ce1fa68" name="aa7099e1f2da630c8beb22a044ce1fa68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7099e1f2da630c8beb22a044ce1fa68">&#9670;&#160;</a></span>snapshotSchema()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> &gt; eve::physics::snapshot_detail::snapshotSchema </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>text</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad5577819bdd3dadf2ce8cd0c265ff6b5">eve::InvariantViolation</a>, <a class="el" href="classeve_1_1LogicalId.html#a3d7ec7fe9744fb14a31f90d7759de528">eve::LogicalId::parse()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World.html#afc035e6e34907807e8a76d7c1e37cae9">eve::physics::World::snapshot()</a>, and <a class="el" href="classeve_1_1physics_1_1World3D.html#a1389088e3478634fe7ea301c483281fb">eve::physics::World3D::snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="aeb4a2e8b17ba04eb3b0a616a8b92958f" name="aeb4a2e8b17ba04eb3b0a616a8b92958f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb4a2e8b17ba04eb3b0a616a8b92958f">&#9670;&#160;</a></span>validBodyType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::physics::snapshot_detail::validBodyType </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aa4287b40495fffbeb3aa895c086aaebc">parseBody2D()</a>, and <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#add90aa838b4d3369bb507ab7dc0b06fa">parseBody3D()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="ad5bb77e7263e6d38801e0763b5cbf655" name="ad5bb77e7263e6d38801e0763b5cbf655"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5bb77e7263e6d38801e0763b5cbf655">&#9670;&#160;</a></span>kSnapshot2DVersion</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::uint64_t eve::physics::snapshot_detail::kSnapshot2DVersion = 3</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ad0db7f9b208cf584c393cbca381c5013">checkEnvelope()</a>, and <a class="el" href="classeve_1_1physics_1_1World.html#afc035e6e34907807e8a76d7c1e37cae9">eve::physics::World::snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="a24fe5ffca476afab66239ca84adea6dc" name="a24fe5ffca476afab66239ca84adea6dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24fe5ffca476afab66239ca84adea6dc">&#9670;&#160;</a></span>kSnapshotVersion</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::uint64_t eve::physics::snapshot_detail::kSnapshotVersion = 3</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ad0db7f9b208cf584c393cbca381c5013">checkEnvelope()</a>, and <a class="el" href="classeve_1_1physics_1_1World3D.html#a1389088e3478634fe7ea301c483281fb">eve::physics::World3D::snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="a0435d1f0e5e8dcba62d260c65af74824" name="a0435d1f0e5e8dcba62d260c65af74824"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0435d1f0e5e8dcba62d260c65af74824">&#9670;&#160;</a></span>kWorld2DSchema</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::string_view eve::physics::snapshot_detail::kWorld2DSchema = &quot;physics:world2d&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World.html#a8e2101588809df071df0929a441e02c7">eve::physics::World::restore()</a>, and <a class="el" href="classeve_1_1physics_1_1World.html#afc035e6e34907807e8a76d7c1e37cae9">eve::physics::World::snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="a8e9e84dfd7445b44b548f45a53ea3ca0" name="a8e9e84dfd7445b44b548f45a53ea3ca0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e9e84dfd7445b44b548f45a53ea3ca0">&#9670;&#160;</a></span>kWorld2DType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::string_view eve::physics::snapshot_detail::kWorld2DType = &quot;physics.world2d&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ad0db7f9b208cf584c393cbca381c5013">checkEnvelope()</a>, <a class="el" href="classeve_1_1physics_1_1World.html#a8e2101588809df071df0929a441e02c7">eve::physics::World::restore()</a>, and <a class="el" href="classeve_1_1physics_1_1World.html#afc035e6e34907807e8a76d7c1e37cae9">eve::physics::World::snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="a4ff8040e514dbc9ca6c580965a5d49bc" name="a4ff8040e514dbc9ca6c580965a5d49bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ff8040e514dbc9ca6c580965a5d49bc">&#9670;&#160;</a></span>kWorld3DSchema</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::string_view eve::physics::snapshot_detail::kWorld3DSchema = &quot;physics:world3d&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>, and <a class="el" href="classeve_1_1physics_1_1World3D.html#a1389088e3478634fe7ea301c483281fb">eve::physics::World3D::snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="a801963c6edbaa12c2dc9dbd40c194e1d" name="a801963c6edbaa12c2dc9dbd40c194e1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a801963c6edbaa12c2dc9dbd40c194e1d">&#9670;&#160;</a></span>kWorld3DType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::string_view eve::physics::snapshot_detail::kWorld3DType = &quot;physics.world3d&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ad0db7f9b208cf584c393cbca381c5013">checkEnvelope()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>, and <a class="el" href="classeve_1_1physics_1_1World3D.html#a1389088e3478634fe7ea301c483281fb">eve::physics::World3D::snapshot()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

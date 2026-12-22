@@ -1,0 +1,475 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::animation::detail::PoseInertia Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation.html">animation</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation_1_1detail.html">detail</a></li><li class="navelem"><a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html">PoseInertia</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1animation_1_1detail_1_1PoseInertia-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::animation::detail::PoseInertia Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html" title="PoseInertia public API.">PoseInertia</a> public API.  
+ <a href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#details">More...</a></p>
+
+<p><code>#include &lt;PoseInertiaInternal.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a787edc7c047c7359e02fb57a8a799bd1" id="r_a787edc7c047c7359e02fb57a8a799bd1"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a787edc7c047c7359e02fb57a8a799bd1">Channels</a> = std::array&lt; float, 9 &gt;</td></tr>
+<tr class="separator:a787edc7c047c7359e02fb57a8a799bd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a777c75d18370db17285a7bedd34d4fe0" id="r_a777c75d18370db17285a7bedd34d4fe0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a777c75d18370db17285a7bedd34d4fe0">begin</a> (const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;<a class="el" href="AnimClip_8cpp.html#a55f386794c6ec78fe2b7247e245a3c37">previousTarget</a>, float seconds)</td></tr>
+<tr class="memdesc:a777c75d18370db17285a7bedd34d4fe0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Begins .  <br /></td></tr>
+<tr class="separator:a777c75d18370db17285a7bedd34d4fe0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2ff819fd1c47301320752bfe722addb8" id="r_a2ff819fd1c47301320752bfe722addb8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a2ff819fd1c47301320752bfe722addb8">remember</a> (const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, float <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>)</td></tr>
+<tr class="memdesc:a2ff819fd1c47301320752bfe722addb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remember.  <br /></td></tr>
+<tr class="separator:a2ff819fd1c47301320752bfe722addb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac408b5b6f4d2a725a5e1f210dbc13fc6" id="r_ac408b5b6f4d2a725a5e1f210dbc13fc6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#ac408b5b6f4d2a725a5e1f210dbc13fc6">apply</a> (const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, float elapsed, <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, std::span&lt; const float &gt; factors={}) const</td></tr>
+<tr class="memdesc:ac408b5b6f4d2a725a5e1f210dbc13fc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies .  <br /></td></tr>
+<tr class="separator:ac408b5b6f4d2a725a5e1f210dbc13fc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a59664fb11fcdd863bbcaf4f0d18b8dd8" id="r_a59664fb11fcdd863bbcaf4f0d18b8dd8"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a787edc7c047c7359e02fb57a8a799bd1">Channels</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a59664fb11fcdd863bbcaf4f0d18b8dd8">difference</a> (const <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, const <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>)</td></tr>
+<tr class="memdesc:a59664fb11fcdd863bbcaf4f0d18b8dd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Difference.  <br /></td></tr>
+<tr class="separator:a59664fb11fcdd863bbcaf4f0d18b8dd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:afbd2fdef15d0e7442d3db501f11ea782" id="r_afbd2fdef15d0e7442d3db501f11ea782"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a787edc7c047c7359e02fb57a8a799bd1">Channels</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#afbd2fdef15d0e7442d3db501f11ea782">offsets</a></td></tr>
+<tr class="separator:afbd2fdef15d0e7442d3db501f11ea782"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab544aea559cc6883885c9fd9854b1ca2" id="r_ab544aea559cc6883885c9fd9854b1ca2"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a787edc7c047c7359e02fb57a8a799bd1">Channels</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#ab544aea559cc6883885c9fd9854b1ca2">velocities</a></td></tr>
+<tr class="separator:ab544aea559cc6883885c9fd9854b1ca2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae3185be353d339c2817c6072adc86f03" id="r_ae3185be353d339c2817c6072adc86f03"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#ae3185be353d339c2817c6072adc86f03">previousOutput</a></td></tr>
+<tr class="separator:ae3185be353d339c2817c6072adc86f03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8947eb5597cafa7ad14cf1cbbe1acf69" id="r_a8947eb5597cafa7ad14cf1cbbe1acf69"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a8947eb5597cafa7ad14cf1cbbe1acf69">historyInterval</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a8947eb5597cafa7ad14cf1cbbe1acf69"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0493e983bcefb3b72796d4f2c0da42b4" id="r_a0493e983bcefb3b72796d4f2c0da42b4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a0493e983bcefb3b72796d4f2c0da42b4">duration</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a0493e983bcefb3b72796d4f2c0da42b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html" title="PoseInertia public API.">PoseInertia</a> public API. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
+<a id="a787edc7c047c7359e02fb57a8a799bd1" name="a787edc7c047c7359e02fb57a8a799bd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a787edc7c047c7359e02fb57a8a799bd1">&#9670;&#160;</a></span>Channels</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a787edc7c047c7359e02fb57a8a799bd1">eve::animation::detail::PoseInertia::Channels</a> =  std::array&lt;float, 9&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ac408b5b6f4d2a725a5e1f210dbc13fc6" name="ac408b5b6f4d2a725a5e1f210dbc13fc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac408b5b6f4d2a725a5e1f210dbc13fc6">&#9670;&#160;</a></span>apply()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::detail::PoseInertia::apply </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>elapsed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>output</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const float &gt;&#160;</td>
+          <td class="paramname"><em>factors</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Applies . </p>
+
+</div>
+</div>
+<a id="a777c75d18370db17285a7bedd34d4fe0" name="a777c75d18370db17285a7bedd34d4fe0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a777c75d18370db17285a7bedd34d4fe0">&#9670;&#160;</a></span>begin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::detail::PoseInertia::begin </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>previousTarget</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>seconds</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Begins . </p>
+
+<p class="reference">References <a class="el" href="AnimFullBodyIK_8cpp.html#a879433977cf1b60713c6a31704c91ab6">bone</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a59664fb11fcdd863bbcaf4f0d18b8dd8">difference()</a>, <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a0493e983bcefb3b72796d4f2c0da42b4">duration</a>, <a class="el" href="classeve_1_1animation_1_1AnimPose.html#a0ed094bb92a573ec49063c9c8074be78">eve::animation::AnimPose::getBoneCount()</a>, <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a8947eb5597cafa7ad14cf1cbbe1acf69">historyInterval</a>, <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, <a class="el" href="classeve_1_1animation_1_1AnimPose.html#ab2c58886bd52cd4167b21cad65a8a2a6">eve::animation::AnimPose::local()</a>, <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#afbd2fdef15d0e7442d3db501f11ea782">offsets</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#ae3185be353d339c2817c6072adc86f03">previousOutput</a>, <a class="el" href="AnimClip_8cpp.html#a55f386794c6ec78fe2b7247e245a3c37">previousTarget</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, and <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#ab544aea559cc6883885c9fd9854b1ca2">velocities</a>.</p>
+
+</div>
+</div>
+<a id="a59664fb11fcdd863bbcaf4f0d18b8dd8" name="a59664fb11fcdd863bbcaf4f0d18b8dd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59664fb11fcdd863bbcaf4f0d18b8dd8">&#9670;&#160;</a></span>difference()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a787edc7c047c7359e02fb57a8a799bd1">Channels</a> eve::animation::detail::PoseInertia::difference </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Difference. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a777c75d18370db17285a7bedd34d4fe0">begin()</a>.</p>
+
+</div>
+</div>
+<a id="a2ff819fd1c47301320752bfe722addb8" name="a2ff819fd1c47301320752bfe722addb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ff819fd1c47301320752bfe722addb8">&#9670;&#160;</a></span>remember()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::detail::PoseInertia::remember </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>output</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Remember. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1AnimPose.html#acc150d76b9d3ea4d86972aeaca80a220">eve::animation::AnimPose::copyFrom()</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a8947eb5597cafa7ad14cf1cbbe1acf69">historyInterval</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, and <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#ae3185be353d339c2817c6072adc86f03">previousOutput</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a0493e983bcefb3b72796d4f2c0da42b4" name="a0493e983bcefb3b72796d4f2c0da42b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0493e983bcefb3b72796d4f2c0da42b4">&#9670;&#160;</a></span>duration</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::detail::PoseInertia::duration = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a777c75d18370db17285a7bedd34d4fe0">begin()</a>.</p>
+
+</div>
+</div>
+<a id="a8947eb5597cafa7ad14cf1cbbe1acf69" name="a8947eb5597cafa7ad14cf1cbbe1acf69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8947eb5597cafa7ad14cf1cbbe1acf69">&#9670;&#160;</a></span>historyInterval</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::detail::PoseInertia::historyInterval = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a777c75d18370db17285a7bedd34d4fe0">begin()</a>, and <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a2ff819fd1c47301320752bfe722addb8">remember()</a>.</p>
+
+</div>
+</div>
+<a id="afbd2fdef15d0e7442d3db501f11ea782" name="afbd2fdef15d0e7442d3db501f11ea782"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbd2fdef15d0e7442d3db501f11ea782">&#9670;&#160;</a></span>offsets</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a787edc7c047c7359e02fb57a8a799bd1">Channels</a>&gt; eve::animation::detail::PoseInertia::offsets</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a777c75d18370db17285a7bedd34d4fe0">begin()</a>.</p>
+
+</div>
+</div>
+<a id="ae3185be353d339c2817c6072adc86f03" name="ae3185be353d339c2817c6072adc86f03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3185be353d339c2817c6072adc86f03">&#9670;&#160;</a></span>previousOutput</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> eve::animation::detail::PoseInertia::previousOutput</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a777c75d18370db17285a7bedd34d4fe0">begin()</a>, and <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a2ff819fd1c47301320752bfe722addb8">remember()</a>.</p>
+
+</div>
+</div>
+<a id="ab544aea559cc6883885c9fd9854b1ca2" name="ab544aea559cc6883885c9fd9854b1ca2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab544aea559cc6883885c9fd9854b1ca2">&#9670;&#160;</a></span>velocities</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a787edc7c047c7359e02fb57a8a799bd1">Channels</a>&gt; eve::animation::detail::PoseInertia::velocities</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1animation_1_1detail_1_1PoseInertia.html#a777c75d18370db17285a7bedd34d4fe0">begin()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/animation/<a class="el" href="PoseInertiaInternal_8h.html">PoseInertiaInternal.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

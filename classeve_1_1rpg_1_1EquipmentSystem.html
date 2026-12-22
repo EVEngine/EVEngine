@@ -1,0 +1,486 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rpg::EquipmentSystem类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rpg.html">rpg</a></li><li class="navelem"><a class="el" href="classeve_1_1rpg_1_1EquipmentSystem.html">EquipmentSystem</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="classeve_1_1rpg_1_1EquipmentSystem-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::rpg::EquipmentSystem类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>装备加成系统。 @thread 调用线程应与 <a class="el" href="classeve_1_1rpg_1_1RPGActor.html" title="属性 / 状态 / 技能三表合一的 ECS 实体。">RPGActor</a> 的 ECS 线程一致。  
+ <a href="classeve_1_1rpg_1_1EquipmentSystem.html#details">更多...</a></p>
+
+<p><code>#include &lt;EquipmentSystem.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a71df5d3f5ceb2717afd0c69dfec10c72" id="r_a71df5d3f5ceb2717afd0c69dfec10c72"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1EquipmentSystem.html#a71df5d3f5ceb2717afd0c69dfec10c72">registerItemStat</a> (const std::string &amp;<a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, const <a class="el" href="structeve_1_1rpg_1_1EquipmentStat.html">EquipmentStat</a> &amp;stat)</td></tr>
+<tr class="memdesc:a71df5d3f5ceb2717afd0c69dfec10c72"><td class="mdescLeft">&#160;</td><td class="mdescRight">为某物品 id 注册一条属性加成。  <br /></td></tr>
+<tr class="separator:a71df5d3f5ceb2717afd0c69dfec10c72"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f8b0658f7b232d2cc4104ab99df5a67" id="r_a2f8b0658f7b232d2cc4104ab99df5a67"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1EquipmentSystem.html#a2f8b0658f7b232d2cc4104ab99df5a67">registerItemStatsFromJson</a> (const std::string &amp;<a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, const std::string &amp;json)</td></tr>
+<tr class="memdesc:a2f8b0658f7b232d2cc4104ab99df5a67"><td class="mdescLeft">&#160;</td><td class="mdescRight">批量注册某物品的属性加成；返回成功条数。  <br /></td></tr>
+<tr class="separator:a2f8b0658f7b232d2cc4104ab99df5a67"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67ea9e2cd03409a12eeb50ec184c739b" id="r_a67ea9e2cd03409a12eeb50ec184c739b"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1EquipmentSystem.html#a67ea9e2cd03409a12eeb50ec184c739b">clearItemStats</a> (const std::string &amp;<a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>)</td></tr>
+<tr class="memdesc:a67ea9e2cd03409a12eeb50ec184c739b"><td class="mdescLeft">&#160;</td><td class="mdescRight">清除某物品的加成。  <br /></td></tr>
+<tr class="separator:a67ea9e2cd03409a12eeb50ec184c739b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c5a88e547ac1f00d9deec36966ae4d8" id="r_a9c5a88e547ac1f00d9deec36966ae4d8"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1EquipmentSystem.html#a9c5a88e547ac1f00d9deec36966ae4d8">clearAll</a> ()</td></tr>
+<tr class="memdesc:a9c5a88e547ac1f00d9deec36966ae4d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">清除全部物品加成注册。  <br /></td></tr>
+<tr class="separator:a9c5a88e547ac1f00d9deec36966ae4d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58f70daec181ae313307d7a7553c9c54" id="r_a58f70daec181ae313307d7a7553c9c54"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1EquipmentSystem.html#a58f70daec181ae313307d7a7553c9c54">statItemCount</a> ()</td></tr>
+<tr class="memdesc:a58f70daec181ae313307d7a7553c9c54"><td class="mdescLeft">&#160;</td><td class="mdescRight">已注册加成的物品数量。  <br /></td></tr>
+<tr class="separator:a58f70daec181ae313307d7a7553c9c54"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4237eccf436daff9756251e21492226d" id="r_a4237eccf436daff9756251e21492226d"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1EquipmentSystem.html#a4237eccf436daff9756251e21492226d">syncEquipModifiers</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html">eve::inventory::EquipmentSet</a> *equip)</td></tr>
+<tr class="memdesc:a4237eccf436daff9756251e21492226d"><td class="mdescLeft">&#160;</td><td class="mdescRight">把装备栏当前装备同步为 actor 属性修改器（先清旧再施加）。  <br /></td></tr>
+<tr class="separator:a4237eccf436daff9756251e21492226d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e8ad36919d47f20461861593bbdd8d1" id="r_a1e8ad36919d47f20461861593bbdd8d1"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1EquipmentSystem.html#a1e8ad36919d47f20461861593bbdd8d1">projectSlot</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> &amp;<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, std::string_view <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1EquipmentStat.html">EquipmentStat</a> &gt; <a class="el" href="RPGBalance_8cpp.html#a6ee7f80979d543d54945406be65ef64a">stats</a>)</td></tr>
+<tr class="memdesc:a1e8ad36919d47f20461861593bbdd8d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically replace one equipment slot's modifier projection from an owning definition's stats.  <br /></td></tr>
+<tr class="separator:a1e8ad36919d47f20461861593bbdd8d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>装备加成系统。 @thread 调用线程应与 <a class="el" href="classeve_1_1rpg_1_1RPGActor.html" title="属性 / 状态 / 技能三表合一的 ECS 实体。">RPGActor</a> 的 ECS 线程一致。 </p>
+</div><h2 class="groupheader">成员函数说明</h2>
+<a id="a9c5a88e547ac1f00d9deec36966ae4d8" name="a9c5a88e547ac1f00d9deec36966ae4d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c5a88e547ac1f00d9deec36966ae4d8">&#9670;&#160;</a></span>clearAll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::EquipmentSystem::clearAll </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>清除全部物品加成注册。 </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPG.html#a1b4956f547ea7ec438c9575c64a7eeb5">eve::rpg::RPG::clearAllItemStats()</a>.</p>
+
+</div>
+</div>
+<a id="a67ea9e2cd03409a12eeb50ec184c739b" name="a67ea9e2cd03409a12eeb50ec184c739b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67ea9e2cd03409a12eeb50ec184c739b">&#9670;&#160;</a></span>clearItemStats()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::EquipmentSystem::clearItemStats </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>itemId</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>清除某物品的加成。 </p>
+
+<p class="reference">引用了 <a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPG.html#a2f48011a3ae4630ced22a252a4ab0886">eve::rpg::RPG::clearItemStats()</a>.</p>
+
+</div>
+</div>
+<a id="a1e8ad36919d47f20461861593bbdd8d1" name="a1e8ad36919d47f20461861593bbdd8d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e8ad36919d47f20461861593bbdd8d1">&#9670;&#160;</a></span>projectSlot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt; eve::rpg::EquipmentSystem::projectSlot </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> &amp;&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>slot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1EquipmentStat.html">EquipmentStat</a> &gt;&#160;</td>
+          <td class="paramname"><em>stats</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Atomically replace one equipment slot's modifier projection from an owning definition's stats. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">actor</td><td>Borrowed actor; the caller owns its world and definition data. </td></tr>
+    <tr><td class="paramname">slot</td><td>Nonempty equipment slot; previous equip:slot modifiers are replaced. </td></tr>
+    <tr><td class="paramname">stats</td><td>Definition stats, borrowed only during this call; empty stats unequip the slot. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Applied modifier count, or invalid data without changing actor attributes. @thread Actor owner thread. No callbacks, registry writes or retained references. @cost Copies this actor's attribute set once per slot; synchronize on equipment changes, not per frame. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a6ecc2597ca6408b773407f1343548162">eve::attributes::AttributeModifier::attribute</a>, <a class="el" href="classeve_1_1rpg_1_1AttributeSystem.html#ad010e56312071ad2f9df7de04060419c">eve::rpg::AttributeSystem::customOps()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a27cefcd1addab4fe9cfb86dcdf7fb503">eve::attributes::AttributeModifier::operation</a>, <a class="el" href="namespaceeve_1_1attributes.html#afddd059f011cae73bd2ca10b6b6e5149">eve::attributes::parseAttributeOperation()</a>, <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a5d42e9bdb964933d699df8ecf83c3e04">eve::attributes::AttributeModifier::policyId</a>, <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a300ff947c551910caa30802cb3ef13f0">eve::attributes::AttributeModifier::priority</a>, <a class="el" href="SceneCapabilities_8cpp.html#aa72a7853b4a4529a809c8ecd8b06ce9b">removed</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a8f18d4c7ee6ae9ba6e43c93c46263ed6">eve::attributes::AttributeModifier::source</a>, <a class="el" href="RPGBalance_8cpp.html#a6ee7f80979d543d54945406be65ef64a">stats</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a0a6e169d49c93d6e492bc5853bdb405c">eve::attributes::AttributeModifier::value</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1EquipmentSystem.html#a4237eccf436daff9756251e21492226d">syncEquipModifiers()</a>.</p>
+
+</div>
+</div>
+<a id="a71df5d3f5ceb2717afd0c69dfec10c72" name="a71df5d3f5ceb2717afd0c69dfec10c72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71df5d3f5ceb2717afd0c69dfec10c72">&#9670;&#160;</a></span>registerItemStat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::EquipmentSystem::registerItemStat </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>itemId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1rpg_1_1EquipmentStat.html">EquipmentStat</a> &amp;&#160;</td>
+          <td class="paramname"><em>stat</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>为某物品 id 注册一条属性加成。 </p>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1rpg_1_1EquipmentStat.html#a5d02069f23e28a87cd7ad5a0f891782e">eve::rpg::EquipmentStat::attribute</a> , 以及 <a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>.</p>
+
+</div>
+</div>
+<a id="a2f8b0658f7b232d2cc4104ab99df5a67" name="a2f8b0658f7b232d2cc4104ab99df5a67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f8b0658f7b232d2cc4104ab99df5a67">&#9670;&#160;</a></span>registerItemStatsFromJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rpg::EquipmentSystem::registerItemStatsFromJson </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>itemId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>json</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>批量注册某物品的属性加成；返回成功条数。 </p>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1rpg_1_1EquipmentStat.html#a5d02069f23e28a87cd7ad5a0f891782e">eve::rpg::EquipmentStat::attribute</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="structeve_1_1rpg_1_1EquipmentStat.html#ab7bc9a765ea869f68fce926df738652d">eve::rpg::EquipmentStat::op</a>, <a class="el" href="classeve_1_1json_1_1Document.html#acdc53c6204e9e091bdff29afd52e8da2">eve::json::Document::parse()</a>, <a class="el" href="structeve_1_1rpg_1_1EquipmentStat.html#a118b7efa6f535eb659a3201556b28f32">eve::rpg::EquipmentStat::priority</a>, <a class="el" href="classeve_1_1json_1_1Document.html#afdd3eec39a97293ceb9bd1499d46c08e">eve::json::Document::root()</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="classeve_1_1json_1_1Document.html#a0b9fa2a18dbb8cae05b8740958710af6">eve::json::Document::valid()</a> , 以及 <a class="el" href="structeve_1_1rpg_1_1EquipmentStat.html#a894641ec80d16fbae318c4e33c0461e1">eve::rpg::EquipmentStat::value</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPG.html#a72d09dcd6974ba0076154c859baa6968">eve::rpg::RPG::registerItemStatsFromJson()</a>.</p>
+
+</div>
+</div>
+<a id="a58f70daec181ae313307d7a7553c9c54" name="a58f70daec181ae313307d7a7553c9c54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58f70daec181ae313307d7a7553c9c54">&#9670;&#160;</a></span>statItemCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rpg::EquipmentSystem::statItemCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>已注册加成的物品数量。 </p>
+
+<p class="reference">引用了 <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPG.html#a39d20a38fe7584445f4e4d5a8691dc62">eve::rpg::RPG::getItemStatCount()</a>.</p>
+
+</div>
+</div>
+<a id="a4237eccf436daff9756251e21492226d" name="a4237eccf436daff9756251e21492226d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4237eccf436daff9756251e21492226d">&#9670;&#160;</a></span>syncEquipModifiers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rpg::EquipmentSystem::syncEquipModifiers </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html">eve::inventory::EquipmentSet</a> *&#160;</td>
+          <td class="paramname"><em>equip</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>把装备栏当前装备同步为 actor 属性修改器（先清旧再施加）。 </p>
+<dl class="section return"><dt>返回</dt><dd>本次实际施加的修改器条数。 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="Coupling3DStep_8cpp.html#abcdfbe97af1ae63e815a492500972673">applied</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html#acc4a5a163f3fdab00aebc62da819270f">eve::inventory::EquipmentSet::getSlotCount()</a>, <a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html#ab4757d91f79f52ff3c19cd9808cf68ac">eve::inventory::EquipmentSet::getSlotItemId()</a>, <a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html#a4837edf3a1084ce299d528f27fd6ab70">eve::inventory::EquipmentSet::getSlotName()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html#aae63fbcb0f4863f995fb9ea1ad49424d">eve::inventory::EquipmentSet::isSlotEmpty()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, <a class="el" href="namespaceeve_1_1rpg.html#a079cebc882f6496ca804e05978be9fe7">eve::rpg::kEquipmentEnhanceProp</a>, <a class="el" href="classeve_1_1rpg_1_1EquipmentUpgrade.html#a8f93326b10c99a49475feb93f08e8125">eve::rpg::EquipmentUpgrade::parseEnhanceLevel()</a>, <a class="el" href="classeve_1_1rpg_1_1EquipmentSystem.html#a1e8ad36919d47f20461861593bbdd8d1">projectSlot()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a> , 以及 <a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html#ab9dd0a22561e8e34d822c129e4832657">eve::inventory::EquipmentSet::stackAt()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1ForgeBench.html#a957eef03370f68c7f1de9a60ef1509db">eve::rpg::ForgeBench::syncEquipment()</a> , 以及 <a class="el" href="classeve_1_1rpg_1_1RPG.html#a0368f772791a2836063832c8936f6aa4">eve::rpg::RPG::syncEquipModifiers()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/rpg/<a class="el" href="EquipmentSystem_8h.html">EquipmentSystem.h</a></li>
+<li>src/modules/rpg/<a class="el" href="EquipmentSystem_8cpp.html">EquipmentSystem.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

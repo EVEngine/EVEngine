@@ -1,0 +1,320 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::weapon::CapturedWeapon Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1weapon.html">weapon</a></li><li class="navelem"><a class="el" href="structeve_1_1weapon_1_1CapturedWeapon.html">CapturedWeapon</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1weapon_1_1CapturedWeapon-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::weapon::CapturedWeapon Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Complete native weapon component facts without runtime pointers or borrowed definition ownership.  
+ <a href="structeve_1_1weapon_1_1CapturedWeapon.html#details">More...</a></p>
+
+<p><code>#include &lt;WeaponCapture.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a6888b6b24e3825e40d9c607868aa1bc7" id="r_a6888b6b24e3825e40d9c607868aa1bc7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1weapon_1_1WeaponEntity_1_1Identity.html">WeaponEntity::Identity</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1CapturedWeapon.html#a6888b6b24e3825e40d9c607868aa1bc7">identity</a></td></tr>
+<tr class="separator:a6888b6b24e3825e40d9c607868aa1bc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0b13a7c1612af9db38f48dd369b1cca" id="r_ab0b13a7c1612af9db38f48dd369b1cca"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1weapon_1_1WeaponEntity_1_1DefinitionBinding.html">WeaponEntity::DefinitionBinding</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1CapturedWeapon.html#ab0b13a7c1612af9db38f48dd369b1cca">binding</a></td></tr>
+<tr class="separator:ab0b13a7c1612af9db38f48dd369b1cca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed7effc48170b820fcd4fe1bcf8df215" id="r_aed7effc48170b820fcd4fe1bcf8df215"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1weapon_1_1WeaponDefinition.html">WeaponDefinition</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1CapturedWeapon.html#aed7effc48170b820fcd4fe1bcf8df215">definition</a></td></tr>
+<tr class="separator:aed7effc48170b820fcd4fe1bcf8df215"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0418361b61cbe0be94a3a6f7bbcc1bf2" id="r_a0418361b61cbe0be94a3a6f7bbcc1bf2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1weapon_1_1WeaponRuntimeState.html">WeaponRuntimeState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1CapturedWeapon.html#a0418361b61cbe0be94a3a6f7bbcc1bf2">state</a></td></tr>
+<tr class="separator:a0418361b61cbe0be94a3a6f7bbcc1bf2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a03c8861a780905fce46ba49c43d957e3" id="r_a03c8861a780905fce46ba49c43d957e3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1weapon_1_1AttackRequest.html">AttackRequest</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1CapturedWeapon.html#a03c8861a780905fce46ba49c43d957e3">request</a></td></tr>
+<tr class="separator:a03c8861a780905fce46ba49c43d957e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1e99a4db0da5993f4de8f8d4ca2a4ce" id="r_ad1e99a4db0da5993f4de8f8d4ca2a4ce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1CapturedWeapon.html#ad1e99a4db0da5993f4de8f8d4ca2a4ce">target</a></td></tr>
+<tr class="separator:ad1e99a4db0da5993f4de8f8d4ca2a4ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af56a67291f328e8f95ab93514a461449" id="r_af56a67291f328e8f95ab93514a461449"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structeve_1_1weapon_1_1AttackStageSpec.html">AttackStageSpec</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1CapturedWeapon.html#af56a67291f328e8f95ab93514a461449">stages</a></td></tr>
+<tr class="separator:af56a67291f328e8f95ab93514a461449"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6628fbf1b547a5718c9ed4ffe6ecbc76" id="r_a6628fbf1b547a5718c9ed4ffe6ecbc76"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1weapon_1_1WeaponEntity_1_1Aim.html">WeaponEntity::Aim</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1CapturedWeapon.html#a6628fbf1b547a5718c9ed4ffe6ecbc76">aim</a></td></tr>
+<tr class="separator:a6628fbf1b547a5718c9ed4ffe6ecbc76"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91c27ad9068461e58ba7d56beca03579" id="r_a91c27ad9068461e58ba7d56beca03579"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structeve_1_1weapon_1_1CapturedWeaponAttributes.html">CapturedWeaponAttributes</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1CapturedWeapon.html#a91c27ad9068461e58ba7d56beca03579">attributes</a></td></tr>
+<tr class="separator:a91c27ad9068461e58ba7d56beca03579"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad42770e3ca65b9fad5bed71bfc8c05e5" id="r_ad42770e3ca65b9fad5bed71bfc8c05e5"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html">CapturedAmmoPool</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1CapturedWeapon.html#ad42770e3ca65b9fad5bed71bfc8c05e5">pool</a></td></tr>
+<tr class="separator:ad42770e3ca65b9fad5bed71bfc8c05e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Complete native weapon component facts without runtime pointers or borrowed definition ownership. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>request.targetHandle is always empty; target retains the stable correspondence instead. Absent attributes means the component was missing; uninitialized projections retain their seed flag. <a class="el" href="structeve_1_1weapon_1_1Resource.html" title="运行时触发资源（实体组件）。">Resource</a> remains authoritative until canonical initialization. Restoration still requires native target admission. </dd></dl>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a6628fbf1b547a5718c9ed4ffe6ecbc76" name="a6628fbf1b547a5718c9ed4ffe6ecbc76"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6628fbf1b547a5718c9ed4ffe6ecbc76">&#9670;&#160;</a></span>aim</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1weapon_1_1WeaponEntity_1_1Aim.html">WeaponEntity::Aim</a> eve::weapon::CapturedWeapon::aim</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a91c27ad9068461e58ba7d56beca03579" name="a91c27ad9068461e58ba7d56beca03579"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91c27ad9068461e58ba7d56beca03579">&#9670;&#160;</a></span>attributes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="structeve_1_1weapon_1_1CapturedWeaponAttributes.html">CapturedWeaponAttributes</a>&gt; eve::weapon::CapturedWeapon::attributes</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab0b13a7c1612af9db38f48dd369b1cca" name="ab0b13a7c1612af9db38f48dd369b1cca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0b13a7c1612af9db38f48dd369b1cca">&#9670;&#160;</a></span>binding</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1weapon_1_1WeaponEntity_1_1DefinitionBinding.html">WeaponEntity::DefinitionBinding</a> eve::weapon::CapturedWeapon::binding</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aed7effc48170b820fcd4fe1bcf8df215" name="aed7effc48170b820fcd4fe1bcf8df215"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed7effc48170b820fcd4fe1bcf8df215">&#9670;&#160;</a></span>definition</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1weapon_1_1WeaponDefinition.html">WeaponDefinition</a> eve::weapon::CapturedWeapon::definition</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6888b6b24e3825e40d9c607868aa1bc7" name="a6888b6b24e3825e40d9c607868aa1bc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6888b6b24e3825e40d9c607868aa1bc7">&#9670;&#160;</a></span>identity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1weapon_1_1WeaponEntity_1_1Identity.html">WeaponEntity::Identity</a> eve::weapon::CapturedWeapon::identity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad42770e3ca65b9fad5bed71bfc8c05e5" name="ad42770e3ca65b9fad5bed71bfc8c05e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad42770e3ca65b9fad5bed71bfc8c05e5">&#9670;&#160;</a></span>pool</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html">CapturedAmmoPool</a>&gt; eve::weapon::CapturedWeapon::pool</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a03c8861a780905fce46ba49c43d957e3" name="a03c8861a780905fce46ba49c43d957e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03c8861a780905fce46ba49c43d957e3">&#9670;&#160;</a></span>request</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1weapon_1_1AttackRequest.html">AttackRequest</a> eve::weapon::CapturedWeapon::request</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af56a67291f328e8f95ab93514a461449" name="af56a67291f328e8f95ab93514a461449"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af56a67291f328e8f95ab93514a461449">&#9670;&#160;</a></span>stages</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="structeve_1_1weapon_1_1AttackStageSpec.html">AttackStageSpec</a>&gt; eve::weapon::CapturedWeapon::stages</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0418361b61cbe0be94a3a6f7bbcc1bf2" name="a0418361b61cbe0be94a3a6f7bbcc1bf2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0418361b61cbe0be94a3a6f7bbcc1bf2">&#9670;&#160;</a></span>state</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1weapon_1_1WeaponRuntimeState.html">WeaponRuntimeState</a> eve::weapon::CapturedWeapon::state</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad1e99a4db0da5993f4de8f8d4ca2a4ce" name="ad1e99a4db0da5993f4de8f8d4ca2a4ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1e99a4db0da5993f4de8f8d4ca2a4ce">&#9670;&#160;</a></span>target</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> eve::weapon::CapturedWeapon::target</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/weapon/<a class="el" href="WeaponCapture_8h.html">WeaponCapture.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

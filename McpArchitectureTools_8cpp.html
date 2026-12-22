@@ -1,0 +1,409 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/engine/devtools/McpArchitectureTools.cpp 文件参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_2052808828190f934b76e979ee65af8a.html">engine</a></li><li class="navelem"><a class="el" href="dir_3a7b6b76fa35de02dad03b6cb9ae0de0.html">devtools</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">McpArchitectureTools.cpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="McpArchitectureTools_8hpp.html">devtools/McpArchitectureTools.hpp</a>&quot;</code><br />
+<code>#include &lt;Poco/JSON/Parser.h&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;map&gt;</code><br />
+<code>#include &lt;queue&gt;</code><br />
+<code>#include &lt;set&gt;</code><br />
+<code>#include &quot;<a class="el" href="BindingContracts_8h.html">common/BindingContracts.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ScriptCompiler_8h.html">common/ScriptCompiler.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="McpJson_8hpp.html">devtools/McpJson.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="McpProjectIndexTools_8hpp.html">devtools/McpProjectIndexTools.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="McpToolFamilies_8hpp.html">devtools/McpToolFamilies.hpp</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1dev" id="r_namespaceeve_1_1dev"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dev.html">eve::dev</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ae932b3977d3db2a3ec14e13ef5dea08d" id="r_ae932b3977d3db2a3ec14e13ef5dea08d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dev.html#ae932b3977d3db2a3ec14e13ef5dea08d">eve::dev::isMcpArchitectureTool</a> (std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:ae932b3977d3db2a3ec14e13ef5dea08d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read-only architecture queries derived from the build's binding registry.  <br /></td></tr>
+<tr class="separator:ae932b3977d3db2a3ec14e13ef5dea08d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ab0f6145dabd7e140d8f40102d38110" id="r_a8ab0f6145dabd7e140d8f40102d38110"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dev.html#a8ab0f6145dabd7e140d8f40102d38110">eve::dev::callMcpArchitectureTool</a> (std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, Object::Ptr args)</td></tr>
+<tr class="separator:a8ab0f6145dabd7e140d8f40102d38110"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a80ff5b8a19d747a0de3948dc09ac530d" id="r_a80ff5b8a19d747a0de3948dc09ac530d"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dev.html#a80ff5b8a19d747a0de3948dc09ac530d">eve::dev::mcpArchitectureToolSchemas</a> ()</td></tr>
+<tr class="memdesc:a80ff5b8a19d747a0de3948dc09ac530d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comma-free schema objects for the read-only architecture tools. @ownership Borrowed view of process-owned immutable schema text. @lifetime Valid for the remainder of the process after first initialization. @thread Static initialization is synchronized; subsequent reads are safe.  <br /></td></tr>
+<tr class="separator:a80ff5b8a19d747a0de3948dc09ac530d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">变量说明</h2>
+<a id="a7dd51963d5acf71f5ba19d4b3e49e0ba" name="a7dd51963d5acf71f5ba19d4b3e49e0ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7dd51963d5acf71f5ba19d4b3e49e0ba">&#9670;&#160;</a></span>adjacency</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;std::string, std::vector&lt;size_t&gt; &gt; adjacency</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#ab85f3ed2c50685b1ab8be6e0c8675ac7">eve::procgen::road::detail::bakePlacementPoints()</a> , 以及 <a class="el" href="classeve_1_1physics_1_1ClothModel.html#a77dd5145a56a66ce672ee8092ec71ec4">eve::physics::ClothModel::fromTriangles()</a>.</p>
+
+</div>
+</div>
+<a id="a74af3340d5ad8a2bb51ad9a85cb49cd6" name="a74af3340d5ad8a2bb51ad9a85cb49cd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74af3340d5ad8a2bb51ad9a85cb49cd6">&#9670;&#160;</a></span>coverage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string coverage</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1localization__editing_1_1LocalizationDocument.html#a769af7c75ab4744a182b3204d49339be">eve::localization_editing::LocalizationDocument::analyze()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadTerrainWorkspace.html#a0e9c32f6bb5afec53e927456db55c74c">eve::procgen::road::RoadTerrainWorkspace::applyBatch()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainMeshStampBuilder.html#acf52dbc6b15fbb1970e4de2727bdf55a">eve::procgen::TerrainMeshStampBuilder::bake()</a>, <a class="el" href="namespaceeve_1_1map.html#a47d27438f2d89df264ba98e48ab7e74e">eve::map::bakeDualGridTransitionAtlas()</a>, <a class="el" href="namespaceeve_1_1decal.html#a6cf897ba61f621cf2703e554c36cd522">eve::decal::bakeProceduralDecal()</a>, <a class="el" href="classeve_1_1fluids_1_1FluidSurfaceRenderer.html#a88080e8f635385e82710c644d7559bb2">eve::fluids::FluidSurfaceRenderer::compositeConfiguredSceneRefraction()</a>, <a class="el" href="classeve_1_1fluids_1_1FluidSurfaceRenderer.html#af36b46b3cc5f0155f89d35d36a73a3e5">eve::fluids::FluidSurfaceRenderer::compositeSceneRefraction()</a>, <a class="el" href="namespaceeve_1_1agent.html#a946ee914b2307eb1f978058ef87cddf7">eve::agent::encodeReport()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa328908cdb7dcd5d553cad7241cfd933">eve::procgen::generateTreeMesh()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a164e1400e755299c673cf840046626c9">eve::procgen::road::makeRoadProfile()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a81df5ee8aaf006c2f939ad10d13730d0">eve::asset_import::prepareUnityVegetationMaterial()</a>, <a class="el" href="namespaceeve_1_1agent.html#a772e24736c4050212eb7c8b444b45282">eve::agent::run()</a>, <a class="el" href="classeve_1_1graphics_1_1FogVolume.html#a2ea7aaa2679716b62243bbfe2ca47167">eve::graphics::FogVolume::sampleExtinction()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a542646ee8afef9d53ffcf4a6cbccac8f">eve::graphics::scoreSpotShadowCandidate()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a49f7c7a2067c9053748abdea5852174b">eve::graphics::Volumetric::setCloudCoverage()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a11412e38a7e9127a84415b7170e9f46d">eve::graphics::vulkan::Graphics::setCloudShadows()</a> , 以及 <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#ab36a13f3809b74efd90969981c53ecf4">eve::graphics::webgpu::Graphics::setCloudShadows()</a>.</p>
+
+</div>
+</div>
+<a id="a6e1a666aaa9b44fde4499dd9e35b493f" name="a6e1a666aaa9b44fde4499dd9e35b493f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e1a666aaa9b44fde4499dd9e35b493f">&#9670;&#160;</a></span>edges</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;Edge&gt; edges</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1procgen_1_1TerrainMeshBuilder.html#a0992ecb955b7a593e95b853b5754a535">eve::procgen::TerrainMeshBuilder::build()</a>, <a class="el" href="classeve_1_1fluids_1_1FluidSurfaceBinding.html#a3d1940e53ffdcd4e7b88ec62ab4fdef4">eve::fluids::FluidSurfaceBinding::build()</a>, <a class="el" href="classeve_1_1dev_1_1CallGraph.html#aa2d30978aa6c6affdf91bbf793d61ec3">eve::dev::CallGraph::callEdges()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a1e6910fe839c91ccacb70e395c6dde7d">eve::procgen::road::captureRoadNetwork()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a3c7c150e3e22583ab3c0d53ff6674b1d">eve::climbing::decodeClimbingAnchorGraphDefinition()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8819a2080e6c06a36ea666ddbebad957">eve::procgen_editing::detail::decodeUnmergeNodes()</a>, <a class="el" href="structeve_1_1script_1_1ScriptModuleResolver_1_1Impl.html#a1aab844379bb4aee147e6a26ef0cd946">eve::script::ScriptModuleResolver::Impl::dependencyCallback()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#a8ead7e62ee003213d81fe56e28593c28">eve::graphics::PrimitiveSceneCanvas3D::drawAabb()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#a8c57a79d87e609299d80a2ca67d64e6b">eve::graphics::PrimitiveSceneCanvas3D::drawFrustum()</a>, <a class="el" href="namespaceeve_1_1climbing.html#acb005058106cff42bb87285307d8d5c0">eve::climbing::encodeClimbingAnchorGraphDefinition()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a40f135d5b74790037e329e75f990e0a9">eve::procgen_editing::detail::encodeUnmergeNodes()</a>, <a class="el" href="namespaceeve_1_1pixelworld__physics.html#a3b1879dec7f6d5e1b131b7cc50f08c84">eve::pixelworld_physics::extractTerrainContours()</a>, <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a66cdf7ed5067fc1085a991ce5673b842">eve::dev::CallGraph::formatErrorReport()</a>, <a class="el" href="classeve_1_1physics_1_1ClothModel.html#a77dd5145a56a66ce672ee8092ec71ec4">eve::physics::ClothModel::fromTriangles()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a229430539d645bd139ccbb7444c6c994">eve::procgen_editing::RoadNetworkEditTarget::loadSnapshot()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a5d28d7445227fdb7a78bb251404fdb86">eve::procgen::marchingCubes()</a>, <a class="el" href="classeve_1_1script_1_1ScriptModuleResolver.html#afd22ea59f8cae2421702f478508e0913">eve::script::ScriptModuleResolver::prepareDependencies()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a091b11c851544a095fcb4013c2668a2f">eve::physics::snapshot_detail::prepareWorld3D()</a>, <a class="el" href="structeve_1_1script_1_1ScriptModuleResolver_1_1Impl.html#abfc1088917b4f66561e10e7c0741f9ec">eve::script::ScriptModuleResolver::Impl::reloadAffected()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a82cb2448d9385de4af28d394c3fc91e6">eve::procgen::road::restoreRoadNetwork()</a>, <a class="el" href="namespaceeve_1_1model3d_1_1detail.html#a2bc2a5bdfe35ec66cd6eddc2f6094e81">eve::model3d::detail::smoothNormals()</a>, <a class="el" href="classeve_1_1tactics_1_1TacticsPersistence.html#a5bce7ba64b8a7eb4de6aef77b15324dd">eve::tactics::TacticsPersistence::snapshot()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a8875b198c5ce265cb453bac6b30598ee">eve::procgen_editing::RoadNetworkEditTarget::snapshotValue()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a0a2cb3416e332b9f59d5fc12b214b6d2">eve::climbing::ClimbingRuntime::transitionAnchor()</a>, <a class="el" href="structeve_1_1physics_1_1FractureGeometry.html#a04841370015246f46de1a372974c1a53">eve::physics::FractureGeometry::validate()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a69a698d51a87b7850bd52833191c883a">eve::climbing::validateClimbingAnchorGraphDefinition()</a> , 以及 <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a81a285c26e9c8cfaad8bcc99f4b24e6d">eve::procgen::road::detail::validateConnectionAsset()</a>.</p>
+
+</div>
+</div>
+<a id="a74fbe19815e92b81c09eb882e6565186" name="a74fbe19815e92b81c09eb882e6565186"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74fbe19815e92b81c09eb882e6565186">&#9670;&#160;</a></span>evidence</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string evidence</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1dev.html#adfc6588db65de21d0efccdb398e027ef">eve::dev::callAgentDevelopmentTool()</a>, <a class="el" href="namespaceeve_1_1dev.html#a58b0995cf74a06ac4a48aed905ae33fd">eve::dev::callSceneSearch()</a>, <a class="el" href="classeve_1_1scene__editor_1_1SceneEditorSession.html#ab84416b43eff717bee274f3ede2df727">eve::scene_editor::SceneEditorSession::checkRelationPlacement()</a>, <a class="el" href="namespaceeve_1_1scene__editor.html#a7bbf30708392699131ed3917fb573dad">eve::scene_editor::evaluateSceneVisualRelations()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1GuideCaptureService.html#a53e20e39b728bb5cbb0d808f51a697d3">eve::graphics::vulkan::Graphics::GuideCaptureService::fail()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a5e7d218077ae5e08b14a4206e982ed0f">eve::graphics::vulkan::Graphics::InspectionService::poll()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1GuideCaptureService.html#a1775ff35e805498eb56315933f6f21bb">eve::graphics::vulkan::Graphics::GuideCaptureService::poll()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1GuideCaptureService.html#aac0bca297e0b3922f675271ca10b4ba1">eve::graphics::vulkan::Graphics::GuideCaptureService::publishCurrentShot()</a>, <a class="el" href="classeve_1_1scene_1_1SceneSearch.html#aa4b73f2b7aa1121e85a24866150db1dc">eve::scene::SceneSearch::query()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a187a1d8f3bc6a2b7a74f4be6b91033a4">eve::graphics::vulkan::Graphics::InspectionService::record()</a> , 以及 <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1GuideCaptureService.html#a3803aa8a4698b4f5c2b1630bcf48d6d3">eve::graphics::vulkan::Graphics::GuideCaptureService::recordCurrentShot()</a>.</p>
+
+</div>
+</div>
+<a id="a2d1843c1b4523a32769ad2efe50e344c" name="a2d1843c1b4523a32769ad2efe50e344c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d1843c1b4523a32769ad2efe50e344c">&#9670;&#160;</a></span>fingerprint</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string fingerprint</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1procgen.html#ad6dfe73499df314af8a06a0dccd7fea3">eve::procgen::applyPointDelta()</a>, <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a2becc0c356e960cedd1417b0eb357da5">eve::pixelworld::PixelWorld::restoreSnapshot()</a> , 以及 <a class="el" href="classeve_1_1editor_1_1DiskAssetCatalog.html#a1060c7543093085ed36672a611999e2b">eve::editor::DiskAssetCatalog::scan()</a>.</p>
+
+</div>
+</div>
+<a id="ad1b6861c9cfa34da8ef12c5bb1cf2114" name="ad1b6861c9cfa34da8ef12c5bb1cf2114"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1b6861c9cfa34da8ef12c5bb1cf2114">&#9670;&#160;</a></span>from</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string from</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1SnapshotMigrationChain.html#ade3c84d0f6d53d9e203f130a01989ebe">eve::SnapshotMigrationChain::add()</a>, <a class="el" href="classeve_1_1tactics_1_1BoardState.html#ac8452e09da3ac829e954772332f951e7">eve::tactics::BoardState::addEdge()</a>, <a class="el" href="classeve_1_1tactics_1_1Tactics.html#a01049378b2a6295a95e13233ab593e53">eve::tactics::Tactics::addEdge()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#a8df1eb7f9bc72d18945e84b66b521ce5">eve::procgen::road::RoadNetwork::addEdge()</a>, <a class="el" href="classeve_1_1animation_1_1AnimStateMachine.html#a208fd4db8d3c016125fbaa601b950bff">eve::animation::AnimStateMachine::addTransition()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a7e7169dac6b0131dd0c4d231c4506868">eve::procgen::road::bakeBridge()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a6ab9c6afb968cb8c472d65718ab4c067">eve::procgen::road::bakeRoadNetwork()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a85d4337c82e7d8439eb383c47ec8768d">eve::graphics::webgpu::Graphics::beginFrameReadback()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a01b51df7e692e2f278dc7f4fd6a94406">eve::stylize::pixelfx::rig::Rasterizer::State::blade()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationStateGraphRuntimeBuilder.html#ac3caee7759cb2594af54cecebed920f1">eve::animation_editing::AnimationStateGraphRuntimeBuilder::build()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#a174032c88f8247861bda51e51d63c3c6">eve::hexmap::buildRoadMesh()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationStateGraphDomain.html#af7f980d9eb0e98b32a198a23435aebda">eve::animation_editing::AnimationStateGraphDomain::canConnect()</a>, <a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a265c5065ef70c595d70e36ff4e7b6b5d">eve::dialogue_editing::DialogueGraphDomain::canConnect()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialGraphDomain.html#a3673ab83a1c7bcde7f8b3cc25e37f188">eve::material_editing::MaterialGraphDomain::canConnect()</a>, <a class="el" href="classeve_1_1npc__ai__editing_1_1BehaviorGraphDomain.html#a6c81f56c8d5b786a61bf3564e457a265">eve::npc_ai_editing::BehaviorGraphDomain::canConnect()</a>, <a class="el" href="classeve_1_1particles__editing_1_1ParticleGraphDomain.html#a8985cc618201a5c75024c4e8476b5f1a">eve::particles_editing::ParticleGraphDomain::canConnect()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1MeshModifierGraphDomain.html#ab33eade0f7d80e7c9739174f4da61e60">eve::procgen_editing::MeshModifierGraphDomain::canConnect()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1PcgPointGraphDomain.html#af950ae6c4c267da4e7008ef012fe4046">eve::procgen_editing::PcgPointGraphDomain::canConnect()</a>, <a class="el" href="classeve_1_1animation_1_1AnimClip.html#a952743753b510b0193dec64cf0107654">eve::animation::AnimClip::collectEvents()</a>, <a class="el" href="classeve_1_1animation_1_1AnimClip.html#a85a4cc4d1b93aba38140aa3270897e83">eve::animation::AnimClip::collectNotifies()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#aab6372e98ef405a448207408a68affcb">eve::hexmap::collectVisibleCells()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationStateGraphDomain.html#a8763c1c4cfbd0b1238b0fdd6ccfff694">eve::animation_editing::AnimationStateGraphDomain::compile()</a>, <a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a975f0ff45af1a807c86059d783729711">eve::dialogue_editing::DialogueGraphDomain::compile()</a>, <a class="el" href="classeve_1_1npc__ai__editing_1_1BehaviorGraphDomain.html#a2e75a4dd561f4753c0e0688a75ea23af">eve::npc_ai_editing::BehaviorGraphDomain::compile()</a>, <a class="el" href="classeve_1_1particles__editing_1_1ParticleGraphDomain.html#ad7f1ba70bf9159ad318ede328347a663">eve::particles_editing::ParticleGraphDomain::compile()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1PcgPointGraphDomain.html#a972af39b7665897c7fb0c52bd96329b1">eve::procgen_editing::PcgPointGraphDomain::compile()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a0ede2cb0077495716a689e3e728881a1">eve::rts::RTS::configureScriptWorld()</a>, <a class="el" href="classeve_1_1procgen_1_1PointGraph.html#a46fbad0186b929df1322eb26910de8c4">eve::procgen::PointGraph::connect()</a>, <a class="el" href="classeve_1_1procgen_1_1GridGraph.html#a807db9916eaf94b0d07b6fcae61006b9">eve::procgen::GridGraph::connect()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshGraph.html#aca1530b1c0dbbbeed6b9b61b79d5e0b9">eve::procgen::MeshGraph::connect()</a>, <a class="el" href="classeve_1_1procgen_1_1AttributeTable.html#a31284c163960719f984e45e2f28be203">eve::procgen::AttributeTable::copyColumn()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a32e518deebf78351c2c3d175aa3fd839">eve::cmd::sdk::copyTree()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#af2a6ac8ff4d20e4d7eeae84d42d849eb">eve::cmd::sdk::copyTreeContents()</a>, <a class="el" href="namespaceeve_1_1audio.html#a1b36e76e0ede0cc2a3f0d6cffef4b626">eve::audio::crossfadeSources()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexVisibility.html#addb9aa58aa75a4d7ea75d5d450cd0610">eve::hexmap::HexVisibility::decrease()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a1ce089705a27483c4eff4fc59506fe20">eve::tactics::BattleSystem::defeatUnit()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#a2b12ae4e3ed4d9461610a9fef8c12241">eve::graphics::PrimitiveSceneCanvas3D::drawArrow()</a>, <a class="el" href="classeve_1_1editor_1_1ArchSpaceWallDrawTool.html#aa2d876543681b160714cff41773d5c42">eve::editor::ArchSpaceWallDrawTool::drawOverlay()</a>, <a class="el" href="classeve_1_1editor_1_1BuildingEdgeCurveTool.html#a2ef6b975df89544309cd21b2e3cab9fd">eve::editor::BuildingEdgeCurveTool::drawOverlay()</a>, <a class="el" href="classeve_1_1tactics_1_1BoardState.html#a26bed637fb8c0b0160b4505600ef058a">eve::tactics::BoardState::edge()</a>, <a class="el" href="classeve_1_1tactics_1_1Tactics.html#a36d8b52c9f41722a41101dc1f77c257a">eve::tactics::Tactics::edge()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a17160829bed5d0d51f8cf9a3359e230c">eve::tactics::BattleSystem::endTurn()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a85c1e4c150b48a1020d5a0901abc01fc">eve::procgen::TerrainPipeline::erodeThermal()</a>, <a class="el" href="classeve_1_1animation_1_1Tween.html#a9cf26292b4e7e3966b590872cec77e80">eve::animation::Tween::evaluate()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa18437ee97b2f45915e0e59566930ccf">eve::procgen::exposeGridMeshGraphs()</a>, <a class="el" href="namespaceeve_1_1animation.html#a3d0c071f4d3b6287501bb21cf9be62f5">eve::animation::exposeMotionScriptBindings()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#aa7f191a2ab0995ac2689f37914456427">eve::hexmap::findPath()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a3c57bf0a7bb3e8a6797a86785b61b843">eve::tactics::BattleSystem::finish()</a>, <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a66cdf7ed5067fc1085a991ce5673b842">eve::dev::CallGraph::formatErrorReport()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a5399eb80a355bbfda9c1a948050deb50">eve::stylize::pixelfx::rig::Rasterizer::State::haft()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexVisibility.html#a3a9e1e7f119e659470910b4b4e292009">eve::hexmap::HexVisibility::increase()</a>, <a class="el" href="namespaceeve_1_1rts_1_1systems__internal.html#adcb4b962a62abcaf52e40c6fb3c417fe">eve::rts::systems_internal::isFormationSegmentClear()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a0c683b0ac5ea96e3752e61cbabdedfb4">eve::procgen_editing::detail::linePrimitive()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a8acab4b3571b30dc10747b21e9e7e594">eve::procgen_editing::RoadNetworkEditTarget::makeAddEdge()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ab7362af059d3cef1391d04c6694207c6">eve::procgen_editing::RoadNetworkEditTarget::makeAddEdgeAndConnect()</a>, <a class="el" href="classeve_1_1combat_1_1ComboGraph.html#a037a394a2a7fc2c421a0d48f46831b65">eve::combat::ComboGraph::match()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1PcgPointGraphDomain.html#a14201d4fc844a7e273099d5c140e3dc1">eve::procgen_editing::PcgPointGraphDomain::migrate()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#af713a3a93272aac94c24d260ea18b82d">eve::animation::Animation::motion()</a>, <a class="el" href="classeve_1_1animation_1_1MotionBuilder.html#ac3c090a42094d312de24b8c6725a49d0">eve::animation::MotionBuilder::MotionBuilder()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#aaf0b5e6142dc00c837444175ffc3408a">eve::animation::Animation::motionColor()</a>, <a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#a2dd7fb4024af6b484b3e96f41e54bbec">eve::animation::MotionColorBuilder::MotionColorBuilder()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#abb90ba93d4217c02ee6347ba3b9f6b89">eve::animation::Animation::motionQuat()</a>, <a class="el" href="classeve_1_1animation_1_1MotionQuatBuilder.html#abc41e08ece28c2cd0c36b01d83d935c1">eve::animation::MotionQuatBuilder::MotionQuatBuilder()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#a07c681cda0f3ed50e72e45d16cb033fc">eve::animation::Animation::motionVec2()</a>, <a class="el" href="classeve_1_1animation_1_1MotionVec2Builder.html#adc057e578c4adc332df01f636bac88a0">eve::animation::MotionVec2Builder::MotionVec2Builder()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#a9de669811c4d5ffd229a531910548f5a">eve::animation::Animation::motionVec3()</a>, <a class="el" href="classeve_1_1animation_1_1MotionVec3Builder.html#a25a75b10d12736d67a6cf64fe76b6a5e">eve::animation::MotionVec3Builder::MotionVec3Builder()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#a1f434a1ec163665904164271c7309300">eve::hexmap::moveCost()</a>, <a class="el" href="classeve_1_1level__editing_1_1LevelDocument.html#a2c3c2e516c2e60173ab9589fa100f105">eve::level_editing::LevelDocument::moveLayer()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#acbf8247863f8c3243a442fbd4981218f">eve::inventory::InventorySystem::moveSlot()</a>, <a class="el" href="classeve_1_1network_1_1NetHost.html#a79941642974e647f6ccb77786b6dee5a">eve::network::NetHost::onDatagram()</a>, <a class="el" href="classeve_1_1network_1_1UdpLink.html#ae3837c37c837e9d6870d778ad8395dfc">eve::network::UdpLink::onDatagram()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a1f121d1c82525e475e814e1a44e9e313">eve::tactics::BattleSystem::openReaction()</a>, <a class="el" href="namespaceeve_1_1asset.html#a98f5c366a27e4cb916cf01ca7e1d5c26">eve::asset::parseEvaManifest()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#af25851a5599163278e4332a414eaf32a">eve::climbing::ClimbingAnchorGraphInstance::planRoute()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#a284bf86b7a711be249a876bf7259c412">eve::animation::Animation::punch()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#a3f9fb10740dd0d30bf7a8d9c51ebb8dd">eve::animation::Animation::punchVec2()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#af8a118c8ac9d852bbbf4ad28c3c6bb52">eve::animation::Animation::punchVec3()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a60f9978dc54429ce417619ba3348de8b">eve::sensing::SensingWorld::query()</a>, <a class="el" href="classeve_1_1physics_1_1TargetingLineOfSightAdapter.html#a3e2ebdb9fc860ef9f23cb6ab529fcea3">eve::physics::TargetingLineOfSightAdapter::query()</a>, <a class="el" href="classeve_1_1tactics_1_1TacticsLineOfSightAdapter.html#a8feb9b22920f2e0a29a5d6a8787c3f0c">eve::tactics::TacticsLineOfSightAdapter::query()</a>, <a class="el" href="classeve_1_1sensing_1_1LineOfSightRouter.html#ac52dfe7c6278b8bc9b1bc6f971600821">eve::sensing::LineOfSightRouter::query()</a>, <a class="el" href="namespaceeve_1_1procgen__editing.html#a5e8312e6a48b5a29f6aae8bd9fdb7cba">eve::procgen_editing::registerRoadNetworkEditingCommands()</a>, <a class="el" href="classeve_1_1procgen_1_1AttributeTable.html#ade5807d0d4282a96fd85d43fdaf4a9ca">eve::procgen::AttributeTable::renameColumn()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae6010a6e7dd36a6682debbd157274e5b">eve::procgen::renamePointAttribute()</a>, <a class="el" href="classeve_1_1animation__editing_1_1ControlRigDocument.html#a1a40b0c2340d3d49278a3bc6b0f47505">eve::animation_editing::ControlRigDocument::replaceGraph()</a>, <a class="el" href="classeve_1_1physics_1_1CollapseDust.html#aced44e2c9e8adda9b120d8ce03b63a2b">eve::physics::CollapseDust::requestFog()</a>, <a class="el" href="classeve_1_1orders_1_1CommandQueue.html#a150d6d0b6dd705d763443d839b5387d1">eve::orders::CommandQueue::restore()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#ad95c5401715f257caad8cacd6b06d777">eve::procgen::road::RoadNetwork::restoreEdge()</a>, <a class="el" href="classeve_1_1camera_1_1CameraController.html#ab3277065700e89af9dd1d4faf053dc44">eve::camera::CameraController::restoreFraming()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#abc15a3644772a8fd76fba808328162a6">eve::procgen::road::RoadNetwork::setEdgeControlPoints()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#ad3239fb04be972745411757c1c622126">eve::animation::Animation::shake()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#a0d6e5d894b316b13dd557dced5e06629">eve::animation::Animation::shakeVec2()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#ac952c47e70efe9fe949e1006ea8acde0">eve::animation::Animation::shakeVec3()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#ae7cdad81afe098e86b577f80731f0188">eve::stylize::pixelfx::melee::shavings()</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#ade7de8ba4d7dae35de8e287dd93b3663">eve::climbing::runtime_detail::signedHorizontalAngle()</a>, <a class="el" href="classeve_1_1resource_1_1CostSpec.html#af0c793c557ea3598f296d338b655dbb3">eve::resource::CostSpec::single()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a8a73172da09df6aac839afe7c86df768">eve::inventory::InventorySystem::splitStack()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#aa7e3773512c2c4fba4400c6c8950157f">eve::fluids::VolumeFluid::teleportActor()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ab31aba04c73d2938346e6d5cdac6cce5">eve::inventory::InventorySystem::transfer()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a12b0e96e68036102e6827cb7f98a48de">eve::inventory::Inventory::transferItem()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a754c99f40fd66eb48e2371a55bb6a2a5">eve::inventory::Inventory::transferSlot()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ad87fac42c2013c42530f919fc7ed65e2">eve::inventory::InventorySystem::transferSlot()</a>, <a class="el" href="namespaceeve_1_1building_1_1assembly__detail.html#abf336fe3f11a55207f22e828aa3e1026">eve::building::assembly_detail::transformPart()</a>, <a class="el" href="classeve_1_1procgen_1_1PointSet.html#a339313c84ea6c36856fdd6e390626b81">eve::procgen::PointSet::tryCopyAttribute()</a>, <a class="el" href="classeve_1_1tactics_1_1BoardState.html#a684ff59c4bf1df2ac5635dec02ee239f">eve::tactics::BoardState::tryEdge()</a>, <a class="el" href="classeve_1_1tactics_1_1Tactics.html#a7db51b0cc559dfb26dcd0ab916728975">eve::tactics::Tactics::tryEdge()</a>, <a class="el" href="classeve_1_1procgen_1_1PointSet.html#a4adf3e330750d062ca48dec15c1da6a8">eve::procgen::PointSet::tryRenameAttribute()</a>, <a class="el" href="classeve_1_1editor_1_1TransformGizmo.html#ac45a0997ff8e93087a43f578550cfb58">eve::editor::TransformGizmo::updateDrag()</a>, <a class="el" href="classeve_1_1tactics_1_1GridLineOfSightPolicy.html#ac12c3c47c7ff2fda0a41db98225350e7">eve::tactics::GridLineOfSightPolicy::visible()</a> , 以及 <a class="el" href="classeve_1_1fluids_1_1FluidSurfaceBinding.html#ac66f21c06e7e018e4f115c0d5820211d">eve::fluids::FluidSurfaceBinding::walkAcrossSurface()</a>.</p>
+
+</div>
+</div>
+<a id="afd0d68c6d31ff249f3ae8662162663c3" name="afd0d68c6d31ff249f3ae8662162663c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd0d68c6d31ff249f3ae8662162663c3">&#9670;&#160;</a></span>id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aca87c2bbc26e697653e2d8461c76a361" name="aca87c2bbc26e697653e2d8461c76a361"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca87c2bbc26e697653e2d8461c76a361">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string kind</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1dd28f5ea7b5b0780013e960944ddaa0" name="a1dd28f5ea7b5b0780013e960944ddaa0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1dd28f5ea7b5b0780013e960944ddaa0">&#9670;&#160;</a></span>label</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string label</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1ui_1_1UI.html#ab2155e3ce7c2107e2df95d479c9b7d73">eve::ui::UI::addBadge()</a>, <a class="el" href="classeve_1_1editor_1_1EditorInspector.html#a9034498f66e543b6234add6095aa7014">eve::editor::EditorInspector::addBool()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#ad6a4168ca7cb4c147c8d088f08a318fe">eve::ui::UI::addButton()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a7db96f0f9887da2d114cb3e4c79ec532">eve::ui::UI::addCheckbox()</a>, <a class="el" href="classeve_1_1dialogue_1_1Dialogue.html#a6436e2677602eff83691e915255a9c83">eve::dialogue::Dialogue::addChoice()</a>, <a class="el" href="classeve_1_1editor_1_1EditorInspector.html#aebd9947428a3a852ac1614767e8a485f">eve::editor::EditorInspector::addChoice()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#accf69621d1a385654f426f2727a6e327">eve::ui::UI::addColorPalette()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a0785f2c3039bd30652c6cfed9d31fa95">eve::ui::UI::addCombo()</a>, <a class="el" href="classeve_1_1editor_1_1EditorInspector.html#a0757fa33da158dc5973e75ce39dffa0b">eve::editor::EditorInspector::addFloat()</a>, <a class="el" href="classeve_1_1editor_1_1EditorInspector.html#ae2086c3b7cfbdfbceaba8019e5c7de3f">eve::editor::EditorInspector::addFloat3()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a6fef5b827d558d506b6ff4728742bbc3">eve::ui::UI::addIconButton()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a526e7b98813bc9a49d7eefb4c6f8655e">eve::ui::UI::addInputText()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a135c69b629a6ca6ab2f84a17141139eb">eve::ui::UI::addLink()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#ae707194861107184622528330f59d69d">eve::ui::UI::addListItem()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#aa66ba3564b9edd77f8a9e0d467b9ba14">eve::ui::UI::addMenuItem()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#a7597ab24deb1758f794a5c84d26250e0">eve::dialogue::ConversationDocument::addRoute()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a0942d3a79f1a03a76c2d3901f8cf49b8">eve::ui::UI::addSectionHeader()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a87d65467eab3ab5448e5184dc272eae3">eve::ui::UI::addSlider()</a>, <a class="el" href="classeve_1_1editor_1_1EditorInspector.html#a5c49a6af0e7523cbbb2df7133a253909">eve::editor::EditorInspector::addString()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a8c4de4b4afb0520a358344ec9edaf23e">eve::ui::UI::addSwitch()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a8174b4bde3de54133dd21c6dedc6304e">eve::ui::UI::addTab()</a>, <a class="el" href="classeve_1_1editor_1_1EditorToolbar.html#a5e74130e16f53cd651f0cfb7191f13e3">eve::editor::EditorToolbar::addTool()</a>, <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#af6494de57829aaf0862745feeda00298">eve::spawn_editor::detail::appendFields()</a>, <a class="el" href="namespaceeve_1_1ui.html#a1f5a0c92206c69dc92c68068a63c6f1f">eve::ui::badge()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a66613419573e483ad4cbfaa1e2824a52">eve::ui::UI::beginCollapsing()</a>, <a class="el" href="classeve_1_1editor_1_1EditorTransactionConsumer.html#afaf192f85ecd5763921d18c1478b146a">eve::editor::EditorTransactionConsumer::beginLegacy()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#ad8d3017d7734757aef92691710e903a9">eve::ui::UI::beginMenu()</a>, <a class="el" href="classeve_1_1editor_1_1EditorTransactions.html#a9745290f4b0e7f1ba044d93b8861fea2">eve::editor::EditorTransactions::beginTransaction()</a>, <a class="el" href="classeve_1_1editor_1_1EditorPropertyModel.html#a65b52176c3517a83c3aca9d0f79c34e7">eve::editor::EditorPropertyModel::beginTransaction()</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a102f73b945448cd45a57c46d621ed9d3">eve::procgen::ParamDescriptor::boolean()</a>, <a class="el" href="classeve_1_1ui_1_1DatabasePanel.html#ab81dd32589a949d5ef4b426aae610565">eve::ui::DatabasePanel::build()</a>, <a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphRuntimeBuilder.html#a1406856251bc591904b9d9b90ab55847">eve::dialogue_editing::DialogueGraphRuntimeBuilder::build()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathGizmoBuilder.html#a3f3b70ac11cb61aec76d8def4951c585">eve::procgen_editing::SplinePathGizmoBuilder::build()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1BindGroupLayoutBuilder.html#a9e6ff8ab7042c3e25d35b78e645700e9">eve::graphics::webgpu::BindGroupLayoutBuilder::build()</a>, <a class="el" href="namespaceeve_1_1ui_1_1controls.html#a5b04a48c465582a01dd7fdbbf64b4241">eve::ui::controls::button()</a>, <a class="el" href="namespaceeve_1_1ui.html#aa43f2c31a6d565395df60aed196503b1">eve::ui::button()</a>, <a class="el" href="namespaceeve_1_1ui_1_1controls.html#ac94fb9fb9e339437e843ae7cfb9db779">eve::ui::controls::checkbox()</a>, <a class="el" href="namespaceeve_1_1ui.html#a2a42af84c289ea2c1285f30abdbc6edb">eve::ui::checkbox()</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a1597d71c4566cc8b9d36126e2bd38cad">eve::procgen::ParamDescriptor::choice()</a>, <a class="el" href="namespaceeve_1_1ui.html#a03d91dfbba9c17ecc334569c35a0cae8">eve::ui::collapsingHeader()</a>, <a class="el" href="namespaceeve_1_1ui.html#a82fe1b7c7ab47871bdc0fd6d3524e324">eve::ui::colorPalette()</a>, <a class="el" href="namespaceeve_1_1ui_1_1controls.html#a64ba30a8d4e3640dfa162a6c66944668">eve::ui::controls::combo()</a>, <a class="el" href="namespaceeve_1_1ui.html#a32e73a60cfb7138cfd544440b30be4a2">eve::ui::combo()</a>, <a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a975f0ff45af1a807c86059d783729711">eve::dialogue_editing::DialogueGraphDomain::compile()</a>, <a class="el" href="classeve_1_1Runtime.html#a50181ddcef6007cbc108a542ea6621c3">eve::Runtime::createInstance()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a8ebcb13463b647c58987eb4021337b21">eve::ui::UI::dbRegister()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#ac819cd852eb181bbad0e75172d84901d">eve::graphics::webgpu::Graphics::debugGpuDrivenGpuVisibleCount()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a6fb4c04a8f7d83ee52f971cd984ec901">eve::fluids::decodeVolumeFluid()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluidCoupling.html#a36af806f225c9a0ddda13d7773506c2d">eve::fluids::VolumeFluidCoupling::detach()</a>, <a class="el" href="namespaceeve_1_1editor.html#a86252321182991debc011aaa825d34b3">eve::editor::exposeActionTimelineScriptBindings()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a36ee6d818009e899b03c3566c893f29c">eve::fluids::exposeVolumeFluidType()</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a23afe53f0d046d7efaef069f8122f2d9">eve::procgen::ParamDescriptor::floating()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a32d7a7316364a2f04de20b25ef8d1b7a">eve::action::ActionTimeline::fromValue()</a>, <a class="el" href="classeve_1_1dialogue_1_1DialogueFlow.html#a7e12cc7d4c3cae83880271e1d6826543">eve::dialogue::DialogueFlow::getRouteId()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#a498f60d5594a86d7f6b0cca9cd263ec9">eve::dialogue::ConversationDocument::getRouteLabel()</a>, <a class="el" href="classeve_1_1editor_1_1ReflectionProbeVisualizer.html#aa5a3437611c07ec9f7ae155b1b309e87">eve::editor::ReflectionProbeVisualizer::getStatusLabel()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#aa5038e4342894b5544ecfa0c294de3a7">eve::procgen_editing::RoadNetworkEditTarget::gizmo()</a>, <a class="el" href="namespaceeve_1_1ui.html#a8f7316f4be17a0ce2b396b6f1b5959eb">eve::ui::iconButton()</a>, <a class="el" href="namespaceeve_1_1ui.html#a2f36951bc693f7821ccc9fd0b2fba5dc">eve::ui::iconText()</a>, <a class="el" href="namespaceeve_1_1archspace.html#a6ed1b75663fb95a19782e9243f71dbff">eve::archspace::importCellGrid()</a>, <a class="el" href="namespaceeve_1_1ui_1_1controls.html#a7e845de786fbe10e5bac6669d55b1a16">eve::ui::controls::inputText()</a>, <a class="el" href="namespaceeve_1_1ui.html#a4c208d3dd3b023e09bc848b61b49d93a">eve::ui::inputText()</a>, <a class="el" href="namespaceeve_1_1ui_1_1controls.html#ab68c2de4acbfc676ce2c8a14754a1d60">eve::ui::controls::inputTextWithHint()</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a8a9ba6eda1658d976ffb9821afe36b3e">eve::procgen::ParamDescriptor::integer()</a>, <a class="el" href="structeve_1_1fluids_1_1VolumeFluidCoupling_1_1Impl.html#a03d68952f4f259d30153548487e6aabf">eve::fluids::VolumeFluidCoupling::Impl::labelTaken()</a>, <a class="el" href="namespaceeve_1_1ui.html#a78b8484b383667410a098781294368c5">eve::ui::link()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#a698b92ca217f42604799de60856e21ee">eve::dialogue::lintConversationWorkspace()</a>, <a class="el" href="namespaceeve_1_1ui.html#a9ab0c10067c159a046d6de25f585127e">eve::ui::listButtons()</a>, <a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a41f0861cfcffd5cb090174c219f93183">eve::dialogue_editing::DialogueGraphDomain::makeRouteNode()</a>, <a class="el" href="namespaceeve_1_1ui.html#a8ba22c2b6ed01e55e34f7ba140b75b42">eve::ui::measureNode()</a>, <a class="el" href="namespaceeve_1_1ui.html#a74c41f9467b6d98e950d354112201f73">eve::ui::menu()</a>, <a class="el" href="namespaceeve_1_1ui.html#a105c6e8b6536ac21b2db69a727f0bb1a">eve::ui::menuItem()</a>, <a class="el" href="classeve_1_1editor_1_1Editor.html#a7a61a2d8097302bd84aed61b2f44ae77">eve::editor::Editor::newFieldBrushTool()</a>, <a class="el" href="classeve_1_1editor_1_1Editor.html#a3f839e1af2a7dbfa679b7e4d6066022c">eve::editor::Editor::newScriptTool()</a>, <a class="el" href="classeve_1_1editor_1_1Editor.html#a37babb58de21cc9740683cfcb0227c92">eve::editor::Editor::newVolumeBrushTool()</a>, <a class="el" href="classeve_1_1card_1_1Card.html#aecd3228743f0a1ad3ab8a5c8ca9d0566">eve::card::Card::newZone()</a>, <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a681de0f0058698c6e6df83be102b0209">eve::spawn_editor::detail::projectFields()</a>, <a class="el" href="classeve_1_1scene_1_1SceneSearch.html#aa4b73f2b7aa1121e85a24866150db1dc">eve::scene::SceneSearch::query()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a296fc5e50bacf88a6379a23d95b42bee">eve::procgen::registerCastleMeshRecipe()</a>, <a class="el" href="classeve_1_1ui_1_1DatabasePanel.html#a3de71ec6b2ab747479951ac04b95f2c6">eve::ui::DatabasePanel::registerObject()</a>, <a class="el" href="classeve_1_1ui_1_1ObjectRegistry.html#ad353642549bc6c790066300dd8368628">eve::ui::ObjectRegistry::registerObject()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a8cedb38ff32cbb01f8473335fd4333a8">eve::fluids::VolumeFluid::releaseGrabbedParticles()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#af52c73fc39b4afcb22c27f268bad6e72">eve::editor::ActionTimelineEditor::renameTrack()</a>, <a class="el" href="namespaceeve_1_1ui.html#a5cf0800d6d2825c079c3fb04ce0c2dea">eve::ui::resourceBar()</a>, <a class="el" href="classeve_1_1dialogue_1_1Dialogue.html#a2629452d86cecacf31654c70bdf2883c">eve::dialogue::Dialogue::restoreState()</a>, <a class="el" href="classeve_1_1animation__editor_1_1AnimationClipPresentation.html#a610df141287f5b6fce0a408f314bacf6">eve::animation_editor::AnimationClipPresentation::schema()</a>, <a class="el" href="classeve_1_1editor_1_1ScriptEditorTool.html#a8f0dcf015d9e498addac668772963194">eve::editor::ScriptEditorTool::ScriptEditorTool()</a>, <a class="el" href="namespaceeve_1_1ui.html#ae177dfa694f2ec9dcd053f8ae83a5e1e">eve::ui::sectionHeader()</a>, <a class="el" href="classeve_1_1fluids_1_1ShallowWaterField.html#aefc2440c3107ad32f2ccf22dc125fd4c">eve::fluids::ShallowWaterField::setColliders()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#ab257270716bd5235a9007714c738e7b8">eve::fluids::VolumeFluid::setColliders()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a34c006c78c29f68c6f113d7539192957">eve::fluids::VolumeFluid::setHeightFieldColliders()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#a7873e11944d1d4a079d1d69166e15437">eve::dialogue::ConversationDocument::setRoute()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#abd61c56a3f337722f04e81997ee1da04">eve::fluids::VolumeFluid::setSdfColliders()</a>, <a class="el" href="namespaceeve_1_1ui.html#a81534488f32ae2150204f91cbfc3984f">eve::ui::skillSlot()</a>, <a class="el" href="namespaceeve_1_1ui_1_1controls.html#a06798458a7e71d63f694e1f7bbc6ae35">eve::ui::controls::slider()</a>, <a class="el" href="namespaceeve_1_1ui.html#a378889a2b59b2d905b40998eb8e7d6b4">eve::ui::slider()</a>, <a class="el" href="classeve_1_1graphics_1_1DamageNumbers.html#a6901db8ff79e3e6b3b3520a94d2a4959">eve::graphics::DamageNumbers::spawn()</a>, <a class="el" href="namespaceeve_1_1ui.html#adb3ac94b4d944361c5e84a60cb377ea4">eve::ui::tab()</a>, <a class="el" href="namespaceeve_1_1ui.html#a525840ee784e3ce87e472967557cde94">eve::ui::tabContainer()</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#af6fea043d2facff9e8a65ce30bae3bc2">eve::procgen::ParamDescriptor::text()</a>, <a class="el" href="namespaceeve_1_1ui_1_1controls.html#ac544c31450f3972b85d40b2201bfb53c">eve::ui::controls::textLink()</a>, <a class="el" href="namespaceeve_1_1ui.html#aaa164e81893496ee8cdc6d12e461bff6">eve::ui::toggleSwitch()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#ae9ecbc0bb9db8126a825defd69cd23f8">eve::fluids::VolumeFluid::updateSdfColliderPoses()</a> , 以及 <a class="el" href="namespaceeve_1_1ui.html#ad1877f3fc0937a22993f15ca6dc99d7b">eve::ui::virtualList()</a>.</p>
+
+</div>
+</div>
+<a id="ac544da480f9b8ec5f4ffb7cd59d1717a" name="ac544da480f9b8ec5f4ffb7cd59d1717a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac544da480f9b8ec5f4ffb7cd59d1717a">&#9670;&#160;</a></span>nodes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;std::string, Node&gt; nodes</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1sceneloader_1_1SceneLoader.html#a117d12fa176212cb2501695d3dec5c65">eve::sceneloader::SceneLoader::applyTreeDiff()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#adc1b3252f5953bcc52cd63ffb6483592">eve::asset_import::bindUnityRenderers()</a>, <a class="el" href="classeve_1_1ui_1_1ScenePanel.html#a5d6a4e7440817ebd988649f8ee4779df">eve::ui::ScenePanel::build()</a>, <a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphRuntimeBuilder.html#a1406856251bc591904b9d9b90ab55847">eve::dialogue_editing::DialogueGraphRuntimeBuilder::build()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationStateGraphRuntimeBuilder.html#ac3caee7759cb2594af54cecebed920f1">eve::animation_editing::AnimationStateGraphRuntimeBuilder::build()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a1e6910fe839c91ccacb70e395c6dde7d">eve::procgen::road::captureRoadNetwork()</a>, <a class="el" href="classeve_1_1sceneloader_1_1SceneLoader.html#a5daac4d3435f1bb0102c1f1e57c1249b">eve::sceneloader::SceneLoader::collisionName()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationStateGraphDomain.html#a8763c1c4cfbd0b1238b0fdd6ccfff694">eve::animation_editing::AnimationStateGraphDomain::compile()</a>, <a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a975f0ff45af1a807c86059d783729711">eve::dialogue_editing::DialogueGraphDomain::compile()</a>, <a class="el" href="classeve_1_1npc__ai__editing_1_1BehaviorGraphDomain.html#a2e75a4dd561f4753c0e0688a75ea23af">eve::npc_ai_editing::BehaviorGraphDomain::compile()</a>, <a class="el" href="classeve_1_1particles__editing_1_1ParticleGraphDomain.html#ad7f1ba70bf9159ad318ede328347a663">eve::particles_editing::ParticleGraphDomain::compile()</a>, <a class="el" href="classeve_1_1procgen_1_1PbrComposition.html#a018ce5a16501c4f2e3c1defa30b6ca53">eve::procgen::PbrComposition::compile()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a3c7c150e3e22583ab3c0d53ff6674b1d">eve::climbing::decodeClimbingAnchorGraphDefinition()</a>, <a class="el" href="namespaceeve_1_1climbing.html#acb005058106cff42bb87285307d8d5c0">eve::climbing::encodeClimbingAnchorGraphDefinition()</a>, <a class="el" href="namespaceeve_1_1animation.html#ad843ed56dd93940dd3154e1ffe1bbae9">eve::animation::encodeControlRig()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a095bf1ae14da0b5068a183e9fdb49950">eve::scene::SceneHost::findByName()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a6f260642b44563e2552380e46fa96eda">eve::scene::SceneHost::findByPath()</a>, <a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a432d9534502ea5a784a774f006c4940a">eve::dnut::SequenceAsset::findNode()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#ac26202cfa40619b276353e0b1130a0cb">eve::scene::SceneHost::getNodeCount()</a>, <a class="el" href="classeve_1_1animation__editing_1_1ControlRigDocument.html#a9908fb4fb81578db95cc439f2d01351b">eve::animation_editing::ControlRigDocument::graph()</a>, <a class="el" href="classeve_1_1asset__scene_1_1EvpackSceneTemplateLoader.html#a88a0e89afaa7f96ef37c6f69cf83e3c8">eve::asset_scene::EvpackSceneTemplateLoader::load()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a229430539d645bd139ccbb7444c6c994">eve::procgen_editing::RoadNetworkEditTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1social__editing_1_1SocialDocumentTarget.html#a174d67412181448b14bc933e01ace640">eve::social_editing::SocialDocumentTarget::loadSnapshot()</a>, <a class="el" href="namespaceeve_1_1asset__import_1_1structured__detail.html#a4de3b581579417a263e390258ba3f0c2">eve::asset_import::structured_detail::packageModel()</a>, <a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html#a560d19cf94582d5ca8a9fe31e0077093">eve::rts::RTSWeaponCapture::parse()</a>, <a class="el" href="namespaceeve_1_1avatar.html#a236830f3097b28b60c550408f932f6cf">eve::avatar::parseVrm()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a6fc8c428652fcdfdd63a7ab20033ec58">eve::scene::SceneHost::removeLeaf()</a>, <a class="el" href="classeve_1_1animation__editing_1_1ControlRigDocument.html#a1a40b0c2340d3d49278a3bc6b0f47505">eve::animation_editing::ControlRigDocument::replaceGraph()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a82cb2448d9385de4af28d394c3fc91e6">eve::procgen::road::restoreRoadNetwork()</a>, <a class="el" href="classeve_1_1scene_1_1SceneArtifactProvider.html#a8f794357b44c3d9523ebd8e5e50dbec8">eve::scene::SceneArtifactProvider::restoreState()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1critter.html#afa3355f5c4c6bcdde278c5a6f3ea8151">eve::stylize::pixelfx::critter::sampleCurve()</a>, <a class="el" href="classeve_1_1procgen_1_1PointGraph.html#a1c836a029e3d2f3197c805941c547b8f">eve::procgen::PointGraph::setExecutionNodeBudget()</a>, <a class="el" href="classeve_1_1scene_1_1SceneArtifactProvider.html#ad88599103dd73fd55fa5e0edc278f6da">eve::scene::SceneArtifactProvider::snapshotState()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a8875b198c5ce265cb453bac6b30598ee">eve::procgen_editing::RoadNetworkEditTarget::snapshotValue()</a>, <a class="el" href="classeve_1_1rts_1_1WorkerAssignmentSystem.html#aa0a5cb487f3faf57b6d02820e79e5e22">eve::rts::WorkerAssignmentSystem::step()</a> , 以及 <a class="el" href="classeve_1_1scene_1_1SceneHost.html#ac88cb4186a52b771fa97f8ea5148a54d">eve::scene::SceneHost::walkChildren()</a>.</p>
+
+</div>
+</div>
+<a id="a601aad5df3cdf2d5f042aa150837f975" name="a601aad5df3cdf2d5f042aa150837f975"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a601aad5df3cdf2d5f042aa150837f975">&#9670;&#160;</a></span>relation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string relation</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1social_1_1SocialGraph.html#a31bb4257cd417d82b630d9bcc1cc4510">eve::social::SocialGraph::addRelation()</a>, <a class="el" href="classeve_1_1scene__editor_1_1SceneEditorSession.html#aec59fb45a95f672ac4a029a2570965bc">eve::scene_editor::SceneEditorSession::beginRelationPlacement()</a>, <a class="el" href="namespaceeve_1_1dev.html#a58b0995cf74a06ac4a48aed905ae33fd">eve::dev::callSceneSearch()</a>, <a class="el" href="classeve_1_1scene__editor_1_1SceneEditorSession.html#ab84416b43eff717bee274f3ede2df727">eve::scene_editor::SceneEditorSession::checkRelationPlacement()</a>, <a class="el" href="namespaceeve_1_1scene__editor.html#a5d472da576e07bc3b453f3084326931c">eve::scene_editor::evaluateSceneRelations()</a>, <a class="el" href="namespaceeve_1_1scene__editor.html#a7bbf30708392699131ed3917fb573dad">eve::scene_editor::evaluateSceneVisualRelations()</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneAuthoringDocumentTarget.html#a55afdaad3f71867a6fd4770774fe0481">eve::scene_editing::SceneAuthoringDocumentTarget::makeDelete()</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneAuthoringDocumentTarget.html#a204f19b9f35d04a2b9883b2164785350">eve::scene_editing::SceneAuthoringDocumentTarget::makeRestore()</a>, <a class="el" href="namespaceeve_1_1scene__editing.html#a00b8c163f96913d21cdc7c78bd7c1b38">eve::scene_editing::parseSceneRelations()</a>, <a class="el" href="classeve_1_1social_1_1SocialGraph.html#afcd4e3a4b6d53388784a5322c6bd0d08">eve::social::SocialGraph::relationSources()</a>, <a class="el" href="classeve_1_1social_1_1SocialGraph.html#af81906e478c973f8ba87b3dd4c2c2a0a">eve::social::SocialGraph::relationTargets()</a>, <a class="el" href="namespaceeve_1_1scene__editing.html#a1b0596d8b5fa3d2ea232b71277ab0a1e">eve::scene_editing::sceneVisibilityTargets()</a> , 以及 <a class="el" href="classeve_1_1sensing_1_1SensingWorldCandidateProvider.html#a3d3ef6960424a339ea40e1efef6a3c72">eve::sensing::SensingWorldCandidateProvider::setFactionRelation()</a>.</p>
+
+</div>
+</div>
+<a id="a14ee39a9a59b08e6fad497e78e450f7e" name="a14ee39a9a59b08e6fad497e78e450f7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14ee39a9a59b08e6fad497e78e450f7e">&#9670;&#160;</a></span>source</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string source</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1a0f314681a0bdd1f642ba1855b31a0a" name="a1a0f314681a0bdd1f642ba1855b31a0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a0f314681a0bdd1f642ba1855b31a0a">&#9670;&#160;</a></span>to</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string to</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1SnapshotMigrationChain.html#ade3c84d0f6d53d9e203f130a01989ebe">eve::SnapshotMigrationChain::add()</a>, <a class="el" href="classeve_1_1tactics_1_1BoardState.html#ac8452e09da3ac829e954772332f951e7">eve::tactics::BoardState::addEdge()</a>, <a class="el" href="classeve_1_1tactics_1_1Tactics.html#a01049378b2a6295a95e13233ab593e53">eve::tactics::Tactics::addEdge()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#a8df1eb7f9bc72d18945e84b66b521ce5">eve::procgen::road::RoadNetwork::addEdge()</a>, <a class="el" href="classeve_1_1animation_1_1AnimStateMachine.html#a208fd4db8d3c016125fbaa601b950bff">eve::animation::AnimStateMachine::addTransition()</a>, <a class="el" href="classeve_1_1npc__ai_1_1DecisionContext.html#ab0f0e6b624e0c261a38fd4f57673c2ea">eve::npc_ai::DecisionContext::addTransition()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a7e7169dac6b0131dd0c4d231c4506868">eve::procgen::road::bakeBridge()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a6ab9c6afb968cb8c472d65718ab4c067">eve::procgen::road::bakeRoadNetwork()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a522e735ab7369a4e5e5f214d31650f3a">eve::procgen::road::detail::bakeTurnOverlays()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a85d4337c82e7d8439eb383c47ec8768d">eve::graphics::webgpu::Graphics::beginFrameReadback()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationStateGraphRuntimeBuilder.html#ac3caee7759cb2594af54cecebed920f1">eve::animation_editing::AnimationStateGraphRuntimeBuilder::build()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationStateGraphDomain.html#af7f980d9eb0e98b32a198a23435aebda">eve::animation_editing::AnimationStateGraphDomain::canConnect()</a>, <a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a265c5065ef70c595d70e36ff4e7b6b5d">eve::dialogue_editing::DialogueGraphDomain::canConnect()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialGraphDomain.html#a3673ab83a1c7bcde7f8b3cc25e37f188">eve::material_editing::MaterialGraphDomain::canConnect()</a>, <a class="el" href="classeve_1_1npc__ai__editing_1_1BehaviorGraphDomain.html#a6c81f56c8d5b786a61bf3564e457a265">eve::npc_ai_editing::BehaviorGraphDomain::canConnect()</a>, <a class="el" href="classeve_1_1particles__editing_1_1ParticleGraphDomain.html#a8985cc618201a5c75024c4e8476b5f1a">eve::particles_editing::ParticleGraphDomain::canConnect()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1MeshModifierGraphDomain.html#ab33eade0f7d80e7c9739174f4da61e60">eve::procgen_editing::MeshModifierGraphDomain::canConnect()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1PcgPointGraphDomain.html#af950ae6c4c267da4e7008ef012fe4046">eve::procgen_editing::PcgPointGraphDomain::canConnect()</a>, <a class="el" href="classeve_1_1animation_1_1AnimClip.html#a952743753b510b0193dec64cf0107654">eve::animation::AnimClip::collectEvents()</a>, <a class="el" href="classeve_1_1animation_1_1AnimClip.html#a85a4cc4d1b93aba38140aa3270897e83">eve::animation::AnimClip::collectNotifies()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationStateGraphDomain.html#a8763c1c4cfbd0b1238b0fdd6ccfff694">eve::animation_editing::AnimationStateGraphDomain::compile()</a>, <a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a975f0ff45af1a807c86059d783729711">eve::dialogue_editing::DialogueGraphDomain::compile()</a>, <a class="el" href="classeve_1_1npc__ai__editing_1_1BehaviorGraphDomain.html#a2e75a4dd561f4753c0e0688a75ea23af">eve::npc_ai_editing::BehaviorGraphDomain::compile()</a>, <a class="el" href="classeve_1_1particles__editing_1_1ParticleGraphDomain.html#ad7f1ba70bf9159ad318ede328347a663">eve::particles_editing::ParticleGraphDomain::compile()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1PcgPointGraphDomain.html#a972af39b7665897c7fb0c52bd96329b1">eve::procgen_editing::PcgPointGraphDomain::compile()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a0ede2cb0077495716a689e3e728881a1">eve::rts::RTS::configureScriptWorld()</a>, <a class="el" href="classeve_1_1procgen_1_1PointGraph.html#a46fbad0186b929df1322eb26910de8c4">eve::procgen::PointGraph::connect()</a>, <a class="el" href="classeve_1_1procgen_1_1GridGraph.html#a807db9916eaf94b0d07b6fcae61006b9">eve::procgen::GridGraph::connect()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshGraph.html#aca1530b1c0dbbbeed6b9b61b79d5e0b9">eve::procgen::MeshGraph::connect()</a>, <a class="el" href="classeve_1_1procgen_1_1AttributeTable.html#a31284c163960719f984e45e2f28be203">eve::procgen::AttributeTable::copyColumn()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a32e518deebf78351c2c3d175aa3fd839">eve::cmd::sdk::copyTree()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#af2a6ac8ff4d20e4d7eeae84d42d849eb">eve::cmd::sdk::copyTreeContents()</a>, <a class="el" href="namespaceeve_1_1audio.html#a1b36e76e0ede0cc2a3f0d6cffef4b626">eve::audio::crossfadeSources()</a>, <a class="el" href="classeve_1_1procgen_1_1PointGraph.html#a7fca936dddf0bb87704b64519569dbe3">eve::procgen::PointGraph::deserializeDefinition()</a>, <a class="el" href="classeve_1_1procgen_1_1PointGraph.html#ad049547256aa9ecdca46f180e913120c">eve::procgen::PointGraph::disconnect()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#a2b12ae4e3ed4d9461610a9fef8c12241">eve::graphics::PrimitiveSceneCanvas3D::drawArrow()</a>, <a class="el" href="classeve_1_1editor_1_1ArchSpaceWallDrawTool.html#aa2d876543681b160714cff41773d5c42">eve::editor::ArchSpaceWallDrawTool::drawOverlay()</a>, <a class="el" href="classeve_1_1editor_1_1BuildingEdgeCurveTool.html#a2ef6b975df89544309cd21b2e3cab9fd">eve::editor::BuildingEdgeCurveTool::drawOverlay()</a>, <a class="el" href="classeve_1_1tactics_1_1BoardState.html#a26bed637fb8c0b0160b4505600ef058a">eve::tactics::BoardState::edge()</a>, <a class="el" href="classeve_1_1tactics_1_1Tactics.html#a36d8b52c9f41722a41101dc1f77c257a">eve::tactics::Tactics::edge()</a>, <a class="el" href="classeve_1_1animation_1_1Tween.html#a9cf26292b4e7e3966b590872cec77e80">eve::animation::Tween::evaluate()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa18437ee97b2f45915e0e59566930ccf">eve::procgen::exposeGridMeshGraphs()</a>, <a class="el" href="namespaceeve_1_1animation.html#a3d0c071f4d3b6287501bb21cf9be62f5">eve::animation::exposeMotionScriptBindings()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#aa7f191a2ab0995ac2689f37914456427">eve::hexmap::findPath()</a>, <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a66cdf7ed5067fc1085a991ce5673b842">eve::dev::CallGraph::formatErrorReport()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a5399eb80a355bbfda9c1a948050deb50">eve::stylize::pixelfx::rig::Rasterizer::State::haft()</a>, <a class="el" href="namespaceeve_1_1rts_1_1systems__internal.html#adcb4b962a62abcaf52e40c6fb3c417fe">eve::rts::systems_internal::isFormationSegmentClear()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a0c683b0ac5ea96e3752e61cbabdedfb4">eve::procgen_editing::detail::linePrimitive()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a8acab4b3571b30dc10747b21e9e7e594">eve::procgen_editing::RoadNetworkEditTarget::makeAddEdge()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ab7362af059d3cef1391d04c6694207c6">eve::procgen_editing::RoadNetworkEditTarget::makeAddEdgeAndConnect()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1PcgPointGraphDomain.html#a14201d4fc844a7e273099d5c140e3dc1">eve::procgen_editing::PcgPointGraphDomain::migrate()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#af713a3a93272aac94c24d260ea18b82d">eve::animation::Animation::motion()</a>, <a class="el" href="classeve_1_1animation_1_1MotionBuilder.html#ac3c090a42094d312de24b8c6725a49d0">eve::animation::MotionBuilder::MotionBuilder()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#aaf0b5e6142dc00c837444175ffc3408a">eve::animation::Animation::motionColor()</a>, <a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#a2dd7fb4024af6b484b3e96f41e54bbec">eve::animation::MotionColorBuilder::MotionColorBuilder()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#abb90ba93d4217c02ee6347ba3b9f6b89">eve::animation::Animation::motionQuat()</a>, <a class="el" href="classeve_1_1animation_1_1MotionQuatBuilder.html#abc41e08ece28c2cd0c36b01d83d935c1">eve::animation::MotionQuatBuilder::MotionQuatBuilder()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#a07c681cda0f3ed50e72e45d16cb033fc">eve::animation::Animation::motionVec2()</a>, <a class="el" href="classeve_1_1animation_1_1MotionVec2Builder.html#adc057e578c4adc332df01f636bac88a0">eve::animation::MotionVec2Builder::MotionVec2Builder()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#a9de669811c4d5ffd229a531910548f5a">eve::animation::Animation::motionVec3()</a>, <a class="el" href="classeve_1_1animation_1_1MotionVec3Builder.html#a25a75b10d12736d67a6cf64fe76b6a5e">eve::animation::MotionVec3Builder::MotionVec3Builder()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#a1f434a1ec163665904164271c7309300">eve::hexmap::moveCost()</a>, <a class="el" href="classeve_1_1level__editing_1_1LevelDocument.html#a2c3c2e516c2e60173ab9589fa100f105">eve::level_editing::LevelDocument::moveLayer()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#acbf8247863f8c3243a442fbd4981218f">eve::inventory::InventorySystem::moveSlot()</a>, <a class="el" href="namespaceeve_1_1asset.html#a98f5c366a27e4cb916cf01ca7e1d5c26">eve::asset::parseEvaManifest()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a60f9978dc54429ce417619ba3348de8b">eve::sensing::SensingWorld::query()</a>, <a class="el" href="classeve_1_1physics_1_1TargetingLineOfSightAdapter.html#a3e2ebdb9fc860ef9f23cb6ab529fcea3">eve::physics::TargetingLineOfSightAdapter::query()</a>, <a class="el" href="classeve_1_1tactics_1_1TacticsLineOfSightAdapter.html#a8feb9b22920f2e0a29a5d6a8787c3f0c">eve::tactics::TacticsLineOfSightAdapter::query()</a>, <a class="el" href="classeve_1_1sensing_1_1LineOfSightRouter.html#ac52dfe7c6278b8bc9b1bc6f971600821">eve::sensing::LineOfSightRouter::query()</a>, <a class="el" href="namespaceeve_1_1procgen__editing.html#a5e8312e6a48b5a29f6aae8bd9fdb7cba">eve::procgen_editing::registerRoadNetworkEditingCommands()</a>, <a class="el" href="classeve_1_1procgen_1_1AttributeTable.html#ade5807d0d4282a96fd85d43fdaf4a9ca">eve::procgen::AttributeTable::renameColumn()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae6010a6e7dd36a6682debbd157274e5b">eve::procgen::renamePointAttribute()</a>, <a class="el" href="classeve_1_1animation__editing_1_1ControlRigDocument.html#a1a40b0c2340d3d49278a3bc6b0f47505">eve::animation_editing::ControlRigDocument::replaceGraph()</a>, <a class="el" href="classeve_1_1orders_1_1CommandQueue.html#a150d6d0b6dd705d763443d839b5387d1">eve::orders::CommandQueue::restore()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#ad95c5401715f257caad8cacd6b06d777">eve::procgen::road::RoadNetwork::restoreEdge()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#abc15a3644772a8fd76fba808328162a6">eve::procgen::road::RoadNetwork::setEdgeControlPoints()</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#ade7de8ba4d7dae35de8e287dd93b3663">eve::climbing::runtime_detail::signedHorizontalAngle()</a>, <a class="el" href="classeve_1_1npc__ai_1_1DecisionContext.html#ac0025fa74bca13c66cb05778a09a6fe1">eve::npc_ai::DecisionContext::snapshotJson()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a4eeb9573532c91aea1054cdfeff2854f">eve::stylize::pixelfx::rig::solve()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a8a73172da09df6aac839afe7c86df768">eve::inventory::InventorySystem::splitStack()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#aa7e3773512c2c4fba4400c6c8950157f">eve::fluids::VolumeFluid::teleportActor()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ab31aba04c73d2938346e6d5cdac6cce5">eve::inventory::InventorySystem::transfer()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a12b0e96e68036102e6827cb7f98a48de">eve::inventory::Inventory::transferItem()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a754c99f40fd66eb48e2371a55bb6a2a5">eve::inventory::Inventory::transferSlot()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ad87fac42c2013c42530f919fc7ed65e2">eve::inventory::InventorySystem::transferSlot()</a>, <a class="el" href="namespaceeve_1_1building_1_1assembly__detail.html#abf336fe3f11a55207f22e828aa3e1026">eve::building::assembly_detail::transformPart()</a>, <a class="el" href="classeve_1_1procgen_1_1PointSet.html#a339313c84ea6c36856fdd6e390626b81">eve::procgen::PointSet::tryCopyAttribute()</a>, <a class="el" href="classeve_1_1tactics_1_1BoardState.html#a684ff59c4bf1df2ac5635dec02ee239f">eve::tactics::BoardState::tryEdge()</a>, <a class="el" href="classeve_1_1tactics_1_1Tactics.html#a7db51b0cc559dfb26dcd0ab916728975">eve::tactics::Tactics::tryEdge()</a>, <a class="el" href="classeve_1_1procgen_1_1PointSet.html#a4adf3e330750d062ca48dec15c1da6a8">eve::procgen::PointSet::tryRenameAttribute()</a>, <a class="el" href="classeve_1_1editor_1_1TransformGizmo.html#ac45a0997ff8e93087a43f578550cfb58">eve::editor::TransformGizmo::updateDrag()</a>, <a class="el" href="classeve_1_1tactics_1_1GridLineOfSightPolicy.html#ac12c3c47c7ff2fda0a41db98225350e7">eve::tactics::GridLineOfSightPolicy::visible()</a> , 以及 <a class="el" href="classeve_1_1fluids_1_1FluidSurfaceBinding.html#ac66f21c06e7e018e4f115c0d5820211d">eve::fluids::FluidSurfaceBinding::walkAcrossSurface()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

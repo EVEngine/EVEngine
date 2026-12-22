@@ -1,0 +1,267 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::spawn::IPreparedSpawn Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1spawn.html">spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1spawn_1_1IPreparedSpawn.html">IPreparedSpawn</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1spawn_1_1IPreparedSpawn-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::spawn::IPreparedSpawn Class Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning prepared domain transaction; destruction cancels unpublished local resources noexcept.  
+ <a href="classeve_1_1spawn_1_1IPreparedSpawn.html#details">More...</a></p>
+
+<p><code>#include &lt;SpawnWorld.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::spawn::IPreparedSpawn:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1spawn_1_1IPreparedSpawn.png" usemap="#eve::spawn::IPreparedSpawn_map" alt=""/>
+  <map id="eve::spawn::IPreparedSpawn_map" name="eve::spawn::IPreparedSpawn_map">
+<area href="structeve_1_1map__spawn_1_1SpatialSpawnFactory_1_1Impl_1_1Prepared.html" alt="eve::map_spawn::SpatialSpawnFactory::Impl::Prepared" shape="rect" coords="0,56,318,80"/>
+<area href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl_1_1Prepared.html" alt="eve::rpg_spawn::RPGSpawnFactory::Impl::Prepared" shape="rect" coords="328,56,646,80"/>
+<area href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html" alt="eve::rts_spawn::RTSSpawnFactory::Impl::Prepared" shape="rect" coords="656,56,974,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a54438efd732d9648252383a5d32d1e5a" id="r_a54438efd732d9648252383a5d32d1e5a"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1IPreparedSpawn.html#a54438efd732d9648252383a5d32d1e5a">~IPreparedSpawn</a> ()=default</td></tr>
+<tr class="memdesc:a54438efd732d9648252383a5d32d1e5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel unpublished local resources without business commits or throwing.  <br /></td></tr>
+<tr class="separator:a54438efd732d9648252383a5d32d1e5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a061f5f5ba30c68a419324239b57edae7" id="r_a061f5f5ba30c68a419324239b57edae7"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1spawn.html#a3dcefbf786f3ee0d632a16a728b1e14d">CommitOutcome</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1IPreparedSpawn.html#a061f5f5ba30c68a419324239b57edae7">commit</a> ()=0</td></tr>
+<tr class="memdesc:a061f5f5ba30c68a419324239b57edae7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically publish prepared identities; failure rolls back every provisional change. @cost Proportional to the prepared batch and backend publication work, paid once per batch.  <br /></td></tr>
+<tr class="separator:a061f5f5ba30c68a419324239b57edae7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7bf5c3cb7728b27c1dbc1c03f41b42f" id="r_ae7bf5c3cb7728b27c1dbc1c03f41b42f"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1IPreparedSpawn.html#ae7bf5c3cb7728b27c1dbc1c03f41b42f">isPublished</a> () const noexcept=0</td></tr>
+<tr class="memdesc:ae7bf5c3cb7728b27c1dbc1c03f41b42f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this token confirms prior publication; not a unit/source liveness proof.  <br /></td></tr>
+<tr class="separator:ae7bf5c3cb7728b27c1dbc1c03f41b42f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning prepared domain transaction; destruction cancels unpublished local resources noexcept. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Commit must publish all entities/projections or none; no user callbacks during publication. </dd></dl>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a54438efd732d9648252383a5d32d1e5a" name="a54438efd732d9648252383a5d32d1e5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54438efd732d9648252383a5d32d1e5a">&#9670;&#160;</a></span>~IPreparedSpawn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual eve::spawn::IPreparedSpawn::~IPreparedSpawn </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cancel unpublished local resources without business commits or throwing. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a061f5f5ba30c68a419324239b57edae7" name="a061f5f5ba30c68a419324239b57edae7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a061f5f5ba30c68a419324239b57edae7">&#9670;&#160;</a></span>commit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1spawn.html#a3dcefbf786f3ee0d632a16a728b1e14d">CommitOutcome</a> &gt; eve::spawn::IPreparedSpawn::commit </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Atomically publish prepared identities; failure rolls back every provisional change. @cost Proportional to the prepared batch and backend publication work, paid once per batch. </p>
+
+<p>Implemented in <a class="el" href="structeve_1_1map__spawn_1_1SpatialSpawnFactory_1_1Impl_1_1Prepared.html#ab0e1add94ddee809493351ad7a292778">eve::map_spawn::SpatialSpawnFactory::Impl::Prepared</a>, <a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl_1_1Prepared.html#a39aa44edfeb4a6746df2696a3104a116">eve::rpg_spawn::RPGSpawnFactory::Impl::Prepared</a>, and <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#a5cac0189fb8f376a2dd67bd930db1b6c">eve::rts_spawn::RTSSpawnFactory::Impl::Prepared</a>.</p>
+
+</div>
+</div>
+<a id="ae7bf5c3cb7728b27c1dbc1c03f41b42f" name="ae7bf5c3cb7728b27c1dbc1c03f41b42f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7bf5c3cb7728b27c1dbc1c03f41b42f">&#9670;&#160;</a></span>isPublished()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool eve::spawn::IPreparedSpawn::isPublished </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether this token confirms prior publication; not a unit/source liveness proof. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Allows spatial adapters to recognize receipt replay without reserving space again. @thread Owner thread only; constant query, no callbacks or mutation. </dd></dl>
+
+<p>Implemented in <a class="el" href="structeve_1_1map__spawn_1_1SpatialSpawnFactory_1_1Impl_1_1Prepared.html#a820548248f630439762e867feff3861d">eve::map_spawn::SpatialSpawnFactory::Impl::Prepared</a>, <a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl_1_1Prepared.html#a0691c60ec0dad0da5893d85eabbb9a21">eve::rpg_spawn::RPGSpawnFactory::Impl::Prepared</a>, and <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#a09d2be81bc24b55cfa4920425d41f6f2">eve::rts_spawn::RTSSpawnFactory::Impl::Prepared</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/modules/spawn/<a class="el" href="SpawnWorld_8h.html">SpawnWorld.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

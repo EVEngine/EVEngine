@@ -1,0 +1,155 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Debugging Engine Changes</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">Debugging Engine Changes</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p>Source: <a href="https://github.com/EVEngine/EVEngine/blob/dev/AGENTS.md#debugging-playbook">repository debugging playbook</a>. <a class="el" href="dev_testing_en.html">Testing</a> · <a class="el" href="dev_guide_en.html">Developer index</a>.</p>
+<p>Start with the exact failing executable, case and input. Distinguish a source defect from a missing SDK, stale artifact, timeout or launch failure. Read the API contract before attributing a failure to a GPU/driver.</p>
+<h2>Vulkan validation and device selection</h2>
+<p>Set <code>EVENGINE_VULKAN_VALIDATION=1</code> before instance creation to enable Khronos validation. VUID messages identify the violated rule. Validation substantially slows a run; use a short reproduction.</p>
+<p>Use <code>EVENGINE_GPU_DEVICE=integrated</code>, <code>discrete</code> or <code>first</code> to compare available device paths. Confirm feature bits and validation output before introducing vendor-specific code.</p>
+<p>Reduce the failure to a minimal test. If SDL, dependency initialization or surface creation is involved, directly probe that layer. A working probe beside a failing engine path points to engine state/lifetime handling.</p>
+<h2>Windows crash traces</h2>
+<p><code><a class="el" href="CrashHandler_8h.html">src/engine/common/CrashHandler.h</a></code> provides <code>eve::installCrashHandler()</code>, installed in both <code><a class="el" href="main_8cpp.html">src/engine/main.cpp</a></code> and <code>test/main.cpp</code>. Windows tests link <code>EVBacktrace</code>.</p>
+<p>For crashes with only an exit code, confirm the handler exists in the actual binary. Search the executable for <code>[crash] code=</code>. <code>EVE_TEST_CRASH=1</code> forces a startup access violation solely to test handler output.</p>
+<p>backward-cpp prints the most recent call last: frame N+1 called N. Exception-dispatch frames around <code>KiUserExceptionDispatcher</code> are machinery; the frame directly above it is the crash site. An exception address inside engine code commonly indicates a bad read; a near-zero instruction address can indicate a null indirect call. Verify the particular trace.</p>
+<h2>Isolate state and build inputs</h2>
+<p>A commit in Git does not prove the launched binary includes it. Check the artifact and launch path. Use MSVC <code>/showIncludes</code> output to identify the selected header copy. <code>&lt;SDL2/SDL.h&gt;</code> does not include <code>SDL_vulkan.h</code>; include it explicitly for Vulkan entry points.</p>
+<p>The repository's Ninja paths can leave translation units stale after a header edit because of unscanned dependency tracking. Mixing changed class layouts with old objects can produce nonsense values or deterministic crashes. Rebuild all affected translation units before drawing conclusions. If necessary, configure a fresh separate build directory and reuse immutable prebuilt dependencies rather than sharing mutable build trees.</p>
+<p>Check dependency library timestamps when upstream behavior changes unexpectedly. If an SDL call works in a probe, instrument subsystem initialization/shutdown pairing, global state and window flags before changing SDL or driver code.</p>
+<h2>Runtime and visual evidence</h2>
+<p>Use <code>make devlab</code> for the developer example or launch a game with the debug option. The <a class="el" href="usr_guide_en.html">user guide</a> covers script debugging and hot reload.</p>
+<p>For rendering changes, inspect an engine-produced screenshot from the real path. Compare the same scene under controlled inputs. Compilation, a software-Vulkan launch or an unrelated image is insufficient visual evidence. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

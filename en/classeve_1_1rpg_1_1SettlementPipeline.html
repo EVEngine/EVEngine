@@ -1,0 +1,539 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rpg::SettlementPipeline Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rpg.html">rpg</a></li><li class="navelem"><a class="el" href="classeve_1_1rpg_1_1SettlementPipeline.html">SettlementPipeline</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1rpg_1_1SettlementPipeline-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rpg::SettlementPipeline Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Compatibility-only named calculator retained for existing <a class="el" href="classeve_1_1rpg_1_1RPG.html" title="RPG 模块（eve.RPG）：Actor 工厂 + 定义注册 + 帧调度 + 事件缓存。">RPG</a> scripts.  
+ <a href="classeve_1_1rpg_1_1SettlementPipeline.html#details">More...</a></p>
+
+<p><code>#include &lt;Settlement.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:aacd89bb1aa5aeded2363bfc4a63cceeb" id="r_aacd89bb1aa5aeded2363bfc4a63cceeb"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SettlementPipeline.html#aacd89bb1aa5aeded2363bfc4a63cceeb">Stage</a> = std::function&lt; void(<a class="el" href="structeve_1_1rpg_1_1SettlementContext.html">SettlementContext</a> &amp;)&gt;</td></tr>
+<tr class="separator:aacd89bb1aa5aeded2363bfc4a63cceeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a13adc3ead1f6d7fccb715fae3412b037" id="r_a13adc3ead1f6d7fccb715fae3412b037"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SettlementPipeline.html#a13adc3ead1f6d7fccb715fae3412b037">registerStage</a> (const std::string &amp;pipeline, const std::string &amp;stage, int <a class="el" href="Capability_8cpp.html#acec9ce2df15222151ad66fcb1d74eb9f">priority</a>, <a class="el" href="classeve_1_1rpg_1_1SettlementPipeline.html#aacd89bb1aa5aeded2363bfc4a63cceeb">Stage</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:a13adc3ead1f6d7fccb715fae3412b037"><td class="mdescLeft">&#160;</td><td class="mdescRight">同名 stage 已存在则整体覆盖（fn/priority），并重置为 enabled。  <br /></td></tr>
+<tr class="separator:a13adc3ead1f6d7fccb715fae3412b037"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0dcdde9a89ec45dccdd8cbcc11ab8637" id="r_a0dcdde9a89ec45dccdd8cbcc11ab8637"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SettlementPipeline.html#a0dcdde9a89ec45dccdd8cbcc11ab8637">unregisterStage</a> (const std::string &amp;pipeline, const std::string &amp;stage)</td></tr>
+<tr class="memdesc:a0dcdde9a89ec45dccdd8cbcc11ab8637"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregisters stage.  <br /></td></tr>
+<tr class="separator:a0dcdde9a89ec45dccdd8cbcc11ab8637"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79c26610499174d8e07024ea2ba89263" id="r_a79c26610499174d8e07024ea2ba89263"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SettlementPipeline.html#a79c26610499174d8e07024ea2ba89263">setStageEnabled</a> (const std::string &amp;pipeline, const std::string &amp;stage, bool <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>)</td></tr>
+<tr class="memdesc:a79c26610499174d8e07024ea2ba89263"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the stage enabled.  <br /></td></tr>
+<tr class="separator:a79c26610499174d8e07024ea2ba89263"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a657759a05ef2ac153f2aab4a89e3ef4e" id="r_a657759a05ef2ac153f2aab4a89e3ef4e"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SettlementPipeline.html#a657759a05ef2ac153f2aab4a89e3ef4e">setStagePriority</a> (const std::string &amp;pipeline, const std::string &amp;stage, int <a class="el" href="Capability_8cpp.html#acec9ce2df15222151ad66fcb1d74eb9f">priority</a>)</td></tr>
+<tr class="memdesc:a657759a05ef2ac153f2aab4a89e3ef4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the stage priority.  <br /></td></tr>
+<tr class="separator:a657759a05ef2ac153f2aab4a89e3ef4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d6d5b658b111b4ce690ed7d66c713b1" id="r_a5d6d5b658b111b4ce690ed7d66c713b1"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SettlementPipeline.html#a5d6d5b658b111b4ce690ed7d66c713b1">hasStage</a> (const std::string &amp;pipeline, const std::string &amp;stage)</td></tr>
+<tr class="memdesc:a5d6d5b658b111b4ce690ed7d66c713b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when stage.  <br /></td></tr>
+<tr class="separator:a5d6d5b658b111b4ce690ed7d66c713b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5745a8957183dd3ea1b838125a53ee42" id="r_a5745a8957183dd3ea1b838125a53ee42"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SettlementPipeline.html#a5745a8957183dd3ea1b838125a53ee42">stageCount</a> (const std::string &amp;pipeline)</td></tr>
+<tr class="memdesc:a5745a8957183dd3ea1b838125a53ee42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stage count.  <br /></td></tr>
+<tr class="separator:a5745a8957183dd3ea1b838125a53ee42"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af906a489da28169da9bc3c4546a1e04e" id="r_af906a489da28169da9bc3c4546a1e04e"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SettlementPipeline.html#af906a489da28169da9bc3c4546a1e04e">clearPipeline</a> (const std::string &amp;pipeline)</td></tr>
+<tr class="memdesc:af906a489da28169da9bc3c4546a1e04e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears pipeline.  <br /></td></tr>
+<tr class="separator:af906a489da28169da9bc3c4546a1e04e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51364d512d69a6a004fe8e56cf293430" id="r_a51364d512d69a6a004fe8e56cf293430"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SettlementPipeline.html#a51364d512d69a6a004fe8e56cf293430">run</a> (const std::string &amp;pipeline, <a class="el" href="structeve_1_1rpg_1_1SettlementContext.html">SettlementContext</a> &amp;ctx)</td></tr>
+<tr class="memdesc:a51364d512d69a6a004fe8e56cf293430"><td class="mdescLeft">&#160;</td><td class="mdescRight">按 priority 升序依次执行 pipeline 内已启用的阶段；ctx.cancelled 时提前终止。  <br /></td></tr>
+<tr class="separator:a51364d512d69a6a004fe8e56cf293430"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Compatibility-only named calculator retained for existing <a class="el" href="classeve_1_1rpg_1_1RPG.html" title="RPG 模块（eve.RPG）：Actor 工厂 + 定义注册 + 帧调度 + 事件缓存。">RPG</a> scripts. </p>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000002">Deprecated:</a></b></dt><dd>New gameplay must use <a class="el" href="classeve_1_1settlement_1_1SettlementPipeline.html" title="Deterministically ordered, composable settlement pipeline.">eve::settlement::SettlementPipeline</a> through <a class="el" href="classeve_1_1rpg_1_1Battle.html" title="一场回合制战斗（任意阵营数）。 @ownership 由调用方创建/销毁；Battle 不持有参与者的所有权（参与者为借用 ECS actor）。 @thread 在单一模拟线程上驱动整场战斗。">Battle</a> or a domain policy. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd><a class="el" href="OnnxGpgpu_8cpp.html#a44260daa4d99c43fcd192f493566a5a3">run()</a> delegates scheduling and transaction boundaries to the canonical settlement pipeline; this facade retains only legacy stage registration and the open numeric value bag required by existing scripts. </dd></dl>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
+<a id="aacd89bb1aa5aeded2363bfc4a63cceeb" name="aacd89bb1aa5aeded2363bfc4a63cceeb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacd89bb1aa5aeded2363bfc4a63cceeb">&#9670;&#160;</a></span>Stage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1rpg_1_1SettlementPipeline.html#aacd89bb1aa5aeded2363bfc4a63cceeb">eve::rpg::SettlementPipeline::Stage</a> =  std::function&lt;void(<a class="el" href="structeve_1_1rpg_1_1SettlementContext.html">SettlementContext</a> &amp;)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="af906a489da28169da9bc3c4546a1e04e" name="af906a489da28169da9bc3c4546a1e04e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af906a489da28169da9bc3c4546a1e04e">&#9670;&#160;</a></span>clearPipeline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::SettlementPipeline::clearPipeline </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>pipeline</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clears pipeline. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1RPG.html#a67ed18c190647e3608109ac0ddeb7354">eve::rpg::RPG::clearSettlementPipeline()</a>.</p>
+
+</div>
+</div>
+<a id="a5d6d5b658b111b4ce690ed7d66c713b1" name="a5d6d5b658b111b4ce690ed7d66c713b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d6d5b658b111b4ce690ed7d66c713b1">&#9670;&#160;</a></span>hasStage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::SettlementPipeline::hasStage </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>pipeline</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>stage</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when stage. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1RPG.html#a063bf861309f2af1f65848a3499f3f2e">eve::rpg::RPG::hasSettlementStage()</a>.</p>
+
+</div>
+</div>
+<a id="a13adc3ead1f6d7fccb715fae3412b037" name="a13adc3ead1f6d7fccb715fae3412b037"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13adc3ead1f6d7fccb715fae3412b037">&#9670;&#160;</a></span>registerStage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::SettlementPipeline::registerStage </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>pipeline</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>stage</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>priority</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1SettlementPipeline.html#aacd89bb1aa5aeded2363bfc4a63cceeb">Stage</a>&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>同名 stage 已存在则整体覆盖（fn/priority），并重置为 enabled。 </p>
+
+<p class="reference">References <a class="el" href="TiledSpawnImport_8cpp.html#a121f5baa8b18e4788f879d4eb687e731">existing</a>, <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>, and <a class="el" href="Capability_8cpp.html#acec9ce2df15222151ad66fcb1d74eb9f">priority</a>.</p>
+
+</div>
+</div>
+<a id="a51364d512d69a6a004fe8e56cf293430" name="a51364d512d69a6a004fe8e56cf293430"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51364d512d69a6a004fe8e56cf293430">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::SettlementPipeline::run </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>pipeline</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1rpg_1_1SettlementContext.html">SettlementContext</a> &amp;&#160;</td>
+          <td class="paramname"><em>ctx</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>按 priority 升序依次执行 pipeline 内已启用的阶段；ctx.cancelled 时提前终止。 </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1settlement_1_1SettlementPipeline.html#a2513d2ea1ecd4b6f02851ff7d082b37c">eve::settlement::SettlementPipeline::addStage()</a>, <a class="el" href="structeve_1_1rpg_1_1SettlementContext.html#a669e19d4b665c6abbc6ba09cf917cd9f">eve::rpg::SettlementContext::cancelled</a>, <a class="el" href="classeve_1_1Result_3_01void_01_4.html#aa25a474a0e9b02d286999f1e9a50e10a">eve::Result&lt; void &gt;::ignore()</a>, <a class="el" href="structeve_1_1rpg_1_1SettlementContext.html#a75446e697d276c66a9babc163068a385">eve::rpg::SettlementContext::kind</a>, <a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, <a class="el" href="Joint3DParameters_8cpp.html#a40c532d6ba6706818b15b50db4a991fe">ordered</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, <a class="el" href="classeve_1_1settlement_1_1SettlementPipeline.html#a419449bf62fc214fb6c5f91253b84a12">eve::settlement::SettlementPipeline::settle()</a>, <a class="el" href="Petrified_8cpp.html#ab3184e30f7ad5aa296c24adec20dd449">settled</a>, <a class="el" href="namespaceeve_1_1settlement.html#a64ed2e2d64fb33abe82a67e2ecd34c51a2d74347cae879c3d68aaaa8f9f0d09ce">eve::settlement::SourceModifiers</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="structeve_1_1settlement_1_1SettlementRequest.html#a209d0b3366a85c953441b7cf10be665a">eve::settlement::SettlementRequest::target</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1RPG.html#a1e79ee58249f57abdbd278fe7aaac4af">eve::rpg::RPG::runSettlement()</a>.</p>
+
+</div>
+</div>
+<a id="a79c26610499174d8e07024ea2ba89263" name="a79c26610499174d8e07024ea2ba89263"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79c26610499174d8e07024ea2ba89263">&#9670;&#160;</a></span>setStageEnabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::SettlementPipeline::setStageEnabled </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>pipeline</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>stage</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>enabled</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the stage enabled. </p>
+
+<p class="reference">References <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>, and <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1RPG.html#a1c43391ff5e2717c78d025816e08ae60">eve::rpg::RPG::setSettlementStageEnabled()</a>.</p>
+
+</div>
+</div>
+<a id="a657759a05ef2ac153f2aab4a89e3ef4e" name="a657759a05ef2ac153f2aab4a89e3ef4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a657759a05ef2ac153f2aab4a89e3ef4e">&#9670;&#160;</a></span>setStagePriority()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::SettlementPipeline::setStagePriority </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>pipeline</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>stage</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>priority</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the stage priority. </p>
+
+<p class="reference">References <a class="el" href="Capability_8cpp.html#acec9ce2df15222151ad66fcb1d74eb9f">priority</a>, and <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1RPG.html#a47b6fddd296becf69eb6518a34378ef7">eve::rpg::RPG::setSettlementStagePriority()</a>.</p>
+
+</div>
+</div>
+<a id="a5745a8957183dd3ea1b838125a53ee42" name="a5745a8957183dd3ea1b838125a53ee42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5745a8957183dd3ea1b838125a53ee42">&#9670;&#160;</a></span>stageCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rpg::SettlementPipeline::stageCount </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>pipeline</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stage count. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1RPG.html#a4d3b79bb1dc27e14b42c1634f11033dd">eve::rpg::RPG::getSettlementStageCount()</a>.</p>
+
+</div>
+</div>
+<a id="a0dcdde9a89ec45dccdd8cbcc11ab8637" name="a0dcdde9a89ec45dccdd8cbcc11ab8637"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0dcdde9a89ec45dccdd8cbcc11ab8637">&#9670;&#160;</a></span>unregisterStage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::SettlementPipeline::unregisterStage </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>pipeline</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>stage</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Unregisters stage. </p>
+
+<p class="reference">References <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1RPG.html#ac6069b2db734a6588926a1700edfe192">eve::rpg::RPG::removeSettlementStage()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/rpg/<a class="el" href="rpg_2Settlement_8h.html">Settlement.h</a></li>
+<li>src/modules/rpg/<a class="el" href="rpg_2Settlement_8cpp.html">Settlement.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

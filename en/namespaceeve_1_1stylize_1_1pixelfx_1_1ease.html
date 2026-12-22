@@ -1,0 +1,716 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::ease Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html">ease</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::ease Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a6f439295650446b1ed9e91358fdabd05" id="r_a6f439295650446b1ed9e91358fdabd05"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a6f439295650446b1ed9e91358fdabd05">linear</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a6f439295650446b1ed9e91358fdabd05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a15adc21a346c8ca719a9c2efc7851502" id="r_a15adc21a346c8ca719a9c2efc7851502"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a15adc21a346c8ca719a9c2efc7851502">inQuad</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a15adc21a346c8ca719a9c2efc7851502"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f1cadf8934dc4f8dbf9551b991d0b73" id="r_a0f1cadf8934dc4f8dbf9551b991d0b73"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a0f1cadf8934dc4f8dbf9551b991d0b73">outQuad</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a0f1cadf8934dc4f8dbf9551b991d0b73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c3a03db24f5343ec9423263dcd77326" id="r_a1c3a03db24f5343ec9423263dcd77326"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a1c3a03db24f5343ec9423263dcd77326">inOutQuad</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a1c3a03db24f5343ec9423263dcd77326"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1540ac152e4485852f8727ff3be0fd3a" id="r_a1540ac152e4485852f8727ff3be0fd3a"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a1540ac152e4485852f8727ff3be0fd3a">inCubic</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a1540ac152e4485852f8727ff3be0fd3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acafb42ddbbc1916a22580e23f64ee7fb" id="r_acafb42ddbbc1916a22580e23f64ee7fb"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#acafb42ddbbc1916a22580e23f64ee7fb">outCubic</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:acafb42ddbbc1916a22580e23f64ee7fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a073a10a42e9a4d7fafcc0e49bb0eff7f" id="r_a073a10a42e9a4d7fafcc0e49bb0eff7f"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a073a10a42e9a4d7fafcc0e49bb0eff7f">inOutCubic</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a073a10a42e9a4d7fafcc0e49bb0eff7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a957cd0e40ff2025d95e27c4638adb8c7" id="r_a957cd0e40ff2025d95e27c4638adb8c7"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a957cd0e40ff2025d95e27c4638adb8c7">inQuart</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a957cd0e40ff2025d95e27c4638adb8c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a03026c8182f067eddbba7c0563c2335e" id="r_a03026c8182f067eddbba7c0563c2335e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a03026c8182f067eddbba7c0563c2335e">outQuart</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a03026c8182f067eddbba7c0563c2335e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af661e9d7d7c2b7c003a8ab19ff7a7c1f" id="r_af661e9d7d7c2b7c003a8ab19ff7a7c1f"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#af661e9d7d7c2b7c003a8ab19ff7a7c1f">inExpo</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:af661e9d7d7c2b7c003a8ab19ff7a7c1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a886811c531db3e7b5ccc8af882bac54b" id="r_a886811c531db3e7b5ccc8af882bac54b"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a886811c531db3e7b5ccc8af882bac54b">outExpo</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a886811c531db3e7b5ccc8af882bac54b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51304ebe71064eb85b6e8ecacd6f9617" id="r_a51304ebe71064eb85b6e8ecacd6f9617"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a51304ebe71064eb85b6e8ecacd6f9617">inSine</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a51304ebe71064eb85b6e8ecacd6f9617"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2afcf1d15dd7c12c0320bc7c77c90ce1" id="r_a2afcf1d15dd7c12c0320bc7c77c90ce1"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a2afcf1d15dd7c12c0320bc7c77c90ce1">outSine</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a2afcf1d15dd7c12c0320bc7c77c90ce1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf01014cde281abe5547c637801dbd23" id="r_acf01014cde281abe5547c637801dbd23"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#acf01014cde281abe5547c637801dbd23">inOutSine</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:acf01014cde281abe5547c637801dbd23"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85c650f965c8bc19ed9387530c676fbb" id="r_a85c650f965c8bc19ed9387530c676fbb"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a85c650f965c8bc19ed9387530c676fbb">inBack</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, double <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>=1.70158)</td></tr>
+<tr class="separator:a85c650f965c8bc19ed9387530c676fbb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d04e47286a57c2b214272c83042dd33" id="r_a7d04e47286a57c2b214272c83042dd33"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a7d04e47286a57c2b214272c83042dd33">outBack</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, double <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>=1.70158)</td></tr>
+<tr class="separator:a7d04e47286a57c2b214272c83042dd33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36fbfc46d28c2472d12fe3dff096e6fc" id="r_a36fbfc46d28c2472d12fe3dff096e6fc"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a36fbfc46d28c2472d12fe3dff096e6fc">outElastic</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a36fbfc46d28c2472d12fe3dff096e6fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a4e31d5771d5e5e673a0c83f2a90776" id="r_a9a4e31d5771d5e5e673a0c83f2a90776"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ease.html#a9a4e31d5771d5e5e673a0c83f2a90776">outBounce</a> (double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>)</td></tr>
+<tr class="separator:a9a4e31d5771d5e5e673a0c83f2a90776"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="a85c650f965c8bc19ed9387530c676fbb" name="a85c650f965c8bc19ed9387530c676fbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85c650f965c8bc19ed9387530c676fbb">&#9670;&#160;</a></span>inBack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::inBack </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>s</em> = <code>1.70158</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, and <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+</div>
+</div>
+<a id="a1540ac152e4485852f8727ff3be0fd3a" name="a1540ac152e4485852f8727ff3be0fd3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1540ac152e4485852f8727ff3be0fd3a">&#9670;&#160;</a></span>inCubic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::inCubic </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+</div>
+</div>
+<a id="af661e9d7d7c2b7c003a8ab19ff7a7c1f" name="af661e9d7d7c2b7c003a8ab19ff7a7c1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af661e9d7d7c2b7c003a8ab19ff7a7c1f">&#9670;&#160;</a></span>inExpo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::inExpo </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+</div>
+</div>
+<a id="a073a10a42e9a4d7fafcc0e49bb0eff7f" name="a073a10a42e9a4d7fafcc0e49bb0eff7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a073a10a42e9a4d7fafcc0e49bb0eff7f">&#9670;&#160;</a></span>inOutCubic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::inOutCubic </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+</div>
+</div>
+<a id="a1c3a03db24f5343ec9423263dcd77326" name="a1c3a03db24f5343ec9423263dcd77326"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c3a03db24f5343ec9423263dcd77326">&#9670;&#160;</a></span>inOutQuad()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::inOutQuad </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+</div>
+</div>
+<a id="acf01014cde281abe5547c637801dbd23" name="acf01014cde281abe5547c637801dbd23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf01014cde281abe5547c637801dbd23">&#9670;&#160;</a></span>inOutSine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::inOutSine </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#adb223317c7f30bc6cd60b70657ecf13d">eve::stylize::pixelfx::PI</a>, and <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#ae5e090bda157b6641214ffc18888331b">eve::stylize::pixelfx::holy::wingBeat()</a>.</p>
+
+</div>
+</div>
+<a id="a15adc21a346c8ca719a9c2efc7851502" name="a15adc21a346c8ca719a9c2efc7851502"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15adc21a346c8ca719a9c2efc7851502">&#9670;&#160;</a></span>inQuad()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::inQuad </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#ae5e090bda157b6641214ffc18888331b">eve::stylize::pixelfx::holy::wingBeat()</a>.</p>
+
+</div>
+</div>
+<a id="a957cd0e40ff2025d95e27c4638adb8c7" name="a957cd0e40ff2025d95e27c4638adb8c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a957cd0e40ff2025d95e27c4638adb8c7">&#9670;&#160;</a></span>inQuart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::inQuart </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+</div>
+</div>
+<a id="a51304ebe71064eb85b6e8ecacd6f9617" name="a51304ebe71064eb85b6e8ecacd6f9617"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51304ebe71064eb85b6e8ecacd6f9617">&#9670;&#160;</a></span>inSine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::inSine </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#adb223317c7f30bc6cd60b70657ecf13d">eve::stylize::pixelfx::PI</a>, and <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+</div>
+</div>
+<a id="a6f439295650446b1ed9e91358fdabd05" name="a6f439295650446b1ed9e91358fdabd05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f439295650446b1ed9e91358fdabd05">&#9670;&#160;</a></span>linear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::linear </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+</div>
+</div>
+<a id="a7d04e47286a57c2b214272c83042dd33" name="a7d04e47286a57c2b214272c83042dd33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d04e47286a57c2b214272c83042dd33">&#9670;&#160;</a></span>outBack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::outBack </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>s</em> = <code>1.70158</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, and <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#ab2ba716afc41257e8e988caec611d024">eve::stylize::pixelfx::holy::ResurrectionWings::sample()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#ae5e090bda157b6641214ffc18888331b">eve::stylize::pixelfx::holy::wingBeat()</a>.</p>
+
+</div>
+</div>
+<a id="a9a4e31d5771d5e5e673a0c83f2a90776" name="a9a4e31d5771d5e5e673a0c83f2a90776"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a4e31d5771d5e5e673a0c83f2a90776">&#9670;&#160;</a></span>outBounce()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::outBounce </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, and <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+</div>
+</div>
+<a id="acafb42ddbbc1916a22580e23f64ee7fb" name="acafb42ddbbc1916a22580e23f64ee7fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acafb42ddbbc1916a22580e23f64ee7fb">&#9670;&#160;</a></span>outCubic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::outCubic </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+</div>
+</div>
+<a id="a36fbfc46d28c2472d12fe3dff096e6fc" name="a36fbfc46d28c2472d12fe3dff096e6fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36fbfc46d28c2472d12fe3dff096e6fc">&#9670;&#160;</a></span>outElastic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::outElastic </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#adb223317c7f30bc6cd60b70657ecf13d">eve::stylize::pixelfx::PI</a>, and <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+</div>
+</div>
+<a id="a886811c531db3e7b5ccc8af882bac54b" name="a886811c531db3e7b5ccc8af882bac54b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a886811c531db3e7b5ccc8af882bac54b">&#9670;&#160;</a></span>outExpo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::outExpo </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#a0d1ef4d5493f4014baf065695692eb11">eve::stylize::pixelfx::melee::slash()</a>.</p>
+
+</div>
+</div>
+<a id="a0f1cadf8934dc4f8dbf9551b991d0b73" name="a0f1cadf8934dc4f8dbf9551b991d0b73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f1cadf8934dc4f8dbf9551b991d0b73">&#9670;&#160;</a></span>outQuad()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::outQuad </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+</div>
+</div>
+<a id="a03026c8182f067eddbba7c0563c2335e" name="a03026c8182f067eddbba7c0563c2335e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03026c8182f067eddbba7c0563c2335e">&#9670;&#160;</a></span>outQuart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::outQuart </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+</div>
+</div>
+<a id="a2afcf1d15dd7c12c0320bc7c77c90ce1" name="a2afcf1d15dd7c12c0320bc7c77c90ce1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2afcf1d15dd7c12c0320bc7c77c90ce1">&#9670;&#160;</a></span>outSine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ease::outSine </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#adb223317c7f30bc6cd60b70657ecf13d">eve::stylize::pixelfx::PI</a>, and <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

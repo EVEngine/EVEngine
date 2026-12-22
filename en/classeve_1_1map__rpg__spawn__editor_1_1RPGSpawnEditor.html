@@ -1,0 +1,320 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::map_rpg_spawn_editor::RPGSpawnEditor Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1map__rpg__spawn__editor.html">map_rpg_spawn_editor</a></li><li class="navelem"><a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.html">RPGSpawnEditor</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::map_rpg_spawn_editor::RPGSpawnEditor Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Own canonical RPG authoring content and one native map or template editor application. @ownership Owns real registry/resolver/document/application owners. Window/UI/GPU services are synchronous borrows in bound calls; only an SDL routing id and bounded owning event copies survive frames. Only explicit preview creates actors, in its separate private Table.  
+ <a href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.html#details">More...</a></p>
+
+<p><code>#include &lt;RPGSpawnEditor.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::map_rpg_spawn_editor::RPGSpawnEditor:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.png" usemap="#eve::map_5Frpg_5Fspawn_5Feditor::RPGSpawnEditor_map" alt=""/>
+  <map id="eve::map_5Frpg_5Fspawn_5Feditor::RPGSpawnEditor_map" name="eve::map_5Frpg_5Fspawn_5Feditor::RPGSpawnEditor_map">
+<area href="classeve_1_1Module.html" title="EVENGINE_API_FOUNDATION public API." alt="eve::Module" shape="rect" coords="0,0,272,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a756f20447fa2a2d7d530166513a46683" id="r_a756f20447fa2a2d7d530166513a46683"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.html#a756f20447fa2a2d7d530166513a46683">Module_REG</a> (<a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.html">RPGSpawnEditor</a>)</td></tr>
+<tr class="separator:a756f20447fa2a2d7d530166513a46683"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59f18032293c14da4f3c15647834bb26" id="r_a59f18032293c14da4f3c15647834bb26"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.html#a59f18032293c14da4f3c15647834bb26">RPGSpawnEditor</a> ()</td></tr>
+<tr class="memdesc:a59f18032293c14da4f3c15647834bb26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate canonical content owners and register the bounded native event observer; no window is opened.  <br /></td></tr>
+<tr class="separator:a59f18032293c14da4f3c15647834bb26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0f26b484bb83bcbf5a31bcc65facaa1" id="r_ae0f26b484bb83bcbf5a31bcc65facaa1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.html#ae0f26b484bb83bcbf5a31bcc65facaa1">~RPGSpawnEditor</a> () override</td></tr>
+<tr class="memdesc:ae0f26b484bb83bcbf5a31bcc65facaa1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Withdraw the observer and release authoring owners; normal native capture cleanup requires shutdown.  <br /></td></tr>
+<tr class="separator:ae0f26b484bb83bcbf5a31bcc65facaa1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d298a45b235c0e420af91ac872c83e2" id="r_a2d298a45b235c0e420af91ac872c83e2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.html#a2d298a45b235c0e420af91ac872c83e2">RPGSpawnEditor</a> (const <a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.html">RPGSpawnEditor</a> &amp;)=delete</td></tr>
+<tr class="separator:a2d298a45b235c0e420af91ac872c83e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05c304477fe8866ab671c2528131fa94" id="r_a05c304477fe8866ab671c2528131fa94"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.html">RPGSpawnEditor</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.html#a05c304477fe8866ab671c2528131fa94">operator=</a> (const <a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.html">RPGSpawnEditor</a> &amp;)=delete</td></tr>
+<tr class="separator:a05c304477fe8866ab671c2528131fa94"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1Module"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1Module')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1Module.html">eve::Module</a></td></tr>
+<tr class="memitem:ab848c8cbc6dab360eb5d37945c8b0111 inherit pub_methods_classeve_1_1Module" id="r_ab848c8cbc6dab360eb5d37945c8b0111"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Module.html#ab848c8cbc6dab360eb5d37945c8b0111">~Module</a> ()</td></tr>
+<tr class="memdesc:ab848c8cbc6dab360eb5d37945c8b0111 inherit pub_methods_classeve_1_1Module"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Module.html" title="EVENGINE_API_FOUNDATION public API.">Module</a>.  <br /></td></tr>
+<tr class="separator:ab848c8cbc6dab360eb5d37945c8b0111 inherit pub_methods_classeve_1_1Module"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae00d561f21eef86f21d032b53ca84da0 inherit pub_methods_classeve_1_1Module" id="r_ae00d561f21eef86f21d032b53ca84da0"><td class="memItemLeft" align="right" valign="top">virtual std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Module.html#ae00d561f21eef86f21d032b53ca84da0">getName</a> () const =0</td></tr>
+<tr class="memdesc:ae00d561f21eef86f21d032b53ca84da0 inherit pub_methods_classeve_1_1Module"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the name.  <br /></td></tr>
+<tr class="separator:ae00d561f21eef86f21d032b53ca84da0 inherit pub_methods_classeve_1_1Module"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Own canonical RPG authoring content and one native map or template editor application. @ownership Owns real registry/resolver/document/application owners. Window/UI/GPU services are synchronous borrows in bound calls; only an SDL routing id and bounded owning event copies survive frames. Only explicit preview creates actors, in its separate private Table. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Six faces: provides a bounded platform event observer; requires explicit Window/UI/Graphics/Filesystem borrows and owning RPG definition services; private ECS/UIHost data; no domain event or MCP tools; script surface is <a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.html" title="Own canonical RPG authoring content and one native map or template editor application....">RPGSpawnEditor</a>. Native input copies and routing ids are transient and are never serialized. @cost Publish/open/startPreview perform full canonical content/map preparation per explicit builder configuration; update processes at most 1024 queued samples per call; render scales with visible tiles, preview members and dirty panel builds. @lifetime Borrowed facades and GPU resources remain live through each bound call. The native window may retire between calls; shutdown then verifies registry absence and cancels logical interaction before applying its policy. @thread SDL/UI/script owner thread, outside Views. Mutating bound calls reject reentry; no locks across callbacks. </dd>
+<dd>
+Required RPG skills must first be admitted through the real RPG content API; unit validation never substitutes a missing skill. Call shutdown(window, policy) before native window teardown. policy is require_clean or explicit discard. A matching window close/quit is intercepted while open, preserving drafts until the user resolves the close panel. </dd>
+<dd>
+openTemplate opens a template asset instead of a map, using the same canonical form, CAS save and runtime JSON export. Asset identity is the explicit DocumentKey/URI; persisted canonical content supersedes initial source. Template edits do not publish definitions or mutate map sessions; export/import is explicit. render accepts a null target in template mode. </dd>
+<dd>
+In map mode, startPreview(files, owner, seed, bodyRadius) freezes committed source and builds an isolated canonical RPG/map session. stepPreview(nanoseconds) injects one nonnegative simulation duration; stopPreview observes cleanup failures. <a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> content must remain stable while preview runs. update returns preview_action (and preview_event for event input) for the outer script to execute explicit start/step/stop/event input outside UI callbacks. Diagnostics are owning detached captures. Preview does not save assets, consume gameplay RNG or modify formal actors; it does not run combat or AI. Pending transactions and structure drafts must be resolved before preview start. Source edits require restart. triggerPreviewEvent(name) resolves frozen event predicates to qualified handles, then accepts a zero-duration input step in this preview only. Unknown/empty event names do not advance time or change activation. Restart/stop cancel pending preview requests; retained UI callbacks also verify owner/epoch/incarnation before queuing inputs. applyPreviewPlayers(json) prepares a bounded owning World2D player frame and accepts a zero-duration input step. [] clears players; ordinary steps/events preserve the last accepted frame. Player text is a transient UI draft, not source configuration or a player actor. Invalid frame input leaves simulation unchanged. Coordinates share the canonical region point reader; input uses the private preview default WorkLimits budget. update returns preview_players when preview_action is players. defeatPreviewUnit(subject) resolves a non-nil persistent subject in the current private membership, applies canonical lethal HP damage, then submits a zero-duration step. A later step retries retained private events if advance fails; this operation does not promise rollback of already committed domain damage. Unknown identities do not advance. update returns preview_subject when preview_action is death; per-source buttons select one captured current member. </dd>
+<dd>
+Tiled import is map-only. update returns import_action/path/guid/prototype for execution outside UI callbacks. prepareTiledImport(files,path,sourceUuid,prototypeId) synchronously reads/admit geometry using the bound pixel transform; optional prototypeId names an existing sidecar row for new objects. Empty permits existing references only. Pending preview/gestures/drafts reject preparation. A proposal draws amber without source changes and blocks normal close/startPreview until commitTiledImport or cancelTiledImport. Commit uses the existing form history; stale/content failures retain the proposal. Explicit discard retires it. Template mode rejects import operations. @cost prepareTiledImport reads/parses the full file and canonical-compiles the candidate per explicit request; commitTiledImport canonical-compiles one reversible source transaction. Cancel only releases unpublished facts. </dd></dl>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a59f18032293c14da4f3c15647834bb26" name="a59f18032293c14da4f3c15647834bb26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59f18032293c14da4f3c15647834bb26">&#9670;&#160;</a></span>RPGSpawnEditor() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rpg_spawn_editor::RPGSpawnEditor::RPGSpawnEditor </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Allocate canonical content owners and register the bounded native event observer; no window is opened. </p>
+
+</div>
+</div>
+<a id="ae0f26b484bb83bcbf5a31bcc65facaa1" name="ae0f26b484bb83bcbf5a31bcc65facaa1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0f26b484bb83bcbf5a31bcc65facaa1">&#9670;&#160;</a></span>~RPGSpawnEditor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rpg_spawn_editor::RPGSpawnEditor::~RPGSpawnEditor </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Withdraw the observer and release authoring owners; normal native capture cleanup requires shutdown. </p>
+
+</div>
+</div>
+<a id="a2d298a45b235c0e420af91ac872c83e2" name="a2d298a45b235c0e420af91ac872c83e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d298a45b235c0e420af91ac872c83e2">&#9670;&#160;</a></span>RPGSpawnEditor() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rpg_spawn_editor::RPGSpawnEditor::RPGSpawnEditor </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.html">RPGSpawnEditor</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a756f20447fa2a2d7d530166513a46683" name="a756f20447fa2a2d7d530166513a46683"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a756f20447fa2a2d7d530166513a46683">&#9670;&#160;</a></span>Module_REG()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rpg_spawn_editor::RPGSpawnEditor::Module_REG </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.html">RPGSpawnEditor</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a05c304477fe8866ab671c2528131fa94" name="a05c304477fe8866ab671c2528131fa94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05c304477fe8866ab671c2528131fa94">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.html">RPGSpawnEditor</a> &amp; eve::map_rpg_spawn_editor::RPGSpawnEditor::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor.html">RPGSpawnEditor</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/map/rpg_spawn/editor/<a class="el" href="RPGSpawnEditor_8h.html">RPGSpawnEditor.h</a></li>
+<li>src/modules/map/rpg_spawn/editor/<a class="el" href="RPGSpawnEditor_8cpp.html">RPGSpawnEditor.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

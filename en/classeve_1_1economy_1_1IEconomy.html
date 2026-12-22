@@ -1,0 +1,543 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::economy::IEconomy Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1economy.html">economy</a></li><li class="navelem"><a class="el" href="classeve_1_1economy_1_1IEconomy.html">IEconomy</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
+<a href="classeve_1_1economy_1_1IEconomy-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::economy::IEconomy Class Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>经济账本的跨模块查询/操作接口（提供方：economy 模块）。  
+ <a href="classeve_1_1economy_1_1IEconomy.html#details">More...</a></p>
+
+<p><code>#include &lt;IEconomy.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::economy::IEconomy:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1economy_1_1IEconomy.png" usemap="#eve::economy::IEconomy_map" alt=""/>
+  <map id="eve::economy::IEconomy_map" name="eve::economy::IEconomy_map">
+<area href="classeve_1_1economy_1_1Economy.html" title="经济模块（eve.Economy）：资源类型注册 + 玩家账本 + 事件 + 采集流水线。" alt="eve::economy::Economy" shape="rect" coords="0,56,151,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a08c5efcc3e509a7b51b7bffe4980d422" id="r_a08c5efcc3e509a7b51b7bffe4980d422"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1IEconomy.html#a08c5efcc3e509a7b51b7bffe4980d422">~IEconomy</a> ()=default</td></tr>
+<tr class="memdesc:a08c5efcc3e509a7b51b7bffe4980d422"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1economy_1_1IEconomy.html" title="经济账本的跨模块查询/操作接口（提供方：economy 模块）。">IEconomy</a> resources.  <br /></td></tr>
+<tr class="separator:a08c5efcc3e509a7b51b7bffe4980d422"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa66ad539e4a56bed22ae580924fe3201" id="r_aa66ad539e4a56bed22ae580924fe3201"><td class="memItemLeft" align="right" valign="top">virtual int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1IEconomy.html#aa66ad539e4a56bed22ae580924fe3201">credit</a> (int <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, int amount)=0</td></tr>
+<tr class="memdesc:aa66ad539e4a56bed22ae580924fe3201"><td class="mdescLeft">&#160;</td><td class="mdescRight">为玩家入账 amount，受资源类型上限约束。  <br /></td></tr>
+<tr class="separator:aa66ad539e4a56bed22ae580924fe3201"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85fab58fc69c20c7a0d2848434b0a6d1" id="r_a85fab58fc69c20c7a0d2848434b0a6d1"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1IEconomy.html#a85fab58fc69c20c7a0d2848434b0a6d1">debit</a> (int <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, int amount)=0</td></tr>
+<tr class="memdesc:a85fab58fc69c20c7a0d2848434b0a6d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">为玩家出账 amount；余额不足返回 false 且不扣款。  <br /></td></tr>
+<tr class="separator:a85fab58fc69c20c7a0d2848434b0a6d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa3f1c3e283ee1f081b975fed8504270" id="r_afa3f1c3e283ee1f081b975fed8504270"><td class="memItemLeft" align="right" valign="top">virtual int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1IEconomy.html#afa3f1c3e283ee1f081b975fed8504270">get</a> (int <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>) const =0</td></tr>
+<tr class="memdesc:afa3f1c3e283ee1f081b975fed8504270"><td class="mdescLeft">&#160;</td><td class="mdescRight">玩家当前持有量。  <br /></td></tr>
+<tr class="separator:afa3f1c3e283ee1f081b975fed8504270"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac84b3979c65874ddfc2e820faff7de7d" id="r_ac84b3979c65874ddfc2e820faff7de7d"><td class="memItemLeft" align="right" valign="top">virtual int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1IEconomy.html#ac84b3979c65874ddfc2e820faff7de7d">getCap</a> (int <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>) const =0</td></tr>
+<tr class="memdesc:ac84b3979c65874ddfc2e820faff7de7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">玩家该类型的持有上限（0=不限）。  <br /></td></tr>
+<tr class="separator:ac84b3979c65874ddfc2e820faff7de7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b148f474647f662eda724abf26d2d1a" id="r_a1b148f474647f662eda724abf26d2d1a"><td class="memItemLeft" align="right" valign="top">virtual int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1IEconomy.html#a1b148f474647f662eda724abf26d2d1a">getWasted</a> (int <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>) const =0</td></tr>
+<tr class="memdesc:a1b148f474647f662eda724abf26d2d1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">因满仓浪费的累计量。  <br /></td></tr>
+<tr class="separator:a1b148f474647f662eda724abf26d2d1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0b2192a5f3677f7f206aede98f3bfd7" id="r_ae0b2192a5f3677f7f206aede98f3bfd7"><td class="memItemLeft" align="right" valign="top">virtual int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1IEconomy.html#ae0b2192a5f3677f7f206aede98f3bfd7">getIncome</a> (int <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>) const =0</td></tr>
+<tr class="memdesc:ae0b2192a5f3677f7f206aede98f3bfd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">累计入账量。  <br /></td></tr>
+<tr class="separator:ae0b2192a5f3677f7f206aede98f3bfd7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adbfeb61515eef890b06649dfa6ca9636" id="r_adbfeb61515eef890b06649dfa6ca9636"><td class="memItemLeft" align="right" valign="top">virtual int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1IEconomy.html#adbfeb61515eef890b06649dfa6ca9636">getExpense</a> (int <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>) const =0</td></tr>
+<tr class="memdesc:adbfeb61515eef890b06649dfa6ca9636"><td class="mdescLeft">&#160;</td><td class="mdescRight">累计出账量。  <br /></td></tr>
+<tr class="separator:adbfeb61515eef890b06649dfa6ca9636"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:a84284e1d8abf1e41b80a25138582bdf7" id="r_a84284e1d8abf1e41b80a25138582bdf7"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1IEconomy.html#a84284e1d8abf1e41b80a25138582bdf7">capabilityName</a> = &quot;IEconomy&quot;</td></tr>
+<tr class="separator:a84284e1d8abf1e41b80a25138582bdf7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>经济账本的跨模块查询/操作接口（提供方：economy 模块）。 </p>
+<p>消费方（AI、UI、生产队列）通过 <a class="el" href="namespaceeve_1_1cap.html#a4f15b92e22dafc466a09ee40fdca7050" title="Queries .">eve::cap::query&lt;IEconomy&gt;()</a> 获取实现， 不直接 include economy 模块；无提供方时返回 nullptr，调用方自行兜底。 </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a08c5efcc3e509a7b51b7bffe4980d422" name="a08c5efcc3e509a7b51b7bffe4980d422"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08c5efcc3e509a7b51b7bffe4980d422">&#9670;&#160;</a></span>~IEconomy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual eve::economy::IEconomy::~IEconomy </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Releases <a class="el" href="classeve_1_1economy_1_1IEconomy.html" title="经济账本的跨模块查询/操作接口（提供方：economy 模块）。">IEconomy</a> resources. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="aa66ad539e4a56bed22ae580924fe3201" name="aa66ad539e4a56bed22ae580924fe3201"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa66ad539e4a56bed22ae580924fe3201">&#9670;&#160;</a></span>credit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual int eve::economy::IEconomy::credit </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>amount</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>为玩家入账 amount，受资源类型上限约束。 </p>
+<dl class="section return"><dt>Returns</dt><dd>实际入账量（超出上限的部分记为浪费）。 </dd></dl>
+
+<p>Implemented in <a class="el" href="classeve_1_1economy_1_1Economy.html#ac7b0e8e50d01631e5aadbf7f1ef5c409">eve::economy::Economy</a>.</p>
+
+</div>
+</div>
+<a id="a85fab58fc69c20c7a0d2848434b0a6d1" name="a85fab58fc69c20c7a0d2848434b0a6d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85fab58fc69c20c7a0d2848434b0a6d1">&#9670;&#160;</a></span>debit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool eve::economy::IEconomy::debit </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>amount</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>为玩家出账 amount；余额不足返回 false 且不扣款。 </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1economy_1_1Economy.html#a65c6a899a14c303c162a7ba0e67dea29">eve::economy::Economy</a>.</p>
+
+</div>
+</div>
+<a id="afa3f1c3e283ee1f081b975fed8504270" name="afa3f1c3e283ee1f081b975fed8504270"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa3f1c3e283ee1f081b975fed8504270">&#9670;&#160;</a></span>get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual int eve::economy::IEconomy::get </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>玩家当前持有量。 </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1economy_1_1Economy.html#a358320100c3a27f8ae2a9a33665dcca3">eve::economy::Economy</a>.</p>
+
+</div>
+</div>
+<a id="ac84b3979c65874ddfc2e820faff7de7d" name="ac84b3979c65874ddfc2e820faff7de7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac84b3979c65874ddfc2e820faff7de7d">&#9670;&#160;</a></span>getCap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual int eve::economy::IEconomy::getCap </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>玩家该类型的持有上限（0=不限）。 </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1economy_1_1Economy.html#a95e8638c2860b7ef923416200ced7bb5">eve::economy::Economy</a>.</p>
+
+</div>
+</div>
+<a id="adbfeb61515eef890b06649dfa6ca9636" name="adbfeb61515eef890b06649dfa6ca9636"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbfeb61515eef890b06649dfa6ca9636">&#9670;&#160;</a></span>getExpense()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual int eve::economy::IEconomy::getExpense </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>累计出账量。 </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1economy_1_1Economy.html#aa9a5b144abd4c87b0bca5cba7e473bca">eve::economy::Economy</a>.</p>
+
+</div>
+</div>
+<a id="ae0b2192a5f3677f7f206aede98f3bfd7" name="ae0b2192a5f3677f7f206aede98f3bfd7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0b2192a5f3677f7f206aede98f3bfd7">&#9670;&#160;</a></span>getIncome()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual int eve::economy::IEconomy::getIncome </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>累计入账量。 </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1economy_1_1Economy.html#a1eb9526a1e1c816d8c2f40dc7fc4c649">eve::economy::Economy</a>.</p>
+
+</div>
+</div>
+<a id="a1b148f474647f662eda724abf26d2d1a" name="a1b148f474647f662eda724abf26d2d1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b148f474647f662eda724abf26d2d1a">&#9670;&#160;</a></span>getWasted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual int eve::economy::IEconomy::getWasted </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>因满仓浪费的累计量。 </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1economy_1_1Economy.html#a25ba60ffbfe10b3f6c8b5a66d7211dd3">eve::economy::Economy</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a84284e1d8abf1e41b80a25138582bdf7" name="a84284e1d8abf1e41b80a25138582bdf7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84284e1d8abf1e41b80a25138582bdf7">&#9670;&#160;</a></span>capabilityName</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr const char* eve::economy::IEconomy::capabilityName = &quot;IEconomy&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/engine/common/<a class="el" href="IEconomy_8h.html">IEconomy.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

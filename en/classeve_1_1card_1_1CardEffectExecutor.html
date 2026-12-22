@@ -1,0 +1,273 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::card::CardEffectExecutor Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1card.html">card</a></li><li class="navelem"><a class="el" href="classeve_1_1card_1_1CardEffectExecutor.html">CardEffectExecutor</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1card_1_1CardEffectExecutor-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::card::CardEffectExecutor Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="classeve_1_1card_1_1Card.html" title="卡牌模块入口（eve.Card）：定义注册、对象工厂与每帧 update/render。">Card</a> executor: interprets card policy without owning effect instances.  
+ <a href="classeve_1_1card_1_1CardEffectExecutor.html#details">More...</a></p>
+
+<p><code>#include &lt;CardEffects.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ac66dd974180f2e987fba6ca1e6a4d169" id="r_ac66dd974180f2e987fba6ca1e6a4d169"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1CardEffectExecutor.html#ac66dd974180f2e987fba6ca1e6a4d169">configureSettlementRules</a> (const <a class="el" href="classeve_1_1settlement_1_1SettlementRuleSet.html">settlement::SettlementRuleSet</a> &amp;rules)</td></tr>
+<tr class="memdesc:ac66dd974180f2e987fba6ca1e6a4d169"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace declarative rules used by subsequent periodic settlements transactionally.  <br /></td></tr>
+<tr class="separator:ac66dd974180f2e987fba6ca1e6a4d169"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b7debd8bc8654cb30c583b8369bb3af" id="r_a5b7debd8bc8654cb30c583b8369bb3af"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1CardEffectExecutor.html#a5b7debd8bc8654cb30c583b8369bb3af">applyImmediate</a> (<a class="el" href="structeve_1_1card_1_1CardEffectTarget.html">CardEffectTarget</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, const <a class="el" href="structeve_1_1effects_1_1EffectInstance.html">effects::EffectInstance</a> &amp;<a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a>, const <a class="el" href="classeve_1_1effects_1_1EffectContainer.html">effects::EffectContainer</a> &amp;activeEffects) const</td></tr>
+<tr class="memdesc:a5b7debd8bc8654cb30c583b8369bb3af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply immediate shield semantics to a staged target.  <br /></td></tr>
+<tr class="separator:a5b7debd8bc8654cb30c583b8369bb3af"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f00f5e483817284c17a03255680284f" id="r_a3f00f5e483817284c17a03255680284f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1card_1_1CardEffectUpdate.html">CardEffectUpdate</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1CardEffectExecutor.html#a3f00f5e483817284c17a03255680284f">settle</a> (<a class="el" href="structeve_1_1card_1_1CardEffectTarget.html">CardEffectTarget</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="structeve_1_1effects_1_1EffectUpdateSummary.html">effects::EffectUpdateSummary</a> lifecycle, const <a class="el" href="classeve_1_1effects_1_1EffectContainer.html">effects::EffectContainer</a> &amp;activeEffects) const</td></tr>
+<tr class="memdesc:a3f00f5e483817284c17a03255680284f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settle all common periodic triggers using card shield/death rules.  <br /></td></tr>
+<tr class="separator:a3f00f5e483817284c17a03255680284f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="classeve_1_1card_1_1Card.html" title="卡牌模块入口（eve.Card）：定义注册、对象工厂与每帧 update/render。">Card</a> executor: interprets card policy without owning effect instances. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a5b7debd8bc8654cb30c583b8369bb3af" name="a5b7debd8bc8654cb30c583b8369bb3af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b7debd8bc8654cb30c583b8369bb3af">&#9670;&#160;</a></span>applyImmediate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::card::CardEffectExecutor::applyImmediate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1card_1_1CardEffectTarget.html">CardEffectTarget</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1effects_1_1EffectInstance.html">effects::EffectInstance</a> &amp;&#160;</td>
+          <td class="paramname"><em>effect</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1effects_1_1EffectContainer.html">effects::EffectContainer</a> &amp;&#160;</td>
+          <td class="paramname"><em>activeEffects</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply immediate shield semantics to a staged target. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="namespaceeve_1_1card.html#a64a3927265463ba39cf426ebdb9b3cd6ab9f24e83531326204197015b2f43a93f">eve::card::Damage</a>, <a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1SubjectRef.html#a5fd377bc8433d080ceabad1bd5166fd6">eve::SubjectRef::fromPersistentId()</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#acb73dfed5f8d70dcfcc4e5ec9d91c7d4">eve::detail::Id128&lt; Tag &gt;::fromUuid()</a>, <a class="el" href="namespaceeve_1_1card.html#a64a3927265463ba39cf426ebdb9b3cd6af357105e6becc3076a3da9b43465051a">eve::card::Heal</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a7fcee5707bbd522a569a36747b885fdd">eve::detail::Id128&lt; Tag &gt;::parse()</a>, <a class="el" href="namespaceeve_1_1settlement.html#abf7460117ee23ee16e8dab56e89b1d87">eve::settlement::projectEffectRules()</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="Petrified_8cpp.html#ab3184e30f7ad5aa296c24adec20dd449">settled</a>, <a class="el" href="namespaceeve_1_1card.html#a64a3927265463ba39cf426ebdb9b3cd6a970da5f1f2e32aeb9e488dd017160ab4">eve::card::Shield</a>, <a class="el" href="structeve_1_1settlement_1_1SettlementRequest.html#af3352c163943f9cb93487760ef7412c4">eve::settlement::SettlementRequest::source</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1card_1_1CardEffectAdapter.html#a8d6cd21afb9dd03236803859c091800e">eve::card::CardEffectAdapter::apply()</a>.</p>
+
+</div>
+</div>
+<a id="ac66dd974180f2e987fba6ca1e6a4d169" name="ac66dd974180f2e987fba6ca1e6a4d169"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac66dd974180f2e987fba6ca1e6a4d169">&#9670;&#160;</a></span>configureSettlementRules()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::card::CardEffectExecutor::configureSettlementRules </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1settlement_1_1SettlementRuleSet.html">settlement::SettlementRuleSet</a> &amp;&#160;</td>
+          <td class="paramname"><em>rules</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace declarative rules used by subsequent periodic settlements transactionally. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1settlement_1_1SettlementRuleSet.html#aafd35ad2d7e889405d3bda47b73e9b07">eve::settlement::SettlementRuleSet::install()</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1card_1_1CardEffectAdapter.html#afe7f662204914eadc9945fcbf14ebb3d">eve::card::CardEffectAdapter::configureSettlementRules()</a>.</p>
+
+</div>
+</div>
+<a id="a3f00f5e483817284c17a03255680284f" name="a3f00f5e483817284c17a03255680284f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f00f5e483817284c17a03255680284f">&#9670;&#160;</a></span>settle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1card_1_1CardEffectUpdate.html">CardEffectUpdate</a> &gt; eve::card::CardEffectExecutor::settle </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1card_1_1CardEffectTarget.html">CardEffectTarget</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1effects_1_1EffectUpdateSummary.html">effects::EffectUpdateSummary</a>&#160;</td>
+          <td class="paramname"><em>lifecycle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1effects_1_1EffectContainer.html">effects::EffectContainer</a> &amp;&#160;</td>
+          <td class="paramname"><em>activeEffects</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Settle all common periodic triggers using card shield/death rules. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1SubjectRef.html#a5fd377bc8433d080ceabad1bd5166fd6">eve::SubjectRef::fromPersistentId()</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#acb73dfed5f8d70dcfcc4e5ec9d91c7d4">eve::detail::Id128&lt; Tag &gt;::fromUuid()</a>, <a class="el" href="structeve_1_1settlement_1_1SettlementBatchItemResult.html#acb0236e6ac62d27100c73d55a6b0c8dd">eve::settlement::SettlementBatchItemResult::index</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad5577819bdd3dadf2ce8cd0c265ff6b5">eve::InvariantViolation</a>, <a class="el" href="structeve_1_1card_1_1CardEffectUpdate.html#a33ab7501477523b2e883be94ff6f2201">eve::card::CardEffectUpdate::lifecycle</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a7fcee5707bbd522a569a36747b885fdd">eve::detail::Id128&lt; Tag &gt;::parse()</a>, <a class="el" href="namespaceeve_1_1settlement.html#abf7460117ee23ee16e8dab56e89b1d87">eve::settlement::projectEffectRules()</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="structeve_1_1settlement_1_1SettlementBatchItemResult.html#a4a0197e71865273318fec8b15d98f958">eve::settlement::SettlementBatchItemResult::request</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="structeve_1_1settlement_1_1SettlementBatchItemResult.html#a3b75a9fd81dea21ac95b41664fbd5021">eve::settlement::SettlementBatchItemResult::result</a>, <a class="el" href="Petrified_8cpp.html#ab3184e30f7ad5aa296c24adec20dd449">settled</a>, <a class="el" href="structeve_1_1settlement_1_1SettlementRequest.html#af3352c163943f9cb93487760ef7412c4">eve::settlement::SettlementRequest::source</a>, <a class="el" href="ActionCapture_8cpp.html#ae29aa2d4ae440022daaed1107eb306b3">status</a>, <a class="el" href="structeve_1_1settlement_1_1SettlementBatchItemResult.html#a66ffe080234b5359d3d36552daa44f3d">eve::settlement::SettlementBatchItemResult::status</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1card_1_1CardEffectAdapter.html#ade87b44fd385f003f05e2cedede89563">eve::card::CardEffectAdapter::advance()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/card/<a class="el" href="CardEffects_8h.html">CardEffects.h</a></li>
+<li>src/modules/card/<a class="el" href="CardEffects_8cpp.html">CardEffects.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

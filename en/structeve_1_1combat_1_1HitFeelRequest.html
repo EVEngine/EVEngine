@@ -1,0 +1,295 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::combat::HitFeelRequest Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1combat.html">combat</a></li><li class="navelem"><a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html">HitFeelRequest</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1combat_1_1HitFeelRequest-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::combat::HitFeelRequest Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Authored freeze/stun durations applied after a damage outcome.  
+ <a href="structeve_1_1combat_1_1HitFeelRequest.html#details">More...</a></p>
+
+<p><code>#include &lt;HitFeel.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a3f08dcdc8355a3f2b7b2b4b85e1fcfda" id="r_a3f08dcdc8355a3f2b7b2b4b85e1fcfda"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a3f08dcdc8355a3f2b7b2b4b85e1fcfda">validate</a> () const</td></tr>
+<tr class="memdesc:a3f08dcdc8355a3f2b7b2b4b85e1fcfda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate subjects and finite non-negative durations.  <br /></td></tr>
+<tr class="separator:a3f08dcdc8355a3f2b7b2b4b85e1fcfda"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a0a68d2a3db64a457edb595434f25b5bc" id="r_a0a68d2a3db64a457edb595434f25b5bc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a0a68d2a3db64a457edb595434f25b5bc">attacker</a></td></tr>
+<tr class="separator:a0a68d2a3db64a457edb595434f25b5bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c161d0b62bd547e2be3eb3aa753a5d6" id="r_a8c161d0b62bd547e2be3eb3aa753a5d6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a8c161d0b62bd547e2be3eb3aa753a5d6">victim</a></td></tr>
+<tr class="separator:a8c161d0b62bd547e2be3eb3aa753a5d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a50d848149785d06bc8f1f045f71c7ec1" id="r_a50d848149785d06bc8f1f045f71c7ec1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a50d848149785d06bc8f1f045f71c7ec1">attackerHitstop</a> = <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">Duration::zero</a>()</td></tr>
+<tr class="separator:a50d848149785d06bc8f1f045f71c7ec1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6da3c8aef9ed418acaef5ed5a97cd645" id="r_a6da3c8aef9ed418acaef5ed5a97cd645"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a6da3c8aef9ed418acaef5ed5a97cd645">victimHitstop</a> = <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">Duration::zero</a>()</td></tr>
+<tr class="separator:a6da3c8aef9ed418acaef5ed5a97cd645"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a251a88d60b5a9bfa8454598b947390b0" id="r_a251a88d60b5a9bfa8454598b947390b0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a251a88d60b5a9bfa8454598b947390b0">victimHitstun</a> = <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">Duration::zero</a>()</td></tr>
+<tr class="separator:a251a88d60b5a9bfa8454598b947390b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae196f9a6ae7cb9404d7f9e74612fdf10" id="r_ae196f9a6ae7cb9404d7f9e74612fdf10"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1combat.html#abb10ce294002e7d1edd776e32499e12e">HitReaction</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#ae196f9a6ae7cb9404d7f9e74612fdf10">reaction</a> = <a class="el" href="namespaceeve_1_1combat.html#abb10ce294002e7d1edd776e32499e12ea6adf97f83acf6453d4a6a4b1070f3754">HitReaction::None</a></td></tr>
+<tr class="separator:ae196f9a6ae7cb9404d7f9e74612fdf10"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Authored freeze/stun durations applied after a damage outcome. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a3f08dcdc8355a3f2b7b2b4b85e1fcfda" name="a3f08dcdc8355a3f2b7b2b4b85e1fcfda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f08dcdc8355a3f2b7b2b4b85e1fcfda">&#9670;&#160;</a></span>validate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::combat::HitFeelRequest::validate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate subjects and finite non-negative durations. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a0a68d2a3db64a457edb595434f25b5bc">attacker</a>, <a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a50d848149785d06bc8f1f045f71c7ec1">attackerHitstop</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1SubjectRef.html#aeb1cb6a613d35e0c38fdf44fe89a284c">eve::SubjectRef::isValid()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a8c161d0b62bd547e2be3eb3aa753a5d6">victim</a>, <a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a6da3c8aef9ed418acaef5ed5a97cd645">victimHitstop</a>, <a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a251a88d60b5a9bfa8454598b947390b0">victimHitstun</a>, and <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">eve::Duration::zero()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a0a68d2a3db64a457edb595434f25b5bc" name="a0a68d2a3db64a457edb595434f25b5bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a68d2a3db64a457edb595434f25b5bc">&#9670;&#160;</a></span>attacker</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> eve::combat::HitFeelRequest::attacker</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1combat_1_1HitFeelRuntime.html#aa6df575cc1a24c054dbec99a96639c84">eve::combat::HitFeelRuntime::applyFromOutcome()</a>, and <a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a3f08dcdc8355a3f2b7b2b4b85e1fcfda">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a50d848149785d06bc8f1f045f71c7ec1" name="a50d848149785d06bc8f1f045f71c7ec1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50d848149785d06bc8f1f045f71c7ec1">&#9670;&#160;</a></span>attackerHitstop</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Duration.html">Duration</a> eve::combat::HitFeelRequest::attackerHitstop = <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">Duration::zero</a>()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a3f08dcdc8355a3f2b7b2b4b85e1fcfda">validate()</a>.</p>
+
+</div>
+</div>
+<a id="ae196f9a6ae7cb9404d7f9e74612fdf10" name="ae196f9a6ae7cb9404d7f9e74612fdf10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae196f9a6ae7cb9404d7f9e74612fdf10">&#9670;&#160;</a></span>reaction</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1combat.html#abb10ce294002e7d1edd776e32499e12e">HitReaction</a> eve::combat::HitFeelRequest::reaction = <a class="el" href="namespaceeve_1_1combat.html#abb10ce294002e7d1edd776e32499e12ea6adf97f83acf6453d4a6a4b1070f3754">HitReaction::None</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8c161d0b62bd547e2be3eb3aa753a5d6" name="a8c161d0b62bd547e2be3eb3aa753a5d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c161d0b62bd547e2be3eb3aa753a5d6">&#9670;&#160;</a></span>victim</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> eve::combat::HitFeelRequest::victim</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a3f08dcdc8355a3f2b7b2b4b85e1fcfda">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a6da3c8aef9ed418acaef5ed5a97cd645" name="a6da3c8aef9ed418acaef5ed5a97cd645"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6da3c8aef9ed418acaef5ed5a97cd645">&#9670;&#160;</a></span>victimHitstop</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Duration.html">Duration</a> eve::combat::HitFeelRequest::victimHitstop = <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">Duration::zero</a>()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a3f08dcdc8355a3f2b7b2b4b85e1fcfda">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a251a88d60b5a9bfa8454598b947390b0" name="a251a88d60b5a9bfa8454598b947390b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a251a88d60b5a9bfa8454598b947390b0">&#9670;&#160;</a></span>victimHitstun</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Duration.html">Duration</a> eve::combat::HitFeelRequest::victimHitstun = <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">Duration::zero</a>()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a3f08dcdc8355a3f2b7b2b4b85e1fcfda">validate()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/combat/<a class="el" href="HitFeel_8h.html">HitFeel.h</a></li>
+<li>src/modules/combat/<a class="el" href="HitFeel_8cpp.html">HitFeel.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

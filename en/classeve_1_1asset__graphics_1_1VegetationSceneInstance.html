@@ -1,0 +1,459 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::asset_graphics::VegetationSceneInstance Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1asset__graphics.html">asset_graphics</a></li><li class="navelem"><a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneInstance.html">VegetationSceneInstance</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1asset__graphics_1_1VegetationSceneInstance-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::asset_graphics::VegetationSceneInstance Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning executable instance coupling one Scene Template, its manager fields and live Element registry. GPU resources are graphics-thread affine. Base material texture pointers remain borrowed and must outlive this instance.  
+ <a href="classeve_1_1asset__graphics_1_1VegetationSceneInstance.html#details">More...</a></p>
+
+<p><code>#include &lt;VegetationSceneInstance.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:af43c7b7dfb1c3bdee6da85ace979eb30" id="r_af43c7b7dfb1c3bdee6da85ace979eb30"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1asset__scene_1_1LoadedSceneTemplate.html">asset_scene::LoadedSceneTemplate</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneInstance.html#af43c7b7dfb1c3bdee6da85ace979eb30">scene</a> () const noexcept</td></tr>
+<tr class="memdesc:af43c7b7dfb1c3bdee6da85ace979eb30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the associated declarative scene for this instance lifetime.  <br /></td></tr>
+<tr class="separator:af43c7b7dfb1c3bdee6da85ace979eb30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae29d6672dc90d3373e8e79ad27039c2a" id="r_ae29d6672dc90d3373e8e79ad27039c2a"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1graphics_1_1PbrSurface.html">graphics::PbrSurface</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneInstance.html#ae29d6672dc90d3373e8e79ad27039c2a">surface</a> () const noexcept</td></tr>
+<tr class="memdesc:ae29d6672dc90d3373e8e79ad27039c2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the currently bound manager material snapshot.  <br /></td></tr>
+<tr class="separator:ae29d6672dc90d3373e8e79ad27039c2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe5b67608b0ffd1f2af455fe88b87622" id="r_abe5b67608b0ffd1f2af455fe88b87622"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneLiveElements.html">VegetationSceneLiveElements</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneInstance.html#abe5b67608b0ffd1f2af455fe88b87622">liveElements</a> () const noexcept</td></tr>
+<tr class="memdesc:abe5b67608b0ffd1f2af455fe88b87622"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the dynamic Element registry.  <br /></td></tr>
+<tr class="separator:abe5b67608b0ffd1f2af455fe88b87622"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af187a5d6f5a5eeb19acaf901c939106a" id="r_af187a5d6f5a5eeb19acaf901c939106a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneElementPublication.html">VegetationSceneElementPublication</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneInstance.html#af187a5d6f5a5eeb19acaf901c939106a">registerElement</a> (std::uint64_t expectedRevision, const <a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneElement.html">VegetationSceneElement</a> &amp;<a class="el" href="SpellFragmentCompiler_8cpp.html#a4edccbdb3071d02294d441b32afd6472">element</a>, const <a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneGpuBuild.html">VegetationSceneGpuBuild</a> &amp;<a class="el" href="RPGBalance_8cpp.html#a0f20070157861960141245e3d7018d1d">build</a>)</td></tr>
+<tr class="memdesc:af187a5d6f5a5eeb19acaf901c939106a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register one live Element and republish this associated instance atomically.  <br /></td></tr>
+<tr class="separator:af187a5d6f5a5eeb19acaf901c939106a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a146866ab2966794b924307cc0fd0fa68" id="r_a146866ab2966794b924307cc0fd0fa68"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneElementPublication.html">VegetationSceneElementPublication</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneInstance.html#a146866ab2966794b924307cc0fd0fa68">withdrawElement</a> (std::uint64_t expectedRevision, <a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneElementHandle.html">VegetationSceneElementHandle</a> <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, const <a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneGpuBuild.html">VegetationSceneGpuBuild</a> &amp;<a class="el" href="RPGBalance_8cpp.html#a0f20070157861960141245e3d7018d1d">build</a>)</td></tr>
+<tr class="memdesc:a146866ab2966794b924307cc0fd0fa68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Withdraw one live Element and republish this associated instance atomically.  <br /></td></tr>
+<tr class="separator:a146866ab2966794b924307cc0fd0fa68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5178f4f793ff4a930ef9f7168dd209ba" id="r_a5178f4f793ff4a930ef9f7168dd209ba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneInstance.html#a5178f4f793ff4a930ef9f7168dd209ba">release</a> ()</td></tr>
+<tr class="memdesc:a5178f4f793ff4a930ef9f7168dd209ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Invalidate surface borrows and release manager GPU resources.  <br /></td></tr>
+<tr class="separator:a5178f4f793ff4a930ef9f7168dd209ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a217f66e9d837be0b9e9468f787f42054" id="r_a217f66e9d837be0b9e9468f787f42054"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneInstance.html">VegetationSceneInstance</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneInstance.html#a217f66e9d837be0b9e9468f787f42054">create</a> (const <a class="el" href="classeve_1_1asset_1_1EvpackResourceReader.html">asset::EvpackResourceReader</a> &amp;reader, <a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html">graphics::IResourceFactory</a> &amp;factory, const <a class="el" href="classeve_1_1AssetRef.html">AssetRef</a> &amp;sceneTemplate, const <a class="el" href="structeve_1_1asset_1_1EvpackCapabilities.html">asset::EvpackCapabilities</a> &amp;capabilities, <a class="el" href="structeve_1_1graphics_1_1PbrSurface.html">graphics::PbrSurface</a> baseSurface, <a class="el" href="structeve_1_1graphics_1_1VegetationMotion.html">graphics::VegetationMotion</a> baseMotion, const <a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneGpuBuild.html">VegetationSceneGpuBuild</a> &amp;<a class="el" href="RPGBalance_8cpp.html#a0f20070157861960141245e3d7018d1d">build</a>, std::uint64_t <a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>)</td></tr>
+<tr class="memdesc:a217f66e9d837be0b9e9468f787f42054"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve and publish the manager automatically from a Scene Template asset.  <br /></td></tr>
+<tr class="separator:a217f66e9d837be0b9e9468f787f42054"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning executable instance coupling one Scene Template, its manager fields and live Element registry. GPU resources are graphics-thread affine. Base material texture pointers remain borrowed and must outlive this instance. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a217f66e9d837be0b9e9468f787f42054" name="a217f66e9d837be0b9e9468f787f42054"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a217f66e9d837be0b9e9468f787f42054">&#9670;&#160;</a></span>create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneInstance.html">VegetationSceneInstance</a> &gt; &gt; eve::asset_graphics::VegetationSceneInstance::create </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1asset_1_1EvpackResourceReader.html">asset::EvpackResourceReader</a> &amp;&#160;</td>
+          <td class="paramname"><em>reader</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html">graphics::IResourceFactory</a> &amp;&#160;</td>
+          <td class="paramname"><em>factory</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1AssetRef.html">AssetRef</a> &amp;&#160;</td>
+          <td class="paramname"><em>sceneTemplate</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset_1_1EvpackCapabilities.html">asset::EvpackCapabilities</a> &amp;&#160;</td>
+          <td class="paramname"><em>capabilities</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1graphics_1_1PbrSurface.html">graphics::PbrSurface</a>&#160;</td>
+          <td class="paramname"><em>baseSurface</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1graphics_1_1VegetationMotion.html">graphics::VegetationMotion</a>&#160;</td>
+          <td class="paramname"><em>baseMotion</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneGpuBuild.html">VegetationSceneGpuBuild</a> &amp;&#160;</td>
+          <td class="paramname"><em>build</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>owner</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Resolve and publish the manager automatically from a Scene Template asset. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reader</td><td>Borrowed only during creation; no package views survive. </td></tr>
+    <tr><td class="paramname">factory</td><td>Borrowed graphics factory which must outlive the returned instance and explicit release. </td></tr>
+    <tr><td class="paramname">sceneTemplate</td><td>Scene Template whose source GUID selects the manager. </td></tr>
+    <tr><td class="paramname">capabilities</td><td><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> variant capabilities. </td></tr>
+    <tr><td class="paramname">baseSurface</td><td>Owning parameter snapshot; referenced textures remain borrowed. </td></tr>
+    <tr><td class="paramname">baseMotion</td><td>Detached explicit-time motion state. </td></tr>
+    <tr><td class="paramname">build</td><td>Owning atlas values plus call-scoped raster spans and initial nonzero GPU revision. </td></tr>
+    <tr><td class="paramname">owner</td><td>Nonzero live-Element registry identity. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Complete owning instance, or failure after candidate GPU cleanup. @thread Graphics thread only; synchronous and non-reentrant. </dd></dl>
+
+<p class="reference">References <a class="el" href="RPGBalance_8cpp.html#a0f20070157861960141245e3d7018d1d">build</a>, <a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneGpuRuntime.html#a20cdd99be68c88cec84a9650f3ccd582">eve::asset_graphics::VegetationSceneGpuRuntime::create()</a>, <a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneLiveElements.html#a4ac8199e1178b7ab8494b7316c6f956e">eve::asset_graphics::VegetationSceneLiveElements::create()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="ClimbingServices_8cpp.html#a7a4b77771014f8d8727fe84f51158bca">live</a>, <a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneAssociationLoader.html#a411524620678a961a64f53759b1cb39f">eve::asset_graphics::VegetationSceneAssociationLoader::load()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>, and <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<a id="abe5b67608b0ffd1f2af455fe88b87622" name="abe5b67608b0ffd1f2af455fe88b87622"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe5b67608b0ffd1f2af455fe88b87622">&#9670;&#160;</a></span>liveElements()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneLiveElements.html">VegetationSceneLiveElements</a> &amp; eve::asset_graphics::VegetationSceneInstance::liveElements </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the dynamic Element registry. </p>
+
+</div>
+</div>
+<a id="af187a5d6f5a5eeb19acaf901c939106a" name="af187a5d6f5a5eeb19acaf901c939106a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af187a5d6f5a5eeb19acaf901c939106a">&#9670;&#160;</a></span>registerElement()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneElementPublication.html">VegetationSceneElementPublication</a> &gt; eve::asset_graphics::VegetationSceneInstance::registerElement </td>
+          <td>(</td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>expectedRevision</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneElement.html">VegetationSceneElement</a> &amp;&#160;</td>
+          <td class="paramname"><em>element</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneGpuBuild.html">VegetationSceneGpuBuild</a> &amp;&#160;</td>
+          <td class="paramname"><em>build</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Register one live Element and republish this associated instance atomically. </p>
+
+<p class="reference">References <a class="el" href="RPGBalance_8cpp.html#a0f20070157861960141245e3d7018d1d">build</a>, <a class="el" href="SpellFragmentCompiler_8cpp.html#a4edccbdb3071d02294d441b32afd6472">element</a>, and <a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneAssociation.html#ae47b0a7cee779aa3b8fa90797c489dd3">eve::asset_graphics::VegetationSceneAssociation::masks</a>.</p>
+
+</div>
+</div>
+<a id="a5178f4f793ff4a930ef9f7168dd209ba" name="a5178f4f793ff4a930ef9f7168dd209ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5178f4f793ff4a930ef9f7168dd209ba">&#9670;&#160;</a></span>release()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::asset_graphics::VegetationSceneInstance::release </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Invalidate surface borrows and release manager GPU resources. </p>
+
+</div>
+</div>
+<a id="af43c7b7dfb1c3bdee6da85ace979eb30" name="af43c7b7dfb1c3bdee6da85ace979eb30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af43c7b7dfb1c3bdee6da85ace979eb30">&#9670;&#160;</a></span>scene()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1asset__scene_1_1LoadedSceneTemplate.html">asset_scene::LoadedSceneTemplate</a> &amp; eve::asset_graphics::VegetationSceneInstance::scene </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the associated declarative scene for this instance lifetime. </p>
+
+</div>
+</div>
+<a id="ae29d6672dc90d3373e8e79ad27039c2a" name="ae29d6672dc90d3373e8e79ad27039c2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae29d6672dc90d3373e8e79ad27039c2a">&#9670;&#160;</a></span>surface()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1graphics_1_1PbrSurface.html">graphics::PbrSurface</a> &amp; eve::asset_graphics::VegetationSceneInstance::surface </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the currently bound manager material snapshot. </p>
+
+</div>
+</div>
+<a id="a146866ab2966794b924307cc0fd0fa68" name="a146866ab2966794b924307cc0fd0fa68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a146866ab2966794b924307cc0fd0fa68">&#9670;&#160;</a></span>withdrawElement()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneElementPublication.html">VegetationSceneElementPublication</a> &gt; eve::asset_graphics::VegetationSceneInstance::withdrawElement </td>
+          <td>(</td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>expectedRevision</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneElementHandle.html">VegetationSceneElementHandle</a>&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneGpuBuild.html">VegetationSceneGpuBuild</a> &amp;&#160;</td>
+          <td class="paramname"><em>build</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Withdraw one live Element and republish this associated instance atomically. </p>
+
+<p class="reference">References <a class="el" href="RPGBalance_8cpp.html#a0f20070157861960141245e3d7018d1d">build</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, and <a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneAssociation.html#ae47b0a7cee779aa3b8fa90797c489dd3">eve::asset_graphics::VegetationSceneAssociation::masks</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/asset/graphics/<a class="el" href="VegetationSceneInstance_8h.html">VegetationSceneInstance.h</a></li>
+<li>src/modules/asset/graphics/<a class="el" href="VegetationSceneInstance_8cpp.html">VegetationSceneInstance.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

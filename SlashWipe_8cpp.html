@@ -1,0 +1,606 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/pixelfx/SlashWipe.cpp 文件参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li><li class="navelem"><a class="el" href="dir_cbebcd77d9716f882f0771f4906a603e.html">pixelfx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">SlashWipe.cpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="modules_2stylize_2pixelfx_2Runtime_8h.html">stylize/pixelfx/Runtime.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ScreenGeometry_8h.html">stylize/pixelfx/ScreenGeometry.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="stylize_2pixelfx_2Simulation_8h.html">stylize/pixelfx/Simulation.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize" id="r_namespaceeve_1_1stylize"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html">eve::stylize</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize_1_1pixelfx" id="r_namespaceeve_1_1stylize_1_1pixelfx"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">eve::stylize::pixelfx</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:aaec964d59f81df2424634ae638765a5f" id="r_aaec964d59f81df2424634ae638765a5f"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html">Descriptor</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aaec964d59f81df2424634ae638765a5f">eve::stylize::pixelfx::slashWipeDescriptor</a> ()</td></tr>
+<tr class="memdesc:aaec964d59f81df2424634ae638765a5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source grinding blade edge, second cut and split cover halves.  <br /></td></tr>
+<tr class="separator:aaec964d59f81df2424634ae638765a5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">变量说明</h2>
+<a id="a52df86c0a1979613c6b8ee0f785ba181" name="a52df86c0a1979613c6b8ee0f785ba181"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52df86c0a1979613c6b8ee0f785ba181">&#9670;&#160;</a></span>A</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Point A</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3f5829fb406b1eb98443802e65c97fc5" name="a3f5829fb406b1eb98443802e65c97fc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f5829fb406b1eb98443802e65c97fc5">&#9670;&#160;</a></span>acc</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double acc = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a42d857842a35fc7c3bfda0922ddcdd70" name="a42d857842a35fc7c3bfda0922ddcdd70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42d857842a35fc7c3bfda0922ddcdd70">&#9670;&#160;</a></span>B</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Point B</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1319177b29bd5289ca8793e1ae4b5a1f" name="a1319177b29bd5289ca8793e1ae4b5a1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1319177b29bd5289ca8793e1ae4b5a1f">&#9670;&#160;</a></span>C</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint32_t&gt; C</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac176cb816ac192bd8ec2f73c40b43309" name="ac176cb816ac192bd8ec2f73c40b43309"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac176cb816ac192bd8ec2f73c40b43309">&#9670;&#160;</a></span>cx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double cx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2d6a093e4a6fe06658d3d01563d028c9" name="a2d6a093e4a6fe06658d3d01563d028c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d6a093e4a6fe06658d3d01563d028c9">&#9670;&#160;</a></span>cy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double cy</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a229d11aff11a7482259d1296b9b70b8a" name="a229d11aff11a7482259d1296b9b70b8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a229d11aff11a7482259d1296b9b70b8a">&#9670;&#160;</a></span>dx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double dx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9deb6f886b19d50e714d890c3c268efc" name="a9deb6f886b19d50e714d890c3c268efc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9deb6f886b19d50e714d890c3c268efc">&#9670;&#160;</a></span>dy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double dy</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7a34e6077384c5f5a62ea425f6f9c972" name="a7a34e6077384c5f5a62ea425f6f9c972"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a34e6077384c5f5a62ea425f6f9c972">&#9670;&#160;</a></span>entered</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool entered = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#a4d39e39aef0a31b015b5996ec5634a37">eve::dnut::SequenceRuntime::advance()</a>, <a class="el" href="classeve_1_1stylize_1_1AttackVfxRuntime.html#afe6797c9bbf6ded34ea87057ea675f0e">eve::stylize::AttackVfxRuntime::advance()</a>, <a class="el" href="structeve_1_1stylize_1_1AttackVfxRuntime_1_1Impl.html#ab60d71d316191c143802c00950d69c3c">eve::stylize::AttackVfxRuntime::Impl::applyCue()</a>, <a class="el" href="namespaceeve_1_1particles.html#a57c014a7f9949a8a6b871c48171ef26c">eve::particles::applyGroundParticleCulling()</a>, <a class="el" href="namespaceeve_1_1particles.html#a707ed002aa1a8aa33bde517623ad7f26">eve::particles::applyUnderwaterParticles()</a>, <a class="el" href="classeve_1_1vehicle_1_1VehicleSystem.html#af7df17df9c452aef9d45c5379c8bea78">eve::vehicle::VehicleSystem::enterSeat()</a>, <a class="el" href="namespaceeve_1_1graphics.html#ab5f6a8e2d535020a10f476421ecac97b">eve::graphics::exposeWaterUnderwaterEffectsBindings()</a>, <a class="el" href="namespaceeve.html#a99aa4c508518b1ced465ac85e1b46bc5">eve::loadNativePlugin()</a>, <a class="el" href="classeve_1_1stylize_1_1AttackVfxRuntime.html#ab749e489460d6f6fc0b91054774550c2">eve::stylize::AttackVfxRuntime::play()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#adc6a8a5d8be0f94400f99db7e643107c">eve::dnut::SequenceRuntime::restoreState()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#aa791f5581180bf20529a93afe689cdba">eve::dnut::SequenceRuntime::resumeStep()</a> , 以及 <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#a7935432c8746732f9aa8a6419d2f446e">eve::dnut::SequenceRuntime::start()</a>.</p>
+
+</div>
+</div>
+<a id="a754125e77b645c44207e5e9ca12e80bb" name="a754125e77b645c44207e5e9ca12e80bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a754125e77b645c44207e5e9ca12e80bb">&#9670;&#160;</a></span>halves</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;Half, 2&gt; halves</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac6cdf9df6e149b01c3a5c6e99c109544" name="ac6cdf9df6e149b01c3a5c6e99c109544"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6cdf9df6e149b01c3a5c6e99c109544">&#9670;&#160;</a></span>ink</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t ink</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a08e79dc0867759e8f040f763b8f609f2" name="a08e79dc0867759e8f040f763b8f609f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08e79dc0867759e8f040f763b8f609f2">&#9670;&#160;</a></span>LC</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LC</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6b44ae492363cf1900f1409f9c2e7935" name="a6b44ae492363cf1900f1409f9c2e7935"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b44ae492363cf1900f1409f9c2e7935">&#9670;&#160;</a></span>lights</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Lights lights</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac5703f79bb8db911feaccf28272a4e15" name="ac5703f79bb8db911feaccf28272a4e15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5703f79bb8db911feaccf28272a4e15">&#9670;&#160;</a></span>mx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double mx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae9c09fae0681037d1a58e1f2e38f8a81" name="ae9c09fae0681037d1a58e1f2e38f8a81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9c09fae0681037d1a58e1f2e38f8a81">&#9670;&#160;</a></span>my</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double my</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a74d07ed95c86939416c6a88f1daf8e1a" name="a74d07ed95c86939416c6a88f1daf8e1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74d07ed95c86939416c6a88f1daf8e1a">&#9670;&#160;</a></span>nx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double nx</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a147a8b14bbd79c0f1a3457805e2065ba" name="a147a8b14bbd79c0f1a3457805e2065ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a147a8b14bbd79c0f1a3457805e2065ba">&#9670;&#160;</a></span>ny</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ny</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad106bb14db3f6052702ba7436619fb94" name="ad106bb14db3f6052702ba7436619fb94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad106bb14db3f6052702ba7436619fb94">&#9670;&#160;</a></span>ps</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Particles ps</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae4eabd3b66f289ec464128454470397d" name="ae4eabd3b66f289ec464128454470397d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4eabd3b66f289ec464128454470397d">&#9670;&#160;</a></span>pts</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;Point&gt; pts</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9aee8b16f4c2f21fdebf0ecb0b514b96" name="a9aee8b16f4c2f21fdebf0ecb0b514b96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9aee8b16f4c2f21fdebf0ecb0b514b96">&#9670;&#160;</a></span>rng</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Rng rng</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a72bba954cb4936aa22d1d6393aa05c6b" name="a72bba954cb4936aa22d1d6393aa05c6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72bba954cb4936aa22d1d6393aa05c6b">&#9670;&#160;</a></span>rot</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double rot</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1animation.html#a18f7b541e3ec74a07ac0f18622e33eff">eve::animation::buildSmrFeatures()</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1GroomBinding.html#ab43484623bcaeb677fb1c08e012c9a65">eve::graphics::hair::GroomBinding::deform()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#aeb61c5634a4617af0e3e9b278839eadc">eve::building::PlacementSystem::moveBuildingResult()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a8a3bda58a38e16bb6b69b2c2ee7a82d7">eve::graphics::webgpu::Graphics::newMeshFromAssimp()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a00ec643a2d94d32ca0f563d131c591e6">eve::stylize::pixelfx::ngon()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a2226bf439e27d6301594cb5a24ebb4d0">eve::building::PlacementSystem::placeAt()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1holy_1_1ResurrectionWings.html#ab2ba716afc41257e8e988caec611d024">eve::stylize::pixelfx::holy::ResurrectionWings::sample()</a>, <a class="el" href="classeve_1_1scene_1_1Scene.html#a6b464ee688cd953a397cd5a5d8991b44">eve::scene::Scene::setNodeLookAtAt()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ice.html#a816e65e16b0562f42c864eb51deab96a">eve::stylize::pixelfx::ice::snowflake()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab45f48cb96afa5d699d3b4854f6e40f4">eve::stylize::pixelfx::star()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a2cf959dab6dd30dfa4880996aabc83d9">eve::stylize::pixelfx::sunburst()</a>, <a class="el" href="classeve_1_1gpuagents_1_1AgentInstanceRenderer.html#a47100f07f9d6f1d2ad6033ae428de9eb">eve::gpuagents::AgentInstanceRenderer::sync()</a> , 以及 <a class="el" href="namespaceeve_1_1graphics.html#a8ecc1a72a8d8203d8981ccec7a727fb7">eve::graphics::texCellBombSampleUV()</a>.</p>
+
+</div>
+</div>
+<a id="aacd0fd70cf1ecbc84deff21c71ee7eed" name="aacd0fd70cf1ecbc84deff21c71ee7eed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacd0fd70cf1ecbc84deff21c71ee7eed">&#9670;&#160;</a></span>sep</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double sep</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2d7431eddd5ca6d1ac206533ee0bad0e" name="a2d7431eddd5ca6d1ac206533ee0bad0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d7431eddd5ca6d1ac206533ee0bad0e">&#9670;&#160;</a></span>side</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int side</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af6260ed8619caefee61065ea0303b722" name="af6260ed8619caefee61065ea0303b722"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6260ed8619caefee61065ea0303b722">&#9670;&#160;</a></span>spin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double spin</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6c60dc17b672ec14207e7588641907c6" name="a6c60dc17b672ec14207e7588641907c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c60dc17b672ec14207e7588641907c6">&#9670;&#160;</a></span>split</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool split = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a87accd1af8e0aff4b818d891374f7cec" name="a87accd1af8e0aff4b818d891374f7cec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87accd1af8e0aff4b818d891374f7cec">&#9670;&#160;</a></span>t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double t = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a086bcc89f7a0892e140c875a0680ce5f" name="a086bcc89f7a0892e140c875a0680ce5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a086bcc89f7a0892e140c875a0680ce5f">&#9670;&#160;</a></span>tipped</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tipped = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6f15d4e7a70a3ad473d12354865e8ab2" name="a6f15d4e7a70a3ad473d12354865e8ab2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f15d4e7a70a3ad473d12354865e8ab2">&#9670;&#160;</a></span>ux</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ux</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ace4c35a6ab2c48c14a42ff1bfd691abb" name="ace4c35a6ab2c48c14a42ff1bfd691abb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace4c35a6ab2c48c14a42ff1bfd691abb">&#9670;&#160;</a></span>uy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double uy</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

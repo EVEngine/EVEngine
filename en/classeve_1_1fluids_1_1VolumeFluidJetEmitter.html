@@ -1,0 +1,370 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::fluids::VolumeFluidJetEmitter Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1fluids.html">fluids</a></li><li class="navelem"><a class="el" href="classeve_1_1fluids_1_1VolumeFluidJetEmitter.html">VolumeFluidJetEmitter</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1fluids_1_1VolumeFluidJetEmitter-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::fluids::VolumeFluidJetEmitter Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Spacing-driven planar/distribution jet controller with independent, owned stream phase.  
+ <a href="classeve_1_1fluids_1_1VolumeFluidJetEmitter.html#details">More...</a></p>
+
+<p><code>#include &lt;VolumeFluidEmitter.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a27ca4075e77dd9d6c8907fbc7a0e7e5c" id="r_a27ca4075e77dd9d6c8907fbc7a0e7e5c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">unsigned</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1fluids_1_1VolumeFluidJetEmitter.html#a27ca4075e77dd9d6c8907fbc7a0e7e5c">advanceMoving</a> (<a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html">VolumeFluid</a> &amp;solver, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmission.html">VolumeFluidEmission</a> &amp;emission, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="structeve_1_1fluids_1_1VolumeFluidNozzlePose.html">VolumeFluidNozzlePose</a> &amp;<a class="el" href="ScriptStructure_8cpp.html#aac83a4c2da46afd4932602be91f84961">begin</a>, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="structeve_1_1fluids_1_1VolumeFluidNozzlePose.html">VolumeFluidNozzlePose</a> &amp;<a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a> <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">unsigned</a> maxPerStep=256, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a> <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">minimumPoolFraction</a>=0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a> inheritVelocity=0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>)</td></tr>
+<tr class="memdesc:a27ca4075e77dd9d6c8907fbc7a0e7e5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emits using interpolated step-boundary rigid poses instead of description origin/direction.  <br /></td></tr>
+<tr class="separator:a27ca4075e77dd9d6c8907fbc7a0e7e5c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4aa53842d33b5160231174af5f0d13a2" id="r_a4aa53842d33b5160231174af5f0d13a2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">unsigned</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1fluids_1_1VolumeFluidJetEmitter.html#a4aa53842d33b5160231174af5f0d13a2">advance</a> (<a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html">VolumeFluid</a> &amp;solver, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmission.html">VolumeFluidEmission</a> &amp;emission, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a> <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">unsigned</a> maxPerStep=256, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a> <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">minimumPoolFraction</a>=0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>)</td></tr>
+<tr class="memdesc:a4aa53842d33b5160231174af5f0d13a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emits whole nozzle layers spaced by solver.spacing().  <br /></td></tr>
+<tr class="separator:a4aa53842d33b5160231174af5f0d13a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf7138c8d36c557d52c541b72ae4c451" id="r_aaf7138c8d36c557d52c541b72ae4c451"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1fluids_1_1VolumeFluidJetEmitter.html#aaf7138c8d36c557d52c541b72ae4c451">isEmitting</a> () <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">noexcept</a></td></tr>
+<tr class="memdesc:aaf7138c8d36c557d52c541b72ae4c451"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the jet currently owns an active emission phase, without allocation.  <br /></td></tr>
+<tr class="separator:aaf7138c8d36c557d52c541b72ae4c451"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae03e8236dfd4f3e40eacc68ebe8b6c71" id="r_ae03e8236dfd4f3e40eacc68ebe8b6c71"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmitterSnapshot.html">VolumeFluidEmitterSnapshot</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1fluids_1_1VolumeFluidJetEmitter.html#ae03e8236dfd4f3e40eacc68ebe8b6c71">snapshot</a> () <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a></td></tr>
+<tr class="memdesc:ae03e8236dfd4f3e40eacc68ebe8b6c71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies controller state; caller checkpoints solver/configuration at the same step boundary.  <br /></td></tr>
+<tr class="separator:ae03e8236dfd4f3e40eacc68ebe8b6c71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8a3c315a9209cec714950d25250af7c5" id="r_a8a3c315a9209cec714950d25250af7c5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">void</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1fluids_1_1VolumeFluidJetEmitter.html#a8a3c315a9209cec714950d25250af7c5">restore</a> (<a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmitterSnapshot.html">VolumeFluidEmitterSnapshot</a> &amp;state)</td></tr>
+<tr class="memdesc:a8a3c315a9209cec714950d25250af7c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validates schema, kind and phase before atomic replacement; invokes no callbacks.  <br /></td></tr>
+<tr class="separator:a8a3c315a9209cec714950d25250af7c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Spacing-driven planar/distribution jet controller with independent, owned stream phase. </p>
+<p>Simulation-thread affine, no callbacks or retained external references. Recreating it resets phase unless restored. Call once AFTER the solver step with that step's dt. New layers are advected from their intra-step emission time at prescribed nozzle velocity. Existing particles are advanced only by the solver. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a4aa53842d33b5160231174af5f0d13a2" name="a4aa53842d33b5160231174af5f0d13a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4aa53842d33b5160231174af5f0d13a2">&#9670;&#160;</a></span>advance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">unsigned</a> &gt; eve::fluids::VolumeFluidJetEmitter::advance </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html">VolumeFluid</a> &amp;&#160;</td>
+          <td class="paramname"><em>solver</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmission.html">VolumeFluidEmission</a> &amp;&#160;</td>
+          <td class="paramname"><em>emission</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a>&#160;</td>
+          <td class="paramname"><em>dt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">unsigned</a>&#160;</td>
+          <td class="paramname"><em>maxPerStep</em> = <code>256</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a>&#160;</td>
+          <td class="paramname"><em>minimumPoolFraction</em> = <code>0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Emits whole nozzle layers spaced by solver.spacing(). </p>
+<p>Supports edge, square, disk and owned precomputed distributions; rejects analytic volume shapes. Distribution point colors replace the prototype when enabled. The work cap must fit one complete layer. Excess whole layers are dropped, never queued. Admission failures preserve solver and stream phase. dt is in [0,1/30]. A speed of zero emits nothing and clears partial travel, so resume cannot catch up disabled time. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1fluids_1_1VolumeFluidJetEmitter.html#a27ca4075e77dd9d6c8907fbc7a0e7e5c">advanceMoving()</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="VehicleTires3D_8cpp.html#a41694d5f784f19074af5a03f8c929abd">forward</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>, <a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, <a class="el" href="AnimPose_8cpp.html#a4cb37757c6881944eda79373308b9301">rotation</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, and <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">eve::fluids::ocean_script::vector()</a>.</p>
+
+</div>
+</div>
+<a id="a27ca4075e77dd9d6c8907fbc7a0e7e5c" name="a27ca4075e77dd9d6c8907fbc7a0e7e5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27ca4075e77dd9d6c8907fbc7a0e7e5c">&#9670;&#160;</a></span>advanceMoving()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">unsigned</a> &gt; eve::fluids::VolumeFluidJetEmitter::advanceMoving </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html">VolumeFluid</a> &amp;&#160;</td>
+          <td class="paramname"><em>solver</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmission.html">VolumeFluidEmission</a> &amp;&#160;</td>
+          <td class="paramname"><em>emission</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="structeve_1_1fluids_1_1VolumeFluidNozzlePose.html">VolumeFluidNozzlePose</a> &amp;&#160;</td>
+          <td class="paramname"><em>begin</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="structeve_1_1fluids_1_1VolumeFluidNozzlePose.html">VolumeFluidNozzlePose</a> &amp;&#160;</td>
+          <td class="paramname"><em>end</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a>&#160;</td>
+          <td class="paramname"><em>dt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">unsigned</a>&#160;</td>
+          <td class="paramname"><em>maxPerStep</em> = <code>256</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a>&#160;</td>
+          <td class="paramname"><em>minimumPoolFraction</em> = <code>0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a>&#160;</td>
+          <td class="paramname"><em>inheritVelocity</em> = <code>0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Emits using interpolated step-boundary rigid poses instead of description origin/direction. </p>
+<p>Call after the solver step. Translation is linear, rotation follows the shortest quaternion arc; pose values are borrowed for this call only. inheritVelocity in [0,1] blends linear and angular nozzle surface velocity. New particles are advected for their fractional age at emission velocity; external forces for that fractional age are not integrated here. </p>
+
+<p class="reference">References <a class="el" href="PlatformPluginRuntime_8cpp.html#a9fec294565128b5012cbe5fd8a566ac8">active</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#ab6cdcd5c25d121b435f04e360614afcc">eve::fluids::VolumeFluid::actorParticleCount()</a>, <a class="el" href="ActRuntime_8cpp.html#a1ee8d58aac49b258d938f5ec6a1a77f6">age</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#ab8ef1bf8a70cc07c6d55823c390a7e76">angle</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a8284f642b93f0bf6f9d2843f1f0ffca7">eve::fluids::VolumeFluid::availableCapacity()</a>, <a class="el" href="ScriptStructure_8cpp.html#aac83a4c2da46afd4932602be91f84961">begin</a>, <a class="el" href="namespaceeve_1_1fluids.html#a67779c72fda968f8db005244b7fb4b75aa296104f0c61a9cf39f4824d05315e12">eve::fluids::Cube</a>, <a class="el" href="namespaceeve_1_1fluids.html#a67779c72fda968f8db005244b7fb4b75a380dbc8d9d2c8a17f6ebb0b2c62d3e85">eve::fluids::Disk</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="namespaceeve_1_1fluids.html#a67779c72fda968f8db005244b7fb4b75af0bac093bb884df2891d32385d053788">eve::fluids::Distribution</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="namespaceeve_1_1fluids.html#a67779c72fda968f8db005244b7fb4b75ae4a297a0f76119a442c2595ac040673e">eve::fluids::Edge</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#adde34466a71bd0cb58e4c18086f866c6">eve::fluids::VolumeFluid::emit()</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="VehicleTires3D_8cpp.html#a27d4b30c99badaef20fd27a74112b5ec">fraction</a>, <a class="el" href="WarpOut_8cpp.html#a7a767fcf5841cceeae6b6a1fc90595f7">free</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="TiledSpawnImport_8cpp.html#a039d4914cfa1d70de86f059c98767071">layers</a>, <a class="el" href="ForceBindings_8cpp.html#aa7d568a84fe0f3179836f663743d6be2">linear</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a74d17801d3876700834f1b5eca4605f7">nx</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a9c79b33ae8c9c2a5388a32077d5eed37">ny</a>, <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, <a class="el" href="Heal_8cpp.html#a98ecc32b7ac0cf654d9f883cbe5cab35">omega</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a294aae2204c93b7ba3628b25f45967cd">points</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <a class="el" href="FrostNova_8cpp.html#af78e01584d17aa54e682e77150c634c0">q0</a>, <a class="el" href="FrostNova_8cpp.html#a27d440b2aadebaa8d4a57a459dc3becb">q1</a>, <a class="el" href="Achievement_8cpp.html#a9aee8b16f4c2f21fdebf0ecb0b514b96">rng</a>, <a class="el" href="AnimPose_8cpp.html#a4cb37757c6881944eda79373308b9301">rotation</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a228d7566fa040ade3305fc0dd5fc92ed">eve::fluids::VolumeFluid::spacing()</a>, <a class="el" href="TileConfig_8cpp.html#a12acf4cc0533ead229b8b9f6c86b7fe6">spacing</a>, <a class="el" href="namespaceeve_1_1fluids.html#a67779c72fda968f8db005244b7fb4b75ab7095f057db3fefa7325ad93a04e14fd">eve::fluids::Sphere</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">eve::fluids::ocean_script::vector()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1fluids_1_1VolumeFluidJetEmitter.html#a4aa53842d33b5160231174af5f0d13a2">advance()</a>.</p>
+
+</div>
+</div>
+<a id="aaf7138c8d36c557d52c541b72ae4c451" name="aaf7138c8d36c557d52c541b72ae4c451"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf7138c8d36c557d52c541b72ae4c451">&#9670;&#160;</a></span>isEmitting()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">bool</a> eve::fluids::VolumeFluidJetEmitter::isEmitting </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns whether the jet currently owns an active emission phase, without allocation. </p>
+
+</div>
+</div>
+<a id="a8a3c315a9209cec714950d25250af7c5" name="a8a3c315a9209cec714950d25250af7c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a3c315a9209cec714950d25250af7c5">&#9670;&#160;</a></span>restore()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">void</a> &gt; eve::fluids::VolumeFluidJetEmitter::restore </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmitterSnapshot.html">VolumeFluidEmitterSnapshot</a> &amp;&#160;</td>
+          <td class="paramname"><em>state</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validates schema, kind and phase before atomic replacement; invokes no callbacks. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="AcidSplash_8cpp.html#a1c9de474c0c47316b53ae755957f90e2">phase</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">eve::fluids::ocean_script::vector()</a>.</p>
+
+</div>
+</div>
+<a id="ae03e8236dfd4f3e40eacc68ebe8b6c71" name="ae03e8236dfd4f3e40eacc68ebe8b6c71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae03e8236dfd4f3e40eacc68ebe8b6c71">&#9670;&#160;</a></span>snapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1fluids_1_1VolumeFluidEmitterSnapshot.html">VolumeFluidEmitterSnapshot</a> eve::fluids::VolumeFluidJetEmitter::snapshot </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copies controller state; caller checkpoints solver/configuration at the same step boundary. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">eve::fluids::ocean_script::vector()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1fluids.html#aaf85e65111b1b31b5399e07074ace97d">eve::fluids::captureVolumeFluidEmitterCheckpoint()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/fluids/<a class="el" href="VolumeFluidEmitter_8h.html">VolumeFluidEmitter.h</a></li>
+<li>src/modules/fluids/<a class="el" href="VolumeFluidEmitter_8cpp.html">VolumeFluidEmitter.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

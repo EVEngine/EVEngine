@@ -1,0 +1,602 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::map_rpg_spawn::RPGMapCheckpoint类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1map__rpg__spawn.html">map_rpg_spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html">RPGMapCheckpoint</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#friends">友元</a> &#124;
+<a href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::map_rpg_spawn::RPGMapCheckpoint类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Detached same-epoch core/domain freeze with all retained lifecycle inputs. @ownership Owns both participants and copied lifecycle data; never retains a live session, map, Table or provider. @thread Simulation owner thread; read-only access has no callbacks. Not a complete game save.  
+ <a href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html#details">更多...</a></p>
+
+<p><code>#include &lt;RPGMapCheckpoint.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a083b171728bb9e461c47514806061b87" id="r_a083b171728bb9e461c47514806061b87"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html#a083b171728bb9e461c47514806061b87">~RPGMapCheckpoint</a> ()</td></tr>
+<tr class="memdesc:a083b171728bb9e461c47514806061b87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release frozen local data.  <br /></td></tr>
+<tr class="separator:a083b171728bb9e461c47514806061b87"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f5ae98f44e0e0a688dd055bdeb2e015" id="r_a9f5ae98f44e0e0a688dd055bdeb2e015"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html#a9f5ae98f44e0e0a688dd055bdeb2e015">RPGMapCheckpoint</a> (<a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html">RPGMapCheckpoint</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a9f5ae98f44e0e0a688dd055bdeb2e015"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer frozen data.  <br /></td></tr>
+<tr class="separator:a9f5ae98f44e0e0a688dd055bdeb2e015"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5c709d1f13378f4b6d45008cd4ab2c6" id="r_ae5c709d1f13378f4b6d45008cd4ab2c6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html">RPGMapCheckpoint</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html#ae5c709d1f13378f4b6d45008cd4ab2c6">operator=</a> (<a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html">RPGMapCheckpoint</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:ae5c709d1f13378f4b6d45008cd4ab2c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release old data and transfer ownership.  <br /></td></tr>
+<tr class="separator:ae5c709d1f13378f4b6d45008cd4ab2c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a180dee225f2e0e9c8f8a627b425079b4" id="r_a180dee225f2e0e9c8f8a627b425079b4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html#a180dee225f2e0e9c8f8a627b425079b4">RPGMapCheckpoint</a> (const <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html">RPGMapCheckpoint</a> &amp;)=delete</td></tr>
+<tr class="separator:a180dee225f2e0e9c8f8a627b425079b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a53bafe988f121dbb6f6cecf09068680c" id="r_a53bafe988f121dbb6f6cecf09068680c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html">RPGMapCheckpoint</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html#a53bafe988f121dbb6f6cecf09068680c">operator=</a> (const <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html">RPGMapCheckpoint</a> &amp;)=delete</td></tr>
+<tr class="separator:a53bafe988f121dbb6f6cecf09068680c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5db2644933eb1fd24a80cb72ad1043e8" id="r_a5db2644933eb1fd24a80cb72ad1043e8"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1spawn_1_1SpawnCheckpoint.html">spawn::SpawnCheckpoint</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html#a5db2644933eb1fd24a80cb72ad1043e8">core</a> () const noexcept</td></tr>
+<tr class="memdesc:a5db2644933eb1fd24a80cb72ad1043e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the frozen core until this checkpoint is moved or destroyed; requires an unconsumed object.  <br /></td></tr>
+<tr class="separator:a5db2644933eb1fd24a80cb72ad1043e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0db906bc647095e8e4f52c2a5ee6c910" id="r_a0db906bc647095e8e4f52c2a5ee6c910"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">rpg_spawn::RPGSpawnCapture</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html#a0db906bc647095e8e4f52c2a5ee6c910">domain</a> () const noexcept</td></tr>
+<tr class="memdesc:a0db906bc647095e8e4f52c2a5ee6c910"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow frozen RPG facts until this checkpoint is moved or destroyed; requires an unconsumed object.  <br /></td></tr>
+<tr class="separator:a0db906bc647095e8e4f52c2a5ee6c910"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd208de5c63c9045da8c887cd4cf29e1" id="r_afd208de5c63c9045da8c887cd4cf29e1"><td class="memItemLeft" align="right" valign="top">std::span&lt; const <a class="el" href="structeve_1_1spawn_1_1LifecycleInput.html">spawn::LifecycleInput</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html#afd208de5c63c9045da8c887cd4cf29e1">pendingLifecycle</a> () const noexcept</td></tr>
+<tr class="memdesc:afd208de5c63c9045da8c887cd4cf29e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow copied unconsumed lifecycle inputs until this checkpoint is moved or destroyed.  <br /></td></tr>
+<tr class="separator:afd208de5c63c9045da8c887cd4cf29e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3b14e0f15e1c31ca16f065c747ebc637" id="r_a3b14e0f15e1c31ca16f065c747ebc637"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; const <a class="el" href="classeve_1_1map__spawn_1_1MapSpawnAssets.html">map_spawn::MapSpawnAssets</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html#a3b14e0f15e1c31ca16f065c747ebc637">assets</a> () const noexcept</td></tr>
+<tr class="memdesc:a3b14e0f15e1c31ca16f065c747ebc637"><td class="mdescLeft">&#160;</td><td class="mdescRight">Share the exact original structural input participant from the actual map load. @ownership Detached immutable owner, valid after session/map destruction; empty after move.  <br /></td></tr>
+<tr class="separator:a3b14e0f15e1c31ca16f065c747ebc637"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ad1b37db3db37356d7b8883f5c55c83" id="r_a8ad1b37db3db37356d7b8883f5c55c83"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; const <a class="el" href="classeve_1_1map_1_1MapGridState.html">map::MapGridState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html#a8ad1b37db3db37356d7b8883f5c55c83">gridState</a> () const noexcept</td></tr>
+<tr class="memdesc:a8ad1b37db3db37356d7b8883f5c55c83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Share immutable runtime grid facts; empty after move, independent of source lifetime.  <br /></td></tr>
+<tr class="separator:a8ad1b37db3db37356d7b8883f5c55c83"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a62560399d56104667e2e74e6362c2d8b" id="r_a62560399d56104667e2e74e6362c2d8b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html#a62560399d56104667e2e74e6362c2d8b">seal</a> (const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;hashProvider) const</td></tr>
+<tr class="memdesc:a62560399d56104667e2e74e6362c2d8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seal frozen core, RPG domain and durable pending events into one RPG Spawn bundle.  <br /></td></tr>
+<tr class="separator:a62560399d56104667e2e74e6362c2d8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a17c5f8d1714ca03654bc1500a05a7fab" id="r_a17c5f8d1714ca03654bc1500a05a7fab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html#a17c5f8d1714ca03654bc1500a05a7fab">sealMap</a> (const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;hashProvider) const</td></tr>
+<tr class="memdesc:a17c5f8d1714ca03654bc1500a05a7fab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seal structural sources, runtime grid and the RPG Spawn bundle as one <a class="el" href="namespaceeve_1_1rpg.html" title="RPG 模块的基础实体：把属性 / 状态 / 技能三张表挂到一个 ECS 实体上。">eve.rpg</a>-map-save/v1 artifact.  <br /></td></tr>
+<tr class="separator:a17c5f8d1714ca03654bc1500a05a7fab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+友元</h2></td></tr>
+<tr class="memitem:a8926c5e0d42813318939c3a4a7416935" id="r_a8926c5e0d42813318939c3a4a7416935"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html#a8926c5e0d42813318939c3a4a7416935">RPGMapSession</a></td></tr>
+<tr class="separator:a8926c5e0d42813318939c3a4a7416935"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Detached same-epoch core/domain freeze with all retained lifecycle inputs. @ownership Owns both participants and copied lifecycle data; never retains a live session, map, Table or provider. @thread Simulation owner thread; read-only access has no callbacks. Not a complete game save. </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a083b171728bb9e461c47514806061b87" name="a083b171728bb9e461c47514806061b87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a083b171728bb9e461c47514806061b87">&#9670;&#160;</a></span>~RPGMapCheckpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rpg_spawn::RPGMapCheckpoint::~RPGMapCheckpoint </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release frozen local data. </p>
+
+</div>
+</div>
+<a id="a9f5ae98f44e0e0a688dd055bdeb2e015" name="a9f5ae98f44e0e0a688dd055bdeb2e015"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f5ae98f44e0e0a688dd055bdeb2e015">&#9670;&#160;</a></span>RPGMapCheckpoint() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rpg_spawn::RPGMapCheckpoint::RPGMapCheckpoint </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html">RPGMapCheckpoint</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer frozen data. </p>
+
+</div>
+</div>
+<a id="a180dee225f2e0e9c8f8a627b425079b4" name="a180dee225f2e0e9c8f8a627b425079b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a180dee225f2e0e9c8f8a627b425079b4">&#9670;&#160;</a></span>RPGMapCheckpoint() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rpg_spawn::RPGMapCheckpoint::RPGMapCheckpoint </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html">RPGMapCheckpoint</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a3b14e0f15e1c31ca16f065c747ebc637" name="a3b14e0f15e1c31ca16f065c747ebc637"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b14e0f15e1c31ca16f065c747ebc637">&#9670;&#160;</a></span>assets()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; const <a class="el" href="classeve_1_1map__spawn_1_1MapSpawnAssets.html">map_spawn::MapSpawnAssets</a> &gt; eve::map_rpg_spawn::RPGMapCheckpoint::assets </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Share the exact original structural input participant from the actual map load. @ownership Detached immutable owner, valid after session/map destruction; empty after move. </p>
+<dl class="section remark"><dt>备注</dt><dd>Seal with the same epoch/revision/tick as the runtime bundle; runtime tile/image state is separate. </dd></dl>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html#a17c5f8d1714ca03654bc1500a05a7fab">sealMap()</a>.</p>
+
+</div>
+</div>
+<a id="a5db2644933eb1fd24a80cb72ad1043e8" name="a5db2644933eb1fd24a80cb72ad1043e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5db2644933eb1fd24a80cb72ad1043e8">&#9670;&#160;</a></span>core()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1spawn_1_1SpawnCheckpoint.html">spawn::SpawnCheckpoint</a> &amp; eve::map_rpg_spawn::RPGMapCheckpoint::core </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the frozen core until this checkpoint is moved or destroyed; requires an unconsumed object. </p>
+
+<p class="reference">引用了 <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint_1_1Impl.html#aa555da195c9019f7bb724ce6f6123df5">eve::map_rpg_spawn::RPGMapCheckpoint::Impl::sealRuntime()</a>.</p>
+
+</div>
+</div>
+<a id="a0db906bc647095e8e4f52c2a5ee6c910" name="a0db906bc647095e8e4f52c2a5ee6c910"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0db906bc647095e8e4f52c2a5ee6c910">&#9670;&#160;</a></span>domain()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">rpg_spawn::RPGSpawnCapture</a> &amp; eve::map_rpg_spawn::RPGMapCheckpoint::domain </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow frozen RPG facts until this checkpoint is moved or destroyed; requires an unconsumed object. </p>
+
+<p class="reference">引用了 <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint_1_1Impl.html#aa555da195c9019f7bb724ce6f6123df5">eve::map_rpg_spawn::RPGMapCheckpoint::Impl::sealRuntime()</a>.</p>
+
+</div>
+</div>
+<a id="a8ad1b37db3db37356d7b8883f5c55c83" name="a8ad1b37db3db37356d7b8883f5c55c83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ad1b37db3db37356d7b8883f5c55c83">&#9670;&#160;</a></span>gridState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; const <a class="el" href="classeve_1_1map_1_1MapGridState.html">map::MapGridState</a> &gt; eve::map_rpg_spawn::RPGMapCheckpoint::gridState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Share immutable runtime grid facts; empty after move, independent of source lifetime. </p>
+
+</div>
+</div>
+<a id="a53bafe988f121dbb6f6cecf09068680c" name="a53bafe988f121dbb6f6cecf09068680c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53bafe988f121dbb6f6cecf09068680c">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html">RPGMapCheckpoint</a> &amp; eve::map_rpg_spawn::RPGMapCheckpoint::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html">RPGMapCheckpoint</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae5c709d1f13378f4b6d45008cd4ab2c6" name="ae5c709d1f13378f4b6d45008cd4ab2c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5c709d1f13378f4b6d45008cd4ab2c6">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html">RPGMapCheckpoint</a> &amp; eve::map_rpg_spawn::RPGMapCheckpoint::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html">RPGMapCheckpoint</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release old data and transfer ownership. </p>
+
+</div>
+</div>
+<a id="afd208de5c63c9045da8c887cd4cf29e1" name="afd208de5c63c9045da8c887cd4cf29e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd208de5c63c9045da8c887cd4cf29e1">&#9670;&#160;</a></span>pendingLifecycle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const <a class="el" href="structeve_1_1spawn_1_1LifecycleInput.html">spawn::LifecycleInput</a> &gt; eve::map_rpg_spawn::RPGMapCheckpoint::pendingLifecycle </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow copied unconsumed lifecycle inputs until this checkpoint is moved or destroyed. </p>
+
+</div>
+</div>
+<a id="a62560399d56104667e2e74e6362c2d8b" name="a62560399d56104667e2e74e6362c2d8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62560399d56104667e2e74e6362c2d8b">&#9670;&#160;</a></span>seal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt; eve::map_rpg_spawn::RPGMapCheckpoint::seal </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hashProvider</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Seal frozen core, RPG domain and durable pending events into one RPG Spawn bundle. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning integrity-covered envelope or failure retaining this checkpoint for retry. @ownership Uses frozen facts only; source session/map/Table may already be destroyed. @thread Simulation owner thread; same-checkpoint reentry rejects without locks. Hash callbacks must not move/destroy this checkpoint; no gameplay callbacks are invoked. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Map asset/navigation persistence and full active RPG state are separate participants. @cost Participant sealing, canonical joint admission and whole-bundle hashing per save artifact. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Local allocation failed without changing frozen or live state. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a17c5f8d1714ca03654bc1500a05a7fab" name="a17c5f8d1714ca03654bc1500a05a7fab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17c5f8d1714ca03654bc1500a05a7fab">&#9670;&#160;</a></span>sealMap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt; eve::map_rpg_spawn::RPGMapCheckpoint::sealMap </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hashProvider</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Seal structural sources, runtime grid and the RPG Spawn bundle as one <a class="el" href="namespaceeve_1_1rpg.html" title="RPG 模块的基础实体：把属性 / 状态 / 技能三张表挂到一个 ECS 实体上。">eve.rpg</a>-map-save/v1 artifact. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning same-boundary artifact or failure preserving this checkpoint for retry. @ownership Uses frozen participants only; source Map/session may have been destroyed. @thread Owner thread; all checkpoint sealing reentry rejects. Hash callbacks cannot move/destroy this owner. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Unknown versions have no inferred migration; image/object/render state and full active RPG state remain outside this artifact. Does not publish a restored session. @cost Full three-participant encoding and nested/outer hashing per map save artifact. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Encoding failed without live or frozen state mutation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html#a3b14e0f15e1c31ca16f065c747ebc637">assets()</a>, <a class="el" href="TacticsPersistence_8cpp.html#a6fadcdd4a0e09de09ca6655720918281">boundary</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="RPGSpawnSession_8cpp.html#a3c83caf4edb832178a58839197fbe677">flag</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a> , 以及 <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">友元及相关函数文档</h2>
+<a id="a8926c5e0d42813318939c3a4a7416935" name="a8926c5e0d42813318939c3a4a7416935"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8926c5e0d42813318939c3a4a7416935">&#9670;&#160;</a></span>RPGMapSession</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html">RPGMapSession</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/map/rpg_spawn/<a class="el" href="RPGMapCheckpoint_8h.html">RPGMapCheckpoint.h</a></li>
+<li>src/modules/map/rpg_spawn/<a class="el" href="RPGMapSession_8cpp.html">RPGMapSession.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

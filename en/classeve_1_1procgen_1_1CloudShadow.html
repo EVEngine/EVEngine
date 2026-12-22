@@ -1,0 +1,613 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::CloudShadow Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="classeve_1_1procgen_1_1CloudShadow.html">CloudShadow</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1procgen_1_1CloudShadow-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::CloudShadow Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Cloud shadows cast onto the ground plane.  
+ <a href="classeve_1_1procgen_1_1CloudShadow.html#details">More...</a></p>
+
+<p><code>#include &lt;CloudShadow.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html">Params</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html" title="Params public API.">Params</a> public API.  <a href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a9ba1c24970ba15a5f07a96173a081f71" id="r_a9ba1c24970ba15a5f07a96173a081f71"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a9ba1c24970ba15a5f07a96173a081f71">CloudShadow</a> ()=default</td></tr>
+<tr class="separator:a9ba1c24970ba15a5f07a96173a081f71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a53c4ae27342a3c68ad30787cc62db3bb" id="r_a53c4ae27342a3c68ad30787cc62db3bb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a53c4ae27342a3c68ad30787cc62db3bb">CloudShadow</a> (const <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html">Params</a> &amp;<a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a13b77b6ffba621714b8816cfb2481b5b">params</a>)</td></tr>
+<tr class="separator:a53c4ae27342a3c68ad30787cc62db3bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a13b77b6ffba621714b8816cfb2481b5b" id="r_a13b77b6ffba621714b8816cfb2481b5b"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html">Params</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a13b77b6ffba621714b8816cfb2481b5b">params</a> () const</td></tr>
+<tr class="separator:a13b77b6ffba621714b8816cfb2481b5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6587e83101e05bff6729554de730db36" id="r_a6587e83101e05bff6729554de730db36"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a6587e83101e05bff6729554de730db36">setParams</a> (const <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html">Params</a> &amp;<a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a13b77b6ffba621714b8816cfb2481b5b">params</a>)</td></tr>
+<tr class="separator:a6587e83101e05bff6729554de730db36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ebc57dda2cdf912c08fda64b643256e" id="r_a4ebc57dda2cdf912c08fda64b643256e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a4ebc57dda2cdf912c08fda64b643256e">setSunDirection</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>)</td></tr>
+<tr class="separator:a4ebc57dda2cdf912c08fda64b643256e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8346d95baf2b7dd33a6ffce9fb7a45a" id="r_ae8346d95baf2b7dd33a6ffce9fb7a45a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#ae8346d95baf2b7dd33a6ffce9fb7a45a">setCloudAltitude</a> (float altitude)</td></tr>
+<tr class="separator:ae8346d95baf2b7dd33a6ffce9fb7a45a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb83bbe3d344e2b31332ba4e1f221c77" id="r_aeb83bbe3d344e2b31332ba4e1f221c77"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#aeb83bbe3d344e2b31332ba4e1f221c77">setStrength</a> (float <a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>)</td></tr>
+<tr class="separator:aeb83bbe3d344e2b31332ba4e1f221c77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6def0c8c5e739b792967214230e9aced" id="r_a6def0c8c5e739b792967214230e9aced"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a6def0c8c5e739b792967214230e9aced">coverageAt</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, float <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>) const</td></tr>
+<tr class="memdesc:a6def0c8c5e739b792967214230e9aced"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cloud coverage projected onto ground (x, z) at time t, in [0,1].  <br /></td></tr>
+<tr class="separator:a6def0c8c5e739b792967214230e9aced"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abdcadc0c873805f38b7397dfc64010a8" id="r_abdcadc0c873805f38b7397dfc64010a8"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#abdcadc0c873805f38b7397dfc64010a8">shadowFactorAt</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, float <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>) const</td></tr>
+<tr class="memdesc:abdcadc0c873805f38b7397dfc64010a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Light multiplier in [0,1]: 1 = fully lit, (1-strength) = fully shadowed.  <br /></td></tr>
+<tr class="separator:abdcadc0c873805f38b7397dfc64010a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a92dc36f35437015a12bbd9b0c5272508" id="r_a92dc36f35437015a12bbd9b0c5272508"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a92dc36f35437015a12bbd9b0c5272508">cloudOffset</a> (float &amp;<a class="el" href="UrbanCrossField_8cpp.html#afc4e3a3e65efe3b49e37f2168bc9295d">ox</a>, float &amp;oz) const</td></tr>
+<tr class="memdesc:a92dc36f35437015a12bbd9b0c5272508"><td class="mdescLeft">&#160;</td><td class="mdescRight">World-space cloud-point offset implied by sun + altitude.  <br /></td></tr>
+<tr class="separator:a92dc36f35437015a12bbd9b0c5272508"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90ec72eaf97f4a6e2129af7afd4cb310" id="r_a90ec72eaf97f4a6e2129af7afd4cb310"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a90ec72eaf97f4a6e2129af7afd4cb310">sampleCoverage</a> (float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, int <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, int <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, float <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>, float <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, float z0, float <a class="el" href="PoisonCloud_8cpp.html#a1a8824054e488441c39a48434d2c45d1">extent</a>) const</td></tr>
+<tr class="memdesc:a90ec72eaf97f4a6e2129af7afd4cb310"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill a buffer with projected coverage for a world region.  <br /></td></tr>
+<tr class="separator:a90ec72eaf97f4a6e2129af7afd4cb310"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fa68f8f5cda007ce40c42d764adc59d" id="r_a0fa68f8f5cda007ce40c42d764adc59d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a0fa68f8f5cda007ce40c42d764adc59d">sampleFactor</a> (float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, int <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, int <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, float <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>, float <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, float z0, float <a class="el" href="PoisonCloud_8cpp.html#a1a8824054e488441c39a48434d2c45d1">extent</a>) const</td></tr>
+<tr class="memdesc:a0fa68f8f5cda007ce40c42d764adc59d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill a buffer with shadow light-multiplier factors for a world region.  <br /></td></tr>
+<tr class="separator:a0fa68f8f5cda007ce40c42d764adc59d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Cloud shadows cast onto the ground plane. </p>
+<p>A cloud at altitude <code>cloudAltitude</code> above a ground point casts its shadow where the sun ray from that cloud lands. Given a directional light <code>sunDir</code> (normalized, pointing toward the light — e.g. +Y for a sun directly overhead), the shadow coverage at ground position (x, z) equals the <a class="el" href="classeve_1_1procgen_1_1CloudField.html" title="Deterministic, seamlessly-tiling, time-animated procedural cloud field.">CloudField</a> coverage sampled at the cloud point directly up-sun: </p><pre class="fragment">cloudPoint = P + sunDir * (cloudAltitude / max(sunDir.y, eps))
+</pre><p> <a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a6def0c8c5e739b792967214230e9aced" title="Cloud coverage projected onto ground (x, z) at time t, in [0,1].">coverageAt()</a> returns [0,1] cloud coverage (1 = fully shadowed); <a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#abdcadc0c873805f38b7397dfc64010a8" title="Light multiplier in [0,1]: 1 = fully lit, (1-strength) = fully shadowed.">shadowFactorAt()</a> returns a light multiplier (1 - coverage * strength). </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a9ba1c24970ba15a5f07a96173a081f71" name="a9ba1c24970ba15a5f07a96173a081f71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ba1c24970ba15a5f07a96173a081f71">&#9670;&#160;</a></span>CloudShadow() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::procgen::CloudShadow::CloudShadow </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a53c4ae27342a3c68ad30787cc62db3bb" name="a53c4ae27342a3c68ad30787cc62db3bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53c4ae27342a3c68ad30787cc62db3bb">&#9670;&#160;</a></span>CloudShadow() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::procgen::CloudShadow::CloudShadow </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html">Params</a> &amp;&#160;</td>
+          <td class="paramname"><em>params</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a92dc36f35437015a12bbd9b0c5272508" name="a92dc36f35437015a12bbd9b0c5272508"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92dc36f35437015a12bbd9b0c5272508">&#9670;&#160;</a></span>cloudOffset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::CloudShadow::cloudOffset </td>
+          <td>(</td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>ox</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>oz</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>World-space cloud-point offset implied by sun + altitude. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html#a8a933b61ea049513f0c1082a219b1e22">eve::procgen::CloudShadow::Params::cloudAltitude</a>, <a class="el" href="UrbanCrossField_8cpp.html#afc4e3a3e65efe3b49e37f2168bc9295d">ox</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html#aacefe29569e68bc7ccbe4474b9c1c244">eve::procgen::CloudShadow::Params::sunDirX</a>, <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html#a9c8f9c1fb8e0111a67d5f7a36db996b6">eve::procgen::CloudShadow::Params::sunDirY</a>, and <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html#a6d7cc8feeab97e89715c69e9bc538a2c">eve::procgen::CloudShadow::Params::sunDirZ</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a6def0c8c5e739b792967214230e9aced">coverageAt()</a>.</p>
+
+</div>
+</div>
+<a id="a6def0c8c5e739b792967214230e9aced" name="a6def0c8c5e739b792967214230e9aced"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6def0c8c5e739b792967214230e9aced">&#9670;&#160;</a></span>coverageAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::CloudShadow::coverageAt </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>time</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cloud coverage projected onto ground (x, z) at time t, in [0,1]. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a92dc36f35437015a12bbd9b0c5272508">cloudOffset()</a>, <a class="el" href="classeve_1_1procgen_1_1CloudField.html#a6757b1896a04213de8f9dab5e5dd26d4">eve::procgen::CloudField::coverageAt()</a>, <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html#a9a8785e1980ee368ea8c494f5f946973">eve::procgen::CloudShadow::Params::field</a>, <a class="el" href="UrbanCrossField_8cpp.html#afc4e3a3e65efe3b49e37f2168bc9295d">ox</a>, <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html#a9c8f9c1fb8e0111a67d5f7a36db996b6">eve::procgen::CloudShadow::Params::sunDirY</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a90ec72eaf97f4a6e2129af7afd4cb310">sampleCoverage()</a>, and <a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#abdcadc0c873805f38b7397dfc64010a8">shadowFactorAt()</a>.</p>
+
+</div>
+</div>
+<a id="a13b77b6ffba621714b8816cfb2481b5b" name="a13b77b6ffba621714b8816cfb2481b5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13b77b6ffba621714b8816cfb2481b5b">&#9670;&#160;</a></span>params()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html">Params</a> &amp; eve::procgen::CloudShadow::params </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a6587e83101e05bff6729554de730db36">setParams()</a>.</p>
+
+</div>
+</div>
+<a id="a90ec72eaf97f4a6e2129af7afd4cb310" name="a90ec72eaf97f4a6e2129af7afd4cb310"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90ec72eaf97f4a6e2129af7afd4cb310">&#9670;&#160;</a></span>sampleCoverage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::CloudShadow::sampleCoverage </td>
+          <td>(</td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>height</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>time</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>extent</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fill a buffer with projected coverage for a world region. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a6def0c8c5e739b792967214230e9aced">coverageAt()</a>, <a class="el" href="PoisonCloud_8cpp.html#a1a8824054e488441c39a48434d2c45d1">extent</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="ImageData_8cpp.html#aecb57814a4eed9c5ec6047d3af2a9488">px</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>, <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a0fa68f8f5cda007ce40c42d764adc59d" name="a0fa68f8f5cda007ce40c42d764adc59d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0fa68f8f5cda007ce40c42d764adc59d">&#9670;&#160;</a></span>sampleFactor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::CloudShadow::sampleFactor </td>
+          <td>(</td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>height</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>time</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>extent</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fill a buffer with shadow light-multiplier factors for a world region. </p>
+
+<p class="reference">References <a class="el" href="PoisonCloud_8cpp.html#a1a8824054e488441c39a48434d2c45d1">extent</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="ImageData_8cpp.html#aecb57814a4eed9c5ec6047d3af2a9488">px</a>, <a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#abdcadc0c873805f38b7397dfc64010a8">shadowFactorAt()</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>, <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="ae8346d95baf2b7dd33a6ffce9fb7a45a" name="ae8346d95baf2b7dd33a6ffce9fb7a45a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8346d95baf2b7dd33a6ffce9fb7a45a">&#9670;&#160;</a></span>setCloudAltitude()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::CloudShadow::setCloudAltitude </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>altitude</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html#a8a933b61ea049513f0c1082a219b1e22">eve::procgen::CloudShadow::Params::cloudAltitude</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+</div>
+</div>
+<a id="a6587e83101e05bff6729554de730db36" name="a6587e83101e05bff6729554de730db36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6587e83101e05bff6729554de730db36">&#9670;&#160;</a></span>setParams()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::CloudShadow::setParams </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html">Params</a> &amp;&#160;</td>
+          <td class="paramname"><em>params</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a13b77b6ffba621714b8816cfb2481b5b">params()</a>.</p>
+
+</div>
+</div>
+<a id="aeb83bbe3d344e2b31332ba4e1f221c77" name="aeb83bbe3d344e2b31332ba4e1f221c77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb83bbe3d344e2b31332ba4e1f221c77">&#9670;&#160;</a></span>setStrength()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::CloudShadow::setStrength </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>strength</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html#a63a23fa48aba4785991e271b53bad200">eve::procgen::CloudShadow::Params::strength</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+</div>
+</div>
+<a id="a4ebc57dda2cdf912c08fda64b643256e" name="a4ebc57dda2cdf912c08fda64b643256e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ebc57dda2cdf912c08fda64b643256e">&#9670;&#160;</a></span>setSunDirection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::CloudShadow::setSunDirection </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="Freeze_8cpp.html#ad4bd51cdbe6ba41894905207ed94974f">len</a>, <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html#aacefe29569e68bc7ccbe4474b9c1c244">eve::procgen::CloudShadow::Params::sunDirX</a>, <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html#a9c8f9c1fb8e0111a67d5f7a36db996b6">eve::procgen::CloudShadow::Params::sunDirY</a>, <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html#a6d7cc8feeab97e89715c69e9bc538a2c">eve::procgen::CloudShadow::Params::sunDirZ</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="abdcadc0c873805f38b7397dfc64010a8" name="abdcadc0c873805f38b7397dfc64010a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdcadc0c873805f38b7397dfc64010a8">&#9670;&#160;</a></span>shadowFactorAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::CloudShadow::shadowFactorAt </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>time</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Light multiplier in [0,1]: 1 = fully lit, (1-strength) = fully shadowed. </p>
+
+<p class="reference">References <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a6def0c8c5e739b792967214230e9aced">coverageAt()</a>, <a class="el" href="structeve_1_1procgen_1_1CloudShadow_1_1Params.html#a63a23fa48aba4785991e271b53bad200">eve::procgen::CloudShadow::Params::strength</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a0fa68f8f5cda007ce40c42d764adc59d">sampleFactor()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/procgen/texture/<a class="el" href="CloudShadow_8h.html">CloudShadow.h</a></li>
+<li>src/modules/procgen/texture/<a class="el" href="CloudField_8cpp.html">CloudField.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

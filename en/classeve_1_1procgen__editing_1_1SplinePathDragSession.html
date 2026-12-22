@@ -1,0 +1,458 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen_editing::SplinePathDragSession Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen__editing.html">procgen_editing</a></li><li class="navelem"><a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html">SplinePathDragSession</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1procgen__editing_1_1SplinePathDragSession-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen_editing::SplinePathDragSession Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>UI-neutral ray picking and transient drag state for a spline document. @ownership Borrows the document; the caller must finish or cancel before destroying it. @thread Viewport/editor thread only; no callbacks are retained or invoked.  
+ <a href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#details">More...</a></p>
+
+<p><code>#include &lt;SplinePathGizmo.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a490c42ea77ce762ce20fc32938df2378" id="r_a490c42ea77ce762ce20fc32938df2378"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#a490c42ea77ce762ce20fc32938df2378">SplinePathDragSession</a> (<a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDocument.html">SplinePathDocument</a> *<a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, int sampleCount=64)</td></tr>
+<tr class="memdesc:a490c42ea77ce762ce20fc32938df2378"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create an idle session borrowing an authoritative spline document.  <br /></td></tr>
+<tr class="separator:a490c42ea77ce762ce20fc32938df2378"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60b9595ebd745847e58942caa7e9f07d" id="r_a60b9595ebd745847e58942caa7e9f07d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1procgen__editing_1_1SplinePathDragPreview.html">SplinePathDragPreview</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#a60b9595ebd745847e58942caa7e9f07d">beginDrag</a> (double rayOriginX, double rayOriginY, double rayOriginZ, double rayDirectionX, double rayDirectionY, double rayDirectionZ)</td></tr>
+<tr class="memdesc:a60b9595ebd745847e58942caa7e9f07d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pick the nearest anchor or Bezier handle sphere intersected by a world ray.  <br /></td></tr>
+<tr class="separator:a60b9595ebd745847e58942caa7e9f07d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04a375287726e938cf2363a84716167f" id="r_a04a375287726e938cf2363a84716167f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1procgen__editing_1_1SplinePathDragPreview.html">SplinePathDragPreview</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#a04a375287726e938cf2363a84716167f">updateDrag</a> (double rayOriginX, double rayOriginY, double rayOriginZ, double rayDirectionX, double rayDirectionY, double rayDirectionZ)</td></tr>
+<tr class="memdesc:a04a375287726e938cf2363a84716167f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Project a pointer ray onto the original camera-facing drag plane and update only the draft.  <br /></td></tr>
+<tr class="separator:a04a375287726e938cf2363a84716167f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a28ab5e029de8e11d686c3ee55c4ad319" id="r_a28ab5e029de8e11d686c3ee55c4ad319"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">DomainOperation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#a28ab5e029de8e11d686c3ee55c4ad319">finishDrag</a> ()</td></tr>
+<tr class="memdesc:a28ab5e029de8e11d686c3ee55c4ad319"><td class="mdescLeft">&#160;</td><td class="mdescRight">Produce one reversible point replacement operation without applying it.  <br /></td></tr>
+<tr class="separator:a28ab5e029de8e11d686c3ee55c4ad319"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21cdb2ebfb023a0b6d10dbf62ed402e0" id="r_a21cdb2ebfb023a0b6d10dbf62ed402e0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#a21cdb2ebfb023a0b6d10dbf62ed402e0">cancelDrag</a> ()</td></tr>
+<tr class="memdesc:a21cdb2ebfb023a0b6d10dbf62ed402e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Discard transient state without changing the document.  <br /></td></tr>
+<tr class="separator:a21cdb2ebfb023a0b6d10dbf62ed402e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6bce34f90d9bdfae00899ed928cf3c1f" id="r_a6bce34f90d9bdfae00899ed928cf3c1f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#a6bce34f90d9bdfae00899ed928cf3c1f">isDragging</a> () const noexcept</td></tr>
+<tr class="memdesc:a6bce34f90d9bdfae00899ed928cf3c1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report whether a drag owns transient state.  <br /></td></tr>
+<tr class="separator:a6bce34f90d9bdfae00899ed928cf3c1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21b7c80624297e6e3f8cf826210f6218" id="r_a21b7c80624297e6e3f8cf826210f6218"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a60962f18b15404d7942fbae13fd833be">StableId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#a21b7c80624297e6e3f8cf826210f6218">activePoint</a> () const</td></tr>
+<tr class="memdesc:a21b7c80624297e6e3f8cf826210f6218"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the active stable point id, or empty when idle.  <br /></td></tr>
+<tr class="separator:a21b7c80624297e6e3f8cf826210f6218"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aebf50a8f8e0509ea7ba357ff3969244c" id="r_aebf50a8f8e0509ea7ba357ff3969244c"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#aebf50a8f8e0509ea7ba357ff3969244c">activeHandle</a> () const noexcept</td></tr>
+<tr class="memdesc:aebf50a8f8e0509ea7ba357ff3969244c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return anchor, in, or out for the active handle.  <br /></td></tr>
+<tr class="separator:aebf50a8f8e0509ea7ba357ff3969244c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>UI-neutral ray picking and transient drag state for a spline document. @ownership Borrows the document; the caller must finish or cancel before destroying it. @thread Viewport/editor thread only; no callbacks are retained or invoked. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a490c42ea77ce762ce20fc32938df2378" name="a490c42ea77ce762ce20fc32938df2378"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a490c42ea77ce762ce20fc32938df2378">&#9670;&#160;</a></span>SplinePathDragSession()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::procgen_editing::SplinePathDragSession::SplinePathDragSession </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDocument.html">SplinePathDocument</a> *&#160;</td>
+          <td class="paramname"><em>document</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>sampleCount</em> = <code>64</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Create an idle session borrowing an authoritative spline document. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="aebf50a8f8e0509ea7ba357ff3969244c" name="aebf50a8f8e0509ea7ba357ff3969244c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebf50a8f8e0509ea7ba357ff3969244c">&#9670;&#160;</a></span>activeHandle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string &amp; eve::procgen_editing::SplinePathDragSession::activeHandle </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return anchor, in, or out for the active handle. </p>
+
+</div>
+</div>
+<a id="a21b7c80624297e6e3f8cf826210f6218" name="a21b7c80624297e6e3f8cf826210f6218"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21b7c80624297e6e3f8cf826210f6218">&#9670;&#160;</a></span>activePoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a60962f18b15404d7942fbae13fd833be">StableId</a> eve::procgen_editing::SplinePathDragSession::activePoint </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the active stable point id, or empty when idle. </p>
+
+</div>
+</div>
+<a id="a60b9595ebd745847e58942caa7e9f07d" name="a60b9595ebd745847e58942caa7e9f07d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60b9595ebd745847e58942caa7e9f07d">&#9670;&#160;</a></span>beginDrag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1procgen__editing_1_1SplinePathDragPreview.html">SplinePathDragPreview</a> &gt; eve::procgen_editing::SplinePathDragSession::beginDrag </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayOriginX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayOriginY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayOriginZ</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayDirectionX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayDirectionY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayDirectionZ</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pick the nearest anchor or Bezier handle sphere intersected by a world ray. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathGizmoBuilder.html#a3f3b70ac11cb61aec76d8def4951c585">eve::procgen_editing::SplinePathGizmoBuilder::build()</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#a21cdb2ebfb023a0b6d10dbf62ed402e0">cancelDrag()</a>, <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a60be6f7b3d0d908fcedf0842fd96c1f4">hit</a>, <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a294aae2204c93b7ba3628b25f45967cd">points</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDocument.html#a1d506269595a117454181433c069869b">eve::procgen_editing::SplinePathDocument::points()</a>, and <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ac367ba5b7c9c3b66876251c418432c84">eve::editing::EditableTargetState::revision()</a>.</p>
+
+</div>
+</div>
+<a id="a21cdb2ebfb023a0b6d10dbf62ed402e0" name="a21cdb2ebfb023a0b6d10dbf62ed402e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21cdb2ebfb023a0b6d10dbf62ed402e0">&#9670;&#160;</a></span>cancelDrag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen_editing::SplinePathDragSession::cancelDrag </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Discard transient state without changing the document. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#a60b9595ebd745847e58942caa7e9f07d">beginDrag()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#a28ab5e029de8e11d686c3ee55c4ad319">finishDrag()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#a04a375287726e938cf2363a84716167f">updateDrag()</a>.</p>
+
+</div>
+</div>
+<a id="a28ab5e029de8e11d686c3ee55c4ad319" name="a28ab5e029de8e11d686c3ee55c4ad319"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28ab5e029de8e11d686c3ee55c4ad319">&#9670;&#160;</a></span>finishDrag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">DomainOperation</a> &gt; eve::procgen_editing::SplinePathDragSession::finishDrag </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Produce one reversible point replacement operation without applying it. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#a21cdb2ebfb023a0b6d10dbf62ed402e0">cancelDrag()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDocument.html#a074fa4e69290d0d236bfb1f86f29f4fe">eve::procgen_editing::SplinePathDocument::makeSetPoint()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, and <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ac367ba5b7c9c3b66876251c418432c84">eve::editing::EditableTargetState::revision()</a>.</p>
+
+</div>
+</div>
+<a id="a6bce34f90d9bdfae00899ed928cf3c1f" name="a6bce34f90d9bdfae00899ed928cf3c1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bce34f90d9bdfae00899ed928cf3c1f">&#9670;&#160;</a></span>isDragging()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::SplinePathDragSession::isDragging </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Report whether a drag owns transient state. </p>
+
+</div>
+</div>
+<a id="a04a375287726e938cf2363a84716167f" name="a04a375287726e938cf2363a84716167f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04a375287726e938cf2363a84716167f">&#9670;&#160;</a></span>updateDrag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1procgen__editing_1_1SplinePathDragPreview.html">SplinePathDragPreview</a> &gt; eve::procgen_editing::SplinePathDragSession::updateDrag </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayOriginX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayOriginY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayOriginZ</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayDirectionX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayDirectionY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayDirectionZ</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Project a pointer ray onto the original camera-facing drag plane and update only the draft. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#a21cdb2ebfb023a0b6d10dbf62ed402e0">cancelDrag()</a>, <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="structeve_1_1procgen__editing_1_1SplinePathControlPoint.html#a31700af9cbc367301320ca8864f7be94">eve::procgen_editing::SplinePathControlPoint::inX</a>, <a class="el" href="structeve_1_1procgen__editing_1_1SplinePathControlPoint.html#a0cf99edb2077bf2d61106e2a631fe71a">eve::procgen_editing::SplinePathControlPoint::inY</a>, <a class="el" href="structeve_1_1procgen__editing_1_1SplinePathControlPoint.html#a546b378b2cc5210087c1f9b056c0b1fd">eve::procgen_editing::SplinePathControlPoint::inZ</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, <a class="el" href="structeve_1_1procgen__editing_1_1SplinePathControlPoint.html#abc5331465699b9936968d7edf3077a29">eve::procgen_editing::SplinePathControlPoint::outX</a>, <a class="el" href="structeve_1_1procgen__editing_1_1SplinePathControlPoint.html#aa18e7457ce68c4c1f51fdeae77024182">eve::procgen_editing::SplinePathControlPoint::outY</a>, <a class="el" href="structeve_1_1procgen__editing_1_1SplinePathControlPoint.html#aa5e2e2c52c6d5ca194e30c64f449de5e">eve::procgen_editing::SplinePathControlPoint::outZ</a>, <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ac367ba5b7c9c3b66876251c418432c84">eve::editing::EditableTargetState::revision()</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, <a class="el" href="structeve_1_1procgen__editing_1_1SplinePathControlPoint.html#af071a0d0847e86a948592098dbb711fd">eve::procgen_editing::SplinePathControlPoint::x</a>, <a class="el" href="structeve_1_1procgen__editing_1_1SplinePathControlPoint.html#afb0bf08afd258924d9fb4cea71f60ab6">eve::procgen_editing::SplinePathControlPoint::y</a>, and <a class="el" href="structeve_1_1procgen__editing_1_1SplinePathControlPoint.html#a101d45289f86514a4cdb2b8d4b551967">eve::procgen_editing::SplinePathControlPoint::z</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/procgen/editing/<a class="el" href="SplinePathGizmo_8h.html">SplinePathGizmo.h</a></li>
+<li>src/modules/procgen/editing/<a class="el" href="SplinePathBinder_8cpp.html">SplinePathBinder.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

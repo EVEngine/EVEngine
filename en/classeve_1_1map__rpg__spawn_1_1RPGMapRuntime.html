@@ -1,0 +1,720 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::map_rpg_spawn::RPGMapRuntime Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1map__rpg__spawn.html">map_rpg_spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html">RPGMapRuntime</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::map_rpg_spawn::RPGMapRuntime Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Private Map, actor Table, content and canonical queues with explicit contiguous simulation frames. @ownership Owns complete private state; event projections carry weak actor references. Call close for observable cleanup. @thread Simulation owner thread outside Views; non-reentrant; callers must not destroy the runtime inside callbacks.  
+ <a href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#details">More...</a></p>
+
+<p><code>#include &lt;RPGMapRuntime.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn_1_1RPGMapRuntime_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab6721613d85f36f3170110bf90306c4b" id="r_ab6721613d85f36f3170110bf90306c4b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#ab6721613d85f36f3170110bf90306c4b">~RPGMapRuntime</a> ()</td></tr>
+<tr class="memdesc:ab6721613d85f36f3170110bf90306c4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release the private world; does not call gameplay cleanup callbacks.  <br /></td></tr>
+<tr class="separator:ab6721613d85f36f3170110bf90306c4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab6aa492362bb56a7ad8601dd3fa7fb7c" id="r_ab6aa492362bb56a7ad8601dd3fa7fb7c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#ab6aa492362bb56a7ad8601dd3fa7fb7c">RPGMapRuntime</a> (const <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html">RPGMapRuntime</a> &amp;)=delete</td></tr>
+<tr class="separator:ab6aa492362bb56a7ad8601dd3fa7fb7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0321f457aa2c5ff36c83b4054146f2b" id="r_ae0321f457aa2c5ff36c83b4054146f2b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html">RPGMapRuntime</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#ae0321f457aa2c5ff36c83b4054146f2b">operator=</a> (const <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html">RPGMapRuntime</a> &amp;)=delete</td></tr>
+<tr class="separator:ae0321f457aa2c5ff36c83b4054146f2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5964c4da8140b69e4a6654b6ff6f32e7" id="r_a5964c4da8140b69e4a6654b6ff6f32e7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1AdvanceReport.html">spawn::AdvanceReport</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#a5964c4da8140b69e4a6654b6ff6f32e7">advance</a> (const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;<a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>)</td></tr>
+<tr class="memdesc:a5964c4da8140b69e4a6654b6ff6f32e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run canonical RPG systems once, retain lifecycle facts, then advance spawning.  <br /></td></tr>
+<tr class="separator:a5964c4da8140b69e4a6654b6ff6f32e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a987ef54c913216c80bfc5d9fec1b2797" id="r_a987ef54c913216c80bfc5d9fec1b2797"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGActivation.html">RPGActivation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#a987ef54c913216c80bfc5d9fec1b2797">prepareActivation</a> (std::optional&lt; std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> &gt; &gt; <a class="el" href="RPGMapRuntime_8cpp.html#ac51d260dc6c27001b47f2288c05ac91a">players</a>, std::vector&lt; std::string &gt; <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>) const</td></tr>
+<tr class="memdesc:a987ef54c913216c80bfc5d9fec1b2797"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare owned activation facts and bind event names to this world's exact event-configured sources.  <br /></td></tr>
+<tr class="separator:a987ef54c913216c80bfc5d9fec1b2797"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35a9077f33fb41f0774366b787f50743" id="r_a35a9077f33fb41f0774366b787f50743"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1AdvanceReport.html">spawn::AdvanceReport</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#a35a9077f33fb41f0774366b787f50743">advance</a> (const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;<a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>, const <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGActivation.html">RPGActivation</a> &amp;activation)</td></tr>
+<tr class="memdesc:a35a9077f33fb41f0774366b787f50743"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance with prebound activation; a pending retry must carry identical frozen facts.  <br /></td></tr>
+<tr class="separator:a35a9077f33fb41f0774366b787f50743"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39509e2682d014889cc8a58314317976" id="r_a39509e2682d014889cc8a58314317976"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#a39509e2682d014889cc8a58314317976">applyDamage</a> (<a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, double amount)</td></tr>
+<tr class="memdesc:a39509e2682d014889cc8a58314317976"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply checked HP damage and retain resulting lifecycle without advancing either clock.  <br /></td></tr>
+<tr class="separator:a39509e2682d014889cc8a58314317976"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6b0ae73b46ddb57d32a657c495bcd640" id="r_a6b0ae73b46ddb57d32a657c495bcd640"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rpg__spawn_1_1ActorSnapshot.html">rpg_spawn::ActorSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#a6b0ae73b46ddb57d32a657c495bcd640">inspectActor</a> (<a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>) const</td></tr>
+<tr class="memdesc:a6b0ae73b46ddb57d32a657c495bcd640"><td class="mdescLeft">&#160;</td><td class="mdescRight">Observe one owned actor without mutation or callbacks. @cost Logarithmic source lookup per explicit inspection.  <br /></td></tr>
+<tr class="separator:a6b0ae73b46ddb57d32a657c495bcd640"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9da0c127a42c2c6737fa7c3c3a888c0" id="r_ac9da0c127a42c2c6737fa7c3c3a888c0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGEventDelivery.html">RPGEventDelivery</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#ac9da0c127a42c2c6737fa7c3c3a888c0">readEvents</a> () const</td></tr>
+<tr class="memdesc:ac9da0c127a42c2c6737fa7c3c3a888c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy all pending canonical event queues and an opaque prefix receipt without consuming them.  <br /></td></tr>
+<tr class="separator:ac9da0c127a42c2c6737fa7c3c3a888c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b0a1ae63e7e635431d0f7a5d004552f" id="r_a7b0a1ae63e7e635431d0f7a5d004552f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#a7b0a1ae63e7e635431d0f7a5d004552f">acknowledge</a> (const <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGEventDelivery.html">RPGEventDelivery</a> &amp;delivery)</td></tr>
+<tr class="memdesc:a7b0a1ae63e7e635431d0f7a5d004552f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confirm exactly a previously read prefix, preserving events appended after its capture.  <br /></td></tr>
+<tr class="separator:a7b0a1ae63e7e635431d0f7a5d004552f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa824f1e6ce78fff77e96a78e1454e962" id="r_aa824f1e6ce78fff77e96a78e1454e962"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#aa824f1e6ce78fff77e96a78e1454e962">captureState</a> () const</td></tr>
+<tr class="memdesc:aa824f1e6ce78fff77e96a78e1454e962"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy phase, completed tick and source diagnostics; no simulation advancement.  <br /></td></tr>
+<tr class="separator:aa824f1e6ce78fff77e96a78e1454e962"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd8ae37ce96fa708584577744e567d6d" id="r_acd8ae37ce96fa708584577744e567d6d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::size_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#acd8ae37ce96fa708584577744e567d6d">draw</a> (<a class="el" href="classeve_1_1graphics_1_1ISolidRectRenderer.html">graphics::ISolidRectRenderer</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a6765c8dda94e3cd9e7e858c4800d1abe">renderer</a>, const <a class="el" href="structeve_1_1map__rpg__spawn_1_1ActorStyle.html">ActorStyle</a> &amp;style) const</td></tr>
+<tr class="memdesc:acd8ae37ce96fa708584577744e567d6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw captured live actor markers through the canonical map presentation boundary. @ownership Renderer/style borrowed only for this call; no world pointers escape. @thread Simulation/render owner thread in Ready; renderer reentry into this runtime rejects.  <br /></td></tr>
+<tr class="separator:acd8ae37ce96fa708584577744e567d6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab6564f680047cb2561f6ea935d9716f2" id="r_ab6564f680047cb2561f6ea935d9716f2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGRuntimeCheckpoint.html">RPGRuntimeCheckpoint</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#ab6564f680047cb2561f6ea935d9716f2">captureCheckpoint</a> (<a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, <a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a> <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>)</td></tr>
+<tr class="memdesc:ab6564f680047cb2561f6ea935d9716f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Freeze map/core/actor state, all queues, phase and independent delivery/lifecycle watermarks.  <br /></td></tr>
+<tr class="separator:ab6564f680047cb2561f6ea935d9716f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae39504c6e1e7b3d74c6ee8e856be6678" id="r_ae39504c6e1e7b3d74c6ee8e856be6678"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#ae39504c6e1e7b3d74c6ee8e856be6678">close</a> ()</td></tr>
+<tr class="memdesc:ae39504c6e1e7b3d74c6ee8e856be6678"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove managed sources and close; failure preserves cleanup responsibility. @cost Linear source cleanup per unload attempt; no simulation advance.  <br /></td></tr>
+<tr class="separator:ae39504c6e1e7b3d74c6ee8e856be6678"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a6cc7cc0e7c8bbd406f5ac9acb21f6cc5" id="r_a6cc7cc0e7c8bbd406f5ac9acb21f6cc5"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html">RPGMapRuntime</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#a6cc7cc0e7c8bbd406f5ac9acb21f6cc5">prepare</a> (std::vector&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; <a class="el" href="RPGSpawnEditor_8cpp.html#aba36c5007a945a7f9081ad071a7928ec">units</a>, std::vector&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; <a class="el" href="RPGSpawnEditor_8cpp.html#a161aa3c0b31ba6ea5afb6bbc7d8c64cd">templates</a>, <a class="el" href="classeve_1_1Value.html">Value</a> <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="classeve_1_1service_1_1IFileSystem.html">service::IFileSystem</a> &amp;files, <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> <a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>, std::uint64_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, double bodyRadius, std::shared_ptr&lt; const <a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">rpg::SkillConditionBindings</a> &gt; conditions={})</td></tr>
+<tr class="memdesc:a6cc7cc0e7c8bbd406f5ac9acb21f6cc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare an isolated map/session using owned unit/template/binding copies and canonical admission.  <br /></td></tr>
+<tr class="separator:a6cc7cc0e7c8bbd406f5ac9acb21f6cc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:ab38d9bd65a1f2391d1ee835dac8b5c84" id="r_ab38d9bd65a1f2391d1ee835dac8b5c84"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#ab38d9bd65a1f2391d1ee835dac8b5c84">PreparedRPGRuntimeRestore</a></td></tr>
+<tr class="separator:ab38d9bd65a1f2391d1ee835dac8b5c84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Private Map, actor Table, content and canonical queues with explicit contiguous simulation frames. @ownership Owns complete private state; event projections carry weak actor references. Call close for observable cleanup. @thread Simulation owner thread outside Views; non-reentrant; callers must not destroy the runtime inside callbacks. </p>
+<dl class="section remark"><dt>Remarks</dt><dd><a class="el" href="classeve_1_1Status.html" title="Structured status and zero or more diagnostics for an operation.">Status</a> then skill systems run exactly once per frame. A pre-consumption spawn failure keeps that exact frame pending; retry never repeats domain time. Partial domain failure or post-consumption exception faults the owner. No implicit wall clock/RNG exists. Gameplay callbacks retain their canonical restrictions; full Battle is unsupported. </dd></dl>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ab6721613d85f36f3170110bf90306c4b" name="ab6721613d85f36f3170110bf90306c4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6721613d85f36f3170110bf90306c4b">&#9670;&#160;</a></span>~RPGMapRuntime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rpg_spawn::RPGMapRuntime::~RPGMapRuntime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Release the private world; does not call gameplay cleanup callbacks. </p>
+
+</div>
+</div>
+<a id="ab6aa492362bb56a7ad8601dd3fa7fb7c" name="ab6aa492362bb56a7ad8601dd3fa7fb7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6aa492362bb56a7ad8601dd3fa7fb7c">&#9670;&#160;</a></span>RPGMapRuntime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rpg_spawn::RPGMapRuntime::RPGMapRuntime </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html">RPGMapRuntime</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a7b0a1ae63e7e635431d0f7a5d004552f" name="a7b0a1ae63e7e635431d0f7a5d004552f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b0a1ae63e7e635431d0f7a5d004552f">&#9670;&#160;</a></span>acknowledge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn::RPGMapRuntime::acknowledge </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGEventDelivery.html">RPGEventDelivery</a> &amp;&#160;</td>
+          <td class="paramname"><em>delivery</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Confirm exactly a previously read prefix, preserving events appended after its capture. </p>
+<dl class="section return"><dt>Returns</dt><dd>Applied, or stale/conflict without consuming anything. Empty/duplicate/out-of-order/foreign receipts reject. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd><a class="el" href="classeve_1_1Resource.html" title="Resource is a game object that is managed by the ResourceManager. It can be loaded from a file or gen...">Resource</a> prefix must already be accepted by lifecycle handoff; no allocations or callbacks on success. @cost Linear no-throw prefix erasure per consumer acknowledgement. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="DaggerFlurry_8cpp.html#a5baf0c762d86638749abee6c93a86fbd">ends</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a5964c4da8140b69e4a6654b6ff6f32e7" name="a5964c4da8140b69e4a6654b6ff6f32e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5964c4da8140b69e4a6654b6ff6f32e7">&#9670;&#160;</a></span>advance() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1AdvanceReport.html">spawn::AdvanceReport</a> &gt; eve::map_rpg_spawn::RPGMapRuntime::advance </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;&#160;</td>
+          <td class="paramname"><em>step</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run canonical RPG systems once, retain lifecycle facts, then advance spawning. </p>
+<dl class="section return"><dt>Returns</dt><dd>Report or failure. Ready accepts tick completed+1 and positive delta; pending requires exact same step. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Ready without a token supplies known-empty players/no events; a pending retry uses its frozen input. @cost Actual domain traversal plus bounded spawn work per injected frame. </dd></dl>
+
+<p class="reference">References <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>.</p>
+
+</div>
+</div>
+<a id="a35a9077f33fb41f0774366b787f50743" name="a35a9077f33fb41f0774366b787f50743"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35a9077f33fb41f0774366b787f50743">&#9670;&#160;</a></span>advance() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1AdvanceReport.html">spawn::AdvanceReport</a> &gt; eve::map_rpg_spawn::RPGMapRuntime::advance </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;&#160;</td>
+          <td class="paramname"><em>step</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGActivation.html">RPGActivation</a> &amp;&#160;</td>
+          <td class="paramname"><em>activation</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advance with prebound activation; a pending retry must carry identical frozen facts. </p>
+<dl class="section return"><dt>Returns</dt><dd>Report or checked stale/changed-input failure before further domain work. @cost Domain traversal and bounded spawn work per frame; no event-name or service discovery. </dd></dl>
+
+<p class="reference">References <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>.</p>
+
+</div>
+</div>
+<a id="a39509e2682d014889cc8a58314317976" name="a39509e2682d014889cc8a58314317976"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39509e2682d014889cc8a58314317976">&#9670;&#160;</a></span>applyDamage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; double &gt; eve::map_rpg_spawn::RPGMapRuntime::applyDamage </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td>
+          <td class="paramname"><em>subject</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>amount</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply checked HP damage and retain resulting lifecycle without advancing either clock. </p>
+<dl class="section return"><dt>Returns</dt><dd>Applied damage or failure. A handoff allocation exception may follow committed damage; retry advance, not damage. Queue facts remain owned. No gameplay callback/Map borrow escapes. @cost Canonical resource preparation plus tracked lifecycle reconciliation per explicit damage action. </dd></dl>
+
+<p class="reference">References <a class="el" href="Coupling3DStep_8cpp.html#abcdfbe97af1ae63e815a492500972673">applied</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, and <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>.</p>
+
+</div>
+</div>
+<a id="ab6564f680047cb2561f6ea935d9716f2" name="ab6564f680047cb2561f6ea935d9716f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6564f680047cb2561f6ea935d9716f2">&#9670;&#160;</a></span>captureCheckpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGRuntimeCheckpoint.html">RPGRuntimeCheckpoint</a> &gt; eve::map_rpg_spawn::RPGMapRuntime::captureCheckpoint </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>epoch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a>&#160;</td>
+          <td class="paramname"><em>revision</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Freeze map/core/actor state, all queues, phase and independent delivery/lifecycle watermarks. </p>
+<dl class="section return"><dt>Returns</dt><dd>Detached facts or explicit identity/content/phase failure without consuming events. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Ready and SpawnPending only. Unsupported content outside the canonical closure and unversioned global gameplay callbacks reject. @cost Whole world and queue capture per explicit builder; reuse its seal for file retries. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>No live state changes. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="classeve_1_1rpg_1_1SimulationEventArchive.html#ac618aaf853a7e106a3d7f5d5b9537374">eve::rpg::SimulationEventArchive::capture()</a>, <a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="SimulationEventArchive_8cpp.html#afdc0efb0b9755d240d04da72c0506345">effects</a>, <a class="el" href="DaggerFlurry_8cpp.html#a5baf0c762d86638749abee6c93a86fbd">ends</a>, <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="RPGBalance_8cpp.html#a3109130c87e89ed528619efb5a0d876a">skills</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="SimulationEventArchive_8cpp.html#af255c42f7fd9a1c3fa4802c798bee2d4">subjects</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, and <a class="el" href="OceanSprayBindings_8cpp.html#a20f7a01c65e0cec1613314b7c3e174f2">view</a>.</p>
+
+</div>
+</div>
+<a id="aa824f1e6ce78fff77e96a78e1454e962" name="aa824f1e6ce78fff77e96a78e1454e962"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa824f1e6ce78fff77e96a78e1454e962">&#9670;&#160;</a></span>captureState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::map_rpg_spawn::RPGMapRuntime::captureState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy phase, completed tick and source diagnostics; no simulation advancement. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Sources include actual phase/wave/wait/alive/subjects; total is an exact decimal string. @cost Linear scheduler diagnostic copy per observation. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581da07ca5050e697392c9ed47e6453f1453f">eve::spawn::Completed</a>, <a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581da2b46dc67347bda7f95a4d24afc40771e">eve::spawn::Dormant</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Value.html#aec1ab0607c4131a57cf5d0a706aa5d92">eve::Value::object()</a>, <a class="el" href="AcidSplash_8cpp.html#a1c9de474c0c47316b53ae755957f90e2">phase</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581da5bda814c4aedb126839228f1a3d92f09">eve::spawn::Running</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="OceanSprayBindings_8cpp.html#ad6dfd92ccf0feac258295f908b682fdf">sources</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, and <a class="el" href="SimulationEventArchive_8cpp.html#af255c42f7fd9a1c3fa4802c798bee2d4">subjects</a>.</p>
+
+</div>
+</div>
+<a id="ae39504c6e1e7b3d74c6ee8e856be6678" name="ae39504c6e1e7b3d74c6ee8e856be6678"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae39504c6e1e7b3d74c6ee8e856be6678">&#9670;&#160;</a></span>close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn::RPGMapRuntime::close </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove managed sources and close; failure preserves cleanup responsibility. @cost Linear source cleanup per unload attempt; no simulation advance. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnEditor_8cpp.html#a624c24d3973e790d23212b57f13e894b">closed</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1RPGMapRuntime_1_1Impl.html#a0bc49b5ce2037db999224ad2dab9a05ba03f4a47830f97377a35321051685071e">eve::map_rpg_spawn::RPGMapRuntime::Impl::Closed</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1RPGMapRuntime_1_1Impl.html#a0bc49b5ce2037db999224ad2dab9a05ba5c8de6f894682fdb1786037b2040a26e">eve::map_rpg_spawn::RPGMapRuntime::Impl::Closing</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="namespaceeve_1_1spawn.html#a70b1b5ad6fdf4dc7861d21b36063ec39ac21d99bf28a62c6b56bad0951356c636">eve::spawn::RemoveUnits</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="acd8ae37ce96fa708584577744e567d6d" name="acd8ae37ce96fa708584577744e567d6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd8ae37ce96fa708584577744e567d6d">&#9670;&#160;</a></span>draw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::size_t &gt; eve::map_rpg_spawn::RPGMapRuntime::draw </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1ISolidRectRenderer.html">graphics::ISolidRectRenderer</a> &amp;&#160;</td>
+          <td class="paramname"><em>renderer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1map__rpg__spawn_1_1ActorStyle.html">ActorStyle</a> &amp;&#160;</td>
+          <td class="paramname"><em>style</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Draw captured live actor markers through the canonical map presentation boundary. @ownership Renderer/style borrowed only for this call; no world pointers escape. @thread Simulation/render owner thread in Ready; renderer reentry into this runtime rejects. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>No locks or Views across renderer callbacks. Renderer exceptions propagate after possible draws. @cost Linear actor/source observation and temporary draw-batch allocation per presentation. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, and <a class="el" href="OceanRenderBindings_8cpp.html#a6765c8dda94e3cd9e7e858c4800d1abe">renderer</a>.</p>
+
+</div>
+</div>
+<a id="a6b0ae73b46ddb57d32a657c495bcd640" name="a6b0ae73b46ddb57d32a657c495bcd640"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b0ae73b46ddb57d32a657c495bcd640">&#9670;&#160;</a></span>inspectActor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rpg__spawn_1_1ActorSnapshot.html">rpg_spawn::ActorSnapshot</a> &gt; eve::map_rpg_spawn::RPGMapRuntime::inspectActor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td>
+          <td class="paramname"><em>subject</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Observe one owned actor without mutation or callbacks. @cost Logarithmic source lookup per explicit inspection. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, and <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>.</p>
+
+</div>
+</div>
+<a id="ae0321f457aa2c5ff36c83b4054146f2b" name="ae0321f457aa2c5ff36c83b4054146f2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0321f457aa2c5ff36c83b4054146f2b">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html">RPGMapRuntime</a> &amp; eve::map_rpg_spawn::RPGMapRuntime::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html">RPGMapRuntime</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6cc7cc0e7c8bbd406f5ac9acb21f6cc5" name="a6cc7cc0e7c8bbd406f5ac9acb21f6cc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cc7cc0e7c8bbd406f5ac9acb21f6cc5">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html">RPGMapRuntime</a> &gt; &gt; eve::map_rpg_spawn::RPGMapRuntime::prepare </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td>
+          <td class="paramname"><em>units</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td>
+          <td class="paramname"><em>templates</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td>
+          <td class="paramname"><em>binding</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1service_1_1IFileSystem.html">service::IFileSystem</a> &amp;&#160;</td>
+          <td class="paramname"><em>files</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>owner</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>seed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>bodyRadius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">rpg::SkillConditionBindings</a> &gt;&#160;</td>
+          <td class="paramname"><em>conditions</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare an isolated map/session using owned unit/template/binding copies and canonical admission. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning runtime, or failure with no caller-world mutation. No actors are created before first advance. @ownership Files is borrowed synchronously; no input/provider pointer is retained. Players start known empty. @cost Whole content/map admission per new game; amortized over explicit frames. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>No runtime is published. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="Coupling3DStep_8cpp.html#a28712f511a3687635fff96e084fdab9a">committed</a>, <a class="el" href="QuestGeneration_8cpp.html#a22d28998e6b1ab632c64a0d0c563e6a6">domain</a>, <a class="el" href="Capability_8cpp.html#ad55031c6556322124ec04be72e3244de">impl</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>, <a class="el" href="classeve_1_1map__rpg__spawn_1_1PreparedRPGMapSession.html#a131f52e65b4f707dc12c703b6601ec4a">eve::map_rpg_spawn::PreparedRPGMapSession::prepare()</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGRuntimeCheckpoint.html#a3c6bfb6c78bdf36f462b8f561511bcf9">eve::map_rpg_spawn::RPGRuntimeCheckpoint::RPGMapRuntime</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a161aa3c0b31ba6ea5afb6bbc7d8c64cd">templates</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#aba36c5007a945a7f9081ad071a7928ec">units</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map__rpg__spawn_1_1MapRPGSpawn_1_1Impl.html#aac0e27e7f54a04b8dfc2186e3b13fe48">eve::map_rpg_spawn::MapRPGSpawn::Impl::prepareRuntime()</a>.</p>
+
+</div>
+</div>
+<a id="a987ef54c913216c80bfc5d9fec1b2797" name="a987ef54c913216c80bfc5d9fec1b2797"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a987ef54c913216c80bfc5d9fec1b2797">&#9670;&#160;</a></span>prepareActivation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGActivation.html">RPGActivation</a> &gt; eve::map_rpg_spawn::RPGMapRuntime::prepareActivation </td>
+          <td>(</td>
+          <td class="paramtype">std::optional&lt; std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> &gt; &gt;&#160;</td>
+          <td class="paramname"><em>players</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; std::string &gt;&#160;</td>
+          <td class="paramname"><em>events</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Prepare owned activation facts and bind event names to this world's exact event-configured sources. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">players</td><td>Absent preserves previous player facts; present empty is known-no-players and pauses proximity. </td></tr>
+    <tr><td class="paramname">events</td><td>Named external events; duplicates/unknown names reject before simulation. Both bounds are 1024. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Immutable token or phase/nonfinite/unknown-event failure without mutation or callbacks. @cost Linear player validation; event inputs additionally copy/scan source and membership diagnostics once per preparation. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Live world and caller input remain independent. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a9e751d738de44e9cfbf4693e6a08cbda">diagnostics</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="RPGMapRuntime_8cpp.html#ac51d260dc6c27001b47f2288c05ac91a">players</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, and <a class="el" href="namespaceeve_1_1spawn.html#a704a848d4cec6abf7839a3acaaa83efb">eve::spawn::savedSpawnerKey()</a>.</p>
+
+</div>
+</div>
+<a id="ac9da0c127a42c2c6737fa7c3c3a888c0" name="ac9da0c127a42c2c6737fa7c3c3a888c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9da0c127a42c2c6737fa7c3c3a888c0">&#9670;&#160;</a></span>readEvents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGEventDelivery.html">RPGEventDelivery</a> &gt; eve::map_rpg_spawn::RPGMapRuntime::readEvents </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy all pending canonical event queues and an opaque prefix receipt without consuming them. </p>
+<dl class="section return"><dt>Returns</dt><dd>Independent delivery or checked phase/counter failure; no callbacks or mutation. @cost Copy every pending fact per consumer observation. </dd></dl>
+
+<p class="reference">References <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="DaggerFlurry_8cpp.html#a5baf0c762d86638749abee6c93a86fbd">ends</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="ab38d9bd65a1f2391d1ee835dac8b5c84" name="ab38d9bd65a1f2391d1ee835dac8b5c84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab38d9bd65a1f2391d1ee835dac8b5c84">&#9670;&#160;</a></span>PreparedRPGRuntimeRestore</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1map__rpg__spawn_1_1PreparedRPGRuntimeRestore.html">PreparedRPGRuntimeRestore</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/map/rpg_spawn/<a class="el" href="RPGMapRuntime_8h.html">RPGMapRuntime.h</a></li>
+<li>src/modules/map/rpg_spawn/<a class="el" href="RPGMapRuntime_8cpp.html">RPGMapRuntime.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,1016 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::arcane 命名空间参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html">arcane</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#func-members">函数</a> &#124;
+<a href="#var-members">变量</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::arcane 命名空间参考</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1arcane_1_1ArcColors.html">ArcColors</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1arcane_1_1ArcPath.html">ArcPath</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ae21615207948de02da48f8099ec8db80" id="r_ae21615207948de02da48f8099ec8db80"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#ae21615207948de02da48f8099ec8db80">bayer</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="memdesc:ae21615207948de02da48f8099ec8db80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the source ordered-dither threshold at the cell containing the supplied coordinates.  <br /></td></tr>
+<tr class="separator:ae21615207948de02da48f8099ec8db80"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b0e547743e09129649f4f57de73f326" id="r_a5b0e547743e09129649f4f57de73f326"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#a5b0e547743e09129649f4f57de73f326">tone</a> (std::span&lt; const uint32_t &gt; <a class="el" href="IceShatter_8cpp.html#abbd628111342a0d31f1ebc073b90fbff">ramp</a>, double <a class="el" href="BlackHole_8cpp.html#a2118076db8e8f8a25c2376e1d4acfb67">intensity</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, double <a class="el" href="Poof_8cpp.html#a38679ec7be54767d8559b4bdac308746">lo</a>=.06, double sharp=0)</td></tr>
+<tr class="memdesc:a5b0e547743e09129649f4f57de73f326"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample the source ordered-dither ramp; palette and scalar inputs are synchronous borrows.  <br /></td></tr>
+<tr class="separator:a5b0e547743e09129649f4f57de73f326"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3ea4bda54948a3c8ee12bdf962f5587c" id="r_a3ea4bda54948a3c8ee12bdf962f5587c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#a3ea4bda54948a3c8ee12bdf962f5587c">shades</a> (const <a class="el" href="structeve_1_1stylize_1_1PixelFxActor.html">PixelFxActor</a> &amp;<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>)</td></tr>
+<tr class="memdesc:a3ea4bda54948a3c8ee12bdf962f5587c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare owning source luminance bands from a resolved actor snapshot; retain no input references. @cost Allocates one byte per actor cell once per configuration/kernel construction.  <br /></td></tr>
+<tr class="separator:a3ea4bda54948a3c8ee12bdf962f5587c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90b48b86419cc536a995f7246905bc97" id="r_a90b48b86419cc536a995f7246905bc97"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#a90b48b86419cc536a995f7246905bc97">squeezed</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1stylize_1_1PixelFxActor.html">PixelFxActor</a> &amp;<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, std::span&lt; const uint8_t &gt; <a class="el" href="GlitchWipe_8cpp.html#a0c2c1ca3e0b2720233c943fe34869462">bands</a>, double <a class="el" href="PrefabActionCapabilities_8cpp.html#ae5a7fb9ce69778fd8de7ed7ca3d501ee">sx</a>, uint32_t <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, uint32_t <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, double <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>=1, double <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>=0)</td></tr>
+<tr class="memdesc:a90b48b86419cc536a995f7246905bc97"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> a source squeezed silhouette from resolved actor and matching luminance bands.  <br /></td></tr>
+<tr class="separator:a90b48b86419cc536a995f7246905bc97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa395302d40e70a404503b2b7be62985e" id="r_aa395302d40e70a404503b2b7be62985e"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> , class <a class="el" href="BurnAway_8cpp.html#a186da13e70f9f18c313243d23b2308d0">A</a>  = double, class Keep  = std::nullptr_t&gt; </td></tr>
+<tr class="memitem:aa395302d40e70a404503b2b7be62985e"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#aa395302d40e70a404503b2b7be62985e">floorRing</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, double <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, double <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, double <a class="el" href="PrefabActionCapabilities_8cpp.html#a45a3b372c24413308bf197591146bde9">sy</a>, <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, <a class="el" href="BurnAway_8cpp.html#a186da13e70f9f18c313243d23b2308d0">A</a> <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>=1, Keep keep=nullptr)</td></tr>
+<tr class="memdesc:aa395302d40e70a404503b2b7be62985e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> a one-cell-thick perspective ring; callbacks and painter are borrowed synchronously. @cost Visits the clipped ring bounding rectangle once per draw, without retained geometry.  <br /></td></tr>
+<tr class="separator:aa395302d40e70a404503b2b7be62985e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b4e664de19757001da92f79b76bb295" id="r_a2b4e664de19757001da92f79b76bb295"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#a2b4e664de19757001da92f79b76bb295">glyph</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, uint32_t <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, double <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>=1, uint32_t under=0)</td></tr>
+<tr class="memdesc:a2b4e664de19757001da92f79b76bb295"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a source rune anchored by its bottom row; all inputs are synchronous values/borrows.  <br /></td></tr>
+<tr class="separator:a2b4e664de19757001da92f79b76bb295"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16fc5b5e98786a2ed01332c8cfa10047" id="r_a16fc5b5e98786a2ed01332c8cfa10047"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#a16fc5b5e98786a2ed01332c8cfa10047">mote</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, double <a class="el" href="PortableWorldSnapshot_8cpp.html#a81574a53ca33ab2f60f6481c61e3da21">vx</a>, double <a class="el" href="PortableWorldSnapshot_8cpp.html#a56ab444d63dfde57a24271cbe3097fdb">vy</a>, uint32_t <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, double <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>=1, double <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>=1, double <a class="el" href="Fireflies_8cpp.html#abc57782488524c8cbf1b075cc210d391">glow</a>=.4)</td></tr>
+<tr class="memdesc:a16fc5b5e98786a2ed01332c8cfa10047"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> a closed-form source mote using borrowed painter and scalar velocity/intensity.  <br /></td></tr>
+<tr class="separator:a16fc5b5e98786a2ed01332c8cfa10047"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d33d3ee37cae2176e921e93ea991f85" id="r_a3d33d3ee37cae2176e921e93ea991f85"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#a3d33d3ee37cae2176e921e93ea991f85">sigil</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, uint32_t <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, double <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>=1, uint32_t <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>=0)</td></tr>
+<tr class="memdesc:a3d33d3ee37cae2176e921e93ea991f85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw an original source sigil with a one-cell edge; painter and glyph data are synchronous borrows.  <br /></td></tr>
+<tr class="separator:a3d33d3ee37cae2176e921e93ea991f85"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2721ac69e24f06beb0b86e0a6e86124e" id="r_a2721ac69e24f06beb0b86e0a6e86124e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#a2721ac69e24f06beb0b86e0a6e86124e">streak</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, double <a class="el" href="PortableWorldSnapshot_8cpp.html#a81574a53ca33ab2f60f6481c61e3da21">vx</a>, double <a class="el" href="PortableWorldSnapshot_8cpp.html#a56ab444d63dfde57a24271cbe3097fdb">vy</a>, uint32_t <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, double <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>=1, double maxLength=7, double <a class="el" href="Fireflies_8cpp.html#abc57782488524c8cbf1b075cc210d391">glow</a>=.4)</td></tr>
+<tr class="memdesc:a2721ac69e24f06beb0b86e0a6e86124e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> a source white-tip streak; painter and scalar inputs are borrowed synchronously.  <br /></td></tr>
+<tr class="separator:a2721ac69e24f06beb0b86e0a6e86124e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad6ce8002e9346633b939eb7522c900eb" id="r_ad6ce8002e9346633b939eb7522c900eb"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1arcane_1_1ArcPath.html">ArcPath</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#ad6ce8002e9346633b939eb7522c900eb">arc</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;<a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, double <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, double <a class="el" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a>, double <a class="el" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a>, double <a class="el" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a>, double <a class="el" href="IceSpikes_8cpp.html#ae146cf1c6344ebec0f3a151722b29c2f">jag</a>=.3, int <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ac44c4cdc7db585d80a7514ff7026f4ea">forks</a>=1, double forkLength=.5)</td></tr>
+<tr class="memdesc:ad6ce8002e9346633b939eb7522c900eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build owning source arc paths from the borrowed RNG; retain no input points or callbacks. @cost Allocates main/fork midpoint vectors per crackle sample, reused across all three ink passes.  <br /></td></tr>
+<tr class="separator:ad6ce8002e9346633b939eb7522c900eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd861c25383f51f28e732d33397c28fb" id="r_acd861c25383f51f28e732d33397c28fb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#acd861c25383f51f28e732d33397c28fb">drawArc</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1arcane_1_1ArcPath.html">ArcPath</a> &gt; <a class="el" href="McpFrameCapture_8cpp.html#a9bd16292e28e1c15f51c4bd82f74e5ef">paths</a>, const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1arcane_1_1ArcColors.html">ArcColors</a> &amp;<a class="el" href="MotionScriptBindings_8cpp.html#a1a84225f3145cc3b31dc8cb04acb1d35">colors</a>, double <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>=1, double <a class="el" href="Fireflies_8cpp.html#abc57782488524c8cbf1b075cc210d391">glow</a>=.5)</td></tr>
+<tr class="memdesc:acd861c25383f51f28e732d33397c28fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ink borrowed arc paths synchronously; no path/painter/callback retained. @cost Three half-cell traversals per path segment, including sparse clipped glow stamps per draw.  <br /></td></tr>
+<tr class="separator:acd861c25383f51f28e732d33397c28fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:a90f3f3ce7d4b1bb4876f4d0f936f354e" id="r_a90f3f3ce7d4b1bb4876f4d0f936f354e"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; std::array&lt; std::string_view, 5 &gt;, 8 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#a90f3f3ce7d4b1bb4876f4d0f936f354e">GLYPHS</a></td></tr>
+<tr class="separator:a90f3f3ce7d4b1bb4876f4d0f936f354e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a149902574626b2f5ee26732d616454f6" id="r_a149902574626b2f5ee26732d616454f6"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; std::array&lt; std::string_view, 7 &gt;, 8 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#a149902574626b2f5ee26732d616454f6">SIGILS</a></td></tr>
+<tr class="separator:a149902574626b2f5ee26732d616454f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">函数说明</h2>
+<a id="ad6ce8002e9346633b939eb7522c900eb" name="ad6ce8002e9346633b939eb7522c900eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6ce8002e9346633b939eb7522c900eb">&#9670;&#160;</a></span>arc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1arcane_1_1ArcPath.html">ArcPath</a> &gt; eve::stylize::pixelfx::arcane::arc </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;&#160;</td>
+          <td class="paramname"><em>r</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>jag</em> = <code>.3</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>forks</em> = <code>1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>forkLength</em> = <code>.5</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Build owning source arc paths from the borrowed RNG; retain no input points or callbacks. @cost Allocates main/fork midpoint vectors per crackle sample, reused across all three ink passes. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ad28e15c3dac704937a397b270196c022">eve::stylize::pixelfx::bolt()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3ee6254f53c311191d113b7f4aa698ad">eve::stylize::pixelfx::clamp()</a>, <a class="el" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ac44c4cdc7db585d80a7514ff7026f4ea">eve::stylize::pixelfx::forks()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="IceSpikes_8cpp.html#ae146cf1c6344ebec0f3a151722b29c2f">jag</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a52d960ff6da48c41a3e233875161637b">eve::stylize::pixelfx::jsHypot2()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">eve::stylize::pixelfx::jsRound()</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="Freeze_8cpp.html#a61b43f3326e96036caf1c76875b794cc">L</a>, <a class="el" href="Freeze_8cpp.html#ad4bd51cdbe6ba41894905207ed94974f">len</a>, <a class="el" href="BigExplosion_8cpp.html#abdc0ed79982200fe114771223781e640">main</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="ImageData_8cpp.html#aecb57814a4eed9c5ec6047d3af2a9488">px</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a709aad4619f93afb87fab238013812b2">py</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="ArcaneOrb_8cpp.html#aaefa47f4fdf865c2358c22b542a993e4">turn</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, <a class="el" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="el" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a> , 以及 <a class="el" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a>.</p>
+
+</div>
+</div>
+<a id="ae21615207948de02da48f8099ec8db80" name="ae21615207948de02da48f8099ec8db80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae21615207948de02da48f8099ec8db80">&#9670;&#160;</a></span>bayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::arcane::bayer </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the source ordered-dither threshold at the cell containing the supplied coordinates. </p>
+
+<p class="reference">引用了 <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#a5b0e547743e09129649f4f57de73f326">tone()</a>.</p>
+
+</div>
+</div>
+<a id="acd861c25383f51f28e732d33397c28fb" name="acd861c25383f51f28e732d33397c28fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd861c25383f51f28e732d33397c28fb">&#9670;&#160;</a></span>drawArc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::arcane::drawArc </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1arcane_1_1ArcPath.html">ArcPath</a> &gt;&#160;</td>
+          <td class="paramname"><em>paths</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1arcane_1_1ArcColors.html">ArcColors</a> &amp;&#160;</td>
+          <td class="paramname"><em>colors</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>k</em> = <code>1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>glow</em> = <code>.5</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Ink borrowed arc paths synchronously; no path/painter/callback retained. @cost Three half-cell traversals per path segment, including sparse clipped glow stamps per draw. </p>
+
+<p class="reference">引用了 <a class="el" href="FireworkRocket_8cpp.html#a4f2308ba06a1f517e1f1babc5603d79a">bx</a>, <a class="el" href="FireworkRocket_8cpp.html#a0a09dbcb752a501160228ab6239c70d0">by</a>, <a class="el" href="MotionScriptBindings_8cpp.html#a1a84225f3145cc3b31dc8cb04acb1d35">colors</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>, <a class="el" href="Fireflies_8cpp.html#abc57782488524c8cbf1b075cc210d391">glow</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a52d960ff6da48c41a3e233875161637b">eve::stylize::pixelfx::jsHypot2()</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="McpFrameCapture_8cpp.html#a9bd16292e28e1c15f51c4bd82f74e5ef">paths</a>, <a class="el" href="PrototypeKit_8cpp.html#ab4ae7205573977222eadd0795db193e2">steps</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="aa395302d40e70a404503b2b7be62985e" name="aa395302d40e70a404503b2b7be62985e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa395302d40e70a404503b2b7be62985e">&#9670;&#160;</a></span>floorRing()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> , class <a class="el" href="BurnAway_8cpp.html#a186da13e70f9f18c313243d23b2308d0">A</a>  = double, class Keep  = std::nullptr_t&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::arcane::floorRing </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>cx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>cy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>r</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>sy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>&#160;</td>
+          <td class="paramname"><em>color</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="BurnAway_8cpp.html#a186da13e70f9f18c313243d23b2308d0">A</a>&#160;</td>
+          <td class="paramname"><em>alpha</em> = <code>1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Keep&#160;</td>
+          <td class="paramname"><em>keep</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> a one-cell-thick perspective ring; callbacks and painter are borrowed synchronously. @cost Visits the clipped ring bounding rectangle once per draw, without retained geometry. </p>
+
+<p class="reference">引用了 <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#ab8ef1bf8a70cc07c6d55823c390a7e76">angle</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a52d960ff6da48c41a3e233875161637b">eve::stylize::pixelfx::jsHypot2()</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a74d17801d3876700834f1b5eca4605f7">nx</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a9c79b33ae8c9c2a5388a32077d5eed37">ny</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="Portal_8cpp.html#a03e8e5cd4bdc88ed7aac05700bb3aadd">ry</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a33ef5e56b65365bb5de589b363ea89e8">eve::stylize::pixelfx::sample()</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#a45a3b372c24413308bf197591146bde9">sy</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a2b4e664de19757001da92f79b76bb295" name="a2b4e664de19757001da92f79b76bb295"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b4e664de19757001da92f79b76bb295">&#9670;&#160;</a></span>glyph()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::arcane::glyph </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>color</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>alpha</em> = <code>1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>under</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw a source rune anchored by its bottom row; all inputs are synchronous values/borrows. </p>
+
+<p class="reference">引用了 <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1SpriteOptions.html#a721ab916eaf9cc6b48c9023634e29e7c">eve::stylize::pixelfx::SpriteOptions::alpha</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#a90f3f3ce7d4b1bb4876f4d0f936f354e">GLYPHS</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">eve::stylize::pixelfx::jsRound()</a>, <a class="el" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> , 以及 <a class="el" href="BluntHit_8cpp.html#a2dfcbcba4702a95f8214ef08153a9707">Y</a>.</p>
+
+</div>
+</div>
+<a id="a16fc5b5e98786a2ed01332c8cfa10047" name="a16fc5b5e98786a2ed01332c8cfa10047"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16fc5b5e98786a2ed01332c8cfa10047">&#9670;&#160;</a></span>mote()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::arcane::mote </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>vx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>vy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>size</em> = <code>1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>k</em> = <code>1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>glow</em> = <code>.4</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> a closed-form source mote using borrowed painter and scalar velocity/intensity. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="Fireflies_8cpp.html#abc57782488524c8cbf1b075cc210d391">glow</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a52d960ff6da48c41a3e233875161637b">eve::stylize::pixelfx::jsHypot2()</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="Freeze_8cpp.html#ad4bd51cdbe6ba41894905207ed94974f">len</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="EnvironmentQuery_8cpp.html#a357262a1c3be2dc5a1f83fb283022f3d">raw</a>, <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="Meteor_8cpp.html#a5f127b0b0891390272955da622cad7e6">ux</a>, <a class="el" href="Meteor_8cpp.html#aada8003d93b74a0f839bdfcc7875e0d9">uy</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a81574a53ca33ab2f60f6481c61e3da21">vx</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a56ab444d63dfde57a24271cbe3097fdb">vy</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a3ea4bda54948a3c8ee12bdf962f5587c" name="a3ea4bda54948a3c8ee12bdf962f5587c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ea4bda54948a3c8ee12bdf962f5587c">&#9670;&#160;</a></span>shades()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; uint8_t &gt; eve::stylize::pixelfx::arcane::shades </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1PixelFxActor.html">PixelFxActor</a> &amp;&#160;</td>
+          <td class="paramname"><em>actor</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare owning source luminance bands from a resolved actor snapshot; retain no input references. @cost Allocates one byte per actor cell once per configuration/kernel construction. </p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a20d2b784ee70efab5c4f73b1ca5c7d4b">eve::stylize::pixelfx::luma()</a> , 以及 <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<a id="a3d33d3ee37cae2176e921e93ea991f85" name="a3d33d3ee37cae2176e921e93ea991f85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d33d3ee37cae2176e921e93ea991f85">&#9670;&#160;</a></span>sigil()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::arcane::sigil </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>color</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>alpha</em> = <code>1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>edge</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw an original source sigil with a one-cell edge; painter and glyph data are synchronous borrows. </p>
+
+<p class="reference">引用了 <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1SpriteOptions.html#a721ab916eaf9cc6b48c9023634e29e7c">eve::stylize::pixelfx::SpriteOptions::alpha</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">eve::stylize::pixelfx::jsRound()</a>, <a class="el" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#a149902574626b2f5ee26732d616454f6">SIGILS</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> , 以及 <a class="el" href="BluntHit_8cpp.html#a2dfcbcba4702a95f8214ef08153a9707">Y</a>.</p>
+
+</div>
+</div>
+<a id="a90b48b86419cc536a995f7246905bc97" name="a90b48b86419cc536a995f7246905bc97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90b48b86419cc536a995f7246905bc97">&#9670;&#160;</a></span>squeezed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::arcane::squeezed </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1PixelFxActor.html">PixelFxActor</a> &amp;&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const uint8_t &gt;&#160;</td>
+          <td class="paramname"><em>bands</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>sx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>body</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>edge</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>alpha</em> = <code>1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>dx</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> a source squeezed silhouette from resolved actor and matching luminance bands. </p>
+<dl class="section note"><dt>注解</dt><dd>Painter, actor and bands are borrowed synchronously on the caller thread; no callbacks or retained references. @cost Visits actor height times squeezed width cells per explicit draw, with no allocation. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>, <a class="el" href="GlitchWipe_8cpp.html#a0c2c1ca3e0b2720233c943fe34869462">bands</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">eve::stylize::pixelfx::jsRound()</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#ae5a7fb9ce69778fd8de7ed7ca3d501ee">sx</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a2721ac69e24f06beb0b86e0a6e86124e" name="a2721ac69e24f06beb0b86e0a6e86124e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2721ac69e24f06beb0b86e0a6e86124e">&#9670;&#160;</a></span>streak()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::arcane::streak </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>vx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>vy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>color</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>alpha</em> = <code>1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>maxLength</em> = <code>7</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>glow</em> = <code>.4</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> a source white-tip streak; painter and scalar inputs are borrowed synchronously. </p>
+
+<p class="reference">引用了 <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3ee6254f53c311191d113b7f4aa698ad">eve::stylize::pixelfx::clamp()</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="Fireflies_8cpp.html#abc57782488524c8cbf1b075cc210d391">glow</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a52d960ff6da48c41a3e233875161637b">eve::stylize::pixelfx::jsHypot2()</a>, <a class="el" href="Freeze_8cpp.html#a61b43f3326e96036caf1c76875b794cc">L</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="EnvironmentQuery_8cpp.html#a357262a1c3be2dc5a1f83fb283022f3d">raw</a>, <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, <a class="el" href="Meteor_8cpp.html#a5f127b0b0891390272955da622cad7e6">ux</a>, <a class="el" href="Meteor_8cpp.html#aada8003d93b74a0f839bdfcc7875e0d9">uy</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a81574a53ca33ab2f60f6481c61e3da21">vx</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a56ab444d63dfde57a24271cbe3097fdb">vy</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a369bb2c02a1c8f416e6c8c3e1ffad855">eve::stylize::pixelfx::WHITE</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a5b0e547743e09129649f4f57de73f326" name="a5b0e547743e09129649f4f57de73f326"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b0e547743e09129649f4f57de73f326">&#9670;&#160;</a></span>tone()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::stylize::pixelfx::arcane::tone </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>ramp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>intensity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>lo</em> = <code>.06</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>sharp</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sample the source ordered-dither ramp; palette and scalar inputs are synchronous borrows. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#ae21615207948de02da48f8099ec8db80">bayer()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3ee6254f53c311191d113b7f4aa698ad">eve::stylize::pixelfx::clamp()</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="BlackHole_8cpp.html#a2118076db8e8f8a25c2376e1d4acfb67">intensity</a>, <a class="el" href="Poof_8cpp.html#a38679ec7be54767d8559b4bdac308746">lo</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <a class="el" href="IceShatter_8cpp.html#abbd628111342a0d31f1ebc073b90fbff">ramp</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">变量说明</h2>
+<a id="a90f3f3ce7d4b1bb4876f4d0f936f354e" name="a90f3f3ce7d4b1bb4876f4d0f936f354e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90f3f3ce7d4b1bb4876f4d0f936f354e">&#9670;&#160;</a></span>GLYPHS</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::array&lt;std::array&lt;std::string_view, 5&gt;, 8&gt; eve::stylize::pixelfx::arcane::GLYPHS</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>初始值:</b><div class="fragment"><div class="line">{{{{<span class="stringliteral">&quot;.#.&quot;</span>, <span class="stringliteral">&quot;#.#&quot;</span>, <span class="stringliteral">&quot;.#.&quot;</span>, <span class="stringliteral">&quot;.#.&quot;</span>, <span class="stringliteral">&quot;#.#&quot;</span>}},</div>
+<div class="line">                                                                        {{<span class="stringliteral">&quot;#.#&quot;</span>, <span class="stringliteral">&quot;#.#&quot;</span>, <span class="stringliteral">&quot;.#.&quot;</span>, <span class="stringliteral">&quot;#.#&quot;</span>, <span class="stringliteral">&quot;#.#&quot;</span>}},</div>
+<div class="line">                                                                        {{<span class="stringliteral">&quot;##.&quot;</span>, <span class="stringliteral">&quot;#.#&quot;</span>, <span class="stringliteral">&quot;##.&quot;</span>, <span class="stringliteral">&quot;#..&quot;</span>, <span class="stringliteral">&quot;#..&quot;</span>}},</div>
+<div class="line">                                                                        {{<span class="stringliteral">&quot;#..&quot;</span>, <span class="stringliteral">&quot;#.#&quot;</span>, <span class="stringliteral">&quot;###&quot;</span>, <span class="stringliteral">&quot;#.#&quot;</span>, <span class="stringliteral">&quot;..#&quot;</span>}},</div>
+<div class="line">                                                                        {{<span class="stringliteral">&quot;.##&quot;</span>, <span class="stringliteral">&quot;#..&quot;</span>, <span class="stringliteral">&quot;.#.&quot;</span>, <span class="stringliteral">&quot;..#&quot;</span>, <span class="stringliteral">&quot;##.&quot;</span>}},</div>
+<div class="line">                                                                        {{<span class="stringliteral">&quot;###&quot;</span>, <span class="stringliteral">&quot;.#.&quot;</span>, <span class="stringliteral">&quot;###&quot;</span>, <span class="stringliteral">&quot;.#.&quot;</span>, <span class="stringliteral">&quot;.#.&quot;</span>}},</div>
+<div class="line">                                                                        {{<span class="stringliteral">&quot;#.#&quot;</span>, <span class="stringliteral">&quot;###&quot;</span>, <span class="stringliteral">&quot;#.#&quot;</span>, <span class="stringliteral">&quot;..#&quot;</span>, <span class="stringliteral">&quot;..#&quot;</span>}},</div>
+<div class="line">                                                                        {{<span class="stringliteral">&quot;.#.&quot;</span>, <span class="stringliteral">&quot;.##&quot;</span>, <span class="stringliteral">&quot;.#.&quot;</span>, <span class="stringliteral">&quot;##.&quot;</span>, <span class="stringliteral">&quot;.#.&quot;</span>}}}}</div>
+</div><!-- fragment -->
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#a2b4e664de19757001da92f79b76bb295">glyph()</a>.</p>
+
+</div>
+</div>
+<a id="a149902574626b2f5ee26732d616454f6" name="a149902574626b2f5ee26732d616454f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a149902574626b2f5ee26732d616454f6">&#9670;&#160;</a></span>SIGILS</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::array&lt;std::array&lt;std::string_view, 7&gt;, 8&gt; eve::stylize::pixelfx::arcane::SIGILS</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>初始值:</b><div class="fragment"><div class="line">{</div>
+<div class="line">    {{{<span class="stringliteral">&quot;..#..&quot;</span>, <span class="stringliteral">&quot;.#.#.&quot;</span>, <span class="stringliteral">&quot;#.#.#&quot;</span>, <span class="stringliteral">&quot;..#..&quot;</span>, <span class="stringliteral">&quot;.###.&quot;</span>, <span class="stringliteral">&quot;..#..&quot;</span>, <span class="stringliteral">&quot;.#.#.&quot;</span>}},</div>
+<div class="line">     {{<span class="stringliteral">&quot;#...#&quot;</span>, <span class="stringliteral">&quot;.#.#.&quot;</span>, <span class="stringliteral">&quot;..#..&quot;</span>, <span class="stringliteral">&quot;.###.&quot;</span>, <span class="stringliteral">&quot;..#..&quot;</span>, <span class="stringliteral">&quot;.#.#.&quot;</span>, <span class="stringliteral">&quot;#...#&quot;</span>}},</div>
+<div class="line">     {{<span class="stringliteral">&quot;#....&quot;</span>, <span class="stringliteral">&quot;##...&quot;</span>, <span class="stringliteral">&quot;#.#..&quot;</span>, <span class="stringliteral">&quot;#..#.&quot;</span>, <span class="stringliteral">&quot;#.#..&quot;</span>, <span class="stringliteral">&quot;##...&quot;</span>, <span class="stringliteral">&quot;#....&quot;</span>}},</div>
+<div class="line">     {{<span class="stringliteral">&quot;..#..&quot;</span>, <span class="stringliteral">&quot;#.#.#&quot;</span>, <span class="stringliteral">&quot;.###.&quot;</span>, <span class="stringliteral">&quot;..#..&quot;</span>, <span class="stringliteral">&quot;..#..&quot;</span>, <span class="stringliteral">&quot;.#.#.&quot;</span>, <span class="stringliteral">&quot;#...#&quot;</span>}},</div>
+<div class="line">     {{<span class="stringliteral">&quot;#.#.#&quot;</span>, <span class="stringliteral">&quot;#.#.#&quot;</span>, <span class="stringliteral">&quot;#####&quot;</span>, <span class="stringliteral">&quot;..#..&quot;</span>, <span class="stringliteral">&quot;..#..&quot;</span>, <span class="stringliteral">&quot;..#..&quot;</span>, <span class="stringliteral">&quot;.###.&quot;</span>}},</div>
+<div class="line">     {{<span class="stringliteral">&quot;#...#&quot;</span>, <span class="stringliteral">&quot;##.##&quot;</span>, <span class="stringliteral">&quot;#.#.#&quot;</span>, <span class="stringliteral">&quot;#...#&quot;</span>, <span class="stringliteral">&quot;#.#.#&quot;</span>, <span class="stringliteral">&quot;##.##&quot;</span>, <span class="stringliteral">&quot;#...#&quot;</span>}},</div>
+<div class="line">     {{<span class="stringliteral">&quot;..#..&quot;</span>, <span class="stringliteral">&quot;.#.#.&quot;</span>, <span class="stringliteral">&quot;#...#&quot;</span>, <span class="stringliteral">&quot;.#.#.&quot;</span>, <span class="stringliteral">&quot;..#..&quot;</span>, <span class="stringliteral">&quot;..#..&quot;</span>, <span class="stringliteral">&quot;..#..&quot;</span>}},</div>
+<div class="line">     {{<span class="stringliteral">&quot;#..#.&quot;</span>, <span class="stringliteral">&quot;#.#..&quot;</span>, <span class="stringliteral">&quot;##...&quot;</span>, <span class="stringliteral">&quot;#....&quot;</span>, <span class="stringliteral">&quot;##...&quot;</span>, <span class="stringliteral">&quot;#.#..&quot;</span>, <span class="stringliteral">&quot;#..#.&quot;</span>}}}}</div>
+</div><!-- fragment -->
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#a3d33d3ee37cae2176e921e93ea991f85">sigil()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

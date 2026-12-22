@@ -1,0 +1,328 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::road::RoadTerrainWriteOptions Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen_1_1road.html">road</a></li><li class="navelem"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadTerrainWriteOptions.html">RoadTerrainWriteOptions</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1procgen_1_1road_1_1RoadTerrainWriteOptions-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::road::RoadTerrainWriteOptions Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Explicit channel selection for one all-tile atomic write; no implicit optional providers.  
+ <a href="structeve_1_1procgen_1_1road_1_1RoadTerrainWriteOptions.html#details">More...</a></p>
+
+<p><code>#include &lt;RoadTerrainWorkspace.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a94bafd3526f4d5ee5ebf9cd954058fa5" id="r_a94bafd3526f4d5ee5ebf9cd954058fa5"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadTerrainWriteOptions.html#a94bafd3526f4d5ee5ebf9cd954058fa5">blendDistance</a> = 2.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a94bafd3526f4d5ee5ebf9cd954058fa5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0597443c060013ce2aea60f9815140e1" id="r_a0597443c060013ce2aea60f9815140e1"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadTerrainWriteOptions.html#a0597443c060013ce2aea60f9815140e1">maxVerticalDelta</a> = 2.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a0597443c060013ce2aea60f9815140e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78966e38883c9f474a07ea653f7126c7" id="r_a78966e38883c9f474a07ea653f7126c7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadTerrainWriteOptions.html#a78966e38883c9f474a07ea653f7126c7">splatLayer</a> = -1</td></tr>
+<tr class="memdesc:a78966e38883c9f474a07ea653f7126c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Negative one preserves texture weights; otherwise paints the selected layer.  <br /></td></tr>
+<tr class="separator:a78966e38883c9f474a07ea653f7126c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a255d9b4a864302338a1c3e0c83767ec4" id="r_a255d9b4a864302338a1c3e0c83767ec4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadTerrainWriteOptions.html#a255d9b4a864302338a1c3e0c83767ec4">clearDetails</a> = true</td></tr>
+<tr class="separator:a255d9b4a864302338a1c3e0c83767ec4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a581c099b0299b34203f1ef6d44b4b2f7" id="r_a581c099b0299b34203f1ef6d44b4b2f7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadTerrainWriteOptions.html#a581c099b0299b34203f1ef6d44b4b2f7">clearTrees</a> = true</td></tr>
+<tr class="separator:a581c099b0299b34203f1ef6d44b4b2f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a130f01ac3a03d310ccd71c730ce91342" id="r_a130f01ac3a03d310ccd71c730ce91342"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadTerrainWriteOptions.html#a130f01ac3a03d310ccd71c730ce91342">cutTunnelHoles</a> = false</td></tr>
+<tr class="separator:a130f01ac3a03d310ccd71c730ce91342"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1fccd639a92fdc80133790f983248ae8" id="r_a1fccd639a92fdc80133790f983248ae8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadTerrainWriteOptions.html#a1fccd639a92fdc80133790f983248ae8">tunnelHolesAtPortalsOnly</a> = true</td></tr>
+<tr class="memdesc:a1fccd639a92fdc80133790f983248ae8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cut authored portal surfaces; false selects the legacy full footprint.  <br /></td></tr>
+<tr class="separator:a1fccd639a92fdc80133790f983248ae8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6bc519b695ee21a5537388a15066389b" id="r_a6bc519b695ee21a5537388a15066389b"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadTerrainWriteOptions.html#a6bc519b695ee21a5537388a15066389b">maximumWork</a> = 16<a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a> * 1024<a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a> * 1024<a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a></td></tr>
+<tr class="separator:a6bc519b695ee21a5537388a15066389b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66ca689ee3d90a9e180f206915914faa" id="r_a66ca689ee3d90a9e180f206915914faa"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadTerrainWriteOptions.html#a66ca689ee3d90a9e180f206915914faa">splatOpacity</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:a66ca689ee3d90a9e180f206915914faa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finite [0,1] target weight ceiling; multiplies coverage for splats only.  <br /></td></tr>
+<tr class="separator:a66ca689ee3d90a9e180f206915914faa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Explicit channel selection for one all-tile atomic write; no implicit optional providers. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a94bafd3526f4d5ee5ebf9cd954058fa5" name="a94bafd3526f4d5ee5ebf9cd954058fa5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94bafd3526f4d5ee5ebf9cd954058fa5">&#9670;&#160;</a></span>blendDistance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::road::RoadTerrainWriteOptions::blendDistance = 2.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a0368cad581bd9e1932d8a59e8712c192">eve::procgen::exposeTerrainWorldBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a255d9b4a864302338a1c3e0c83767ec4" name="a255d9b4a864302338a1c3e0c83767ec4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a255d9b4a864302338a1c3e0c83767ec4">&#9670;&#160;</a></span>clearDetails</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::road::RoadTerrainWriteOptions::clearDetails = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a0368cad581bd9e1932d8a59e8712c192">eve::procgen::exposeTerrainWorldBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a581c099b0299b34203f1ef6d44b4b2f7" name="a581c099b0299b34203f1ef6d44b4b2f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a581c099b0299b34203f1ef6d44b4b2f7">&#9670;&#160;</a></span>clearTrees</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::road::RoadTerrainWriteOptions::clearTrees = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a0368cad581bd9e1932d8a59e8712c192">eve::procgen::exposeTerrainWorldBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a130f01ac3a03d310ccd71c730ce91342" name="a130f01ac3a03d310ccd71c730ce91342"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a130f01ac3a03d310ccd71c730ce91342">&#9670;&#160;</a></span>cutTunnelHoles</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::road::RoadTerrainWriteOptions::cutTunnelHoles = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a0368cad581bd9e1932d8a59e8712c192">eve::procgen::exposeTerrainWorldBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a6bc519b695ee21a5537388a15066389b" name="a6bc519b695ee21a5537388a15066389b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bc519b695ee21a5537388a15066389b">&#9670;&#160;</a></span>maximumWork</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::procgen::road::RoadTerrainWriteOptions::maximumWork = 16<a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a> * 1024<a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a> * 1024<a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0597443c060013ce2aea60f9815140e1" name="a0597443c060013ce2aea60f9815140e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0597443c060013ce2aea60f9815140e1">&#9670;&#160;</a></span>maxVerticalDelta</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::road::RoadTerrainWriteOptions::maxVerticalDelta = 2.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a0368cad581bd9e1932d8a59e8712c192">eve::procgen::exposeTerrainWorldBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a78966e38883c9f474a07ea653f7126c7" name="a78966e38883c9f474a07ea653f7126c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78966e38883c9f474a07ea653f7126c7">&#9670;&#160;</a></span>splatLayer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::road::RoadTerrainWriteOptions::splatLayer = -1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Negative one preserves texture weights; otherwise paints the selected layer. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a0368cad581bd9e1932d8a59e8712c192">eve::procgen::exposeTerrainWorldBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a66ca689ee3d90a9e180f206915914faa" name="a66ca689ee3d90a9e180f206915914faa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66ca689ee3d90a9e180f206915914faa">&#9670;&#160;</a></span>splatOpacity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::road::RoadTerrainWriteOptions::splatOpacity = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finite [0,1] target weight ceiling; multiplies coverage for splats only. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a0368cad581bd9e1932d8a59e8712c192">eve::procgen::exposeTerrainWorldBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a1fccd639a92fdc80133790f983248ae8" name="a1fccd639a92fdc80133790f983248ae8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fccd639a92fdc80133790f983248ae8">&#9670;&#160;</a></span>tunnelHolesAtPortalsOnly</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::road::RoadTerrainWriteOptions::tunnelHolesAtPortalsOnly = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cut authored portal surfaces; false selects the legacy full footprint. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a0368cad581bd9e1932d8a59e8712c192">eve::procgen::exposeTerrainWorldBindings()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/procgen/road/<a class="el" href="RoadTerrainWorkspace_8h.html">RoadTerrainWorkspace.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

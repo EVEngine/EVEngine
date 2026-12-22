@@ -1,0 +1,231 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Member List</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics.html">physics</a></li><li class="navelem"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">Joint3D</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">eve::physics::Joint3D Member List</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>This is the complete list of members for <a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a>, including all inherited members.</p>
+<table class="directory">
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a75a7b4360539d56559cea72b031c19b0">Body3D</a></td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"><span class="mlabel">friend</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a1d1452e38e70ad6373bb7582aca66cef">box3d::Access</a></td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"><span class="mlabel">friend</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#aa4989d33ad98b5762853e24f4110e792">box3d::WorldBackend</a></td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"><span class="mlabel">friend</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a0f8497f666f0cde64af90dcbbf6eb8a8">destroy</a>()</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#aa7104922f6d119873ca327885d5af0ef">getAngularSeparation</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#abb7830d895111718f267ff220650bccd">getBodyAId</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#adcd3d9a22c6ad4eb9f4d32e704b06ded">getBodyBId</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#abe9bf5d20ef429f709ffcad40ef5755f">getCollideConnected</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a021aa4fb2c48a0e6bc304666dd9db374">getConstraintForceX</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a0a932db80c6727e3bd6497f76bec328c">getConstraintForceY</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#aa6917c6ac7405f61f1a3411d2ca9b68b">getConstraintForceZ</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#aa55f7ab16ba625a2017f1769398f7257">getConstraintTorqueX</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#ae5ceb50db771341b24b7d175ee2a7221">getConstraintTorqueY</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a6d2030115e039d082d0940c336d74396">getConstraintTorqueZ</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a697f9d8e707a2861265372dde7da43ae">getDistanceCurrentLength</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a11dff7adb01c3206d719aa6857f9a4fb">getDistanceLength</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a4dac8ad94d01e4fcb40d76a38fbfa481">getForceThreshold</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a7706a05dafdb64ab3fe077ee2c4711c5">getId</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a82f7e2eceee76d878acbbf99f1624d92">getKind</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a9398cefe27ec1196bb391c1a1b3f82be">getLinearSeparation</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a9c9e151f21daad05ede749fc5a6c3d00">getMotorAngularVelocityX</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a912c623531edd19598561c0b1314117f">getMotorAngularVelocityY</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#aa28a9a5323a9d72597a263ca8834ac3c">getMotorAngularVelocityZ</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a859eeeb1df3d651fcb7c11f29e3956fe">getMotorLinearVelocityX</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#aa694d26ebe3f8d3c9abcb04491e306b2">getMotorLinearVelocityY</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#aa7d02c2e40c4ac1657eec76660088140">getMotorLinearVelocityZ</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a5082cd25814b2ae35de17fac55d768aa">getParallelDampingRatio</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a0ea495b741f556401374fc96f592cf2e">getParallelHertz</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a3de74ac94922d9808c51400f9f35f606">getParallelMaxTorque</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a7b8218a1c514252489196dfc77ff4888">getPrismaticMotorForce</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#abe6e1c6ddd33fc9d8123b75151613df4">getPrismaticSpeed</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a6abd5e4354ed824eb0431c88b54c3140">getPrismaticTranslation</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a6ac1396f967e11784b1b22e23a4b07a0">getRevoluteAngle</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a487c997a1d600f9b822685e24ae959be">getRevoluteMotorTorque</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#ad8d6d3b8994661472c4a37375ec5d086">getSphericalConeAngle</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#ae98a15c351fc6fa0baea9fff02911224">getSphericalTwistAngle</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a3b4a1646a08975e69bbee0909006430f">getTorqueThreshold</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#aa5220fc5b2ae3853991f0b725828e362">getWeldAngularDampingRatio</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a5cbf885772d139de33cf2ad728c75226">getWeldAngularHertz</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a5f68707cc2622a2d630468017121ea1e">getWeldLinearDampingRatio</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#aa467a69748f49947e5bbc9af080ad443">getWeldLinearHertz</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a6fd362d61889f42e5b214465575fb552">getWheelSpinSpeed</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a411d638d6925cda0d26ff2b4a74157fb">getWheelSpinTorque</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#aad54b7b724e7b6547678458dcf93fd39">getWheelSteeringAngle</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#aa19a83c0aedfb7458939560503303894">getWheelSteeringTorque</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#aee6357e559a8a653a2ee63908a73a7e5">getWorld</a>() const noexcept</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a38a1c24731c1578abda7c81167dca906">invalidate</a>()</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a9c97b7248682d605603a76bca2e65083">isValid</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#af12b7d8877bb61b9299488874ceea3f6">Joint3D</a>(World3D *world, Body3D *bodyA, Body3D *bodyB, std::unique_ptr&lt; IJointBackend3D &gt; backend, PhysicsJointHandle runtimeHandle, Kind kind, int id)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a3a2766aa14e9cedcfc3b67e6c2eda177">Joint3D</a>(const Joint3D &amp;)=delete</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#ade07eb5461459a6ceff60d47f0a8c6a4">Kind</a> typedef</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a71238e7ba97d41ee79c9c2330cb61b7c">localFrames</a>() const</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#af8b73681bd008d35682d099cf31d8ef3">operator=</a>(const Joint3D &amp;)=delete</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#ae868a4ae5e469aacbec5ac6bfb2845b0">PortableWorldSnapshotAccess</a></td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"><span class="mlabel">friend</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a4e0f405b0d3fc705a3907cac83ab1f7b">runtimeHandle</a>() const noexcept</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#aea91ba87ec41ee0f5e83124387728bdf">setCollideConnected</a>(bool collide)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a0a2aef268e47554e3172a4031b304f4a">setDistanceLength</a>(float length)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a6c72286fa63dddffd923e3f70ac91450">setDistanceLimits</a>(bool enabled, float minimum, float maximum)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a47bbc1ec2b017ce6c800ad76d262a3e1">setDistanceMotor</a>(bool enabled, float speed, float maxForce)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#ab4675c2637c533a760955a2862fb9dea">setDistanceSpring</a>(bool enabled, float hertz, float dampingRatio)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a11c29f97d357be2e6cc902838c5ec6af">setForceThreshold</a>(float threshold)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#ac53802f5d0a61fb8663461fe31ae882e">setMotorAngularSpring</a>(float hertz, float dampingRatio, float maxTorque)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a4b95d89d74941bdf8ca75c871eb7f5fb">setMotorAngularVelocity</a>(float wx, float wy, float wz)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#af7e41d3a5861ae1412bf68aac4065acf">setMotorLinearSpring</a>(float hertz, float dampingRatio, float maxForce)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a885532d272afebc0fc1b13d76bc73f28">setMotorLinearVelocity</a>(float vx, float vy, float vz)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a2cccf20a3860143c841d152a1523fbde">setMotorVelocityLimits</a>(float maxForce, float maxTorque)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a85bb4b2fcefe1303213839e27fab2f0a">setParallelSpring</a>(float hertz, float dampingRatio, float maxTorque)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a829a7ae227b1e17e47fb99263caf5cb7">setPrismaticLimits</a>(bool enabled, float lower, float upper)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#ad98701840747326251cb056b88c939cc">setPrismaticMotor</a>(bool enabled, float speed, float maxForce)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#adfb03a9375ff6d39f3408767c5e79f7a">setPrismaticSpring</a>(bool enabled, float targetTranslation, float hertz, float dampingRatio)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a4507c7dab7ec7f7154552f42893427b2">setRevoluteLimits</a>(bool enabled, float lower, float upper)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#ab749beb911719996afb09514f6a9239e">setRevoluteMotor</a>(bool enabled, float speed, float maxTorque)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a8219c43a6e8a79d1dbe95e8f1fc950b8">setRevoluteSpring</a>(bool enabled, float targetAngle, float hertz, float dampingRatio)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#adb5ef6e782da28fd6ae64f52cbad906f">setSphericalConeLimit</a>(bool enabled, float angle)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a58e1b0af0288a8a14bef7a7c9ad028bc">setSphericalMotor</a>(bool enabled, float velocityX, float velocityY, float velocityZ, float maxTorque)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a39d0d18cf17a607e76190b17c2f69b60">setSphericalTwistLimits</a>(bool enabled, float lower, float upper)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a65c5f65afb9058788ff6b97c41b15b07">setTorqueThreshold</a>(float threshold)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#adbbc6291d157c9966d02b37740270b2a">setWeldAngularSpring</a>(float hertz, float dampingRatio)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a66ca08831863051192070f094b40da02">setWeldLinearSpring</a>(float hertz, float dampingRatio)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a32dc00f880c3bf68abadcbb685632892">setWheelSpinMotor</a>(bool enabled, float speed, float maxTorque)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a177d3d2c8150444e8eaca429483eac6d">setWheelSteering</a>(bool enabled, float targetAngle, float hertz, float dampingRatio, float maxTorque)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a79a3d2e363bb288d5c57df3403555125">setWheelSteeringLimits</a>(bool enabled, float lower, float upper)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#adf64b75e45d059cb674835449aa834ec">setWheelSuspension</a>(bool enabled, float hertz, float dampingRatio)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#abc7c00f68cdf334b39d0172bc67f8b62">setWheelSuspensionLimits</a>(bool enabled, float lower, float upper)</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a8e149544dc4d48fbdfe8b8a6efc1fb9b">World3D</a></td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"><span class="mlabel">friend</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#aa7e72c22d80a8f76f40c38d1ba760dad">WorldSnapshotAccess</a></td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"><span class="mlabel">friend</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html#a646fca89f9b100c5d712658259ab7ebc">~Joint3D</a>()</td><td class="entry"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">eve::physics::Joint3D</a></td><td class="entry"></td></tr>
+</table></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

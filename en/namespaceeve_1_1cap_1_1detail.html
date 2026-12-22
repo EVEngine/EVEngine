@@ -1,0 +1,498 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::cap::detail Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1cap.html">cap</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1cap_1_1detail.html">detail</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::cap::detail Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1cap_1_1detail_1_1ListenerStageAccess.html">ListenerStageAccess</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a6de076012f9b247730f88915d41f09c3" id="r_a6de076012f9b247730f88915d41f09c3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cap_1_1detail.html#a6de076012f9b247730f88915d41f09c3">provideRaw</a> (const char *<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, void *<a class="el" href="Capability_8cpp.html#ad55031c6556322124ec04be72e3244de">impl</a>)</td></tr>
+<tr class="memdesc:a6de076012f9b247730f88915d41f09c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provides raw.  <br /></td></tr>
+<tr class="separator:a6de076012f9b247730f88915d41f09c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c13c41cbf6caf0ffb11fa871ce2dba9" id="r_a7c13c41cbf6caf0ffb11fa871ce2dba9"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cap_1_1detail.html#a7c13c41cbf6caf0ffb11fa871ce2dba9">queryRaw</a> (const char *<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a7c13c41cbf6caf0ffb11fa871ce2dba9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queries raw.  <br /></td></tr>
+<tr class="separator:a7c13c41cbf6caf0ffb11fa871ce2dba9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad3649450cce50ccdeb867b0e7cf64470" id="r_ad3649450cce50ccdeb867b0e7cf64470"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cap_1_1detail.html#ad3649450cce50ccdeb867b0e7cf64470">revokeRaw</a> (const char *<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, void *<a class="el" href="Capability_8cpp.html#ad55031c6556322124ec04be72e3244de">impl</a>)</td></tr>
+<tr class="memdesc:ad3649450cce50ccdeb867b0e7cf64470"><td class="mdescLeft">&#160;</td><td class="mdescRight">Revoke raw.  <br /></td></tr>
+<tr class="separator:ad3649450cce50ccdeb867b0e7cf64470"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b0857d09b3b55f3abbf436ef1c8189f" id="r_a5b0857d09b3b55f3abbf436ef1c8189f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cap_1_1detail.html#a5b0857d09b3b55f3abbf436ef1c8189f">addListenerRaw</a> (const char *<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, void *<a class="el" href="Capability_8cpp.html#ad55031c6556322124ec04be72e3244de">impl</a>, int <a class="el" href="Capability_8cpp.html#acec9ce2df15222151ad66fcb1d74eb9f">priority</a>)</td></tr>
+<tr class="memdesc:a5b0857d09b3b55f3abbf436ef1c8189f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds listener raw.  <br /></td></tr>
+<tr class="separator:a5b0857d09b3b55f3abbf436ef1c8189f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a760157bf10cc8422e784ba90bf439322" id="r_a760157bf10cc8422e784ba90bf439322"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cap_1_1detail.html#a760157bf10cc8422e784ba90bf439322">removeListenerRaw</a> (const char *<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, void *<a class="el" href="Capability_8cpp.html#ad55031c6556322124ec04be72e3244de">impl</a>)</td></tr>
+<tr class="memdesc:a760157bf10cc8422e784ba90bf439322"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes listener raw.  <br /></td></tr>
+<tr class="separator:a760157bf10cc8422e784ba90bf439322"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a167f2ae5b6e67f10b41b90b4721cbc4d" id="r_a167f2ae5b6e67f10b41b90b4721cbc4d"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cap_1_1detail.html#a167f2ae5b6e67f10b41b90b4721cbc4d">listenerCountRaw</a> (const char *<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a167f2ae5b6e67f10b41b90b4721cbc4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Listener count raw.  <br /></td></tr>
+<tr class="separator:a167f2ae5b6e67f10b41b90b4721cbc4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add31975528bcc73972faf4ffd66191b1" id="r_add31975528bcc73972faf4ffd66191b1"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cap_1_1detail.html#add31975528bcc73972faf4ffd66191b1">listenerAtRaw</a> (const char *<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, size_t <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>)</td></tr>
+<tr class="memdesc:add31975528bcc73972faf4ffd66191b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Listener at raw.  <br /></td></tr>
+<tr class="separator:add31975528bcc73972faf4ffd66191b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a653cffbb88c4d4b816f1a119782da753" id="r_a653cffbb88c4d4b816f1a119782da753"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cap_1_1detail.html#a653cffbb88c4d4b816f1a119782da753">clearOwnedRaw</a> ()</td></tr>
+<tr class="memdesc:a653cffbb88c4d4b816f1a119782da753"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear publications for isolated tests after borrowed dispatch has stopped.  <br /></td></tr>
+<tr class="separator:a653cffbb88c4d4b816f1a119782da753"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc4067f9553fbd02dada30a2d0af9fec" id="r_adc4067f9553fbd02dada30a2d0af9fec"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cap_1_1detail.html#adc4067f9553fbd02dada30a2d0af9fec">clearAllRaw</a> ()</td></tr>
+<tr class="memdesc:adc4067f9553fbd02dada30a2d0af9fec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears all raw.  <br /></td></tr>
+<tr class="separator:adc4067f9553fbd02dada30a2d0af9fec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7b72cf55f625265a2e6e004741f6989" id="r_aa7b72cf55f625265a2e6e004741f6989"><td class="memItemLeft" align="right" valign="top">std::mutex &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cap_1_1detail.html#aa7b72cf55f625265a2e6e004741f6989">ownedPublicationMutex</a> ()</td></tr>
+<tr class="memdesc:aa7b72cf55f625265a2e6e004741f6989"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process-owned type-erased store; one canonical instance across link groups.  <br /></td></tr>
+<tr class="separator:aa7b72cf55f625265a2e6e004741f6989"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36bdb6865729b2f3562f2960379009b1" id="r_a36bdb6865729b2f3562f2960379009b1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1cap_1_1ProviderRegistry.html">ProviderRegistry</a>&lt; void &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cap_1_1detail.html#a36bdb6865729b2f3562f2960379009b1">ownedRegistry</a> (const char *capabilityName)</td></tr>
+<tr class="separator:a36bdb6865729b2f3562f2960379009b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="a5b0857d09b3b55f3abbf436ef1c8189f" name="a5b0857d09b3b55f3abbf436ef1c8189f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b0857d09b3b55f3abbf436ef1c8189f">&#9670;&#160;</a></span>addListenerRaw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> void eve::cap::detail::addListenerRaw </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>impl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>priority</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adds listener raw. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1cap_1_1detail_1_1ListenerStageAccess.html#a0ed7506bad397ed70a61711eea1e0206">eve::cap::detail::ListenerStageAccess::capture()</a>, <a class="el" href="structeve_1_1cap_1_1detail_1_1ListenerStageAccess.html#ac187d2b7ace8a529e8d0a8e7d1337a27ab8786828a1c422c20e2ce788075a732a">eve::cap::detail::ListenerStageAccess::Captured</a>, <a class="el" href="Capability_8cpp.html#ad55031c6556322124ec04be72e3244de">impl</a>, <a class="el" href="Capability_8cpp.html#ad2aa2f85f5727288db0c2d11540ff084">listeners</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="Capability_8cpp.html#acec9ce2df15222151ad66fcb1d74eb9f">priority</a>, and <a class="el" href="Shadow_8cpp.html#ad254e1f2c7b99b75f16388b16ac9fca6">slots</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cap.html#ae8c82df4ff9214296d71d3e9280cee4b">eve::cap::addListener()</a>.</p>
+
+</div>
+</div>
+<a id="adc4067f9553fbd02dada30a2d0af9fec" name="adc4067f9553fbd02dada30a2d0af9fec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc4067f9553fbd02dada30a2d0af9fec">&#9670;&#160;</a></span>clearAllRaw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> void eve::cap::detail::clearAllRaw </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clears all raw. </p>
+<p>Drops every registration. Test-only; resets state between cases. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1cap_1_1detail.html#a653cffbb88c4d4b816f1a119782da753">clearOwnedRaw()</a>, and <a class="el" href="Shadow_8cpp.html#ad254e1f2c7b99b75f16388b16ac9fca6">slots</a>.</p>
+
+</div>
+</div>
+<a id="a653cffbb88c4d4b816f1a119782da753" name="a653cffbb88c4d4b816f1a119782da753"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a653cffbb88c4d4b816f1a119782da753">&#9670;&#160;</a></span>clearOwnedRaw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> void eve::cap::detail::clearOwnedRaw </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clear publications for isolated tests after borrowed dispatch has stopped. </p>
+
+<p class="reference">References <a class="el" href="CapabilityOwned_8cpp.html#a1be3f7fa26e4521098de5f1ec0f865f3">mutex</a>, <a class="el" href="CapabilityOwned_8cpp.html#a960e45ce0e3f984a6b1cdb75e93510ca">registries</a>, and <a class="el" href="ClimbingServices_8cpp.html#a7a610afa9ba24ee93c89fb822536d7de">retired</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cap_1_1detail.html#adc4067f9553fbd02dada30a2d0af9fec">clearAllRaw()</a>.</p>
+
+</div>
+</div>
+<a id="add31975528bcc73972faf4ffd66191b1" name="add31975528bcc73972faf4ffd66191b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add31975528bcc73972faf4ffd66191b1">&#9670;&#160;</a></span>listenerAtRaw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> void * eve::cap::detail::listenerAtRaw </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>index</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Listener at raw. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, and <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cap.html#afb00a364e0c251873d9b8fa54f9b0f0f">eve::cap::forEach()</a>, <a class="el" href="namespaceeve_1_1cap.html#ac6ec57ba821a8bafe11d9bc7b1ef5268">eve::cap::forEachUntil()</a>, and <a class="el" href="namespaceeve_1_1cap.html#aea357ab7c140999ae6c07001ae402b5b">eve::cap::listenerAt()</a>.</p>
+
+</div>
+</div>
+<a id="a167f2ae5b6e67f10b41b90b4721cbc4d" name="a167f2ae5b6e67f10b41b90b4721cbc4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a167f2ae5b6e67f10b41b90b4721cbc4d">&#9670;&#160;</a></span>listenerCountRaw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> size_t eve::cap::detail::listenerCountRaw </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Listener count raw. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, and <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cap.html#afb00a364e0c251873d9b8fa54f9b0f0f">eve::cap::forEach()</a>, <a class="el" href="namespaceeve_1_1cap.html#ac6ec57ba821a8bafe11d9bc7b1ef5268">eve::cap::forEachUntil()</a>, and <a class="el" href="namespaceeve_1_1cap.html#ac2ad93e57af2cffe8cf2f1017736ab40">eve::cap::listenerCount()</a>.</p>
+
+</div>
+</div>
+<a id="aa7b72cf55f625265a2e6e004741f6989" name="aa7b72cf55f625265a2e6e004741f6989"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7b72cf55f625265a2e6e004741f6989">&#9670;&#160;</a></span>ownedPublicationMutex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> std::mutex &amp; eve::cap::detail::ownedPublicationMutex </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Process-owned type-erased store; one canonical instance across link groups. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1cap_1_1OwnedProviderRegistry.html#ac7ed6a56d9c2c3a268b19090427330bb">eve::cap::OwnedProviderRegistry&lt; I &gt;::provide()</a>, and <a class="el" href="classeve_1_1cap_1_1OwnedProviderRegistry.html#a8a034c17aaa0c9685f516c4cfca8779f">eve::cap::OwnedProviderRegistry&lt; I &gt;::unload()</a>.</p>
+
+</div>
+</div>
+<a id="a36bdb6865729b2f3562f2960379009b1" name="a36bdb6865729b2f3562f2960379009b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36bdb6865729b2f3562f2960379009b1">&#9670;&#160;</a></span>ownedRegistry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1cap_1_1ProviderRegistry.html">ProviderRegistry</a>&lt; void &gt; &amp; eve::cap::detail::ownedRegistry </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>capabilityName</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="CapabilityOwned_8cpp.html#a1be3f7fa26e4521098de5f1ec0f865f3">mutex</a>, and <a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1cap_1_1OwnedProviderRegistry.html#ab77ec9a0f843fd0c32a69e27e7d9557c">eve::cap::OwnedProviderRegistry&lt; I &gt;::acquire()</a>, <a class="el" href="classeve_1_1cap_1_1OwnedProviderRegistry.html#aa315887ab7820b445930e25551571409">eve::cap::OwnedProviderRegistry&lt; I &gt;::acquire()</a>, <a class="el" href="classeve_1_1cap_1_1OwnedProviderRegistry.html#ac7ed6a56d9c2c3a268b19090427330bb">eve::cap::OwnedProviderRegistry&lt; I &gt;::provide()</a>, and <a class="el" href="classeve_1_1cap_1_1OwnedProviderRegistry.html#a8a034c17aaa0c9685f516c4cfca8779f">eve::cap::OwnedProviderRegistry&lt; I &gt;::unload()</a>.</p>
+
+</div>
+</div>
+<a id="a6de076012f9b247730f88915d41f09c3" name="a6de076012f9b247730f88915d41f09c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6de076012f9b247730f88915d41f09c3">&#9670;&#160;</a></span>provideRaw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> void eve::cap::detail::provideRaw </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>impl</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Provides raw. </p>
+
+<p class="reference">References <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="Capability_8cpp.html#ad55031c6556322124ec04be72e3244de">impl</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, and <a class="el" href="Shadow_8cpp.html#ad254e1f2c7b99b75f16388b16ac9fca6">slots</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cap.html#a577610c6e7a6517f439b8216bf009f79">eve::cap::provide()</a>, and <a class="el" href="classeve_1_1cap_1_1OwnedProviderRegistry.html#ac7ed6a56d9c2c3a268b19090427330bb">eve::cap::OwnedProviderRegistry&lt; I &gt;::provide()</a>.</p>
+
+</div>
+</div>
+<a id="a7c13c41cbf6caf0ffb11fa871ce2dba9" name="a7c13c41cbf6caf0ffb11fa871ce2dba9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c13c41cbf6caf0ffb11fa871ce2dba9">&#9670;&#160;</a></span>queryRaw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> void * eve::cap::detail::queryRaw </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Queries raw. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, and <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cap.html#a4f15b92e22dafc466a09ee40fdca7050">eve::cap::query()</a>.</p>
+
+</div>
+</div>
+<a id="a760157bf10cc8422e784ba90bf439322" name="a760157bf10cc8422e784ba90bf439322"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a760157bf10cc8422e784ba90bf439322">&#9670;&#160;</a></span>removeListenerRaw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> void eve::cap::detail::removeListenerRaw </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>impl</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Removes listener raw. </p>
+
+<p class="reference">References <a class="el" href="Capability_8cpp.html#ad55031c6556322124ec04be72e3244de">impl</a>, <a class="el" href="Thorns_8cpp.html#a1f9bb8f4924de20afffa3e797650981b">list</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, and <a class="el" href="structeve_1_1cap_1_1detail_1_1ListenerStageAccess.html#a90cb3c84c2929340b64a8ed9fb36f0de">eve::cap::detail::ListenerStageAccess::withdraw()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cap.html#a8e50d413b41184bdbfd1fe20e56cdcef">eve::cap::removeListener()</a>.</p>
+
+</div>
+</div>
+<a id="ad3649450cce50ccdeb867b0e7cf64470" name="ad3649450cce50ccdeb867b0e7cf64470"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3649450cce50ccdeb867b0e7cf64470">&#9670;&#160;</a></span>revokeRaw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> void eve::cap::detail::revokeRaw </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>impl</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Revoke raw. </p>
+
+<p class="reference">References <a class="el" href="Capability_8cpp.html#ad55031c6556322124ec04be72e3244de">impl</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, and <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cap.html#a3f8208c592b85ac2ea8a706a152c3c54">eve::cap::revoke()</a>, and <a class="el" href="classeve_1_1cap_1_1OwnedProviderRegistry.html#a8a034c17aaa0c9685f516c4cfca8779f">eve::cap::OwnedProviderRegistry&lt; I &gt;::unload()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

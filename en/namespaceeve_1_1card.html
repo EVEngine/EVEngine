@@ -1,0 +1,832 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::card Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1card.html">card</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::card Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve_1_1card_1_1card__internal" id="r_namespaceeve_1_1card_1_1card__internal"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1card_1_1card__internal.html">card_internal</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1Card.html">Card</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">卡牌模块入口（eve.Card）：定义注册、对象工厂与每帧 update/render。  <a href="classeve_1_1card_1_1Card.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1CardAttributeAdapter.html">CardAttributeAdapter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adapts <a class="el" href="classeve_1_1card_1_1CardData.html" title="单张卡牌：ECS 实体，数据拆成 Identity / Stats / Visual / Layout / State。">CardData</a>'s attack/health values to the canonical AttributeSet.  <a href="classeve_1_1card_1_1CardAttributeAdapter.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1CardContainerAdapter.html">CardContainerAdapter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exposes one card collection through the generic atomic transfer API.  <a href="classeve_1_1card_1_1CardContainerAdapter.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1card_1_1CardContainerObject.html">CardContainerObject</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generation-qualified reference to one <a class="el" href="classeve_1_1card_1_1CardData.html" title="单张卡牌：ECS 实体，数据拆成 Identity / Stats / Visual / Layout / State。">CardData</a> object.  <a href="structeve_1_1card_1_1CardContainerObject.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1CardControl.html">CardControl</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exposes published card hands through the shared gameplay protocol.  <a href="classeve_1_1card_1_1CardControl.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1CardData.html">CardData</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">单张卡牌：ECS 实体，数据拆成 <a class="el" href="structeve_1_1card_1_1CardData_1_1Identity.html" title="稳定实例 id、显示名、种类。">Identity</a> / <a class="el" href="structeve_1_1card_1_1CardData_1_1Stats.html" title="费用 / 攻击 / 生命。">Stats</a> / <a class="el" href="structeve_1_1card_1_1CardData_1_1Visual.html" title="朝向、禁用、色调、卡图。">Visual</a> / <a class="el" href="structeve_1_1card_1_1CardData_1_1Layout.html" title="运行时布局（由 Hand 维护）：中心坐标与变换。">Layout</a> / State。  <a href="classeve_1_1card_1_1CardData.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1card_1_1CardDefinition.html">CardDefinition</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">卡牌类型定义（registerCardsFromJson 注册）。  <a href="structeve_1_1card_1_1CardDefinition.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1CardDefinitionRuntime.html">CardDefinitionRuntime</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Binds a typed card runtime to one Definitions registry incarnation.  <a href="classeve_1_1card_1_1CardDefinitionRuntime.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1CardEffectAdapter.html">CardEffectAdapter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1card_1_1Card.html" title="卡牌模块入口（eve.Card）：定义注册、对象工厂与每帧 update/render。">Card</a> adapter composing the common lifecycle container with <a class="el" href="classeve_1_1card_1_1CardEffectExecutor.html" title="Card executor: interprets card policy without owning effect instances.">CardEffectExecutor</a>.  <a href="classeve_1_1card_1_1CardEffectAdapter.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1card_1_1CardEffectDefinition.html">CardEffectDefinition</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Strong card definition projected into the common effect definition.  <a href="structeve_1_1card_1_1CardEffectDefinition.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1CardEffectExecutor.html">CardEffectExecutor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1card_1_1Card.html" title="卡牌模块入口（eve.Card）：定义注册、对象工厂与每帧 update/render。">Card</a> executor: interprets card policy without owning effect instances.  <a href="classeve_1_1card_1_1CardEffectExecutor.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1card_1_1CardEffectSnapshot.html">CardEffectSnapshot</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serializable in-memory card effect snapshot.  <a href="structeve_1_1card_1_1CardEffectSnapshot.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1card_1_1CardEffectTarget.html">CardEffectTarget</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mutable card combat state changed by the card effect executor.  <a href="structeve_1_1card_1_1CardEffectTarget.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1card_1_1CardEffectUpdate.html">CardEffectUpdate</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a> of one card effect lifecycle step and its domain settlement.  <a href="structeve_1_1card_1_1CardEffectUpdate.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1card_1_1CardEvent.html">CardEvent</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">一次交互事件。  <a href="structeve_1_1card_1_1CardEvent.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1card_1_1CardFlipPose.html">CardFlipPose</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluated flip pose for external 2D/3D adapters (graphics-independent).  <a href="structeve_1_1card_1_1CardFlipPose.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1CardPlaneMapper.html">CardPlaneMapper</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps a logical card canvas to a 3D parallelogram without depending on graphics.  <a href="classeve_1_1card_1_1CardPlaneMapper.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1card_1_1CardPlayComposition.html">CardPlayComposition</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional cross-domain operations that belong to one card play.  <a href="structeve_1_1card_1_1CardPlayComposition.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1CardPlayConditionAdapter.html">CardPlayConditionAdapter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluates one card play condition without moving or mutating a card.  <a href="classeve_1_1card_1_1CardPlayConditionAdapter.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1CardPlayConditionContext.html">CardPlayConditionContext</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read-only EvaluationContext backed by one card instance and definition.  <a href="classeve_1_1card_1_1CardPlayConditionContext.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1card_1_1CardPlayConditionQueries.html">CardPlayConditionQueries</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read-only extension points used while evaluating a card play.  <a href="structeve_1_1card_1_1CardPlayConditionQueries.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1CardPlayParticipant.html">CardPlayParticipant</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transaction participant that publishes one <a class="el" href="classeve_1_1card_1_1CardData.html" title="单张卡牌：ECS 实体，数据拆成 Identity / Stats / Visual / Layout / State。">CardData</a> play.  <a href="classeve_1_1card_1_1CardPlayParticipant.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1CardPlayPaymentAdapter.html">CardPlayPaymentAdapter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Connects a card's mana field to the owning player's resource account.  <a href="classeve_1_1card_1_1CardPlayPaymentAdapter.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1card_1_1CardPlayRequest.html">CardPlayRequest</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Complete caller-owned input for one atomic card play.  <a href="structeve_1_1card_1_1CardPlayRequest.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1card_1_1CardPresentationSnapshot.html">CardPresentationSnapshot</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable presentation data captured from one card for external 2D/3D adapters.  <a href="structeve_1_1card_1_1CardPresentationSnapshot.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1card_1_1CardRuntimeState.html">CardRuntimeState</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Typed mutable values owned by one card definition instance.  <a href="structeve_1_1card_1_1CardRuntimeState.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1Deck.html">Deck</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">牌库（栈顶在末尾）。  <a href="classeve_1_1card_1_1Deck.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1Hand.html">Hand</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">手牌：扇形布局 + 悬浮 + 拖拽 + 落区判定 + 渲染。  <a href="classeve_1_1card_1_1Hand.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1card_1_1LayoutConfig.html">LayoutConfig</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">UiCard 风格的布局配置（脚本可实时修改，对应 UiCard 的 Configs 面板）。  <a href="structeve_1_1card_1_1LayoutConfig.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1Zone.html">Zone</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">落牌区（手牌区 / 出牌区 / 弃牌区），用于拖放命中判定。  <a href="classeve_1_1card_1_1Zone.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a97522a3c32bd5fa115cd8f28f6c41cb0" id="r_a97522a3c32bd5fa115cd8f28f6c41cb0"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1card.html#a97522a3c32bd5fa115cd8f28f6c41cb0">CardContainerKind</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1card.html#a97522a3c32bd5fa115cd8f28f6c41cb0a2b487b0f260da950751013344a2e4cdc">Deck</a>
+, <a class="el" href="namespaceeve_1_1card.html#a97522a3c32bd5fa115cd8f28f6c41cb0aa78b1ac16c0cd02168097fc9a9bd7604">Hand</a>
+, <a class="el" href="namespaceeve_1_1card.html#a97522a3c32bd5fa115cd8f28f6c41cb0ad94b42030b9785fd754d5c1754961269">Discard</a>
+ }</td></tr>
+<tr class="memdesc:a97522a3c32bd5fa115cd8f28f6c41cb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">CardContainerKind public API.  <a href="namespaceeve_1_1card.html#a97522a3c32bd5fa115cd8f28f6c41cb0">More...</a><br /></td></tr>
+<tr class="separator:a97522a3c32bd5fa115cd8f28f6c41cb0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64a3927265463ba39cf426ebdb9b3cd6" id="r_a64a3927265463ba39cf426ebdb9b3cd6"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1card.html#a64a3927265463ba39cf426ebdb9b3cd6">CardEffectKind</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1card.html#a64a3927265463ba39cf426ebdb9b3cd6ab9f24e83531326204197015b2f43a93f">Damage</a>
+, <a class="el" href="namespaceeve_1_1card.html#a64a3927265463ba39cf426ebdb9b3cd6af357105e6becc3076a3da9b43465051a">Heal</a>
+, <a class="el" href="namespaceeve_1_1card.html#a64a3927265463ba39cf426ebdb9b3cd6a970da5f1f2e32aeb9e488dd017160ab4">Shield</a>
+ }</td></tr>
+<tr class="memdesc:a64a3927265463ba39cf426ebdb9b3cd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Card-specific interpretation of an effect magnitude.  <a href="namespaceeve_1_1card.html#a64a3927265463ba39cf426ebdb9b3cd6">More...</a><br /></td></tr>
+<tr class="separator:a64a3927265463ba39cf426ebdb9b3cd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a642062e9cce7e18736dc90063850a7ab" id="r_a642062e9cce7e18736dc90063850a7ab"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7ab">CardState</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7aba2b487b0f260da950751013344a2e4cdc">Deck</a>
+, <a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7abaa78b1ac16c0cd02168097fc9a9bd7604">Hand</a>
+, <a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7aba3ef193e1ac8f2bc3d7226a29d6b09875">Hovered</a>
+, <a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7aba7c0a2f343108fd64dbd0b5e97a75f145">Dragging</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7aba6300e0c307ee17a1e9ae7bf72d279468">Returning</a>
+, <a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7aba0332c6e2b8c4737cc5236cf76acc069e">Played</a>
+, <a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7aba5d5fbe880f62680a14a5e3979a19c861">Discarded</a>
+, <a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7abab9f5c797ebbf55adccdd8539a65a0241">Disabled</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a642062e9cce7e18736dc90063850a7ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">单张卡牌的运行时状态。  <a href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7ab">More...</a><br /></td></tr>
+<tr class="separator:a642062e9cce7e18736dc90063850a7ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a2a9c9dcac40ecbd846f6327d73c66e66" id="r_a2a9c9dcac40ecbd846f6327d73c66e66"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1card.html#a2a9c9dcac40ecbd846f6327d73c66e66">Module_IMPL</a> (<a class="el" href="classeve_1_1card_1_1Card.html">Card</a>, new <a class="el" href="classeve_1_1card_1_1Card.html">Card</a>())</td></tr>
+<tr class="separator:a2a9c9dcac40ecbd846f6327d73c66e66"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2dcffaf24af26ac0ce3ce7f5a0e284d4" id="r_a2dcffaf24af26ac0ce3ce7f5a0e284d4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1card.html#a2dcffaf24af26ac0ce3ce7f5a0e284d4">captureCardState</a> (<a class="el" href="classeve_1_1StateValue.html">StateValue</a> &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:a2dcffaf24af26ac0ce3ce7f5a0e284d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility facade for CardData/Hand interaction-state serialization during state hot reload.  <br /></td></tr>
+<tr class="separator:a2dcffaf24af26ac0ce3ce7f5a0e284d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a449328d3c36f0e1caaeaed6381feb23a" id="r_a449328d3c36f0e1caaeaed6381feb23a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1card.html#a449328d3c36f0e1caaeaed6381feb23a">restoreCardState</a> (const <a class="el" href="classeve_1_1StateValue.html">StateValue</a> &amp;in, std::string *err=nullptr)</td></tr>
+<tr class="memdesc:a449328d3c36f0e1caaeaed6381feb23a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restore card state.  <br /></td></tr>
+<tr class="separator:a449328d3c36f0e1caaeaed6381feb23a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5176cbd17a585d97384e9271fe9990b8" id="r_a5176cbd17a585d97384e9271fe9990b8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1card.html#a5176cbd17a585d97384e9271fe9990b8">resetCardState</a> ()</td></tr>
+<tr class="memdesc:a5176cbd17a585d97384e9271fe9990b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resets card state.  <br /></td></tr>
+<tr class="separator:a5176cbd17a585d97384e9271fe9990b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2c584203bfde23c4b57e1501b545f8e9" id="r_a2c584203bfde23c4b57e1501b545f8e9"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1card.html#a2c584203bfde23c4b57e1501b545f8e9">cardStateName</a> (<a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7ab">CardState</a> state)</td></tr>
+<tr class="memdesc:a2c584203bfde23c4b57e1501b545f8e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">状态枚举的字符串名（用于脚本/调试）。  <br /></td></tr>
+<tr class="separator:a2c584203bfde23c4b57e1501b545f8e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab64af014c0fa978ed6b883fc3b06b97c" id="r_ab64af014c0fa978ed6b883fc3b06b97c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1card_1_1CardFlipPose.html">CardFlipPose</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1card.html#ab64af014c0fa978ed6b883fc3b06b97c">evaluateCardFlip</a> (float flipProgress, float liftPeak)</td></tr>
+<tr class="memdesc:ab64af014c0fa978ed6b883fc3b06b97c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate face-down progress into an adapter-facing flip pose.  <br /></td></tr>
+<tr class="separator:ab64af014c0fa978ed6b883fc3b06b97c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0d46f4a912d3b4beecb0c74432caed6d" id="r_a0d46f4a912d3b4beecb0c74432caed6d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1card.html#a0d46f4a912d3b4beecb0c74432caed6d">advanceCardFlip</a> (float &amp;<a class="el" href="Confetti_8cpp.html#ada66c900584e48fc4139414d5738ba5c">flip</a>, float targetFaceDown, float <a class="el" href="CollectBurst_8cpp.html#a6dc6e6f3c75c509ce943163afb5dade7">speed</a>, float <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>)</td></tr>
+<tr class="memdesc:a0d46f4a912d3b4beecb0c74432caed6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance animated flip toward a face-down target with frame-rate-normalized speed.  <br /></td></tr>
+<tr class="separator:a0d46f4a912d3b4beecb0c74432caed6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2bdbaa4ea8aeff097563a07accebad04" id="r_a2bdbaa4ea8aeff097563a07accebad04"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1card.html#a2bdbaa4ea8aeff097563a07accebad04">resolveCardWantFaceUp</a> (bool cardFaceUp, bool handFaceDown, bool handPeek)</td></tr>
+<tr class="memdesc:a2bdbaa4ea8aeff097563a07accebad04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve whether a card should read as face-up under hand faceDown/peek rules.  <br /></td></tr>
+<tr class="separator:a2bdbaa4ea8aeff097563a07accebad04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9d924fe67eaf975a09976261a6f7ca0" id="r_ae9d924fe67eaf975a09976261a6f7ca0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1card.html#ae9d924fe67eaf975a09976261a6f7ca0">printCentered</a> (<a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> *gfx, const std::string &amp;<a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, float <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, float <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, float <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, const glm::vec4 &amp;<a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>)</td></tr>
+<tr class="memdesc:ae9d924fe67eaf975a09976261a6f7ca0"><td class="mdescLeft">&#160;</td><td class="mdescRight">渲染辅助（也供 <a class="el" href="classeve_1_1card_1_1Zone.html" title="落牌区（手牌区 / 出牌区 / 弃牌区），用于拖放命中判定。">Zone</a> / <a class="el" href="classeve_1_1card_1_1Deck.html" title="牌库（栈顶在末尾）。">Deck</a> 复用）。  <br /></td></tr>
+<tr class="separator:ae9d924fe67eaf975a09976261a6f7ca0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0b1ae80b5b54a9768d041c29013db6bb" id="r_a0b1ae80b5b54a9768d041c29013db6bb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1card.html#a0b1ae80b5b54a9768d041c29013db6bb">renderCardBack</a> (<a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> *gfx, float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, float <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, float <a class="el" href="PortableWorldSnapshot_8cpp.html#ab8ef1bf8a70cc07c6d55823c390a7e76">angle</a>, float <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>)</td></tr>
+<tr class="memdesc:a0b1ae80b5b54a9768d041c29013db6bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">绘制牌背。  <br /></td></tr>
+<tr class="separator:a0b1ae80b5b54a9768d041c29013db6bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af0b050b6d4d35e39385b50e85138baaf" id="r_af0b050b6d4d35e39385b50e85138baaf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1card.html#af0b050b6d4d35e39385b50e85138baaf">renderCard</a> (<a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> *gfx, const <a class="el" href="classeve_1_1card_1_1CardData.html">CardData</a> &amp;card, const <a class="el" href="structeve_1_1card_1_1LayoutConfig.html">LayoutConfig</a> &amp;cfg, bool <a class="el" href="BluntHit_8cpp.html#aa8bbbd283efb54effa8595a2dcbd37ef">back</a>)</td></tr>
+<tr class="memdesc:af0b050b6d4d35e39385b50e85138baaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">绘制单张卡牌（正面或牌背；back 强制牌背，忽略 flip）。  <br /></td></tr>
+<tr class="separator:af0b050b6d4d35e39385b50e85138baaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="a97522a3c32bd5fa115cd8f28f6c41cb0" name="a97522a3c32bd5fa115cd8f28f6c41cb0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97522a3c32bd5fa115cd8f28f6c41cb0">&#9670;&#160;</a></span>CardContainerKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1card.html#a97522a3c32bd5fa115cd8f28f6c41cb0">eve::card::CardContainerKind</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>CardContainerKind public API. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a97522a3c32bd5fa115cd8f28f6c41cb0a2b487b0f260da950751013344a2e4cdc" name="a97522a3c32bd5fa115cd8f28f6c41cb0a2b487b0f260da950751013344a2e4cdc"></a>Deck&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a97522a3c32bd5fa115cd8f28f6c41cb0aa78b1ac16c0cd02168097fc9a9bd7604" name="a97522a3c32bd5fa115cd8f28f6c41cb0aa78b1ac16c0cd02168097fc9a9bd7604"></a>Hand&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a97522a3c32bd5fa115cd8f28f6c41cb0ad94b42030b9785fd754d5c1754961269" name="a97522a3c32bd5fa115cd8f28f6c41cb0ad94b42030b9785fd754d5c1754961269"></a>Discard&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a64a3927265463ba39cf426ebdb9b3cd6" name="a64a3927265463ba39cf426ebdb9b3cd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64a3927265463ba39cf426ebdb9b3cd6">&#9670;&#160;</a></span>CardEffectKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1card.html#a64a3927265463ba39cf426ebdb9b3cd6">eve::card::CardEffectKind</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Card-specific interpretation of an effect magnitude. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a64a3927265463ba39cf426ebdb9b3cd6ab9f24e83531326204197015b2f43a93f" name="a64a3927265463ba39cf426ebdb9b3cd6ab9f24e83531326204197015b2f43a93f"></a>Damage&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a64a3927265463ba39cf426ebdb9b3cd6af357105e6becc3076a3da9b43465051a" name="a64a3927265463ba39cf426ebdb9b3cd6af357105e6becc3076a3da9b43465051a"></a>Heal&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a64a3927265463ba39cf426ebdb9b3cd6a970da5f1f2e32aeb9e488dd017160ab4" name="a64a3927265463ba39cf426ebdb9b3cd6a970da5f1f2e32aeb9e488dd017160ab4"></a>Shield&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a642062e9cce7e18736dc90063850a7ab" name="a642062e9cce7e18736dc90063850a7ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a642062e9cce7e18736dc90063850a7ab">&#9670;&#160;</a></span>CardState</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7ab">eve::card::CardState</a> : uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>单张卡牌的运行时状态。 </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a642062e9cce7e18736dc90063850a7aba2b487b0f260da950751013344a2e4cdc" name="a642062e9cce7e18736dc90063850a7aba2b487b0f260da950751013344a2e4cdc"></a>Deck&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a642062e9cce7e18736dc90063850a7abaa78b1ac16c0cd02168097fc9a9bd7604" name="a642062e9cce7e18736dc90063850a7abaa78b1ac16c0cd02168097fc9a9bd7604"></a>Hand&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a642062e9cce7e18736dc90063850a7aba3ef193e1ac8f2bc3d7226a29d6b09875" name="a642062e9cce7e18736dc90063850a7aba3ef193e1ac8f2bc3d7226a29d6b09875"></a>Hovered&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a642062e9cce7e18736dc90063850a7aba7c0a2f343108fd64dbd0b5e97a75f145" name="a642062e9cce7e18736dc90063850a7aba7c0a2f343108fd64dbd0b5e97a75f145"></a>Dragging&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a642062e9cce7e18736dc90063850a7aba6300e0c307ee17a1e9ae7bf72d279468" name="a642062e9cce7e18736dc90063850a7aba6300e0c307ee17a1e9ae7bf72d279468"></a>Returning&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a642062e9cce7e18736dc90063850a7aba0332c6e2b8c4737cc5236cf76acc069e" name="a642062e9cce7e18736dc90063850a7aba0332c6e2b8c4737cc5236cf76acc069e"></a>Played&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a642062e9cce7e18736dc90063850a7aba5d5fbe880f62680a14a5e3979a19c861" name="a642062e9cce7e18736dc90063850a7aba5d5fbe880f62680a14a5e3979a19c861"></a>Discarded&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a642062e9cce7e18736dc90063850a7abab9f5c797ebbf55adccdd8539a65a0241" name="a642062e9cce7e18736dc90063850a7abab9f5c797ebbf55adccdd8539a65a0241"></a>Disabled&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="a0d46f4a912d3b4beecb0c74432caed6d" name="a0d46f4a912d3b4beecb0c74432caed6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d46f4a912d3b4beecb0c74432caed6d">&#9670;&#160;</a></span>advanceCardFlip()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> void eve::card::advanceCardFlip </td>
+          <td>(</td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>flip</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>targetFaceDown</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>speed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advance animated flip toward a face-down target with frame-rate-normalized speed. </p>
+
+<p class="reference">References <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="Confetti_8cpp.html#ada66c900584e48fc4139414d5738ba5c">flip</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="CollectBurst_8cpp.html#a6dc6e6f3c75c509ce943163afb5dade7">speed</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1card_1_1Card.html#a5e23010b3dc137060d31cb00acec4f01">eve::card::Card::update()</a>, and <a class="el" href="classeve_1_1card_1_1Hand.html#ae11fc1c9b17f9316f8cb751b40cb1381">eve::card::Hand::update()</a>.</p>
+
+</div>
+</div>
+<a id="a2dcffaf24af26ac0ce3ce7f5a0e284d4" name="a2dcffaf24af26ac0ce3ce7f5a0e284d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2dcffaf24af26ac0ce3ce7f5a0e284d4">&#9670;&#160;</a></span>captureCardState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::card::captureCardState </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1StateValue.html">StateValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>out</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compatibility facade for CardData/Hand interaction-state serialization during state hot reload. </p>
+<p>Captures each card's structural phase (deck/hand/played/discarded/disabled/ returning). Transient hover/drag interaction is dropped on restore. The bool result is kept for the StateProvider compatibility surface; new state systems should expose structured <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a> diagnostics at their module boundary. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1StateValue.html#a2ac75fdd66a0636ac8aae5afaf7c1134">eve::StateValue::array()</a>, <a class="el" href="namespaceeve_1_1card.html#a2c584203bfde23c4b57e1501b545f8e9">cardStateName()</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="classeve_1_1StateValue.html#a06f7509e63bac0703ab2b1e0df06e26c">eve::StateValue::object()</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="classeve_1_1StateValue.html#a648045efb0c5ed3c4654da543e4ff1a0">eve::StateValue::pushBack()</a>, <a class="el" href="classeve_1_1StateValue.html#af94024f4815db7b0284b458db6db5d5e">eve::StateValue::set()</a>, <a class="el" href="FlamePillar_8cpp.html#a689209fa71a8cdaccb5106508ea4cbdd">st</a>, <a class="el" href="classeve_1_1StateValue.html#aed9daf3f70ad735a6615625b0061b8a1">eve::StateValue::string()</a>, and <a class="el" href="OceanSprayBindings_8cpp.html#a20f7a01c65e0cec1613314b7c3e174f2">view</a>.</p>
+
+</div>
+</div>
+<a id="a2c584203bfde23c4b57e1501b545f8e9" name="a2c584203bfde23c4b57e1501b545f8e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c584203bfde23c4b57e1501b545f8e9">&#9670;&#160;</a></span>cardStateName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> const char * eve::card::cardStateName </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7ab">CardState</a>&#160;</td>
+          <td class="paramname"><em>state</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>状态枚举的字符串名（用于脚本/调试）。 </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7aba2b487b0f260da950751013344a2e4cdc">Deck</a>, <a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7abab9f5c797ebbf55adccdd8539a65a0241">Disabled</a>, <a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7aba5d5fbe880f62680a14a5e3979a19c861">Discarded</a>, <a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7aba7c0a2f343108fd64dbd0b5e97a75f145">Dragging</a>, <a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7abaa78b1ac16c0cd02168097fc9a9bd7604">Hand</a>, <a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7aba3ef193e1ac8f2bc3d7226a29d6b09875">Hovered</a>, <a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7aba0332c6e2b8c4737cc5236cf76acc069e">Played</a>, <a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7aba6300e0c307ee17a1e9ae7bf72d279468">Returning</a>, and <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1card.html#a2dcffaf24af26ac0ce3ce7f5a0e284d4">captureCardState()</a>, and <a class="el" href="classeve_1_1card_1_1Card.html#ab335432dc3f3696e6e0a38d2eb11d2ff">eve::card::Card::capturePresentation()</a>.</p>
+
+</div>
+</div>
+<a id="ab64af014c0fa978ed6b883fc3b06b97c" name="ab64af014c0fa978ed6b883fc3b06b97c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab64af014c0fa978ed6b883fc3b06b97c">&#9670;&#160;</a></span>evaluateCardFlip()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="structeve_1_1card_1_1CardFlipPose.html">CardFlipPose</a> eve::card::evaluateCardFlip </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>flipProgress</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>liftPeak</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Evaluate face-down progress into an adapter-facing flip pose. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">flipProgress</td><td>Animated face-down amount in [0, 1]. </td></tr>
+    <tr><td class="paramname">liftPeak</td><td>Peak rise at the edge-on midpoint (same units as layout). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1card_1_1Card.html#ab335432dc3f3696e6e0a38d2eb11d2ff">eve::card::Card::capturePresentation()</a>, <a class="el" href="classeve_1_1card_1_1CardPlaneMapper.html#aefa54813547b3442ab2b22b96a12c49f">eve::card::CardPlaneMapper::mapCardPose()</a>, and <a class="el" href="namespaceeve_1_1card.html#af0b050b6d4d35e39385b50e85138baaf">renderCard()</a>.</p>
+
+</div>
+</div>
+<a id="a2a9c9dcac40ecbd846f6327d73c66e66" name="a2a9c9dcac40ecbd846f6327d73c66e66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a9c9dcac40ecbd846f6327d73c66e66">&#9670;&#160;</a></span>Module_IMPL()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::card::Module_IMPL </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1card_1_1Card.html">Card</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">new &#160;</td>
+          <td class="paramname"><em>Card</em>()&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae9d924fe67eaf975a09976261a6f7ca0" name="ae9d924fe67eaf975a09976261a6f7ca0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9d924fe67eaf975a09976261a6f7ca0">&#9670;&#160;</a></span>printCentered()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::card::printCentered </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> *&#160;</td>
+          <td class="paramname"><em>gfx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>text</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>cx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>cy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>scale</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::vec4 &amp;&#160;</td>
+          <td class="paramname"><em>color</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>渲染辅助（也供 <a class="el" href="classeve_1_1card_1_1Zone.html" title="落牌区（手牌区 / 出牌区 / 弃牌区），用于拖放命中判定。">Zone</a> / <a class="el" href="classeve_1_1card_1_1Deck.html" title="牌库（栈顶在末尾）。">Deck</a> 复用）。 </p>
+
+<p class="reference">References <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a6a0ee167c0dc2509a646388bdfc0e988">eve::graphics::Graphics::drawText()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ad2a68ab5e868b631a0d806ec12c0bb60">eve::graphics::Graphics::getFont()</a>, <a class="el" href="classeve_1_1graphics_1_1Font.html#ae7b174c0369d388d2bf6e91f30ba4f42">eve::graphics::Font::getWidth()</a>, <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, <a class="el" href="DarkExplosion_8cpp.html#aa78c78a33ff8aacecd1105f94444acd3">th</a>, and <a class="el" href="ArcaneMissiles_8cpp.html#a4f3b3c17fbe303b58feebd68fea825c9">tw</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1card_1_1Zone.html#a29e48c7c18351a5c3cc75e18872302cf">eve::card::Zone::render()</a>, <a class="el" href="namespaceeve_1_1card.html#af0b050b6d4d35e39385b50e85138baaf">renderCard()</a>, <a class="el" href="namespaceeve_1_1card.html#a0b1ae80b5b54a9768d041c29013db6bb">renderCardBack()</a>, and <a class="el" href="classeve_1_1card_1_1Card.html#a1e98610549c499df3d7db7f2df35816a">eve::card::Card::renderDeck()</a>.</p>
+
+</div>
+</div>
+<a id="af0b050b6d4d35e39385b50e85138baaf" name="af0b050b6d4d35e39385b50e85138baaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0b050b6d4d35e39385b50e85138baaf">&#9670;&#160;</a></span>renderCard()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::card::renderCard </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> *&#160;</td>
+          <td class="paramname"><em>gfx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1card_1_1CardData.html">CardData</a> &amp;&#160;</td>
+          <td class="paramname"><em>cardRef</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1card_1_1LayoutConfig.html">LayoutConfig</a> &amp;&#160;</td>
+          <td class="paramname"><em>cfg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>back</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>绘制单张卡牌（正面或牌背；back 强制牌背，忽略 flip）。 </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="BluntHit_8cpp.html#aa8bbbd283efb54effa8595a2dcbd37ef">back</a>, <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, <a class="el" href="namespaceeve_1_1card.html#ab64af014c0fa978ed6b883fc3b06b97c">evaluateCardFlip()</a>, <a class="el" href="structeve_1_1card_1_1LayoutConfig.html#a792935c5c9f39102599b256195276454">eve::card::LayoutConfig::flipAxis</a>, <a class="el" href="structeve_1_1card_1_1LayoutConfig.html#a3175174b69037e01bf69fcd77cd339b2">eve::card::LayoutConfig::flipLift</a>, <a class="el" href="ChestOpen_8cpp.html#a5d3ad46fd74dbab16021c3a6fe30eff1">gem</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ad2a68ab5e868b631a0d806ec12c0bb60">eve::graphics::Graphics::getFont()</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="Aurora_8cpp.html#aa03c90807d886e587da9289deaf9b7b7">I</a>, <a class="el" href="TimeStop_8cpp.html#a6250b9ea65a63012cee77e4eb1fdb55b">ix</a>, <a class="el" href="TimeStop_8cpp.html#aa3cea7280273797a5beea37a800fbf6a">iy</a>, <a class="el" href="Freeze_8cpp.html#a61b43f3326e96036caf1c76875b794cc">L</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="namespaceeve_1_1card.html#ae9d924fe67eaf975a09976261a6f7ca0">printCentered()</a>, <a class="el" href="classeve_1_1card_1_1CardAttributeAdapter.html#a919f8b64a66c4420589cd303236da4a7">eve::card::CardAttributeAdapter::project()</a>, <a class="el" href="namespaceeve_1_1card.html#a0b1ae80b5b54a9768d041c29013db6bb">renderCardBack()</a>, <a class="el" href="Boulder_8cpp.html#a98d18a4a54d1290a3f277a1fb514e8d9">S</a>, <a class="el" href="WarpIn_8cpp.html#af3ced383b74c2aea501e1279392f1ea4">ts</a>, <a class="el" href="PlasmaExplosion_8cpp.html#ae00f39e75bb5d7c03d723aae5b0a9dbb">V</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1card_1_1Hand.html#ad7d747679355d367b9b73373a4bb2a70">eve::card::Hand::render()</a>.</p>
+
+</div>
+</div>
+<a id="a0b1ae80b5b54a9768d041c29013db6bb" name="a0b1ae80b5b54a9768d041c29013db6bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b1ae80b5b54a9768d041c29013db6bb">&#9670;&#160;</a></span>renderCardBack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::card::renderCardBack </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> *&#160;</td>
+          <td class="paramname"><em>gfx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>h</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>angle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>a</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>绘制牌背。 </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#ab8ef1bf8a70cc07c6d55823c390a7e76">angle</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ad2a68ab5e868b631a0d806ec12c0bb60">eve::graphics::Graphics::getFont()</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="Grass_8cpp.html#a3e5dec064fb5b002d1279f3a82ce8646">i1</a>, <a class="el" href="Grass_8cpp.html#a46199b2ccc22981c9582e98fcb9ec416">i2</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="namespaceeve_1_1card.html#ae9d924fe67eaf975a09976261a6f7ca0">printCentered()</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1card.html#af0b050b6d4d35e39385b50e85138baaf">renderCard()</a>, and <a class="el" href="classeve_1_1card_1_1Card.html#a1e98610549c499df3d7db7f2df35816a">eve::card::Card::renderDeck()</a>.</p>
+
+</div>
+</div>
+<a id="a5176cbd17a585d97384e9271fe9990b8" name="a5176cbd17a585d97384e9271fe9990b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5176cbd17a585d97384e9271fe9990b8">&#9670;&#160;</a></span>resetCardState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::card::resetCardState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resets card state. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1card.html#a642062e9cce7e18736dc90063850a7aba2b487b0f260da950751013344a2e4cdc">Deck</a>, <a class="el" href="FlamePillar_8cpp.html#a689209fa71a8cdaccb5106508ea4cbdd">st</a>, and <a class="el" href="OceanSprayBindings_8cpp.html#a20f7a01c65e0cec1613314b7c3e174f2">view</a>.</p>
+
+</div>
+</div>
+<a id="a2bdbaa4ea8aeff097563a07accebad04" name="a2bdbaa4ea8aeff097563a07accebad04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bdbaa4ea8aeff097563a07accebad04">&#9670;&#160;</a></span>resolveCardWantFaceUp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> bool eve::card::resolveCardWantFaceUp </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>cardFaceUp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>handFaceDown</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>handPeek</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolve whether a card should read as face-up under hand faceDown/peek rules. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cardFaceUp</td><td>Per-card logical face target. </td></tr>
+    <tr><td class="paramname">handFaceDown</td><td>When true, the owning hand forces back-face display unless peeking. </td></tr>
+    <tr><td class="paramname">handPeek</td><td>When the hand is face-down, peek reveals the front. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1card_1_1Card.html#ab335432dc3f3696e6e0a38d2eb11d2ff">eve::card::Card::capturePresentation()</a>, <a class="el" href="classeve_1_1card_1_1Card.html#a5e23010b3dc137060d31cb00acec4f01">eve::card::Card::update()</a>, and <a class="el" href="classeve_1_1card_1_1Hand.html#ae11fc1c9b17f9316f8cb751b40cb1381">eve::card::Hand::update()</a>.</p>
+
+</div>
+</div>
+<a id="a449328d3c36f0e1caaeaed6381feb23a" name="a449328d3c36f0e1caaeaed6381feb23a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a449328d3c36f0e1caaeaed6381feb23a">&#9670;&#160;</a></span>restoreCardState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::card::restoreCardState </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1StateValue.html">StateValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>in</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string *&#160;</td>
+          <td class="paramname"><em>err</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restore card state. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1StateValue.html#a8443baddb044ef74393c0a8904206067">eve::StateValue::arraySize()</a>, <a class="el" href="classeve_1_1StateValue.html#aae4e15ee11a3a558911c373a06d309f7">eve::StateValue::asString()</a>, <a class="el" href="classeve_1_1StateValue.html#adc80fbebba17fac5fffd6be7a24912c2">eve::StateValue::at()</a>, <a class="el" href="Boulder_8cpp.html#ab7121e29c9d417a527d9d0e90e54c3be">drag</a>, <a class="el" href="classeve_1_1StateValue.html#ad478efd6633dc0d386f6b900b7d1e04e">eve::StateValue::find()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="classeve_1_1StateValue.html#aabb639ea8a63e067ce9bfc23e956972d">eve::StateValue::isArray()</a>, <a class="el" href="classeve_1_1StateValue.html#aaa1c0a5376ba31980868ca5230d99780">eve::StateValue::isObject()</a>, <a class="el" href="classeve_1_1StateValue.html#aa46ea8b85932e3ccd7896af61146b693">eve::StateValue::isString()</a>, <a class="el" href="AcidSplash_8cpp.html#a1c9de474c0c47316b53ae755957f90e2">phase</a>, <a class="el" href="FlamePillar_8cpp.html#a689209fa71a8cdaccb5106508ea4cbdd">st</a>, and <a class="el" href="OceanSprayBindings_8cpp.html#a20f7a01c65e0cec1613314b7c3e174f2">view</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

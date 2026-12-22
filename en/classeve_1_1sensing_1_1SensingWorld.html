@@ -1,0 +1,1585 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::sensing::SensingWorld Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1sensing.html">sensing</a></li><li class="navelem"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html">SensingWorld</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1sensing_1_1SensingWorld-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::sensing::SensingWorld Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Mirrored world positions and query composition; consumers decide gameplay actions from results.  
+ <a href="classeve_1_1sensing_1_1SensingWorld.html#details">More...</a></p>
+
+<p><code>#include &lt;Sensing.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a6874f04c364cd20b6ad1d45217b7c883" id="r_a6874f04c364cd20b6ad1d45217b7c883"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a6874f04c364cd20b6ad1d45217b7c883">SubjectMap</a> = std::map&lt; std::string, <a class="el" href="structeve_1_1sensing_1_1Subject.html">Subject</a>, std::less&lt;&gt; &gt;</td></tr>
+<tr class="memdesc:a6874f04c364cd20b6ad1d45217b7c883"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ordered authoritative facts with allocation-free heterogeneous identity lookup.  <br /></td></tr>
+<tr class="separator:a6874f04c364cd20b6ad1d45217b7c883"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a7f5fcb19abc4bc3deb8ac67cba2d0ae3" id="r_a7f5fcb19abc4bc3deb8ac67cba2d0ae3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a7f5fcb19abc4bc3deb8ac67cba2d0ae3">upsertPosition</a> (std::string_view <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, std::string_view faction, std::string_view tagsCsv, std::string_view visibleToCsv)</td></tr>
+<tr class="memdesc:a7f5fcb19abc4bc3deb8ac67cba2d0ae3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts actual XYZ coordinates and metadata; owns copies, no retained arguments.  <br /></td></tr>
+<tr class="separator:a7f5fcb19abc4bc3deb8ac67cba2d0ae3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64c83d7ebbcc70a5041ada8500b8598d" id="r_a64c83d7ebbcc70a5041ada8500b8598d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a64c83d7ebbcc70a5041ada8500b8598d">upsert</a> (std::string_view <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, std::string_view faction, std::string_view tagsCsv, std::string_view visibleToCsv)</td></tr>
+<tr class="memdesc:a64c83d7ebbcc70a5041ada8500b8598d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility-only XY insertion; delegates to upsertPosition with Z zero.  <br /></td></tr>
+<tr class="separator:a64c83d7ebbcc70a5041ada8500b8598d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab473250940e149b9b018393dfe78077e" id="r_ab473250940e149b9b018393dfe78077e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#ab473250940e149b9b018393dfe78077e">remove</a> (std::string_view <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:ab473250940e149b9b018393dfe78077e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes mirrored facts, or returns NotFound without changing facts/results when absent. @ownership Borrows id for this call. Successful removal allocates no memory, including indexed worlds. @thread Simulation owner thread. @reentrancy No callbacks.  <br /></td></tr>
+<tr class="separator:ab473250940e149b9b018393dfe78077e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3cb6ddfd0ec17dc78a58047ac4453e36" id="r_a3cb6ddfd0ec17dc78a58047ac4453e36"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a3cb6ddfd0ec17dc78a58047ac4453e36">setZones</a> (std::string_view <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, std::string_view zonesCsv)</td></tr>
+<tr class="memdesc:a3cb6ddfd0ec17dc78a58047ac4453e36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces logical zone membership for an existing subject.  <br /></td></tr>
+<tr class="separator:a3cb6ddfd0ec17dc78a58047ac4453e36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a615fd24fde1b38ee10fe5cc8081e8e55" id="r_a615fd24fde1b38ee10fe5cc8081e8e55"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a615fd24fde1b38ee10fe5cc8081e8e55">setMetrics</a> (std::string_view <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, float pathProgress, float <a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>)</td></tr>
+<tr class="memdesc:a615fd24fde1b38ee10fe5cc8081e8e55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates route/threat metrics used by TD-style SortKey policies.  <br /></td></tr>
+<tr class="separator:a615fd24fde1b38ee10fe5cc8081e8e55"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3159c0ae61e0e4af6c5fb1997d272fb0" id="r_a3159c0ae61e0e4af6c5fb1997d272fb0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a3159c0ae61e0e4af6c5fb1997d272fb0">setSpatialIndexEnabled</a> (bool <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>, float cellSize=64.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>)</td></tr>
+<tr class="memdesc:a3159c0ae61e0e4af6c5fb1997d272fb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables or disables an compatibility-only XY broadphase; delegates to rebuildIndex (off by default).  <br /></td></tr>
+<tr class="separator:a3159c0ae61e0e4af6c5fb1997d272fb0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a807499dc86a7e57fccb184714b0f1cfe" id="r_a807499dc86a7e57fccb184714b0f1cfe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a807499dc86a7e57fccb184714b0f1cfe">rebuildIndex</a> (<a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bb">SpatialIndexKind</a> <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, float cellSize)</td></tr>
+<tr class="memdesc:a807499dc86a7e57fccb184714b0f1cfe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rebuilds the derived index from owned facts; no coordinate conversion is stored.  <br /></td></tr>
+<tr class="separator:a807499dc86a7e57fccb184714b0f1cfe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2630c35fe226f62b2e59443dafb9632" id="r_aa2630c35fe226f62b2e59443dafb9632"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bb">SpatialIndexKind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#aa2630c35fe226f62b2e59443dafb9632">indexKind</a> () const noexcept</td></tr>
+<tr class="memdesc:aa2630c35fe226f62b2e59443dafb9632"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current broad-phase selection, independent of query distance semantics.  <br /></td></tr>
+<tr class="separator:aa2630c35fe226f62b2e59443dafb9632"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af30fd7d5871296387f995506e96ce457" id="r_af30fd7d5871296387f995506e96ce457"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#af30fd7d5871296387f995506e96ce457">spatialIndexEnabled</a> () const noexcept</td></tr>
+<tr class="memdesc:af30fd7d5871296387f995506e96ce457"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reports whether the optional spatial broadphase is active.  <br /></td></tr>
+<tr class="separator:af30fd7d5871296387f995506e96ce457"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0218da82a1a683e2b2ebd16c90031355" id="r_a0218da82a1a683e2b2ebd16c90031355"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1sensing_1_1CandidateQueryResult.html">CandidateQueryResult</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a0218da82a1a683e2b2ebd16c90031355">query</a> (const <a class="el" href="structeve_1_1sensing_1_1QueryOrigin.html">QueryOrigin</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, const <a class="el" href="structeve_1_1sensing_1_1QuerySpec.html">QuerySpec</a> &amp;<a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>)</td></tr>
+<tr class="memdesc:a0218da82a1a683e2b2ebd16c90031355"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs a configurable candidate query.  <br /></td></tr>
+<tr class="separator:a0218da82a1a683e2b2ebd16c90031355"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60f9978dc54429ce417619ba3348de8b" id="r_a60f9978dc54429ce417619ba3348de8b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1sensing_1_1CandidateQueryResult.html">CandidateQueryResult</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a60f9978dc54429ce417619ba3348de8b">query</a> (const <a class="el" href="structeve_1_1sensing_1_1QueryOrigin.html">QueryOrigin</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, const <a class="el" href="structeve_1_1sensing_1_1QuerySpec.html">QuerySpec</a> &amp;<a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>, <a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">OptionalRef</a>&lt; const <a class="el" href="classeve_1_1sensing_1_1ILineOfSightQuery.html">ILineOfSightQuery</a> &gt; lineOfSight)</td></tr>
+<tr class="memdesc:a60f9978dc54429ce417619ba3348de8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the same query with an explicitly injected LOS backend, before result limits. @ownership Provider is borrowed only until return; results own coordinates and ids. @thread Simulation thread; provider must not mutate or re-enter this world. @cost <a class="el" href="structeve_1_1sensing_1_1Candidate.html" title="A deterministic candidate returned by a spatial query.">Candidate</a> scan plus one LOS call per accepted candidate; reuse the configured index. Scales with accepted candidates, not with a full unit-array walk.  <br /></td></tr>
+<tr class="separator:a60f9978dc54429ce417619ba3348de8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd4afad7c397c64c0f367a2c29cddfbc" id="r_acd4afad7c397c64c0f367a2c29cddfbc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1sensing_1_1CandidateCollection.html">CandidateCollection</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#acd4afad7c397c64c0f367a2c29cddfbc">collectCandidates</a> (const <a class="el" href="structeve_1_1sensing_1_1QueryOrigin.html">QueryOrigin</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, const <a class="el" href="structeve_1_1sensing_1_1QuerySpec.html">QuerySpec</a> &amp;<a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>) const</td></tr>
+<tr class="memdesc:acd4afad7c397c64c0f367a2c29cddfbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Collects matching facts without sorting, truncation or result-cache mutation.  <br /></td></tr>
+<tr class="separator:acd4afad7c397c64c0f367a2c29cddfbc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae23a45c2708ad153d547489b38491fd9" id="r_ae23a45c2708ad153d547489b38491fd9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1sensing_1_1EnvironmentRequest.html">EnvironmentRequest</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#ae23a45c2708ad153d547489b38491fd9">environmentInput</a> (const <a class="el" href="structeve_1_1sensing_1_1QueryOrigin.html">QueryOrigin</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, const <a class="el" href="structeve_1_1sensing_1_1QuerySpec.html">QuerySpec</a> &amp;<a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>) const</td></tr>
+<tr class="memdesc:ae23a45c2708ad153d547489b38491fd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Snapshots matching subjects as typed input for a compiled environment query. @cost One bounded broad-phase scan and owning projection per request; no result publication.  <br /></td></tr>
+<tr class="separator:ae23a45c2708ad153d547489b38491fd9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe64998bea5a3cc791c27847ed601e13" id="r_abe64998bea5a3cc791c27847ed601e13"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1sensing_1_1EnvironmentQueryResult.html">EnvironmentQueryResult</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#abe64998bea5a3cc791c27847ed601e13">executeEnvironmentQuery</a> (const <a class="el" href="classeve_1_1sensing_1_1EnvironmentQueryPlan.html">EnvironmentQueryPlan</a> &amp;plan, <a class="el" href="structeve_1_1sensing_1_1EnvironmentRequest.html">EnvironmentRequest</a> <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, const <a class="el" href="structeve_1_1sensing_1_1EnvironmentServices.html">EnvironmentServices</a> &amp;services)</td></tr>
+<tr class="memdesc:abe64998bea5a3cc791c27847ed601e13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs a prepared environment query and publishes its diagnostic trace for MCP. @ownership Inputs are owned values; services are borrowed only until return. @thread Simulation thread; does not mutate facts or the legacy resultAt cache. @reentrancy Provider callbacks must not re-enter this world. @cost Executes the compiled candidate/test plan once; retain plans between calls.  <br /></td></tr>
+<tr class="separator:abe64998bea5a3cc791c27847ed601e13"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb01d712a5b99d6a83733603c644f2b2" id="r_abb01d712a5b99d6a83733603c644f2b2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#abb01d712a5b99d6a83733603c644f2b2">queryPositions</a> (float <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>, float <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>, float <a class="el" href="StylizeAttackVfx_8cpp.html#a5516cb7e2fddc92ffa1e3668e4250079">targetX</a>, float targetY, float <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, int samples, int <a class="el" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>, bool requireLineOfSight)</td></tr>
+<tr class="memdesc:abb01d712a5b99d6a83733603c644f2b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Script convenience for ring positions ranked by distance from the origin.  <br /></td></tr>
+<tr class="separator:abb01d712a5b99d6a83733603c644f2b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a33e2f19982981a4df8af84bd679a8e3a" id="r_a33e2f19982981a4df8af84bd679a8e3a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a33e2f19982981a4df8af84bd679a8e3a">circle</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, std::string_view requireTagsCsv, std::string_view excludeTagsCsv, std::string_view includeFactionsCsv, std::string_view excludeFactionsCsv, std::string_view visibleTo, int <a class="el" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>)</td></tr>
+<tr class="memdesc:a33e2f19982981a4df8af84bd679a8e3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queries a circle. Filters are CSV; empty fields disable that filter.  <br /></td></tr>
+<tr class="separator:a33e2f19982981a4df8af84bd679a8e3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9895cf020fb150618e29786da6d25fd2" id="r_a9895cf020fb150618e29786da6d25fd2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a9895cf020fb150618e29786da6d25fd2">circleSorted</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, std::string_view requireTagsCsv, std::string_view excludeTagsCsv, std::string_view includeFactionsCsv, std::string_view excludeFactionsCsv, std::string_view visibleTo, int <a class="el" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>, std::string_view sortPolicy)</td></tr>
+<tr class="memdesc:a9895cf020fb150618e29786da6d25fd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Circle query with an explicit targeting sort policy.  <br /></td></tr>
+<tr class="separator:a9895cf020fb150618e29786da6d25fd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a669f0774c91bd91e834c373191f8ea48" id="r_a669f0774c91bd91e834c373191f8ea48"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a669f0774c91bd91e834c373191f8ea48">box</a> (float minX, float minY, float maxX, float maxY, std::string_view requireTagsCsv, std::string_view excludeTagsCsv, std::string_view includeFactionsCsv, std::string_view excludeFactionsCsv, std::string_view visibleTo, int <a class="el" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>)</td></tr>
+<tr class="memdesc:a669f0774c91bd91e834c373191f8ea48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queries an axis-aligned box with the same filters as <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a33e2f19982981a4df8af84bd679a8e3a" title="Queries a circle. Filters are CSV; empty fields disable that filter.">circle()</a>.  <br /></td></tr>
+<tr class="separator:a669f0774c91bd91e834c373191f8ea48"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a42b8414c1b4a2dd3a80043ab885479ce" id="r_a42b8414c1b4a2dd3a80043ab885479ce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a42b8414c1b4a2dd3a80043ab885479ce">executePreset</a> (std::string_view presetId, float <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>, float <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>, float dirX, float dirY)</td></tr>
+<tr class="memdesc:a42b8414c1b4a2dd3a80043ab885479ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs a registered <a class="el" href="structeve_1_1sensing_1_1TargetingPreset.html" title="Named ordered list of targeting tasks.">TargetingPreset</a> against this world and refreshes <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#ae29adcab9f01961a91f7de74362faabc" title="Returns a candidate from the most recent query, or null for an invalid index.">resultAt()</a>.  <br /></td></tr>
+<tr class="separator:a42b8414c1b4a2dd3a80043ab885479ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae29adcab9f01961a91f7de74362faabc" id="r_ae29adcab9f01961a91f7de74362faabc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">eve::OptionalRef</a>&lt; const <a class="el" href="structeve_1_1sensing_1_1Candidate.html">Candidate</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#ae29adcab9f01961a91f7de74362faabc">resultAt</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:ae29adcab9f01961a91f7de74362faabc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a candidate from the most recent query, or null for an invalid index.  <br /></td></tr>
+<tr class="separator:ae29adcab9f01961a91f7de74362faabc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5990f9697ec973d28e7cb1ca4efafcd0" id="r_a5990f9697ec973d28e7cb1ca4efafcd0"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a5990f9697ec973d28e7cb1ca4efafcd0">debugLastQueryJson</a> () const</td></tr>
+<tr class="memdesc:a5990f9697ec973d28e7cb1ca4efafcd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deterministic JSON dump of the last successful query for MCP/debug overlays.  <br /></td></tr>
+<tr class="separator:a5990f9697ec973d28e7cb1ca4efafcd0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e07a06bab16d234a7e6b581906b1364" id="r_a3e07a06bab16d234a7e6b581906b1364"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a3e07a06bab16d234a7e6b581906b1364">snapshotJson</a> () const</td></tr>
+<tr class="memdesc:a3e07a06bab16d234a7e6b581906b1364"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exports deterministic JSON.  <br /></td></tr>
+<tr class="separator:a3e07a06bab16d234a7e6b581906b1364"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2726e0793ba55bd553e5f39774f1bbe5" id="r_a2726e0793ba55bd553e5f39774f1bbe5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a2726e0793ba55bd553e5f39774f1bbe5">restoreJson</a> (const std::string &amp;json)</td></tr>
+<tr class="memdesc:a2726e0793ba55bd553e5f39774f1bbe5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restores a snapshot transactionally.  <br /></td></tr>
+<tr class="separator:a2726e0793ba55bd553e5f39774f1bbe5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a927cd0eda45c1993939ab5dadc8c68f9" id="r_a927cd0eda45c1993939ab5dadc8c68f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1sensing_1_1SensingCapture.html">SensingCapture</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a927cd0eda45c1993939ab5dadc8c68f9">capture</a> () const</td></tr>
+<tr class="memdesc:a927cd0eda45c1993939ab5dadc8c68f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Freeze authoritative subjects and exact index policy, excluding query/debug scratch. @ownership Output owns facts only, never this world or providers. @thread Owner thread, outside callbacks.  <br /></td></tr>
+<tr class="separator:a927cd0eda45c1993939ab5dadc8c68f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abccb7aed3a6beb371e55f8e41e6cefe5" id="r_abccb7aed3a6beb371e55f8e41e6cefe5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#abccb7aed3a6beb371e55f8e41e6cefe5">restore</a> (<a class="el" href="classeve_1_1sensing_1_1PreparedSensingRestore.html">PreparedSensingRestore</a> &amp;&amp;<a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>)</td></tr>
+<tr class="memdesc:abccb7aed3a6beb371e55f8e41e6cefe5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publish a completely prepared native world without allocation or callbacks.  <br /></td></tr>
+<tr class="separator:abccb7aed3a6beb371e55f8e41e6cefe5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac09d9f726cc604f7af5aaa5fedbea444" id="r_ac09d9f726cc604f7af5aaa5fedbea444"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a6874f04c364cd20b6ad1d45217b7c883">SubjectMap</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#ac09d9f726cc604f7af5aaa5fedbea444">subjects</a> () const noexcept</td></tr>
+<tr class="memdesc:ac09d9f726cc604f7af5aaa5fedbea444"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a borrowed view of stored subjects for adapters; valid until mutation.  <br /></td></tr>
+<tr class="separator:ac09d9f726cc604f7af5aaa5fedbea444"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa489e1f3de48308e82253986ad0a9c2b" id="r_aa489e1f3de48308e82253986ad0a9c2b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#aa489e1f3de48308e82253986ad0a9c2b">SensingWorld</a> ()</td></tr>
+<tr class="memdesc:aa489e1f3de48308e82253986ad0a9c2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct independent storage and a physical-instance lifetime record.  <br /></td></tr>
+<tr class="separator:aa489e1f3de48308e82253986ad0a9c2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a63368a97b9fc6da33dc25690365c8be8" id="r_a63368a97b9fc6da33dc25690365c8be8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a63368a97b9fc6da33dc25690365c8be8">~SensingWorld</a> ()</td></tr>
+<tr class="memdesc:a63368a97b9fc6da33dc25690365c8be8"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1sensing_1_1Sensing.html" title="Script factory for independent sensing worlds.">Sensing</a> world.  <br /></td></tr>
+<tr class="separator:a63368a97b9fc6da33dc25690365c8be8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52420d14c7259278dafd65d04230307c" id="r_a52420d14c7259278dafd65d04230307c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a52420d14c7259278dafd65d04230307c">SensingWorld</a> (const <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html">SensingWorld</a> &amp;)=delete</td></tr>
+<tr class="separator:a52420d14c7259278dafd65d04230307c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae83b05879c1c5089aef8d58c922cd1a2" id="r_ae83b05879c1c5089aef8d58c922cd1a2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html">SensingWorld</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#ae83b05879c1c5089aef8d58c922cd1a2">operator=</a> (const <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html">SensingWorld</a> &amp;)=delete</td></tr>
+<tr class="separator:ae83b05879c1c5089aef8d58c922cd1a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4eb089f915fb7ec111b18b2b9a4f3159" id="r_a4eb089f915fb7ec111b18b2b9a4f3159"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a4eb089f915fb7ec111b18b2b9a4f3159">SensingWorld</a> (<a class="el" href="classeve_1_1sensing_1_1SensingWorld.html">SensingWorld</a> &amp;&amp;)</td></tr>
+<tr class="memdesc:a4eb089f915fb7ec111b18b2b9a4f3159"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move state into a new physical instance; allocation failure preserves source.  <br /></td></tr>
+<tr class="separator:a4eb089f915fb7ec111b18b2b9a4f3159"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90d0980a1d33103945d0ed83ae40c27d" id="r_a90d0980a1d33103945d0ed83ae40c27d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html">SensingWorld</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a90d0980a1d33103945d0ed83ae40c27d">operator=</a> (<a class="el" href="classeve_1_1sensing_1_1SensingWorld.html">SensingWorld</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a90d0980a1d33103945d0ed83ae40c27d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move state while preserving both physical-instance lifetime records.  <br /></td></tr>
+<tr class="separator:a90d0980a1d33103945d0ed83ae40c27d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b07892c2485b337d1f3517891363313" id="r_a9b07892c2485b337d1f3517891363313"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1LifetimeWitness.html">LifetimeWitness</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a9b07892c2485b337d1f3517891363313">lifetimeWitness</a> () const noexcept</td></tr>
+<tr class="memdesc:a9b07892c2485b337d1f3517891363313"><td class="mdescLeft">&#160;</td><td class="mdescRight">Observe this physical instance, including across state replacement; owner-thread only.  <br /></td></tr>
+<tr class="separator:a9b07892c2485b337d1f3517891363313"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a5e460fb0ae7860d240e656f6f0143e3c" id="r_a5e460fb0ae7860d240e656f6f0143e3c"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a5e460fb0ae7860d240e656f6f0143e3c">PreparedSensingRestore</a></td></tr>
+<tr class="separator:a5e460fb0ae7860d240e656f6f0143e3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Mirrored world positions and query composition; consumers decide gameplay actions from results. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
+<a id="a6874f04c364cd20b6ad1d45217b7c883" name="a6874f04c364cd20b6ad1d45217b7c883"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6874f04c364cd20b6ad1d45217b7c883">&#9670;&#160;</a></span>SubjectMap</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a6874f04c364cd20b6ad1d45217b7c883">eve::sensing::SensingWorld::SubjectMap</a> =  std::map&lt;std::string, <a class="el" href="structeve_1_1sensing_1_1Subject.html">Subject</a>, std::less&lt;&gt; &gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ordered authoritative facts with allocation-free heterogeneous identity lookup. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aa489e1f3de48308e82253986ad0a9c2b" name="aa489e1f3de48308e82253986ad0a9c2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa489e1f3de48308e82253986ad0a9c2b">&#9670;&#160;</a></span>SensingWorld() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::sensing::SensingWorld::SensingWorld </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct independent storage and a physical-instance lifetime record. </p>
+
+</div>
+</div>
+<a id="a63368a97b9fc6da33dc25690365c8be8" name="a63368a97b9fc6da33dc25690365c8be8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63368a97b9fc6da33dc25690365c8be8">&#9670;&#160;</a></span>~SensingWorld()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::sensing::SensingWorld::~SensingWorld </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1sensing_1_1Sensing.html" title="Script factory for independent sensing worlds.">Sensing</a> world. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1LifetimeOwner.html#a04357f2ee73fc617c696c19b1e65829b">eve::LifetimeOwner::reset()</a>.</p>
+
+</div>
+</div>
+<a id="a52420d14c7259278dafd65d04230307c" name="a52420d14c7259278dafd65d04230307c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52420d14c7259278dafd65d04230307c">&#9670;&#160;</a></span>SensingWorld() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::sensing::SensingWorld::SensingWorld </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html">SensingWorld</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4eb089f915fb7ec111b18b2b9a4f3159" name="a4eb089f915fb7ec111b18b2b9a4f3159"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4eb089f915fb7ec111b18b2b9a4f3159">&#9670;&#160;</a></span>SensingWorld() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::sensing::SensingWorld::SensingWorld </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html">SensingWorld</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Move state into a new physical instance; allocation failure preserves source. </p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Lifetime record allocation failed before moving state. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a669f0774c91bd91e834c373191f8ea48" name="a669f0774c91bd91e834c373191f8ea48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a669f0774c91bd91e834c373191f8ea48">&#9670;&#160;</a></span>box()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt; eve::sensing::SensingWorld::box </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>minX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>minY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>requireTagsCsv</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>excludeTagsCsv</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>includeFactionsCsv</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>excludeFactionsCsv</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>visibleTo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>limit</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Queries an axis-aligned box with the same filters as <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a33e2f19982981a4df8af84bd679a8e3a" title="Queries a circle. Filters are CSV; empty fields disable that filter.">circle()</a>. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>, <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>, <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a0218da82a1a683e2b2ebd16c90031355">query()</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+</div>
+</div>
+<a id="a927cd0eda45c1993939ab5dadc8c68f9" name="a927cd0eda45c1993939ab5dadc8c68f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a927cd0eda45c1993939ab5dadc8c68f9">&#9670;&#160;</a></span>capture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1sensing_1_1SensingCapture.html">SensingCapture</a> &gt; eve::sensing::SensingWorld::capture </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Freeze authoritative subjects and exact index policy, excluding query/debug scratch. @ownership Output owns facts only, never this world or providers. @thread Owner thread, outside callbacks. </p>
+<dl class="section return"><dt>Returns</dt><dd>Detached facts or inconsistent index-policy failure; no callbacks, rebuild or source mutation. @cost Copies all subject metadata once per explicit checkpoint attempt. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Copy allocation failed without source mutation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bba6adf97f83acf6453d4a6a4b1070f3754">eve::sensing::None</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bbae65075d550f9b5bf9992fa1d71a131be">eve::sensing::XYZ</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1sensing_1_1SensingCapture.html#a88cfab6eed030e9309c372eb33f0c3b0">eve::sensing::SensingCapture::parse()</a>.</p>
+
+</div>
+</div>
+<a id="a33e2f19982981a4df8af84bd679a8e3a" name="a33e2f19982981a4df8af84bd679a8e3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33e2f19982981a4df8af84bd679a8e3a">&#9670;&#160;</a></span>circle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt; eve::sensing::SensingWorld::circle </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>requireTagsCsv</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>excludeTagsCsv</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>includeFactionsCsv</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>excludeFactionsCsv</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>visibleTo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>limit</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Queries a circle. Filters are CSV; empty fields disable that filter. </p>
+
+<p class="reference">References <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a0218da82a1a683e2b2ebd16c90031355">query()</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a9895cf020fb150618e29786da6d25fd2" name="a9895cf020fb150618e29786da6d25fd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9895cf020fb150618e29786da6d25fd2">&#9670;&#160;</a></span>circleSorted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt; eve::sensing::SensingWorld::circleSorted </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>requireTagsCsv</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>excludeTagsCsv</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>includeFactionsCsv</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>excludeFactionsCsv</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>visibleTo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>sortPolicy</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Circle query with an explicit targeting sort policy. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sortPolicy</td><td>One of: closest, furthest, first, last, strongest, weakest, distance, none. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a0218da82a1a683e2b2ebd16c90031355">query()</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="acd4afad7c397c64c0f367a2c29cddfbc" name="acd4afad7c397c64c0f367a2c29cddfbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd4afad7c397c64c0f367a2c29cddfbc">&#9670;&#160;</a></span>collectCandidates()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1sensing_1_1CandidateCollection.html">CandidateCollection</a> &gt; eve::sensing::SensingWorld::collectCandidates </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1sensing_1_1QueryOrigin.html">QueryOrigin</a> &amp;&#160;</td>
+          <td class="paramname"><em>origin</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1sensing_1_1QuerySpec.html">QuerySpec</a> &amp;&#160;</td>
+          <td class="paramname"><em>spec</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Collects matching facts without sorting, truncation or result-cache mutation. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning candidates and broad-phase counters; invalid input is rejected. @cost Scans the broad-phase set once per request; use a bounded shape and reuse its output. @thread World simulation thread; no callbacks and no retained input references. </dd></dl>
+
+<p class="reference">References <a class="el" href="ModuleAssembly_8cpp.html#a0276099c77ab0e934113d9ca66428e80">accepts</a>, <a class="el" href="Sensing_8cpp.html#a8c9732ddb5e4e996650278d7f8b95bf1">candidates</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="structeve_1_1sensing_1_1RankedCandidate.html#a1913111f93f8aee9497a270223232b35">eve::sensing::RankedCandidate::distance</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OnnxQuant_8cpp.html#a17baa4f903ac9966a0197d7067d9b425">finite</a>, <a class="el" href="structeve_1_1sensing_1_1RankedCandidate.html#a479b23e997643d33b59ce8846603dc19">eve::sensing::RankedCandidate::id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, <a class="el" href="UrbanCrossField_8cpp.html#afc4e3a3e65efe3b49e37f2168bc9295d">ox</a>, <a class="el" href="UrbanCrossField_8cpp.html#a19a570f18d48a461a6e612b886dd2925">oy</a>, <a class="el" href="structeve_1_1sensing_1_1RankedCandidate.html#a5b96ca4f2b0f237bd3325bfa36d04cac">eve::sensing::RankedCandidate::pathProgress</a>, <a class="el" href="Plugin_8cpp.html#a0beb5a616dccf234ff41a06032de062f">project</a>, <a class="el" href="structeve_1_1sensing_1_1RankedCandidate.html#a78b4cde309274dace9ba207d663d7125">eve::sensing::RankedCandidate::score</a>, <a class="el" href="structeve_1_1sensing_1_1RankedCandidate.html#aa5a1811e1b86ab58026c94aa0dc6ebd5">eve::sensing::RankedCandidate::scoreReason</a>, <a class="el" href="structeve_1_1sensing_1_1RankedCandidate.html#a1f866c283b54fe81f0add51e2ee7facf">eve::sensing::RankedCandidate::space</a>, <a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>, <a class="el" href="structeve_1_1sensing_1_1RankedCandidate.html#a3f2b683b416907cc7a529900a4b385eb">eve::sensing::RankedCandidate::strength</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#ae5a7fb9ce69778fd8de7ed7ca3d501ee">sx</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#a45a3b372c24413308bf197591146bde9">sy</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039baa4d76529bd9ee0e72a21141dd19475aac">eve::sensing::World2D</a>, <a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039baa166716ea7db45e888f81b52ce91a716f">eve::sensing::World3D</a>, <a class="el" href="structeve_1_1sensing_1_1RankedCandidate.html#a92a6e353ddbaef9d2be0a488d75b8fe9">eve::sensing::RankedCandidate::x</a>, <a class="el" href="namespaceeve_1_1sensing.html#a958276b54e51baf0e333062c0b27a700a74c53bcd3dcb2bb79993b2fec37d362a">eve::sensing::XY</a>, <a class="el" href="namespaceeve_1_1sensing.html#a958276b54e51baf0e333062c0b27a700ae65075d550f9b5bf9992fa1d71a131be">eve::sensing::XYZ</a>, <a class="el" href="structeve_1_1sensing_1_1RankedCandidate.html#aa4c7afde076edf5c28a91d4a41f15b89">eve::sensing::RankedCandidate::y</a>, and <a class="el" href="structeve_1_1sensing_1_1RankedCandidate.html#a2bc3b244b1acb9a31878bae3596dc2a8">eve::sensing::RankedCandidate::z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#ae23a45c2708ad153d547489b38491fd9">environmentInput()</a>, and <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a60f9978dc54429ce417619ba3348de8b">query()</a>.</p>
+
+</div>
+</div>
+<a id="a5990f9697ec973d28e7cb1ca4efafcd0" name="a5990f9697ec973d28e7cb1ca4efafcd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5990f9697ec973d28e7cb1ca4efafcd0">&#9670;&#160;</a></span>debugLastQueryJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::sensing::SensingWorld::debugLastQueryJson </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Deterministic JSON dump of the last successful query for MCP/debug overlays. </p>
+<dl class="section return"><dt>Returns</dt><dd>Schema <code>eve.sensing.lastQuery</code> with origin, shape, spatial stats, and ranked scores. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Empty ranked list when no query has succeeded yet. Does not assign primary. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1sensing.html#ab3b1e6987ad6dbf4ca2764ca2d871884">eve::sensing::coordinateSpaceName()</a>, <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="LanguageText_8cpp.html#af4781321a68f5667470a02459c224476">quote</a>, and <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#af30fd7d5871296387f995506e96ce457">spatialIndexEnabled()</a>.</p>
+
+</div>
+</div>
+<a id="ae23a45c2708ad153d547489b38491fd9" name="ae23a45c2708ad153d547489b38491fd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae23a45c2708ad153d547489b38491fd9">&#9670;&#160;</a></span>environmentInput()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1sensing_1_1EnvironmentRequest.html">EnvironmentRequest</a> &gt; eve::sensing::SensingWorld::environmentInput </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1sensing_1_1QueryOrigin.html">QueryOrigin</a> &amp;&#160;</td>
+          <td class="paramname"><em>origin</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1sensing_1_1QuerySpec.html">QuerySpec</a> &amp;&#160;</td>
+          <td class="paramname"><em>spec</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Snapshots matching subjects as typed input for a compiled environment query. @cost One bounded broad-phase scan and owning projection per request; no result publication. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="Sensing_8cpp.html#a8c9732ddb5e4e996650278d7f8b95bf1">candidates</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#acd4afad7c397c64c0f367a2c29cddfbc">collectCandidates()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="classeve_1_1sensing_1_1WorldPoint.html#ac678e5939cdc6b0f4ca088f059077cdf">eve::sensing::WorldPoint::world2D()</a>, <a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039baa166716ea7db45e888f81b52ce91a716f">eve::sensing::World3D</a>, and <a class="el" href="classeve_1_1sensing_1_1WorldPoint.html#a8d5a725f48d061e145fa4a9d4bf13cc8">eve::sensing::WorldPoint::world3D()</a>.</p>
+
+</div>
+</div>
+<a id="abe64998bea5a3cc791c27847ed601e13" name="abe64998bea5a3cc791c27847ed601e13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe64998bea5a3cc791c27847ed601e13">&#9670;&#160;</a></span>executeEnvironmentQuery()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1sensing_1_1EnvironmentQueryResult.html">EnvironmentQueryResult</a> &gt; eve::sensing::SensingWorld::executeEnvironmentQuery </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1sensing_1_1EnvironmentQueryPlan.html">EnvironmentQueryPlan</a> &amp;&#160;</td>
+          <td class="paramname"><em>plan</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1sensing_1_1EnvironmentRequest.html">EnvironmentRequest</a>&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1sensing_1_1EnvironmentServices.html">EnvironmentServices</a> &amp;&#160;</td>
+          <td class="paramname"><em>services</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Runs a prepared environment query and publishes its diagnostic trace for MCP. @ownership Inputs are owned values; services are borrowed only until return. @thread Simulation thread; does not mutate facts or the legacy resultAt cache. @reentrancy Provider callbacks must not re-enter this world. @cost Executes the compiled candidate/test plan once; retain plans between calls. </p>
+
+<p class="reference">References <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="UdpLink_8cpp.html#a1d67bd6634a9002df97231d8c8dbc66c">ok</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTrace.html#a3b61df706bd7cd694bcb74d581edd10f">eve::sensing::EnvironmentTrace::state</a>, and <a class="el" href="Agent_8cpp.html#ae975eceec8a4bdcc279a02759aada6b7">trace</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#abb01d712a5b99d6a83733603c644f2b2">queryPositions()</a>.</p>
+
+</div>
+</div>
+<a id="a42b8414c1b4a2dd3a80043ab885479ce" name="a42b8414c1b4a2dd3a80043ab885479ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42b8414c1b4a2dd3a80043ab885479ce">&#9670;&#160;</a></span>executePreset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt; eve::sensing::SensingWorld::executePreset </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>presetId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>originX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>originY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dirX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dirY</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Runs a registered <a class="el" href="structeve_1_1sensing_1_1TargetingPreset.html" title="Named ordered list of targeting tasks.">TargetingPreset</a> against this world and refreshes <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#ae29adcab9f01961a91f7de74362faabc" title="Returns a candidate from the most recent query, or null for an invalid index.">resultAt()</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">presetId</td><td>Stable preset id (e.g. "sensing.builtin.coneSelect"). </td></tr>
+    <tr><td class="paramname">originX</td><td>Origin X used as <a class="el" href="structeve_1_1sensing_1_1QueryOrigin.html" title="World origin used for range tests, distance sorting and LOS.">QueryOrigin</a> and cone apex. </td></tr>
+    <tr><td class="paramname">originY</td><td>Origin Y used as <a class="el" href="structeve_1_1sensing_1_1QueryOrigin.html" title="World origin used for range tests, distance sorting and LOS.">QueryOrigin</a> and cone apex. </td></tr>
+    <tr><td class="paramname">dirX</td><td>Forward X for cone filter tasks (normalized on use). </td></tr>
+    <tr><td class="paramname">dirY</td><td>Forward Y for cone filter tasks (normalized on use). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Number of ranked candidates, or a structured failure. @thread Call on the sensing world's owning simulation thread. </dd></dl>
+
+<p class="reference">References <a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="classeve_1_1sensing_1_1TargetingPipeline.html#acc8c07a4a664db85ccc6be59589efc0a">eve::sensing::TargetingPipeline::executePreset()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>, <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>, <a class="el" href="classeve_1_1sensing_1_1TargetingPipeline.html#a11b904b6c6543c389abe7b55711f87a8">eve::sensing::TargetingPipeline::sharedBuiltins()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="structeve_1_1sensing_1_1TargetingSourceContext.html#abf9a0ebc27027420b9b824263e174718">eve::sensing::TargetingSourceContext::world</a>, and <a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039baa4d76529bd9ee0e72a21141dd19475aac">eve::sensing::World2D</a>.</p>
+
+</div>
+</div>
+<a id="aa2630c35fe226f62b2e59443dafb9632" name="aa2630c35fe226f62b2e59443dafb9632"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2630c35fe226f62b2e59443dafb9632">&#9670;&#160;</a></span>indexKind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bb">SpatialIndexKind</a> eve::sensing::SensingWorld::indexKind </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Current broad-phase selection, independent of query distance semantics. </p>
+
+</div>
+</div>
+<a id="a9b07892c2485b337d1f3517891363313" name="a9b07892c2485b337d1f3517891363313"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b07892c2485b337d1f3517891363313">&#9670;&#160;</a></span>lifetimeWitness()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1LifetimeWitness.html">LifetimeWitness</a> eve::sensing::SensingWorld::lifetimeWitness </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Observe this physical instance, including across state replacement; owner-thread only. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1LifetimeOwner.html#abaabedcceda1b623128c7fa7984844f0">eve::LifetimeOwner::witness()</a>.</p>
+
+</div>
+</div>
+<a id="ae83b05879c1c5089aef8d58c922cd1a2" name="ae83b05879c1c5089aef8d58c922cd1a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae83b05879c1c5089aef8d58c922cd1a2">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html">SensingWorld</a> &amp; eve::sensing::SensingWorld::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html">SensingWorld</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a90d0980a1d33103945d0ed83ae40c27d" name="a90d0980a1d33103945d0ed83ae40c27d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90d0980a1d33103945d0ed83ae40c27d">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html">SensingWorld</a> &amp; eve::sensing::SensingWorld::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1sensing_1_1SensingWorld.html">SensingWorld</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move state while preserving both physical-instance lifetime records. </p>
+
+</div>
+</div>
+<a id="a0218da82a1a683e2b2ebd16c90031355" name="a0218da82a1a683e2b2ebd16c90031355"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0218da82a1a683e2b2ebd16c90031355">&#9670;&#160;</a></span>query() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1sensing_1_1CandidateQueryResult.html">CandidateQueryResult</a> &gt; eve::sensing::SensingWorld::query </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1sensing_1_1QueryOrigin.html">QueryOrigin</a> &amp;&#160;</td>
+          <td class="paramname"><em>origin</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1sensing_1_1QuerySpec.html">QuerySpec</a> &amp;&#160;</td>
+          <td class="paramname"><em>spec</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Runs a configurable candidate query. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning ranked candidates, or a structured failure. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Also refreshes the <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#ae29adcab9f01961a91f7de74362faabc" title="Returns a candidate from the most recent query, or null for an invalid index.">resultAt()</a> cache to match ranked() order. @thread Call on the sensing world's owning simulation thread. @cost Scales with broad-phase hits and maxCount (and optional LOS), not with full world size when a spatial index is configured. Prefer this over scanning every unit. </dd></dl>
+
+<p class="reference">References <a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a0218da82a1a683e2b2ebd16c90031355">query()</a>, and <a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a669f0774c91bd91e834c373191f8ea48">box()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a33e2f19982981a4df8af84bd679a8e3a">circle()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a9895cf020fb150618e29786da6d25fd2">circleSorted()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a0218da82a1a683e2b2ebd16c90031355">query()</a>, and <a class="el" href="classeve_1_1sensing_1_1SensingWorldCandidateProvider.html#ab21cf4c3a3a1648672c31a4de5e35285">eve::sensing::SensingWorldCandidateProvider::query()</a>.</p>
+
+</div>
+</div>
+<a id="a60f9978dc54429ce417619ba3348de8b" name="a60f9978dc54429ce417619ba3348de8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60f9978dc54429ce417619ba3348de8b">&#9670;&#160;</a></span>query() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1sensing_1_1CandidateQueryResult.html">CandidateQueryResult</a> &gt; eve::sensing::SensingWorld::query </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1sensing_1_1QueryOrigin.html">QueryOrigin</a> &amp;&#160;</td>
+          <td class="paramname"><em>origin</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1sensing_1_1QuerySpec.html">QuerySpec</a> &amp;&#160;</td>
+          <td class="paramname"><em>spec</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">OptionalRef</a>&lt; const <a class="el" href="classeve_1_1sensing_1_1ILineOfSightQuery.html">ILineOfSightQuery</a> &gt;&#160;</td>
+          <td class="paramname"><em>lineOfSight</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Runs the same query with an explicitly injected LOS backend, before result limits. @ownership Provider is borrowed only until return; results own coordinates and ids. @thread Simulation thread; provider must not mutate or re-enter this world. @cost <a class="el" href="structeve_1_1sensing_1_1Candidate.html" title="A deterministic candidate returned by a spatial query.">Candidate</a> scan plus one LOS call per accepted candidate; reuse the configured index. Scales with accepted candidates, not with a full unit-array walk. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#acd4afad7c397c64c0f367a2c29cddfbc">collectCandidates()</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffda3fef7b8f813c7c312e180218167b72a1">eve::sensing::DistanceAscending</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffdaf3b97c8ed686f77b5fa45230a06de15b">eve::sensing::DistanceDescending</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="Profile_8h.html#afb1a021433a7506983dc37028cab99cf">EV_PROFILE_MODULE</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffda6adf97f83acf6453d4a6a4b1070f3754">eve::sensing::None</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffda6098db2d97cd238c530b187d7199a932">eve::sensing::PathProgressAscending</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffdaf465262b20877dbc10d50f5cb4e6dd84">eve::sensing::PathProgressDescending</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffdaa29c8550edf4f76dbd0afdabd83d950d">eve::sensing::StrengthAscending</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0b0302ee5fbcd38e7636e4fb40149ffda18698021e1c6d6ca2124e84c1f0bdc3e">eve::sensing::StrengthDescending</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>, <a class="el" href="namespaceeve_1_1sensing.html#ad09b53bf83c94321adb063c2181741bbaaa6edde1eb9ed76e3f6c94cdbb3945b9">eve::sensing::TruncateToMax</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="TileConfig_8cpp.html#aa54a57ae048476d840caf6d4d2c47aa3">visible</a>, <a class="el" href="classeve_1_1sensing_1_1WorldPoint.html#ac678e5939cdc6b0f4ca088f059077cdf">eve::sensing::WorldPoint::world2D()</a>, <a class="el" href="namespaceeve_1_1sensing.html#a8d25e6dbefdd45f90131cc4a7ae039baa166716ea7db45e888f81b52ce91a716f">eve::sensing::World3D</a>, and <a class="el" href="classeve_1_1sensing_1_1WorldPoint.html#a8d5a725f48d061e145fa4a9d4bf13cc8">eve::sensing::WorldPoint::world3D()</a>.</p>
+
+</div>
+</div>
+<a id="abb01d712a5b99d6a83733603c644f2b2" name="abb01d712a5b99d6a83733603c644f2b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb01d712a5b99d6a83733603c644f2b2">&#9670;&#160;</a></span>queryPositions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::sensing::SensingWorld::queryPositions </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>originX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>originY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>targetX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>targetY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>samples</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>requireLineOfSight</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Script convenience for ring positions ranked by distance from the origin. </p>
+<dl class="section return"><dt>Returns</dt><dd>Versioned owning result data, or structured input/provider failure. @cost Compiles and runs a ring query per call; C++ repeated callers should retain a plan. @thread Simulation thread; optional LOS is resolved at this composition boundary. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1sensing.html#a42953e52acc2d4fd7b658e3e96f04233ab1c94ca2fbc3e78fc30069c8d0f01680">eve::sensing::All</a>, <a class="el" href="namespaceeve_1_1sensing.html#a42953e52acc2d4fd7b658e3e96f04233a68ef004de6166492c1d668eb8efe09bd">eve::sensing::Best</a>, <a class="el" href="classeve_1_1sensing_1_1EnvironmentQueryPlan.html#a59e5068d940508e338d3c2e16a9e7349">eve::sensing::EnvironmentQueryPlan::compile()</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentGenerator.html#a70f4cb397a3e12717b6207c85bc75eb0">eve::sensing::EnvironmentGenerator::context</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#a1f5cfedb9c74f31109d3cf9c553bfa95">eve::sensing::EnvironmentTest::context</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentRequest.html#ad0b7da2dd7ba67faa89d42aa0aeb126a">eve::sensing::EnvironmentRequest::contexts</a>, <a class="el" href="namespaceeve_1_1sensing.html#ab5d3a832a5d37a933e28679812dbb00aa4042fcadbe61a3300451157e2c9fe651">eve::sensing::Detailed</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#abe64998bea5a3cc791c27847ed601e13">executeEnvironmentQuery()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1sensing.html#a9eca7b1d9a37eeaa01c612fb6b6b2ddaad7778d0c64b6ba21494c97f77a66885a">eve::sensing::Filter</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentOption.html#a4aee749735c8cd18fc4050599d96e2f2">eve::sensing::EnvironmentOption::generator</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#a89e30ee99d81428c1e871767b198749c">eve::sensing::EnvironmentTest::id</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentOption.html#abb40880bfb7252156783cc3129653b6c">eve::sensing::EnvironmentOption::id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentGenerator.html#ae6e318efa0dc1fdeb77d71b854555d41">eve::sensing::EnvironmentGenerator::kind</a>, <a class="el" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentServices.html#a4c3d0995b0684d935a6bbebc6b889bee">eve::sensing::EnvironmentServices::lineOfSight</a>, <a class="el" href="namespaceeve_1_1sensing.html#a3f85c2b147f3ef7e5b6598ec7673978da34acc05b5850b2afb01e099004ff7f33">eve::sensing::LineOfSight</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#acd421e237a1eda80f75d7ec889c35a24">eve::sensing::EnvironmentTest::maximum</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#aa3f2bfd92be52be0af889f7577f1e85f">eve::sensing::EnvironmentTest::metric</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#a03a9e81e88f6a4448b2c96bd073d026e">eve::sensing::EnvironmentTest::minimum</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>, <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentTest.html#aa77566db53a35532959e3510fed96969">eve::sensing::EnvironmentTest::purpose</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentGenerator.html#a25d8a5e6c75d8ea2460a0ef1e73513a7">eve::sensing::EnvironmentGenerator::radius</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="namespaceeve_1_1sensing.html#afd474b27dff70c84b04987bce8c80e87ad4db177c94738b72bf9ce61e988ab1f1">eve::sensing::Ring</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentGenerator.html#a1df03863604bc59a9bd1aac239975c87">eve::sensing::EnvironmentGenerator::samples</a>, <a class="el" href="namespaceeve_1_1sensing.html#a9eca7b1d9a37eeaa01c612fb6b6b2ddaa5dd135d1bcfa7f63c3b7f25425c2a4a1">eve::sensing::Score</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="StylizeAttackVfx_8cpp.html#a5516cb7e2fddc92ffa1e3668e4250079">targetX</a>, <a class="el" href="structeve_1_1sensing_1_1EnvironmentOption.html#a99eebab5a0d3283dfcd043e9b15f3904">eve::sensing::EnvironmentOption::tests</a>, and <a class="el" href="classeve_1_1sensing_1_1WorldPoint.html#ac678e5939cdc6b0f4ca088f059077cdf">eve::sensing::WorldPoint::world2D()</a>.</p>
+
+</div>
+</div>
+<a id="a807499dc86a7e57fccb184714b0f1cfe" name="a807499dc86a7e57fccb184714b0f1cfe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a807499dc86a7e57fccb184714b0f1cfe">&#9670;&#160;</a></span>rebuildIndex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::sensing::SensingWorld::rebuildIndex </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bb">SpatialIndexKind</a>&#160;</td>
+          <td class="paramname"><em>kind</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>cellSize</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rebuilds the derived index from owned facts; no coordinate conversion is stored. </p>
+<dl class="section return"><dt>Returns</dt><dd>InvalidArgument for an invalid kind, size or unrepresentable indexed coordinate. @cost Linear in subject count per explicit rebuild; configure outside query loops. @thread Simulation thread; no callbacks. Validation failure preserves the existing index. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OnnxQuant_8cpp.html#a17baa4f903ac9966a0197d7067d9b425">finite</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bba6adf97f83acf6453d4a6a4b1070f3754">eve::sensing::None</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bbae65075d550f9b5bf9992fa1d71a131be">eve::sensing::XYZ</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1sensing_1_1SensingCapture.html#a88cfab6eed030e9309c372eb33f0c3b0">eve::sensing::SensingCapture::parse()</a>, and <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a3159c0ae61e0e4af6c5fb1997d272fb0">setSpatialIndexEnabled()</a>.</p>
+
+</div>
+</div>
+<a id="ab473250940e149b9b018393dfe78077e" name="ab473250940e149b9b018393dfe78077e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab473250940e149b9b018393dfe78077e">&#9670;&#160;</a></span>remove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::sensing::SensingWorld::remove </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Removes mirrored facts, or returns NotFound without changing facts/results when absent. @ownership Borrows id for this call. Successful removal allocates no memory, including indexed worlds. @thread Simulation owner thread. @reentrancy No callbacks. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="abccb7aed3a6beb371e55f8e41e6cefe5" name="abccb7aed3a6beb371e55f8e41e6cefe5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abccb7aed3a6beb371e55f8e41e6cefe5">&#9670;&#160;</a></span>restore()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::sensing::SensingWorld::restore </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1sensing_1_1PreparedSensingRestore.html">PreparedSensingRestore</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>prepared</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Publish a completely prepared native world without allocation or callbacks. </p>
+<dl class="section return"><dt>Returns</dt><dd>Applied, or unchanged target/token if the token is empty or consumed. @thread Owner thread, outside world operations/provider callbacks; invalidates borrowed query results. @cost Retires old subject/index storage once per publication; new storage was built during preparation. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a2726e0793ba55bd553e5f39774f1bbe5" name="a2726e0793ba55bd553e5f39774f1bbe5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2726e0793ba55bd553e5f39774f1bbe5">&#9670;&#160;</a></span>restoreJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::sensing::SensingWorld::restoreJson </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>json</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restores a snapshot transactionally. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="classeve_1_1json_1_1Document.html#acdc53c6204e9e091bdff29afd52e8da2">eve::json::Document::parse()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1sensing_1_1SensingCapture.html#a88cfab6eed030e9309c372eb33f0c3b0">eve::sensing::SensingCapture::parse()</a>.</p>
+
+</div>
+</div>
+<a id="ae29adcab9f01961a91f7de74362faabc" name="ae29adcab9f01961a91f7de74362faabc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae29adcab9f01961a91f7de74362faabc">&#9670;&#160;</a></span>resultAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">eve::OptionalRef</a>&lt; const <a class="el" href="structeve_1_1sensing_1_1Candidate.html">Candidate</a> &gt; eve::sensing::SensingWorld::resultAt </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns a candidate from the most recent query, or null for an invalid index. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed nullable candidate owned by the query result cache. @ownership <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html" title="Mirrored world positions and query composition; consumers decide gameplay actions from results.">SensingWorld</a> owns the candidate cache; callers must not delete or mutate it. @lifetime Valid until the next query/circle/box, restore, or world destruction; copy it for later use. @thread Call on the sensing world's owning simulation thread. @reentrancy Do not retain across a callback or another query. </dd></dl>
+
+<p class="reference">References <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>.</p>
+
+</div>
+</div>
+<a id="a615fd24fde1b38ee10fe5cc8081e8e55" name="a615fd24fde1b38ee10fe5cc8081e8e55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a615fd24fde1b38ee10fe5cc8081e8e55">&#9670;&#160;</a></span>setMetrics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::sensing::SensingWorld::setMetrics </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>pathProgress</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>strength</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Updates route/threat metrics used by TD-style SortKey policies. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Existing subject id. </td></tr>
+    <tr><td class="paramname">pathProgress</td><td>Finite route progress (higher = closer to exit / First). </td></tr>
+    <tr><td class="paramname">strength</td><td>Finite strength / HP proxy (higher = Strongest). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Applied on success, NotFound when absent, InvalidArgument for non-finite values. @thread <a class="el" href="classeve_1_1sensing_1_1Sensing.html" title="Script factory for independent sensing worlds.">Sensing</a> world owner thread; no callbacks. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OnnxQuant_8cpp.html#a17baa4f903ac9966a0197d7067d9b425">finite</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a3159c0ae61e0e4af6c5fb1997d272fb0" name="a3159c0ae61e0e4af6c5fb1997d272fb0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3159c0ae61e0e4af6c5fb1997d272fb0">&#9670;&#160;</a></span>setSpatialIndexEnabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::sensing::SensingWorld::setSpatialIndexEnabled </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>enabled</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>cellSize</em> = <code>64.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enables or disables an compatibility-only XY broadphase; delegates to rebuildIndex (off by default). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enabled</td><td>When true, rebuilds the index from current subjects. </td></tr>
+    <tr><td class="paramname">cellSize</td><td>Uniform grid cell size; must be finite and &gt; 0 when enabling. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Applied on success, or InvalidArgument when cellSize is invalid. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Filtering/sorting remain QuerySpec-owned; the hash only culls candidates. @thread Call on the sensing world's owning simulation thread. </dd></dl>
+
+<p class="reference">References <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>, <a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bba6adf97f83acf6453d4a6a4b1070f3754">eve::sensing::None</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a807499dc86a7e57fccb184714b0f1cfe">rebuildIndex()</a>, and <a class="el" href="namespaceeve_1_1sensing.html#aff456afa1aa87300d000b5f3110308bba74c53bcd3dcb2bb79993b2fec37d362a">eve::sensing::XY</a>.</p>
+
+</div>
+</div>
+<a id="a3cb6ddfd0ec17dc78a58047ac4453e36" name="a3cb6ddfd0ec17dc78a58047ac4453e36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3cb6ddfd0ec17dc78a58047ac4453e36">&#9670;&#160;</a></span>setZones()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::sensing::SensingWorld::setZones </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>zonesCsv</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replaces logical zone membership for an existing subject. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td><a class="el" href="structeve_1_1sensing_1_1Subject.html" title="Mirrored gameplay facts used by candidate queries.">Subject</a> id that must already be registered. </td></tr>
+    <tr><td class="paramname">zonesCsv</td><td>Comma-separated <a class="el" href="classeve_1_1LogicalId.html" title="Human-readable, scoped identifier in the form namespace:name.">LogicalId</a> texts (e.g. "arena:central"); empty clears membership. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Applied on success, NotFound when absent, or InvalidArgument for empty/invalid zone ids. @thread Call on the sensing world's owning simulation thread. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="classeve_1_1LogicalId.html#a3d7ec7fe9744fb14a31f90d7759de528">eve::LogicalId::parse()</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a3e07a06bab16d234a7e6b581906b1364" name="a3e07a06bab16d234a7e6b581906b1364"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e07a06bab16d234a7e6b581906b1364">&#9670;&#160;</a></span>snapshotJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::sensing::SensingWorld::snapshotJson </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Exports deterministic JSON. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1sensing_1_1detail.html#a4d0395ecf5c88f4e69c06e0e1da98211">eve::sensing::detail::sensingWorldPayload()</a>, and <a class="el" href="classeve_1_1Value.html#a149d94e0856075c5fae2a61c2c0cd38d">eve::Value::toJson()</a>.</p>
+
+</div>
+</div>
+<a id="af30fd7d5871296387f995506e96ce457" name="af30fd7d5871296387f995506e96ce457"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af30fd7d5871296387f995506e96ce457">&#9670;&#160;</a></span>spatialIndexEnabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::sensing::SensingWorld::spatialIndexEnabled </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reports whether the optional spatial broadphase is active. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a5990f9697ec973d28e7cb1ca4efafcd0">debugLastQueryJson()</a>, and <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a7f5fcb19abc4bc3deb8ac67cba2d0ae3">upsertPosition()</a>.</p>
+
+</div>
+</div>
+<a id="ac09d9f726cc604f7af5aaa5fedbea444" name="ac09d9f726cc604f7af5aaa5fedbea444"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac09d9f726cc604f7af5aaa5fedbea444">&#9670;&#160;</a></span>subjects()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a6874f04c364cd20b6ad1d45217b7c883">SubjectMap</a> &amp; eve::sensing::SensingWorld::subjects </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a borrowed view of stored subjects for adapters; valid until mutation. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1sensing_1_1SensingWorldCandidateProvider.html#ab21cf4c3a3a1648672c31a4de5e35285">eve::sensing::SensingWorldCandidateProvider::query()</a>.</p>
+
+</div>
+</div>
+<a id="a64c83d7ebbcc70a5041ada8500b8598d" name="a64c83d7ebbcc70a5041ada8500b8598d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64c83d7ebbcc70a5041ada8500b8598d">&#9670;&#160;</a></span>upsert()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::sensing::SensingWorld::upsert </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>faction</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>tagsCsv</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>visibleToCsv</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compatibility-only XY insertion; delegates to upsertPosition with Z zero. </p>
+
+<p class="reference">References <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a7f5fcb19abc4bc3deb8ac67cba2d0ae3">upsertPosition()</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1CombatFireSystem.html#a1ae375796f18a5343a9361aa8c055b10">eve::rts::CombatFireSystem::step()</a>.</p>
+
+</div>
+</div>
+<a id="a7f5fcb19abc4bc3deb8ac67cba2d0ae3" name="a7f5fcb19abc4bc3deb8ac67cba2d0ae3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f5fcb19abc4bc3deb8ac67cba2d0ae3">&#9670;&#160;</a></span>upsertPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::sensing::SensingWorld::upsertPosition </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>faction</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>tagsCsv</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>visibleToCsv</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inserts actual XYZ coordinates and metadata; owns copies, no retained arguments. </p>
+<dl class="section return"><dt>Returns</dt><dd>InvalidArgument for nonfinite positions or an empty id; failure leaves facts unchanged. @thread Simulation thread; invokes no callbacks. Cost is one fact and its index entry. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OnnxQuant_8cpp.html#a17baa4f903ac9966a0197d7067d9b425">finite</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="structeve_1_1sensing_1_1Subject.html#a2c8c8b3a980516973f427436b51f726f">eve::sensing::Subject::pathProgress</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#af30fd7d5871296387f995506e96ce457">spatialIndexEnabled()</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a64c83d7ebbcc70a5041ada8500b8598d">upsert()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a5e460fb0ae7860d240e656f6f0143e3c" name="a5e460fb0ae7860d240e656f6f0143e3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e460fb0ae7860d240e656f6f0143e3c">&#9670;&#160;</a></span>PreparedSensingRestore</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1sensing_1_1PreparedSensingRestore.html">PreparedSensingRestore</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/sensing/<a class="el" href="Sensing_8h.html">Sensing.h</a></li>
+<li>src/modules/sensing/<a class="el" href="Sensing_8cpp.html">Sensing.cpp</a></li>
+<li>src/modules/sensing/<a class="el" href="SensingCapture_8cpp.html">SensingCapture.cpp</a></li>
+<li>src/modules/sensing/<a class="el" href="SensingEnvironment_8cpp.html">SensingEnvironment.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

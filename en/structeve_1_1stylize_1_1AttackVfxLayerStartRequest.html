@@ -1,0 +1,293 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::AttackVfxLayerStartRequest Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1AttackVfxLayerStartRequest.html">AttackVfxLayerStartRequest</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1stylize_1_1AttackVfxLayerStartRequest-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::AttackVfxLayerStartRequest Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Borrowed start context for one layer inside an entering phase.  
+ <a href="structeve_1_1stylize_1_1AttackVfxLayerStartRequest.html#details">More...</a></p>
+
+<p><code>#include &lt;AttackVfxLayerExecutor.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ac49d6552aedd3bede2669682cedf6e43" id="r_ac49d6552aedd3bede2669682cedf6e43"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1AttackVfxHandle.html">AttackVfxHandle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1AttackVfxLayerStartRequest.html#ac49d6552aedd3bede2669682cedf6e43">instance</a> {}</td></tr>
+<tr class="separator:ac49d6552aedd3bede2669682cedf6e43"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8669fd63b0361ece708957259880444e" id="r_a8669fd63b0361ece708957259880444e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1stylize.html#a22cb679f271c73efdd577a279eff5189">AttackVfxPhaseKind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1AttackVfxLayerStartRequest.html#a8669fd63b0361ece708957259880444e">phase</a> = <a class="el" href="namespaceeve_1_1stylize.html#a22cb679f271c73efdd577a279eff5189ab8e7b465df7c5979dc731d06e84ce2cf">AttackVfxPhaseKind::Release</a></td></tr>
+<tr class="separator:a8669fd63b0361ece708957259880444e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad14e3d830be911ea997b5bf3a65c65ac" id="r_ad14e3d830be911ea997b5bf3a65c65ac"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1AttackVfxLayerStartRequest.html#ad14e3d830be911ea997b5bf3a65c65ac">phaseIndex</a> = 0</td></tr>
+<tr class="separator:ad14e3d830be911ea997b5bf3a65c65ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a645ae8ecc18dc518ef11674fc1b7c9ef" id="r_a645ae8ecc18dc518ef11674fc1b7c9ef"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1AttackVfxLayerStartRequest.html#a645ae8ecc18dc518ef11674fc1b7c9ef">layerIndex</a> = 0</td></tr>
+<tr class="separator:a645ae8ecc18dc518ef11674fc1b7c9ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a473bda54394fe7fb41ec0cc4370ae895" id="r_a473bda54394fe7fb41ec0cc4370ae895"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1stylize_1_1AttackVfxLayer.html">AttackVfxLayer</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1AttackVfxLayerStartRequest.html#a473bda54394fe7fb41ec0cc4370ae895">layer</a> = nullptr</td></tr>
+<tr class="separator:a473bda54394fe7fb41ec0cc4370ae895"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb85bd3655ad82370d4a6c8a53df23e5" id="r_acb85bd3655ad82370d4a6c8a53df23e5"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1stylize_1_1AttackVfxSkin.html">AttackVfxSkin</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1AttackVfxLayerStartRequest.html#acb85bd3655ad82370d4a6c8a53df23e5">skin</a> = nullptr</td></tr>
+<tr class="separator:acb85bd3655ad82370d4a6c8a53df23e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a834b3d766c6e9354d4d238111acc6a8c" id="r_a834b3d766c6e9354d4d238111acc6a8c"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1stylize_1_1AttackVfxRequest.html">AttackVfxRequest</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1AttackVfxLayerStartRequest.html#a834b3d766c6e9354d4d238111acc6a8c">playRequest</a> = nullptr</td></tr>
+<tr class="separator:a834b3d766c6e9354d4d238111acc6a8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3c685eb1db8c1f0707f52120a9d5bcf4" id="r_a3c685eb1db8c1f0707f52120a9d5bcf4"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1AttackVfxLayerStartRequest.html#a3c685eb1db8c1f0707f52120a9d5bcf4">tickSerial</a> = 0</td></tr>
+<tr class="memdesc:a3c685eb1db8c1f0707f52120a9d5bcf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Monotonic serial from <a class="el" href="classeve_1_1stylize_1_1AttackVfxRuntime.html#afe6797c9bbf6ded34ea87057ea675f0e" title="Advance all live instances by injected simulation seconds.">AttackVfxRuntime::advance</a>; executors coalesce once-per-tick work.  <br /></td></tr>
+<tr class="separator:a3c685eb1db8c1f0707f52120a9d5bcf4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Borrowed start context for one layer inside an entering phase. </p>
+<p>Pointers are valid only for the synchronous start/update/stop call. Executors must copy any data they need to retain. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="ac49d6552aedd3bede2669682cedf6e43" name="ac49d6552aedd3bede2669682cedf6e43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac49d6552aedd3bede2669682cedf6e43">&#9670;&#160;</a></span>instance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1AttackVfxHandle.html">AttackVfxHandle</a> eve::stylize::AttackVfxLayerStartRequest::instance {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1AttackVfxRuntime_1_1Impl.html#ab70334c32787059d4dd935d9eefc5647">eve::stylize::AttackVfxRuntime::Impl::makeLayerRequest()</a>, and <a class="el" href="structeve_1_1stylize_1_1AttackVfxRuntime_1_1Impl.html#ad8b3446d166cbf52faed063438328748">eve::stylize::AttackVfxRuntime::Impl::updateDraining()</a>.</p>
+
+</div>
+</div>
+<a id="a473bda54394fe7fb41ec0cc4370ae895" name="a473bda54394fe7fb41ec0cc4370ae895"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a473bda54394fe7fb41ec0cc4370ae895">&#9670;&#160;</a></span>layer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1stylize_1_1AttackVfxLayer.html">AttackVfxLayer</a>* eve::stylize::AttackVfxLayerStartRequest::layer = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a645ae8ecc18dc518ef11674fc1b7c9ef" name="a645ae8ecc18dc518ef11674fc1b7c9ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a645ae8ecc18dc518ef11674fc1b7c9ef">&#9670;&#160;</a></span>layerIndex</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::stylize::AttackVfxLayerStartRequest::layerIndex = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8669fd63b0361ece708957259880444e" name="a8669fd63b0361ece708957259880444e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8669fd63b0361ece708957259880444e">&#9670;&#160;</a></span>phase</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1stylize.html#a22cb679f271c73efdd577a279eff5189">AttackVfxPhaseKind</a> eve::stylize::AttackVfxLayerStartRequest::phase = <a class="el" href="namespaceeve_1_1stylize.html#a22cb679f271c73efdd577a279eff5189ab8e7b465df7c5979dc731d06e84ce2cf">AttackVfxPhaseKind::Release</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad14e3d830be911ea997b5bf3a65c65ac" name="ad14e3d830be911ea997b5bf3a65c65ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad14e3d830be911ea997b5bf3a65c65ac">&#9670;&#160;</a></span>phaseIndex</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::stylize::AttackVfxLayerStartRequest::phaseIndex = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a834b3d766c6e9354d4d238111acc6a8c" name="a834b3d766c6e9354d4d238111acc6a8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a834b3d766c6e9354d4d238111acc6a8c">&#9670;&#160;</a></span>playRequest</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1stylize_1_1AttackVfxRequest.html">AttackVfxRequest</a>* eve::stylize::AttackVfxLayerStartRequest::playRequest = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acb85bd3655ad82370d4a6c8a53df23e5" name="acb85bd3655ad82370d4a6c8a53df23e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb85bd3655ad82370d4a6c8a53df23e5">&#9670;&#160;</a></span>skin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1stylize_1_1AttackVfxSkin.html">AttackVfxSkin</a>* eve::stylize::AttackVfxLayerStartRequest::skin = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3c685eb1db8c1f0707f52120a9d5bcf4" name="a3c685eb1db8c1f0707f52120a9d5bcf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c685eb1db8c1f0707f52120a9d5bcf4">&#9670;&#160;</a></span>tickSerial</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::stylize::AttackVfxLayerStartRequest::tickSerial = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Monotonic serial from <a class="el" href="classeve_1_1stylize_1_1AttackVfxRuntime.html#afe6797c9bbf6ded34ea87057ea675f0e" title="Advance all live instances by injected simulation seconds.">AttackVfxRuntime::advance</a>; executors coalesce once-per-tick work. </p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/stylize/<a class="el" href="AttackVfxLayerExecutor_8h.html">AttackVfxLayerExecutor.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

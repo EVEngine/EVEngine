@@ -1,0 +1,605 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rts::RTSCombatArchive Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rts.html">rts</a></li><li class="navelem"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html">RTSCombatArchive</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1rts_1_1RTSCombatArchive-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rts::RTSCombatArchive Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Immutable combat state participant independent of all source and target world lifetimes.  
+ <a href="classeve_1_1rts_1_1RTSCombatArchive.html#details">More...</a></p>
+
+<p><code>#include &lt;RTSCombatArchive.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSCombatArchive_1_1Data.html">Data</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a0eece9b61cb6ba2e27e94d0eb4473b2c" id="r_a0eece9b61cb6ba2e27e94d0eb4473b2c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#a0eece9b61cb6ba2e27e94d0eb4473b2c">~RTSCombatArchive</a> ()</td></tr>
+<tr class="memdesc:a0eece9b61cb6ba2e27e94d0eb4473b2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release immutable facts.  <br /></td></tr>
+<tr class="separator:a0eece9b61cb6ba2e27e94d0eb4473b2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a821492ad86e49e5315f651e90320bcb2" id="r_a821492ad86e49e5315f651e90320bcb2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#a821492ad86e49e5315f651e90320bcb2">RTSCombatArchive</a> (<a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html">RTSCombatArchive</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a821492ad86e49e5315f651e90320bcb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer facts.  <br /></td></tr>
+<tr class="separator:a821492ad86e49e5315f651e90320bcb2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b069da04d583d0ddea7092e1f7afc4b" id="r_a1b069da04d583d0ddea7092e1f7afc4b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html">RTSCombatArchive</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#a1b069da04d583d0ddea7092e1f7afc4b">operator=</a> (<a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html">RTSCombatArchive</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a1b069da04d583d0ddea7092e1f7afc4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace facts.  <br /></td></tr>
+<tr class="separator:a1b069da04d583d0ddea7092e1f7afc4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a68b9ddbd9d7338f6c1805952aebdb837" id="r_a68b9ddbd9d7338f6c1805952aebdb837"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#a68b9ddbd9d7338f6c1805952aebdb837">RTSCombatArchive</a> (const <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html">RTSCombatArchive</a> &amp;)=delete</td></tr>
+<tr class="separator:a68b9ddbd9d7338f6c1805952aebdb837"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b137f4b3dc1a6cae2c542aef172688f" id="r_a5b137f4b3dc1a6cae2c542aef172688f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html">RTSCombatArchive</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#a5b137f4b3dc1a6cae2c542aef172688f">operator=</a> (const <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html">RTSCombatArchive</a> &amp;)=delete</td></tr>
+<tr class="separator:a5b137f4b3dc1a6cae2c542aef172688f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1340df7db8cd9a1dcee9209ba40e7ba" id="r_aa1340df7db8cd9a1dcee9209ba40e7ba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#aa1340df7db8cd9a1dcee9209ba40e7ba">seal</a> (const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;<a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>) const</td></tr>
+<tr class="memdesc:aa1340df7db8cd9a1dcee9209ba40e7ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seal rts:combat-state v1 with facts pinned before digest callbacks.  <br /></td></tr>
+<tr class="separator:aa1340df7db8cd9a1dcee9209ba40e7ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd05856f6703cf358c0fca308981bccf" id="r_abd05856f6703cf358c0fca308981bccf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">OptionalRef</a>&lt; const <a class="el" href="structeve_1_1rts_1_1RTSCombatSnapshot.html">RTSCombatSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#abd05856f6703cf358c0fca308981bccf">state</a> () const noexcept</td></tr>
+<tr class="memdesc:abd05856f6703cf358c0fca308981bccf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow immutable state until archive move/destruction; empty after move.  <br /></td></tr>
+<tr class="separator:abd05856f6703cf358c0fca308981bccf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2ebcca1c3e88d9d8f0cbdd2268ea2bdb" id="r_a2ebcca1c3e88d9d8f0cbdd2268ea2bdb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#a2ebcca1c3e88d9d8f0cbdd2268ea2bdb">saveEpoch</a> () const noexcept</td></tr>
+<tr class="memdesc:a2ebcca1c3e88d9d8f0cbdd2268ea2bdb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Joint identity, or nil after move.  <br /></td></tr>
+<tr class="separator:a2ebcca1c3e88d9d8f0cbdd2268ea2bdb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef74a5f6bf80f1fc65174fe2015b9f63" id="r_aef74a5f6bf80f1fc65174fe2015b9f63"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#aef74a5f6bf80f1fc65174fe2015b9f63">revision</a> () const noexcept</td></tr>
+<tr class="memdesc:aef74a5f6bf80f1fc65174fe2015b9f63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Joint revision, or zero after move.  <br /></td></tr>
+<tr class="separator:aef74a5f6bf80f1fc65174fe2015b9f63"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af285662d477757bd64afecb72b9ac206" id="r_af285662d477757bd64afecb72b9ac206"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#af285662d477757bd64afecb72b9ac206">tick</a> () const noexcept</td></tr>
+<tr class="memdesc:af285662d477757bd64afecb72b9ac206"><td class="mdescLeft">&#160;</td><td class="mdescRight">Joint boundary, or zero after move.  <br /></td></tr>
+<tr class="separator:af285662d477757bd64afecb72b9ac206"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a1102c2daefca340f126e0244f2474381" id="r_a1102c2daefca340f126e0244f2474381"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html">RTSCombatArchive</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#a1102c2daefca340f126e0244f2474381">capture</a> (<a class="el" href="structeve_1_1rts_1_1RTSCombatSnapshot.html">RTSCombatSnapshot</a> <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#abd05856f6703cf358c0fca308981bccf">state</a>, <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, <a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a> <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#aef74a5f6bf80f1fc65174fe2015b9f63">revision</a>, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a> <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#af285662d477757bd64afecb72b9ac206">tick</a>)</td></tr>
+<tr class="memdesc:a1102c2daefca340f126e0244f2474381"><td class="mdescLeft">&#160;</td><td class="mdescRight">Freeze canonical nonnil mirror identities and their blocked subset, without consulting a world.  <br /></td></tr>
+<tr class="separator:a1102c2daefca340f126e0244f2474381"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a07d861200c7423c764461baa8d7cb2e5" id="r_a07d861200c7423c764461baa8d7cb2e5"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html">RTSCombatArchive</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#a07d861200c7423c764461baa8d7cb2e5">parse</a> (<a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> snapshot, <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;<a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>)</td></tr>
+<tr class="memdesc:a07d861200c7423c764461baa8d7cb2e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify an owning envelope and admit strict sets without resolving or installing mirrors.  <br /></td></tr>
+<tr class="separator:a07d861200c7423c764461baa8d7cb2e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Immutable combat state participant independent of all source and target world lifetimes. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a0eece9b61cb6ba2e27e94d0eb4473b2c" name="a0eece9b61cb6ba2e27e94d0eb4473b2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0eece9b61cb6ba2e27e94d0eb4473b2c">&#9670;&#160;</a></span>~RTSCombatArchive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rts::RTSCombatArchive::~RTSCombatArchive </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release immutable facts. </p>
+
+</div>
+</div>
+<a id="a821492ad86e49e5315f651e90320bcb2" name="a821492ad86e49e5315f651e90320bcb2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a821492ad86e49e5315f651e90320bcb2">&#9670;&#160;</a></span>RTSCombatArchive() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rts::RTSCombatArchive::RTSCombatArchive </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html">RTSCombatArchive</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer facts. </p>
+
+</div>
+</div>
+<a id="a68b9ddbd9d7338f6c1805952aebdb837" name="a68b9ddbd9d7338f6c1805952aebdb837"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68b9ddbd9d7338f6c1805952aebdb837">&#9670;&#160;</a></span>RTSCombatArchive() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rts::RTSCombatArchive::RTSCombatArchive </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html">RTSCombatArchive</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a1102c2daefca340f126e0244f2474381" name="a1102c2daefca340f126e0244f2474381"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1102c2daefca340f126e0244f2474381">&#9670;&#160;</a></span>capture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html">RTSCombatArchive</a> &gt; eve::rts::RTSCombatArchive::capture </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1rts_1_1RTSCombatSnapshot.html">RTSCombatSnapshot</a>&#160;</td>
+          <td class="paramname"><em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>epoch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a>&#160;</td>
+          <td class="paramname"><em>revision</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Freeze canonical nonnil mirror identities and their blocked subset, without consulting a world. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">state</td><td>Owned copy of actual captured combat state. </td></tr>
+    <tr><td class="paramname">epoch</td><td>Nonnil joint save identity. </td></tr>
+    <tr><td class="paramname">revision</td><td>Nonzero joint revision. </td></tr>
+    <tr><td class="paramname">tick</td><td>Injected joint domain boundary. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Participant or state/identity diagnostics; no target or source is mutated. @ownership Owns pure CPU sets only; no roots, providers, listeners or callbacks retained. @thread Simulation/content owner outside world operations; no callbacks. @cost Copies and validates mirror-sized sets per explicit capture. </dd></dl>
+
+<p class="reference">References <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#ac462d732a1c94f60944b884ac9fdc83d">eve::detail::StrongUint64&lt; Tag &gt;::isZero()</a>, <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#aef74a5f6bf80f1fc65174fe2015b9f63">revision()</a>, <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#abd05856f6703cf358c0fca308981bccf">state()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#af285662d477757bd64afecb72b9ac206">tick()</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, and <a class="el" href="namespaceeve_1_1rts_1_1combat__state__internal.html#affacfeb3f46df809b1c378aed931efa8">eve::rts::combat_state_internal::validate()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint.html#ad34c03686e31ef25230ac1334297839e">eve::map_rts_spawn::RTSRuntimeCheckpoint::seal()</a>.</p>
+
+</div>
+</div>
+<a id="a5b137f4b3dc1a6cae2c542aef172688f" name="a5b137f4b3dc1a6cae2c542aef172688f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b137f4b3dc1a6cae2c542aef172688f">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html">RTSCombatArchive</a> &amp; eve::rts::RTSCombatArchive::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html">RTSCombatArchive</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1b069da04d583d0ddea7092e1f7afc4b" name="a1b069da04d583d0ddea7092e1f7afc4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b069da04d583d0ddea7092e1f7afc4b">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html">RTSCombatArchive</a> &amp; eve::rts::RTSCombatArchive::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html">RTSCombatArchive</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replace facts. </p>
+
+</div>
+</div>
+<a id="a07d861200c7423c764461baa8d7cb2e5" name="a07d861200c7423c764461baa8d7cb2e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07d861200c7423c764461baa8d7cb2e5">&#9670;&#160;</a></span>parse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html">RTSCombatArchive</a> &gt; eve::rts::RTSCombatArchive::parse </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a>&#160;</td>
+          <td class="paramname"><em>snapshot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>epoch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hash</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verify an owning envelope and admit strict sets without resolving or installing mirrors. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">snapshot</td><td>Owned input copied before digest callbacks. </td></tr>
+    <tr><td class="paramname">epoch</td><td>Expected joint save identity; game coordinator separately checks revision/tick and participants. </td></tr>
+    <tr><td class="paramname">hash</td><td>Explicit digest borrowed during verification only. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pure CPU participant or integrity/version/field/state diagnostics, without world publication. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Unknown fields/versions and duplicate/invalid identities reject; no implicit migration. <a class="el" href="classeve_1_1rts_1_1PreparedRTSCombatRestore.html" title="Independent candidate weakly bound to a physical RTS, its owned Table and sensing provider....">PreparedRTSCombatRestore</a> still checks actual bodies, sensing facts and physical provider lifetimes. @cost Parses and validates mirror-sized sets per explicit admission. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#abd05856f6703cf358c0fca308981bccf">state()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a44766ce89c0a6bd59c7e1860e782fc78">eve::UnknownVersion</a>, and <a class="el" href="namespaceeve.html#ad5d8395b0fceb7a8575aedbc1eaf7111">eve::verifySnapshotEnvelope()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint.html#a103a81ae3ab553634ee72d36fbd5cbb9">eve::map_rts_spawn::RTSRuntimeCheckpoint::parse()</a>.</p>
+
+</div>
+</div>
+<a id="aef74a5f6bf80f1fc65174fe2015b9f63" name="aef74a5f6bf80f1fc65174fe2015b9f63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef74a5f6bf80f1fc65174fe2015b9f63">&#9670;&#160;</a></span>revision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a> eve::rts::RTSCombatArchive::revision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Joint revision, or zero after move. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#a1102c2daefca340f126e0244f2474381">capture()</a>.</p>
+
+</div>
+</div>
+<a id="a2ebcca1c3e88d9d8f0cbdd2268ea2bdb" name="a2ebcca1c3e88d9d8f0cbdd2268ea2bdb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ebcca1c3e88d9d8f0cbdd2268ea2bdb">&#9670;&#160;</a></span>saveEpoch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> eve::rts::RTSCombatArchive::saveEpoch </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Joint identity, or nil after move. </p>
+
+</div>
+</div>
+<a id="aa1340df7db8cd9a1dcee9209ba40e7ba" name="aa1340df7db8cd9a1dcee9209ba40e7ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1340df7db8cd9a1dcee9209ba40e7ba">&#9670;&#160;</a></span>seal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt; eve::rts::RTSCombatArchive::seal </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hash</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Seal rts:combat-state v1 with facts pinned before digest callbacks. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hash</td><td>Explicit digest borrowed only during this call. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Envelope or moved/digest failure, preserving facts for retry. @cost Encodes and hashes mirror-sized sets per explicit persistent sealing. </dd></dl>
+
+<p class="reference">References <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="namespaceeve.html#ac76179e8dadfe597a5c1a225b67e551b">eve::makeSnapshotEnvelope()</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>.</p>
+
+</div>
+</div>
+<a id="abd05856f6703cf358c0fca308981bccf" name="abd05856f6703cf358c0fca308981bccf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd05856f6703cf358c0fca308981bccf">&#9670;&#160;</a></span>state()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">OptionalRef</a>&lt; const <a class="el" href="structeve_1_1rts_1_1RTSCombatSnapshot.html">RTSCombatSnapshot</a> &gt; eve::rts::RTSCombatArchive::state </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow immutable state until archive move/destruction; empty after move. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#a1102c2daefca340f126e0244f2474381">capture()</a>, and <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#a07d861200c7423c764461baa8d7cb2e5">parse()</a>.</p>
+
+</div>
+</div>
+<a id="af285662d477757bd64afecb72b9ac206" name="af285662d477757bd64afecb72b9ac206"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af285662d477757bd64afecb72b9ac206">&#9670;&#160;</a></span>tick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a> eve::rts::RTSCombatArchive::tick </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Joint boundary, or zero after move. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#a1102c2daefca340f126e0244f2474381">capture()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/rts/<a class="el" href="RTSCombatArchive_8h.html">RTSCombatArchive.h</a></li>
+<li>src/modules/rts/<a class="el" href="RTSCombatArchive_8cpp.html">RTSCombatArchive.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rts::RTS::ScriptRuntime::Checkpoint Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rts.html">rts</a></li><li class="navelem"><a class="el" href="classeve_1_1rts_1_1RTS.html">RTS</a></li><li class="navelem"><a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime.html">ScriptRuntime</a></li><li class="navelem"><a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1Checkpoint.html">Checkpoint</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1Checkpoint-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rts::RTS::ScriptRuntime::Checkpoint Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;RTSScriptRuntimeInternal.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ab2465038cdb2affd39de1f14c146057f" id="r_ab2465038cdb2affd39de1f14c146057f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1Snapshot.html">crowd::Crowd::Snapshot</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1Checkpoint.html#ab2465038cdb2affd39de1f14c146057f">crowdState</a></td></tr>
+<tr class="separator:ab2465038cdb2affd39de1f14c146057f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6bb5157fe8990de4f30224722d2ea4e6" id="r_a6bb5157fe8990de4f30224722d2ea4e6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html">RTSStateSnapshot</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1Checkpoint.html#a6bb5157fe8990de4f30224722d2ea4e6">roots</a></td></tr>
+<tr class="separator:a6bb5157fe8990de4f30224722d2ea4e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e80fecd5a8eb5f37448c342703d8095" id="r_a2e80fecd5a8eb5f37448c342703d8095"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, <a class="el" href="structeve_1_1economy_1_1EconomyLedger_1_1Snapshot.html">economy::EconomyLedger::Snapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1Checkpoint.html#a2e80fecd5a8eb5f37448c342703d8095">economies</a></td></tr>
+<tr class="separator:a2e80fecd5a8eb5f37448c342703d8095"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae4f8317eb47569eef9b698f250dd515" id="r_aae4f8317eb47569eef9b698f250dd515"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, <a class="el" href="structeve_1_1map_1_1Fov_1_1Snapshot.html">map::Fov::Snapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1Checkpoint.html#aae4f8317eb47569eef9b698f250dd515">fovs</a></td></tr>
+<tr class="separator:aae4f8317eb47569eef9b698f250dd515"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d126b9f3d9989f720f49c85ef09f077" id="r_a4d126b9f3d9989f720f49c85ef09f077"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1Checkpoint.html#a4d126b9f3d9989f720f49c85ef09f077">pendingProductionSubjects</a></td></tr>
+<tr class="separator:a4d126b9f3d9989f720f49c85ef09f077"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9174b50958eaf8ce996b7311638764dd" id="r_a9174b50958eaf8ce996b7311638764dd"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1PaidProduction.html">PaidProduction</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1Checkpoint.html#a9174b50958eaf8ce996b7311638764dd">paidProduction</a></td></tr>
+<tr class="separator:a9174b50958eaf8ce996b7311638764dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10de38701f1aa81f2e603756c5afd6a7" id="r_a10de38701f1aa81f2e603756c5afd6a7"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1PaidConstruction.html">PaidConstruction</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1Checkpoint.html#a10de38701f1aa81f2e603756c5afd6a7">paidConstruction</a></td></tr>
+<tr class="separator:a10de38701f1aa81f2e603756c5afd6a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91d624ea3f336ea4752b9eb5a182e2fb" id="r_a91d624ea3f336ea4752b9eb5a182e2fb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rts_1_1RTSCommandLog.html">RTSCommandLog</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1Checkpoint.html#a91d624ea3f336ea4752b9eb5a182e2fb">commandLog</a></td></tr>
+<tr class="separator:a91d624ea3f336ea4752b9eb5a182e2fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeff1c2e68726545f50229952df0d8901" id="r_aeff1c2e68726545f50229952df0d8901"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1Checkpoint.html#aeff1c2e68726545f50229952df0d8901">navigationCosts</a></td></tr>
+<tr class="separator:aeff1c2e68726545f50229952df0d8901"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a125437297b2813976fb5673ca595629c" id="r_a125437297b2813976fb5673ca595629c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1Checkpoint.html#a125437297b2813976fb5673ca595629c">terrainElevations</a></td></tr>
+<tr class="separator:a125437297b2813976fb5673ca595629c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6b3ad1112888e0126457b31c45dec65" id="r_af6b3ad1112888e0126457b31c45dec65"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1Checkpoint.html#af6b3ad1112888e0126457b31c45dec65">nextTick</a> = 1</td></tr>
+<tr class="separator:af6b3ad1112888e0126457b31c45dec65"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c7f8e2330c1d7a5043a44bd5b7541f6" id="r_a8c7f8e2330c1d7a5043a44bd5b7541f6"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1Checkpoint.html#a8c7f8e2330c1d7a5043a44bd5b7541f6">aiProductionSequence</a> = 1</td></tr>
+<tr class="separator:a8c7f8e2330c1d7a5043a44bd5b7541f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a8c7f8e2330c1d7a5043a44bd5b7541f6" name="a8c7f8e2330c1d7a5043a44bd5b7541f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c7f8e2330c1d7a5043a44bd5b7541f6">&#9670;&#160;</a></span>aiProductionSequence</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::rts::RTS::ScriptRuntime::Checkpoint::aiProductionSequence = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#af3a3510edad90d89afdb58d4d05ff499">eve::rts::RTS::captureScriptCheckpoint()</a>.</p>
+
+</div>
+</div>
+<a id="a91d624ea3f336ea4752b9eb5a182e2fb" name="a91d624ea3f336ea4752b9eb5a182e2fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91d624ea3f336ea4752b9eb5a182e2fb">&#9670;&#160;</a></span>commandLog</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rts_1_1RTSCommandLog.html">RTSCommandLog</a> eve::rts::RTS::ScriptRuntime::Checkpoint::commandLog</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#af3a3510edad90d89afdb58d4d05ff499">eve::rts::RTS::captureScriptCheckpoint()</a>.</p>
+
+</div>
+</div>
+<a id="ab2465038cdb2affd39de1f14c146057f" name="ab2465038cdb2affd39de1f14c146057f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2465038cdb2affd39de1f14c146057f">&#9670;&#160;</a></span>crowdState</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1Snapshot.html">crowd::Crowd::Snapshot</a> eve::rts::RTS::ScriptRuntime::Checkpoint::crowdState</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#af3a3510edad90d89afdb58d4d05ff499">eve::rts::RTS::captureScriptCheckpoint()</a>.</p>
+
+</div>
+</div>
+<a id="a2e80fecd5a8eb5f37448c342703d8095" name="a2e80fecd5a8eb5f37448c342703d8095"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e80fecd5a8eb5f37448c342703d8095">&#9670;&#160;</a></span>economies</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;std::string, <a class="el" href="structeve_1_1economy_1_1EconomyLedger_1_1Snapshot.html">economy::EconomyLedger::Snapshot</a>&gt; eve::rts::RTS::ScriptRuntime::Checkpoint::economies</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#af3a3510edad90d89afdb58d4d05ff499">eve::rts::RTS::captureScriptCheckpoint()</a>.</p>
+
+</div>
+</div>
+<a id="aae4f8317eb47569eef9b698f250dd515" name="aae4f8317eb47569eef9b698f250dd515"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae4f8317eb47569eef9b698f250dd515">&#9670;&#160;</a></span>fovs</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;std::string, <a class="el" href="structeve_1_1map_1_1Fov_1_1Snapshot.html">map::Fov::Snapshot</a>&gt; eve::rts::RTS::ScriptRuntime::Checkpoint::fovs</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#af3a3510edad90d89afdb58d4d05ff499">eve::rts::RTS::captureScriptCheckpoint()</a>.</p>
+
+</div>
+</div>
+<a id="aeff1c2e68726545f50229952df0d8901" name="aeff1c2e68726545f50229952df0d8901"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeff1c2e68726545f50229952df0d8901">&#9670;&#160;</a></span>navigationCosts</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; eve::rts::RTS::ScriptRuntime::Checkpoint::navigationCosts</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#af3a3510edad90d89afdb58d4d05ff499">eve::rts::RTS::captureScriptCheckpoint()</a>.</p>
+
+</div>
+</div>
+<a id="af6b3ad1112888e0126457b31c45dec65" name="af6b3ad1112888e0126457b31c45dec65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6b3ad1112888e0126457b31c45dec65">&#9670;&#160;</a></span>nextTick</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::rts::RTS::ScriptRuntime::Checkpoint::nextTick = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#af3a3510edad90d89afdb58d4d05ff499">eve::rts::RTS::captureScriptCheckpoint()</a>.</p>
+
+</div>
+</div>
+<a id="a10de38701f1aa81f2e603756c5afd6a7" name="a10de38701f1aa81f2e603756c5afd6a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10de38701f1aa81f2e603756c5afd6a7">&#9670;&#160;</a></span>paidConstruction</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1PaidConstruction.html">PaidConstruction</a>&gt; eve::rts::RTS::ScriptRuntime::Checkpoint::paidConstruction</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#af3a3510edad90d89afdb58d4d05ff499">eve::rts::RTS::captureScriptCheckpoint()</a>.</p>
+
+</div>
+</div>
+<a id="a9174b50958eaf8ce996b7311638764dd" name="a9174b50958eaf8ce996b7311638764dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9174b50958eaf8ce996b7311638764dd">&#9670;&#160;</a></span>paidProduction</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1rts_1_1RTS_1_1ScriptRuntime_1_1PaidProduction.html">PaidProduction</a>&gt; eve::rts::RTS::ScriptRuntime::Checkpoint::paidProduction</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#af3a3510edad90d89afdb58d4d05ff499">eve::rts::RTS::captureScriptCheckpoint()</a>.</p>
+
+</div>
+</div>
+<a id="a4d126b9f3d9989f720f49c85ef09f077" name="a4d126b9f3d9989f720f49c85ef09f077"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d126b9f3d9989f720f49c85ef09f077">&#9670;&#160;</a></span>pendingProductionSubjects</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;std::string, <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&gt; eve::rts::RTS::ScriptRuntime::Checkpoint::pendingProductionSubjects</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#af3a3510edad90d89afdb58d4d05ff499">eve::rts::RTS::captureScriptCheckpoint()</a>.</p>
+
+</div>
+</div>
+<a id="a6bb5157fe8990de4f30224722d2ea4e6" name="a6bb5157fe8990de4f30224722d2ea4e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bb5157fe8990de4f30224722d2ea4e6">&#9670;&#160;</a></span>roots</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html">RTSStateSnapshot</a> eve::rts::RTS::ScriptRuntime::Checkpoint::roots</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#af3a3510edad90d89afdb58d4d05ff499">eve::rts::RTS::captureScriptCheckpoint()</a>.</p>
+
+</div>
+</div>
+<a id="a125437297b2813976fb5673ca595629c" name="a125437297b2813976fb5673ca595629c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a125437297b2813976fb5673ca595629c">&#9670;&#160;</a></span>terrainElevations</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; eve::rts::RTS::ScriptRuntime::Checkpoint::terrainElevations</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#af3a3510edad90d89afdb58d4d05ff499">eve::rts::RTS::captureScriptCheckpoint()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/rts/<a class="el" href="RTSScriptRuntimeInternal_8h.html">RTSScriptRuntimeInternal.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::nature::Drops Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html">nature</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drops.html">Drops</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drops-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::nature::Drops Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Own source liquid drops with injected floor/time and synchronous landing observation.  
+ <a href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drops.html#details">More...</a></p>
+
+<p><code>#include &lt;NatureSimulation.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a863cf8d5bf1b1ca116575d5cc4e070f3" id="r_a863cf8d5bf1b1ca116575d5cc4e070f3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drops.html#a863cf8d5bf1b1ca116575d5cc4e070f3">add</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drop.html">Drop</a> drop)</td></tr>
+<tr class="memdesc:a863cf8d5bf1b1ca116575d5cc4e070f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append one owning trajectory. @cost Amortized vector growth per emitted drop.  <br /></td></tr>
+<tr class="separator:a863cf8d5bf1b1ca116575d5cc4e070f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4dab88bed2ae2a9db40f298157923f8a" id="r_a4dab88bed2ae2a9db40f298157923f8a"><td class="memTemplParams" colspan="2">template&lt;class Floor , class Land &gt; </td></tr>
+<tr class="memitem:a4dab88bed2ae2a9db40f298157923f8a"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drops.html#a4dab88bed2ae2a9db40f298157923f8a">update</a> (double <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, Floor <a class="el" href="Freeze_8cpp.html#af65dfb764f1f675c93f027fa5fb27f3d">floor</a>, Land onLand)</td></tr>
+<tr class="memdesc:a4dab88bed2ae2a9db40f298157923f8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance in reverse insertion order and observe a floor crossing before erasure.  <br /></td></tr>
+<tr class="separator:a4dab88bed2ae2a9db40f298157923f8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8edf7700403e14a52bb4c7a3bc9d0c19" id="r_a8edf7700403e14a52bb4c7a3bc9d0c19"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drops.html#a8edf7700403e14a52bb4c7a3bc9d0c19">draw</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, std::span&lt; const uint32_t &gt; <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>) const</td></tr>
+<tr class="memdesc:a8edf7700403e14a52bb4c7a3bc9d0c19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the source moving bead, direction-aligned tail and glow.  <br /></td></tr>
+<tr class="separator:a8edf7700403e14a52bb4c7a3bc9d0c19"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a6d7f99e9c2438b2bac4f7d411bb8bf61" id="r_a6d7f99e9c2438b2bac4f7d411bb8bf61"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drop.html">Drop</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drops.html#a6d7f99e9c2438b2bac4f7d411bb8bf61">list</a></td></tr>
+<tr class="separator:a6d7f99e9c2438b2bac4f7d411bb8bf61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Own source liquid drops with injected floor/time and synchronous landing observation. </p>
+<dl class="section note"><dt>Note</dt><dd>Caller-thread only; callbacks cannot mutate/reenter this collection or retain its borrowed drop. @cost Storage linear in live drops; updates visit drops once with vector-erasure shifts. </dd></dl>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a863cf8d5bf1b1ca116575d5cc4e070f3" name="a863cf8d5bf1b1ca116575d5cc4e070f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a863cf8d5bf1b1ca116575d5cc4e070f3">&#9670;&#160;</a></span>add()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::nature::Drops::add </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drop.html">Drop</a>&#160;</td>
+          <td class="paramname"><em>drop</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Append one owning trajectory. @cost Amortized vector growth per emitted drop. </p>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drops.html#a6d7f99e9c2438b2bac4f7d411bb8bf61">list</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drop.html#a4c51cb04e2f2cebffe60c179d006a540">eve::stylize::pixelfx::nature::Drop::size</a>.</p>
+
+</div>
+</div>
+<a id="a8edf7700403e14a52bb4c7a3bc9d0c19" name="a8edf7700403e14a52bb4c7a3bc9d0c19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8edf7700403e14a52bb4c7a3bc9d0c19">&#9670;&#160;</a></span>draw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::nature::Drops::draw </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>C</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw the source moving bead, direction-aligned tail and glow. </p>
+<dl class="section note"><dt>Note</dt><dd>Painter/ramp are synchronous borrows; the source liquid ramp has at least five colors. @cost Constant bounded primitive work per live trajectory without geometry allocation. </dd></dl>
+
+<p class="reference">References <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a52d960ff6da48c41a3e233875161637b">eve::stylize::pixelfx::jsHypot2()</a>, <a class="el" href="Freeze_8cpp.html#ad4bd51cdbe6ba41894905207ed94974f">len</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drops.html#a6d7f99e9c2438b2bac4f7d411bb8bf61">list</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="EnvironmentQuery_8cpp.html#a357262a1c3be2dc5a1f83fb283022f3d">raw</a>, <a class="el" href="CollectBurst_8cpp.html#a6dc6e6f3c75c509ce943163afb5dade7">speed</a>, <a class="el" href="Meteor_8cpp.html#a5f127b0b0891390272955da622cad7e6">ux</a>, and <a class="el" href="Meteor_8cpp.html#aada8003d93b74a0f839bdfcc7875e0d9">uy</a>.</p>
+
+</div>
+</div>
+<a id="a4dab88bed2ae2a9db40f298157923f8a" name="a4dab88bed2ae2a9db40f298157923f8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4dab88bed2ae2a9db40f298157923f8a">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Floor , class Land &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::nature::Drops::update </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>dt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Floor&#160;</td>
+          <td class="paramname"><em>floor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Land&#160;</td>
+          <td class="paramname"><em>onLand</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Advance in reverse insertion order and observe a floor crossing before erasure. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dt</td><td>Finite nonnegative source step.</td></tr>
+    <tr><td class="paramname">floor</td><td>Synchronously borrowed floor sampler. </td></tr>
+    <tr><td class="paramname">onLand</td><td>Synchronously borrowed observer; returns void and retains no trajectory reference. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="Boulder_8cpp.html#ab7121e29c9d417a527d9d0e90e54c3be">drag</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>, <a class="el" href="Freeze_8cpp.html#af65dfb764f1f675c93f027fa5fb27f3d">floor</a>, <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab8550f7b0b462039e26ed282aba62155">eve::stylize::pixelfx::GRAVITY</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drops.html#a6d7f99e9c2438b2bac4f7d411bb8bf61">list</a>, and <a class="el" href="CaveSurfaceReactivity_8cpp.html#a709aad4619f93afb87fab238013812b2">py</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a6d7f99e9c2438b2bac4f7d411bb8bf61" name="a6d7f99e9c2438b2bac4f7d411bb8bf61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d7f99e9c2438b2bac4f7d411bb8bf61">&#9670;&#160;</a></span>list</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drop.html">Drop</a>&gt; eve::stylize::pixelfx::nature::Drops::list</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drops.html#a863cf8d5bf1b1ca116575d5cc4e070f3">add()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drops.html#a8edf7700403e14a52bb4c7a3bc9d0c19">draw()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1nature_1_1Drops.html#a4dab88bed2ae2a9db40f298157923f8a">update()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/stylize/pixelfx/<a class="el" href="NatureSimulation_8h.html">NatureSimulation.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::asset_graphics::LoadedVegetationScene Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1asset__graphics.html">asset_graphics</a></li><li class="navelem"><a class="el" href="structeve_1_1asset__graphics_1_1LoadedVegetationScene.html">LoadedVegetationScene</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1asset__graphics_1_1LoadedVegetationScene-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::asset_graphics::LoadedVegetationScene Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Fully validated, detached scene-manager candidate with no archive or GPU borrows.  
+ <a href="structeve_1_1asset__graphics_1_1LoadedVegetationScene.html#details">More...</a></p>
+
+<p><code>#include &lt;EvpackVegetationScene.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a2deba48b2b7bca42edf8f76f18588f99" id="r_a2deba48b2b7bca42edf8f76f18588f99"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1AssetRef.html">AssetRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1LoadedVegetationScene.html#a2deba48b2b7bca42edf8f76f18588f99">asset</a></td></tr>
+<tr class="separator:a2deba48b2b7bca42edf8f76f18588f99"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37e4217df4e03f935bf0b0379ea63ccc" id="r_a37e4217df4e03f935bf0b0379ea63ccc"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1LoadedVegetationScene.html#a37e4217df4e03f935bf0b0379ea63ccc">sourceGuid</a></td></tr>
+<tr class="separator:a37e4217df4e03f935bf0b0379ea63ccc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4efbc12408e584a390e1dbb3e4053f2" id="r_ab4efbc12408e584a390e1dbb3e4053f2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1asset_1_1EvpackVariantSelection.html">asset::EvpackVariantSelection</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1LoadedVegetationScene.html#ab4efbc12408e584a390e1dbb3e4053f2">variant</a></td></tr>
+<tr class="separator:ab4efbc12408e584a390e1dbb3e4053f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d38f044cc6a5fe9f620d0716d7337e5" id="r_a1d38f044cc6a5fe9f620d0716d7337e5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1graphics_1_1VegetationDetailSettings.html">graphics::VegetationDetailSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1LoadedVegetationScene.html#a1d38f044cc6a5fe9f620d0716d7337e5">details</a></td></tr>
+<tr class="separator:a1d38f044cc6a5fe9f620d0716d7337e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a988fd00a43b49e737402eb4f726ed660" id="r_a988fd00a43b49e737402eb4f726ed660"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneControl.html">VegetationSceneControl</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1LoadedVegetationScene.html#a988fd00a43b49e737402eb4f726ed660">control</a></td></tr>
+<tr class="separator:a988fd00a43b49e737402eb4f726ed660"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4eb7d7332f904fa0f0a3284e4b487a84" id="r_a4eb7d7332f904fa0f0a3284e4b487a84"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneMotion.html">VegetationSceneMotion</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1LoadedVegetationScene.html#a4eb7d7332f904fa0f0a3284e4b487a84">motion</a></td></tr>
+<tr class="separator:a4eb7d7332f904fa0f0a3284e4b487a84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f73cb8d55d85e9724fb6f5368c57d04" id="r_a3f73cb8d55d85e9724fb6f5368c57d04"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneVolume.html">VegetationSceneVolume</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1LoadedVegetationScene.html#a3f73cb8d55d85e9724fb6f5368c57d04">volume</a></td></tr>
+<tr class="separator:a3f73cb8d55d85e9724fb6f5368c57d04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5dbb4fe39fcccf5a4f47e6e268f78ee4" id="r_a5dbb4fe39fcccf5a4f47e6e268f78ee4"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneElement.html">VegetationSceneElement</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1LoadedVegetationScene.html#a5dbb4fe39fcccf5a4f47e6e268f78ee4">elements</a></td></tr>
+<tr class="separator:a5dbb4fe39fcccf5a4f47e6e268f78ee4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Fully validated, detached scene-manager candidate with no archive or GPU borrows. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a2deba48b2b7bca42edf8f76f18588f99" name="a2deba48b2b7bca42edf8f76f18588f99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2deba48b2b7bca42edf8f76f18588f99">&#9670;&#160;</a></span>asset</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1AssetRef.html">AssetRef</a> eve::asset_graphics::LoadedVegetationScene::asset</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a988fd00a43b49e737402eb4f726ed660" name="a988fd00a43b49e737402eb4f726ed660"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a988fd00a43b49e737402eb4f726ed660">&#9670;&#160;</a></span>control</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneControl.html">VegetationSceneControl</a> eve::asset_graphics::LoadedVegetationScene::control</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1d38f044cc6a5fe9f620d0716d7337e5" name="a1d38f044cc6a5fe9f620d0716d7337e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d38f044cc6a5fe9f620d0716d7337e5">&#9670;&#160;</a></span>details</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1graphics_1_1VegetationDetailSettings.html">graphics::VegetationDetailSettings</a> eve::asset_graphics::LoadedVegetationScene::details</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5dbb4fe39fcccf5a4f47e6e268f78ee4" name="a5dbb4fe39fcccf5a4f47e6e268f78ee4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5dbb4fe39fcccf5a4f47e6e268f78ee4">&#9670;&#160;</a></span>elements</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneElement.html">VegetationSceneElement</a>&gt; eve::asset_graphics::LoadedVegetationScene::elements</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneLiveElements.html#a4ac8199e1178b7ab8494b7316c6f956e">eve::asset_graphics::VegetationSceneLiveElements::create()</a>, <a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneLiveElements.html#a7ef081d97b7eaa27231faf1d21311365">eve::asset_graphics::VegetationSceneLiveElements::registerElement()</a>, <a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneLiveElements.html#a0e4b0559bcb1b1c4599b4a0be6379785">eve::asset_graphics::VegetationSceneLiveElements::snapshot()</a>, and <a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneLiveElements.html#aaf6aea10784a9d9f899a3c7478d1617c">eve::asset_graphics::VegetationSceneLiveElements::withdrawElement()</a>.</p>
+
+</div>
+</div>
+<a id="a4eb7d7332f904fa0f0a3284e4b487a84" name="a4eb7d7332f904fa0f0a3284e4b487a84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4eb7d7332f904fa0f0a3284e4b487a84">&#9670;&#160;</a></span>motion</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneMotion.html">VegetationSceneMotion</a> eve::asset_graphics::LoadedVegetationScene::motion</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a37e4217df4e03f935bf0b0379ea63ccc" name="a37e4217df4e03f935bf0b0379ea63ccc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37e4217df4e03f935bf0b0379ea63ccc">&#9670;&#160;</a></span>sourceGuid</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::asset_graphics::LoadedVegetationScene::sourceGuid</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab4efbc12408e584a390e1dbb3e4053f2" name="ab4efbc12408e584a390e1dbb3e4053f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4efbc12408e584a390e1dbb3e4053f2">&#9670;&#160;</a></span>variant</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1asset_1_1EvpackVariantSelection.html">asset::EvpackVariantSelection</a> eve::asset_graphics::LoadedVegetationScene::variant</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3f73cb8d55d85e9724fb6f5368c57d04" name="a3f73cb8d55d85e9724fb6f5368c57d04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f73cb8d55d85e9724fb6f5368c57d04">&#9670;&#160;</a></span>volume</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1asset__graphics_1_1VegetationSceneVolume.html">VegetationSceneVolume</a> eve::asset_graphics::LoadedVegetationScene::volume</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/asset/graphics/<a class="el" href="EvpackVegetationScene_8h.html">EvpackVegetationScene.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

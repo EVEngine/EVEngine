@@ -1,0 +1,746 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editing::EditableTargetState Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editing.html">editing</a></li><li class="navelem"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html">EditableTargetState</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pro-methods">Protected Member Functions</a> &#124;
+<a href="classeve_1_1editing_1_1EditableTargetState-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editing::EditableTargetState Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Dirty region and revision shared by every editable document target.  
+ <a href="classeve_1_1editing_1_1EditableTargetState.html#details">More...</a></p>
+
+<p><code>#include &lt;EditableTarget.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::editing::EditableTargetState:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1editing_1_1EditableTargetState.png" usemap="#eve::editing::EditableTargetState_map" alt=""/>
+  <map id="eve::editing::EditableTargetState_map" name="eve::editing::EditableTargetState_map">
+<area href="classeve_1_1editing_1_1IEditableTarget.html" title="IEditableTarget public API." alt="eve::editing::IEditableTarget" shape="rect" coords="0,0,359,24"/>
+<area href="classeve_1_1animation__editing_1_1AnimationClipDocumentTarget.html" title="UI-neutral animation clip document with reversible stable-id timeline edits." alt="eve::animation_editing::AnimationClipDocumentTarget" shape="rect" coords="369,112,728,136"/>
+<area href="classeve_1_1animation__editing_1_1ControlRigDocument.html" title="Transactional rig document. Owns typed state; owner thread only; no callbacks." alt="eve::animation_editing::ControlRigDocument" shape="rect" coords="369,168,728,192"/>
+<area href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html" title="Revisioned ArchSpace document target for Inspector, tools and automation." alt="eve::archspace_editing::ArchSpaceDocumentTarget" shape="rect" coords="369,224,728,248"/>
+<area href="classeve_1_1audio__editing_1_1AudioEffectChainTarget.html" title="Revisioned reversible serial effect chain independent of an audio backend." alt="eve::audio_editing::AudioEffectChainTarget" shape="rect" coords="369,280,728,304"/>
+<area href="classeve_1_1audio__editing_1_1AudioMixerTarget.html" title="Serializable mixer-bus hierarchy, including master bus." alt="eve::audio_editing::AudioMixerTarget" shape="rect" coords="369,336,728,360"/>
+<area href="classeve_1_1audio__editing_1_1AudioSourceTarget.html" title="Serializable audio-source authoring target independent of OpenAL handles." alt="eve::audio_editing::AudioSourceTarget" shape="rect" coords="369,392,728,416"/>
+<area href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html" title="Revisioned image/Live2D/VRoid Avatar authoring asset." alt="eve::avatar_editing::AvatarDocumentTarget" shape="rect" coords="369,448,728,472"/>
+<area href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html" title="Revisioned BiomeRules asset." alt="eve::biome_editing::BiomeDocumentTarget" shape="rect" coords="369,504,728,528"/>
+<area href="classeve_1_1building__editing_1_1BuildingAssemblyTarget.html" title="Whole-house transaction target sharing the canonical runtime world state. @ownership Borrows a world;..." alt="eve::building_editing::BuildingAssemblyTarget" shape="rect" coords="369,560,728,584"/>
+<area href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html" title="Live PlacementWorld target with reversible place/move/remove operations." alt="eve::building_editing::BuildingPlacementTarget" shape="rect" coords="369,616,728,640"/>
+<area href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html" title="Revisioned camera-rig and director-timeline editing document." alt="eve::camera_editing::CameraDocumentTarget" shape="rect" coords="369,672,728,696"/>
+<area href="classeve_1_1crowd__editing_1_1CrowdDocumentTarget.html" title="UI-neutral agent/zone/path document with reversible domain operations." alt="eve::crowd_editing::CrowdDocumentTarget" shape="rect" coords="369,728,728,752"/>
+<area href="classeve_1_1decal__editing_1_1DecalDocumentTarget.html" title="Stable, serializable authoring document for one decal." alt="eve::decal_editing::DecalDocumentTarget" shape="rect" coords="369,784,728,808"/>
+<area href="classeve_1_1definitions__editing_1_1DefinitionDocument.html" title="UI-neutral versioned definition asset and cross-reference model." alt="eve::definitions_editing::DefinitionDocument" shape="rect" coords="369,840,728,864"/>
+<area href="classeve_1_1editor_1_1EditorCurveDocument.html" title="UI-neutral reversible curve and gradient timeline document." alt="eve::editor::EditorCurveDocument" shape="rect" coords="369,896,728,920"/>
+<area href="classeve_1_1editor_1_1PluginPermissionTarget.html" title="Revisioned plugin permission policy with reversible, auditable grants." alt="eve::editor::PluginPermissionTarget" shape="rect" coords="369,952,728,976"/>
+<area href="classeve_1_1editor_1_1ProjectSettingsTarget.html" title="Schema-driven, reversible settings target with secret-reference enforcement." alt="eve::editor::ProjectSettingsTarget" shape="rect" coords="369,1008,728,1032"/>
+<area href="classeve_1_1fluids__editing_1_1FluidSimulationTarget.html" title="Reversible property document for fluid simulation authoring." alt="eve::fluids_editing::FluidSimulationTarget" shape="rect" coords="369,1064,728,1088"/>
+<area href="classeve_1_1fluids__editing_1_1SurfaceFluidTarget.html" title="Reversible document for surface droplets, wet traces and material response." alt="eve::fluids_editing::SurfaceFluidTarget" shape="rect" coords="369,1120,728,1144"/>
+<area href="classeve_1_1fluids__editing_1_1VolumeFluidTarget.html" title="Reversible schema-driven document for native volume-fluid solver settings. @ownership Owns only autho..." alt="eve::fluids_editing::VolumeFluidTarget" shape="rect" coords="369,1176,728,1200"/>
+<area href="classeve_1_1gpuagents__editing_1_1GpuAgentsDocumentTarget.html" title="Reversible document for GPU Agents effect authoring." alt="eve::gpuagents_editing::GpuAgentsDocumentTarget" shape="rect" coords="369,1232,728,1256"/>
+<area href="classeve_1_1hd2d__editing_1_1Hd2dDocumentTarget.html" title="Revisioned HD-2D sprite/tilemap presentation asset." alt="eve::hd2d_editing::Hd2dDocumentTarget" shape="rect" coords="369,1288,728,1312"/>
+<area href="classeve_1_1housegen__editing_1_1HouseGenDocumentTarget.html" title="Revisioned component-kit and deterministic generation-request asset." alt="eve::housegen_editing::HouseGenDocumentTarget" shape="rect" coords="369,1344,728,1368"/>
+<area href="classeve_1_1level__editing_1_1TileBufferTarget.html" title="Non-owning IIntFieldTarget adapter for TileBuffer." alt="eve::level_editing::TileBufferTarget" shape="rect" coords="369,1400,728,1424"/>
+<area href="classeve_1_1lighting__editing_1_1LightingPropertyTargetBase.html" title="Shared property-document implementation for light and environment targets." alt="eve::lighting_editing::LightingPropertyTargetBase" shape="rect" coords="369,1456,728,1480"/>
+<area href="classeve_1_1map__editing_1_1MapDocumentTarget.html" title="UI-neutral map structure document with reversible domain operations." alt="eve::map_editing::MapDocumentTarget" shape="rect" coords="369,1512,728,1536"/>
+<area href="classeve_1_1material__editing_1_1MaterialBatchTarget.html" title="One editor transaction target for mixed-value, multi-material property editing. Owns all authoring do..." alt="eve::material_editing::MaterialBatchTarget" shape="rect" coords="369,1568,728,1592"/>
+<area href="classeve_1_1material__editing_1_1MaterialDocumentTarget.html" title="UI-neutral, serializable material authoring target." alt="eve::material_editing::MaterialDocumentTarget" shape="rect" coords="369,1624,728,1648"/>
+<area href="classeve_1_1physics__editing_1_1PhysicsColliderTarget.html" title="Serializable, backend-neutral 2D/3D collider authoring target." alt="eve::physics_editing::PhysicsColliderTarget" shape="rect" coords="369,1680,728,1704"/>
+<area href="classeve_1_1physics__editing_1_1PhysicsJointTarget.html" title="Serializable joint authoring target using stable body references." alt="eve::physics_editing::PhysicsJointTarget" shape="rect" coords="369,1736,728,1760"/>
+<area href="classeve_1_1procgen__editing_1_1SplinePathDocument.html" title="Owning spline authoring document with transactional operations and schema-versioned snapshots." alt="eve::procgen_editing::SplinePathDocument" shape="rect" coords="369,1792,728,1816"/>
+<area href="classeve_1_1procgen__editing_1_1TextureRecipeTarget.html" title="Revisioned, schema-driven procedural texture recipe asset." alt="eve::procgen_editing::TextureRecipeTarget" shape="rect" coords="369,1848,728,1872"/>
+<area href="classeve_1_1scene__editing_1_1SceneTargetBase.html" title="Shared in-memory scene target implementation for document/runtime adapters." alt="eve::scene_editing::SceneTargetBase" shape="rect" coords="369,1904,728,1928"/>
+<area href="classeve_1_1sceneloader__editing_1_1SceneImportTarget.html" title="EVENGINE_API_ORCHESTRATION public API." alt="eve::sceneloader_editing::SceneImportTarget" shape="rect" coords="369,1960,728,1984"/>
+<area href="classeve_1_1social__editing_1_1SocialDocumentTarget.html" title="UI-neutral revisioned social graph authoring document." alt="eve::social_editing::SocialDocumentTarget" shape="rect" coords="369,2016,728,2040"/>
+<area href="classeve_1_1spawn__editing_1_1SpawnDocumentTarget.html" title="Authoritative sidecar source and immutable compiled projection, independent of runtime SpawnWorld...." alt="eve::spawn_editing::SpawnDocumentTarget" shape="rect" coords="369,2072,728,2096"/>
+<area href="classeve_1_1spawn__editing_1_1SpawnTemplateDocumentTarget.html" title="Authoritative template source and immutable compiled projection, independent of runtime SpawnWorld...." alt="eve::spawn_editing::SpawnTemplateDocumentTarget" shape="rect" coords="369,2128,728,2152"/>
+<area href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html" title="Revisioned SpriteStack bake preset with reusable Inspector metadata." alt="eve::spritestack_editing::SpriteStackDocumentTarget" shape="rect" coords="369,2184,728,2208"/>
+<area href="classeve_1_1stylize__editing_1_1MeshVfxAssetTarget.html" title="Transactional editor target for one canonical MeshVfxAsset document. @ownership Owns the authoritativ..." alt="eve::stylize_editing::MeshVfxAssetTarget" shape="rect" coords="369,2240,728,2264"/>
+<area href="classeve_1_1stylize__editing_1_1StylizeRecipeTarget.html" title="Serializable ordered style recipe with dynamic parameter Inspector." alt="eve::stylize_editing::StylizeRecipeTarget" shape="rect" coords="369,2296,728,2320"/>
+<area href="classeve_1_1ui__editing_1_1UiDocumentTarget.html" title="Serializable UI authoring document with hierarchy and inspector capabilities." alt="eve::ui_editing::UiDocumentTarget" shape="rect" coords="369,2352,728,2376"/>
+<area href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html" title="Serializable catalog of named UI themes with one active publication slot." alt="eve::ui_editing::UiThemeCatalogTarget" shape="rect" coords="369,2408,728,2432"/>
+<area href="classeve_1_1virtualgeometry__editing_1_1VirtualGeometryDocumentTarget.html" title="Revisioned VirtualGeometry importer preset." alt="eve::virtualgeometry_editing::VirtualGeometryDocumentTarget" shape="rect" coords="369,2464,728,2488"/>
+<area href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html" title="Revisioned project of MagicaVoxel-style sculpted models." alt="eve::voxel_editing::VoxelCatalogTarget" shape="rect" coords="369,2520,728,2544"/>
+<area href="classeve_1_1voxel__editing_1_1VoxelPaletteTarget.html" title="Revisioned Voxel CubeType palette with face-material Inspector." alt="eve::voxel_editing::VoxelPaletteTarget" shape="rect" coords="369,2576,728,2600"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a907871db41393a1121a88372f0c31b05" id="r_a907871db41393a1121a88372f0c31b05"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a907871db41393a1121a88372f0c31b05">EditableTargetState</a> (<a class="el" href="namespaceeve_1_1editing.html#a016bb7e827fad22a647b2c269348f3e8">Revision</a> initial=1)</td></tr>
+<tr class="memdesc:a907871db41393a1121a88372f0c31b05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the shared state with an explicit initial revision.  <br /></td></tr>
+<tr class="separator:a907871db41393a1121a88372f0c31b05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4504221484ea1a8187d9eca40877f891" id="r_a4504221484ea1a8187d9eca40877f891"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1editing_1_1EditRegion.html">EditRegion</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a4504221484ea1a8187d9eca40877f891">dirtyRegion</a> () const override</td></tr>
+<tr class="memdesc:a4504221484ea1a8187d9eca40877f891"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the accumulated dirty region.  <br /></td></tr>
+<tr class="separator:a4504221484ea1a8187d9eca40877f891"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a83edf3a3d1c9f54a5dee73ac095087ef" id="r_a83edf3a3d1c9f54a5dee73ac095087ef"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a83edf3a3d1c9f54a5dee73ac095087ef">clearDirtyRegion</a> () override</td></tr>
+<tr class="memdesc:a83edf3a3d1c9f54a5dee73ac095087ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Discard the dirty region; the revision does not change.  <br /></td></tr>
+<tr class="separator:a83edf3a3d1c9f54a5dee73ac095087ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac367ba5b7c9c3b66876251c418432c84" id="r_ac367ba5b7c9c3b66876251c418432c84"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ac367ba5b7c9c3b66876251c418432c84">revision</a> () const override</td></tr>
+<tr class="memdesc:ac367ba5b7c9c3b66876251c418432c84"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the current revision.  <br /></td></tr>
+<tr class="separator:ac367ba5b7c9c3b66876251c418432c84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa87053d78c6fd5c4c7b5956f023cebd9" id="r_aa87053d78c6fd5c4c7b5956f023cebd9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a016bb7e827fad22a647b2c269348f3e8">Revision</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#aa87053d78c6fd5c4c7b5956f023cebd9">revisionValue</a> () const noexcept</td></tr>
+<tr class="memdesc:aa87053d78c6fd5c4c7b5956f023cebd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the revision as the shared protocol revision type.  <br /></td></tr>
+<tr class="separator:aa87053d78c6fd5c4c7b5956f023cebd9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1editing_1_1IEditableTarget"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1editing_1_1IEditableTarget')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html">eve::editing::IEditableTarget</a></td></tr>
+<tr class="memitem:aef4699204241c733a4ea7ae39bfdb9fc inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_aef4699204241c733a4ea7ae39bfdb9fc"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#aef4699204241c733a4ea7ae39bfdb9fc">~IEditableTarget</a> ()=default</td></tr>
+<tr class="memdesc:aef4699204241c733a4ea7ae39bfdb9fc inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html" title="IEditableTarget public API.">IEditableTarget</a> resources.  <br /></td></tr>
+<tr class="separator:aef4699204241c733a4ea7ae39bfdb9fc inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06480dbea1cae62902c62fcd7a5ac194 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_a06480dbea1cae62902c62fcd7a5ac194"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="namespaceeve_1_1editing.html#a2b0f525a0b733bb08ccf8109b114213b">TargetId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#a06480dbea1cae62902c62fcd7a5ac194">targetId</a> () const =0</td></tr>
+<tr class="memdesc:a06480dbea1cae62902c62fcd7a5ac194 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Target id.  <br /></td></tr>
+<tr class="separator:a06480dbea1cae62902c62fcd7a5ac194 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af13b7927d4f01f4fe487f199b42bf5ae inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_af13b7927d4f01f4fe487f199b42bf5ae"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="structeve_1_1editing_1_1TargetDescriptor.html">TargetDescriptor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#af13b7927d4f01f4fe487f199b42bf5ae">describe</a> () const</td></tr>
+<tr class="memdesc:af13b7927d4f01f4fe487f199b42bf5ae inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Describe the target for tools and automation.  <br /></td></tr>
+<tr class="separator:af13b7927d4f01f4fe487f199b42bf5ae inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e202dd6b1ca3b75e726a90a82081653 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_a3e202dd6b1ca3b75e726a90a82081653"><td class="memItemLeft" align="right" valign="top">virtual void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#a3e202dd6b1ca3b75e726a90a82081653">queryCapability</a> (const <a class="el" href="namespaceeve_1_1editing.html#a80e450b5eb4cf0da7c013972cc572568">CapabilityId</a> &amp;<a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#a1e541660312c789b59e0a247f6e614ac">capability</a>)</td></tr>
+<tr class="memdesc:a3e202dd6b1ca3b75e726a90a82081653 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query an optional stable capability.  <br /></td></tr>
+<tr class="separator:a3e202dd6b1ca3b75e726a90a82081653 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e541660312c789b59e0a247f6e614ac inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_a1e541660312c789b59e0a247f6e614ac"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </td></tr>
+<tr class="memitem:a1e541660312c789b59e0a247f6e614ac inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">eve::OptionalRef</a>&lt; <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#a1e541660312c789b59e0a247f6e614ac">capability</a> ()</td></tr>
+<tr class="memdesc:a1e541660312c789b59e0a247f6e614ac inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query a capability through its interface-owned stable identity.  <br /></td></tr>
+<tr class="separator:a1e541660312c789b59e0a247f6e614ac inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9b1ff8c3e6303775341b3ef9a4cf804 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_ac9b1ff8c3e6303775341b3ef9a4cf804"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </td></tr>
+<tr class="memitem:ac9b1ff8c3e6303775341b3ef9a4cf804 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">eve::OptionalRef</a>&lt; const <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#ac9b1ff8c3e6303775341b3ef9a4cf804">capability</a> () const</td></tr>
+<tr class="memdesc:ac9b1ff8c3e6303775341b3ef9a4cf804 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capability.  <br /></td></tr>
+<tr class="separator:ac9b1ff8c3e6303775341b3ef9a4cf804 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0f1bd1f6a96f49d37c185f6a3579d6c inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_ab0f1bd1f6a96f49d37c185f6a3579d6c"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </td></tr>
+<tr class="memitem:ab0f1bd1f6a96f49d37c185f6a3579d6c inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#ab0f1bd1f6a96f49d37c185f6a3579d6c">query</a> ()</td></tr>
+<tr class="memdesc:ab0f1bd1f6a96f49d37c185f6a3579d6c inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queries query.  <br /></td></tr>
+<tr class="separator:ab0f1bd1f6a96f49d37c185f6a3579d6c inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac235d153455fc2615a8857551d588812 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_ac235d153455fc2615a8857551d588812"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </td></tr>
+<tr class="memitem:ac235d153455fc2615a8857551d588812 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memTemplItemLeft" align="right" valign="top">const <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#ac235d153455fc2615a8857551d588812">query</a> () const</td></tr>
+<tr class="memdesc:ac235d153455fc2615a8857551d588812 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queries query.  <br /></td></tr>
+<tr class="separator:ac235d153455fc2615a8857551d588812 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Protected Member Functions</h2></td></tr>
+<tr class="memitem:ab6b490fd192a7f775999269e04a094e0" id="r_ab6b490fd192a7f775999269e04a094e0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ab6b490fd192a7f775999269e04a094e0">widenDirty</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="memdesc:ab6b490fd192a7f775999269e04a094e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Widen the dirty region without advancing the revision.  <br /></td></tr>
+<tr class="separator:ab6b490fd192a7f775999269e04a094e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a322a39184f2831548d99487624d2af0c" id="r_a322a39184f2831548d99487624d2af0c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a322a39184f2831548d99487624d2af0c">widenDirty</a> (const <a class="el" href="structeve_1_1editing_1_1EditRegion.html">EditRegion</a> &amp;<a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>)</td></tr>
+<tr class="memdesc:a322a39184f2831548d99487624d2af0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Widen the dirty region without advancing the revision.  <br /></td></tr>
+<tr class="separator:a322a39184f2831548d99487624d2af0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:affab30b07de004b25672fac4f5aceeb7" id="r_affab30b07de004b25672fac4f5aceeb7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#affab30b07de004b25672fac4f5aceeb7">widenDirty</a> ()</td></tr>
+<tr class="memdesc:affab30b07de004b25672fac4f5aceeb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark an unknown area dirty without advancing the revision.  <br /></td></tr>
+<tr class="separator:affab30b07de004b25672fac4f5aceeb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24a23a1d06c58cf15ed359c6a0abbf28" id="r_a24a23a1d06c58cf15ed359c6a0abbf28"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a24a23a1d06c58cf15ed359c6a0abbf28">bumpRevision</a> ()</td></tr>
+<tr class="memdesc:a24a23a1d06c58cf15ed359c6a0abbf28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance the revision without touching the dirty region.  <br /></td></tr>
+<tr class="separator:a24a23a1d06c58cf15ed359c6a0abbf28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a095988c1a527744a8a61983f1bb70fe4" id="r_a095988c1a527744a8a61983f1bb70fe4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a095988c1a527744a8a61983f1bb70fe4">setRevision</a> (<a class="el" href="namespaceeve_1_1editing.html#a016bb7e827fad22a647b2c269348f3e8">Revision</a> <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ac367ba5b7c9c3b66876251c418432c84">revision</a>)</td></tr>
+<tr class="memdesc:a095988c1a527744a8a61983f1bb70fe4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adopt a revision observed elsewhere, without advancing it.  <br /></td></tr>
+<tr class="separator:a095988c1a527744a8a61983f1bb70fe4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa249681bf525d4450fcbb223a5e77e84" id="r_aa249681bf525d4450fcbb223a5e77e84"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#aa249681bf525d4450fcbb223a5e77e84">setDirtyRegion</a> (const <a class="el" href="structeve_1_1editing_1_1EditRegion.html">EditRegion</a> &amp;<a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>)</td></tr>
+<tr class="memdesc:aa249681bf525d4450fcbb223a5e77e84"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the dirty region wholesale, without advancing the revision.  <br /></td></tr>
+<tr class="separator:aa249681bf525d4450fcbb223a5e77e84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4fcc01717dc32a588217610ebcdca4c6" id="r_a4fcc01717dc32a588217610ebcdca4c6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a4fcc01717dc32a588217610ebcdca4c6">markDirty</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="memdesc:a4fcc01717dc32a588217610ebcdca4c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Include one cell in the dirty region and advance the revision.  <br /></td></tr>
+<tr class="separator:a4fcc01717dc32a588217610ebcdca4c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9ae4ea4a88ec3f17a721419dc425460" id="r_ae9ae4ea4a88ec3f17a721419dc425460"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ae9ae4ea4a88ec3f17a721419dc425460">markDirty</a> (const <a class="el" href="structeve_1_1editing_1_1EditRegion.html">EditRegion</a> &amp;<a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>)</td></tr>
+<tr class="memdesc:ae9ae4ea4a88ec3f17a721419dc425460"><td class="mdescLeft">&#160;</td><td class="mdescRight">Include a whole region and advance the revision.  <br /></td></tr>
+<tr class="separator:ae9ae4ea4a88ec3f17a721419dc425460"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8622d41bf7cafebdcb8b659504c676fe" id="r_a8622d41bf7cafebdcb8b659504c676fe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a8622d41bf7cafebdcb8b659504c676fe">markDirty</a> ()</td></tr>
+<tr class="memdesc:a8622d41bf7cafebdcb8b659504c676fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark an unknown area dirty and advance the revision.  <br /></td></tr>
+<tr class="separator:a8622d41bf7cafebdcb8b659504c676fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Dirty region and revision shared by every editable document target. </p>
+<p>Inherit this instead of hand-writing the dirty-region accessors, the revision accessor and their two members in each target. Identity (targetId) and the descriptor's type and capability list stay per-target; only the state is common. Mutation goes through the helpers below rather than through the members, so a target cannot advance its revision without recording what changed. The initial revision is a constructor argument because targets legitimately differ: some start at the first revision, some at "not yet
+revised".</p>
+<p>@ownership Non-owning shared state: a derived target owns this subobject and the state owns only its dirty region and revision values. @lifetime The subobject lives exactly as long as the derived target; the accessors return by value, so no reference escapes. @thread Editing/protocol thread of the owning target; no synchronization is provided here. @reentrancy Side-effect free accessors; the protected mutators touch only this subobject and never invoke callbacks. </p><dl class="section remark"><dt>Remarks</dt><dd>Revision here is <a class="el" href="namespaceeve_1_1editing.html#a016bb7e827fad22a647b2c269348f3e8">editing::Revision</a>, the protocol's plain 64-bit revision, not the <a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84" title="Monotonic content/state revision used for optimistic-concurrency checks.">eve::Revision</a> strong type used by property providers. Keeping the protocol boundary on the plain integer is deliberate: ExpectedRevision/BaseRevision are plain integers too.</dd></dl>
+<p><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html" title="Dirty region and revision shared by every editable document target.">EditableTargetState</a> public API. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a907871db41393a1121a88372f0c31b05" name="a907871db41393a1121a88372f0c31b05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a907871db41393a1121a88372f0c31b05">&#9670;&#160;</a></span>EditableTargetState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::editing::EditableTargetState::EditableTargetState </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1editing.html#a016bb7e827fad22a647b2c269348f3e8">Revision</a>&#160;</td>
+          <td class="paramname"><em>initial</em> = <code>1</code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs the shared state with an explicit initial revision. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a24a23a1d06c58cf15ed359c6a0abbf28" name="a24a23a1d06c58cf15ed359c6a0abbf28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24a23a1d06c58cf15ed359c6a0abbf28">&#9670;&#160;</a></span>bumpRevision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editing::EditableTargetState::bumpRevision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Advance the revision without touching the dirty region. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#a29085ba3571aa4fa76eef56cdea0b837">eve::avatar_editing::AvatarDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1hd2d__editing_1_1Hd2dDocumentTarget.html#a956d5b29f04fdbdbcd7f484fc51253fb">eve::hd2d_editing::Hd2dDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#ad58992be9d5f8d0e5b9a4e50cab0de86">eve::biome_editing::BiomeDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1TextureRecipeTarget.html#a83f460a6a98bd5f01a2eda284d9b50ca">eve::procgen_editing::TextureRecipeTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1sceneloader__editing_1_1SceneImportTarget.html#ab61e2e83d99e80c193ccd72c0dd2a143">eve::sceneloader_editing::SceneImportTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html#a08ea7240dbd2e22d692fc9cd135ea363">eve::voxel_editing::VoxelCatalogTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelPaletteTarget.html#afa638647d76b42bbac2b61e4d41c8c53">eve::voxel_editing::VoxelPaletteTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationClipDocumentTarget.html#a7847466cf6b3d237d1a6c6116f1447ba">eve::animation_editing::AnimationClipDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a2f43efdcbdfcc5f86b7526c923f5635b">eve::archspace_editing::ArchSpaceDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioEffectChainTarget.html#af860441ab01a8e5add35f23751eeab5d">eve::audio_editing::AudioEffectChainTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html#af5e1ce9f74ddb2b51b5f546ddb8a7824">eve::audio_editing::AudioSourceTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioMixerTarget.html#abaccfee3ed3606ec499ffdbe6349ac22">eve::audio_editing::AudioMixerTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#a009893cece4c93bbd8af2f390a90ec2c">eve::camera_editing::CameraDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1crowd__editing_1_1CrowdDocumentTarget.html#ac760e1e01a332e175e8256189ea2f1be">eve::crowd_editing::CrowdDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1decal__editing_1_1DecalDocumentTarget.html#a2638368352c63eb037f3e007b40e9e93">eve::decal_editing::DecalDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionDocument.html#ad7ca253ce7446ffa3e73de5b5e312e2c">eve::definitions_editing::DefinitionDocument::applyDomainOperation()</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#aa3ade714805e4cd800867ae5f1ff05e8">eve::editor::EditorCurveDocument::applyDomainOperation()</a>, <a class="el" href="classeve_1_1editor_1_1PluginPermissionTarget.html#acc018bc3850e3f3ec9dbb9697217d2fd">eve::editor::PluginPermissionTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1editor_1_1ProjectSettingsTarget.html#adfd88bbee05a54efe85f20501d645ac7">eve::editor::ProjectSettingsTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1FluidSimulationTarget.html#a3941321b27e586d9b6ecebf7c35265ca">eve::fluids_editing::FluidSimulationTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1SurfaceFluidTarget.html#ac5299cda508f3e75e8ecf62f1bc5cda4">eve::fluids_editing::SurfaceFluidTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1VolumeFluidTarget.html#a0e94b25152e5ef0521e3de852a920075">eve::fluids_editing::VolumeFluidTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1gpuagents__editing_1_1GpuAgentsDocumentTarget.html#ae53dc5545e93983dd7dd334d4b648a3f">eve::gpuagents_editing::GpuAgentsDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1lighting__editing_1_1LightingPropertyTargetBase.html#a42e39fe8bfbf7b193c3d2cbb9da5ecec">eve::lighting_editing::LightingPropertyTargetBase::applyDomainOperation()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialDocumentTarget.html#ab450a8a2fe3595e0a8185bd75e433f36">eve::material_editing::MaterialDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1map__editing_1_1MapDocumentTarget.html#ae8000e764510d0365381b05868c77acf">eve::map_editing::MapDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsColliderTarget.html#ae25c6fad33ba3c9f85acf1344bcf2fb8">eve::physics_editing::PhysicsColliderTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsJointTarget.html#aa12b89173ab7990f9d41265250db569e">eve::physics_editing::PhysicsJointTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1housegen__editing_1_1HouseGenDocumentTarget.html#ad3c5b6a2cbe98b910956e94fac96f3b0">eve::housegen_editing::HouseGenDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDocument.html#aa8816dddff5e7c770b058274ad3e74ec">eve::procgen_editing::SplinePathDocument::applyDomainOperation()</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneTargetBase.html#a69b68f95e2e096999f69dd824927d6a3">eve::scene_editing::SceneTargetBase::applyDomainOperation()</a>, <a class="el" href="classeve_1_1social__editing_1_1SocialDocumentTarget.html#a6f13f436e261e27189a92b0b4f09d2b3">eve::social_editing::SocialDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#a20c641d93e04d497695b22443d36260c">eve::spritestack_editing::SpriteStackDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1MeshVfxAssetTarget.html#a47d5d451f7e74200600bc5a91b3c2e87">eve::stylize_editing::MeshVfxAssetTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1StylizeRecipeTarget.html#affc127ede4c6547ad9b0153fabe9b74a">eve::stylize_editing::StylizeRecipeTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#a812674bcf81b8556c4976719c6ca6f6f">eve::ui_editing::UiDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#a7fa5d7e4740c8c61b9634003c3c9917e">eve::ui_editing::UiThemeCatalogTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1virtualgeometry__editing_1_1VirtualGeometryDocumentTarget.html#aec798cda2bdc644f6b6239a54ab30445">eve::virtualgeometry_editing::VirtualGeometryDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1animation__editing_1_1ControlRigDocument.html#ad51fd1d906e80a97ab32ea76b10b65ae">eve::animation_editing::ControlRigDocument::applyDomainOperation()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioEffectChainTarget.html#a6d40f7ce1b1794d1fb7f602077adf7d1">eve::audio_editing::AudioEffectChainTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html#a0408945b1ae91a49f51cebcd6140aee5">eve::audio_editing::AudioSourceTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioMixerTarget.html#a4ae7fed411cbd29d9745cff89c145961">eve::audio_editing::AudioMixerTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1crowd__editing_1_1CrowdDocumentTarget.html#a9633c1853b20c1858c020ce4b315c8e0">eve::crowd_editing::CrowdDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1editor_1_1PluginPermissionTarget.html#a0854773831d8ec70a6f09df0711eaf75">eve::editor::PluginPermissionTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1editor_1_1ProjectSettingsTarget.html#a25a03ff5ca055c87569c099a84a00819">eve::editor::ProjectSettingsTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1FluidSimulationTarget.html#a63bd060f985575907b1dd22cbffc85d1">eve::fluids_editing::FluidSimulationTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1SurfaceFluidTarget.html#af79a7de43398cc926ee726393bdf5c93">eve::fluids_editing::SurfaceFluidTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1VolumeFluidTarget.html#a6caca2b65f08d1c8aae5a3af19db3891">eve::fluids_editing::VolumeFluidTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1gpuagents__editing_1_1GpuAgentsDocumentTarget.html#aa9dfcc9ed1f2bd57a57fc88326515f96">eve::gpuagents_editing::GpuAgentsDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1lighting__editing_1_1LightingPropertyTargetBase.html#acf44a83db28722dddd143f63a4bd1366">eve::lighting_editing::LightingPropertyTargetBase::loadSnapshot()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialDocumentTarget.html#af62d116e2045260b2dd6a1275a60d7ee">eve::material_editing::MaterialDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1map__editing_1_1MapDocumentTarget.html#a8989cb91dab457d93577684f2134263a">eve::map_editing::MapDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsColliderTarget.html#a757b98a9f50fd9ee9498d14cbe44233d">eve::physics_editing::PhysicsColliderTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1social__editing_1_1SocialDocumentTarget.html#a174d67412181448b14bc933e01ace640">eve::social_editing::SocialDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#af70dcf5721cd411c9e58248ffbc56bd0">eve::ui_editing::UiDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#a2a0dee8a3eddfa208e2ef7a2bee11324">eve::ui_editing::UiThemeCatalogTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a8622d41bf7cafebdcb8b659504c676fe">markDirty()</a>, <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ae9ae4ea4a88ec3f17a721419dc425460">markDirty()</a>, <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a4fcc01717dc32a588217610ebcdca4c6">markDirty()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionDocument.html#ad8a804bf760451caafad3ded0af1206a">eve::definitions_editing::DefinitionDocument::setJson()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionDocument.html#a4b8c2a73bf1d537a50adb736685e9a52">eve::definitions_editing::DefinitionDocument::setReferences()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionDocument.html#a6ccb07454b9f01d206c22888542346be">eve::definitions_editing::DefinitionDocument::setVersion()</a>, and <a class="el" href="classeve_1_1level__editing_1_1TileBufferTarget.html#a4a3adb9296bd030c534261bc9788737b">eve::level_editing::TileBufferTarget::writeInt()</a>.</p>
+
+</div>
+</div>
+<a id="a83edf3a3d1c9f54a5dee73ac095087ef" name="a83edf3a3d1c9f54a5dee73ac095087ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83edf3a3d1c9f54a5dee73ac095087ef">&#9670;&#160;</a></span>clearDirtyRegion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editing::EditableTargetState::clearDirtyRegion </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Discard the dirty region; the revision does not change. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#ae43ff3afd87b4ddbaced52ce78884f50">eve::editing::IEditableTarget</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1animation__editor_1_1ControlRigEditor_1_1Impl_1_1LiveTarget.html#a662b2bd2966a38efece0fbc30a833ea0">eve::animation_editor::ControlRigEditor::Impl::LiveTarget::clearDirtyRegion()</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ab29c7e29c60e9232c9e5c392ecd65c12">eve::editor::EditorCurveDocument::loadSnapshot()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDocument.html#ac3af461c3d2e98c034f1b9753b68fdd1">eve::procgen_editing::SplinePathDocument::loadSnapshot()</a>.</p>
+
+</div>
+</div>
+<a id="a4504221484ea1a8187d9eca40877f891" name="a4504221484ea1a8187d9eca40877f891"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4504221484ea1a8187d9eca40877f891">&#9670;&#160;</a></span>dirtyRegion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1editing_1_1EditRegion.html">EditRegion</a> eve::editing::EditableTargetState::dirtyRegion </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the accumulated dirty region. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#aeac913a69164ac273c8461e47baaa237">eve::editing::IEditableTarget</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editing_1_1SpawnDocumentTarget.html#a0e52bcbdb01575dda846cda8e3d4cdc6">eve::spawn_editing::SpawnDocumentTarget::cloneDomainState()</a>, <a class="el" href="classeve_1_1spawn__editing_1_1SpawnTemplateDocumentTarget.html#a8d37bc23aaa1aa3019846994e0eda9e5">eve::spawn_editing::SpawnTemplateDocumentTarget::cloneDomainState()</a>, <a class="el" href="structeve_1_1animation__editor_1_1ControlRigEditor_1_1Impl_1_1LiveTarget.html#acfbf383d4c79b95f0649c714c914e763">eve::animation_editor::ControlRigEditor::Impl::LiveTarget::dirtyRegion()</a>, and <a class="el" href="classeve_1_1stylize__editing_1_1MeshVfxAssetTarget.html#a78e74a5a1fdace0b5a27abe6b297621f">eve::stylize_editing::MeshVfxAssetTarget::operator=()</a>.</p>
+
+</div>
+</div>
+<a id="a8622d41bf7cafebdcb8b659504c676fe" name="a8622d41bf7cafebdcb8b659504c676fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8622d41bf7cafebdcb8b659504c676fe">&#9670;&#160;</a></span>markDirty() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editing::EditableTargetState::markDirty </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mark an unknown area dirty and advance the revision. </p>
+<p>Widen dirty.</p>
+<p>Bump revision.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a24a23a1d06c58cf15ed359c6a0abbf28">bumpRevision()</a>, and <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#affab30b07de004b25672fac4f5aceeb7">widenDirty()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editing_1_1SpawnDocumentTarget.html#a8d5d936e51acf7f9ef3a0e9cdc8c6b44">eve::spawn_editing::SpawnDocumentTarget::applyDomainOperation()</a>, and <a class="el" href="classeve_1_1spawn__editing_1_1SpawnTemplateDocumentTarget.html#abcb2523d977eb149f88e9b6d476f84c5">eve::spawn_editing::SpawnTemplateDocumentTarget::applyDomainOperation()</a>.</p>
+
+</div>
+</div>
+<a id="ae9ae4ea4a88ec3f17a721419dc425460" name="ae9ae4ea4a88ec3f17a721419dc425460"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9ae4ea4a88ec3f17a721419dc425460">&#9670;&#160;</a></span>markDirty() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editing::EditableTargetState::markDirty </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editing_1_1EditRegion.html">EditRegion</a> &amp;&#160;</td>
+          <td class="paramname"><em>region</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Include a whole region and advance the revision. </p>
+<p>Widen dirty.</p>
+<p>Bump revision.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a24a23a1d06c58cf15ed359c6a0abbf28">bumpRevision()</a>, <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>, and <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#affab30b07de004b25672fac4f5aceeb7">widenDirty()</a>.</p>
+
+</div>
+</div>
+<a id="a4fcc01717dc32a588217610ebcdca4c6" name="a4fcc01717dc32a588217610ebcdca4c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fcc01717dc32a588217610ebcdca4c6">&#9670;&#160;</a></span>markDirty() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editing::EditableTargetState::markDirty </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Include one cell in the dirty region and advance the revision. </p>
+<p>Widen dirty.</p>
+<p>Bump revision.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a24a23a1d06c58cf15ed359c6a0abbf28">bumpRevision()</a>, <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#affab30b07de004b25672fac4f5aceeb7">widenDirty()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="ac367ba5b7c9c3b66876251c418432c84" name="ac367ba5b7c9c3b66876251c418432c84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac367ba5b7c9c3b66876251c418432c84">&#9670;&#160;</a></span>revision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::editing::EditableTargetState::revision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the current revision. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#af0b05b2d46d2bef1c3fdc3d8bc6e56ad">eve::editing::IEditableTarget</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editing_1_1SpawnDocumentTarget.html#a8d5d936e51acf7f9ef3a0e9cdc8c6b44">eve::spawn_editing::SpawnDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1spawn__editing_1_1SpawnTemplateDocumentTarget.html#abcb2523d977eb149f88e9b6d476f84c5">eve::spawn_editing::SpawnTemplateDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#aa0c50443b92cc5e6433ffb1b0a3f1ff6">eve::ui_editor::UiThemeEditor::applyPreviewHost()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#ac9bf752fd329509ccf9637fb3a71c1b0">eve::building_editing::BuildingEdgeCurveDragSession::beginDrag()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#a60b9595ebd745847e58942caa7e9f07d">eve::procgen_editing::SplinePathDragSession::beginDrag()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemePreviewService.html#a6f05b774adf0ed33d5988e806d38e476">eve::ui_editing::UiThemePreviewService::build()</a>, <a class="el" href="classeve_1_1spawn__editing_1_1SpawnDocumentTarget.html#a0e52bcbdb01575dda846cda8e3d4cdc6">eve::spawn_editing::SpawnDocumentTarget::cloneDomainState()</a>, <a class="el" href="classeve_1_1spawn__editing_1_1SpawnTemplateDocumentTarget.html#a8d37bc23aaa1aa3019846994e0eda9e5">eve::spawn_editing::SpawnTemplateDocumentTarget::cloneDomainState()</a>, <a class="el" href="classeve_1_1spawn__editing_1_1SpawnDocumentTarget.html#a2f8d7a7a6a9f786a8c55103f5e55b3f6">eve::spawn_editing::SpawnDocumentTarget::commitDomainState()</a>, <a class="el" href="classeve_1_1spawn__editing_1_1SpawnTemplateDocumentTarget.html#a58f7edce106e8a18d716e306af0fd94b">eve::spawn_editing::SpawnTemplateDocumentTarget::commitDomainState()</a>, <a class="el" href="classeve_1_1spawn__editing_1_1SpawnDocumentTarget.html#a61777c75345039b23f30dcb05126e169">eve::spawn_editing::SpawnDocumentTarget::currentRevision()</a>, <a class="el" href="classeve_1_1spawn__editing_1_1SpawnTemplateDocumentTarget.html#a8d04ff66f5e9cd7542206d16f96bb26c">eve::spawn_editing::SpawnTemplateDocumentTarget::currentRevision()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionSchemaFormTarget.html#aebf9ff6aecbe19ffaf54691df5b0ec0d">eve::definitions_editing::DefinitionSchemaFormTarget::currentRevision()</a>, <a class="el" href="classeve_1_1scene__editing_1_1ScenePropertyProvider.html#a01fbc99d891a8e9927f7e6789be6ac23">eve::scene_editing::ScenePropertyProvider::currentRevision()</a>, <a class="el" href="classeve_1_1spawn__editing_1_1SpawnDocumentTarget.html#aaf03ca554bee698babf71def6bbe3436">eve::spawn_editing::SpawnDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1spawn__editing_1_1SpawnTemplateDocumentTarget.html#abad7259933166b26b7d1ce5e0ac5ad74">eve::spawn_editing::SpawnTemplateDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#abc01a3127ee23f99e3fb5c553f17c27a">eve::building_editing::BuildingEdgeCurveDragSession::finishDrag()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#a28ab5e029de8e11d686c3ee55c4ad319">eve::procgen_editing::SplinePathDragSession::finishDrag()</a>, <a class="el" href="classeve_1_1animation__editing_1_1ControlRigDocument.html#a9908fb4fb81578db95cc439f2d01351b">eve::animation_editing::ControlRigDocument::graph()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioEffectChainPublisher.html#a595ddcb552b556a194b0243442e8b391">eve::audio_editing::AudioEffectChainPublisher::publish()</a>, <a class="el" href="classeve_1_1animation__editing_1_1ControlRigDocument.html#a1a40b0c2340d3d49278a3bc6b0f47505">eve::animation_editing::ControlRigDocument::replaceGraph()</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ae6583f49f363a768537c645d99720638">eve::audio_editor::AudioSourceEditor::requestPreview()</a>, <a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#ae0921249a35d099e6fc78075c670a3f7">eve::ui_editor::UiThemeEditor::revision()</a>, <a class="el" href="structeve_1_1animation__editor_1_1ControlRigEditor_1_1Impl_1_1LiveTarget.html#a2b2447ac0947b8c93e6d8c50fd270dec">eve::animation_editor::ControlRigEditor::Impl::LiveTarget::revision()</a>, <a class="el" href="classeve_1_1material__editor_1_1MaterialEditor.html#a3350dc987b778f4fb03f1671db0b7522">eve::material_editor::MaterialEditor::setProperties()</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a81c358064951c4253d2bb86b308ef90d">eve::audio_editor::AudioSourceEditor::setProperty()</a>, <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a095988c1a527744a8a61983f1bb70fe4">setRevision()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#aed41edf2de870edb1e7389dc1c09a5e4">eve::building_editing::BuildingEdgeCurveDragSession::updateDrag()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDragSession.html#a04a375287726e938cf2363a84716167f">eve::procgen_editing::SplinePathDragSession::updateDrag()</a>.</p>
+
+</div>
+</div>
+<a id="aa87053d78c6fd5c4c7b5956f023cebd9" name="aa87053d78c6fd5c4c7b5956f023cebd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa87053d78c6fd5c4c7b5956f023cebd9">&#9670;&#160;</a></span>revisionValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a016bb7e827fad22a647b2c269348f3e8">Revision</a> eve::editing::EditableTargetState::revisionValue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the revision as the shared protocol revision type. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1material__editing_1_1MaterialBatchTarget.html#aaeb8cf592bb47511549dc1fe5f5f06eb">eve::material_editing::MaterialBatchTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDocument.html#aa8816dddff5e7c770b058274ad3e74ec">eve::procgen_editing::SplinePathDocument::applyDomainOperation()</a>, <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#a435e60ba531bacc07689d81ea412db19">eve::avatar_editing::AvatarDocumentTarget::currentRevision()</a>, <a class="el" href="classeve_1_1hd2d__editing_1_1Hd2dDocumentTarget.html#a52c3e11c783510c8baebad9eb28c7f45">eve::hd2d_editing::Hd2dDocumentTarget::currentRevision()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#afb3b972cb4a22b2cde69687c1f65731f">eve::biome_editing::BiomeDocumentTarget::currentRevision()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1TextureRecipeTarget.html#ae7cbe478da392d0c6fbdc1c6f7361c16">eve::procgen_editing::TextureRecipeTarget::currentRevision()</a>, <a class="el" href="classeve_1_1sceneloader__editing_1_1SceneImportTarget.html#a34df73bc5af6d0c8b078a9532bfe2b28">eve::sceneloader_editing::SceneImportTarget::currentRevision()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html#a939e7ca6530ff305be73fd135176b6e3">eve::voxel_editing::VoxelCatalogTarget::currentRevision()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelPaletteTarget.html#a19aec67f926be71ae2a7b92db54bb9d2">eve::voxel_editing::VoxelPaletteTarget::currentRevision()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a67cbbacf81e6d4f21b23de9905377121">eve::archspace_editing::ArchSpaceDocumentTarget::currentRevision()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html#a75e115d4610d00234ad97826f47e69c6">eve::audio_editing::AudioSourceTarget::currentRevision()</a>, <a class="el" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#a8e8f552f5bf5191fc6289efa0f4f94e3">eve::camera_editing::CameraDocumentTarget::currentRevision()</a>, <a class="el" href="classeve_1_1decal__editing_1_1DecalDocumentTarget.html#a19779a1356b42d8d86ebf6daed08c47f">eve::decal_editing::DecalDocumentTarget::currentRevision()</a>, <a class="el" href="classeve_1_1editor_1_1ProjectSettingsTarget.html#a677d268b07c6b48a609db7824a4c9f2e">eve::editor::ProjectSettingsTarget::currentRevision()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1FluidSimulationTarget.html#a6d3339f219c6d72e31edf0c3bca74d51">eve::fluids_editing::FluidSimulationTarget::currentRevision()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1SurfaceFluidTarget.html#a728d0ffbfeff784d5ec9c9f1fca9d31f">eve::fluids_editing::SurfaceFluidTarget::currentRevision()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1VolumeFluidTarget.html#add71fba055a09af41ae15dcea2744220">eve::fluids_editing::VolumeFluidTarget::currentRevision()</a>, <a class="el" href="classeve_1_1gpuagents__editing_1_1GpuAgentsDocumentTarget.html#a2c54df6770317741ac2f071192b0c14c">eve::gpuagents_editing::GpuAgentsDocumentTarget::currentRevision()</a>, <a class="el" href="classeve_1_1lighting__editing_1_1LightingPropertyTargetBase.html#aff1916575cfa68dd40053269da08e1b3">eve::lighting_editing::LightingPropertyTargetBase::currentRevision()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialBatchTarget.html#a4163aebde386f83f0bcdb57f999c4d14">eve::material_editing::MaterialBatchTarget::currentRevision()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialDocumentTarget.html#aaec4984aff3b518544defb3e641d93c3">eve::material_editing::MaterialDocumentTarget::currentRevision()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsColliderTarget.html#a85b55a1d42d1199a9681d7f033a5496a">eve::physics_editing::PhysicsColliderTarget::currentRevision()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsJointTarget.html#a67337c175d571bdd756b3f65648fda5f">eve::physics_editing::PhysicsJointTarget::currentRevision()</a>, <a class="el" href="classeve_1_1housegen__editing_1_1HouseGenDocumentTarget.html#a96f1381099b6722442a4ebbfabda2dd3">eve::housegen_editing::HouseGenDocumentTarget::currentRevision()</a>, <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#a402ad92cc0b8f718dab7c11395d0029e">eve::spritestack_editing::SpriteStackDocumentTarget::currentRevision()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1MeshVfxAssetTarget.html#ac5f0c59cd78e2241c44c28ca7ab8d7d6">eve::stylize_editing::MeshVfxAssetTarget::currentRevision()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1StylizeRecipeTarget.html#ac97246ab14beedb5646bfe518442517e">eve::stylize_editing::StylizeRecipeTarget::currentRevision()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#aa92b2c16f254d80af58ca04bc40bb428">eve::ui_editing::UiDocumentTarget::currentRevision()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#a2e82f53dd20e38fb807e12d8a96e0fdd">eve::ui_editing::UiThemeCatalogTarget::currentRevision()</a>, <a class="el" href="classeve_1_1virtualgeometry__editing_1_1VirtualGeometryDocumentTarget.html#a9b8477c62a991b78637a11e172bc5ff2">eve::virtualgeometry_editing::VirtualGeometryDocumentTarget::currentRevision()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationClipDocumentTarget.html#a6e353b52c6fd0912cf4fd897432762bc">eve::animation_editing::AnimationClipDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a44a88232e6d09f9bb3916312d863eeba">eve::archspace_editing::ArchSpaceDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioEffectChainTarget.html#acd3126aae0571e8fb162fc798ca63805">eve::audio_editing::AudioEffectChainTarget::describe()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html#aca70123bc5bd6bb95382256ae1c41f04">eve::audio_editing::AudioSourceTarget::describe()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioMixerTarget.html#a00241178219b516075e6bc96d76eb459">eve::audio_editing::AudioMixerTarget::describe()</a>, <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#af01bbd307d7bc4dd8b01898182e7db54">eve::avatar_editing::AvatarDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#afc8a6355aeb2366ec0c25835096b63b8">eve::camera_editing::CameraDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1crowd__editing_1_1CrowdDocumentTarget.html#afba5c0a03d286576d23eab408d6ff0e4">eve::crowd_editing::CrowdDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1decal__editing_1_1DecalDocumentTarget.html#a3bb57c22d7b87d0018a8a60541e92f8c">eve::decal_editing::DecalDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionDocument.html#ace10d6859bdd9f7545d899c4d3fc3e35">eve::definitions_editing::DefinitionDocument::describe()</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#a95ad099b725eddd06f247d113b376a48">eve::editor::EditorCurveDocument::describe()</a>, <a class="el" href="classeve_1_1editor_1_1PluginPermissionTarget.html#a72329389cadf273f51383c3a8650eedb">eve::editor::PluginPermissionTarget::describe()</a>, <a class="el" href="classeve_1_1editor_1_1ProjectSettingsTarget.html#a326b4ef9a7d0ed31e08a1ede2985a7b2">eve::editor::ProjectSettingsTarget::describe()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1FluidSimulationTarget.html#a00a45e7a69bcb8498f8cef94263591eb">eve::fluids_editing::FluidSimulationTarget::describe()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1SurfaceFluidTarget.html#ac175f08038e039a86c15dff08576e7b8">eve::fluids_editing::SurfaceFluidTarget::describe()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1VolumeFluidTarget.html#a9ec4ff613756b3d008fe2015e96690a5">eve::fluids_editing::VolumeFluidTarget::describe()</a>, <a class="el" href="classeve_1_1gpuagents__editing_1_1GpuAgentsDocumentTarget.html#a7b782b3da77aa3735382c87bbae26ba9">eve::gpuagents_editing::GpuAgentsDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1lighting__editing_1_1LightingPropertyTargetBase.html#a7809ed99ff97305af0723448cc6c1748">eve::lighting_editing::LightingPropertyTargetBase::describe()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialBatchTarget.html#ab355aa8513a69a12f425220926a0d5ce">eve::material_editing::MaterialBatchTarget::describe()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialDocumentTarget.html#a3b2de491ab38c7ad7c3be0239e611878">eve::material_editing::MaterialDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1hd2d__editing_1_1Hd2dDocumentTarget.html#a748baee6c248f0b0f1d6bc1e27c76daa">eve::hd2d_editing::Hd2dDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1map__editing_1_1MapDocumentTarget.html#a78fc595d090e00b3c49e44df0ab48c37">eve::map_editing::MapDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsColliderTarget.html#acfe6df01856b1478bcf9d8020fc0d61a">eve::physics_editing::PhysicsColliderTarget::describe()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsJointTarget.html#a53c77674cb8d2774ad7df8aeb80feef9">eve::physics_editing::PhysicsJointTarget::describe()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#af42e10dbe9c695bd9139b8fc6a5b4cfb">eve::biome_editing::BiomeDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1housegen__editing_1_1HouseGenDocumentTarget.html#a84e74350dca8ffae6cc1986ab39d380c">eve::housegen_editing::HouseGenDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDocument.html#abd63769d2b11ff5c646f7601c800656c">eve::procgen_editing::SplinePathDocument::describe()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1TextureRecipeTarget.html#aacd43b8fa6e2e7afe4639862d5c4c57f">eve::procgen_editing::TextureRecipeTarget::describe()</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneTargetBase.html#a1a34709153e9585e4427b0b0869b0c8f">eve::scene_editing::SceneTargetBase::describe()</a>, <a class="el" href="classeve_1_1sceneloader__editing_1_1SceneImportTarget.html#aa2c773f9957049477d1b15a5a43398f3">eve::sceneloader_editing::SceneImportTarget::describe()</a>, <a class="el" href="classeve_1_1social__editing_1_1SocialDocumentTarget.html#abb7e9dc6c711e42a5bcb62218b66ca7d">eve::social_editing::SocialDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#a296791cf82e2d0f1d0a550ce4e3a6156">eve::spritestack_editing::SpriteStackDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1MeshVfxAssetTarget.html#a00e67dda6c9a49b64064b68629a9a8ae">eve::stylize_editing::MeshVfxAssetTarget::describe()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1StylizeRecipeTarget.html#a517edc5eb0b7452f7fc4c6515c79a2eb">eve::stylize_editing::StylizeRecipeTarget::describe()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ab3207a5938d5468d288a2ad389499669">eve::ui_editing::UiDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#aee6d87a0d1631f2aa3c4c415d9e882fb">eve::ui_editing::UiThemeCatalogTarget::describe()</a>, <a class="el" href="classeve_1_1virtualgeometry__editing_1_1VirtualGeometryDocumentTarget.html#a4e854c6900c915874e5ce508370f096e">eve::virtualgeometry_editing::VirtualGeometryDocumentTarget::describe()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html#ae551fc6dc622fa7bf02d26368f8e4900">eve::voxel_editing::VoxelCatalogTarget::describe()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelPaletteTarget.html#ae23256c43b0cf6c24e38f98d9434c8fd">eve::voxel_editing::VoxelPaletteTarget::describe()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#af7a5b2c016bb48d24f47aec8490e124e">eve::archspace_editing::ArchSpaceDocumentTarget::gizmo()</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ab29c7e29c60e9232c9e5c392ecd65c12">eve::editor::EditorCurveDocument::loadSnapshot()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDocument.html#ac3af461c3d2e98c034f1b9753b68fdd1">eve::procgen_editing::SplinePathDocument::loadSnapshot()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1MeshVfxAssetTarget.html#a78e74a5a1fdace0b5a27abe6b297621f">eve::stylize_editing::MeshVfxAssetTarget::operator=()</a>, <a class="el" href="classeve_1_1crowd__editing_1_1CrowdDocumentTarget.html#a924dbfd66520d9158e07c5753160f48e">eve::crowd_editing::CrowdDocumentTarget::overlay()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#ac5df69eafa2cdad25cf18af8a962769c">eve::building_editing::BuildingPlacementTarget::preview()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationClipDocumentTarget.html#a637817ed4a082dc88dd6ece8bfb7184d">eve::animation_editing::AnimationClipDocumentTarget::preview()</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#a6f413f5e1e9eff5aea551ba4cdbc02be">eve::editor::EditorCurveDocument::preview()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1FluidSimulationTarget.html#a7ea502c4d13636753c2498fcccf4742c">eve::fluids_editing::FluidSimulationTarget::previewBudget()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1VolumeFluidTarget.html#a3bc99e797f7975bf58dc27f7f88dbbb5">eve::fluids_editing::VolumeFluidTarget::previewBudget()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationClipDocumentTarget.html#af64fcde0b48cc077d7113cf22bb6ae0e">eve::animation_editing::AnimationClipDocumentTarget::previewRetarget()</a>, and <a class="el" href="classeve_1_1map__editing_1_1MapDocumentTarget.html#ab48155d386af4551b2b637a1615349f8">eve::map_editing::MapDocumentTarget::previewRoad()</a>.</p>
+
+</div>
+</div>
+<a id="aa249681bf525d4450fcbb223a5e77e84" name="aa249681bf525d4450fcbb223a5e77e84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa249681bf525d4450fcbb223a5e77e84">&#9670;&#160;</a></span>setDirtyRegion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editing::EditableTargetState::setDirtyRegion </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editing_1_1EditRegion.html">EditRegion</a> &amp;&#160;</td>
+          <td class="paramname"><em>region</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replace the dirty region wholesale, without advancing the revision. </p>
+
+<p class="reference">References <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editing_1_1SpawnDocumentTarget.html#a2f8d7a7a6a9f786a8c55103f5e55b3f6">eve::spawn_editing::SpawnDocumentTarget::commitDomainState()</a>, <a class="el" href="classeve_1_1spawn__editing_1_1SpawnTemplateDocumentTarget.html#a58f7edce106e8a18d716e306af0fd94b">eve::spawn_editing::SpawnTemplateDocumentTarget::commitDomainState()</a>, <a class="el" href="classeve_1_1map__editing_1_1MapDocumentTarget.html#a7c1b3cd4a0a4e972d14a7e805495547f">eve::map_editing::MapDocumentTarget::commitDomainState()</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneTargetBase.html#adc04a73aa786a6f43b7abae3f1759e19">eve::scene_editing::SceneTargetBase::commitDomainState()</a>, and <a class="el" href="classeve_1_1stylize__editing_1_1MeshVfxAssetTarget.html#a78e74a5a1fdace0b5a27abe6b297621f">eve::stylize_editing::MeshVfxAssetTarget::operator=()</a>.</p>
+
+</div>
+</div>
+<a id="a095988c1a527744a8a61983f1bb70fe4" name="a095988c1a527744a8a61983f1bb70fe4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a095988c1a527744a8a61983f1bb70fe4">&#9670;&#160;</a></span>setRevision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editing::EditableTargetState::setRevision </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1editing.html#a016bb7e827fad22a647b2c269348f3e8">Revision</a>&#160;</td>
+          <td class="paramname"><em>revision</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adopt a revision observed elsewhere, without advancing it. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ac367ba5b7c9c3b66876251c418432c84">revision()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDocument.html#aa8816dddff5e7c770b058274ad3e74ec">eve::procgen_editing::SplinePathDocument::applyDomainOperation()</a>, <a class="el" href="classeve_1_1spawn__editing_1_1SpawnDocumentTarget.html#a2f8d7a7a6a9f786a8c55103f5e55b3f6">eve::spawn_editing::SpawnDocumentTarget::commitDomainState()</a>, <a class="el" href="classeve_1_1spawn__editing_1_1SpawnTemplateDocumentTarget.html#a58f7edce106e8a18d716e306af0fd94b">eve::spawn_editing::SpawnTemplateDocumentTarget::commitDomainState()</a>, <a class="el" href="classeve_1_1map__editing_1_1MapDocumentTarget.html#a7c1b3cd4a0a4e972d14a7e805495547f">eve::map_editing::MapDocumentTarget::commitDomainState()</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneTargetBase.html#adc04a73aa786a6f43b7abae3f1759e19">eve::scene_editing::SceneTargetBase::commitDomainState()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationClipDocumentTarget.html#aa498c1464c0275153f4d10dc3b6d97ad">eve::animation_editing::AnimationClipDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ab29c7e29c60e9232c9e5c392ecd65c12">eve::editor::EditorCurveDocument::loadSnapshot()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDocument.html#ac3af461c3d2e98c034f1b9753b68fdd1">eve::procgen_editing::SplinePathDocument::loadSnapshot()</a>, and <a class="el" href="classeve_1_1stylize__editing_1_1MeshVfxAssetTarget.html#a78e74a5a1fdace0b5a27abe6b297621f">eve::stylize_editing::MeshVfxAssetTarget::operator=()</a>.</p>
+
+</div>
+</div>
+<a id="affab30b07de004b25672fac4f5aceeb7" name="affab30b07de004b25672fac4f5aceeb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affab30b07de004b25672fac4f5aceeb7">&#9670;&#160;</a></span>widenDirty() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editing::EditableTargetState::widenDirty </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mark an unknown area dirty without advancing the revision. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1editing_1_1EditRegion.html#a9d2752bc34216dcca944fba17340ad68">eve::editing::EditRegion::include()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#a29085ba3571aa4fa76eef56cdea0b837">eve::avatar_editing::AvatarDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1hd2d__editing_1_1Hd2dDocumentTarget.html#a956d5b29f04fdbdbcd7f484fc51253fb">eve::hd2d_editing::Hd2dDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#ad58992be9d5f8d0e5b9a4e50cab0de86">eve::biome_editing::BiomeDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1TextureRecipeTarget.html#a83f460a6a98bd5f01a2eda284d9b50ca">eve::procgen_editing::TextureRecipeTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1sceneloader__editing_1_1SceneImportTarget.html#ab61e2e83d99e80c193ccd72c0dd2a143">eve::sceneloader_editing::SceneImportTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html#a08ea7240dbd2e22d692fc9cd135ea363">eve::voxel_editing::VoxelCatalogTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelPaletteTarget.html#afa638647d76b42bbac2b61e4d41c8c53">eve::voxel_editing::VoxelPaletteTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationClipDocumentTarget.html#a7847466cf6b3d237d1a6c6116f1447ba">eve::animation_editing::AnimationClipDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a2f43efdcbdfcc5f86b7526c923f5635b">eve::archspace_editing::ArchSpaceDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioEffectChainTarget.html#af860441ab01a8e5add35f23751eeab5d">eve::audio_editing::AudioEffectChainTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html#af5e1ce9f74ddb2b51b5f546ddb8a7824">eve::audio_editing::AudioSourceTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioMixerTarget.html#abaccfee3ed3606ec499ffdbe6349ac22">eve::audio_editing::AudioMixerTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#a009893cece4c93bbd8af2f390a90ec2c">eve::camera_editing::CameraDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1crowd__editing_1_1CrowdDocumentTarget.html#ac760e1e01a332e175e8256189ea2f1be">eve::crowd_editing::CrowdDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1decal__editing_1_1DecalDocumentTarget.html#a2638368352c63eb037f3e007b40e9e93">eve::decal_editing::DecalDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionDocument.html#ad7ca253ce7446ffa3e73de5b5e312e2c">eve::definitions_editing::DefinitionDocument::applyDomainOperation()</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#aa3ade714805e4cd800867ae5f1ff05e8">eve::editor::EditorCurveDocument::applyDomainOperation()</a>, <a class="el" href="classeve_1_1editor_1_1PluginPermissionTarget.html#acc018bc3850e3f3ec9dbb9697217d2fd">eve::editor::PluginPermissionTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1editor_1_1ProjectSettingsTarget.html#adfd88bbee05a54efe85f20501d645ac7">eve::editor::ProjectSettingsTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1FluidSimulationTarget.html#a3941321b27e586d9b6ecebf7c35265ca">eve::fluids_editing::FluidSimulationTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1SurfaceFluidTarget.html#ac5299cda508f3e75e8ecf62f1bc5cda4">eve::fluids_editing::SurfaceFluidTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1VolumeFluidTarget.html#a0e94b25152e5ef0521e3de852a920075">eve::fluids_editing::VolumeFluidTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1lighting__editing_1_1LightingPropertyTargetBase.html#a42e39fe8bfbf7b193c3d2cbb9da5ecec">eve::lighting_editing::LightingPropertyTargetBase::applyDomainOperation()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialDocumentTarget.html#ab450a8a2fe3595e0a8185bd75e433f36">eve::material_editing::MaterialDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1map__editing_1_1MapDocumentTarget.html#ae8000e764510d0365381b05868c77acf">eve::map_editing::MapDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsColliderTarget.html#ae25c6fad33ba3c9f85acf1344bcf2fb8">eve::physics_editing::PhysicsColliderTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsJointTarget.html#aa12b89173ab7990f9d41265250db569e">eve::physics_editing::PhysicsJointTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1housegen__editing_1_1HouseGenDocumentTarget.html#ad3c5b6a2cbe98b910956e94fac96f3b0">eve::housegen_editing::HouseGenDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDocument.html#aa8816dddff5e7c770b058274ad3e74ec">eve::procgen_editing::SplinePathDocument::applyDomainOperation()</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneTargetBase.html#a69b68f95e2e096999f69dd824927d6a3">eve::scene_editing::SceneTargetBase::applyDomainOperation()</a>, <a class="el" href="classeve_1_1social__editing_1_1SocialDocumentTarget.html#a6f13f436e261e27189a92b0b4f09d2b3">eve::social_editing::SocialDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#a20c641d93e04d497695b22443d36260c">eve::spritestack_editing::SpriteStackDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1MeshVfxAssetTarget.html#a47d5d451f7e74200600bc5a91b3c2e87">eve::stylize_editing::MeshVfxAssetTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1StylizeRecipeTarget.html#affc127ede4c6547ad9b0153fabe9b74a">eve::stylize_editing::StylizeRecipeTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#a812674bcf81b8556c4976719c6ca6f6f">eve::ui_editing::UiDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#a7fa5d7e4740c8c61b9634003c3c9917e">eve::ui_editing::UiThemeCatalogTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1virtualgeometry__editing_1_1VirtualGeometryDocumentTarget.html#aec798cda2bdc644f6b6239a54ab30445">eve::virtualgeometry_editing::VirtualGeometryDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1animation__editing_1_1ControlRigDocument.html#ad51fd1d906e80a97ab32ea76b10b65ae">eve::animation_editing::ControlRigDocument::applyDomainOperation()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioEffectChainTarget.html#a6d40f7ce1b1794d1fb7f602077adf7d1">eve::audio_editing::AudioEffectChainTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1crowd__editing_1_1CrowdDocumentTarget.html#a9633c1853b20c1858c020ce4b315c8e0">eve::crowd_editing::CrowdDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1editor_1_1PluginPermissionTarget.html#a0854773831d8ec70a6f09df0711eaf75">eve::editor::PluginPermissionTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1editor_1_1ProjectSettingsTarget.html#a25a03ff5ca055c87569c099a84a00819">eve::editor::ProjectSettingsTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1social__editing_1_1SocialDocumentTarget.html#a174d67412181448b14bc933e01ace640">eve::social_editing::SocialDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a8622d41bf7cafebdcb8b659504c676fe">markDirty()</a>, <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ae9ae4ea4a88ec3f17a721419dc425460">markDirty()</a>, <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a4fcc01717dc32a588217610ebcdca4c6">markDirty()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionDocument.html#ad8a804bf760451caafad3ded0af1206a">eve::definitions_editing::DefinitionDocument::setJson()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionDocument.html#a4b8c2a73bf1d537a50adb736685e9a52">eve::definitions_editing::DefinitionDocument::setReferences()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionDocument.html#a6ccb07454b9f01d206c22888542346be">eve::definitions_editing::DefinitionDocument::setVersion()</a>, and <a class="el" href="classeve_1_1level__editing_1_1TileBufferTarget.html#a4a3adb9296bd030c534261bc9788737b">eve::level_editing::TileBufferTarget::writeInt()</a>.</p>
+
+</div>
+</div>
+<a id="a322a39184f2831548d99487624d2af0c" name="a322a39184f2831548d99487624d2af0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a322a39184f2831548d99487624d2af0c">&#9670;&#160;</a></span>widenDirty() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editing::EditableTargetState::widenDirty </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editing_1_1EditRegion.html">EditRegion</a> &amp;&#160;</td>
+          <td class="paramname"><em>region</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Widen the dirty region without advancing the revision. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1editing_1_1EditRegion.html#a9d2752bc34216dcca944fba17340ad68">eve::editing::EditRegion::include()</a>, and <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>.</p>
+
+</div>
+</div>
+<a id="ab6b490fd192a7f775999269e04a094e0" name="ab6b490fd192a7f775999269e04a094e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6b490fd192a7f775999269e04a094e0">&#9670;&#160;</a></span>widenDirty() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editing::EditableTargetState::widenDirty </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Widen the dirty region without advancing the revision. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1editing_1_1EditRegion.html#a9d2752bc34216dcca944fba17340ad68">eve::editing::EditRegion::include()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathDocument.html#aa8816dddff5e7c770b058274ad3e74ec">eve::procgen_editing::SplinePathDocument::applyDomainOperation()</a>, and <a class="el" href="classeve_1_1animation__editing_1_1AnimationClipDocumentTarget.html#aa498c1464c0275153f4d10dc3b6d97ad">eve::animation_editing::AnimationClipDocumentTarget::loadSnapshot()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/modules/editing/<a class="el" href="EditableTarget_8h.html">EditableTarget.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

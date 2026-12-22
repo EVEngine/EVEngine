@@ -1,0 +1,555 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1map__rts__spawn.html">map_rts_spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint.html">RTSRuntimeCheckpoint</a></li><li class="navelem"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html">Impl</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;RTSRuntimeCheckpointInternal.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:acfa2819ada75d7c2ee0a1b78643a0908" id="r_acfa2819ada75d7c2ee0a1b78643a0908"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#acfa2819ada75d7c2ee0a1b78643a0908">Impl</a> (<a class="el" href="classeve_1_1Status.html">Status</a> contextValue, <a class="el" href="classeve_1_1combat_1_1DamageCapture.html">combat::DamageCapture</a> damageValue, <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistryCapture.html">definitions::DefinitionRegistryCapture</a> definitionsValue, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html">RTSMapCheckpoint</a> mapValue, <a class="el" href="classeve_1_1rts_1_1RTSCrowdCapture.html">rts::RTSCrowdCapture</a> crowdValue, <a class="el" href="classeve_1_1rts_1_1RTSActionCapture.html">rts::RTSActionCapture</a> actionsValue, <a class="el" href="structeve_1_1rts_1_1RTSFrameState.html">rts::RTSFrameState</a> eventsValue, <a class="el" href="classeve_1_1sensing_1_1SensingCapture.html">sensing::SensingCapture</a> sensingValue, <a class="el" href="structeve_1_1rts_1_1RTSCombatSnapshot.html">rts::RTSCombatSnapshot</a> combatValue, <a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">rts::RTSWeaponCapture</a> weaponsValue, <a class="el" href="classeve_1_1rts_1_1RTSUnitAttributeCapture.html">rts::RTSUnitAttributeCapture</a> attributesValue, <a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">rts::RTSNavigationCapture</a> navigationValue, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a> clock, std::optional&lt; <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &gt; pendingValue, <a class="el" href="namespaceeve_1_1map__rts__spawn.html#afd0cc1d960b56f68d487b58a828ac32e">RTSCheckpointPhase</a> phaseValue)</td></tr>
+<tr class="separator:acfa2819ada75d7c2ee0a1b78643a0908"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:aba6b74533130e61a8403adf7f550a49e" id="r_aba6b74533130e61a8403adf7f550a49e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#aba6b74533130e61a8403adf7f550a49e">sealing</a> = false</td></tr>
+<tr class="separator:aba6b74533130e61a8403adf7f550a49e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f9b38b7d790e94f460c412b9b74dc04" id="r_a4f9b38b7d790e94f460c412b9b74dc04"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#a4f9b38b7d790e94f460c412b9b74dc04">context</a></td></tr>
+<tr class="separator:a4f9b38b7d790e94f460c412b9b74dc04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8f8d227ecfa81dd0f0d15dff15ef2c5e" id="r_a8f8d227ecfa81dd0f0d15dff15ef2c5e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1combat_1_1DamageCapture.html">combat::DamageCapture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#a8f8d227ecfa81dd0f0d15dff15ef2c5e">damage</a></td></tr>
+<tr class="separator:a8f8d227ecfa81dd0f0d15dff15ef2c5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac4b2dd8133720bed78c2838486c7b4f9" id="r_ac4b2dd8133720bed78c2838486c7b4f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistryCapture.html">definitions::DefinitionRegistryCapture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#ac4b2dd8133720bed78c2838486c7b4f9">definitions</a></td></tr>
+<tr class="separator:ac4b2dd8133720bed78c2838486c7b4f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1179fa6f1c4880b511e67b8f64dc1be" id="r_ae1179fa6f1c4880b511e67b8f64dc1be"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html">RTSMapCheckpoint</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#ae1179fa6f1c4880b511e67b8f64dc1be">map</a></td></tr>
+<tr class="separator:ae1179fa6f1c4880b511e67b8f64dc1be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a47d36bb375436c57fef3a64aa1a3ae5f" id="r_a47d36bb375436c57fef3a64aa1a3ae5f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rts_1_1RTSCrowdCapture.html">rts::RTSCrowdCapture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#a47d36bb375436c57fef3a64aa1a3ae5f">crowdState</a></td></tr>
+<tr class="separator:a47d36bb375436c57fef3a64aa1a3ae5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8b992c4922ce3d8e84367b9409241b2" id="r_ab8b992c4922ce3d8e84367b9409241b2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">rts::RTSNavigationCapture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#ab8b992c4922ce3d8e84367b9409241b2">navigation</a></td></tr>
+<tr class="separator:ab8b992c4922ce3d8e84367b9409241b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d3b4b7ab0f81940670ddc0f599d73b4" id="r_a5d3b4b7ab0f81940670ddc0f599d73b4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rts_1_1RTSActionCapture.html">rts::RTSActionCapture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#a5d3b4b7ab0f81940670ddc0f599d73b4">actions</a></td></tr>
+<tr class="separator:a5d3b4b7ab0f81940670ddc0f599d73b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad82a1788a8bdf5c8b62448eef66db559" id="r_ad82a1788a8bdf5c8b62448eef66db559"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">rts::RTSWeaponCapture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#ad82a1788a8bdf5c8b62448eef66db559">weapons</a></td></tr>
+<tr class="separator:ad82a1788a8bdf5c8b62448eef66db559"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c7b3ff084c4f957562e6ab69c5f64bc" id="r_a1c7b3ff084c4f957562e6ab69c5f64bc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rts_1_1RTSUnitAttributeCapture.html">rts::RTSUnitAttributeCapture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#a1c7b3ff084c4f957562e6ab69c5f64bc">unitAttributes</a></td></tr>
+<tr class="separator:a1c7b3ff084c4f957562e6ab69c5f64bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a105606f0dec8450e8694bafb6100425e" id="r_a105606f0dec8450e8694bafb6100425e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1rts_1_1RTSFrameState.html">rts::RTSFrameState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#a105606f0dec8450e8694bafb6100425e">events</a></td></tr>
+<tr class="separator:a105606f0dec8450e8694bafb6100425e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5cc2568958b16bcfd5800dacb5ec3702" id="r_a5cc2568958b16bcfd5800dacb5ec3702"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1sensing_1_1SensingCapture.html">sensing::SensingCapture</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#a5cc2568958b16bcfd5800dacb5ec3702">sensingState</a></td></tr>
+<tr class="separator:a5cc2568958b16bcfd5800dacb5ec3702"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f2bc675c2c9a5314f3d5c1a3518046d" id="r_a7f2bc675c2c9a5314f3d5c1a3518046d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1rts_1_1RTSCombatSnapshot.html">rts::RTSCombatSnapshot</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#a7f2bc675c2c9a5314f3d5c1a3518046d">combatState</a></td></tr>
+<tr class="separator:a7f2bc675c2c9a5314f3d5c1a3518046d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a83ce280f99476af6655da90b8cf7e96c" id="r_a83ce280f99476af6655da90b8cf7e96c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1map__rts__spawn_1_1RTSCrowdCheckpointMember.html">RTSCrowdCheckpointMember</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#a83ce280f99476af6655da90b8cf7e96c">members</a></td></tr>
+<tr class="separator:a83ce280f99476af6655da90b8cf7e96c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a88ac0232983b21bdd7e9b3e05f3a1831" id="r_a88ac0232983b21bdd7e9b3e05f3a1831"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#a88ac0232983b21bdd7e9b3e05f3a1831">completed</a></td></tr>
+<tr class="separator:a88ac0232983b21bdd7e9b3e05f3a1831"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:affe2275253b39d8225f54526846eb088" id="r_affe2275253b39d8225f54526846eb088"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#affe2275253b39d8225f54526846eb088">pending</a></td></tr>
+<tr class="separator:affe2275253b39d8225f54526846eb088"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad23396007a476b4c556e76f0bc37d9f9" id="r_ad23396007a476b4c556e76f0bc37d9f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1map__rts__spawn.html#afd0cc1d960b56f68d487b58a828ac32e">RTSCheckpointPhase</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint_1_1Impl.html#ad23396007a476b4c556e76f0bc37d9f9">phase</a></td></tr>
+<tr class="separator:ad23396007a476b4c556e76f0bc37d9f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="acfa2819ada75d7c2ee0a1b78643a0908" name="acfa2819ada75d7c2ee0a1b78643a0908"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfa2819ada75d7c2ee0a1b78643a0908">&#9670;&#160;</a></span>Impl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::Impl </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Status.html">Status</a>&#160;</td>
+          <td class="paramname"><em>contextValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1combat_1_1DamageCapture.html">combat::DamageCapture</a>&#160;</td>
+          <td class="paramname"><em>damageValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistryCapture.html">definitions::DefinitionRegistryCapture</a>&#160;</td>
+          <td class="paramname"><em>definitionsValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html">RTSMapCheckpoint</a>&#160;</td>
+          <td class="paramname"><em>mapValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1RTSCrowdCapture.html">rts::RTSCrowdCapture</a>&#160;</td>
+          <td class="paramname"><em>crowdValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1RTSActionCapture.html">rts::RTSActionCapture</a>&#160;</td>
+          <td class="paramname"><em>actionsValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1rts_1_1RTSFrameState.html">rts::RTSFrameState</a>&#160;</td>
+          <td class="paramname"><em>eventsValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1sensing_1_1SensingCapture.html">sensing::SensingCapture</a>&#160;</td>
+          <td class="paramname"><em>sensingValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1rts_1_1RTSCombatSnapshot.html">rts::RTSCombatSnapshot</a>&#160;</td>
+          <td class="paramname"><em>combatValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">rts::RTSWeaponCapture</a>&#160;</td>
+          <td class="paramname"><em>weaponsValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1RTSUnitAttributeCapture.html">rts::RTSUnitAttributeCapture</a>&#160;</td>
+          <td class="paramname"><em>attributesValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">rts::RTSNavigationCapture</a>&#160;</td>
+          <td class="paramname"><em>navigationValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>clock</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &gt;&#160;</td>
+          <td class="paramname"><em>pendingValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1map__rts__spawn.html#afd0cc1d960b56f68d487b58a828ac32e">RTSCheckpointPhase</a>&#160;</td>
+          <td class="paramname"><em>phaseValue</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a5d3b4b7ab0f81940670ddc0f599d73b4" name="a5d3b4b7ab0f81940670ddc0f599d73b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d3b4b7ab0f81940670ddc0f599d73b4">&#9670;&#160;</a></span>actions</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rts_1_1RTSActionCapture.html">rts::RTSActionCapture</a> eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::actions</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7f2bc675c2c9a5314f3d5c1a3518046d" name="a7f2bc675c2c9a5314f3d5c1a3518046d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f2bc675c2c9a5314f3d5c1a3518046d">&#9670;&#160;</a></span>combatState</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1rts_1_1RTSCombatSnapshot.html">rts::RTSCombatSnapshot</a> eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::combatState</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a88ac0232983b21bdd7e9b3e05f3a1831" name="a88ac0232983b21bdd7e9b3e05f3a1831"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88ac0232983b21bdd7e9b3e05f3a1831">&#9670;&#160;</a></span>completed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a> eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::completed</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4f9b38b7d790e94f460c412b9b74dc04" name="a4f9b38b7d790e94f460c412b9b74dc04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f9b38b7d790e94f460c412b9b74dc04">&#9670;&#160;</a></span>context</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Status.html">Status</a> eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::context</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a47d36bb375436c57fef3a64aa1a3ae5f" name="a47d36bb375436c57fef3a64aa1a3ae5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47d36bb375436c57fef3a64aa1a3ae5f">&#9670;&#160;</a></span>crowdState</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rts_1_1RTSCrowdCapture.html">rts::RTSCrowdCapture</a> eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::crowdState</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8f8d227ecfa81dd0f0d15dff15ef2c5e" name="a8f8d227ecfa81dd0f0d15dff15ef2c5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f8d227ecfa81dd0f0d15dff15ef2c5e">&#9670;&#160;</a></span>damage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1combat_1_1DamageCapture.html">combat::DamageCapture</a> eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::damage</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac4b2dd8133720bed78c2838486c7b4f9" name="ac4b2dd8133720bed78c2838486c7b4f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4b2dd8133720bed78c2838486c7b4f9">&#9670;&#160;</a></span>definitions</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistryCapture.html">definitions::DefinitionRegistryCapture</a> eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::definitions</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a105606f0dec8450e8694bafb6100425e" name="a105606f0dec8450e8694bafb6100425e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a105606f0dec8450e8694bafb6100425e">&#9670;&#160;</a></span>events</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1rts_1_1RTSFrameState.html">rts::RTSFrameState</a> eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::events</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae1179fa6f1c4880b511e67b8f64dc1be" name="ae1179fa6f1c4880b511e67b8f64dc1be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1179fa6f1c4880b511e67b8f64dc1be">&#9670;&#160;</a></span>map</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html">RTSMapCheckpoint</a> eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::map</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a83ce280f99476af6655da90b8cf7e96c" name="a83ce280f99476af6655da90b8cf7e96c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83ce280f99476af6655da90b8cf7e96c">&#9670;&#160;</a></span>members</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1map__rts__spawn_1_1RTSCrowdCheckpointMember.html">RTSCrowdCheckpointMember</a>&gt; eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::members</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab8b992c4922ce3d8e84367b9409241b2" name="ab8b992c4922ce3d8e84367b9409241b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8b992c4922ce3d8e84367b9409241b2">&#9670;&#160;</a></span>navigation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html">rts::RTSNavigationCapture</a> eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::navigation</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="affe2275253b39d8225f54526846eb088" name="affe2275253b39d8225f54526846eb088"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affe2275253b39d8225f54526846eb088">&#9670;&#160;</a></span>pending</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a>&gt; eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::pending</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad23396007a476b4c556e76f0bc37d9f9" name="ad23396007a476b4c556e76f0bc37d9f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad23396007a476b4c556e76f0bc37d9f9">&#9670;&#160;</a></span>phase</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1map__rts__spawn.html#afd0cc1d960b56f68d487b58a828ac32e">RTSCheckpointPhase</a> eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::phase</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aba6b74533130e61a8403adf7f550a49e" name="aba6b74533130e61a8403adf7f550a49e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba6b74533130e61a8403adf7f550a49e">&#9670;&#160;</a></span>sealing</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::sealing = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">mutable</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5cc2568958b16bcfd5800dacb5ec3702" name="a5cc2568958b16bcfd5800dacb5ec3702"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cc2568958b16bcfd5800dacb5ec3702">&#9670;&#160;</a></span>sensingState</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1sensing_1_1SensingCapture.html">sensing::SensingCapture</a> eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::sensingState</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1c7b3ff084c4f957562e6ab69c5f64bc" name="a1c7b3ff084c4f957562e6ab69c5f64bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c7b3ff084c4f957562e6ab69c5f64bc">&#9670;&#160;</a></span>unitAttributes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rts_1_1RTSUnitAttributeCapture.html">rts::RTSUnitAttributeCapture</a> eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::unitAttributes</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad82a1788a8bdf5c8b62448eef66db559" name="ad82a1788a8bdf5c8b62448eef66db559"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad82a1788a8bdf5c8b62448eef66db559">&#9670;&#160;</a></span>weapons</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">rts::RTSWeaponCapture</a> eve::map_rts_spawn::RTSRuntimeCheckpoint::Impl::weapons</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/map/rts_spawn/<a class="el" href="RTSRuntimeCheckpointInternal_8h.html">RTSRuntimeCheckpointInternal.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editing::GizmoSnapshot Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editing.html">editing</a></li><li class="navelem"><a class="el" href="structeve_1_1editing_1_1GizmoSnapshot.html">GizmoSnapshot</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1editing_1_1GizmoSnapshot-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editing::GizmoSnapshot Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Immutable revision-tagged overlay snapshot consumed by any viewport renderer.  
+ <a href="structeve_1_1editing_1_1GizmoSnapshot.html#details">More...</a></p>
+
+<p><code>#include &lt;EditingGizmo.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a096db4a305b0a2afdc879c944392b0c1" id="r_a096db4a305b0a2afdc879c944392b0c1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597f">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1GizmoSnapshot.html#a096db4a305b0a2afdc879c944392b0c1">status</a> = Status::Failed</td></tr>
+<tr class="separator:a096db4a305b0a2afdc879c944392b0c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afc9225814f51eb4d3fe6de10da30d116" id="r_afc9225814f51eb4d3fe6de10da30d116"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1GizmoSnapshot.html#afc9225814f51eb4d3fe6de10da30d116">target</a></td></tr>
+<tr class="separator:afc9225814f51eb4d3fe6de10da30d116"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21d57a3f49eec0e9fe0704b149452dd5" id="r_a21d57a3f49eec0e9fe0704b149452dd5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a016bb7e827fad22a647b2c269348f3e8">Revision</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1GizmoSnapshot.html#a21d57a3f49eec0e9fe0704b149452dd5">targetRevision</a> = 0</td></tr>
+<tr class="separator:a21d57a3f49eec0e9fe0704b149452dd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8fcef1e64b91d5117e8328248c6769b2" id="r_a8fcef1e64b91d5117e8328248c6769b2"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1editing_1_1GizmoPrimitive.html">GizmoPrimitive</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1GizmoSnapshot.html#a8fcef1e64b91d5117e8328248c6769b2">primitives</a></td></tr>
+<tr class="separator:a8fcef1e64b91d5117e8328248c6769b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a6e3469681fe749b5c441e407f2a0a1" id="r_a9a6e3469681fe749b5c441e407f2a0a1"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="namespaceeve_1_1editing.html#a2bc4edda3fe2aa99250094310f05eae9">Diagnostic</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1GizmoSnapshot.html#a9a6e3469681fe749b5c441e407f2a0a1">diagnostics</a></td></tr>
+<tr class="separator:a9a6e3469681fe749b5c441e407f2a0a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Immutable revision-tagged overlay snapshot consumed by any viewport renderer. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a9a6e3469681fe749b5c441e407f2a0a1" name="a9a6e3469681fe749b5c441e407f2a0a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a6e3469681fe749b5c441e407f2a0a1">&#9670;&#160;</a></span>diagnostics</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="namespaceeve_1_1editing.html#a2bc4edda3fe2aa99250094310f05eae9">Diagnostic</a>&gt; eve::editing::GizmoSnapshot::diagnostics</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#af961816ef6e4014808e1c32de41b3d31">eve::building_editing::BuildingPlacementTarget::edgeCubicBezierGizmo()</a>.</p>
+
+</div>
+</div>
+<a id="a8fcef1e64b91d5117e8328248c6769b2" name="a8fcef1e64b91d5117e8328248c6769b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8fcef1e64b91d5117e8328248c6769b2">&#9670;&#160;</a></span>primitives</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1editing_1_1GizmoPrimitive.html">GizmoPrimitive</a>&gt; eve::editing::GizmoSnapshot::primitives</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#ac9bf752fd329509ccf9637fb3a71c1b0">eve::building_editing::BuildingEdgeCurveDragSession::beginDrag()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#af961816ef6e4014808e1c32de41b3d31">eve::building_editing::BuildingPlacementTarget::edgeCubicBezierGizmo()</a>, and <a class="el" href="classeve_1_1animation__editor_1_1AnimationClipEditor.html#a62c8ee0ee793fc3172d7416b219a9d08">eve::animation_editor::AnimationClipEditor::primitiveCount()</a>.</p>
+
+</div>
+</div>
+<a id="a096db4a305b0a2afdc879c944392b0c1" name="a096db4a305b0a2afdc879c944392b0c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a096db4a305b0a2afdc879c944392b0c1">&#9670;&#160;</a></span>status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597f">Status</a> eve::editing::GizmoSnapshot::status = Status::Failed</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#ac9bf752fd329509ccf9637fb3a71c1b0">eve::building_editing::BuildingEdgeCurveDragSession::beginDrag()</a>, <a class="el" href="classeve_1_1graphics__editing_1_1VegetationFieldGizmoBuilder.html#acc8b2ab0399ed6cd769b55c5dcfe3269">eve::graphics_editing::VegetationFieldGizmoBuilder::build()</a>, and <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#af961816ef6e4014808e1c32de41b3d31">eve::building_editing::BuildingPlacementTarget::edgeCubicBezierGizmo()</a>.</p>
+
+</div>
+</div>
+<a id="afc9225814f51eb4d3fe6de10da30d116" name="afc9225814f51eb4d3fe6de10da30d116"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc9225814f51eb4d3fe6de10da30d116">&#9670;&#160;</a></span>target</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::editing::GizmoSnapshot::target</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1domain__gizmo__editing_1_1EditorGizmoPreviewBuilder.html#a65100da4a4e874a8afd77b77511bce59">eve::domain_gizmo_editing::EditorGizmoPreviewBuilder::audioSource()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationSkeletonOverlayAdapter.html#a6a4cd5771fdb75295ea2f1ffb37308c2">eve::animation_editing::AnimationSkeletonOverlayAdapter::build()</a>, <a class="el" href="classeve_1_1decal__editing_1_1DecalGizmoPreviewService.html#aa98ddf0764b0ef611d960e0eec0f2b10">eve::decal_editing::DecalGizmoPreviewService::build()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1MeshVertexAxisGizmoBuilder.html#a085ff3dd8fb56d958f768edd16b2b751">eve::procgen_editing::MeshVertexAxisGizmoBuilder::build()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathGizmoBuilder.html#a3f3b70ac11cb61aec76d8def4951c585">eve::procgen_editing::SplinePathGizmoBuilder::build()</a>, <a class="el" href="classeve_1_1animation__editing_1_1ProceduralBoneOverlayBuilder.html#a50626376d4a535fd1e5767a3d046772a">eve::animation_editing::ProceduralBoneOverlayBuilder::build()</a>, <a class="el" href="classeve_1_1animation__editing_1_1SkeletonOverlayBuilder.html#a2b1e51a76ce8954ef0a32caf80f6c333">eve::animation_editing::SkeletonOverlayBuilder::build()</a>, <a class="el" href="classeve_1_1domain__gizmo__editing_1_1EditorGizmoPreviewBuilder.html#ae9d71cb85dbed4ab84b4dfa4db09a0f5">eve::domain_gizmo_editing::EditorGizmoPreviewBuilder::collider()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#af961816ef6e4014808e1c32de41b3d31">eve::building_editing::BuildingPlacementTarget::edgeCubicBezierGizmo()</a>, <a class="el" href="classeve_1_1domain__gizmo__editing_1_1EditorGizmoPreviewBuilder.html#ad21d3f0097c401593d6c71a453c43ff3">eve::domain_gizmo_editing::EditorGizmoPreviewBuilder::joint()</a>, and <a class="el" href="classeve_1_1domain__gizmo__editing_1_1EditorGizmoPreviewBuilder.html#ac99341e84a5fb997e09082bd1ce53db1">eve::domain_gizmo_editing::EditorGizmoPreviewBuilder::light()</a>.</p>
+
+</div>
+</div>
+<a id="a21d57a3f49eec0e9fe0704b149452dd5" name="a21d57a3f49eec0e9fe0704b149452dd5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21d57a3f49eec0e9fe0704b149452dd5">&#9670;&#160;</a></span>targetRevision</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a016bb7e827fad22a647b2c269348f3e8">Revision</a> eve::editing::GizmoSnapshot::targetRevision = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#af961816ef6e4014808e1c32de41b3d31">eve::building_editing::BuildingPlacementTarget::edgeCubicBezierGizmo()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/editing/<a class="el" href="EditingGizmo_8h.html">EditingGizmo.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

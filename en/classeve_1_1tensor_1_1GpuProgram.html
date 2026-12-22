@@ -1,0 +1,275 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::tensor::GpuProgram Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1tensor.html">tensor</a></li><li class="navelem"><a class="el" href="classeve_1_1tensor_1_1GpuProgram.html">GpuProgram</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1tensor_1_1GpuProgram-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::tensor::GpuProgram Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>GPU execution of a compiled tensor <a class="el" href="classeve_1_1tensor_1_1Graph.html" title="EVENGINE_API_DOMAINS public API.">Graph</a> via generated compute shaders.  
+ <a href="classeve_1_1tensor_1_1GpuProgram.html#details">More...</a></p>
+
+<p><code>#include &lt;GpuBackend.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1tensor_1_1GpuProgram_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aa8a912c076ccb36c8acba5d5d206d203" id="r_aa8a912c076ccb36c8acba5d5d206d203"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1GpuProgram.html#aa8a912c076ccb36c8acba5d5d206d203">~GpuProgram</a> ()</td></tr>
+<tr class="memdesc:aa8a912c076ccb36c8acba5d5d206d203"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gpu program.  <br /></td></tr>
+<tr class="separator:aa8a912c076ccb36c8acba5d5d206d203"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f51188064a0085217e75c0e1f5412f0" id="r_a7f51188064a0085217e75c0e1f5412f0"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1GpuProgram.html#a7f51188064a0085217e75c0e1f5412f0">run</a> (const std::vector&lt; const float * &gt; &amp;feeds) const</td></tr>
+<tr class="memdesc:a7f51188064a0085217e75c0e1f5412f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">feeds[slot] must point to <code>placeholderSize(slot)</code> floats. Returns the output buffer.  <br /></td></tr>
+<tr class="separator:a7f51188064a0085217e75c0e1f5412f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a88380d3817239bceaf551d97968a2086" id="r_a88380d3817239bceaf551d97968a2086"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1tensor_1_1GpuProgram.html">GpuProgram</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1GpuProgram.html#a88380d3817239bceaf551d97968a2086">tryBuild</a> (const <a class="el" href="classeve_1_1tensor_1_1Graph.html">Graph</a> &amp;<a class="el" href="Package_8cpp.html#a8d10a8def83a0e25fb0e6300bc085eab">graph</a>, const <a class="el" href="structeve_1_1tensor_1_1OptimizedGraph.html">OptimizedGraph</a> &amp;opt, int outputNode)</td></tr>
+<tr class="memdesc:a88380d3817239bceaf551d97968a2086"><td class="mdescLeft">&#160;</td><td class="mdescRight">Try build.  <br /></td></tr>
+<tr class="separator:a88380d3817239bceaf551d97968a2086"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>GPU execution of a compiled tensor <a class="el" href="classeve_1_1tensor_1_1Graph.html" title="EVENGINE_API_DOMAINS public API.">Graph</a> via generated compute shaders. </p>
+<p>Built once per <a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html" title="Optimized / scheduled graph ready to run with feeds.">CompiledFunction</a> (shapes are static at compile time):</p><ul>
+<li>every fused group is lowered by KernelGen into a fully specialized GLSL kernel (shapes baked as constants, no per-dispatch shape work);</li>
+<li>a static memory plan reuses arena buffers whenever node lifetimes don't overlap (AITemplate-style memory planning);</li>
+<li>rank-2 matmuls are autotuned between a naive thread-per-output kernel and a shared-memory 16x16 tiled kernel.</li>
+</ul>
+<p><a class="el" href="classeve_1_1tensor_1_1GpuProgram.html#a88380d3817239bceaf551d97968a2086" title="Try build.">tryBuild()</a> never throws: it returns nullptr when Vulkan/gpgpu isn't available or a group cannot be lowered, in which case the caller falls back to the CPU interpreter. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aa8a912c076ccb36c8acba5d5d206d203" name="aa8a912c076ccb36c8acba5d5d206d203"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8a912c076ccb36c8acba5d5d206d203">&#9670;&#160;</a></span>~GpuProgram()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::tensor::GpuProgram::~GpuProgram </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gpu program. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a7f51188064a0085217e75c0e1f5412f0" name="a7f51188064a0085217e75c0e1f5412f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f51188064a0085217e75c0e1f5412f0">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; float &gt; eve::tensor::GpuProgram::run </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; const float * &gt; &amp;&#160;</td>
+          <td class="paramname"><em>feeds</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>feeds[slot] must point to <code>placeholderSize(slot)</code> floats. Returns the output buffer. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1gpgpu_1_1Sequence.html#acbf0c83894693e4c06e2fba122dde754">eve::gpgpu::Sequence::begin()</a>, <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, <a class="el" href="structeve_1_1tensor_1_1GpuProgram_1_1Impl.html#a11c9b43321a2bfe073188c59982cdc76">eve::tensor::GpuProgram::Impl::groups</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="structeve_1_1tensor_1_1GpuProgram_1_1Impl.html#a5886a0207c6317124b5c80f2fb785285">eve::tensor::GpuProgram::Impl::outputBuffer</a>, <a class="el" href="structeve_1_1tensor_1_1GpuProgram_1_1Impl.html#a71e1b29d1638b42f82146c7bca2d9c81">eve::tensor::GpuProgram::Impl::outputSize</a>, <a class="el" href="structeve_1_1tensor_1_1GpuProgram_1_1Impl.html#abad772dd27cb39f3a7efcddb87c27630">eve::tensor::GpuProgram::Impl::outputStaging</a>, <a class="el" href="structeve_1_1tensor_1_1GpuProgram_1_1Impl.html#a2f098554f0abe25e8f7bb35f9c74215c">eve::tensor::GpuProgram::Impl::placeholderBuffers</a>, <a class="el" href="structeve_1_1tensor_1_1GpuProgram_1_1Impl.html#a22beb47c2c98a4437d6c1006bc694c91">eve::tensor::GpuProgram::Impl::placeholderSizes</a>, <a class="el" href="classeve_1_1gpgpu_1_1Sequence.html#a8dfe9586e3a29f034dc117d2fbc5be91">eve::gpgpu::Sequence::recordDownload()</a>, <a class="el" href="structeve_1_1tensor_1_1GpuProgram_1_1Impl.html#a9aae8a7f2a747d2f8ff0cfc5b56667f5">eve::tensor::GpuProgram::Impl::recordGroup()</a>, <a class="el" href="classeve_1_1gpgpu_1_1Sequence.html#a6252155141edee83574bdcc507cf2539">eve::gpgpu::Sequence::recordUpload()</a>, <a class="el" href="structeve_1_1tensor_1_1GpuProgram_1_1Impl.html#a238ab57d4374bc9d970fa2d45f9f67a7">eve::tensor::GpuProgram::Impl::sequence</a>, and <a class="el" href="classeve_1_1gpgpu_1_1Sequence.html#a9946ea0ce9415dc31ddd9084c8cdf59b">eve::gpgpu::Sequence::submit()</a>.</p>
+
+</div>
+</div>
+<a id="a88380d3817239bceaf551d97968a2086" name="a88380d3817239bceaf551d97968a2086"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88380d3817239bceaf551d97968a2086">&#9670;&#160;</a></span>tryBuild()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1tensor_1_1GpuProgram.html">GpuProgram</a> * eve::tensor::GpuProgram::tryBuild </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1tensor_1_1Graph.html">Graph</a> &amp;&#160;</td>
+          <td class="paramname"><em>graph</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1tensor_1_1OptimizedGraph.html">OptimizedGraph</a> &amp;&#160;</td>
+          <td class="paramname"><em>opt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>outputNode</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Try build. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1tensor.html#ac39248a2a6efb5ed5bde9d902742e599aeffdb9ce6c5d44df31b89d7069c8e0fb">eve::tensor::Alias</a>, <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a79ceee9f8e3c1f0cc74223e05d2448bf">eve::tensor::Const</a>, <a class="el" href="structeve_1_1tensor_1_1GraphNode.html#ae59076aa00e7514e7651e28168d7e251">eve::tensor::GraphNode::constBytes</a>, <a class="el" href="structeve_1_1tensor_1_1GraphNode.html#ab911db048c1da353fd55f9488c87f97a">eve::tensor::GraphNode::constScales</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="OnnxGpgpu_8cpp.html#a0b967b1604fa104ab290c01193f8f3d9">gp</a>, <a class="el" href="Package_8cpp.html#a8d10a8def83a0e25fb0e6300bc085eab">graph</a>, <a class="el" href="structeve_1_1tensor_1_1OptimizedGraph.html#ab5b2bb91ef2c5f7969f1ee35768fc1f8">eve::tensor::OptimizedGraph::groupOrder</a>, <a class="el" href="structeve_1_1tensor_1_1OptimizedGraph.html#adcccc46856341545464d60814c50c842">eve::tensor::OptimizedGraph::groups</a>, <a class="el" href="structeve_1_1tensor_1_1KernelSpec.html#abdb604c2ff210dc4f2e651e6a949370c">eve::tensor::KernelSpec::groupsX2</a>, <a class="el" href="structeve_1_1tensor_1_1KernelSpec.html#a863e56301fe7d991180ea22f90703184">eve::tensor::KernelSpec::groupsY2</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="Capability_8cpp.html#ad55031c6556322124ec04be72e3244de">impl</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="structeve_1_1tensor_1_1GpuProgram_1_1Impl_1_1GroupRuntime.html#adf105336b40b4becc1f2969c36044cda">eve::tensor::GpuProgram::Impl::GroupRuntime::inputs</a>, <a class="el" href="namespaceeve_1_1tensor.html#ac39248a2a6efb5ed5bde9d902742e599a5debeabaece967a6732b4182ba0269ae">eve::tensor::MatMul</a>, <a class="el" href="structeve_1_1tensor_1_1OptimizedGraph.html#a49016baa8a61626d273646ffe38d178c">eve::tensor::OptimizedGraph::nodeSlot</a>, <a class="el" href="structeve_1_1tensor_1_1GpuProgram_1_1Impl_1_1GroupRuntime.html#a37f1b26242232138bc65ce91f3b7d10b">eve::tensor::GpuProgram::Impl::GroupRuntime::output</a>, <a class="el" href="structeve_1_1tensor_1_1GpuProgram_1_1Impl_1_1GroupRuntime.html#a68e84138ecc6e459b4a6b208e859935f">eve::tensor::GpuProgram::Impl::GroupRuntime::pass1</a>, <a class="el" href="structeve_1_1tensor_1_1GpuProgram_1_1Impl_1_1GroupRuntime.html#a7e69e84f0be963b1aa253326dca00d43">eve::tensor::GpuProgram::Impl::GroupRuntime::pass2</a>, <a class="el" href="structeve_1_1tensor_1_1KernelSpec.html#a835643e21de9c0bfb561e876cc4ef430">eve::tensor::KernelSpec::pass2</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a68753d36ec0c4d7768b20993268d68d1">eve::tensor::Placeholder</a>, <a class="el" href="structeve_1_1tensor_1_1GpuProgram_1_1Impl_1_1GroupRuntime.html#a59e8e59caede5a11c70256b41bc7ee94">eve::tensor::GpuProgram::Impl::GroupRuntime::qScales</a>, <a class="el" href="structeve_1_1tensor_1_1GraphNode.html#aedc407b99007d9d4a56c85f32672860b">eve::tensor::GraphNode::rank</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, <a class="el" href="structeve_1_1tensor_1_1OptimizedGraph.html#a2c6e485c3ba151d15d10111e0f7d56a1">eve::tensor::OptimizedGraph::slotSize</a>, <a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>, <a class="el" href="structeve_1_1tensor_1_1GpuProgram_1_1Impl_1_1GroupRuntime.html#ad9a45db33cfbd331c32def8725d9ff22">eve::tensor::GpuProgram::Impl::GroupRuntime::spec</a>, <a class="el" href="structeve_1_1tensor_1_1GpuProgram_1_1Impl_1_1GroupRuntime.html#a94d7488394332b0719567ce85d3a8e06">eve::tensor::GpuProgram::Impl::GroupRuntime::stats</a>, and <a class="el" href="namespaceeve_1_1tensor.html#a4b457830243c141b820823788507108ba956d50d14127d0799a4b8957ce9fa59d">eve::tensor::TiledMatMul</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tensor_1_1CompiledFunction.html#afde272733e17d027c97eedee31b9ca27">eve::tensor::CompiledFunction::fromFunc()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/tensor/<a class="el" href="GpuBackend_8h.html">GpuBackend.h</a></li>
+<li>src/modules/tensor/<a class="el" href="tensor_2GpuBackend_8cpp.html">GpuBackend.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

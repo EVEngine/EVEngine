@@ -1,0 +1,203 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/MeshVfxRenderBatch.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a>  </div>
+  <div class="headertitle"><div class="title">MeshVfxRenderBatch.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="MeshVfxRenderBatch_8h.html">MeshVfxRenderBatch.h</a>&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;numeric&gt;</code><br />
+<code>#include &lt;unordered_map&gt;</code><br />
+<code>#include &quot;<a class="el" href="MeshVfxScalability_8h.html">MeshVfxScalability.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize" id="r_namespaceeve_1_1stylize"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html">eve::stylize</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="a90ba9e50cca44205ade0c723c61f20ad" name="a90ba9e50cca44205ade0c723c61f20ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90ba9e50cca44205ade0c723c61f20ad">&#9670;&#160;</a></span>draw</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MeshVfxBatchedDraw draw</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a98233045ad3591cb8bacd4b67a9ad38f">eve::procgen::road::detail::addLaneMarkings()</a>, <a class="el" href="classeve_1_1graphics_1_1SkyAtmospherePass.html#add25b5b31985e1bb6890f1c215093c90">eve::graphics::SkyAtmospherePass::attach()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aafd68bee554a0f97bd633e520b9f99bf">eve::stylize::pixelfx::ballLightningDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a285419b9af5bdebc719aee8b0ce18912">eve::stylize::pixelfx::batDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#acce60ec795859041c0cf15e914ed3552">eve::stylize::pixelfx::birdDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3c8f78f5c316853059073e62c71998ab">eve::stylize::pixelfx::butterflyDescriptor()</a>, <a class="el" href="classeve_1_1scene__editor_1_1SceneEditorSession.html#ab84416b43eff717bee274f3ede2df727">eve::scene_editor::SceneEditorSession::checkRelationPlacement()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a4de42a71dde18aa8fc4f134fb8cf5bec">eve::stylize::pixelfx::cloudsDescriptor()</a>, <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#a29f8e660b83ce1534a2ee9df63d6cbe7">dtl::utility::DrawJagged&lt; Derived, Matrix_Var_, Return_Var_ &gt;::create()</a>, <a class="el" href="classdtl_1_1utility_1_1DrawJaggedRandom.html#ac97a779eca0adf5f1f7f8cbba84dd95b">dtl::utility::DrawJaggedRandom&lt; Derived, Matrix_Var_, Random_Engine_, Return_Var_ &gt;::create()</a>, <a class="el" href="classeve_1_1asset__graphics_1_1EvpackStaticPrefab.html#a8086be1e7d9be89c708ac27bb12207e8">eve::asset_graphics::EvpackStaticPrefab::draw()</a>, <a class="el" href="classeve_1_1decal_1_1DecalManager.html#ac18c27cd8e8e862155004cf991ec7460">eve::decal::DecalManager::drawAll()</a>, <a class="el" href="classeve_1_1physics_1_1World.html#a4f02958e366bafc63316e3365adb2da3">eve::physics::World::drawDebug()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a0487cc12a54ed53f62c14d000ad022df">eve::graphics::webgpu::Graphics::drawDecal()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a322a4a7e8f687db4b6ddb21457aa0863">eve::graphics::vulkan::Graphics::drawGpuParticleEmitter()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#ae144e45efc7ab0a6ec86133a80897c59">eve::graphics::webgpu::Graphics::drawPrimitiveScene()</a>, <a class="el" href="classeve_1_1asset__graphics_1_1EvpackStaticPrefab.html#af01719aa8058a18d5502ada66b3cc553">eve::asset_graphics::EvpackStaticPrefab::drawShadow()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#aea44fed35efeb70eed65f095125abf34">eve::graphics::vulkan::Graphics::drawUiTextureRects()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aa0b2a75bfa6648d1797f529c4999f190">eve::stylize::pixelfx::fishSchoolDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeeb7124dd7005121f0e5fa47aeacafdf">eve::stylize::pixelfx::frogDescriptor()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#a5a256a563bee3d2c1b745040ee3a0d28">eve::particles::ParticleEmitter::getBlendMode()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#a82d002e0cf1df81b36237f7d1f2aece0">eve::particles::ParticleEmitter::getGpuFallbackReason()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a890f711fdaf05a3a30dc78ad23defc67">eve::map::TileLayer::getLayer()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#a1dd8b7585baece96fb3f0ffd311e6af9">eve::particles::ParticleEmitter::getLayer()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#a1e4b24129ff0f344e9d213147defcd27">eve::particles::ParticleEmitter::getNormalTexture()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#ad2565f082696ba37d7ff33c1927ecbe8">eve::map::TileLayer::getReceiveLight()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#ae9bf82b35dbba124f8da671e22f0f6ca">eve::particles::ParticleEmitter::getShader()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#a6ae7c1123ed0297298530084ec063686">eve::particles::ParticleEmitter::getTexture()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a49f1593fa4df5863e80a933b33137fe0">eve::map::TileLayer::getVisualScaleX()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a61c39ee455b811724a173a4294f1bede">eve::map::TileLayer::getVisualScaleY()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a8f41dd7f229e61758289b5fbaffe64df">eve::stylize::pixelfx::ghostDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3986619c4a887510465e1ac0ff1708c4">eve::stylize::pixelfx::iceCrystalDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab03b16d4bf07dea8ca454bad53eea016">eve::stylize::pixelfx::iceLanceDescriptor()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#a38479e30e5c745745ccd85d84f672c4b">eve::particles::ParticleEmitter::isGpuFeatureSetSupported()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#ac92c03f8ba8a6b67cc256cdf0ca0e1c6">eve::map::TileLayer::isVisible()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#afe7b812eefdbd95566ae4f8fc3a01adf">eve::particles::ParticleEmitter::isVisible()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1fire.html#a0d604bf00859d9aab707affb5ccbfa86">eve::stylize::pixelfx::fire::looped()</a>, <a class="el" href="classeve_1_1graphics_1_1SceneVisibilityQuery.html#a3de8518abf56788dac9f3fe9e6153d72">eve::graphics::SceneVisibilityQuery::measure()</a>, <a class="el" href="classdtl_1_1utility_1_1DrawJagged.html#a4c1737343110f1b81e41b1ecff2b4f22">dtl::utility::DrawJagged&lt; Derived, Matrix_Var_, Return_Var_ &gt;::operator()()</a>, <a class="el" href="classdtl_1_1utility_1_1DrawJaggedRandom.html#a02981bb52782d0fb714650dc696f5c52">dtl::utility::DrawJaggedRandom&lt; Derived, Matrix_Var_, Random_Engine_, Return_Var_ &gt;::operator()()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#af98850b05596e87bc504510a98b72a12">eve::stylize::pixelfx::plasmaBallDescriptor()</a>, <a class="el" href="classeve_1_1graphics_1_1SceneVisibilityQuery.html#a907ee2c93cb12c8f2ff514373b1626fc">eve::graphics::SceneVisibilityQuery::prepare()</a>, <a class="el" href="classeve_1_1asset__graphics_1_1EvpackStaticPrefab.html#a41c27c8d78aa597bf6aa596ba4a10b04">eve::asset_graphics::EvpackStaticPrefab::prepareGpuDriven()</a>, <a class="el" href="classeve_1_1scene__editor_1_1SceneEditorSession.html#a55fc220ba0a5b9bc791cc9cfbf895b1e">eve::scene_editor::SceneEditorSession::prepareRelationVisibility()</a>, <a class="el" href="classeve_1_1asset__graphics_1_1EvpackStaticPrefab.html#a5902943bb6a9f7bf65661caf44ec2716">eve::asset_graphics::EvpackStaticPrefab::prepareScene()</a>, <a class="el" href="classeve_1_1graphics__editing_1_1GraphicsOffscreenPreviewService.html#a9ecfdde98a189603f7480c133c6e5c1b">eve::graphics_editing::GraphicsOffscreenPreviewService::render()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleRenderSystem.html#a77362ae2bc33f588b8d37cc5465230be">eve::particles::ParticleRenderSystem::render()</a>, <a class="el" href="classeve_1_1spritestack_1_1SpriteStack2D.html#a6bf268f25f18250f183dc11611b7c707">eve::spritestack::SpriteStack2D::render()</a>, <a class="el" href="classeve_1_1spritestack_1_1SpriteStack2D.html#a971e008e55794f0cfd062f2886bd2ada">eve::spritestack::SpriteStack2D::renderWithCamera()</a>, <a class="el" href="namespaceeve_1_1particles.html#a5d7e129b37c418d7cd01f534233161bf">eve::particles::runParticleSimulation()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#a6e7c91e24ae780b3222d990d5ddd9117">eve::particles::ParticleEmitter::setBlendMode()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a8bdd2f929bf27ab48a9bb55249d238fa">eve::map::TileLayer::setCamera()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#a7cd35d85092fc1930c5b3ce790bf06a5">eve::particles::ParticleEmitter::setCamera()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#aca3c9ef7cf1d13064336463327c0b4f8">eve::map::TileLayer::setCanvas()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#a7595e6e72bdc6e99b2c0e66b2a25e00d">eve::particles::ParticleEmitter::setCanvas()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a840f0f2455665c594543d32802fde63f">eve::map::TileLayer::setLayer()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#a2a8c0f2f4ed276a6ec8c6eaa38f331f2">eve::particles::ParticleEmitter::setLayer()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#a4b515b4771865cefe1f5c39ca028b564">eve::particles::ParticleEmitter::setNormalTexture()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a2165304958fa93ce006e59cd80d7b2ad">eve::map::TileLayer::setReceiveLight()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#ac896140037add05b26edb17b54bf06ab">eve::particles::ParticleEmitter::setShader()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#a35c7d32916102438b137950f35a62d43">eve::particles::ParticleEmitter::setTexture()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#af890a3e32f8e65a01c1e5ad0d272a6d0">eve::map::TileLayer::setTint()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#ae41eac72be4548133d8e11865b4b4db1">eve::map::TileLayer::setVisible()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#a4b9dbd840e4a121b76d05269e22f6718">eve::particles::ParticleEmitter::setVisible()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a08f242aeeb4b03f3961058d886e6164e">eve::map::TileLayer::setVisualScale()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a634fb11472ed9bfa10abae9c88e6c9a9">eve::stylize::pixelfx::shootingStarsDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a7d8587d4dd7c4a216d12af5876ed9a08">eve::stylize::pixelfx::snakeDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3dfe381af8bd00912b5109a13576baf2">eve::stylize::pixelfx::sparkArcDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3561dc3d337222e3eadce729df8d679a">eve::stylize::pixelfx::stormCloudDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#abd9686feed928cb539aeebc4ba0681a4">eve::stylize::pixelfx::stunnedDescriptor()</a>, <a class="el" href="classeve_1_1stylize_1_1MeshVfxBatchExecutor.html#ad526b2693e50d3ac2cc0879a3018a3ff">eve::stylize::MeshVfxBatchExecutor::submit()</a>, <a class="el" href="classeve_1_1stylize_1_1MeshEffectRenderer.html#a88292fef38db269fc116db4c47edaf69">eve::stylize::MeshEffectRenderer::submitDraw()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleLightSystem.html#ad9e5514d50e103a42289e39d9d82ca53">eve::particles::ParticleLightSystem::update()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a7d9c67d179b536b7790666b47f273a44">eve::stylize::pixelfx::waterJetDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a95c2a0f6a1d5ee7a9fea528176b8c985">eve::stylize::pixelfx::whirlpoolDescriptor()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a118b77525505321f4da51a89398f2084">eve::stylize::pixelfx::wispDescriptor()</a>, and <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1PbrResources.html#a01c400da750aca2cb8812d0e1fdff360">eve::graphics::vulkan::Graphics::PbrResources::~PbrResources()</a>.</p>
+
+</div>
+</div>
+<a id="a4f92c9e19cccc9aca98d3ec0f0d77745" name="a4f92c9e19cccc9aca98d3ec0f0d77745"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f92c9e19cccc9aca98d3ec0f0d77745">&#9670;&#160;</a></span>key</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MeshVfxBatchKey key</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae72898b5c1089ca711e87fb8290ec9d4" name="ae72898b5c1089ca711e87fb8290ec9d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae72898b5c1089ca711e87fb8290ec9d4">&#9670;&#160;</a></span>viewDepth</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float viewDepth = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::dev::lsp::WorkspaceIndex Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1dev.html">dev</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1dev_1_1lsp.html">lsp</a></li><li class="navelem"><a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html">WorkspaceIndex</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::dev::lsp::WorkspaceIndex Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Cross-file semantic index for EveScript source modules.  
+ <a href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html#details">More...</a></p>
+
+<p><code>#include &lt;LanguageIndex.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dev_1_1lsp_1_1WorkspaceIndex_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dev_1_1lsp_1_1WorkspaceIndex_1_1Target.html">Target</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dev_1_1lsp_1_1WorkspaceIndex_1_1Unit.html">Unit</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab6c04b530c657c924c75a16c069273c8" id="r_ab6c04b530c657c924c75a16c069273c8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html#ab6c04b530c657c924c75a16c069273c8">WorkspaceIndex</a> ()</td></tr>
+<tr class="memdesc:ab6c04b530c657c924c75a16c069273c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Workspace index.  <br /></td></tr>
+<tr class="separator:ab6c04b530c657c924c75a16c069273c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2954bb84ef187f9c16480b199664725e" id="r_a2954bb84ef187f9c16480b199664725e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html#a2954bb84ef187f9c16480b199664725e">~WorkspaceIndex</a> ()</td></tr>
+<tr class="memdesc:a2954bb84ef187f9c16480b199664725e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Workspace index.  <br /></td></tr>
+<tr class="separator:a2954bb84ef187f9c16480b199664725e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a472dd4d89f7352a91595a46b31e779f1" id="r_a472dd4d89f7352a91595a46b31e779f1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html#a472dd4d89f7352a91595a46b31e779f1">WorkspaceIndex</a> (const <a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html">WorkspaceIndex</a> &amp;)=delete</td></tr>
+<tr class="separator:a472dd4d89f7352a91595a46b31e779f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abfd72c6f65d47fdf8fcbc7cfaea8cfe4" id="r_abfd72c6f65d47fdf8fcbc7cfaea8cfe4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html">WorkspaceIndex</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html#abfd72c6f65d47fdf8fcbc7cfaea8cfe4">operator=</a> (const <a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html">WorkspaceIndex</a> &amp;)=delete</td></tr>
+<tr class="separator:abfd72c6f65d47fdf8fcbc7cfaea8cfe4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae691a92b7e747739e827bacc612f4196" id="r_ae691a92b7e747739e827bacc612f4196"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html#ae691a92b7e747739e827bacc612f4196">update</a> (std::string canonicalUri, std::string clientUri, std::string <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)</td></tr>
+<tr class="memdesc:ae691a92b7e747739e827bacc612f4196"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds or replaces one canonical source unit.  <br /></td></tr>
+<tr class="separator:ae691a92b7e747739e827bacc612f4196"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a4f9f5d51fc6a29f09257a508dab879" id="r_a0a4f9f5d51fc6a29f09257a508dab879"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html#a0a4f9f5d51fc6a29f09257a508dab879">remove</a> (std::string_view canonicalUri)</td></tr>
+<tr class="memdesc:a0a4f9f5d51fc6a29f09257a508dab879"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes one source unit from the index.  <br /></td></tr>
+<tr class="separator:a0a4f9f5d51fc6a29f09257a508dab879"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6cb062c787bf8ab6e1f916774fb07a1e" id="r_a6cb062c787bf8ab6e1f916774fb07a1e"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structeve_1_1dev_1_1lsp_1_1Location.html">Location</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html#a6cb062c787bf8ab6e1f916774fb07a1e">definition</a> (std::string_view canonicalUri, <a class="el" href="structeve_1_1dev_1_1lsp_1_1Position.html">Position</a> <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>) const</td></tr>
+<tr class="memdesc:a6cb062c787bf8ab6e1f916774fb07a1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the declaration targeted by the identifier at a position.  <br /></td></tr>
+<tr class="separator:a6cb062c787bf8ab6e1f916774fb07a1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff8320c1d9cf349c61c9a8b0b45d0fd5" id="r_aff8320c1d9cf349c61c9a8b0b45d0fd5"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1dev_1_1lsp_1_1Location.html">Location</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html#aff8320c1d9cf349c61c9a8b0b45d0fd5">references</a> (std::string_view canonicalUri, <a class="el" href="structeve_1_1dev_1_1lsp_1_1Position.html">Position</a> <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, bool includeDeclaration) const</td></tr>
+<tr class="memdesc:aff8320c1d9cf349c61c9a8b0b45d0fd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds project references for the identifier at a position.  <br /></td></tr>
+<tr class="separator:aff8320c1d9cf349c61c9a8b0b45d0fd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa9bca9f07d38bcbe0313d4edfa45331b" id="r_aa9bca9f07d38bcbe0313d4edfa45331b"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::vector&lt; <a class="el" href="structeve_1_1dev_1_1lsp_1_1TextEdit.html">TextEdit</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html#aa9bca9f07d38bcbe0313d4edfa45331b">rename</a> (std::string_view canonicalUri, <a class="el" href="structeve_1_1dev_1_1lsp_1_1Position.html">Position</a> <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, std::string_view newName) const</td></tr>
+<tr class="memdesc:aa9bca9f07d38bcbe0313d4edfa45331b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes a project-wide rename, or nullopt for an invalid/unresolved request.  <br /></td></tr>
+<tr class="separator:aa9bca9f07d38bcbe0313d4edfa45331b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a252f166185dc7f40bd78065e8e6b5529" id="r_a252f166185dc7f40bd78065e8e6b5529"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1dev_1_1lsp_1_1SemanticToken.html">SemanticToken</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html#a252f166185dc7f40bd78065e8e6b5529">semanticTokens</a> (std::string_view canonicalUri) const</td></tr>
+<tr class="memdesc:a252f166185dc7f40bd78065e8e6b5529"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identifier classifications for LSP semantic highlighting.  <br /></td></tr>
+<tr class="separator:a252f166185dc7f40bd78065e8e6b5529"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Cross-file semantic index for EveScript source modules. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ab6c04b530c657c924c75a16c069273c8" name="ab6c04b530c657c924c75a16c069273c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6c04b530c657c924c75a16c069273c8">&#9670;&#160;</a></span>WorkspaceIndex() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::dev::lsp::WorkspaceIndex::WorkspaceIndex </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Workspace index. </p>
+
+</div>
+</div>
+<a id="a2954bb84ef187f9c16480b199664725e" name="a2954bb84ef187f9c16480b199664725e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2954bb84ef187f9c16480b199664725e">&#9670;&#160;</a></span>~WorkspaceIndex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::dev::lsp::WorkspaceIndex::~WorkspaceIndex </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Workspace index. </p>
+
+</div>
+</div>
+<a id="a472dd4d89f7352a91595a46b31e779f1" name="a472dd4d89f7352a91595a46b31e779f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a472dd4d89f7352a91595a46b31e779f1">&#9670;&#160;</a></span>WorkspaceIndex() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::dev::lsp::WorkspaceIndex::WorkspaceIndex </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html">WorkspaceIndex</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a6cb062c787bf8ab6e1f916774fb07a1e" name="a6cb062c787bf8ab6e1f916774fb07a1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cb062c787bf8ab6e1f916774fb07a1e">&#9670;&#160;</a></span>definition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="structeve_1_1dev_1_1lsp_1_1Location.html">Location</a> &gt; eve::dev::lsp::WorkspaceIndex::definition </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>canonicalUri</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1dev_1_1lsp_1_1Position.html">Position</a>&#160;</td>
+          <td class="paramname"><em>position</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds the declaration targeted by the identifier at a position. </p>
+
+<p class="reference">References <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, and <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1dev_1_1LanguageServer_1_1Impl.html#ac3c6fa907607fa338c21bf9287b7c5fb">eve::dev::LanguageServer::Impl::hover()</a>.</p>
+
+</div>
+</div>
+<a id="abfd72c6f65d47fdf8fcbc7cfaea8cfe4" name="abfd72c6f65d47fdf8fcbc7cfaea8cfe4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abfd72c6f65d47fdf8fcbc7cfaea8cfe4">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html">WorkspaceIndex</a> &amp; eve::dev::lsp::WorkspaceIndex::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html">WorkspaceIndex</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aff8320c1d9cf349c61c9a8b0b45d0fd5" name="aff8320c1d9cf349c61c9a8b0b45d0fd5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff8320c1d9cf349c61c9a8b0b45d0fd5">&#9670;&#160;</a></span>references()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1dev_1_1lsp_1_1Location.html">Location</a> &gt; eve::dev::lsp::WorkspaceIndex::references </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>canonicalUri</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1dev_1_1lsp_1_1Position.html">Position</a>&#160;</td>
+          <td class="paramname"><em>position</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>includeDeclaration</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds project references for the identifier at a position. </p>
+
+<p class="reference">References <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, and <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>.</p>
+
+</div>
+</div>
+<a id="a0a4f9f5d51fc6a29f09257a508dab879" name="a0a4f9f5d51fc6a29f09257a508dab879"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a4f9f5d51fc6a29f09257a508dab879">&#9670;&#160;</a></span>remove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::dev::lsp::WorkspaceIndex::remove </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>canonicalUri</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Removes one source unit from the index. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1dev_1_1LanguageServer_1_1Impl.html#ae6768e06925876950fe9a5a1c28f11d9">eve::dev::LanguageServer::Impl::close()</a>.</p>
+
+</div>
+</div>
+<a id="aa9bca9f07d38bcbe0313d4edfa45331b" name="aa9bca9f07d38bcbe0313d4edfa45331b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9bca9f07d38bcbe0313d4edfa45331b">&#9670;&#160;</a></span>rename()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::vector&lt; <a class="el" href="structeve_1_1dev_1_1lsp_1_1TextEdit.html">TextEdit</a> &gt; &gt; eve::dev::lsp::WorkspaceIndex::rename </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>canonicalUri</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1dev_1_1lsp_1_1Position.html">Position</a>&#160;</td>
+          <td class="paramname"><em>position</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>newName</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Computes a project-wide rename, or nullopt for an invalid/unresolved request. </p>
+
+<p class="reference">References <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, and <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>.</p>
+
+</div>
+</div>
+<a id="a252f166185dc7f40bd78065e8e6b5529" name="a252f166185dc7f40bd78065e8e6b5529"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a252f166185dc7f40bd78065e8e6b5529">&#9670;&#160;</a></span>semanticTokens()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1dev_1_1lsp_1_1SemanticToken.html">SemanticToken</a> &gt; eve::dev::lsp::WorkspaceIndex::semanticTokens </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>canonicalUri</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Identifier classifications for LSP semantic highlighting. </p>
+
+<p class="reference">References <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="Rig_8cpp.html#a570dacd6ea00e9e4e72df92a449c0138">member</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="StarIris_8cpp.html#ac11087972d213af90dea85bbcb6b9490">prev</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="structeve_1_1dev_1_1lsp_1_1SemanticToken.html#a6505fe4ba52d6f3c2991b2dae1bcac65">eve::dev::lsp::SemanticToken::start</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>, <a class="el" href="ScriptStructure_8cpp.html#ad4902f37fca12d4bb566fe116005b458">tokens</a>, and <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>.</p>
+
+</div>
+</div>
+<a id="ae691a92b7e747739e827bacc612f4196" name="ae691a92b7e747739e827bacc612f4196"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae691a92b7e747739e827bacc612f4196">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::dev::lsp::WorkspaceIndex::update </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>canonicalUri</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>clientUri</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>source</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adds or replaces one canonical source unit. </p>
+
+<p class="reference">References <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="structeve_1_1dev_1_1lsp_1_1WorkspaceIndex_1_1Unit.html#a95e077af58cabff2b0a0443669f73236">eve::dev::lsp::WorkspaceIndex::Unit::canonicalUri</a>, <a class="el" href="namespaceeve_1_1dev_1_1lsp_1_1SemanticTypes.html#adc268da49436475037b72456659ae560">eve::dev::lsp::SemanticTypes::Class</a>, <a class="el" href="BakeRecipe_8cpp.html#abe1c03b69a12641be752dcf349310f1c">cursor</a>, <a class="el" href="namespaceeve_1_1dev_1_1lsp_1_1SemanticTypes.html#a6793ac52745140cd95d52f8eedc66f8c">eve::dev::lsp::SemanticTypes::Function</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="LanguageIndex_8cpp.html#ad14b6eeb57c2224bf5c791e17f512d24">imported</a>, <a class="el" href="LanguageIndex_8cpp.html#a5153b8c6cc46bafb4e6816b2652d041c">importedToken</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="LanguageIndex_8cpp.html#a8a71cf98f1ad6795a6d5c2397672e40d">local</a>, <a class="el" href="LanguageIndex_8cpp.html#a6f341a49a875c4188fc5415bb010ba29">localToken</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa2d13df6f8b5e4c5af9f87e0dc39df69d">eve::Pending</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a1dc9a436abd54baca15824359de55d16">pending</a>, <a class="el" href="namespaceeve_1_1dev_1_1lsp_1_1SemanticMods.html#a8694449dc1d899ac61037083d68b9975">eve::dev::lsp::SemanticMods::Readonly</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, <a class="el" href="ScriptStructure_8cpp.html#ad4902f37fca12d4bb566fe116005b458">tokens</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, <a class="el" href="namespaceeve_1_1dev_1_1lsp_1_1SemanticTypes.html#a0d6509f5292f4e60be44d70e0ae811ad">eve::dev::lsp::SemanticTypes::Variable</a>, and <a class="el" href="devtools_2LanguageServer_8cpp.html#a5ee566002626114272def590e5eecf76">word</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1dev_1_1LanguageServer_1_1Impl.html#ae6768e06925876950fe9a5a1c28f11d9">eve::dev::LanguageServer::Impl::close()</a>, <a class="el" href="structeve_1_1dev_1_1LanguageServer_1_1Impl.html#a3c3d63235b395663d8cc74d970e7b8b3">eve::dev::LanguageServer::Impl::indexProject()</a>, and <a class="el" href="structeve_1_1dev_1_1LanguageServer_1_1Impl.html#a59091e9245d60843e10cb58358675b8f">eve::dev::LanguageServer::Impl::update()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/engine/devtools/<a class="el" href="LanguageIndex_8h.html">LanguageIndex.h</a></li>
+<li>src/engine/devtools/<a class="el" href="LanguageIndex_8cpp.html">LanguageIndex.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

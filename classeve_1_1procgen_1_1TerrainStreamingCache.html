@@ -1,0 +1,690 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::TerrainStreamingCache类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html">TerrainStreamingCache</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="classeve_1_1procgen_1_1TerrainStreamingCache-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::TerrainStreamingCache类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> decoded-chunk cache for an EVTR terrain asset.  
+ <a href="classeve_1_1procgen_1_1TerrainStreamingCache.html#details">更多...</a></p>
+
+<p><code>#include &lt;TerrainStreaming.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:aa1e3960de9abda4cc8eb87c088571f6a" id="r_aa1e3960de9abda4cc8eb87c088571f6a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#aa1e3960de9abda4cc8eb87c088571f6a">open</a> (const uint8_t *data, size_t <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, std::string *<a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>=nullptr)</td></tr>
+<tr class="memdesc:aa1e3960de9abda4cc8eb87c088571f6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility operation that opens EVTR and clears decoded chunks.  <br /></td></tr>
+<tr class="separator:aa1e3960de9abda4cc8eb87c088571f6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad8c0a1110b4f4af8cf5867bff10de2f6" id="r_ad8c0a1110b4f4af8cf5867bff10de2f6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ad8c0a1110b4f4af8cf5867bff10de2f6">openSource</a> (std::shared_ptr&lt; const <a class="el" href="classeve_1_1procgen_1_1ITerrainArchiveSource.html">ITerrainArchiveSource</a> &gt; <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)</td></tr>
+<tr class="memdesc:ad8c0a1110b4f4af8cf5867bff10de2f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open EVTR through a retained random-access source without loading chunk payloads.  <br /></td></tr>
+<tr class="separator:ad8c0a1110b4f4af8cf5867bff10de2f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a97b343187b45a4b397298f6539686de8" id="r_a97b343187b45a4b397298f6539686de8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#a97b343187b45a4b397298f6539686de8">clear</a> ()</td></tr>
+<tr class="separator:a97b343187b45a4b397298f6539686de8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adcdf5196ba31172f56c634c04edc1c23" id="r_adcdf5196ba31172f56c634c04edc1c23"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1procgen_1_1TerrainStreamStats.html">TerrainStreamStats</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#adcdf5196ba31172f56c634c04edc1c23">streamAround</a> (int worldX, int worldY, int radiusChunks, int maxLoads=0, std::string *<a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>=nullptr)</td></tr>
+<tr class="memdesc:adcdf5196ba31172f56c634c04edc1c23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stream chunks around a world-space sample coordinate.  <br /></td></tr>
+<tr class="separator:adcdf5196ba31172f56c634c04edc1c23"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a11a3fd4f2bb46b2bcb019e5ee1e5af5d" id="r_a11a3fd4f2bb46b2bcb019e5ee1e5af5d"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1procgen_1_1TerrainChunkData.html">TerrainChunkData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#a11a3fd4f2bb46b2bcb019e5ee1e5af5d">getChunk</a> (int chunkX, int chunkY) const</td></tr>
+<tr class="memdesc:a11a3fd4f2bb46b2bcb019e5ee1e5af5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow a resident chunk. @lifetime Pointer remains valid until cache mutation.  <br /></td></tr>
+<tr class="separator:a11a3fd4f2bb46b2bcb019e5ee1e5af5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7b964de03fe82cbaa30cb47d599b416" id="r_ae7b964de03fe82cbaa30cb47d599b416"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ae7b964de03fe82cbaa30cb47d599b416">sampleCell</a> (int worldX, int worldY, <a class="el" href="structeve_1_1procgen_1_1TerrainSample.html">TerrainSample</a> &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>) const</td></tr>
+<tr class="memdesc:ae7b964de03fe82cbaa30cb47d599b416"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility operation that reads a resident integer world cell.  <br /></td></tr>
+<tr class="separator:ae7b964de03fe82cbaa30cb47d599b416"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace8808bb5c46d796fa89b65d17170daf" id="r_ace8808bb5c46d796fa89b65d17170daf"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ace8808bb5c46d796fa89b65d17170daf">sampleHeight</a> (float worldX, float worldY, float &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>) const</td></tr>
+<tr class="memdesc:ace8808bb5c46d796fa89b65d17170daf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility operation for cross-chunk bilinear height sampling.  <br /></td></tr>
+<tr class="separator:ace8808bb5c46d796fa89b65d17170daf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a277b887ca4d2577763ffe7f9809b3fae" id="r_a277b887ca4d2577763ffe7f9809b3fae"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#a277b887ca4d2577763ffe7f9809b3fae">getReceiver</a> (int worldX, int worldY, int &amp;receiverX, int &amp;receiverY) const</td></tr>
+<tr class="memdesc:a277b887ca4d2577763ffe7f9809b3fae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve a cell's D8 receiver in global coordinates, including an adjacent chunk.  <br /></td></tr>
+<tr class="separator:a277b887ca4d2577763ffe7f9809b3fae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac935b1c8f057876e3983112ceca7aee0" id="r_ac935b1c8f057876e3983112ceca7aee0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ac935b1c8f057876e3983112ceca7aee0">traceFlow</a> (int worldX, int worldY, int maxSteps, std::vector&lt; std::pair&lt; int, int &gt; &gt; &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>) const</td></tr>
+<tr class="memdesc:ac935b1c8f057876e3983112ceca7aee0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility operation that follows D8 receivers across chunks.  <br /></td></tr>
+<tr class="separator:ac935b1c8f057876e3983112ceca7aee0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9ef0cae04e70da907547149e334544f8" id="r_a9ef0cae04e70da907547149e334544f8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#a9ef0cae04e70da907547149e334544f8">buildWindow</a> (int <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>, int <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>, int <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, int <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainStreamingWindow.html">TerrainStreamingWindow</a> &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>) const</td></tr>
+<tr class="memdesc:a9ef0cae04e70da907547149e334544f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility operation that assembles a dense hydrology window.  <br /></td></tr>
+<tr class="separator:a9ef0cae04e70da907547149e334544f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6fcbbb6cf739f7b6d5291e59bea5c33d" id="r_a6fcbbb6cf739f7b6d5291e59bea5c33d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#a6fcbbb6cf739f7b6d5291e59bea5c33d">getResidentCount</a> () const</td></tr>
+<tr class="memdesc:a6fcbbb6cf739f7b6d5291e59bea5c33d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the resident count.  <br /></td></tr>
+<tr class="separator:a6fcbbb6cf739f7b6d5291e59bea5c33d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af8524b540b6ed036560b59fec919e009" id="r_af8524b540b6ed036560b59fec919e009"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html">TerrainAsset</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#af8524b540b6ed036560b59fec919e009">asset</a> () const</td></tr>
+<tr class="memdesc:af8524b540b6ed036560b59fec919e009"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asset.  <br /></td></tr>
+<tr class="separator:af8524b540b6ed036560b59fec919e009"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> decoded-chunk cache for an EVTR terrain asset. </p>
+<p>Requests are ordered nearest-first and may be limited per call with <code>maxLoads</code>, allowing a game to spread decompression across frames. Chunks outside the requested circular radius are evicted before new chunks load. </p>
+</div><h2 class="groupheader">成员函数说明</h2>
+<a id="af8524b540b6ed036560b59fec919e009" name="af8524b540b6ed036560b59fec919e009"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8524b540b6ed036560b59fec919e009">&#9670;&#160;</a></span>asset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html">TerrainAsset</a> &amp; eve::procgen::TerrainStreamingCache::asset </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Asset. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1voxel_1_1VoxelWorld.html#accee02e28727c6fb01372826b59b482b">eve::voxel::VoxelWorld::streamAround()</a>.</p>
+
+</div>
+</div>
+<a id="a9ef0cae04e70da907547149e334544f8" name="a9ef0cae04e70da907547149e334544f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ef0cae04e70da907547149e334544f8">&#9670;&#160;</a></span>buildWindow()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::TerrainStreamingCache::buildWindow </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>originX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>originY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>height</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1TerrainStreamingWindow.html">TerrainStreamingWindow</a> &amp;&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compatibility operation that assembles a dense hydrology window. </p>
+<p>Requesting one extra cell on each side provides the halo needed for seam-stable river ribbons, normals, and bank calculations. Coordinates are global cells. </p>
+
+<p class="reference">引用了 <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#ac6d52917cec96190d32d0299bce32e9b">eve::procgen::TerrainAsset::getHeight()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#acea01acdbf779cc252e9a95baf35d440">eve::procgen::TerrainAsset::getWidth()</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainStreamingWindow.html#af848abec2c675d85a2128451b53afac0">eve::procgen::TerrainStreamingWindow::originX</a>, <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>, <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="namespaceeve_1_1procgen_1_1raster__detail.html#a41f6005867e523f5cdc2549335420b4b">eve::procgen::raster_detail::sample()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ae7b964de03fe82cbaa30cb47d599b416">sampleCell()</a>, <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a97b343187b45a4b397298f6539686de8" name="a97b343187b45a4b397298f6539686de8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97b343187b45a4b397298f6539686de8">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::TerrainStreamingCache::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1voxel_1_1VoxelWorld.html#aaa6f60d93e235382c30097e658d9159d">eve::voxel::VoxelWorld::disableTerrain()</a>.</p>
+
+</div>
+</div>
+<a id="a11a3fd4f2bb46b2bcb019e5ee1e5af5d" name="a11a3fd4f2bb46b2bcb019e5ee1e5af5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11a3fd4f2bb46b2bcb019e5ee1e5af5d">&#9670;&#160;</a></span>getChunk()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1procgen_1_1TerrainChunkData.html">TerrainChunkData</a> * eve::procgen::TerrainStreamingCache::getChunk </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>chunkX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>chunkY</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrow a resident chunk. @lifetime Pointer remains valid until cache mutation. </p>
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ae7b964de03fe82cbaa30cb47d599b416">sampleCell()</a> , 以及 <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#adcdf5196ba31172f56c634c04edc1c23">streamAround()</a>.</p>
+
+</div>
+</div>
+<a id="a277b887ca4d2577763ffe7f9809b3fae" name="a277b887ca4d2577763ffe7f9809b3fae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a277b887ca4d2577763ffe7f9809b3fae">&#9670;&#160;</a></span>getReceiver()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::TerrainStreamingCache::getReceiver </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>worldX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>worldY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&#160;</td>
+          <td class="paramname"><em>receiverX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&#160;</td>
+          <td class="paramname"><em>receiverY</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolve a cell's D8 receiver in global coordinates, including an adjacent chunk. </p>
+<dl class="section return"><dt>返回</dt><dd>False for outlets, invalid directions, or when either required chunk is absent. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ae7b964de03fe82cbaa30cb47d599b416">sampleCell()</a> , 以及 <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ac935b1c8f057876e3983112ceca7aee0">traceFlow()</a>.</p>
+
+</div>
+</div>
+<a id="a6fcbbb6cf739f7b6d5291e59bea5c33d" name="a6fcbbb6cf739f7b6d5291e59bea5c33d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fcbbb6cf739f7b6d5291e59bea5c33d">&#9670;&#160;</a></span>getResidentCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::TerrainStreamingCache::getResidentCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the resident count. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#adcdf5196ba31172f56c634c04edc1c23">streamAround()</a>.</p>
+
+</div>
+</div>
+<a id="aa1e3960de9abda4cc8eb87c088571f6a" name="aa1e3960de9abda4cc8eb87c088571f6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1e3960de9abda4cc8eb87c088571f6a">&#9670;&#160;</a></span>open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::TerrainStreamingCache::open </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string *&#160;</td>
+          <td class="paramname"><em>error</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compatibility operation that opens EVTR and clears decoded chunks. </p>
+
+<p class="reference">引用了 <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a> , 以及 <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1voxel_1_1VoxelWorld.html#a0dd0ea2e459a9718da19f5e731e9cb80">eve::voxel::VoxelWorld::loadTerrainAsset()</a>.</p>
+
+</div>
+</div>
+<a id="ad8c0a1110b4f4af8cf5867bff10de2f6" name="ad8c0a1110b4f4af8cf5867bff10de2f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8c0a1110b4f4af8cf5867bff10de2f6">&#9670;&#160;</a></span>openSource()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::TerrainStreamingCache::openSource </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="classeve_1_1procgen_1_1ITerrainArchiveSource.html">ITerrainArchiveSource</a> &gt;&#160;</td>
+          <td class="paramname"><em>source</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Open EVTR through a retained random-access source without loading chunk payloads. </p>
+<dl class="section return"><dt>返回</dt><dd>Success after metadata validation; failure preserves the previous cache. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="ChestOpen_8cpp.html#ae4fc1742a358d497af869e3a39eb55d3">opened</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#af3ab37082ac831d1cd01fda27221bb59">eve::procgen::TerrainAsset::openSource()</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ae7b964de03fe82cbaa30cb47d599b416" name="ae7b964de03fe82cbaa30cb47d599b416"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7b964de03fe82cbaa30cb47d599b416">&#9670;&#160;</a></span>sampleCell()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::TerrainStreamingCache::sampleCell </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>worldX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>worldY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1TerrainSample.html">TerrainSample</a> &amp;&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compatibility operation that reads a resident integer world cell. </p>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1procgen_1_1TerrainChunkData.html#a89ad67a35879e753b223c7a39c75fb10">eve::procgen::TerrainChunkData::biomes</a>, <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#a471826694bbbe6ff5975f5d0a03efc79">eve::procgen::Heightmap::data()</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainChunkData.html#a03f27b34b107f40c56b47d845a111998">eve::procgen::TerrainChunkData::flowAccumulation</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainChunkData.html#a902d17d01bfa1d90e9228711b3341100">eve::procgen::TerrainChunkData::flowDirection</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainChunkData.html#a66c3f083d526cfc99b8fd0ebace2bf7c">eve::procgen::TerrainChunkData::flowVectorX</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainChunkData.html#aced3118b57d6c2b15037e75da31d799a">eve::procgen::TerrainChunkData::flowVectorY</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#a11a3fd4f2bb46b2bcb019e5ee1e5af5d">getChunk()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a591a060bb19f8fd71e54aa13e8f6dcb7">eve::procgen::TerrainAsset::getChunkSize()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#ac6d52917cec96190d32d0299bce32e9b">eve::procgen::TerrainAsset::getHeight()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#acea01acdbf779cc252e9a95baf35d440">eve::procgen::TerrainAsset::getWidth()</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainChunkData.html#afb61e3245ae313fd8c31e257f2ee78db">eve::procgen::TerrainChunkData::height</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainChunkData.html#ad2c231aa85619295dc601c89a1dbe2b2">eve::procgen::TerrainChunkData::heights</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainChunkData.html#a39754bd978e8199eb6c2a584e2aaf85a">eve::procgen::TerrainChunkData::lakeDepth</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainChunkData.html#a378fe5c819fb40b06681dbfe03772d42">eve::procgen::TerrainChunkData::moisture</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainChunkData.html#a80c3cb7ac83c0654d67bed3eae50fee1">eve::procgen::TerrainChunkData::rivers</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainChunkData.html#a8f857a0fbc0ac90dfd22357acb8011b4">eve::procgen::TerrainChunkData::streamOrder</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainChunkData.html#aeb75f83f877eb3c98f54065f0a3a55fb">eve::procgen::TerrainChunkData::temperature</a> , 以及 <a class="el" href="structeve_1_1procgen_1_1TerrainChunkData.html#a30536ecc8b3e57ed8fe0b86f841859c4">eve::procgen::TerrainChunkData::width</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#a9ef0cae04e70da907547149e334544f8">buildWindow()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#a277b887ca4d2577763ffe7f9809b3fae">getReceiver()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ace8808bb5c46d796fa89b65d17170daf">sampleHeight()</a> , 以及 <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ac935b1c8f057876e3983112ceca7aee0">traceFlow()</a>.</p>
+
+</div>
+</div>
+<a id="ace8808bb5c46d796fa89b65d17170daf" name="ace8808bb5c46d796fa89b65d17170daf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace8808bb5c46d796fa89b65d17170daf">&#9670;&#160;</a></span>sampleHeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::TerrainStreamingCache::sampleHeight </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>worldX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>worldY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compatibility operation for cross-chunk bilinear height sampling. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="WorldAnchorProjection_8cpp.html#a37c03c265e1d827465e655cfcc52976b">bottom</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#ac6d52917cec96190d32d0299bce32e9b">eve::procgen::TerrainAsset::getHeight()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#acea01acdbf779cc252e9a95baf35d440">eve::procgen::TerrainAsset::getWidth()</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ae7b964de03fe82cbaa30cb47d599b416">sampleCell()</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a8f53a853d53616e68dce5e5688ea3311">top</a>, <a class="el" href="ArcaneMissiles_8cpp.html#ab5058bdb429c88a34305bb8fda03fe04">tx</a>, <a class="el" href="ArcaneMissiles_8cpp.html#a7b0431ac1cbf4301da834aa1c3ba2f93">ty</a>, <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, <a class="el" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a>, <a class="el" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a> , 以及 <a class="el" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1voxel_1_1VoxelWorld.html#a174d480945288faa19b21460fd10aacf">eve::voxel::VoxelWorld::terrainHeightAt()</a>.</p>
+
+</div>
+</div>
+<a id="adcdf5196ba31172f56c634c04edc1c23" name="adcdf5196ba31172f56c634c04edc1c23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adcdf5196ba31172f56c634c04edc1c23">&#9670;&#160;</a></span>streamAround()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1procgen_1_1TerrainStreamStats.html">TerrainStreamStats</a> eve::procgen::TerrainStreamingCache::streamAround </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>worldX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>worldY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>radiusChunks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>maxLoads</em> = <code>0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string *&#160;</td>
+          <td class="paramname"><em>error</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Stream chunks around a world-space sample coordinate. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">radiusChunks</td><td>Circular residency radius in chunks; negative is a no-op. </td></tr>
+    <tr><td class="paramname">maxLoads</td><td>Maximum new chunks decoded this call; zero means unlimited. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a105bbb155103b26e6de971ff7e01969a">eve::procgen::TerrainAsset::findChunk()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#a11a3fd4f2bb46b2bcb019e5ee1e5af5d">getChunk()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a591a060bb19f8fd71e54aa13e8f6dcb7">eve::procgen::TerrainAsset::getChunkSize()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#a6fcbbb6cf739f7b6d5291e59bea5c33d">getResidentCount()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a47b5cd19ba9049c27dd581ad603ed399">eve::procgen::TerrainAsset::loadChunk()</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainStreamStats.html#a1b4044b71c4d8efefb23f7eea0241628">eve::procgen::TerrainStreamStats::resident</a>, <a class="el" href="RPGBalance_8cpp.html#a6ee7f80979d543d54945406be65ef64a">stats</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1voxel_1_1VoxelWorld.html#accee02e28727c6fb01372826b59b482b">eve::voxel::VoxelWorld::streamAround()</a>, <a class="el" href="classeve_1_1procgen_1_1PcgTerrainStreamingAuthority.html#ad4a73421ab6589752154fdf7645427eb">eve::procgen::PcgTerrainStreamingAuthority::streamAround()</a> , 以及 <a class="el" href="classeve_1_1voxel_1_1VoxelWorld.html#a63baedb0831e6a440f411a2f1860c4c4">eve::voxel::VoxelWorld::streamTerrainAssetAround()</a>.</p>
+
+</div>
+</div>
+<a id="ac935b1c8f057876e3983112ceca7aee0" name="ac935b1c8f057876e3983112ceca7aee0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac935b1c8f057876e3983112ceca7aee0">&#9670;&#160;</a></span>traceFlow()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::TerrainStreamingCache::traceFlow </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>worldX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>worldY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>maxSteps</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; std::pair&lt; int, int &gt; &gt; &amp;&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compatibility operation that follows D8 receivers across chunks. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">maxSteps</td><td>Safety limit; must be positive. </td></tr>
+    <tr><td class="paramname">out</td><td>Global cell coordinates, including the starting cell. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>False if tracing reaches a non-resident chunk or an invalid/cyclic receiver. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainSample.html#a5661a1ba6fb1f1768d91ed5191bae15b">eve::procgen::TerrainSample::flowDirection</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#a277b887ca4d2577763ffe7f9809b3fae">getReceiver()</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ae7b964de03fe82cbaa30cb47d599b416">sampleCell()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a> , 以及 <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/procgen/heightmap/<a class="el" href="TerrainStreaming_8h.html">TerrainStreaming.h</a></li>
+<li>src/modules/procgen/heightmap/<a class="el" href="TerrainSurface_8cpp.html">TerrainSurface.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

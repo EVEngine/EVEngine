@@ -1,0 +1,324 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::animation::hair::ChainDesc Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation.html">animation</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation_1_1hair.html">hair</a></li><li class="navelem"><a class="el" href="structeve_1_1animation_1_1hair_1_1ChainDesc.html">ChainDesc</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1animation_1_1hair_1_1ChainDesc-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::animation::hair::ChainDesc Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>One named spring chain with game-friendly hair defaults.  
+ <a href="structeve_1_1animation_1_1hair_1_1ChainDesc.html#details">More...</a></p>
+
+<p><code>#include &lt;HairDynamicBones.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a9e9425cc5f3f10a950243f9befd32447" id="r_a9e9425cc5f3f10a950243f9befd32447"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1hair_1_1ChainDesc.html#a9e9425cc5f3f10a950243f9befd32447">rootBone</a></td></tr>
+<tr class="separator:a9e9425cc5f3f10a950243f9befd32447"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa21e56f235a13df01ed0fa3916e38250" id="r_aa21e56f235a13df01ed0fa3916e38250"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1hair_1_1ChainDesc.html#aa21e56f235a13df01ed0fa3916e38250">tipBone</a></td></tr>
+<tr class="separator:aa21e56f235a13df01ed0fa3916e38250"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0f2b7ad7a81659e878b82a2341ff3ea" id="r_aa0f2b7ad7a81659e878b82a2341ff3ea"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1hair_1_1ChainDesc.html#aa0f2b7ad7a81659e878b82a2341ff3ea">stiffness</a> = 0.12<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:aa0f2b7ad7a81659e878b82a2341ff3ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac5c3e0830b75c823cc8c547fc6e18341" id="r_ac5c3e0830b75c823cc8c547fc6e18341"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1hair_1_1ChainDesc.html#ac5c3e0830b75c823cc8c547fc6e18341">damping</a> = 0.18<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ac5c3e0830b75c823cc8c547fc6e18341"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8edb88d20a54ab44169680bd4b3fb28" id="r_ae8edb88d20a54ab44169680bd4b3fb28"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1hair_1_1ChainDesc.html#ae8edb88d20a54ab44169680bd4b3fb28">inertia</a> = 0.8<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ae8edb88d20a54ab44169680bd4b3fb28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa28395a3c76af7b25bea7d0e98512cde" id="r_aa28395a3c76af7b25bea7d0e98512cde"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1hair_1_1ChainDesc.html#aa28395a3c76af7b25bea7d0e98512cde">gravityScale</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:aa28395a3c76af7b25bea7d0e98512cde"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae2fbc2e452add1589b82c777ffd0ce81" id="r_ae2fbc2e452add1589b82c777ffd0ce81"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1hair_1_1ChainDesc.html#ae2fbc2e452add1589b82c777ffd0ce81">radius</a> = 0.02<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ae2fbc2e452add1589b82c777ffd0ce81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d131fc8c7a7dc9a3b83e6af57cf61dd" id="r_a1d131fc8c7a7dc9a3b83e6af57cf61dd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1hair_1_1ChainDesc.html#a1d131fc8c7a7dc9a3b83e6af57cf61dd">iterations</a> = 4</td></tr>
+<tr class="separator:a1d131fc8c7a7dc9a3b83e6af57cf61dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a284279ce56bd7ec2a3920a584514b111" id="r_a284279ce56bd7ec2a3920a584514b111"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1hair_1_1ChainDesc.html#a284279ce56bd7ec2a3920a584514b111">endLength</a> = 0.08<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:a284279ce56bd7ec2a3920a584514b111"><td class="mdescLeft">&#160;</td><td class="mdescRight">Virtual tip length past the last bone; &lt;=0 disables.  <br /></td></tr>
+<tr class="separator:a284279ce56bd7ec2a3920a584514b111"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1d045ffb466c73e9fb97af4354832b6" id="r_af1d045ffb466c73e9fb97af4354832b6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1hair_1_1ChainDesc.html#af1d045ffb466c73e9fb97af4354832b6">selfCollision</a> = true</td></tr>
+<tr class="separator:af1d045ffb466c73e9fb97af4354832b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>One named spring chain with game-friendly hair defaults. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="ac5c3e0830b75c823cc8c547fc6e18341" name="ac5c3e0830b75c823cc8c547fc6e18341"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5c3e0830b75c823cc8c547fc6e18341">&#9670;&#160;</a></span>damping</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::hair::ChainDesc::damping = 0.18<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a284279ce56bd7ec2a3920a584514b111" name="a284279ce56bd7ec2a3920a584514b111"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a284279ce56bd7ec2a3920a584514b111">&#9670;&#160;</a></span>endLength</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::hair::ChainDesc::endLength = 0.08<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Virtual tip length past the last bone; &lt;=0 disables. </p>
+
+</div>
+</div>
+<a id="aa28395a3c76af7b25bea7d0e98512cde" name="aa28395a3c76af7b25bea7d0e98512cde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa28395a3c76af7b25bea7d0e98512cde">&#9670;&#160;</a></span>gravityScale</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::hair::ChainDesc::gravityScale = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae8edb88d20a54ab44169680bd4b3fb28" name="ae8edb88d20a54ab44169680bd4b3fb28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8edb88d20a54ab44169680bd4b3fb28">&#9670;&#160;</a></span>inertia</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::hair::ChainDesc::inertia = 0.8<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1d131fc8c7a7dc9a3b83e6af57cf61dd" name="a1d131fc8c7a7dc9a3b83e6af57cf61dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d131fc8c7a7dc9a3b83e6af57cf61dd">&#9670;&#160;</a></span>iterations</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::hair::ChainDesc::iterations = 4</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae2fbc2e452add1589b82c777ffd0ce81" name="ae2fbc2e452add1589b82c777ffd0ce81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2fbc2e452add1589b82c777ffd0ce81">&#9670;&#160;</a></span>radius</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::hair::ChainDesc::radius = 0.02<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9e9425cc5f3f10a950243f9befd32447" name="a9e9425cc5f3f10a950243f9befd32447"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e9425cc5f3f10a950243f9befd32447">&#9670;&#160;</a></span>rootBone</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::animation::hair::ChainDesc::rootBone</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1Animation.html#a1220e2248e21b7c851d45ec9d0aefe62">eve::animation::Animation::setupHairChain()</a>.</p>
+
+</div>
+</div>
+<a id="af1d045ffb466c73e9fb97af4354832b6" name="af1d045ffb466c73e9fb97af4354832b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1d045ffb466c73e9fb97af4354832b6">&#9670;&#160;</a></span>selfCollision</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::animation::hair::ChainDesc::selfCollision = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa0f2b7ad7a81659e878b82a2341ff3ea" name="aa0f2b7ad7a81659e878b82a2341ff3ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0f2b7ad7a81659e878b82a2341ff3ea">&#9670;&#160;</a></span>stiffness</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::hair::ChainDesc::stiffness = 0.12<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa21e56f235a13df01ed0fa3916e38250" name="aa21e56f235a13df01ed0fa3916e38250"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa21e56f235a13df01ed0fa3916e38250">&#9670;&#160;</a></span>tipBone</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::animation::hair::ChainDesc::tipBone</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/animation/<a class="el" href="HairDynamicBones_8h.html">HairDynamicBones.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

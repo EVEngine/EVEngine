@@ -1,0 +1,447 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::VegetationRuntime::Impl结构体 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html">VegetationRuntime</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html">Impl</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-attribs">Public 属性</a> &#124;
+<a href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::VegetationRuntime::Impl结构体 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;VegetationRuntimeState.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl_1_1Slot.html">Slot</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:ab7499b817cbb90a73e5adde650a83f34" id="r_ab7499b817cbb90a73e5adde650a83f34"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html#ab7499b817cbb90a73e5adde650a83f34">owner</a> = 0</td></tr>
+<tr class="separator:ab7499b817cbb90a73e5adde650a83f34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae47c7d8f24255d1123663267c844b48e" id="r_ae47c7d8f24255d1123663267c844b48e"><td class="memItemLeft" align="right" valign="top">std::array&lt; <a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl_1_1Slot.html">Slot</a>, 64 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html#ae47c7d8f24255d1123663267c844b48e">slots</a></td></tr>
+<tr class="separator:ae47c7d8f24255d1123663267c844b48e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a07d8c0673f9a40a65afa54fbd4301dac" id="r_a07d8c0673f9a40a65afa54fbd4301dac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1VegetationField.html">VegetationField</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html#a07d8c0673f9a40a65afa54fbd4301dac">field</a></td></tr>
+<tr class="separator:a07d8c0673f9a40a65afa54fbd4301dac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a47506a19c39b1ea68624297e8c404054" id="r_a47506a19c39b1ea68624297e8c404054"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1graphics_1_1VegetationInteractionGrid.html">VegetationInteractionGrid</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html#a47506a19c39b1ea68624297e8c404054">grid</a></td></tr>
+<tr class="separator:a47506a19c39b1ea68624297e8c404054"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acac0c24166a5bb0fb8f60f7c39c9972a" id="r_acac0c24166a5bb0fb8f60f7c39c9972a"><td class="memItemLeft" align="right" valign="top">std::vector&lt; glm::vec2 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html#acac0c24166a5bb0fb8f60f7c39c9972a">velocity</a></td></tr>
+<tr class="separator:acac0c24166a5bb0fb8f60f7c39c9972a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5c439b1f7df7444f2186ae3db353ff0" id="r_ab5c439b1f7df7444f2186ae3db353ff0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1graphics_1_1VegetationWindState.html">VegetationWindState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html#ab5c439b1f7df7444f2186ae3db353ff0">wind</a></td></tr>
+<tr class="separator:ab5c439b1f7df7444f2186ae3db353ff0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a214c96fe549d98d4b3d053c4ae48e0d8" id="r_a214c96fe549d98d4b3d053c4ae48e0d8"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html#a214c96fe549d98d4b3d053c4ae48e0d8">targetDirection</a> {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:a214c96fe549d98d4b3d053c4ae48e0d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acba0899c40c533ec7f00308853a02b22" id="r_acba0899c40c533ec7f00308853a02b22"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html#acba0899c40c533ec7f00308853a02b22">targetStrength</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:acba0899c40c533ec7f00308853a02b22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad97f9db1e1bcce94ab48b3b5a41fc01d" id="r_ad97f9db1e1bcce94ab48b3b5a41fc01d"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html#ad97f9db1e1bcce94ab48b3b5a41fc01d">seconds</a> = 0.</td></tr>
+<tr class="separator:ad97f9db1e1bcce94ab48b3b5a41fc01d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e868c0a28f9803fc5afc346bb88227e" id="r_a0e868c0a28f9803fc5afc346bb88227e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html#a0e868c0a28f9803fc5afc346bb88227e">weather</a> = false</td></tr>
+<tr class="separator:a0e868c0a28f9803fc5afc346bb88227e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada0c9ee83cbfe42824b6ebdc1bd8221c" id="r_ada0c9ee83cbfe42824b6ebdc1bd8221c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html#ada0c9ee83cbfe42824b6ebdc1bd8221c">baseDirty</a> = true</td></tr>
+<tr class="separator:ada0c9ee83cbfe42824b6ebdc1bd8221c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75208f4dda4ca06681daf3c2db998e24" id="r_a75208f4dda4ca06681daf3c2db998e24"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::reference_wrapper&lt; <a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html">IResourceFactory</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html#a75208f4dda4ca06681daf3c2db998e24">factory</a></td></tr>
+<tr class="separator:a75208f4dda4ca06681daf3c2db998e24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f5c4b2072028effdc4182a9b76d857b" id="r_a4f5c4b2072028effdc4182a9b76d857b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1graphics_1_1VegetationGpuFieldSet.html">VegetationGpuFieldSet</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html#a4f5c4b2072028effdc4182a9b76d857b">gpu</a></td></tr>
+<tr class="separator:a4f5c4b2072028effdc4182a9b76d857b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79987d4177aba624e54f37d100531a49" id="r_a79987d4177aba624e54f37d100531a49"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1Texture.html">Texture</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html#a79987d4177aba624e54f37d100531a49">noise</a> = nullptr</td></tr>
+<tr class="separator:a79987d4177aba624e54f37d100531a49"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5910a6d6787d1d3b6aec8aafcbce5471" id="r_a5910a6d6787d1d3b6aec8aafcbce5471"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1graphics_1_1VegetationGpuFieldSet.html">VegetationGpuFieldSet</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html#a5910a6d6787d1d3b6aec8aafcbce5471">retired</a></td></tr>
+<tr class="separator:a5910a6d6787d1d3b6aec8aafcbce5471"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d53dd4d818bba6bdf627f1f9e49d802" id="r_a1d53dd4d818bba6bdf627f1f9e49d802"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint16_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html#a1d53dd4d818bba6bdf627f1f9e49d802">pixels</a></td></tr>
+<tr class="separator:a1d53dd4d818bba6bdf627f1f9e49d802"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">类成员变量说明</h2>
+<a id="ada0c9ee83cbfe42824b6ebdc1bd8221c" name="ada0c9ee83cbfe42824b6ebdc1bd8221c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada0c9ee83cbfe42824b6ebdc1bd8221c">&#9670;&#160;</a></span>baseDirty</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::VegetationRuntime::Impl::baseDirty = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a75208f4dda4ca06681daf3c2db998e24" name="a75208f4dda4ca06681daf3c2db998e24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75208f4dda4ca06681daf3c2db998e24">&#9670;&#160;</a></span>factory</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;std::reference_wrapper&lt;<a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html">IResourceFactory</a>&gt; &gt; eve::graphics::VegetationRuntime::Impl::factory</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a07d8c0673f9a40a65afa54fbd4301dac" name="a07d8c0673f9a40a65afa54fbd4301dac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07d8c0673f9a40a65afa54fbd4301dac">&#9670;&#160;</a></span>field</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1VegetationField.html">VegetationField</a> eve::graphics::VegetationRuntime::Impl::field</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4f5c4b2072028effdc4182a9b76d857b" name="a4f5c4b2072028effdc4182a9b76d857b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f5c4b2072028effdc4182a9b76d857b">&#9670;&#160;</a></span>gpu</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1graphics_1_1VegetationGpuFieldSet.html">VegetationGpuFieldSet</a> eve::graphics::VegetationRuntime::Impl::gpu</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a47506a19c39b1ea68624297e8c404054" name="a47506a19c39b1ea68624297e8c404054"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47506a19c39b1ea68624297e8c404054">&#9670;&#160;</a></span>grid</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1graphics_1_1VegetationInteractionGrid.html">VegetationInteractionGrid</a> eve::graphics::VegetationRuntime::Impl::grid</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a79987d4177aba624e54f37d100531a49" name="a79987d4177aba624e54f37d100531a49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79987d4177aba624e54f37d100531a49">&#9670;&#160;</a></span>noise</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1Texture.html">Texture</a>* eve::graphics::VegetationRuntime::Impl::noise = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab7499b817cbb90a73e5adde650a83f34" name="ab7499b817cbb90a73e5adde650a83f34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7499b817cbb90a73e5adde650a83f34">&#9670;&#160;</a></span>owner</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::graphics::VegetationRuntime::Impl::owner = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1d53dd4d818bba6bdf627f1f9e49d802" name="a1d53dd4d818bba6bdf627f1f9e49d802"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d53dd4d818bba6bdf627f1f9e49d802">&#9670;&#160;</a></span>pixels</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint16_t&gt; eve::graphics::VegetationRuntime::Impl::pixels</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5910a6d6787d1d3b6aec8aafcbce5471" name="a5910a6d6787d1d3b6aec8aafcbce5471"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5910a6d6787d1d3b6aec8aafcbce5471">&#9670;&#160;</a></span>retired</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1graphics_1_1VegetationGpuFieldSet.html">VegetationGpuFieldSet</a>&gt; eve::graphics::VegetationRuntime::Impl::retired</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad97f9db1e1bcce94ab48b3b5a41fc01d" name="ad97f9db1e1bcce94ab48b3b5a41fc01d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad97f9db1e1bcce94ab48b3b5a41fc01d">&#9670;&#160;</a></span>seconds</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::graphics::VegetationRuntime::Impl::seconds = 0.</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae47c7d8f24255d1123663267c844b48e" name="ae47c7d8f24255d1123663267c844b48e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae47c7d8f24255d1123663267c844b48e">&#9670;&#160;</a></span>slots</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;<a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl_1_1Slot.html">Slot</a>, 64&gt; eve::graphics::VegetationRuntime::Impl::slots</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a214c96fe549d98d4b3d053c4ae48e0d8" name="a214c96fe549d98d4b3d053c4ae48e0d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a214c96fe549d98d4b3d053c4ae48e0d8">&#9670;&#160;</a></span>targetDirection</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 eve::graphics::VegetationRuntime::Impl::targetDirection {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acba0899c40c533ec7f00308853a02b22" name="acba0899c40c533ec7f00308853a02b22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acba0899c40c533ec7f00308853a02b22">&#9670;&#160;</a></span>targetStrength</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::VegetationRuntime::Impl::targetStrength = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acac0c24166a5bb0fb8f60f7c39c9972a" name="acac0c24166a5bb0fb8f60f7c39c9972a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acac0c24166a5bb0fb8f60f7c39c9972a">&#9670;&#160;</a></span>velocity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;glm::vec2&gt; eve::graphics::VegetationRuntime::Impl::velocity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0e868c0a28f9803fc5afc346bb88227e" name="a0e868c0a28f9803fc5afc346bb88227e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e868c0a28f9803fc5afc346bb88227e">&#9670;&#160;</a></span>weather</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::VegetationRuntime::Impl::weather = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab5c439b1f7df7444f2186ae3db353ff0" name="ab5c439b1f7df7444f2186ae3db353ff0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5c439b1f7df7444f2186ae3db353ff0">&#9670;&#160;</a></span>wind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1graphics_1_1VegetationWindState.html">VegetationWindState</a> eve::graphics::VegetationRuntime::Impl::wind</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li>src/modules/graphics/<a class="el" href="VegetationRuntimeState_8h.html">VegetationRuntimeState.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

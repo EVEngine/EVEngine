@@ -1,0 +1,449 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::ui::PcgPhotoModeRanges Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1ui.html">ui</a></li><li class="navelem"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeRanges.html">PcgPhotoModeRanges</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1ui_1_1PcgPhotoModeRanges-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::ui::PcgPhotoModeRanges Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Complete 57-range contract from Pcg PhotoModeMinAndMaxValues.  
+ <a href="classeve_1_1ui_1_1PcgPhotoModeRanges.html#details">More...</a></p>
+
+<p><code>#include &lt;PcgPhotoModeRanges.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a5bb112b60becfd51e711fd05c8f75794" id="r_a5bb112b60becfd51e711fd05c8f75794"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeRanges.html#a5bb112b60becfd51e711fd05c8f75794">PcgPhotoModeRanges</a> ()</td></tr>
+<tr class="memdesc:a5bb112b60becfd51e711fd05c8f75794"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pcg photo mode ranges.  <br /></td></tr>
+<tr class="separator:a5bb112b60becfd51e711fd05c8f75794"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad27adc32e55531d688a418f8f92f2169" id="r_ad27adc32e55531d688a418f8f92f2169"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeRanges.html#ad27adc32e55531d688a418f8f92f2169">resetDefaults</a> ()</td></tr>
+<tr class="memdesc:ad27adc32e55531d688a418f8f92f2169"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restore all Pcg range defaults.  <br /></td></tr>
+<tr class="separator:ad27adc32e55531d688a418f8f92f2169"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a382265c17f7d0be2f1f64143931d107e" id="r_a382265c17f7d0be2f1f64143931d107e"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeRanges.html#a382265c17f7d0be2f1f64143931d107e">getCount</a> () const noexcept</td></tr>
+<tr class="memdesc:a382265c17f7d0be2f1f64143931d107e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return range count.  <br /></td></tr>
+<tr class="separator:a382265c17f7d0be2f1f64143931d107e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8003191d4bc9e8cf51480d1daff6768f" id="r_a8003191d4bc9e8cf51480d1daff6768f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeRanges.html#a8003191d4bc9e8cf51480d1daff6768f">getName</a> (uint64_t <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a8003191d4bc9e8cf51480d1daff6768f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return range name in declaration order.  <br /></td></tr>
+<tr class="separator:a8003191d4bc9e8cf51480d1daff6768f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a451b17235dae84058128771859f4373b" id="r_a451b17235dae84058128771859f4373b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeRanges.html#a451b17235dae84058128771859f4373b">select</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a451b17235dae84058128771859f4373b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select a range for component reads.  <br /></td></tr>
+<tr class="separator:a451b17235dae84058128771859f4373b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef3ab17de5b4ee6e9b1597fb2430b2f3" id="r_aef3ab17de5b4ee6e9b1597fb2430b2f3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeRanges.html#aef3ab17de5b4ee6e9b1597fb2430b2f3">setRange</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, double <a class="el" href="GltfImporter_8cpp.html#a909c88a187a1961fa2765ce3b9cecb24">minimum</a>, double <a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>)</td></tr>
+<tr class="memdesc:aef3ab17de5b4ee6e9b1597fb2430b2f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace one range; integer ranges require integral endpoints.  <br /></td></tr>
+<tr class="separator:aef3ab17de5b4ee6e9b1597fb2430b2f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a370210effe226003e365d6f6bde939f5" id="r_a370210effe226003e365d6f6bde939f5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeRanges.html#a370210effe226003e365d6f6bde939f5">clamp</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, double <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>) const</td></tr>
+<tr class="memdesc:a370210effe226003e365d6f6bde939f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clamp a finite value to the named range.  <br /></td></tr>
+<tr class="separator:a370210effe226003e365d6f6bde939f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3f6ed1f29b0a5b458b7fbf2c9f934c8" id="r_ac3f6ed1f29b0a5b458b7fbf2c9f934c8"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeRanges.html#ac3f6ed1f29b0a5b458b7fbf2c9f934c8">getMinimum</a> () const noexcept</td></tr>
+<tr class="memdesc:ac3f6ed1f29b0a5b458b7fbf2c9f934c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the minimum.  <br /></td></tr>
+<tr class="separator:ac3f6ed1f29b0a5b458b7fbf2c9f934c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad52b24c34902a7175317295e80443286" id="r_ad52b24c34902a7175317295e80443286"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeRanges.html#ad52b24c34902a7175317295e80443286">getMaximum</a> () const noexcept</td></tr>
+<tr class="separator:ad52b24c34902a7175317295e80443286"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a723b7dc163b8ec2e4252b94600a02c24" id="r_a723b7dc163b8ec2e4252b94600a02c24"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeRanges.html#a723b7dc163b8ec2e4252b94600a02c24">getIntegral</a> () const noexcept</td></tr>
+<tr class="separator:a723b7dc163b8ec2e4252b94600a02c24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Complete 57-range contract from Pcg PhotoModeMinAndMaxValues. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a5bb112b60becfd51e711fd05c8f75794" name="a5bb112b60becfd51e711fd05c8f75794"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bb112b60becfd51e711fd05c8f75794">&#9670;&#160;</a></span>PcgPhotoModeRanges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::ui::PcgPhotoModeRanges::PcgPhotoModeRanges </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pcg photo mode ranges. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a370210effe226003e365d6f6bde939f5" name="a370210effe226003e365d6f6bde939f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a370210effe226003e365d6f6bde939f5">&#9670;&#160;</a></span>clamp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; double &gt; eve::ui::PcgPhotoModeRanges::clamp </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clamp a finite value to the named range. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+</div>
+</div>
+<a id="a382265c17f7d0be2f1f64143931d107e" name="a382265c17f7d0be2f1f64143931d107e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a382265c17f7d0be2f1f64143931d107e">&#9670;&#160;</a></span>getCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::ui::PcgPhotoModeRanges::getCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return range count. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1ui_1_1PcgPhotoModeRanges.html#ad27adc32e55531d688a418f8f92f2169">resetDefaults()</a>.</p>
+
+</div>
+</div>
+<a id="a723b7dc163b8ec2e4252b94600a02c24" name="a723b7dc163b8ec2e4252b94600a02c24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a723b7dc163b8ec2e4252b94600a02c24">&#9670;&#160;</a></span>getIntegral()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::ui::PcgPhotoModeRanges::getIntegral </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad52b24c34902a7175317295e80443286" name="ad52b24c34902a7175317295e80443286"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad52b24c34902a7175317295e80443286">&#9670;&#160;</a></span>getMaximum()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::ui::PcgPhotoModeRanges::getMaximum </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac3f6ed1f29b0a5b458b7fbf2c9f934c8" name="ac3f6ed1f29b0a5b458b7fbf2c9f934c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3f6ed1f29b0a5b458b7fbf2c9f934c8">&#9670;&#160;</a></span>getMinimum()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::ui::PcgPhotoModeRanges::getMinimum </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the minimum. </p>
+
+</div>
+</div>
+<a id="a8003191d4bc9e8cf51480d1daff6768f" name="a8003191d4bc9e8cf51480d1daff6768f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8003191d4bc9e8cf51480d1daff6768f">&#9670;&#160;</a></span>getName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::ui::PcgPhotoModeRanges::getName </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return range name in declaration order. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a109fe3813d449335d4179e5d01425077">defaults</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ad27adc32e55531d688a418f8f92f2169" name="ad27adc32e55531d688a418f8f92f2169"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad27adc32e55531d688a418f8f92f2169">&#9670;&#160;</a></span>resetDefaults()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::ui::PcgPhotoModeRanges::resetDefaults </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restore all Pcg range defaults. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1PcgPhotoModeRanges.html#a382265c17f7d0be2f1f64143931d107e">getCount()</a>.</p>
+
+</div>
+</div>
+<a id="a451b17235dae84058128771859f4373b" name="a451b17235dae84058128771859f4373b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a451b17235dae84058128771859f4373b">&#9670;&#160;</a></span>select()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::ui::PcgPhotoModeRanges::select </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Select a range for component reads. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="aef3ab17de5b4ee6e9b1597fb2430b2f3" name="aef3ab17de5b4ee6e9b1597fb2430b2f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef3ab17de5b4ee6e9b1597fb2430b2f3">&#9670;&#160;</a></span>setRange()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::ui::PcgPhotoModeRanges::setRange </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>minimum</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>maximum</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace one range; integer ranges require integral endpoints. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Poof_8cpp.html#a9f80f83035c8874fd5277d4cbaf76552">hi</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Poof_8cpp.html#a38679ec7be54767d8559b4bdac308746">lo</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/ui/<a class="el" href="PcgPhotoModeRanges_8h.html">PcgPhotoModeRanges.h</a></li>
+<li>src/modules/ui/<a class="el" href="PcgPhotoModeRanges_8cpp.html">PcgPhotoModeRanges.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

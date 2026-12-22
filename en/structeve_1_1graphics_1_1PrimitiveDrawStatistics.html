@@ -1,0 +1,281 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::PrimitiveDrawStatistics Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics_1_1PrimitiveDrawStatistics.html">PrimitiveDrawStatistics</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1graphics_1_1PrimitiveDrawStatistics-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::PrimitiveDrawStatistics Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Per-frame observable primitive workload.  
+ <a href="structeve_1_1graphics_1_1PrimitiveDrawStatistics.html#details">More...</a></p>
+
+<p><code>#include &lt;PrimitiveTypes.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:aa7775a91d5b6272ddc225b8a2977fa81" id="r_aa7775a91d5b6272ddc225b8a2977fa81"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PrimitiveDrawStatistics.html#aa7775a91d5b6272ddc225b8a2977fa81">commandCount</a> = 0</td></tr>
+<tr class="separator:aa7775a91d5b6272ddc225b8a2977fa81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d6b266c2bf404e9743f7269b38211ba" id="r_a7d6b266c2bf404e9743f7269b38211ba"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PrimitiveDrawStatistics.html#a7d6b266c2bf404e9743f7269b38211ba">segmentCount</a> = 0</td></tr>
+<tr class="separator:a7d6b266c2bf404e9743f7269b38211ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4cb0b09c6e565c4fb18c4b364770a7a" id="r_ad4cb0b09c6e565c4fb18c4b364770a7a"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PrimitiveDrawStatistics.html#ad4cb0b09c6e565c4fb18c4b364770a7a">triangleCount</a> = 0</td></tr>
+<tr class="separator:ad4cb0b09c6e565c4fb18c4b364770a7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40b117bdae0f29ce7d88483b55ec14dc" id="r_a40b117bdae0f29ce7d88483b55ec14dc"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PrimitiveDrawStatistics.html#a40b117bdae0f29ce7d88483b55ec14dc">batchCount</a> = 0</td></tr>
+<tr class="separator:a40b117bdae0f29ce7d88483b55ec14dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:affa97c9d469a545bde0ab1503169b9d3" id="r_affa97c9d469a545bde0ab1503169b9d3"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PrimitiveDrawStatistics.html#affa97c9d469a545bde0ab1503169b9d3">uploadBytes</a> = 0</td></tr>
+<tr class="separator:affa97c9d469a545bde0ab1503169b9d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6de2eab480e08bc2e0b8da1258bbfcb" id="r_af6de2eab480e08bc2e0b8da1258bbfcb"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PrimitiveDrawStatistics.html#af6de2eab480e08bc2e0b8da1258bbfcb">cacheHits</a> = 0</td></tr>
+<tr class="separator:af6de2eab480e08bc2e0b8da1258bbfcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc3b43fab89267a8075891f27f9958a2" id="r_adc3b43fab89267a8075891f27f9958a2"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PrimitiveDrawStatistics.html#adc3b43fab89267a8075891f27f9958a2">droppedCommands</a> = 0</td></tr>
+<tr class="separator:adc3b43fab89267a8075891f27f9958a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Per-frame observable primitive workload. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a40b117bdae0f29ce7d88483b55ec14dc" name="a40b117bdae0f29ce7d88483b55ec14dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40b117bdae0f29ce7d88483b55ec14dc">&#9670;&#160;</a></span>batchCount</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::graphics::PrimitiveDrawStatistics::batchCount = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af6de2eab480e08bc2e0b8da1258bbfcb" name="af6de2eab480e08bc2e0b8da1258bbfcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6de2eab480e08bc2e0b8da1258bbfcb">&#9670;&#160;</a></span>cacheHits</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::graphics::PrimitiveDrawStatistics::cacheHits = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1PrimitiveCanvas2D.html#a2ee50a6355b24ff2b8562a6ce8a88098">eve::graphics::PrimitiveCanvas2D::drawEllipse()</a>, and <a class="el" href="classeve_1_1graphics_1_1PrimitiveScene.html#accf94978a32bb14c6e1a571bb4e8a507">eve::graphics::PrimitiveScene::tryRender()</a>.</p>
+
+</div>
+</div>
+<a id="aa7775a91d5b6272ddc225b8a2977fa81" name="aa7775a91d5b6272ddc225b8a2977fa81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7775a91d5b6272ddc225b8a2977fa81">&#9670;&#160;</a></span>commandCount</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::graphics::PrimitiveDrawStatistics::commandCount = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1PrimitiveCanvas2D.html#aff378c94b909e064cb45d3b5bda88fa2">eve::graphics::PrimitiveCanvas2D::tryDrawPolyline()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#af827bc0fefb6ee511020033deb3f8f5c">eve::graphics::PrimitiveSceneCanvas3D::tryDrawPolyline()</a>, and <a class="el" href="classeve_1_1graphics_1_1PrimitiveScene.html#accf94978a32bb14c6e1a571bb4e8a507">eve::graphics::PrimitiveScene::tryRender()</a>.</p>
+
+</div>
+</div>
+<a id="adc3b43fab89267a8075891f27f9958a2" name="adc3b43fab89267a8075891f27f9958a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc3b43fab89267a8075891f27f9958a2">&#9670;&#160;</a></span>droppedCommands</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::graphics::PrimitiveDrawStatistics::droppedCommands = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1PrimitiveCanvas2D.html#aff378c94b909e064cb45d3b5bda88fa2">eve::graphics::PrimitiveCanvas2D::tryDrawPolyline()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#af827bc0fefb6ee511020033deb3f8f5c">eve::graphics::PrimitiveSceneCanvas3D::tryDrawPolyline()</a>, and <a class="el" href="classeve_1_1graphics_1_1PrimitiveScene.html#accf94978a32bb14c6e1a571bb4e8a507">eve::graphics::PrimitiveScene::tryRender()</a>.</p>
+
+</div>
+</div>
+<a id="a7d6b266c2bf404e9743f7269b38211ba" name="a7d6b266c2bf404e9743f7269b38211ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d6b266c2bf404e9743f7269b38211ba">&#9670;&#160;</a></span>segmentCount</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::graphics::PrimitiveDrawStatistics::segmentCount = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1PrimitiveCanvas2D.html#aff378c94b909e064cb45d3b5bda88fa2">eve::graphics::PrimitiveCanvas2D::tryDrawPolyline()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#af827bc0fefb6ee511020033deb3f8f5c">eve::graphics::PrimitiveSceneCanvas3D::tryDrawPolyline()</a>, and <a class="el" href="classeve_1_1graphics_1_1PrimitiveScene.html#accf94978a32bb14c6e1a571bb4e8a507">eve::graphics::PrimitiveScene::tryRender()</a>.</p>
+
+</div>
+</div>
+<a id="ad4cb0b09c6e565c4fb18c4b364770a7a" name="ad4cb0b09c6e565c4fb18c4b364770a7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4cb0b09c6e565c4fb18c4b364770a7a">&#9670;&#160;</a></span>triangleCount</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::graphics::PrimitiveDrawStatistics::triangleCount = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1PrimitiveScene.html#accf94978a32bb14c6e1a571bb4e8a507">eve::graphics::PrimitiveScene::tryRender()</a>.</p>
+
+</div>
+</div>
+<a id="affa97c9d469a545bde0ab1503169b9d3" name="affa97c9d469a545bde0ab1503169b9d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affa97c9d469a545bde0ab1503169b9d3">&#9670;&#160;</a></span>uploadBytes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::graphics::PrimitiveDrawStatistics::uploadBytes = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/graphics/<a class="el" href="PrimitiveTypes_8h.html">PrimitiveTypes.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

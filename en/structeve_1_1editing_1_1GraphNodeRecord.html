@@ -1,0 +1,225 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editing::GraphNodeRecord Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editing.html">editing</a></li><li class="navelem"><a class="el" href="structeve_1_1editing_1_1GraphNodeRecord.html">GraphNodeRecord</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1editing_1_1GraphNodeRecord-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editing::GraphNodeRecord Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Generic graph node independent of its domain.  
+ <a href="structeve_1_1editing_1_1GraphNodeRecord.html#details">More...</a></p>
+
+<p><code>#include &lt;EditingGraph.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a119c867928020899b337ddce7a9b4ade" id="r_a119c867928020899b337ddce7a9b4ade"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a90a3849ec29f2fe1ce5c2322b5c1f3f6">GraphNodeId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1GraphNodeRecord.html#a119c867928020899b337ddce7a9b4ade">id</a></td></tr>
+<tr class="separator:a119c867928020899b337ddce7a9b4ade"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8be311622124a1ad1fcf7c69a3983be" id="r_ac8be311622124a1ad1fcf7c69a3983be"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1GraphNodeRecord.html#ac8be311622124a1ad1fcf7c69a3983be">type</a></td></tr>
+<tr class="separator:ac8be311622124a1ad1fcf7c69a3983be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1fdba2b921d82325f98c71493fb73ee2" id="r_a1fdba2b921d82325f98c71493fb73ee2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1editing_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1GraphNodeRecord.html#a1fdba2b921d82325f98c71493fb73ee2">properties</a></td></tr>
+<tr class="separator:a1fdba2b921d82325f98c71493fb73ee2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab46034027afc72919658f357014884bf" id="r_ab46034027afc72919658f357014884bf"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1editing_1_1GraphPinRecord.html">GraphPinRecord</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1GraphNodeRecord.html#ab46034027afc72919658f357014884bf">pins</a></td></tr>
+<tr class="separator:ab46034027afc72919658f357014884bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Generic graph node independent of its domain. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a119c867928020899b337ddce7a9b4ade" name="a119c867928020899b337ddce7a9b4ade"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a119c867928020899b337ddce7a9b4ade">&#9670;&#160;</a></span>id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a90a3849ec29f2fe1ce5c2322b5c1f3f6">GraphNodeId</a> eve::editing::GraphNodeRecord::id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1PcgPointGraphDomain.html#a972af39b7665897c7fb0c52bd96329b1">eve::procgen_editing::PcgPointGraphDomain::compile()</a>, <a class="el" href="classeve_1_1animation__editing_1_1ControlRigDocument.html#a9908fb4fb81578db95cc439f2d01351b">eve::animation_editing::ControlRigDocument::graph()</a>, <a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a1629ff3f3834ff28bdfe6af414cd2209">eve::dialogue_editing::DialogueGraphDomain::makeNode()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1MeshModifierGraphDomain.html#a7240c12d6dc07ab434802f22b589cca4">eve::procgen_editing::MeshModifierGraphDomain::makeNode()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1PcgPointGraphDomain.html#a5ad431f50a3bee027bffe6ca025d0a83">eve::procgen_editing::PcgPointGraphDomain::makeNode()</a>, <a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a41f0861cfcffd5cb090174c219f93183">eve::dialogue_editing::DialogueGraphDomain::makeRouteNode()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationStateGraphDomain.html#a45fb5b1d4b74bd5c8a5541dd1e989b2f">eve::animation_editing::AnimationStateGraphDomain::makeStateNode()</a>, and <a class="el" href="classeve_1_1animation__editing_1_1AnimationStateGraphDomain.html#a8c540706b69786fca7186b96402145dd">eve::animation_editing::AnimationStateGraphDomain::makeTransitionNode()</a>.</p>
+
+</div>
+</div>
+<a id="ab46034027afc72919658f357014884bf" name="ab46034027afc72919658f357014884bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab46034027afc72919658f357014884bf">&#9670;&#160;</a></span>pins</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1editing_1_1GraphPinRecord.html">GraphPinRecord</a>&gt; eve::editing::GraphNodeRecord::pins</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1fdba2b921d82325f98c71493fb73ee2" name="a1fdba2b921d82325f98c71493fb73ee2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fdba2b921d82325f98c71493fb73ee2">&#9670;&#160;</a></span>properties</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1editing_1_1Value.html">Value</a> eve::editing::GraphNodeRecord::properties</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac8be311622124a1ad1fcf7c69a3983be" name="ac8be311622124a1ad1fcf7c69a3983be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8be311622124a1ad1fcf7c69a3983be">&#9670;&#160;</a></span>type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::editing::GraphNodeRecord::type</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/editing/<a class="el" href="EditingGraph_8h.html">EditingGraph.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,452 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::economy::GatherNode Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1economy.html">economy</a></li><li class="navelem"><a class="el" href="classeve_1_1economy_1_1GatherNode.html">GatherNode</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1economy_1_1GatherNode-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::economy::GatherNode Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>地图上的资源节点：储量、再生、采集槽位。  
+ <a href="classeve_1_1economy_1_1GatherNode.html#details">More...</a></p>
+
+<p><code>#include &lt;GatherNode.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a336b27128c30d09062c24290fb509786" id="r_a336b27128c30d09062c24290fb509786"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1GatherNode.html#a336b27128c30d09062c24290fb509786">GatherNode</a> (std::string <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, int <a class="el" href="classeve_1_1economy_1_1GatherNode.html#a2e46dce40b616bd5b32682f06e15a98d">capacity</a>, int workerSlots=1, int regenPerTick=0)</td></tr>
+<tr class="memdesc:a336b27128c30d09062c24290fb509786"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gather node.  <br /></td></tr>
+<tr class="separator:a336b27128c30d09062c24290fb509786"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adddb2e375ca7980a5e0e9b032b9fb9e8" id="r_adddb2e375ca7980a5e0e9b032b9fb9e8"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1GatherNode.html#adddb2e375ca7980a5e0e9b032b9fb9e8">resourceType</a> () const</td></tr>
+<tr class="memdesc:adddb2e375ca7980a5e0e9b032b9fb9e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">资源类型 id。  <br /></td></tr>
+<tr class="separator:adddb2e375ca7980a5e0e9b032b9fb9e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a4605f42f137e7ba2159b147026f5da" id="r_a4a4605f42f137e7ba2159b147026f5da"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1GatherNode.html#a4a4605f42f137e7ba2159b147026f5da">amount</a> () const</td></tr>
+<tr class="memdesc:a4a4605f42f137e7ba2159b147026f5da"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前储量。  <br /></td></tr>
+<tr class="separator:a4a4605f42f137e7ba2159b147026f5da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e46dce40b616bd5b32682f06e15a98d" id="r_a2e46dce40b616bd5b32682f06e15a98d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1GatherNode.html#a2e46dce40b616bd5b32682f06e15a98d">capacity</a> () const</td></tr>
+<tr class="memdesc:a2e46dce40b616bd5b32682f06e15a98d"><td class="mdescLeft">&#160;</td><td class="mdescRight">总储量。  <br /></td></tr>
+<tr class="separator:a2e46dce40b616bd5b32682f06e15a98d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef45888c1418362348908810dd0f8f64" id="r_aef45888c1418362348908810dd0f8f64"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1GatherNode.html#aef45888c1418362348908810dd0f8f64">depleted</a> () const</td></tr>
+<tr class="memdesc:aef45888c1418362348908810dd0f8f64"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否已采空。  <br /></td></tr>
+<tr class="separator:aef45888c1418362348908810dd0f8f64"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51d76108390008e8f6b97f216f3862b8" id="r_a51d76108390008e8f6b97f216f3862b8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1GatherNode.html#a51d76108390008e8f6b97f216f3862b8">extract</a> (int <a class="el" href="classeve_1_1economy_1_1GatherNode.html#a4a4605f42f137e7ba2159b147026f5da">amount</a>)</td></tr>
+<tr class="memdesc:a51d76108390008e8f6b97f216f3862b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试取出 amount；返回实际取出量（不超过当前储量）。  <br /></td></tr>
+<tr class="separator:a51d76108390008e8f6b97f216f3862b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5bd2dcad7f13fe3b532214147de81bd0" id="r_a5bd2dcad7f13fe3b532214147de81bd0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1GatherNode.html#a5bd2dcad7f13fe3b532214147de81bd0">tryOccupySlot</a> ()</td></tr>
+<tr class="memdesc:a5bd2dcad7f13fe3b532214147de81bd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">占用一个采集槽位；无空位返回 false。  <br /></td></tr>
+<tr class="separator:a5bd2dcad7f13fe3b532214147de81bd0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9307dc0c0d6f782ffc891cc5d02cfc3a" id="r_a9307dc0c0d6f782ffc891cc5d02cfc3a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1GatherNode.html#a9307dc0c0d6f782ffc891cc5d02cfc3a">releaseSlot</a> ()</td></tr>
+<tr class="memdesc:a9307dc0c0d6f782ffc891cc5d02cfc3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">释放一个采集槽位。  <br /></td></tr>
+<tr class="separator:a9307dc0c0d6f782ffc891cc5d02cfc3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5fb297dc3aa39be107a8b711b7312410" id="r_a5fb297dc3aa39be107a8b711b7312410"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1GatherNode.html#a5fb297dc3aa39be107a8b711b7312410">freeSlots</a> () const</td></tr>
+<tr class="memdesc:a5fb297dc3aa39be107a8b711b7312410"><td class="mdescLeft">&#160;</td><td class="mdescRight">剩余空槽数。  <br /></td></tr>
+<tr class="separator:a5fb297dc3aa39be107a8b711b7312410"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8a3ebb9cfb4e95a1bd22f40b976b859" id="r_ac8a3ebb9cfb4e95a1bd22f40b976b859"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1GatherNode.html#ac8a3ebb9cfb4e95a1bd22f40b976b859">regenTick</a> ()</td></tr>
+<tr class="memdesc:ac8a3ebb9cfb4e95a1bd22f40b976b859"><td class="mdescLeft">&#160;</td><td class="mdescRight">每 tick 再生（Growing/Renewable 模型）。  <br /></td></tr>
+<tr class="separator:ac8a3ebb9cfb4e95a1bd22f40b976b859"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5416f6996caa7b5937c0edede8bc3e7e" id="r_a5416f6996caa7b5937c0edede8bc3e7e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1GatherNode.html#a5416f6996caa7b5937c0edede8bc3e7e">destroy</a> ()</td></tr>
+<tr class="memdesc:a5416f6996caa7b5937c0edede8bc3e7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">脚本生命周期入口。  <br /></td></tr>
+<tr class="separator:a5416f6996caa7b5937c0edede8bc3e7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>地图上的资源节点：储量、再生、采集槽位。 </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a336b27128c30d09062c24290fb509786" name="a336b27128c30d09062c24290fb509786"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a336b27128c30d09062c24290fb509786">&#9670;&#160;</a></span>GatherNode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::economy::GatherNode::GatherNode </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>capacity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>workerSlots</em> = <code>1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>regenPerTick</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gather node. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">type</td><td>资源类型 id（须已在注册表中）。 </td></tr>
+    <tr><td class="paramname">capacity</td><td>总储量。 </td></tr>
+    <tr><td class="paramname">workerSlots</td><td>同时采集槽位上限（&gt;0）。 </td></tr>
+    <tr><td class="paramname">regenPerTick</td><td>每 tick 再生量（0=不再生）。 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1economy_1_1GatherNode.html#a2e46dce40b616bd5b32682f06e15a98d">capacity()</a>, and <a class="el" href="Assert_8h.html#aea3f8f4629b6e05814f9228e022d10fd">EV_PARAM_CHECK</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a4a4605f42f137e7ba2159b147026f5da" name="a4a4605f42f137e7ba2159b147026f5da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a4605f42f137e7ba2159b147026f5da">&#9670;&#160;</a></span>amount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::economy::GatherNode::amount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>当前储量。 </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1economy_1_1GatherNode.html#a51d76108390008e8f6b97f216f3862b8">extract()</a>, and <a class="el" href="classeve_1_1economy_1_1Collector.html#a0e69191496d811c38ac64ae0147d7bf8">eve::economy::Collector::tick()</a>.</p>
+
+</div>
+</div>
+<a id="a2e46dce40b616bd5b32682f06e15a98d" name="a2e46dce40b616bd5b32682f06e15a98d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e46dce40b616bd5b32682f06e15a98d">&#9670;&#160;</a></span>capacity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::economy::GatherNode::capacity </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>总储量。 </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1economy_1_1GatherNode.html#a336b27128c30d09062c24290fb509786">GatherNode()</a>.</p>
+
+</div>
+</div>
+<a id="aef45888c1418362348908810dd0f8f64" name="aef45888c1418362348908810dd0f8f64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef45888c1418362348908810dd0f8f64">&#9670;&#160;</a></span>depleted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::economy::GatherNode::depleted </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>是否已采空。 </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1economy_1_1Collector.html#a0e69191496d811c38ac64ae0147d7bf8">eve::economy::Collector::tick()</a>.</p>
+
+</div>
+</div>
+<a id="a5416f6996caa7b5937c0edede8bc3e7e" name="a5416f6996caa7b5937c0edede8bc3e7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5416f6996caa7b5937c0edede8bc3e7e">&#9670;&#160;</a></span>destroy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::economy::GatherNode::destroy </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>脚本生命周期入口。 </p>
+
+</div>
+</div>
+<a id="a51d76108390008e8f6b97f216f3862b8" name="a51d76108390008e8f6b97f216f3862b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51d76108390008e8f6b97f216f3862b8">&#9670;&#160;</a></span>extract()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::economy::GatherNode::extract </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>amount</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>尝试取出 amount；返回实际取出量（不超过当前储量）。 </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1economy_1_1GatherNode.html#a4a4605f42f137e7ba2159b147026f5da">amount()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1economy_1_1Collector.html#a0e69191496d811c38ac64ae0147d7bf8">eve::economy::Collector::tick()</a>.</p>
+
+</div>
+</div>
+<a id="a5fb297dc3aa39be107a8b711b7312410" name="a5fb297dc3aa39be107a8b711b7312410"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fb297dc3aa39be107a8b711b7312410">&#9670;&#160;</a></span>freeSlots()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::economy::GatherNode::freeSlots </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>剩余空槽数。 </p>
+
+</div>
+</div>
+<a id="ac8a3ebb9cfb4e95a1bd22f40b976b859" name="ac8a3ebb9cfb4e95a1bd22f40b976b859"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8a3ebb9cfb4e95a1bd22f40b976b859">&#9670;&#160;</a></span>regenTick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::economy::GatherNode::regenTick </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>每 tick 再生（Growing/Renewable 模型）。 </p>
+
+</div>
+</div>
+<a id="a9307dc0c0d6f782ffc891cc5d02cfc3a" name="a9307dc0c0d6f782ffc891cc5d02cfc3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9307dc0c0d6f782ffc891cc5d02cfc3a">&#9670;&#160;</a></span>releaseSlot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::economy::GatherNode::releaseSlot </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>释放一个采集槽位。 </p>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1economy_1_1Collector.html#a63be4b653c0b0cf30087d8a1bc0d4f2e">eve::economy::Collector::assign()</a>, and <a class="el" href="classeve_1_1economy_1_1Collector.html#ae3bb4eb3c88512da8430094685b3eff0">eve::economy::Collector::clearAssignment()</a>.</p>
+
+</div>
+</div>
+<a id="adddb2e375ca7980a5e0e9b032b9fb9e8" name="adddb2e375ca7980a5e0e9b032b9fb9e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adddb2e375ca7980a5e0e9b032b9fb9e8">&#9670;&#160;</a></span>resourceType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::economy::GatherNode::resourceType </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>资源类型 id。 </p>
+
+</div>
+</div>
+<a id="a5bd2dcad7f13fe3b532214147de81bd0" name="a5bd2dcad7f13fe3b532214147de81bd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bd2dcad7f13fe3b532214147de81bd0">&#9670;&#160;</a></span>tryOccupySlot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::economy::GatherNode::tryOccupySlot </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>占用一个采集槽位；无空位返回 false。 </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/economy/<a class="el" href="GatherNode_8h.html">GatherNode.h</a></li>
+<li>src/modules/economy/<a class="el" href="GatherNode_8cpp.html">GatherNode.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

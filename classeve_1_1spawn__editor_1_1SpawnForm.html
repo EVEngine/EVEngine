@@ -1,0 +1,626 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::spawn_editor::SpawnForm类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1spawn__editor.html">spawn_editor</a></li><li class="navelem"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="classeve_1_1spawn__editor_1_1SpawnForm-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::spawn_editor::SpawnForm类 参考<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Own a complete generic property-form binding and its target/authority/history lifetimes. @thread Authoring owner thread; callbacks run without locks. Do not destroy the form during a view callback. @ownership Nonmovable identity owner; all borrowed view references expire at destruction. No runtime publication.  
+ <a href="classeve_1_1spawn__editor_1_1SpawnForm.html#details">更多...</a></p>
+
+<p><code>#include &lt;SpawnForm.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn__editor_1_1SpawnForm_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a0eecfeaed8309ff74f913e541fd865cc" id="r_a0eecfeaed8309ff74f913e541fd865cc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#a0eecfeaed8309ff74f913e541fd865cc">~SpawnForm</a> ()</td></tr>
+<tr class="memdesc:a0eecfeaed8309ff74f913e541fd865cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy model/history before authority and document; no gameplay cleanup.  <br /></td></tr>
+<tr class="separator:a0eecfeaed8309ff74f913e541fd865cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a643f9463fcdab757e34a4082880db72b" id="r_a643f9463fcdab757e34a4082880db72b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#a643f9463fcdab757e34a4082880db72b">SpawnForm</a> (const <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &amp;)=delete</td></tr>
+<tr class="separator:a643f9463fcdab757e34a4082880db72b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aefc0d77dc6a69e8e5860e6d543bcdadb" id="r_aefc0d77dc6a69e8e5860e6d543bcdadb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#aefc0d77dc6a69e8e5860e6d543bcdadb">operator=</a> (const <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &amp;)=delete</td></tr>
+<tr class="separator:aefc0d77dc6a69e8e5860e6d543bcdadb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad6aecfabec8ef71c7d99042ebde1d0b3" id="r_ad6aecfabec8ef71c7d99042ebde1d0b3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1property__access_1_1IPropertyAccess.html">property_access::IPropertyAccess</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#ad6aecfabec8ef71c7d99042ebde1d0b3">view</a> () noexcept</td></tr>
+<tr class="memdesc:ad6aecfabec8ef71c7d99042ebde1d0b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the actual generic UI property model until form destruction.  <br /></td></tr>
+<tr class="separator:ad6aecfabec8ef71c7d99042ebde1d0b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a498682d134bcf9810cc46683a4f2fc8b" id="r_a498682d134bcf9810cc46683a4f2fc8b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">eve::Revision</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#a498682d134bcf9810cc46683a4f2fc8b">targetRevision</a> () const noexcept</td></tr>
+<tr class="memdesc:a498682d134bcf9810cc46683a4f2fc8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the provider revision currently captured by the form.  <br /></td></tr>
+<tr class="separator:a498682d134bcf9810cc46683a4f2fc8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8a00157da76db31216f094eaac8a796" id="r_ac8a00157da76db31216f094eaac8a796"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">eve::Revision</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#ac8a00157da76db31216f094eaac8a796">sourceRevision</a> () const noexcept</td></tr>
+<tr class="memdesc:ac8a00157da76db31216f094eaac8a796"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the authoritative committed document revision, independent of the UI property cache.  <br /></td></tr>
+<tr class="separator:ac8a00157da76db31216f094eaac8a796"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a96528e37a9b48401b80d63509f98502b" id="r_a96528e37a9b48401b80d63509f98502b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn__editor_1_1FormSourceSnapshot.html">FormSourceSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#a96528e37a9b48401b80d63509f98502b">captureSource</a> () const</td></tr>
+<tr class="memdesc:a96528e37a9b48401b80d63509f98502b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Freeze authoritative committed source and revision without resolver callbacks or UI cache reads.  <br /></td></tr>
+<tr class="separator:a96528e37a9b48401b80d63509f98502b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a60c719b8bf5d933aa62ba5950d16aa" id="r_a3a60c719b8bf5d933aa62ba5950d16aa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn__editor_1_1FormMapSnapshot.html">FormMapSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#a3a60c719b8bf5d933aa62ba5950d16aa">captureMap</a> () const</td></tr>
+<tr class="memdesc:a3a60c719b8bf5d933aa62ba5950d16aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Acquire the authoritative immutable map projection, independent of cached UI source or pending drafts.  <br /></td></tr>
+<tr class="separator:a3a60c719b8bf5d933aa62ba5950d16aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae169cd8916556a582f32bf2e2e1a7443" id="r_ae169cd8916556a582f32bf2e2e1a7443"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1spawn__editor_1_1FormHistory.html">FormHistory</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#ae169cd8916556a582f32bf2e2e1a7443">history</a> () const noexcept</td></tr>
+<tr class="memdesc:ae169cd8916556a582f32bf2e2e1a7443"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read action availability directly from the actual transaction backend.  <br /></td></tr>
+<tr class="separator:ae169cd8916556a582f32bf2e2e1a7443"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a449d2c619d17d6fd164ce4e1bdcc0e74" id="r_a449d2c619d17d6fd164ce4e1bdcc0e74"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1TransactionReceipt.html">editing::TransactionReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#a449d2c619d17d6fd164ce4e1bdcc0e74">undo</a> ()</td></tr>
+<tr class="memdesc:a449d2c619d17d6fd164ce4e1bdcc0e74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compensate the latest form transaction and refresh its property snapshot.  <br /></td></tr>
+<tr class="separator:a449d2c619d17d6fd164ce4e1bdcc0e74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbff713dc2d9124f3ddc5c304ee52536" id="r_afbff713dc2d9124f3ddc5c304ee52536"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1TransactionReceipt.html">editing::TransactionReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#afbff713dc2d9124f3ddc5c304ee52536">redo</a> ()</td></tr>
+<tr class="memdesc:afbff713dc2d9124f3ddc5c304ee52536"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reapply the latest compensated form transaction and refresh its property snapshot.  <br /></td></tr>
+<tr class="separator:afbff713dc2d9124f3ddc5c304ee52536"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8cd789048dbcdab1ccfd26a294d934df" id="r_a8cd789048dbcdab1ccfd26a294d934df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1TransactionReceipt.html">editing::TransactionReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#a8cd789048dbcdab1ccfd26a294d934df">retry</a> ()</td></tr>
+<tr class="memdesc:a8cd789048dbcdab1ccfd26a294d934df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retry the actual backend's retained failed commit, then refresh the property model.  <br /></td></tr>
+<tr class="separator:a8cd789048dbcdab1ccfd26a294d934df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3c52d4fb8719a958c16642904e0e5ba1" id="r_a3c52d4fb8719a958c16642904e0e5ba1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#a3c52d4fb8719a958c16642904e0e5ba1">discard</a> ()</td></tr>
+<tr class="memdesc:a3c52d4fb8719a958c16642904e0e5ba1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Discard pending unpublished work through the existing model/backend.  <br /></td></tr>
+<tr class="separator:a3c52d4fb8719a958c16642904e0e5ba1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:af5005a6a51f62c48ac2625b5c151313c" id="r_af5005a6a51f62c48ac2625b5c151313c"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#af5005a6a51f62c48ac2625b5c151313c">create</a> (std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editing_1_1SpawnDocumentTarget.html">spawn_editing::SpawnDocumentTarget</a> &gt; <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>)</td></tr>
+<tr class="memdesc:af5005a6a51f62c48ac2625b5c151313c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer an admitted sidecar into an independent property form and bind its initial snapshot.  <br /></td></tr>
+<tr class="separator:af5005a6a51f62c48ac2625b5c151313c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8cd23381cc54c094e39b3a600060f35" id="r_ac8cd23381cc54c094e39b3a600060f35"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#ac8cd23381cc54c094e39b3a600060f35">create</a> (std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editing_1_1SpawnTemplateDocumentTarget.html">spawn_editing::SpawnTemplateDocumentTarget</a> &gt; <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>)</td></tr>
+<tr class="memdesc:ac8cd23381cc54c094e39b3a600060f35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer an admitted template into an independent property form and bind its initial snapshot.  <br /></td></tr>
+<tr class="separator:ac8cd23381cc54c094e39b3a600060f35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Own a complete generic property-form binding and its target/authority/history lifetimes. @thread Authoring owner thread; callbacks run without locks. Do not destroy the form during a view callback. @ownership Nonmovable identity owner; all borrowed view references expire at destruction. No runtime publication. </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a0eecfeaed8309ff74f913e541fd865cc" name="a0eecfeaed8309ff74f913e541fd865cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0eecfeaed8309ff74f913e541fd865cc">&#9670;&#160;</a></span>~SpawnForm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::spawn_editor::SpawnForm::~SpawnForm </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Destroy model/history before authority and document; no gameplay cleanup. </p>
+
+</div>
+</div>
+<a id="a643f9463fcdab757e34a4082880db72b" name="a643f9463fcdab757e34a4082880db72b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a643f9463fcdab757e34a4082880db72b">&#9670;&#160;</a></span>SpawnForm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::spawn_editor::SpawnForm::SpawnForm </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a3a60c719b8bf5d933aa62ba5950d16aa" name="a3a60c719b8bf5d933aa62ba5950d16aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a60c719b8bf5d933aa62ba5950d16aa">&#9670;&#160;</a></span>captureMap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn__editor_1_1FormMapSnapshot.html">FormMapSnapshot</a> &gt; eve::spawn_editor::SpawnForm::captureMap </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Acquire the authoritative immutable map projection, independent of cached UI source or pending drafts. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning committed map/revision, or Unsupported for a template form; no parsing, callbacks or publication. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Pending transactions/drafts are not previewed; committed source remains observable while they exist. @ownership Shares the real immutable document state, which may outlive this form and all content resolvers. @cost Constant owner acquisition; final snapshot retirement may release asset-sized state. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#ac8a00157da76db31216f094eaac8a796">sourceRevision()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a> , 以及 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>.</p>
+
+</div>
+</div>
+<a id="a96528e37a9b48401b80d63509f98502b" name="a96528e37a9b48401b80d63509f98502b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96528e37a9b48401b80d63509f98502b">&#9670;&#160;</a></span>captureSource()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn__editor_1_1FormSourceSnapshot.html">FormSourceSnapshot</a> &gt; eve::spawn_editor::SpawnForm::captureSource </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Freeze authoritative committed source and revision without resolver callbacks or UI cache reads. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning snapshot or unresolved transaction error, preserving source/history. @cost Full source tree copy per explicit save/export preparation. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#ae169cd8916556a582f32bf2e2e1a7443">history()</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a1dc9a436abd54baca15824359de55d16">pending</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#ac8a00157da76db31216f094eaac8a796">sourceRevision()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+</div>
+</div>
+<a id="af5005a6a51f62c48ac2625b5c151313c" name="af5005a6a51f62c48ac2625b5c151313c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5005a6a51f62c48ac2625b5c151313c">&#9670;&#160;</a></span>create() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &gt; &gt; eve::spawn_editor::SpawnForm::create </td>
+          <td>(</td>
+          <td class="paramtype">std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editing_1_1SpawnDocumentTarget.html">spawn_editing::SpawnDocumentTarget</a> &gt;&#160;</td>
+          <td class="paramname"><em>document</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer an admitted sidecar into an independent property form and bind its initial snapshot. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning form or missing target/binding failure; the input owner is consumed. @cost Full source property snapshot per form creation, amortized for subsequent reads. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="Capability_8cpp.html#ad55031c6556322124ec04be72e3244de">impl</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a> , 以及 <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1spawn__editor_1_1SpawnAssetDocument_1_1Impl.html#a92db669b5085dcf595e5bb10c37c8de6">eve::spawn_editor::SpawnAssetDocument::Impl::open()</a>.</p>
+
+</div>
+</div>
+<a id="ac8cd23381cc54c094e39b3a600060f35" name="ac8cd23381cc54c094e39b3a600060f35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8cd23381cc54c094e39b3a600060f35">&#9670;&#160;</a></span>create() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &gt; &gt; eve::spawn_editor::SpawnForm::create </td>
+          <td>(</td>
+          <td class="paramtype">std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editing_1_1SpawnTemplateDocumentTarget.html">spawn_editing::SpawnTemplateDocumentTarget</a> &gt;&#160;</td>
+          <td class="paramname"><em>document</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer an admitted template into an independent property form and bind its initial snapshot. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning form or missing target/binding failure; the input owner is consumed. @cost Full source property snapshot per form creation, amortized for subsequent reads. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="Capability_8cpp.html#ad55031c6556322124ec04be72e3244de">impl</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a> , 以及 <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>.</p>
+
+</div>
+</div>
+<a id="a3c52d4fb8719a958c16642904e0e5ba1" name="a3c52d4fb8719a958c16642904e0e5ba1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c52d4fb8719a958c16642904e0e5ba1">&#9670;&#160;</a></span>discard()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::spawn_editor::SpawnForm::discard </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Discard pending unpublished work through the existing model/backend. </p>
+<dl class="section return"><dt>返回</dt><dd>Applied or structured rollback failure; committed source stays owned by its document. </dd></dl>
+
+</div>
+</div>
+<a id="ae169cd8916556a582f32bf2e2e1a7443" name="ae169cd8916556a582f32bf2e2e1a7443"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae169cd8916556a582f32bf2e2e1a7443">&#9670;&#160;</a></span>history()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1spawn__editor_1_1FormHistory.html">FormHistory</a> eve::spawn_editor::SpawnForm::history </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Read action availability directly from the actual transaction backend. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#a96528e37a9b48401b80d63509f98502b">captureSource()</a>.</p>
+
+</div>
+</div>
+<a id="aefc0d77dc6a69e8e5860e6d543bcdadb" name="aefc0d77dc6a69e8e5860e6d543bcdadb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefc0d77dc6a69e8e5860e6d543bcdadb">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &amp; eve::spawn_editor::SpawnForm::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afbff713dc2d9124f3ddc5c304ee52536" name="afbff713dc2d9124f3ddc5c304ee52536"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbff713dc2d9124f3ddc5c304ee52536">&#9670;&#160;</a></span>redo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1TransactionReceipt.html">editing::TransactionReceipt</a> &gt; eve::spawn_editor::SpawnForm::redo </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reapply the latest compensated form transaction and refresh its property snapshot. </p>
+<dl class="section return"><dt>返回</dt><dd>Canonical receipt or failure preserving retry/diagnostic responsibility. @cost Full document transaction and property refresh per redo action. </dd></dl>
+
+</div>
+</div>
+<a id="a8cd789048dbcdab1ccfd26a294d934df" name="a8cd789048dbcdab1ccfd26a294d934df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cd789048dbcdab1ccfd26a294d934df">&#9670;&#160;</a></span>retry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1TransactionReceipt.html">editing::TransactionReceipt</a> &gt; eve::spawn_editor::SpawnForm::retry </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retry the actual backend's retained failed commit, then refresh the property model. </p>
+<dl class="section return"><dt>返回</dt><dd>Canonical receipt or retry failure; no parallel transaction store. @cost Full document transaction and property refresh per retry attempt. </dd></dl>
+
+</div>
+</div>
+<a id="ac8a00157da76db31216f094eaac8a796" name="ac8a00157da76db31216f094eaac8a796"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8a00157da76db31216f094eaac8a796">&#9670;&#160;</a></span>sourceRevision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">eve::Revision</a> eve::spawn_editor::SpawnForm::sourceRevision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Read the authoritative committed document revision, independent of the UI property cache. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#a3a60c719b8bf5d933aa62ba5950d16aa">captureMap()</a> , 以及 <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html#a96528e37a9b48401b80d63509f98502b">captureSource()</a>.</p>
+
+</div>
+</div>
+<a id="a498682d134bcf9810cc46683a4f2fc8b" name="a498682d134bcf9810cc46683a4f2fc8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a498682d134bcf9810cc46683a4f2fc8b">&#9670;&#160;</a></span>targetRevision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">eve::Revision</a> eve::spawn_editor::SpawnForm::targetRevision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the provider revision currently captured by the form. </p>
+
+</div>
+</div>
+<a id="a449d2c619d17d6fd164ce4e1bdcc0e74" name="a449d2c619d17d6fd164ce4e1bdcc0e74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a449d2c619d17d6fd164ce4e1bdcc0e74">&#9670;&#160;</a></span>undo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1TransactionReceipt.html">editing::TransactionReceipt</a> &gt; eve::spawn_editor::SpawnForm::undo </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compensate the latest form transaction and refresh its property snapshot. </p>
+<dl class="section return"><dt>返回</dt><dd>Canonical receipt or failure without silently dropping history. @cost Full document transaction and property refresh per undo action. </dd></dl>
+
+</div>
+</div>
+<a id="ad6aecfabec8ef71c7d99042ebde1d0b3" name="ad6aecfabec8ef71c7d99042ebde1d0b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6aecfabec8ef71c7d99042ebde1d0b3">&#9670;&#160;</a></span>view()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1property__access_1_1IPropertyAccess.html">property_access::IPropertyAccess</a> &amp; eve::spawn_editor::SpawnForm::view </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the actual generic UI property model until form destruction. </p>
+<dl class="section remark"><dt>备注</dt><dd>Reads use cached owning values; writes route through canonical authority and retained undo history. Failed commits remain retryable; do not destroy this form from its change callbacks. </dd></dl>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/map/spawn/editor/<a class="el" href="SpawnForm_8h.html">SpawnForm.h</a></li>
+<li>src/modules/map/spawn/editor/<a class="el" href="SpawnForm_8cpp.html">SpawnForm.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

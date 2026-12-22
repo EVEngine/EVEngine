@@ -1,0 +1,892 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::asset_procgen Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1asset__procgen.html">asset_procgen</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::asset_procgen Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__procgen_1_1EvpackInstanceSetLoader.html">EvpackInstanceSetLoader</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capability-aware <code>eve.instance-set/5</code> EVINST decoder with v1-v4 compatibility.  <a href="classeve_1_1asset__procgen_1_1EvpackInstanceSetLoader.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__procgen_1_1EvpackPointGraphLoader.html">EvpackPointGraphLoader</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capability-aware loader for compiled <code>eve.pcg-graph/1</code> execution plans.  <a href="classeve_1_1asset__procgen_1_1EvpackPointGraphLoader.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__procgen_1_1EvpackTerrainLoader.html">EvpackTerrainLoader</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capability-aware decoder from <code>eve.terrain/1</code> to procgen terrain data.  <a href="classeve_1_1asset__procgen_1_1EvpackTerrainLoader.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__procgen_1_1EvpackTerrainMaterialLoader.html">EvpackTerrainMaterialLoader</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Strict <code>eve.terrain-material/3</code> EVDEF loader with one-version compatibility.  <a href="classeve_1_1asset__procgen_1_1EvpackTerrainMaterialLoader.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1InstanceSetLoadLimits.html">InstanceSetLoadLimits</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bounds applied before allocating untrusted instance records and strings.  <a href="structeve_1_1asset__procgen_1_1InstanceSetLoadLimits.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__procgen_1_1ITerrainVegetationGpuResolver.html">ITerrainVegetationGpuResolver</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provider boundary from stable prototype names to backend table slots.  <a href="classeve_1_1asset__procgen_1_1ITerrainVegetationGpuResolver.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1LoadedInstanceSet.html">LoadedInstanceSet</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning exact static-instance set selected for one runtime variant.  <a href="structeve_1_1asset__procgen_1_1LoadedInstanceSet.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1LoadedPointGraph.html">LoadedPointGraph</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning executable graph and its selected output node.  <a href="structeve_1_1asset__procgen_1_1LoadedPointGraph.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1LoadedTerrain.html">LoadedTerrain</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning heightmap plus queryable procgen spatial representation.  <a href="structeve_1_1asset__procgen_1_1LoadedTerrain.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1LoadedTerrainMaterial.html">LoadedTerrainMaterial</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning capability-selected terrain material candidate.  <a href="structeve_1_1asset__procgen_1_1LoadedTerrainMaterial.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialAtlases.html">PackedTerrainMaterialAtlases</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Single-draw terrain textures covering up to sixteen layers.  <a href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialAtlases.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialGpuSet.html">PackedTerrainMaterialGpuSet</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Backend-owned texture set for a single draw of up to sixteen layers.  <a href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialGpuSet.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1RuntimeInstance.html">RuntimeInstance</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One exact canonical static instance using meters and an XYZW quaternion.  <a href="structeve_1_1asset__procgen_1_1RuntimeInstance.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1RuntimeInstancePrototype.html">RuntimeInstancePrototype</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> vegetation prototype metadata retained from the source terrain.  <a href="structeve_1_1asset__procgen_1_1RuntimeInstancePrototype.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1RuntimeTerrainLayer.html">RuntimeTerrainLayer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One owning canonical terrain layer independent of its source engine.  <a href="structeve_1_1asset__procgen_1_1RuntimeTerrainLayer.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainAssetLoadLimits.html">TerrainAssetLoadLimits</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit resource limits applied before terrain allocation.  <a href="structeve_1_1asset__procgen_1_1TerrainAssetLoadLimits.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainAtlasImage.html">TerrainAtlasImage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning base-level linear RGBA8 image ready for backend upload.  <a href="structeve_1_1asset__procgen_1_1TerrainAtlasImage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainDetailCardGeometry.html">TerrainDetailCardGeometry</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning unit geometry whose instance transform supplies Unity's exact width and height.  <a href="structeve_1_1asset__procgen_1_1TerrainDetailCardGeometry.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__procgen_1_1TerrainDetailGpuResolver.html">TerrainDetailGpuResolver</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning lazy GPU resource resolver for texture-backed terrain Detail prototypes. @ownership Uploaded meshes and images are owned by the bound Graphics backend and leased by this resolver. @lifetime The reader and Graphics backend must outlive this object and its explicit release. @thread Construction, resolve, release, and destruction are graphics-thread affine. @reentrancy Calls no scripts or caller callbacks and must not be entered recursively.  <a href="classeve_1_1asset__procgen_1_1TerrainDetailGpuResolver.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__procgen_1_1TerrainDetailRuntime.html">TerrainDetailRuntime</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning runtime for one cooked Unity Terrain Detail instance set. @ownership Owns the realization, GPU resolver leases, and render registration. @lifetime The reader and Graphics backend passed to load must outlive this object and release. @thread Load, frame updates, rendering callbacks, release, and destruction are graphics-thread affine. @reentrancy Calls no scripts; release must not run from a render callback.  <a href="classeve_1_1asset__procgen_1_1TerrainDetailRuntime.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlases.html">TerrainMaterialAtlases</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Complete terrain material image set; up to four groups cover sixteen layers.  <a href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlases.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlasGroup.html">TerrainMaterialAtlasGroup</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Four-layer atlas group driven by one RGBA control image.  <a href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlasGroup.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlasLimits.html">TerrainMaterialAtlasLimits</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bounds for deterministic terrain atlas construction.  <a href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlasLimits.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialGpuGroup.html">TerrainMaterialGpuGroup</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Four backend-owned textures for one uploaded terrain group.  <a href="structeve_1_1asset__procgen_1_1TerrainMaterialGpuGroup.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialGpuSet.html">TerrainMaterialGpuSet</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Backend-owned terrain textures released together on their graphics thread.  <a href="structeve_1_1asset__procgen_1_1TerrainMaterialGpuSet.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialLoadLimits.html">TerrainMaterialLoadLimits</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admission budgets for terrain material definitions.  <a href="structeve_1_1asset__procgen_1_1TerrainMaterialLoadLimits.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationBucket.html">TerrainVegetationBucket</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contiguous prototype range suitable for one instanced render submission.  <a href="structeve_1_1asset__procgen_1_1TerrainVegetationBucket.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationGpuFrame.html">TerrainVegetationGpuFrame</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit frame inputs for deterministic terrain Detail animation.  <a href="structeve_1_1asset__procgen_1_1TerrainVegetationGpuFrame.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationGpuPlan.html">TerrainVegetationGpuPlan</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detached CPU upload plan accepted by both Vulkan and WebGPU GPU-driven paths.  <a href="structeve_1_1asset__procgen_1_1TerrainVegetationGpuPlan.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationGpuPrototype.html">TerrainVegetationGpuPrototype</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">GPU table slots resolved for one vegetation prototype.  <a href="structeve_1_1asset__procgen_1_1TerrainVegetationGpuPrototype.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationGpuPrototypeRequest.html">TerrainVegetationGpuPrototypeRequest</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One owning realization's prototype request passed to the graphics resource provider.  <a href="structeve_1_1asset__procgen_1_1TerrainVegetationGpuPrototypeRequest.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationInstance.html">TerrainVegetationInstance</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One stable terrain vegetation transform and its source attributes.  <a href="structeve_1_1asset__procgen_1_1TerrainVegetationInstance.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationLimits.html">TerrainVegetationLimits</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hard limits for one deterministic terrain vegetation realization.  <a href="structeve_1_1asset__procgen_1_1TerrainVegetationLimits.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html">TerrainVegetationRealization</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning, prototype-sorted result plus scalability evidence.  <a href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__procgen_1_1TerrainVegetationRenderer.html">TerrainVegetationRenderer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Own one realized terrain Detail set and submit it from RenderSystem3D's forward phase.  <a href="classeve_1_1asset__procgen_1_1TerrainVegetationRenderer.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationWeightDomain.html">TerrainVegetationWeightDomain</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit world-to-control-map projection for terrain layer filtering.  <a href="structeve_1_1asset__procgen_1_1TerrainVegetationWeightDomain.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a22c08421e506f3c255c6c072caffb377" id="r_a22c08421e506f3c255c6c072caffb377"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__import_1_1PreparedAssetImport.html">asset_import::PreparedAssetImport</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1asset__procgen.html#a22c08421e506f3c255c6c072caffb377">prepareGtsTerrainLodPackage</a> (const <a class="el" href="structeve_1_1asset__import_1_1ImportPackageIdentity.html">asset_import::ImportPackageIdentity</a> &amp;package, const <a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodSet.html">procgen::GtsTerrainLodSet</a> &amp;lods, const std::string &amp;terrainName, const <a class="el" href="structeve_1_1asset__import_1_1AssetImportLimits.html">asset_import::AssetImportLimits</a> &amp;<a class="el" href="AnimFullBodyIK_8cpp.html#aeda48b4af1772698a3088b1355e25b13">limits</a>={})</td></tr>
+<tr class="memdesc:a22c08421e506f3c255c6c072caffb377"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare a complete <code>.eva</code> source package containing every non-empty GTS tile LOD as <code>eve.mesh/2</code>.  <br /></td></tr>
+<tr class="separator:a22c08421e506f3c255c6c072caffb377"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59c485525e78b54238e0eea8804b9390" id="r_a59c485525e78b54238e0eea8804b9390"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__procgen_1_1TerrainDetailCardGeometry.html">TerrainDetailCardGeometry</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1asset__procgen.html#a59c485525e78b54238e0eea8804b9390">buildTerrainDetailCard</a> (const <a class="el" href="structeve_1_1asset__procgen_1_1RuntimeInstancePrototype.html">RuntimeInstancePrototype</a> &amp;prototype)</td></tr>
+<tr class="memdesc:a59c485525e78b54238e0eea8804b9390"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build bottom-anchored unit cards for a texture-backed terrain Detail prototype.  <br /></td></tr>
+<tr class="separator:a59c485525e78b54238e0eea8804b9390"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac1384e3ecbd9f20e07d44d25df40a6b0" id="r_ac1384e3ecbd9f20e07d44d25df40a6b0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlases.html">TerrainMaterialAtlases</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1asset__procgen.html#ac1384e3ecbd9f20e07d44d25df40a6b0">buildTerrainMaterialAtlases</a> (const <a class="el" href="classeve_1_1asset_1_1EvpackResourceReader.html">asset::EvpackResourceReader</a> &amp;reader, const <a class="el" href="structeve_1_1asset__procgen_1_1LoadedTerrainMaterial.html">LoadedTerrainMaterial</a> &amp;<a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>, const <a class="el" href="structeve_1_1asset_1_1EvpackCapabilities.html">asset::EvpackCapabilities</a> &amp;capabilities, const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlasLimits.html">TerrainMaterialAtlasLimits</a> &amp;<a class="el" href="AnimFullBodyIK_8cpp.html#aeda48b4af1772698a3088b1355e25b13">limits</a>={})</td></tr>
+<tr class="memdesc:ac1384e3ecbd9f20e07d44d25df40a6b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve canonical image references and assemble one 2x2 atlas per control map.  <br /></td></tr>
+<tr class="separator:ac1384e3ecbd9f20e07d44d25df40a6b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a12af92425398b53441bc2d0febc8c38a" id="r_a12af92425398b53441bc2d0febc8c38a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialAtlases.html">PackedTerrainMaterialAtlases</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1asset__procgen.html#a12af92425398b53441bc2d0febc8c38a">packTerrainMaterialAtlases</a> (const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlases.html">TerrainMaterialAtlases</a> &amp;atlases, const <a class="el" href="structeve_1_1asset__procgen_1_1LoadedTerrainMaterial.html">LoadedTerrainMaterial</a> &amp;<a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>, const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlasLimits.html">TerrainMaterialAtlasLimits</a> &amp;<a class="el" href="AnimFullBodyIK_8cpp.html#aeda48b4af1772698a3088b1355e25b13">limits</a>={})</td></tr>
+<tr class="memdesc:a12af92425398b53441bc2d0febc8c38a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Repack grouped CPU atlases and material parameters for one terrain draw.  <br /></td></tr>
+<tr class="separator:a12af92425398b53441bc2d0febc8c38a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acbebf0dcb57f5c728f03a098c13d6769" id="r_acbebf0dcb57f5c728f03a098c13d6769"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1asset__procgen.html#acbebf0dcb57f5c728f03a098c13d6769">releaseTerrainMaterialAtlases</a> (<a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html">graphics::IResourceFactory</a> &amp;factory, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialGpuSet.html">TerrainMaterialGpuSet</a> &amp;set)</td></tr>
+<tr class="memdesc:acbebf0dcb57f5c728f03a098c13d6769"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release every texture in a GPU set and clear it even if one backend release fails.  <br /></td></tr>
+<tr class="separator:acbebf0dcb57f5c728f03a098c13d6769"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae16f1c7998a1926b1d34b4765475ad18" id="r_ae16f1c7998a1926b1d34b4765475ad18"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialGpuSet.html">TerrainMaterialGpuSet</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1asset__procgen.html#ae16f1c7998a1926b1d34b4765475ad18">uploadTerrainMaterialAtlases</a> (<a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html">graphics::IResourceFactory</a> &amp;factory, const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlases.html">TerrainMaterialAtlases</a> &amp;atlases)</td></tr>
+<tr class="memdesc:ae16f1c7998a1926b1d34b4765475ad18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upload every atlas transactionally; partial failure releases earlier textures.  <br /></td></tr>
+<tr class="separator:ae16f1c7998a1926b1d34b4765475ad18"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9a501146c511738146fb74f58452dcc" id="r_ac9a501146c511738146fb74f58452dcc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1asset__procgen.html#ac9a501146c511738146fb74f58452dcc">releasePackedTerrainMaterialAtlases</a> (<a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html">graphics::IResourceFactory</a> &amp;factory, <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialGpuSet.html">PackedTerrainMaterialGpuSet</a> &amp;set)</td></tr>
+<tr class="memdesc:ac9a501146c511738146fb74f58452dcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release and clear a packed terrain GPU set.  <br /></td></tr>
+<tr class="separator:ac9a501146c511738146fb74f58452dcc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b2a9f3f85e8cdf920213ee754834f3b" id="r_a7b2a9f3f85e8cdf920213ee754834f3b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialGpuSet.html">PackedTerrainMaterialGpuSet</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1asset__procgen.html#a7b2a9f3f85e8cdf920213ee754834f3b">uploadPackedTerrainMaterialAtlases</a> (<a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html">graphics::IResourceFactory</a> &amp;factory, const <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialAtlases.html">PackedTerrainMaterialAtlases</a> &amp;atlases)</td></tr>
+<tr class="memdesc:a7b2a9f3f85e8cdf920213ee754834f3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upload a packed terrain set transactionally.  <br /></td></tr>
+<tr class="separator:a7b2a9f3f85e8cdf920213ee754834f3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b5d7449ddcf78cfe0cb4cf3af497eeb" id="r_a4b5d7449ddcf78cfe0cb4cf3af497eeb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1asset__procgen.html#a4b5d7449ddcf78cfe0cb4cf3af497eeb">bindPackedTerrainMaterial</a> (<a class="el" href="classeve_1_1graphics_1_1Shader.html">graphics::Shader</a> &amp;<a class="el" href="RenderSystem3D_8cpp.html#ac7373354f9cc35f76804c73d4c98781c">shader</a>, const <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialGpuSet.html">PackedTerrainMaterialGpuSet</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a6edd54829c7dbe5c4b103b5b37e4a9b2">gpu</a>)</td></tr>
+<tr class="memdesc:a4b5d7449ddcf78cfe0cb4cf3af497eeb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind a packed terrain set for one draw and publish its feature counts.  <br /></td></tr>
+<tr class="separator:a4b5d7449ddcf78cfe0cb4cf3af497eeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a20491fe2ae75a7d6a8f8e58e3403be4a" id="r_a20491fe2ae75a7d6a8f8e58e3403be4a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1asset__procgen.html#a20491fe2ae75a7d6a8f8e58e3403be4a">bindTerrainMaterialGroup</a> (<a class="el" href="classeve_1_1graphics_1_1Shader.html">graphics::Shader</a> &amp;<a class="el" href="RenderSystem3D_8cpp.html#ac7373354f9cc35f76804c73d4c98781c">shader</a>, const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialGpuSet.html">TerrainMaterialGpuSet</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a6edd54829c7dbe5c4b103b5b37e4a9b2">gpu</a>, const <a class="el" href="structeve_1_1asset__procgen_1_1LoadedTerrainMaterial.html">LoadedTerrainMaterial</a> &amp;<a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>, std::size_t groupIndex)</td></tr>
+<tr class="memdesc:a20491fe2ae75a7d6a8f8e58e3403be4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind one uploaded group and its four layer values to a terrain shader.  <br /></td></tr>
+<tr class="separator:a20491fe2ae75a7d6a8f8e58e3403be4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a938fb8e491ce856afbf5a8b635317876" id="r_a938fb8e491ce856afbf5a8b635317876"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationGpuPlan.html">TerrainVegetationGpuPlan</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1asset__procgen.html#a938fb8e491ce856afbf5a8b635317876">buildTerrainVegetationGpuPlan</a> (const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html">TerrainVegetationRealization</a> &amp;realization, <a class="el" href="classeve_1_1asset__procgen_1_1ITerrainVegetationGpuResolver.html">ITerrainVegetationGpuResolver</a> &amp;resolver, const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationGpuFrame.html">TerrainVegetationGpuFrame</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>={})</td></tr>
+<tr class="memdesc:a938fb8e491ce856afbf5a8b635317876"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve every prototype and build GPU records transactionally.  <br /></td></tr>
+<tr class="separator:a938fb8e491ce856afbf5a8b635317876"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a235b4ba840f1e417203fa2ab375f08d8" id="r_a235b4ba840f1e417203fa2ab375f08d8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1asset__procgen.html#a235b4ba840f1e417203fa2ab375f08d8">submitTerrainVegetation</a> (<a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> &amp;graphics, const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html">TerrainVegetationRealization</a> &amp;realization, <a class="el" href="classeve_1_1asset__procgen_1_1ITerrainVegetationGpuResolver.html">ITerrainVegetationGpuResolver</a> &amp;resolver, const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationGpuFrame.html">TerrainVegetationGpuFrame</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>={})</td></tr>
+<tr class="memdesc:a235b4ba840f1e417203fa2ab375f08d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build and submit one terrain vegetation realization to the current GPU-driven frame.  <br /></td></tr>
+<tr class="separator:a235b4ba840f1e417203fa2ab375f08d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0878e28d2e270560da9d2cf9843eba03" id="r_a0878e28d2e270560da9d2cf9843eba03"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html">TerrainVegetationRealization</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1asset__procgen.html#a0878e28d2e270560da9d2cf9843eba03">realizeTerrainVegetation</a> (<a class="el" href="structeve_1_1asset__procgen_1_1LoadedPointGraph.html">LoadedPointGraph</a> *<a class="el" href="Package_8cpp.html#a8d10a8def83a0e25fb0e6300bc085eab">graph</a>, const <a class="el" href="structeve_1_1asset__procgen_1_1LoadedInstanceSet.html">LoadedInstanceSet</a> *explicitInstances, const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationLimits.html">TerrainVegetationLimits</a> &amp;<a class="el" href="AnimFullBodyIK_8cpp.html#aeda48b4af1772698a3088b1355e25b13">limits</a>={})</td></tr>
+<tr class="memdesc:a0878e28d2e270560da9d2cf9843eba03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute an optional terrain PCG graph and merge an optional baked instance set.  <br /></td></tr>
+<tr class="separator:a0878e28d2e270560da9d2cf9843eba03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f60e9768abbeba502bacf8fb46e5cb7" id="r_a7f60e9768abbeba502bacf8fb46e5cb7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html">TerrainVegetationRealization</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1asset__procgen.html#a7f60e9768abbeba502bacf8fb46e5cb7">filterTerrainVegetationByLayerWeights</a> (const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html">TerrainVegetationRealization</a> &amp;realization, const <a class="el" href="structeve_1_1asset__procgen_1_1LoadedTerrainMaterial.html">LoadedTerrainMaterial</a> &amp;<a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>, const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlases.html">TerrainMaterialAtlases</a> &amp;atlases, const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationWeightDomain.html">TerrainVegetationWeightDomain</a> &amp;<a class="el" href="QuestGeneration_8cpp.html#a22d28998e6b1ab632c64a0d0c563e6a6">domain</a>)</td></tr>
+<tr class="memdesc:a7f60e9768abbeba502bacf8fb46e5cb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply terrain RGBA layer weights to procedural instances using stable stochastic thinning.  <br /></td></tr>
+<tr class="separator:a7f60e9768abbeba502bacf8fb46e5cb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="a4b5d7449ddcf78cfe0cb4cf3af497eeb" name="a4b5d7449ddcf78cfe0cb4cf3af497eeb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b5d7449ddcf78cfe0cb4cf3af497eeb">&#9670;&#160;</a></span>bindPackedTerrainMaterial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#af85ff84ca379cb803d64a467fc5faf5a">EVENGINE_API_ORCHESTRATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::asset_procgen::bindPackedTerrainMaterial </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Shader.html">graphics::Shader</a> &amp;&#160;</td>
+          <td class="paramname"><em>shader</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialGpuSet.html">PackedTerrainMaterialGpuSet</a> &amp;&#160;</td>
+          <td class="paramname"><em>gpu</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bind a packed terrain set for one draw and publish its feature counts. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a6edd54829c7dbe5c4b103b5b37e4a9b2">gpu</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="RenderSystem3D_8cpp.html#ac7373354f9cc35f76804c73d4c98781c">shader</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="PathSceneCapture_8cpp.html#ac077b6d1fa4f51507f0079e18bd9fb19">texture</a>.</p>
+
+</div>
+</div>
+<a id="a20491fe2ae75a7d6a8f8e58e3403be4a" name="a20491fe2ae75a7d6a8f8e58e3403be4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20491fe2ae75a7d6a8f8e58e3403be4a">&#9670;&#160;</a></span>bindTerrainMaterialGroup()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#af85ff84ca379cb803d64a467fc5faf5a">EVENGINE_API_ORCHESTRATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::asset_procgen::bindTerrainMaterialGroup </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Shader.html">graphics::Shader</a> &amp;&#160;</td>
+          <td class="paramname"><em>shader</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialGpuSet.html">TerrainMaterialGpuSet</a> &amp;&#160;</td>
+          <td class="paramname"><em>gpu</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1LoadedTerrainMaterial.html">LoadedTerrainMaterial</a> &amp;&#160;</td>
+          <td class="paramname"><em>material</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>groupIndex</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bind one uploaded group and its four layer values to a terrain shader. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">shader</td><td>Borrowed shader configured by Procgen::createTerrainMaterialShader. </td></tr>
+    <tr><td class="paramname">group</td><td>Borrowed uploaded group retained through the draw. </td></tr>
+    <tr><td class="paramname">material</td><td>Owning metadata retained for the call. </td></tr>
+    <tr><td class="paramname">groupIndex</td><td>Group in [0, groups); selects layers groupIndex*4 through +3. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Success after all bindings are published, or failure before an invalid index is used. @thread Graphics thread only; synchronous and non-reentrant. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a6edd54829c7dbe5c4b103b5b37e4a9b2">gpu</a>, <a class="el" href="StandardAbilities_8cpp.html#a7b41888e3725e9b18cbb88bc14e557ff">group</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>, <a class="el" href="ModelRenderer_8cpp.html#abf199fccc6834e86bd7ca4693eba27bb">metallic</a>, <a class="el" href="RenderSystem3D_8cpp.html#ac7373354f9cc35f76804c73d4c98781c">shader</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, <a class="el" href="FlamePillar_8cpp.html#a689209fa71a8cdaccb5106508ea4cbdd">st</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="PathSceneCapture_8cpp.html#ac077b6d1fa4f51507f0079e18bd9fb19">texture</a>.</p>
+
+</div>
+</div>
+<a id="a59c485525e78b54238e0eea8804b9390" name="a59c485525e78b54238e0eea8804b9390"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59c485525e78b54238e0eea8804b9390">&#9670;&#160;</a></span>buildTerrainDetailCard()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#af85ff84ca379cb803d64a467fc5faf5a">EVENGINE_API_ORCHESTRATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__procgen_1_1TerrainDetailCardGeometry.html">TerrainDetailCardGeometry</a> &gt; eve::asset_procgen::buildTerrainDetailCard </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1RuntimeInstancePrototype.html">RuntimeInstancePrototype</a> &amp;&#160;</td>
+          <td class="paramname"><em>prototype</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Build bottom-anchored unit cards for a texture-backed terrain Detail prototype. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">prototype</td><td>Borrowed immutable prototype metadata. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>One camera-facing quad for GrassBillboard or two crossed quads for Grass. @thread Worker-safe; allocates only detached CPU arrays and invokes no callbacks. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Mesh-backed and VertexLit prototypes return Unsupported so their authored mesh is never replaced. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1asset__procgen_1_1TerrainDetailCardGeometry.html#a95d0d513fd704fdc5f2f7a2f016695b7">eve::asset_procgen::TerrainDetailCardGeometry::cameraFacing</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="MapSpawnLoad_8cpp.html#ae8531217a689c2601f981ebdc6af6b36">geometry</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1asset__procgen_1_1RuntimeInstancePrototype.html#a2f84433d442060ed9d099ddcae15c7a0">eve::asset_procgen::RuntimeInstancePrototype::prototype</a>, <a class="el" href="structeve_1_1asset__procgen_1_1RuntimeInstancePrototype.html#aa4b53d65d63ee1cb547a2df266856f1e">eve::asset_procgen::RuntimeInstancePrototype::renderMode</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, and <a class="el" href="structeve_1_1asset__procgen_1_1RuntimeInstancePrototype.html#ae1d25babfef38121efd39617743abc5d">eve::asset_procgen::RuntimeInstancePrototype::usePrototypeMesh</a>.</p>
+
+</div>
+</div>
+<a id="ac1384e3ecbd9f20e07d44d25df40a6b0" name="ac1384e3ecbd9f20e07d44d25df40a6b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1384e3ecbd9f20e07d44d25df40a6b0">&#9670;&#160;</a></span>buildTerrainMaterialAtlases()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#af85ff84ca379cb803d64a467fc5faf5a">EVENGINE_API_ORCHESTRATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlases.html">TerrainMaterialAtlases</a> &gt; eve::asset_procgen::buildTerrainMaterialAtlases </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1asset_1_1EvpackResourceReader.html">asset::EvpackResourceReader</a> &amp;&#160;</td>
+          <td class="paramname"><em>reader</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1LoadedTerrainMaterial.html">LoadedTerrainMaterial</a> &amp;&#160;</td>
+          <td class="paramname"><em>material</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset_1_1EvpackCapabilities.html">asset::EvpackCapabilities</a> &amp;&#160;</td>
+          <td class="paramname"><em>capabilities</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlasLimits.html">TerrainMaterialAtlasLimits</a> &amp;&#160;</td>
+          <td class="paramname"><em>limits</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolve canonical image references and assemble one 2x2 atlas per control map. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reader</td><td>Borrowed immutable package reader valid for the call. </td></tr>
+    <tr><td class="paramname">material</td><td>Owning loaded terrain metadata; image references are observed only for the call. </td></tr>
+    <tr><td class="paramname">capabilities</td><td><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> capability selection used for every image. </td></tr>
+    <tr><td class="paramname">limits</td><td>Layer, dimension and allocation budgets. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Detached linear RGBA8 atlases. Missing layer images use documented neutral texels; group zero without a control map uses red, and missing holes use white. @thread Worker-safe when reader is read concurrently; performs no GPU calls or callbacks. </dd></dl>
+
+<p class="reference">References <a class="el" href="DecalAttackVfx_8cpp.html#a899871882586e1cb83f5b303c42f2b98">albedo</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlasGroup.html#a2384e03937287665680ea98bfb865e4c">eve::asset_procgen::TerrainMaterialAtlasGroup::firstLayer</a>, <a class="el" href="StandardAbilities_8cpp.html#a7b41888e3725e9b18cbb88bc14e557ff">group</a>, <a class="el" href="GraphicsShaderResources_8cpp.html#ac97fcc7b295c4be16e43a17090bc02db">image</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="AnimFullBodyIK_8cpp.html#aeda48b4af1772698a3088b1355e25b13">limits</a>, <a class="el" href="BuildingFx_8cpp.html#ab77cc972f3ee899689ba053015472ccd">mask</a>, <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>, <a class="el" href="ModelRenderer_8cpp.html#a7fc298ed6f70a0822720769c13216978">normal</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, <a class="el" href="ShatterDeath_8cpp.html#a50712269bb4437abca4cd5e0bf79d96e">solid</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="classeve_1_1Result.html#a1a7447fa48f625dd70197f3c260617a4">eve::Result&lt; T &gt;::takeValue()</a>.</p>
+
+</div>
+</div>
+<a id="a938fb8e491ce856afbf5a8b635317876" name="a938fb8e491ce856afbf5a8b635317876"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a938fb8e491ce856afbf5a8b635317876">&#9670;&#160;</a></span>buildTerrainVegetationGpuPlan()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#af85ff84ca379cb803d64a467fc5faf5a">EVENGINE_API_ORCHESTRATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationGpuPlan.html">TerrainVegetationGpuPlan</a> &gt; eve::asset_procgen::buildTerrainVegetationGpuPlan </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html">TerrainVegetationRealization</a> &amp;&#160;</td>
+          <td class="paramname"><em>realization</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1asset__procgen_1_1ITerrainVegetationGpuResolver.html">ITerrainVegetationGpuResolver</a> &amp;&#160;</td>
+          <td class="paramname"><em>resolver</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationGpuFrame.html">TerrainVegetationGpuFrame</a> &amp;&#160;</td>
+          <td class="paramname"><em>frame</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolve every prototype and build GPU records transactionally. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">realization</td><td>Borrowed immutable prototype-sorted realization. </td></tr>
+    <tr><td class="paramname">resolver</td><td>Borrowed provider invoked once per bucket. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Detached GPU records, or failure before any graphics submission. @thread Graphics thread only because resolver resources are backend-owned. </dd></dl>
+
+<p class="reference">References <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#a2f37360b0fb300ddd9802b95088c7cc0">bucket</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html#ac75d39956fdc4c8cd267c35cea84ead3">eve::asset_procgen::TerrainVegetationRealization::buckets</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="PrototypeKit_8cpp.html#ac58d00c955de8df4981a75b37f466578">detail</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationGpuPlan.html#a2208a545137ef24b5c92ccd30c6da334">eve::asset_procgen::TerrainVegetationGpuPlan::instances</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html#a324ebf0a6dd1900855c5dabf41298e38">eve::asset_procgen::TerrainVegetationRealization::instances</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1graphics.html#a9ec544d01912754ed851d4d0a0aa97a9">eve::graphics::kInvalidGpuDrivenSlot</a>, <a class="el" href="structeve_1_1graphics_1_1GpuInstance.html#a9e24157b6fab69d0452171ad1119646b">eve::graphics::GpuInstance::model</a>, <a class="el" href="RenderSystem3D_8cpp.html#ade56622421c713a8290c025626759118">model</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html#a2fe9cc20ab8883d8baf29d05a5b844d6">eve::asset_procgen::TerrainVegetationRealization::prototypes</a>, <a class="el" href="classeve_1_1asset__procgen_1_1ITerrainVegetationGpuResolver.html#a049359f00c71084ba7790ba77df39195">eve::asset_procgen::ITerrainVegetationGpuResolver::resolve()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="AnimPose_8cpp.html#a4cb37757c6881944eda79373308b9301">rotation</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af9046ea23aed9cc5344016fce69fc1e6">terrainWave</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#a583cd109ba5430770c7e3a1cd2d2ebf2">terrainWaveTint</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html#a138746b78f7555888816a1a0af588de3">eve::asset_procgen::TerrainVegetationRealization::wavingGrassAmount</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html#a4da9e3d143706bce8314ae26cae66fa0">eve::asset_procgen::TerrainVegetationRealization::wavingGrassSpeed</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html#ac735e6830bd5a961e98959fb4f720735">eve::asset_procgen::TerrainVegetationRealization::wavingGrassStrength</a>, and <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html#ae023c92f2396e51b7a068097bab9b8a1">eve::asset_procgen::TerrainVegetationRealization::wavingGrassTint</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1asset__procgen_1_1TerrainDetailRuntime.html#a2769b21415fbc9fd3c6b29deb42a3f20">eve::asset_procgen::TerrainDetailRuntime::load()</a>, <a class="el" href="namespaceeve_1_1asset__procgen.html#a235b4ba840f1e417203fa2ab375f08d8">submitTerrainVegetation()</a>, and <a class="el" href="classeve_1_1asset__procgen_1_1TerrainVegetationRenderer.html#a18cf5d1f24ea447adba1d90a8a201223">eve::asset_procgen::TerrainVegetationRenderer::TerrainVegetationRenderer()</a>.</p>
+
+</div>
+</div>
+<a id="a7f60e9768abbeba502bacf8fb46e5cb7" name="a7f60e9768abbeba502bacf8fb46e5cb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f60e9768abbeba502bacf8fb46e5cb7">&#9670;&#160;</a></span>filterTerrainVegetationByLayerWeights()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#af85ff84ca379cb803d64a467fc5faf5a">EVENGINE_API_ORCHESTRATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html">TerrainVegetationRealization</a> &gt; eve::asset_procgen::filterTerrainVegetationByLayerWeights </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html">TerrainVegetationRealization</a> &amp;&#160;</td>
+          <td class="paramname"><em>realization</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1LoadedTerrainMaterial.html">LoadedTerrainMaterial</a> &amp;&#160;</td>
+          <td class="paramname"><em>material</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlases.html">TerrainMaterialAtlases</a> &amp;&#160;</td>
+          <td class="paramname"><em>atlases</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationWeightDomain.html">TerrainVegetationWeightDomain</a> &amp;&#160;</td>
+          <td class="paramname"><em>domain</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply terrain RGBA layer weights to procedural instances using stable stochastic thinning. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">realization</td><td>Borrowed realization; only instances with a non-empty layer are filtered. </td></tr>
+    <tr><td class="paramname">material</td><td>Borrowed layer table whose names resolve instance layer attributes. </td></tr>
+    <tr><td class="paramname">atlases</td><td>Borrowed linear RGBA8 control maps, one per four layers. </td></tr>
+    <tr><td class="paramname">domain</td><td>Explicit world XZ projection and source V orientation. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Detached, re-bucketed realization; invalid maps or unknown layers fail atomically. @thread Worker-safe while all inputs remain immutable. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="QuestGeneration_8cpp.html#a22d28998e6b1ab632c64a0d0c563e6a6">domain</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="StandardAbilities_8cpp.html#a7b41888e3725e9b18cbb88bc14e557ff">group</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlases.html#a77cb06608e46e498ddd8e472ad5043b4">eve::asset_procgen::TerrainMaterialAtlases::groups</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html#a324ebf0a6dd1900855c5dabf41298e38">eve::asset_procgen::TerrainVegetationRealization::instances</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="UnityVegetationScene_8cpp.html#a99108733d00274978a4979dc072bd513">weight</a>, and <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html#a1f4e71edd988727a0787ab81cae2ff19">eve::asset_procgen::TerrainVegetationRealization::weightCulledCount</a>.</p>
+
+</div>
+</div>
+<a id="a12af92425398b53441bc2d0febc8c38a" name="a12af92425398b53441bc2d0febc8c38a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12af92425398b53441bc2d0febc8c38a">&#9670;&#160;</a></span>packTerrainMaterialAtlases()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#af85ff84ca379cb803d64a467fc5faf5a">EVENGINE_API_ORCHESTRATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialAtlases.html">PackedTerrainMaterialAtlases</a> &gt; eve::asset_procgen::packTerrainMaterialAtlases </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlases.html">TerrainMaterialAtlases</a> &amp;&#160;</td>
+          <td class="paramname"><em>atlases</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1LoadedTerrainMaterial.html">LoadedTerrainMaterial</a> &amp;&#160;</td>
+          <td class="paramname"><em>material</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlasLimits.html">TerrainMaterialAtlasLimits</a> &amp;&#160;</td>
+          <td class="paramname"><em>limits</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Repack grouped CPU atlases and material parameters for one terrain draw. </p>
+
+<p class="reference">References <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="StandardAbilities_8cpp.html#a7b41888e3725e9b18cbb88bc14e557ff">group</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlases.html#a77cb06608e46e498ddd8e472ad5043b4">eve::asset_procgen::TerrainMaterialAtlases::groups</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainAtlasImage.html#ad382c258d117a2a244ffff7e4ff38934">eve::asset_procgen::TerrainAtlasImage::height</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlases.html#aa6249ab3547b87031491785f55f33a78">eve::asset_procgen::TerrainMaterialAtlases::holes</a>, <a class="el" href="GraphicsShaderResources_8cpp.html#ac97fcc7b295c4be16e43a17090bc02db">image</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialAtlases.html#a5be24d0bf4e952e45e010e314ba9d978">eve::asset_procgen::PackedTerrainMaterialAtlases::layerCount</a>, <a class="el" href="AnimFullBodyIK_8cpp.html#aeda48b4af1772698a3088b1355e25b13">limits</a>, <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>, <a class="el" href="RPGBalance_8cpp.html#a87357fc793f22ba01a78f0037cb06555">parameter</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainAtlasImage.html#ac7fb51f8ed6884834791c898025a9ab4">eve::asset_procgen::TerrainAtlasImage::pixels</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainAtlasImage.html#a4927f74012fd8f49299f203b6e6dc9f2">eve::asset_procgen::TerrainAtlasImage::width</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a22c08421e506f3c255c6c072caffb377" name="a22c08421e506f3c255c6c072caffb377"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22c08421e506f3c255c6c072caffb377">&#9670;&#160;</a></span>prepareGtsTerrainLodPackage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#af85ff84ca379cb803d64a467fc5faf5a">EVENGINE_API_ORCHESTRATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__import_1_1PreparedAssetImport.html">asset_import::PreparedAssetImport</a> &gt; eve::asset_procgen::prepareGtsTerrainLodPackage </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__import_1_1ImportPackageIdentity.html">asset_import::ImportPackageIdentity</a> &amp;&#160;</td>
+          <td class="paramname"><em>package</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodSet.html">procgen::GtsTerrainLodSet</a> &amp;&#160;</td>
+          <td class="paramname"><em>lods</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>terrainName</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__import_1_1AssetImportLimits.html">asset_import::AssetImportLimits</a> &amp;&#160;</td>
+          <td class="paramname"><em>limits</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Prepare a complete <code>.eva</code> source package containing every non-empty GTS tile LOD as <code>eve.mesh/2</code>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">package</td><td>Stable caller-owned package identity copied into the result. </td></tr>
+    <tr><td class="paramname">lods</td><td>Borrowed immutable generated LOD set consumed synchronously. </td></tr>
+    <tr><td class="paramname">terrainName</td><td>Filesystem-safe source terrain name used for audit mappings and mesh labels. </td></tr>
+    <tr><td class="paramname">limits</td><td>Allocation and output limits applied before candidate publication. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Owned import candidate ready for <code>buildEvaArchive</code>, or a structured failure with no partial result. @thread Worker-safe; performs no filesystem, graphics, script or callback operation. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1asset__import_1_1detail.html#ac664c655bbe3daa7f01d6ccc37ee073d">eve::asset_import::detail::assetRef()</a>, <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="namespaceeve_1_1asset__import_1_1detail.html#abd13cb28f9a5f3555a5db9f2497206a5">eve::asset_import::detail::baseManifest()</a>, <a class="el" href="GltfImporter_8cpp.html#a19a85c40de5dd053c500586bd7713a02">blob</a>, <a class="el" href="namespaceeve_1_1asset.html#a265cb8066d4f120c703f4b2dd69e0abf">eve::asset::buildEvaArchive()</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#ac96480ecca3f11aca66a1e92456c01ad">eve::detail::Id128&lt; Tag &gt;::child()</a>, <a class="el" href="structeve_1_1asset_1_1CanonicalMeshData.html#a3b2212e92ddc0626d82e57e9951a2847">eve::asset::CanonicalMeshData::colors</a>, <a class="el" href="namespaceeve_1_1asset.html#a8d7a6e6ddcf1398de827b473cfc7135d">eve::asset::encodeCanonicalMesh()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1asset__import_1_1detail.html#a9fa3df8cd3518e8cb0306547f321d960">eve::asset_import::detail::finalizeImportReport()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodSet.html#afb5057ca78e5e86878446d66d2d6811c">eve::procgen::GtsTerrainLodSet::getLevelCount()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodSet.html#a8bfb67f7717d5c51169f230abc899f12">eve::procgen::GtsTerrainLodSet::getTileCount()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1asset_1_1CanonicalMeshData.html#a4b93ed8f3b304ff108ff69c84ea07af5">eve::asset::CanonicalMeshData::indices</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="AnimFullBodyIK_8cpp.html#aeda48b4af1772698a3088b1355e25b13">limits</a>, <a class="el" href="PluginProject_8cpp.html#a492aada9f46abbe067afe0501844a5fb">manifest</a>, <a class="el" href="structeve_1_1asset_1_1CanonicalMeshLimits.html#a458dc9d9e2fa171b5f095c173630ebc7">eve::asset::CanonicalMeshLimits::maximumDecodedBytes</a>, <a class="el" href="structeve_1_1asset_1_1CanonicalMeshLimits.html#a757b4c5946613b8c596ad09ed74cd6d8">eve::asset::CanonicalMeshLimits::maximumIndices</a>, <a class="el" href="structeve_1_1asset_1_1CanonicalMeshLimits.html#a45099194bd5d41113b5dacfeb2cfc78a">eve::asset::CanonicalMeshLimits::maximumVertices</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a55139a87ffac9b4f63e8c424b9d090b1">mesh</a>, <a class="el" href="structeve_1_1asset_1_1CanonicalMeshData.html#a6aee4575670b14f67acf14a5fbabb974">eve::asset::CanonicalMeshData::normals</a>, <a class="el" href="structeve_1_1asset__import_1_1ImportPackageIdentity.html#a16a82afdbf02aa31312a75501e054225">eve::asset_import::ImportPackageIdentity::packageId</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab827375bd819e2db4edff6f9966b4682">eve::procgen::planGtsTerrainLodAssets()</a>, <a class="el" href="structeve_1_1asset_1_1CanonicalMeshData.html#aeeac2bafa01d32eb4f17dc39b0842d30">eve::asset::CanonicalMeshData::positions</a>, <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>, <a class="el" href="AnimClip_8cpp.html#a53f27a3f1c01ff9b1949c52d887c92a5">report</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="namespaceeve_1_1asset__import_1_1detail.html#a1bec4edd0427191572ee50a9b98ff2e9">eve::asset_import::detail::sha256()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="structeve_1_1asset_1_1CanonicalMeshData.html#ab059810574a7eb6fbdb3d4e82729518b">eve::asset::CanonicalMeshData::texcoords</a>, and <a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodSet.html#a9006ad7aa45de489096cac7968eb77f1">eve::procgen::GtsTerrainLodSet::tileAt()</a>.</p>
+
+</div>
+</div>
+<a id="a0878e28d2e270560da9d2cf9843eba03" name="a0878e28d2e270560da9d2cf9843eba03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0878e28d2e270560da9d2cf9843eba03">&#9670;&#160;</a></span>realizeTerrainVegetation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#af85ff84ca379cb803d64a467fc5faf5a">EVENGINE_API_ORCHESTRATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html">TerrainVegetationRealization</a> &gt; eve::asset_procgen::realizeTerrainVegetation </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1asset__procgen_1_1LoadedPointGraph.html">LoadedPointGraph</a> *&#160;</td>
+          <td class="paramname"><em>graph</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1LoadedInstanceSet.html">LoadedInstanceSet</a> *&#160;</td>
+          <td class="paramname"><em>explicitInstances</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationLimits.html">TerrainVegetationLimits</a> &amp;&#160;</td>
+          <td class="paramname"><em>limits</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Execute an optional terrain PCG graph and merge an optional baked instance set. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">graph</td><td>Mutable owning graph because execution updates its cache and metrics; caller serializes access for the duration of this call. Null omits procedural vegetation. </td></tr>
+    <tr><td class="paramname">explicitInstances</td><td>Borrowed immutable baked instances. Null omits baked vegetation. </td></tr>
+    <tr><td class="paramname">limits</td><td>Allocation and execution limits checked before publishing the detached result. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Prototype-sorted instances and buckets, or a structured failure with no partial result. @thread Worker-safe across distinct graph objects. Does not perform GPU calls or callbacks. @reentrancy Not reentrant for the same graph object. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen.html#abc968a75cdb8048d207a460a859efd18">eve::procgen::derivePointId()</a>, <a class="el" href="McpRuntimeTools_8cpp.html#af6a388286c832ca15a77c41a58667690">ended</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OnnxQuant_8cpp.html#a17baa4f903ac9966a0197d7067d9b425">finite</a>, <a class="el" href="Package_8cpp.html#a8d10a8def83a0e25fb0e6300bc085eab">graph</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationInstance.html#a72ca9a1e7c871aac3ac1db821d2989ff">eve::asset_procgen::TerrainVegetationInstance::id</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="structeve_1_1asset__procgen_1_1LoadedInstanceSet.html#a2eb769ed8cf3cc14f8445195b3d703b6">eve::asset_procgen::LoadedInstanceSet::instances</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationInstance.html#afbf2a9bed673b0641f90ef7505efeed9">eve::asset_procgen::TerrainVegetationInstance::layer</a>, <a class="el" href="AnimFullBodyIK_8cpp.html#aeda48b4af1772698a3088b1355e25b13">limits</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationInstance.html#aaeb636cdeae525413a8e0d721261dea1">eve::asset_procgen::TerrainVegetationInstance::normal</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a294aae2204c93b7ba3628b25f45967cd">points</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationInstance.html#a513167db69cd150c8fb2eb4f6156ca19">eve::asset_procgen::TerrainVegetationInstance::position</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationInstance.html#ae0e3d9037cf15e5ca97338fd6183e93c">eve::asset_procgen::TerrainVegetationInstance::prototype</a>, <a class="el" href="structeve_1_1asset__procgen_1_1LoadedInstanceSet.html#abf40a00f314d5adcdca93cb6bb337f04">eve::asset_procgen::LoadedInstanceSet::prototypes</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationInstance.html#abace1437522b56d3362af8876610bcac">eve::asset_procgen::TerrainVegetationInstance::rotation</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationInstance.html#a61fcc31b94ef2847cd490d8e629957ca">eve::asset_procgen::TerrainVegetationInstance::scale</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationInstance.html#aafbad37fd5597f0dadcc0afdbed891b8">eve::asset_procgen::TerrainVegetationInstance::seed</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="structeve_1_1asset__procgen_1_1LoadedInstanceSet.html#a92c185a8bb85b09fa22edb5682a32d3c">eve::asset_procgen::LoadedInstanceSet::wavingGrassAmount</a>, <a class="el" href="structeve_1_1asset__procgen_1_1LoadedInstanceSet.html#a100c813bc28178d28654c562717ba543">eve::asset_procgen::LoadedInstanceSet::wavingGrassSpeed</a>, <a class="el" href="structeve_1_1asset__procgen_1_1LoadedInstanceSet.html#a7da3ed0722cd769706df621057e5acd5">eve::asset_procgen::LoadedInstanceSet::wavingGrassStrength</a>, and <a class="el" href="structeve_1_1asset__procgen_1_1LoadedInstanceSet.html#a4bd847e5391d7907dae82085ef65505f">eve::asset_procgen::LoadedInstanceSet::wavingGrassTint</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1asset__procgen_1_1TerrainDetailRuntime.html#a2769b21415fbc9fd3c6b29deb42a3f20">eve::asset_procgen::TerrainDetailRuntime::load()</a>.</p>
+
+</div>
+</div>
+<a id="ac9a501146c511738146fb74f58452dcc" name="ac9a501146c511738146fb74f58452dcc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9a501146c511738146fb74f58452dcc">&#9670;&#160;</a></span>releasePackedTerrainMaterialAtlases()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#af85ff84ca379cb803d64a467fc5faf5a">EVENGINE_API_ORCHESTRATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::asset_procgen::releasePackedTerrainMaterialAtlases </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html">graphics::IResourceFactory</a> &amp;&#160;</td>
+          <td class="paramname"><em>factory</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialGpuSet.html">PackedTerrainMaterialGpuSet</a> &amp;&#160;</td>
+          <td class="paramname"><em>set</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Release and clear a packed terrain GPU set. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialGpuSet.html#a3c5161d8360f2c8456f945bc3ef972a5">eve::asset_procgen::PackedTerrainMaterialGpuSet::albedo</a>, <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialGpuSet.html#a68e006b6c0b533df60e21a68f166cba1">eve::asset_procgen::PackedTerrainMaterialGpuSet::controls</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialGpuSet.html#aa73fdafa157c81d2bf37b7ac6144cf98">eve::asset_procgen::PackedTerrainMaterialGpuSet::hasHoles</a>, <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialGpuSet.html#a575e27c31ba3845f04bb6c8f05ece349">eve::asset_procgen::PackedTerrainMaterialGpuSet::layerCount</a>, <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialGpuSet.html#aa12395bf38a3c99f11eb27c9f2822f22">eve::asset_procgen::PackedTerrainMaterialGpuSet::mask</a>, <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialGpuSet.html#aaf6271f77738d71954866eb526ceeba8">eve::asset_procgen::PackedTerrainMaterialGpuSet::normal</a>, <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialGpuSet.html#aa042791b74a3c496b3c6148e5749ffc2">eve::asset_procgen::PackedTerrainMaterialGpuSet::parameters</a>, <a class="el" href="ChargeUp_8cpp.html#a91c2547547fac2e62cda07211affbde7">released</a>, <a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html#adbf75e5ba5f97271237354ea28dbe7f8">eve::graphics::IResourceFactory::releaseTexture()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1asset__procgen.html#a7b2a9f3f85e8cdf920213ee754834f3b">uploadPackedTerrainMaterialAtlases()</a>.</p>
+
+</div>
+</div>
+<a id="acbebf0dcb57f5c728f03a098c13d6769" name="acbebf0dcb57f5c728f03a098c13d6769"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbebf0dcb57f5c728f03a098c13d6769">&#9670;&#160;</a></span>releaseTerrainMaterialAtlases()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#af85ff84ca379cb803d64a467fc5faf5a">EVENGINE_API_ORCHESTRATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::asset_procgen::releaseTerrainMaterialAtlases </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html">graphics::IResourceFactory</a> &amp;&#160;</td>
+          <td class="paramname"><em>factory</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialGpuSet.html">TerrainMaterialGpuSet</a> &amp;&#160;</td>
+          <td class="paramname"><em>set</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Release every texture in a GPU set and clear it even if one backend release fails. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="StandardAbilities_8cpp.html#a7b41888e3725e9b18cbb88bc14e557ff">group</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialGpuSet.html#aab306fb8b5cd24c98ba48c23f28f5c86">eve::asset_procgen::TerrainMaterialGpuSet::groups</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialGpuSet.html#aa04cbf8ed24d08ca42055f52436bc70b">eve::asset_procgen::TerrainMaterialGpuSet::holes</a>, <a class="el" href="ChargeUp_8cpp.html#a91c2547547fac2e62cda07211affbde7">released</a>, <a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html#adbf75e5ba5f97271237354ea28dbe7f8">eve::graphics::IResourceFactory::releaseTexture()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1asset__procgen.html#ae16f1c7998a1926b1d34b4765475ad18">uploadTerrainMaterialAtlases()</a>.</p>
+
+</div>
+</div>
+<a id="a235b4ba840f1e417203fa2ab375f08d8" name="a235b4ba840f1e417203fa2ab375f08d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a235b4ba840f1e417203fa2ab375f08d8">&#9670;&#160;</a></span>submitTerrainVegetation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::asset_procgen::submitTerrainVegetation </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> &amp;&#160;</td>
+          <td class="paramname"><em>graphics</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationRealization.html">TerrainVegetationRealization</a> &amp;&#160;</td>
+          <td class="paramname"><em>realization</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1asset__procgen_1_1ITerrainVegetationGpuResolver.html">ITerrainVegetationGpuResolver</a> &amp;&#160;</td>
+          <td class="paramname"><em>resolver</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainVegetationGpuFrame.html">TerrainVegetationGpuFrame</a> &amp;&#160;</td>
+          <td class="paramname"><em>frame</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Build and submit one terrain vegetation realization to the current GPU-driven frame. </p>
+<dl class="section return"><dt>Returns</dt><dd>Applied status after submission, or a structured failure without a partial submit. @thread Graphics thread only; synchronous and non-reentrant. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1asset__procgen.html#a938fb8e491ce856afbf5a8b635317876">buildTerrainVegetationGpuPlan()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>, <a class="el" href="SceneVisibilityProvider_8cpp.html#a7b4888a79ec6bf11e4dab85b0657ac78">graphics</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a7b2a9f3f85e8cdf920213ee754834f3b" name="a7b2a9f3f85e8cdf920213ee754834f3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b2a9f3f85e8cdf920213ee754834f3b">&#9670;&#160;</a></span>uploadPackedTerrainMaterialAtlases()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#af85ff84ca379cb803d64a467fc5faf5a">EVENGINE_API_ORCHESTRATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialGpuSet.html">PackedTerrainMaterialGpuSet</a> &gt; eve::asset_procgen::uploadPackedTerrainMaterialAtlases </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html">graphics::IResourceFactory</a> &amp;&#160;</td>
+          <td class="paramname"><em>factory</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialAtlases.html">PackedTerrainMaterialAtlases</a> &amp;&#160;</td>
+          <td class="paramname"><em>atlases</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Upload a packed terrain set transactionally. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialAtlases.html#a00de71029d49c742e8b3a9683db2f42f">eve::asset_procgen::PackedTerrainMaterialAtlases::albedo</a>, <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialAtlases.html#a9320fb7b7464235353634c91cfde3bac">eve::asset_procgen::PackedTerrainMaterialAtlases::controls</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialAtlases.html#a986eb3a48bc5a26869375171693604aa">eve::asset_procgen::PackedTerrainMaterialAtlases::hasHoles</a>, <a class="el" href="GraphicsShaderResources_8cpp.html#ac97fcc7b295c4be16e43a17090bc02db">image</a>, <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialAtlases.html#a5be24d0bf4e952e45e010e314ba9d978">eve::asset_procgen::PackedTerrainMaterialAtlases::layerCount</a>, <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialAtlases.html#ae0df5a77dc70bea5112654b0da711208">eve::asset_procgen::PackedTerrainMaterialAtlases::mask</a>, <a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html#a7d3f7a0f592185fa38c8fdbda3892382">eve::graphics::IResourceFactory::newTexture()</a>, <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialAtlases.html#a4e4d564c3dccfc42cc2a7de7ae59036a">eve::asset_procgen::PackedTerrainMaterialAtlases::normal</a>, <a class="el" href="structeve_1_1asset__procgen_1_1PackedTerrainMaterialAtlases.html#a0aa2ee6d3a5a854a33f7af83123ba8db">eve::asset_procgen::PackedTerrainMaterialAtlases::parameters</a>, <a class="el" href="namespaceeve_1_1asset__procgen.html#ac9a501146c511738146fb74f58452dcc">releasePackedTerrainMaterialAtlases()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ae16f1c7998a1926b1d34b4765475ad18" name="ae16f1c7998a1926b1d34b4765475ad18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae16f1c7998a1926b1d34b4765475ad18">&#9670;&#160;</a></span>uploadTerrainMaterialAtlases()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#af85ff84ca379cb803d64a467fc5faf5a">EVENGINE_API_ORCHESTRATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialGpuSet.html">TerrainMaterialGpuSet</a> &gt; eve::asset_procgen::uploadTerrainMaterialAtlases </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html">graphics::IResourceFactory</a> &amp;&#160;</td>
+          <td class="paramname"><em>factory</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlases.html">TerrainMaterialAtlases</a> &amp;&#160;</td>
+          <td class="paramname"><em>atlases</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Upload every atlas transactionally; partial failure releases earlier textures. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialGpuGroup.html#ad1d953fb25b0843d98c6466481a5e38e">eve::asset_procgen::TerrainMaterialGpuGroup::albedo</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="StandardAbilities_8cpp.html#a7b41888e3725e9b18cbb88bc14e557ff">group</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlases.html#a77cb06608e46e498ddd8e472ad5043b4">eve::asset_procgen::TerrainMaterialAtlases::groups</a>, <a class="el" href="structeve_1_1asset__procgen_1_1TerrainMaterialAtlases.html#aa6249ab3547b87031491785f55f33a78">eve::asset_procgen::TerrainMaterialAtlases::holes</a>, <a class="el" href="GraphicsShaderResources_8cpp.html#ac97fcc7b295c4be16e43a17090bc02db">image</a>, <a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html#a7d3f7a0f592185fa38c8fdbda3892382">eve::graphics::IResourceFactory::newTexture()</a>, <a class="el" href="namespaceeve_1_1asset__procgen.html#acbebf0dcb57f5c728f03a098c13d6769">releaseTerrainMaterialAtlases()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

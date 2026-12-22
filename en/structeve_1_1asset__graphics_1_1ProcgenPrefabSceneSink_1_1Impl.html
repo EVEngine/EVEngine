@@ -1,0 +1,565 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::asset_graphics::ProcgenPrefabSceneSink::Impl Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1asset__graphics.html">asset_graphics</a></li><li class="navelem"><a class="el" href="classeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink.html">ProcgenPrefabSceneSink</a></li><li class="navelem"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html">Impl</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::asset_graphics::ProcgenPrefabSceneSink::Impl Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl_1_1Batch.html">Batch</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl_1_1Version.html">Version</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:ac2e5cb7b2de81d2d4fd709e353c95ac8" id="r_ac2e5cb7b2de81d2d4fd709e353c95ac8"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#ac2e5cb7b2de81d2d4fd709e353c95ac8">Batches</a> = std::map&lt; std::string, <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl_1_1Batch.html">Batch</a> &gt;</td></tr>
+<tr class="separator:ac2e5cb7b2de81d2d4fd709e353c95ac8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a44a02f09d9ed20b3f244252543e1bb2b" id="r_a44a02f09d9ed20b3f244252543e1bb2b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a44a02f09d9ed20b3f244252543e1bb2b">VersionKey</a> = std::pair&lt; <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>, <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> &gt;</td></tr>
+<tr class="separator:a44a02f09d9ed20b3f244252543e1bb2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a898d60bbb77823f8e09b86aaed55cccd" id="r_a898d60bbb77823f8e09b86aaed55cccd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a898d60bbb77823f8e09b86aaed55cccd">available</a> () const</td></tr>
+<tr class="separator:a898d60bbb77823f8e09b86aaed55cccd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae83a6723d83572dca65fe3568be5795c" id="r_ae83a6723d83572dca65fe3568be5795c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#ae83a6723d83572dca65fe3568be5795c">validateRevision</a> (const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const</td></tr>
+<tr class="separator:ae83a6723d83572dca65fe3568be5795c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a186713cf8c36f681018a9248bcd416a5" id="r_a186713cf8c36f681018a9248bcd416a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a186713cf8c36f681018a9248bcd416a5">validateCandidates</a> (const <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#ac2e5cb7b2de81d2d4fd709e353c95ac8">Batches</a> &amp;<a class="el" href="Sensing_8cpp.html#a8c9732ddb5e4e996650278d7f8b95bf1">candidates</a>) const</td></tr>
+<tr class="separator:a186713cf8c36f681018a9248bcd416a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afb7a69e592d080ba9e60ae9061a780b7" id="r_afb7a69e592d080ba9e60ae9061a780b7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#ac2e5cb7b2de81d2d4fd709e353c95ac8">Batches</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#afb7a69e592d080ba9e60ae9061a780b7">prepare</a> (const std::vector&lt; <a class="el" href="structeve_1_1ProcgenBatchSnapshot.html">ProcgenBatchSnapshot</a> &gt; &amp;snapshots)</td></tr>
+<tr class="separator:afb7a69e592d080ba9e60ae9061a780b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a08e8a75dba3d4641fb3f13c480f3a40b" id="r_a08e8a75dba3d4641fb3f13c480f3a40b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a08e8a75dba3d4641fb3f13c480f3a40b">commit</a> (<a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#ac2e5cb7b2de81d2d4fd709e353c95ac8">Batches</a> &amp;<a class="el" href="Sensing_8cpp.html#a8c9732ddb5e4e996650278d7f8b95bf1">candidates</a>)</td></tr>
+<tr class="separator:a08e8a75dba3d4641fb3f13c480f3a40b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:af3c3402ca783cc799828d2d160144229" id="r_af3c3402ca783cc799828d2d160144229"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#af3c3402ca783cc799828d2d160144229">visibility</a> (<a class="el" href="classeve_1_1asset__graphics_1_1StaticPrefabRenderInstance.html">StaticPrefabRenderInstance</a> &amp;instance, bool <a class="el" href="TileConfig_8cpp.html#aa54a57ae048476d840caf6d4d2c47aa3">visible</a>)</td></tr>
+<tr class="separator:af3c3402ca783cc799828d2d160144229"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aefe02e41b0f7f1101aaca612317736fe" id="r_aefe02e41b0f7f1101aaca612317736fe"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#aefe02e41b0f7f1101aaca612317736fe">visibility</a> (<a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl_1_1Batch.html">Batch</a> &amp;batch, bool <a class="el" href="TileConfig_8cpp.html#aa54a57ae048476d840caf6d4d2c47aa3">visible</a>)</td></tr>
+<tr class="separator:aefe02e41b0f7f1101aaca612317736fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a75c7d7982ba27b6f9766128c717428d4" id="r_a75c7d7982ba27b6f9766128c717428d4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a75c7d7982ba27b6f9766128c717428d4">graphics</a></td></tr>
+<tr class="separator:a75c7d7982ba27b6f9766128c717428d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a991d091696a3eeb77d2921d4d2ead293" id="r_a991d091696a3eeb77d2921d4d2ead293"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1IProcgenSceneSink.html">IProcgenSceneSink</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a991d091696a3eeb77d2921d4d2ead293">scene</a></td></tr>
+<tr class="separator:a991d091696a3eeb77d2921d4d2ead293"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6348a89f599d08eb6757966f08b4713d" id="r_a6348a89f599d08eb6757966f08b4713d"><td class="memItemLeft" align="right" valign="top">std::map&lt; <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a44a02f09d9ed20b3f244252543e1bb2b">VersionKey</a>, <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl_1_1Version.html">Version</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a6348a89f599d08eb6757966f08b4713d">assets</a></td></tr>
+<tr class="separator:a6348a89f599d08eb6757966f08b4713d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ea7e540c322fd14991ddfb3a23fff8b" id="r_a8ea7e540c322fd14991ddfb3a23fff8b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#ac2e5cb7b2de81d2d4fd709e353c95ac8">Batches</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a8ea7e540c322fd14991ddfb3a23fff8b">active</a></td></tr>
+<tr class="separator:a8ea7e540c322fd14991ddfb3a23fff8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e83498670cad31951364392190dc80a" id="r_a4e83498670cad31951364392190dc80a"><td class="memItemLeft" align="right" valign="top">std::vector&lt; Batches::node_type &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a4e83498670cad31951364392190dc80a">retired</a></td></tr>
+<tr class="separator:a4e83498670cad31951364392190dc80a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:affd35f66a3fafee21819ccbd7736f314" id="r_affd35f66a3fafee21819ccbd7736f314"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#affd35f66a3fafee21819ccbd7736f314">busy</a> = false</td></tr>
+<tr class="separator:affd35f66a3fafee21819ccbd7736f314"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a217de93979b2b7e38e4319c6f9754416" id="r_a217de93979b2b7e38e4319c6f9754416"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a217de93979b2b7e38e4319c6f9754416">closed</a> = false</td></tr>
+<tr class="separator:a217de93979b2b7e38e4319c6f9754416"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Member Typedef Documentation</h2>
+<a id="ac2e5cb7b2de81d2d4fd709e353c95ac8" name="ac2e5cb7b2de81d2d4fd709e353c95ac8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2e5cb7b2de81d2d4fd709e353c95ac8">&#9670;&#160;</a></span>Batches</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#ac2e5cb7b2de81d2d4fd709e353c95ac8">eve::asset_graphics::ProcgenPrefabSceneSink::Impl::Batches</a> =  std::map&lt;std::string, <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl_1_1Batch.html">Batch</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a44a02f09d9ed20b3f244252543e1bb2b" name="a44a02f09d9ed20b3f244252543e1bb2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44a02f09d9ed20b3f244252543e1bb2b">&#9670;&#160;</a></span>VersionKey</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a44a02f09d9ed20b3f244252543e1bb2b">eve::asset_graphics::ProcgenPrefabSceneSink::Impl::VersionKey</a> =  std::pair&lt;<a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>, <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a898d60bbb77823f8e09b86aaed55cccd" name="a898d60bbb77823f8e09b86aaed55cccd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a898d60bbb77823f8e09b86aaed55cccd">&#9670;&#160;</a></span>available()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::asset_graphics::ProcgenPrefabSceneSink::Impl::available </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#affd35f66a3fafee21819ccbd7736f314">busy</a>, and <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a217de93979b2b7e38e4319c6f9754416">closed</a>.</p>
+
+</div>
+</div>
+<a id="a08e8a75dba3d4641fb3f13c480f3a40b" name="a08e8a75dba3d4641fb3f13c480f3a40b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08e8a75dba3d4641fb3f13c480f3a40b">&#9670;&#160;</a></span>commit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::asset_graphics::ProcgenPrefabSceneSink::Impl::commit </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#ac2e5cb7b2de81d2d4fd709e353c95ac8">Batches</a> &amp;&#160;</td>
+          <td class="paramname"><em>candidates</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a8ea7e540c322fd14991ddfb3a23fff8b">active</a>, <a class="el" href="Sensing_8cpp.html#a8c9732ddb5e4e996650278d7f8b95bf1">candidates</a>, <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a4e83498670cad31951364392190dc80a">retired</a>, and <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#af3c3402ca783cc799828d2d160144229">visibility()</a>.</p>
+
+</div>
+</div>
+<a id="afb7a69e592d080ba9e60ae9061a780b7" name="afb7a69e592d080ba9e60ae9061a780b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb7a69e592d080ba9e60ae9061a780b7">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#ac2e5cb7b2de81d2d4fd709e353c95ac8">Batches</a> &gt; eve::asset_graphics::ProcgenPrefabSceneSink::Impl::prepare </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1ProcgenBatchSnapshot.html">ProcgenBatchSnapshot</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>snapshots</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a8ea7e540c322fd14991ddfb3a23fff8b">active</a>, <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a6348a89f599d08eb6757966f08b4713d">assets</a>, <a class="el" href="classeve_1_1IProcgenSceneSink.html#a67291b5d562dfd95a2ee8ce6ec559be1">eve::IProcgenSceneSink::batchRevision()</a>, <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="Sensing_8cpp.html#a8c9732ddb5e4e996650278d7f8b95bf1">candidates</a>, <a class="el" href="GltfAnimation_8cpp.html#ae9304e5e48b5f29bd2351ffc45b2b11a">code</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="classeve_1_1asset__graphics_1_1StaticPrefabRenderInstance.html#ac360d14fd9334b68bf689c9289fabab4">eve::asset_graphics::StaticPrefabRenderInstance::create()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a75c7d7982ba27b6f9766128c717428d4">graphics</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a7d0eed72cfcad01584d5826f98ff249d">ids</a>, <a class="el" href="TiledSpawnImport_8cpp.html#a2ba9297e0fec8b6e4ab405d7184b218f">instances</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="ArtifactPublish_8cpp.html#a1555c7fa5d2f470dbef47f6757a9d914">parts</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AssetCommand_8cpp.html#a458dddd8dadbb8b518f2203c4e5d1fb4">prefab</a>, <a class="el" href="classeve_1_1asset__graphics_1_1EvpackStaticPrefab.html#a5902943bb6a9f7bf65661caf44ec2716">eve::asset_graphics::EvpackStaticPrefab::prepareScene()</a>, <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a4e83498670cad31951364392190dc80a">retired</a>, <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a991d091696a3eeb77d2921d4d2ead293">scene</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#ae83a6723d83572dca65fe3568be5795c">validateRevision()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#af3c3402ca783cc799828d2d160144229">visibility()</a>.</p>
+
+</div>
+</div>
+<a id="a186713cf8c36f681018a9248bcd416a5" name="a186713cf8c36f681018a9248bcd416a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a186713cf8c36f681018a9248bcd416a5">&#9670;&#160;</a></span>validateCandidates()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::asset_graphics::ProcgenPrefabSceneSink::Impl::validateCandidates </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#ac2e5cb7b2de81d2d4fd709e353c95ac8">Batches</a> &amp;&#160;</td>
+          <td class="paramname"><em>candidates</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="Sensing_8cpp.html#a8c9732ddb5e4e996650278d7f8b95bf1">candidates</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a6765c8dda94e3cd9e7e858c4800d1abe">renderer</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ae83a6723d83572dca65fe3568be5795c" name="ae83a6723d83572dca65fe3568be5795c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae83a6723d83572dca65fe3568be5795c">&#9670;&#160;</a></span>validateRevision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::asset_graphics::ProcgenPrefabSceneSink::Impl::validateRevision </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a8ea7e540c322fd14991ddfb3a23fff8b">active</a>, <a class="el" href="classeve_1_1IProcgenSceneSink.html#a67291b5d562dfd95a2ee8ce6ec559be1">eve::IProcgenSceneSink::batchRevision()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a991d091696a3eeb77d2921d4d2ead293">scene</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#afb7a69e592d080ba9e60ae9061a780b7">prepare()</a>.</p>
+
+</div>
+</div>
+<a id="aefe02e41b0f7f1101aaca612317736fe" name="aefe02e41b0f7f1101aaca612317736fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefe02e41b0f7f1101aaca612317736fe">&#9670;&#160;</a></span>visibility() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void eve::asset_graphics::ProcgenPrefabSceneSink::Impl::visibility </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl_1_1Batch.html">Batch</a> &amp;&#160;</td>
+          <td class="paramname"><em>batch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>visible</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl_1_1Batch.html#acee2b56943424fb7eb743c4873faf61f">eve::asset_graphics::ProcgenPrefabSceneSink::Impl::Batch::renderers</a>, <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#af3c3402ca783cc799828d2d160144229">visibility()</a>, and <a class="el" href="TileConfig_8cpp.html#aa54a57ae048476d840caf6d4d2c47aa3">visible</a>.</p>
+
+</div>
+</div>
+<a id="af3c3402ca783cc799828d2d160144229" name="af3c3402ca783cc799828d2d160144229"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3c3402ca783cc799828d2d160144229">&#9670;&#160;</a></span>visibility() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void eve::asset_graphics::ProcgenPrefabSceneSink::Impl::visibility </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1asset__graphics_1_1StaticPrefabRenderInstance.html">StaticPrefabRenderInstance</a> &amp;&#160;</td>
+          <td class="paramname"><em>instance</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>visible</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="classeve_1_1asset__graphics_1_1StaticPrefabRenderInstance.html#a81331464f56c213d6fdccadcee3ea49f">eve::asset_graphics::StaticPrefabRenderInstance::renderer()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a6765c8dda94e3cd9e7e858c4800d1abe">renderer</a>, <a class="el" href="classeve_1_1asset__graphics_1_1StaticPrefabRenderInstance.html#a52d763412f65d7704c64e0a5b33b7b0b">eve::asset_graphics::StaticPrefabRenderInstance::rendererCount()</a>, and <a class="el" href="TileConfig_8cpp.html#aa54a57ae048476d840caf6d4d2c47aa3">visible</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a08e8a75dba3d4641fb3f13c480f3a40b">commit()</a>, <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#afb7a69e592d080ba9e60ae9061a780b7">prepare()</a>, <a class="el" href="classeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink.html#aa774e179e6879b3c81854acb919389d9">eve::asset_graphics::ProcgenPrefabSceneSink::removeBatchesCoordinated()</a>, and <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#aefe02e41b0f7f1101aaca612317736fe">visibility()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a8ea7e540c322fd14991ddfb3a23fff8b" name="a8ea7e540c322fd14991ddfb3a23fff8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ea7e540c322fd14991ddfb3a23fff8b">&#9670;&#160;</a></span>active</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#ac2e5cb7b2de81d2d4fd709e353c95ac8">Batches</a> eve::asset_graphics::ProcgenPrefabSceneSink::Impl::active</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a08e8a75dba3d4641fb3f13c480f3a40b">commit()</a>, <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#afb7a69e592d080ba9e60ae9061a780b7">prepare()</a>, and <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#ae83a6723d83572dca65fe3568be5795c">validateRevision()</a>.</p>
+
+</div>
+</div>
+<a id="a6348a89f599d08eb6757966f08b4713d" name="a6348a89f599d08eb6757966f08b4713d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6348a89f599d08eb6757966f08b4713d">&#9670;&#160;</a></span>assets</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;<a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a44a02f09d9ed20b3f244252543e1bb2b">VersionKey</a>, <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl_1_1Version.html">Version</a>&gt; eve::asset_graphics::ProcgenPrefabSceneSink::Impl::assets</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#afb7a69e592d080ba9e60ae9061a780b7">prepare()</a>.</p>
+
+</div>
+</div>
+<a id="affd35f66a3fafee21819ccbd7736f314" name="affd35f66a3fafee21819ccbd7736f314"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affd35f66a3fafee21819ccbd7736f314">&#9670;&#160;</a></span>busy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::asset_graphics::ProcgenPrefabSceneSink::Impl::busy = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a898d60bbb77823f8e09b86aaed55cccd">available()</a>.</p>
+
+</div>
+</div>
+<a id="a217de93979b2b7e38e4319c6f9754416" name="a217de93979b2b7e38e4319c6f9754416"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a217de93979b2b7e38e4319c6f9754416">&#9670;&#160;</a></span>closed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::asset_graphics::ProcgenPrefabSceneSink::Impl::closed = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a898d60bbb77823f8e09b86aaed55cccd">available()</a>.</p>
+
+</div>
+</div>
+<a id="a75c7d7982ba27b6f9766128c717428d4" name="a75c7d7982ba27b6f9766128c717428d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75c7d7982ba27b6f9766128c717428d4">&#9670;&#160;</a></span>graphics</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a>&amp; eve::asset_graphics::ProcgenPrefabSceneSink::Impl::graphics</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#afb7a69e592d080ba9e60ae9061a780b7">prepare()</a>.</p>
+
+</div>
+</div>
+<a id="a4e83498670cad31951364392190dc80a" name="a4e83498670cad31951364392190dc80a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e83498670cad31951364392190dc80a">&#9670;&#160;</a></span>retired</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;Batches::node_type&gt; eve::asset_graphics::ProcgenPrefabSceneSink::Impl::retired</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#a08e8a75dba3d4641fb3f13c480f3a40b">commit()</a>, and <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#afb7a69e592d080ba9e60ae9061a780b7">prepare()</a>.</p>
+
+</div>
+</div>
+<a id="a991d091696a3eeb77d2921d4d2ead293" name="a991d091696a3eeb77d2921d4d2ead293"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a991d091696a3eeb77d2921d4d2ead293">&#9670;&#160;</a></span>scene</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1IProcgenSceneSink.html">IProcgenSceneSink</a>&amp; eve::asset_graphics::ProcgenPrefabSceneSink::Impl::scene</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#afb7a69e592d080ba9e60ae9061a780b7">prepare()</a>, and <a class="el" href="structeve_1_1asset__graphics_1_1ProcgenPrefabSceneSink_1_1Impl.html#ae83a6723d83572dca65fe3568be5795c">validateRevision()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/asset/graphics/<a class="el" href="ProcgenPrefabSceneSink_8cpp.html">ProcgenPrefabSceneSink.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,498 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::data::JsonDocument Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1data.html">data</a></li><li class="navelem"><a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1data_1_1JsonDocument-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::data::JsonDocument Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Thin RAII wrapper over a <a class="el" href="namespacePoco.html">Poco</a> JSON value (object/array/scalar).  
+ <a href="classeve_1_1data_1_1JsonDocument.html#details">More...</a></p>
+
+<p><code>#include &lt;JsonDocument.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a2429cdda57d31302de81f552722970b7" id="r_a2429cdda57d31302de81f552722970b7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1JsonDocument.html#a2429cdda57d31302de81f552722970b7">JsonDocument</a> ()</td></tr>
+<tr class="memdesc:a2429cdda57d31302de81f552722970b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates an empty document.  <br /></td></tr>
+<tr class="separator:a2429cdda57d31302de81f552722970b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b6a0146da1e2c13e737c544cf327dc5" id="r_a9b6a0146da1e2c13e737c544cf327dc5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1JsonDocument.html#a9b6a0146da1e2c13e737c544cf327dc5">JsonDocument</a> (Poco::Dynamic::Var <a class="el" href="classeve_1_1data_1_1JsonDocument.html#acf8b7548c9b3a5369c3dc1b60b3d29de">root</a>)</td></tr>
+<tr class="memdesc:a9b6a0146da1e2c13e737c544cf327dc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes ownership of an existing <a class="el" href="namespacePoco.html">Poco</a> JSON root value.  <br /></td></tr>
+<tr class="separator:a9b6a0146da1e2c13e737c544cf327dc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25b801344cb367760b3b0ee176107ee3" id="r_a25b801344cb367760b3b0ee176107ee3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1JsonDocument.html#a25b801344cb367760b3b0ee176107ee3">JsonDocument</a> (<a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a25b801344cb367760b3b0ee176107ee3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Json document.  <br /></td></tr>
+<tr class="separator:a25b801344cb367760b3b0ee176107ee3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04518cfd3af28ee72b8c846328fa9807" id="r_a04518cfd3af28ee72b8c846328fa9807"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1JsonDocument.html#a04518cfd3af28ee72b8c846328fa9807">operator=</a> (<a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a04518cfd3af28ee72b8c846328fa9807"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator =.  <br /></td></tr>
+<tr class="separator:a04518cfd3af28ee72b8c846328fa9807"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d5edeca3877ecc340bfd341ce45e241" id="r_a4d5edeca3877ecc340bfd341ce45e241"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1JsonDocument.html#a4d5edeca3877ecc340bfd341ce45e241">JsonDocument</a> (const <a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> &amp;)=delete</td></tr>
+<tr class="separator:a4d5edeca3877ecc340bfd341ce45e241"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36b2ff3e77f3943351e458a5f5cf8196" id="r_a36b2ff3e77f3943351e458a5f5cf8196"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1JsonDocument.html#a36b2ff3e77f3943351e458a5f5cf8196">~JsonDocument</a> ()=default</td></tr>
+<tr class="memdesc:a36b2ff3e77f3943351e458a5f5cf8196"><td class="mdescLeft">&#160;</td><td class="mdescRight">Json document.  <br /></td></tr>
+<tr class="separator:a36b2ff3e77f3943351e458a5f5cf8196"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0b43fd4194df578622dfd4f2a638e7bd" id="r_a0b43fd4194df578622dfd4f2a638e7bd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1JsonDocument.html#a0b43fd4194df578622dfd4f2a638e7bd">empty</a> () const</td></tr>
+<tr class="memdesc:a0b43fd4194df578622dfd4f2a638e7bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the root value is empty.  <br /></td></tr>
+<tr class="separator:a0b43fd4194df578622dfd4f2a638e7bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6c0f3ff4da751bdcb2a57fa94a747f1" id="r_aa6c0f3ff4da751bdcb2a57fa94a747f1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1JsonDocument.html#aa6c0f3ff4da751bdcb2a57fa94a747f1">isObject</a> () const</td></tr>
+<tr class="memdesc:aa6c0f3ff4da751bdcb2a57fa94a747f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Root type predicates.  <br /></td></tr>
+<tr class="separator:aa6c0f3ff4da751bdcb2a57fa94a747f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4cca75620cbd92ae057fc05d0056b61" id="r_ab4cca75620cbd92ae057fc05d0056b61"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1JsonDocument.html#ab4cca75620cbd92ae057fc05d0056b61">isArray</a> () const</td></tr>
+<tr class="memdesc:ab4cca75620cbd92ae057fc05d0056b61"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when array.  <br /></td></tr>
+<tr class="separator:ab4cca75620cbd92ae057fc05d0056b61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf8b7548c9b3a5369c3dc1b60b3d29de" id="r_acf8b7548c9b3a5369c3dc1b60b3d29de"><td class="memItemLeft" align="right" valign="top">Poco::Dynamic::Var &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1JsonDocument.html#acf8b7548c9b3a5369c3dc1b60b3d29de">root</a> ()</td></tr>
+<tr class="memdesc:acf8b7548c9b3a5369c3dc1b60b3d29de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Underlying <a class="el" href="namespacePoco.html">Poco</a> dynamic value.  <br /></td></tr>
+<tr class="separator:acf8b7548c9b3a5369c3dc1b60b3d29de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6443ac5c1154313da5e0f98d5869ba8a" id="r_a6443ac5c1154313da5e0f98d5869ba8a"><td class="memItemLeft" align="right" valign="top">const Poco::Dynamic::Var &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1JsonDocument.html#a6443ac5c1154313da5e0f98d5869ba8a">root</a> () const</td></tr>
+<tr class="memdesc:a6443ac5c1154313da5e0f98d5869ba8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Root.  <br /></td></tr>
+<tr class="separator:a6443ac5c1154313da5e0f98d5869ba8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adecacb53740f7b54d35b4f4681c95334" id="r_adecacb53740f7b54d35b4f4681c95334"><td class="memItemLeft" align="right" valign="top">Poco::JSON::Object::Ptr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1JsonDocument.html#adecacb53740f7b54d35b4f4681c95334">object</a> ()</td></tr>
+<tr class="memdesc:adecacb53740f7b54d35b4f4681c95334"><td class="mdescLeft">&#160;</td><td class="mdescRight">Root as JSON object/array (may be null when the type differs).  <br /></td></tr>
+<tr class="separator:adecacb53740f7b54d35b4f4681c95334"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b40438ce6fbdd08b8be3aadb2d76744" id="r_a2b40438ce6fbdd08b8be3aadb2d76744"><td class="memItemLeft" align="right" valign="top">Poco::JSON::Array::Ptr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1JsonDocument.html#a2b40438ce6fbdd08b8be3aadb2d76744">array</a> ()</td></tr>
+<tr class="memdesc:a2b40438ce6fbdd08b8be3aadb2d76744"><td class="mdescLeft">&#160;</td><td class="mdescRight">Array.  <br /></td></tr>
+<tr class="separator:a2b40438ce6fbdd08b8be3aadb2d76744"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Thin RAII wrapper over a <a class="el" href="namespacePoco.html">Poco</a> JSON value (object/array/scalar). </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a2429cdda57d31302de81f552722970b7" name="a2429cdda57d31302de81f552722970b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2429cdda57d31302de81f552722970b7">&#9670;&#160;</a></span>JsonDocument() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::data::JsonDocument::JsonDocument </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates an empty document. </p>
+
+</div>
+</div>
+<a id="a9b6a0146da1e2c13e737c544cf327dc5" name="a9b6a0146da1e2c13e737c544cf327dc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b6a0146da1e2c13e737c544cf327dc5">&#9670;&#160;</a></span>JsonDocument() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::data::JsonDocument::JsonDocument </td>
+          <td>(</td>
+          <td class="paramtype">Poco::Dynamic::Var&#160;</td>
+          <td class="paramname"><em>root</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Takes ownership of an existing <a class="el" href="namespacePoco.html">Poco</a> JSON root value. </p>
+
+</div>
+</div>
+<a id="a25b801344cb367760b3b0ee176107ee3" name="a25b801344cb367760b3b0ee176107ee3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25b801344cb367760b3b0ee176107ee3">&#9670;&#160;</a></span>JsonDocument() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::data::JsonDocument::JsonDocument </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Json document. </p>
+
+</div>
+</div>
+<a id="a4d5edeca3877ecc340bfd341ce45e241" name="a4d5edeca3877ecc340bfd341ce45e241"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d5edeca3877ecc340bfd341ce45e241">&#9670;&#160;</a></span>JsonDocument() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::data::JsonDocument::JsonDocument </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a36b2ff3e77f3943351e458a5f5cf8196" name="a36b2ff3e77f3943351e458a5f5cf8196"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36b2ff3e77f3943351e458a5f5cf8196">&#9670;&#160;</a></span>~JsonDocument()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::data::JsonDocument::~JsonDocument </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Json document. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a2b40438ce6fbdd08b8be3aadb2d76744" name="a2b40438ce6fbdd08b8be3aadb2d76744"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b40438ce6fbdd08b8be3aadb2d76744">&#9670;&#160;</a></span>array()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Poco::JSON::Array::Ptr eve::data::JsonDocument::array </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Array. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1data_1_1JsonDocument.html#ab4cca75620cbd92ae057fc05d0056b61">isArray()</a>.</p>
+
+</div>
+</div>
+<a id="a0b43fd4194df578622dfd4f2a638e7bd" name="a0b43fd4194df578622dfd4f2a638e7bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b43fd4194df578622dfd4f2a638e7bd">&#9670;&#160;</a></span>empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::data::JsonDocument::empty </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True when the root value is empty. </p>
+
+</div>
+</div>
+<a id="ab4cca75620cbd92ae057fc05d0056b61" name="ab4cca75620cbd92ae057fc05d0056b61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4cca75620cbd92ae057fc05d0056b61">&#9670;&#160;</a></span>isArray()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::data::JsonDocument::isArray </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True when array. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1data_1_1JsonDocument.html#a2b40438ce6fbdd08b8be3aadb2d76744">array()</a>.</p>
+
+</div>
+</div>
+<a id="aa6c0f3ff4da751bdcb2a57fa94a747f1" name="aa6c0f3ff4da751bdcb2a57fa94a747f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6c0f3ff4da751bdcb2a57fa94a747f1">&#9670;&#160;</a></span>isObject()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::data::JsonDocument::isObject </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Root type predicates. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1data_1_1JsonDocument.html#adecacb53740f7b54d35b4f4681c95334">object()</a>.</p>
+
+</div>
+</div>
+<a id="adecacb53740f7b54d35b4f4681c95334" name="adecacb53740f7b54d35b4f4681c95334"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adecacb53740f7b54d35b4f4681c95334">&#9670;&#160;</a></span>object()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Poco::JSON::Object::Ptr eve::data::JsonDocument::object </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Root as JSON object/array (may be null when the type differs). </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1data_1_1JsonDocument.html#aa6c0f3ff4da751bdcb2a57fa94a747f1">isObject()</a>.</p>
+
+</div>
+</div>
+<a id="a04518cfd3af28ee72b8c846328fa9807" name="a04518cfd3af28ee72b8c846328fa9807"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04518cfd3af28ee72b8c846328fa9807">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> &amp; eve::data::JsonDocument::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator =. </p>
+
+</div>
+</div>
+<a id="acf8b7548c9b3a5369c3dc1b60b3d29de" name="acf8b7548c9b3a5369c3dc1b60b3d29de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf8b7548c9b3a5369c3dc1b60b3d29de">&#9670;&#160;</a></span>root() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Poco::Dynamic::Var &amp; eve::data::JsonDocument::root </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Underlying <a class="el" href="namespacePoco.html">Poco</a> dynamic value. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1data_1_1DataModule.html#ad82feb3e130968cb80daad9f2796c797">eve::data::DataModule::encodeJson()</a>.</p>
+
+</div>
+</div>
+<a id="a6443ac5c1154313da5e0f98d5869ba8a" name="a6443ac5c1154313da5e0f98d5869ba8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6443ac5c1154313da5e0f98d5869ba8a">&#9670;&#160;</a></span>root() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const Poco::Dynamic::Var &amp; eve::data::JsonDocument::root </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Root. </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/data/<a class="el" href="JsonDocument_8h.html">JsonDocument.h</a></li>
+<li>src/modules/data/<a class="el" href="JsonDocument_8cpp.html">JsonDocument.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

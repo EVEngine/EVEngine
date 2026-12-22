@@ -1,0 +1,285 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/pixelfx/Rig.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li><li class="navelem"><a class="el" href="dir_cbebcd77d9716f882f0771f4906a603e.html">pixelfx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">Rig.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="Rig_8h.html">stylize/pixelfx/Rig.h</a>&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;type_traits&gt;</code><br />
+<code>#include &lt;variant&gt;</code><br />
+<code>#include &quot;<a class="el" href="Assert_8h.html">common/Assert.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="modules_2stylize_2pixelfx_2Math_8h.html">stylize/pixelfx/Math.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack_1_1State.html">eve::stylize::pixelfx::rig::PoseTrack::State</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack_1_1State_1_1Key.html">eve::stylize::pixelfx::rig::PoseTrack::State::Key</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html">eve::stylize::pixelfx::rig::Rasterizer::State</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State_1_1Along.html">eve::stylize::pixelfx::rig::Rasterizer::State::Along</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize" id="r_namespaceeve_1_1stylize"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html">eve::stylize</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize_1_1pixelfx" id="r_namespaceeve_1_1stylize_1_1pixelfx"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">eve::stylize::pixelfx</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize_1_1pixelfx_1_1rig" id="r_namespaceeve_1_1stylize_1_1pixelfx_1_1rig"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html">eve::stylize::pixelfx::rig</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ace53acf42b7c605248baeb21ad347c92" id="r_ace53acf42b7c605248baeb21ad347c92"><td class="memItemLeft" align="right" valign="top">std::span&lt; const std::string_view &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ace53acf42b7c605248baeb21ad347c92">eve::stylize::pixelfx::rig::poseFieldNames</a> ()</td></tr>
+<tr class="memdesc:ace53acf42b7c605248baeb21ad347c92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow immutable codec names in PoseField order, valid for process lifetime; concurrent reads are safe.  <br /></td></tr>
+<tr class="separator:ace53acf42b7c605248baeb21ad347c92"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24ecbea900c45af9b42cd0be4522a2c3" id="r_a24ecbea900c45af9b42cd0be4522a2c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html">AuthoredPose</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a24ecbea900c45af9b42cd0be4522a2c3">eve::stylize::pixelfx::rig::rasterCacheKey</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html">AuthoredPose</a> &amp;<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>)</td></tr>
+<tr class="memdesc:a24ecbea900c45af9b42cd0be4522a2c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the source posed-cache identity: defined fields, rounded numeric values and airborne clipping.  <br /></td></tr>
+<tr class="separator:a24ecbea900c45af9b42cd0be4522a2c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8529e6102f7ab8f61f4aebfbd6b8fba8" id="r_a8529e6102f7ab8f61f4aebfbd6b8fba8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html">AuthoredPose</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a8529e6102f7ab8f61f4aebfbd6b8fba8">eve::stylize::pixelfx::rig::standPose</a> ()</td></tr>
+<tr class="memdesc:a8529e6102f7ab8f61f4aebfbd6b8fba8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return an owning source STAND pose and its defined fields; no allocation, time, RNG or callbacks.  <br /></td></tr>
+<tr class="separator:a8529e6102f7ab8f61f4aebfbd6b8fba8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a541578f9c45eafd7bd025e33ea93572b" id="r_a541578f9c45eafd7bd025e33ea93572b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a541578f9c45eafd7bd025e33ea93572b">eve::stylize::pixelfx::rig::encodePose</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a> &amp;<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>)</td></tr>
+<tr class="memdesc:a541578f9c45eafd7bd025e33ea93572b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode an owning eve.pixelfx.pose v1 input document; no pose references are retained. @cost Copies a fixed set of scalar pose fields once per explicit serialization.  <br /></td></tr>
+<tr class="separator:a541578f9c45eafd7bd025e33ea93572b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a07db64c3fb3bed73ccdefa1a0c831239" id="r_a07db64c3fb3bed73ccdefa1a0c831239"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a07db64c3fb3bed73ccdefa1a0c831239">eve::stylize::pixelfx::rig::decodePose</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>)</td></tr>
+<tr class="memdesc:a07db64c3fb3bed73ccdefa1a0c831239"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode and validate an owning replacement pose; missing fields use STAND defaults.  <br /></td></tr>
+<tr class="separator:a07db64c3fb3bed73ccdefa1a0c831239"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4eeb9573532c91aea1054cdfeff2854f" id="r_a4eeb9573532c91aea1054cdfeff2854f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html">Solved</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a4eeb9573532c91aea1054cdfeff2854f">eve::stylize::pixelfx::rig::solve</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a> &amp;<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>)</td></tr>
+<tr class="memdesc:a4eeb9573532c91aea1054cdfeff2854f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate a pose and solve its fixed-length limbs and body frames without publication.  <br /></td></tr>
+<tr class="separator:a4eeb9573532c91aea1054cdfeff2854f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a664760e87db3804ccb1dc3bbdfb23206" id="r_a664760e87db3804ccb1dc3bbdfb23206"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a664760e87db3804ccb1dc3bbdfb23206">eve::stylize::pixelfx::rig::turnAll</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html">Solved</a> &amp;state, double <a class="el" href="PortableWorldSnapshot_8cpp.html#ab8ef1bf8a70cc07c6d55823c390a7e76">angle</a>)</td></tr>
+<tr class="memdesc:a664760e87db3804ccb1dc3bbdfb23206"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotate an owned solved pose about its vertical foot axis; no callbacks or allocations.  <br /></td></tr>
+<tr class="separator:a664760e87db3804ccb1dc3bbdfb23206"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a002e3b656f87c866ef3203f617861bc0" id="r_a002e3b656f87c866ef3203f617861bc0"><td class="memItemLeft" align="right" valign="top">std::span&lt; const std::string_view &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a002e3b656f87c866ef3203f617861bc0">eve::stylize::pixelfx::rig::jointNames</a> ()</td></tr>
+<tr class="memdesc:a002e3b656f87c866ef3203f617861bc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow immutable joint names for process lifetime; order matches Joint.  <br /></td></tr>
+<tr class="separator:a002e3b656f87c866ef3203f617861bc0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec8c72a7848942f3e96a406c119a1299" id="r_aec8c72a7848942f3e96a406c119a1299"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Skeleton.html">Skeleton</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aec8c72a7848942f3e96a406c119a1299">eve::stylize::pixelfx::rig::skeleton</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a> &amp;<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>)</td></tr>
+<tr class="memdesc:aec8c72a7848942f3e96a406c119a1299"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solve and rotate an owning screen-space skeleton; input is borrowed only until return. @cost Fixed scalar work per pose; no raster allocation or callbacks.  <br /></td></tr>
+<tr class="separator:aec8c72a7848942f3e96a406c119a1299"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10ffc591af5c929d15250fb901339c6b" id="r_a10ffc591af5c929d15250fb901339c6b"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a10ffc591af5c929d15250fb901339c6b">eve::stylize::pixelfx::rig::shortfall</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html">Solved</a> &amp;state)</td></tr>
+<tr class="memdesc:a10ffc591af5c929d15250fb901339c6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the greatest hand-target shortfall for a solved pose, in logical pixels.  <br /></td></tr>
+<tr class="separator:a10ffc591af5c929d15250fb901339c6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="a19a2045ceed313ed9716d0284cf37a16" name="a19a2045ceed313ed9716d0284cf37a16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19a2045ceed313ed9716d0284cf37a16">&#9670;&#160;</a></span>id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">PoseField id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a570dacd6ea00e9e4e72df92a449c0138" name="a570dacd6ea00e9e4e72df92a449c0138"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a570dacd6ea00e9e4e72df92a449c0138">&#9670;&#160;</a></span>member</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Member member</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1asset__import_1_1gltf.html#a0360290a86ad88a08099800e5c5649a4">eve::asset_import::gltf::accessorAt()</a>, <a class="el" href="classeve_1_1rpg_1_1Party.html#afd146f6c3e270bca1992b282c0b03826">eve::rpg::Party::addMember()</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#af4233b1a21ce064ef7ba5d081d33b797">eve::spawn::SpawnWorld::Impl::batch()</a>, <a class="el" href="structeve_1_1network_1_1multiplayer_1_1PeerRoom_1_1Impl.html#a6343aff99f3bb74a9afd0d2c792b0ebb">eve::network::multiplayer::PeerRoom::Impl::broadcast()</a>, <a class="el" href="classeve_1_1ui_1_1DatabasePanel.html#ab81dd32589a949d5ef4b426aae610565">eve::ui::DatabasePanel::build()</a>, <a class="el" href="classeve_1_1ui_1_1Inspector.html#ae5b1b678d168765e97934bf4aaa827cd">eve::ui::Inspector::build()</a>, <a class="el" href="classeve_1_1building_1_1AssemblyService.html#aeac067093155dc3b5f400fb918e5c827">eve::building::AssemblyService::capture()</a>, <a class="el" href="classeve_1_1weapon_1_1WeaponPoolBindings.html#a03157169db97e8e59e3231110bc8d442">eve::weapon::WeaponPoolBindings::capture()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapSession.html#ab670881fa0655dc066939db571bddd32">eve::map_rts_spawn::RTSMapSession::capture()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnWorld.html#a6ebf4950dcc2c586e0d6812e2c7ff5b1">eve::spawn::SpawnWorld::capture()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#af94ca08155afd6a09e7ba004521d5af8">eve::rts::RTS::captureCrowd()</a>, <a class="el" href="classeve_1_1rpg_1_1Party.html#ab107c6093aa7f96d81868469360c65c5">eve::rpg::Party::checkpointJson()</a>, <a class="el" href="classeve_1_1rpg_1_1Party.html#ab00db956ddf95e64b6325562c9749c24">eve::rpg::Party::contains()</a>, <a class="el" href="namespaceeve_1_1rpg.html#a6eb18d8427f7dba8cdabf0e251e61f22">eve::rpg::createInitializedActor()</a>, <a class="el" href="classeve_1_1rpg_1_1EncounterCatalogue.html#ab2dd3e5f01463475fa6ed9a4f80e4267">eve::rpg::EncounterCatalogue::createMemberActor()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnRestoreState.html#a94b9b15b25182fe578451490b247bb5a">eve::spawn::SpawnRestoreState::decode()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a07db64c3fb3bed73ccdefa1a0c831239">eve::stylize::pixelfx::rig::decodePose()</a>, <a class="el" href="classeve_1_1map__rpg__spawn__editor_1_1RPGSpawnPreview.html#a957cea9b9a1cbdd959f7ddee4df995ec">eve::map_rpg_spawn_editor::RPGSpawnPreview::defeat()</a>, <a class="el" href="classeve_1_1roster_1_1Roster.html#a558dbe9639c34a697a64fb1b21e3c5fa">eve::roster::Roster::destroySquad()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a541578f9c45eafd7bd025e33ea93572b">eve::stylize::pixelfx::rig::encodePose()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainWaterField.html#a8fe93ada35e3ab177bf5c9d3cc116fe2">eve::procgen::TerrainWaterField::exportChannel()</a>, <a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#a5884294b6e34cec8df3c45754f69062e">eve::network::multiplayer::exposePeerRoomBindings()</a>, <a class="el" href="namespaceeve.html#aaaa08eb1bd5dc4008da2b63916481155">eve::exposeReflection()</a>, <a class="el" href="classeve_1_1rpg_1_1Party.html#a7e1eb6ebad74f13cb2e71877d9201c06">eve::rpg::Party::findMemberActor()</a>, <a class="el" href="structeve_1_1dialogue_1_1PaymentSpec.html#aca4c5e64fe36ba37c386281fa3e0b1f4">eve::dialogue::PaymentSpec::fromValue()</a>, <a class="el" href="classeve_1_1tags_1_1GameplayTagRegistry.html#aef13f209b645da1a0d8e9fcfcd4165a6">eve::tags::GameplayTagRegistry::fromValue()</a>, <a class="el" href="classeve_1_1rpg_1_1Party.html#aeb2bc1d8976e436809676ac129c1beff">eve::rpg::Party::hasStaleMembers()</a>, <a class="el" href="namespaceeve_1_1map.html#aea3fb8050e50042a835bdbb33bcfdb22">eve::map::hasSupportedVersion()</a>, <a class="el" href="namespaceeve_1_1scene.html#ae100827be2d3c853c63b0e93ef00ea29">eve::scene::hasSupportedVersion()</a>, <a class="el" href="namespaceeve_1_1building_1_1codec.html#af6b32de59ba1cba687170d0c3b8bde01">eve::building::codec::instanceValue()</a>, <a class="el" href="classeve_1_1asset__graphics_1_1EvpackVegetationSceneLoader.html#a5a501851a20a848c6450e61626921d76">eve::asset_graphics::EvpackVegetationSceneLoader::load()</a>, <a class="el" href="classeve_1_1rts_1_1RTSContentLoader.html#a01efb34b7aff089c32f1819861b97ff9">eve::rts::RTSContentLoader::load()</a>, <a class="el" href="classeve_1_1roster_1_1Roster.html#ac57ea9f6dd85b2c56d507bf48121b737">eve::roster::Roster::memberRole()</a>, <a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#ab6642186d2b006bdad0f2486728ea9f8">eve::network::multiplayer::PeerRoom::members()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a0a7544b692a7dbfac011f395668b99a8">eve::stylize::pixelfx::normalizeOptions()</a>, <a class="el" href="classeve_1_1building_1_1AssemblyService.html#aad2c1ee1f475ca22cea1a0f4444ffe0f">eve::building::AssemblyService::owner()</a>, <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnCapture.html#a8cf91a61ed60e0b03d210394d03985a9">eve::rts_spawn::RTSSpawnCapture::parse()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnCheckpoint.html#a6eb3dbe165b51d49e4457bc038666c81">eve::spawn::SpawnCheckpoint::parse()</a>, <a class="el" href="classeve_1_1rpg_1_1PreparedMemberActor.html#a3490e20bd765cc65b642c8133a55ab12">eve::rpg::PreparedMemberActor::prepare()</a>, <a class="el" href="classeve_1_1building_1_1BuildingGarrisonContainerAdapter.html#ab1a6a5c16a27cbdb922464ec5bafd456">eve::building::BuildingGarrisonContainerAdapter::prepare()</a>, <a class="el" href="classeve_1_1weapon_1_1PreparedWeaponGraphRestore.html#a075b5c0458404121ab0bd7c4982fb0a0">eve::weapon::PreparedWeaponGraphRestore::prepare()</a>, <a class="el" href="classeve_1_1rts_1_1PreparedRTSUnitAttributeRestore.html#ab124780071d892779fd94198d4128224">eve::rts::PreparedRTSUnitAttributeRestore::prepare()</a>, <a class="el" href="classeve_1_1rts_1_1PreparedRTSWeaponRestore.html#af1a359efec09ad5c02f9cc622af78ff5">eve::rts::PreparedRTSWeaponRestore::prepare()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapRestoreState.html#ac46458e8af50b895fa72f69d15a61be8">eve::map_rts_spawn::RTSMapRestoreState::prepare()</a>, <a class="el" href="classeve_1_1rpg_1_1PreparedMemberActor.html#ac5780134c1668207121c8333d5f29551">eve::rpg::PreparedMemberActor::prepareCaptured()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#aec8cb4ae4eddbd7ea13dadc73c2073be">eve::asset_import::prepareGltfImport()</a>, <a class="el" href="classeve_1_1building_1_1AssemblyService.html#a82e128a92adbaae1907eb75e2aadf406">eve::building::AssemblyService::prepareMove()</a>, <a class="el" href="classeve_1_1building_1_1AssemblyService.html#a01a77310cb67272395b610ec677a6c18">eve::building::AssemblyService::prepareRemodel()</a>, <a class="el" href="classeve_1_1building_1_1AssemblyService.html#a145ca853175ee8e77146e4f5cd7aa0db">eve::building::AssemblyService::prepareRemoval()</a>, <a class="el" href="namespaceeve_1_1rpg.html#a6850db40cab45fc619e67c45cf34003e">eve::rpg::prepareStatusState()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#ae46f06c76302928f599aeea5f7357f6a">eve::asset_import::prepareUnrealM4Import()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a24ecbea900c45af9b42cd0be4522a2c3">eve::stylize::pixelfx::rig::rasterCacheKey()</a>, <a class="el" href="classeve_1_1editor_1_1DiskAtomicDocumentStore.html#ab948fc2dacd5b782889c0a7d1e0f9c18">eve::editor::DiskAtomicDocumentStore::read()</a>, <a class="el" href="namespaceeve_1_1scene.html#a64e4858c0f55e433ff8e66b8328f91eb">eve::scene::readBounds()</a>, <a class="el" href="classeve_1_1editor_1_1AutosaveService.html#a4636134ef219a064f479cd4be36a14f1">eve::editor::AutosaveService::readDraft()</a>, <a class="el" href="namespaceeve_1_1scene.html#ab3485580bb36a69f58029d9e11a9cec4">eve::scene::readFloat()</a>, <a class="el" href="namespaceeve_1_1map.html#a7699c22c6673c1b57ef62061650660b9">eve::map::readI64()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a5fa5468395bfd3a4951140b353e0bf29">eve::stylize::pixelfx::readOption()</a>, <a class="el" href="namespaceeve_1_1map__rts__spawn.html#abcb2edcd7591ab681610da21fff574a4">eve::map_rts_spawn::rebuildRuntimeMembers()</a>, <a class="el" href="classeve_1_1property__access_1_1ReflectedPropertyModel.html#a6bbb99755949492ce465ca76d657da7b">eve::property_access::ReflectedPropertyModel::rebuildSchema()</a>, <a class="el" href="classeve_1_1network_1_1multiplayer_1_1PeerRoom.html#a1520d63dd4951da3682d223068270d4a">eve::network::multiplayer::PeerRoom::receive()</a>, <a class="el" href="classeve_1_1Runtime.html#a3e89492bc62a173daf785d1370e3895b">eve::Runtime::reflectInstance()</a>, <a class="el" href="classeve_1_1roster_1_1Roster.html#a7e805e95162989fc1afd9cb56c420808">eve::roster::Roster::releaseSubject()</a>, <a class="el" href="classeve_1_1rpg_1_1Party.html#a915a8485579ddef30c8297efae38bfd5">eve::rpg::Party::removeMember()</a>, <a class="el" href="classeve_1_1roster_1_1Roster.html#aa9ae8f525825b2a7bd22532618716a04">eve::roster::Roster::removeMember()</a>, <a class="el" href="classeve_1_1rpg_1_1EncounterCatalogue.html#aac7e44e68d71f9f2d0278db807f8ad10">eve::rpg::EncounterCatalogue::replaceFromJsonStrict()</a>, <a class="el" href="classeve_1_1rts_1_1CrowdFlowNavigation.html#a2ac0b11ec92ff7f52a15a4dd1b7f65a6">eve::rts::CrowdFlowNavigation::replaceGroups()</a>, <a class="el" href="classeve_1_1rts_1_1CrowdFlowNavigation.html#af34442cdff8e8b37ab5b3e1530e1c27f">eve::rts::CrowdFlowNavigation::requestRoute()</a>, <a class="el" href="namespaceeve_1_1asset__import_1_1gltf.html#a4abb4767dddf02f7cd7b4482795f4755">eve::asset_import::gltf::resolveBuffers()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#aecde0235c05acbaf6999aa772b619ae4">eve::rts::RTS::restoreCrowd()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ae23d144f549ae9af9fd0eca29afbb36c">eve::building::PlacementSystem::restoreEdgeCurveGroupExact()</a>, <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#af1023000662eedeefe1b0ac64ecc2943">eve::rts_spawn::RTSSpawnFactory::restoreSources()</a>, <a class="el" href="classeve_1_1graphics_1_1GraphicsArtifactProvider.html#a2a76aa309a4b229edfc511166d6b8c05">eve::graphics::GraphicsArtifactProvider::restoreState()</a>, <a class="el" href="classeve_1_1map_1_1MapArtifactProvider.html#abe2610c1b8cb1fb0fae6ccebc11aaa2b">eve::map::MapArtifactProvider::restoreState()</a>, <a class="el" href="classeve_1_1physics_1_1PhysicsArtifactProvider.html#a3f250081dec5ac78fdc755744c903b0a">eve::physics::PhysicsArtifactProvider::restoreState()</a>, <a class="el" href="classeve_1_1scene_1_1SceneArtifactProvider.html#a8f794357b44c3d9523ebd8e5e50dbec8">eve::scene::SceneArtifactProvider::restoreState()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a324f11cddecd3fe2831516d13fd41d0e">eve::rts::RTS::restoreUnitAttributes()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a133a3f2de0c49833554d60430d23e706">eve::graphics::restoreVegetationDetails()</a>, <a class="el" href="structeve_1_1network_1_1multiplayer_1_1PeerRoom_1_1Impl.html#a41c1e7bc875575092d060ef13d9d145d">eve::network::multiplayer::PeerRoom::Impl::roster()</a>, <a class="el" href="namespaceeve_1_1agent.html#a772e24736c4050212eb7c8b444b45282">eve::agent::run()</a>, <a class="el" href="namespaceeve_1_1building_1_1codec.html#ae173bc42fcd5a5421dbf56baa399db6c">eve::building::codec::runtime()</a>, <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html#ad33cd301889f5a36351f5909b9bd14cb">eve::stylize::pixelfx::rig::PoseTrack::sampleAuthored()</a>, <a class="el" href="classeve_1_1rts_1_1RTSUnitAttributeCapture.html#a83626facfe478600de78ee3b5db6848f">eve::rts::RTSUnitAttributeCapture::seal()</a>, <a class="el" href="classeve_1_1dev_1_1lsp_1_1WorkspaceIndex.html#a252f166185dc7f40bd78065e8e6b5529">eve::dev::lsp::WorkspaceIndex::semanticTokens()</a>, <a class="el" href="classeve_1_1building_1_1BuildingGarrisonContainerAdapter.html#a6d4b4904a20b8e5f2f6a6c949a88d409">eve::building::BuildingGarrisonContainerAdapter::snapshot()</a>, <a class="el" href="namespaceeve_1_1building_1_1codec.html#af60da42b02d8f7b29a7380664fb7a41c">eve::building::codec::snapshot()</a>, <a class="el" href="classeve_1_1building_1_1AssemblyService.html#a72e2bdabca7dbb912d999dcd3a1f3cf2">eve::building::AssemblyService::snapshotWorld()</a>, <a class="el" href="classeve_1_1rts_1_1SupplyConvoySystem.html#aada2b8fae70508c13f43d13f7979d95f">eve::rts::SupplyConvoySystem::step()</a>, <a class="el" href="classeve_1_1rts_1_1TacticsSystem.html#ae6242556ab8a92a90ba58217ed8e4baf">eve::rts::TacticsSystem::step()</a>, <a class="el" href="classeve_1_1ui_1_1DatabasePanel.html#ae366a8c160edd314524779470af6b8fc">eve::ui::DatabasePanel::sync()</a>, <a class="el" href="namespaceeve.html#a46310d3ab377795403d529c516595694">eve::toLegacyStateValue()</a>, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl.html#aafcbfda60fc95390d45d823eea7cef5e">eve::rts_spawn::RTSSpawnFactory::Impl::validate()</a>, <a class="el" href="namespaceeve_1_1rpg.html#a10ddf2a27421baa6f43506e90b3bcc04">eve::rpg::validateCapturedMemberDefinition()</a>, <a class="el" href="classeve_1_1building_1_1BuildingGarrisonContainerAdapter.html#ad440fda98c71a6564564ebbbdd8e4450">eve::building::BuildingGarrisonContainerAdapter::validateInsert()</a>, <a class="el" href="namespaceeve_1_1map.html#abe4b08114ae0a3cb73bcce0c075dbe13">eve::map::validateMapObjects()</a>, <a class="el" href="namespaceeve_1_1rpg.html#a8d14155cd889675f4c877abf3919004d">eve::rpg::validateMemberDefinition()</a>, <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnCapture.html#a1781676fe38594e36d3dc2dacfa186fb">eve::rts_spawn::RTSSpawnCapture::validateRelations()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aa875108d383f463fc10f3caed6363087">eve::stylize::pixelfx::writeOption()</a>.</p>
+
+</div>
+</div>
+<a id="a8f8f80d37794cde9472343e4487ba3eb" name="a8f8f80d37794cde9472343e4487ba3eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f8f80d37794cde9472343e4487ba3eb">&#9670;&#160;</a></span>name</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* name</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a19de1e46e1618ca40e464ef9c9c6ccd6" name="a19de1e46e1618ca40e464ef9c9c6ccd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19de1e46e1618ca40e464ef9c9c6ccd6">&#9670;&#160;</a></span>release</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;double&gt; release = std::nullopt</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad3aa347ea9d917720c9c166eaf866eb4" name="ad3aa347ea9d917720c9c166eaf866eb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3aa347ea9d917720c9c166eaf866eb4">&#9670;&#160;</a></span>stand</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool stand = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html#ad33cd301889f5a36351f5909b9bd14cb">eve::stylize::pixelfx::rig::PoseTrack::sampleAuthored()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a8529e6102f7ab8f61f4aebfbd6b8fba8">eve::stylize::pixelfx::rig::standPose()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

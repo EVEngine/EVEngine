@@ -1,0 +1,569 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::weapon::WeaponSystem Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1weapon.html">weapon</a></li><li class="navelem"><a class="el" href="classeve_1_1weapon_1_1WeaponSystem.html">WeaponSystem</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1weapon_1_1WeaponSystem-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::weapon::WeaponSystem Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>武器系统：逻辑注册 + 更新 + 开火 + 装填。  
+ <a href="classeve_1_1weapon_1_1WeaponSystem.html#details">More...</a></p>
+
+<p><code>#include &lt;WeaponSystem.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a58eba807f9eadf9aad10fac80a9166f6" id="r_a58eba807f9eadf9aad10fac80a9166f6"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1WeaponSystem.html#a58eba807f9eadf9aad10fac80a9166f6">registerLogic</a> (<a class="el" href="classeve_1_1weapon_1_1IWeaponLogic.html">IWeaponLogic</a> *logic)</td></tr>
+<tr class="memdesc:a58eba807f9eadf9aad10fac80a9166f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册武器逻辑实现；同名替换。  <br /></td></tr>
+<tr class="separator:a58eba807f9eadf9aad10fac80a9166f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e748ff051744e5f8880c4b052628edd" id="r_a3e748ff051744e5f8880c4b052628edd"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1weapon_1_1IWeaponLogic.html">IWeaponLogic</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1WeaponSystem.html#a3e748ff051744e5f8880c4b052628edd">findLogic</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a3e748ff051744e5f8880c4b052628edd"><td class="mdescLeft">&#160;</td><td class="mdescRight">按名字取逻辑；未注册返回 nullptr。  <br /></td></tr>
+<tr class="separator:a3e748ff051744e5f8880c4b052628edd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afe232fa71106e62dbb5e72f2803ae651" id="r_afe232fa71106e62dbb5e72f2803ae651"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1WeaponSystem.html#afe232fa71106e62dbb5e72f2803ae651">logicCount</a> ()</td></tr>
+<tr class="memdesc:afe232fa71106e62dbb5e72f2803ae651"><td class="mdescLeft">&#160;</td><td class="mdescRight">已注册逻辑数量。  <br /></td></tr>
+<tr class="separator:afe232fa71106e62dbb5e72f2803ae651"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e5c4766cc8a6718dae17757ed2dde52" id="r_a7e5c4766cc8a6718dae17757ed2dde52"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1WeaponSystem.html#a7e5c4766cc8a6718dae17757ed2dde52">setEventSink</a> (<a class="el" href="namespaceeve_1_1weapon.html#a2391a0fbc70c78dacf99d7b15f5d327f">WeaponEventSink</a> <a class="el" href="Thorns_8cpp.html#a01cc1d590ed8676ab3a5baf653402724">sink</a>)</td></tr>
+<tr class="memdesc:a7e5c4766cc8a6718dae17757ed2dde52"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册事件汇（替换旧的；传 nullptr 清空）。  <br /></td></tr>
+<tr class="separator:a7e5c4766cc8a6718dae17757ed2dde52"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adb1964e34cb5ff5ba6b00994007b54f8" id="r_adb1964e34cb5ff5ba6b00994007b54f8"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1WeaponSystem.html#adb1964e34cb5ff5ba6b00994007b54f8">emitEvent</a> (const <a class="el" href="structeve_1_1weapon_1_1WeaponEvent.html">WeaponEvent</a> &amp;<a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>)</td></tr>
+<tr class="memdesc:adb1964e34cb5ff5ba6b00994007b54f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">向事件汇推一条事件（模块/脚本便捷入口）。  <br /></td></tr>
+<tr class="separator:adb1964e34cb5ff5ba6b00994007b54f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d5f93150191c2adc76906e9b966bfea" id="r_a2d5f93150191c2adc76906e9b966bfea"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1WeaponSystem.html#a2d5f93150191c2adc76906e9b966bfea">update</a> (<a class="el" href="classeve_1_1weapon_1_1WeaponEntity.html">WeaponEntity</a> &amp;<a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, float <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>)</td></tr>
+<tr class="memdesc:a2d5f93150191c2adc76906e9b966bfea"><td class="mdescLeft">&#160;</td><td class="mdescRight">每帧推进：冷却 / 连发 / 装填 / 炮口旋转 / 逻辑自身。  <br /></td></tr>
+<tr class="separator:a2d5f93150191c2adc76906e9b966bfea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd412e8a170ba4e8b73be45b4f2acb78" id="r_abd412e8a170ba4e8b73be45b4f2acb78"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1WeaponSystem.html#abd412e8a170ba4e8b73be45b4f2acb78">tryFire</a> (<a class="el" href="classeve_1_1weapon_1_1WeaponEntity.html">WeaponEntity</a> &amp;<a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, const <a class="el" href="namespaceeve_1_1weapon.html#a72508fea6645969eb04ca9ec15aa820e">FireRequest</a> &amp;req)</td></tr>
+<tr class="memdesc:abd412e8a170ba4e8b73be45b4f2acb78"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试开火；满足条件时扣弹药、调逻辑、推事件并返回 true。  <br /></td></tr>
+<tr class="separator:abd412e8a170ba4e8b73be45b4f2acb78"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a417310b60b5c1b78a0a0782c913821a6" id="r_a417310b60b5c1b78a0a0782c913821a6"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1WeaponSystem.html#a417310b60b5c1b78a0a0782c913821a6">canFire</a> (<a class="el" href="classeve_1_1weapon_1_1WeaponEntity.html">WeaponEntity</a> &amp;<a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>)</td></tr>
+<tr class="memdesc:a417310b60b5c1b78a0a0782c913821a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否可开火（未装填/未卡壳/冷却完毕/有弹药/逻辑放行）。  <br /></td></tr>
+<tr class="separator:a417310b60b5c1b78a0a0782c913821a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe8a9a58a83131dbb7cef4a7010ff93d" id="r_abe8a9a58a83131dbb7cef4a7010ff93d"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1WeaponSystem.html#abe8a9a58a83131dbb7cef4a7010ff93d">startReload</a> (<a class="el" href="classeve_1_1weapon_1_1WeaponEntity.html">WeaponEntity</a> &amp;<a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>)</td></tr>
+<tr class="memdesc:abe8a9a58a83131dbb7cef4a7010ff93d"><td class="mdescLeft">&#160;</td><td class="mdescRight">开始装填（有备用弹药且弹匣不满时生效）。  <br /></td></tr>
+<tr class="separator:abe8a9a58a83131dbb7cef4a7010ff93d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc6397c026cdbca5093848753ad30c6d" id="r_abc6397c026cdbca5093848753ad30c6d"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1WeaponSystem.html#abc6397c026cdbca5093848753ad30c6d">cancelReload</a> (<a class="el" href="classeve_1_1weapon_1_1WeaponEntity.html">WeaponEntity</a> &amp;<a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>)</td></tr>
+<tr class="memdesc:abc6397c026cdbca5093848753ad30c6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">打断装填。  <br /></td></tr>
+<tr class="separator:abc6397c026cdbca5093848753ad30c6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af13f305df467859a5deff437be5e6dad" id="r_af13f305df467859a5deff437be5e6dad"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1weapon_1_1WeaponSystem.html#af13f305df467859a5deff437be5e6dad">updateAim</a> (<a class="el" href="classeve_1_1weapon_1_1WeaponEntity.html">WeaponEntity</a> &amp;<a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, float <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>)</td></tr>
+<tr class="memdesc:af13f305df467859a5deff437be5e6dad"><td class="mdescLeft">&#160;</td><td class="mdescRight">炮口朝目标旋转；返回本帧是否到位。  <br /></td></tr>
+<tr class="separator:af13f305df467859a5deff437be5e6dad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>武器系统：逻辑注册 + 更新 + 开火 + 装填。 </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="abc6397c026cdbca5093848753ad30c6d" name="abc6397c026cdbca5093848753ad30c6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc6397c026cdbca5093848753ad30c6d">&#9670;&#160;</a></span>cancelReload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::weapon::WeaponSystem::cancelReload </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1weapon_1_1WeaponEntity.html">WeaponEntity</a> &amp;&#160;</td>
+          <td class="paramname"><em>w</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>打断装填。 </p>
+
+<p class="reference">References <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1weapon_1_1Weapon.html#a3fb9ad4b3f6c64f3978bdcfa315bf479">eve::weapon::Weapon::cancelReload()</a>, and <a class="el" href="classeve_1_1rts_1_1SupplySystem.html#a80e7c1e6b0d6ad6022757fbc65ec15d0">eve::rts::SupplySystem::step()</a>.</p>
+
+</div>
+</div>
+<a id="a417310b60b5c1b78a0a0782c913821a6" name="a417310b60b5c1b78a0a0782c913821a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a417310b60b5c1b78a0a0782c913821a6">&#9670;&#160;</a></span>canFire()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::weapon::WeaponSystem::canFire </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1weapon_1_1WeaponEntity.html">WeaponEntity</a> &amp;&#160;</td>
+          <td class="paramname"><em>w</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否可开火（未装填/未卡壳/冷却完毕/有弹药/逻辑放行）。 </p>
+
+<p class="reference">References <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1weapon_1_1Weapon.html#a7534d93b073425de99f650e8d6e0de98">eve::weapon::Weapon::canFire()</a>.</p>
+
+</div>
+</div>
+<a id="adb1964e34cb5ff5ba6b00994007b54f8" name="adb1964e34cb5ff5ba6b00994007b54f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb1964e34cb5ff5ba6b00994007b54f8">&#9670;&#160;</a></span>emitEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::weapon::WeaponSystem::emitEvent </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1weapon_1_1WeaponEvent.html">WeaponEvent</a> &amp;&#160;</td>
+          <td class="paramname"><em>e</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>向事件汇推一条事件（模块/脚本便捷入口）。 </p>
+
+<p class="reference">References <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1weapon_1_1Weapon.html#a6689aa8c285e3fa8ce2a301e5e9d80a5">eve::weapon::Weapon::setAiming()</a>.</p>
+
+</div>
+</div>
+<a id="a3e748ff051744e5f8880c4b052628edd" name="a3e748ff051744e5f8880c4b052628edd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e748ff051744e5f8880c4b052628edd">&#9670;&#160;</a></span>findLogic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1weapon_1_1IWeaponLogic.html">IWeaponLogic</a> * eve::weapon::WeaponSystem::findLogic </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>按名字取逻辑；未注册返回 nullptr。 </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed nullable implementation owned by the registered provider. @ownership <a class="el" href="classeve_1_1weapon_1_1WeaponSystem.html" title="武器系统：逻辑注册 + 更新 + 开火 + 装填。">WeaponSystem</a> retains the registry entry but does not own the implementation. @lifetime Valid while registered and until replacement/unregister; do not retain across registry mutation. @thread Call on the weapon registry thread. @reentrancy The lookup invokes no callbacks and does not mutate the registry. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1weapon_1_1IWeaponLogic.html#a9421f11bf6d502797d96938d0c53b678">eve::weapon::IWeaponLogic::end()</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="afe232fa71106e62dbb5e72f2803ae651" name="afe232fa71106e62dbb5e72f2803ae651"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe232fa71106e62dbb5e72f2803ae651">&#9670;&#160;</a></span>logicCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::weapon::WeaponSystem::logicCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>已注册逻辑数量。 </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1weapon_1_1Weapon.html#abbab286ba4aed17bf136f5891c3e6d66">eve::weapon::Weapon::getLogicCount()</a>.</p>
+
+</div>
+</div>
+<a id="a58eba807f9eadf9aad10fac80a9166f6" name="a58eba807f9eadf9aad10fac80a9166f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58eba807f9eadf9aad10fac80a9166f6">&#9670;&#160;</a></span>registerLogic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::weapon::WeaponSystem::registerLogic </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1weapon_1_1IWeaponLogic.html">IWeaponLogic</a> *&#160;</td>
+          <td class="paramname"><em>logic</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>注册武器逻辑实现；同名替换。 </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1weapon_1_1IWeaponLogic.html#aa173d08fa46f85dc6142aefc2eb1f45c">eve::weapon::IWeaponLogic::name()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1weapon_1_1Weapon.html#aff5f199f693acf9addf3eda5f6ff13f3">eve::weapon::Weapon::registerLogic()</a>.</p>
+
+</div>
+</div>
+<a id="a7e5c4766cc8a6718dae17757ed2dde52" name="a7e5c4766cc8a6718dae17757ed2dde52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e5c4766cc8a6718dae17757ed2dde52">&#9670;&#160;</a></span>setEventSink()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::weapon::WeaponSystem::setEventSink </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1weapon.html#a2391a0fbc70c78dacf99d7b15f5d327f">WeaponEventSink</a>&#160;</td>
+          <td class="paramname"><em>sink</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>注册事件汇（替换旧的；传 nullptr 清空）。 </p>
+
+<p class="reference">References <a class="el" href="Thorns_8cpp.html#a01cc1d590ed8676ab3a5baf653402724">sink</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1weapon_1_1Weapon.html#acfa4b9fbf8c0092007e185d89cfb7c0b">eve::weapon::Weapon::Weapon()</a>, and <a class="el" href="classeve_1_1weapon_1_1Weapon.html#ab0f40d355f4be1147fd36afcd9755dd9">eve::weapon::Weapon::~Weapon()</a>.</p>
+
+</div>
+</div>
+<a id="abe8a9a58a83131dbb7cef4a7010ff93d" name="abe8a9a58a83131dbb7cef4a7010ff93d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe8a9a58a83131dbb7cef4a7010ff93d">&#9670;&#160;</a></span>startReload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::weapon::WeaponSystem::startReload </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1weapon_1_1WeaponEntity.html">WeaponEntity</a> &amp;&#160;</td>
+          <td class="paramname"><em>w</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>开始装填（有备用弹药且弹匣不满时生效）。 </p>
+
+<p class="reference">References <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="structeve_1_1weapon_1_1WeaponDefinition.html#ab32b9f78f20969d921655fd4e8dcd107">eve::weapon::WeaponDefinition::id</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="namespaceeve_1_1weapon.html#acb99d66d6b2f2767ef7387627c0871d6a90a263fa0d92f49236c58871f50a6cd1">eve::weapon::ReloadStart</a>, <a class="el" href="structeve_1_1weapon_1_1WeaponDefinition.html#a05e56ccf99256cdb8f793b0407ac6a83">eve::weapon::WeaponDefinition::reserveSize</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="structeve_1_1weapon_1_1WeaponEvent.html#a9357c1059a3e9700642a7306eaa91c4e">eve::weapon::WeaponEvent::type</a>, and <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1weapon_1_1Weapon.html#a3b263cf25190bc85dac0495afd33100b">eve::weapon::Weapon::startReload()</a>.</p>
+
+</div>
+</div>
+<a id="abd412e8a170ba4e8b73be45b4f2acb78" name="abd412e8a170ba4e8b73be45b4f2acb78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd412e8a170ba4e8b73be45b4f2acb78">&#9670;&#160;</a></span>tryFire()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::weapon::WeaponSystem::tryFire </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1weapon_1_1WeaponEntity.html">WeaponEntity</a> &amp;&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1weapon.html#a72508fea6645969eb04ca9ec15aa820e">FireRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>req</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>尝试开火；满足条件时扣弹药、调逻辑、推事件并返回 true。 </p>
+
+<p class="reference">References <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1weapon_1_1Weapon.html#a16b9c91807cab2b7225ce078fb5a1de2">eve::weapon::Weapon::attack()</a>, <a class="el" href="classeve_1_1weapon_1_1Weapon.html#a4316c152bb88cc9626ec0978dc26d0fa">eve::weapon::Weapon::fire()</a>, and <a class="el" href="classeve_1_1weapon_1_1Weapon.html#a104cbc3a4ba6cfbe2b3665091d90af50">eve::weapon::Weapon::fireAt()</a>.</p>
+
+</div>
+</div>
+<a id="a2d5f93150191c2adc76906e9b966bfea" name="a2d5f93150191c2adc76906e9b966bfea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d5f93150191c2adc76906e9b966bfea">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::weapon::WeaponSystem::update </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1weapon_1_1WeaponEntity.html">WeaponEntity</a> &amp;&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>每帧推进：冷却 / 连发 / 装填 / 炮口旋转 / 逻辑自身。 </p>
+
+<p class="reference">References <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, and <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1CombatFireSystem.html#a1ae375796f18a5343a9361aa8c055b10">eve::rts::CombatFireSystem::step()</a>, and <a class="el" href="classeve_1_1weapon_1_1Weapon.html#a2ac5d80a0cbc9ad19390235902550082">eve::weapon::Weapon::update()</a>.</p>
+
+</div>
+</div>
+<a id="af13f305df467859a5deff437be5e6dad" name="af13f305df467859a5deff437be5e6dad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af13f305df467859a5deff437be5e6dad">&#9670;&#160;</a></span>updateAim()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::weapon::WeaponSystem::updateAim </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1weapon_1_1WeaponEntity.html">WeaponEntity</a> &amp;&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>炮口朝目标旋转；返回本帧是否到位。 </p>
+
+<p class="reference">References <a class="el" href="CritHit_8cpp.html#aa6c79bd8762610b24cb136dbedd58200">aim</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>, and <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/weapon/<a class="el" href="WeaponSystem_8h.html">WeaponSystem.h</a></li>
+<li>src/modules/weapon/<a class="el" href="WeaponSystem_8cpp.html">WeaponSystem.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

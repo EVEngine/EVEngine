@@ -1,0 +1,193 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Member List</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1window.html">window</a></li><li class="navelem"><a class="el" href="classeve_1_1window_1_1Window.html">Window</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">eve::window::Window Member List</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>This is the complete list of members for <a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a>, including all inherited members.</p>
+<table class="directory">
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#ac8bce05cdc317a16a24f42690ced321f">close</a>()=0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#ab5ea157deab5af4ebee0f20865dec5d9">DPIToWindowCoords</a>(double *x, double *y) const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#ae0a3ebab6b28fc89ffc90cf06e1f2cab">fromPixels</a>(double x) const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#af4c0ab7d306c9e932b5bf1951e48b15d">fromPixelsXY</a>(double px, double py, double &amp;wx, double &amp;wy) const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a9e0b85913838d20d5cceac27514e3b82">getDesktopDimensions</a>(int display, int &amp;width, int &amp;height) const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a0e54083aa23b3100ac0f0f99e917dd32">getDisplayCount</a>() const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a518a769935235872f35d50ea225cf91e">getDisplayName</a>(int display) const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#ac2069f5e837c5cd603cfdac7e60cc5bb">getDisplayOrientation</a>(int display) const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#aa97368a8e5402a9417542100911b6800">getDPIScale</a>() const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a7af5e960255a85e324486920b2eb01b8">getFullscreenSizes</a>(int display) const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#aee2fcb703b93acb71de793ad70a51280">getHandle</a>() const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#ae9c1035279bc746a0e97820320d0fa80">getHeight</a>() const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1Module.html#ae00d561f21eef86f21d032b53ca84da0">getName</a>() const =0</td><td class="entry"><a class="el" href="classeve_1_1Module.html">eve::Module</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a2f4b1e102b6204b6fd8b7096225229a6">getNativeDPIScale</a>() const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#afbd62ff320550282d56c9afdc72a719c">getPixelHeight</a>() const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#aeb0be647ed6de6d5c8967eeae96b9358">getPixelWidth</a>() const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#ae3a91f70345b4c00d0bbf7b0811cc6ee">getPosition</a>(int &amp;x, int &amp;y, int &amp;display)=0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#afa3622701ae426f3e4f6becd8882a862">getVSync</a>() const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#aa2dc82329dfeb26602c472e2d0c78574">getWidth</a>() const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#ae710cf78a331f6fb0abfc4f852b6dab7">getWindowSettings</a>()=0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a889033315a12b2174bcf07d970681f25">getWindowTitle</a>() const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a31367d5006048d5017fbd87bee936998">hasFocus</a>() const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a98d75ddbf2155a0ec1ef8672ccea9851">hasMouseFocus</a>() const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#ac225c18559f693eeed62b8a3fe39d114">isMaximized</a>() const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a4437ca04a353da4f28c81c1267f7a02d">isMinimized</a>() const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a94bb3c9427d43895a50574d175c70dc6">isOpen</a>() const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a67b3d326825a0c5566f41d72f4b0fafa">isVisible</a>() const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a22f20a45ba38ff4ddd8570d4d80789be">maximize</a>()=0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#aa675184700cbf7ac0378d5f45e35ef31">minimize</a>()=0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#aadefa9b3bb4766e78b05c7ca9e7180ff">Module_REG</a>(Window)</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#ad08b6c33417155c6d3fbaa8c32ae6661">pixelToWindowCoords</a>(double *x, double *y) const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#ab213cdadf775d5e379969fae7919194b">requestAttention</a>(bool continuous)=0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a4e4576e4a55a3ba36a5533efaf84ea7b">restore</a>()=0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a1f69e102f44e4deef67320ed5a1effbc">setFullscreenDesktop</a>(bool fullscreen)=0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a7ec57f58ca7c800920a62dbe0293e7b5">setFullscreenExclusive</a>(bool fullscreen)=0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a899bc3bbeec4b035c9586d41045291ff">setIconRGBA</a>(const uint8_t *rgba, int width, int height)=0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#ae73f6b5f787a82bf6b28a15e60ea83c4">setPosition</a>(int x, int y, int display)=0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#af13db08906c3d90f2ab2f21196095136">setSize</a>(int width, int height)=0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a0cd19d3d87a665399be82c99b44cba49">setVSync</a>(int vsync)=0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#aad33fa5bc7c45e09bf31245386823d2c">setWindowSettings</a>(WindowSettings settings)=0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a8217d33317238df12ea8ff880804499b">setWindowTitle</a>(const std::string &amp;title)=0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a61f0a4b0800de8a92ebebea3d7c223ba">showMessageBox</a>(const std::string &amp;title, const std::string &amp;message, const std::string &amp;type, bool attachToWindow)=0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a17132e70ada992567ecf7ddb39438d3a">showMessageBoxData</a>(const MessageBoxData &amp;data)=0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#ab5a7f454eaa55654a24d9f66caafb8a1">toPixels</a>(double x) const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a4fd9ad4d6aa381b23bc6d428787626e2">toPixelsXY</a>(double wx, double wy, double &amp;px, double &amp;py) const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a84c39371ae8fc22cc4e32c2d6b26d57f">windowToDPICoords</a>(double *x, double *y) const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#aaadc6beb65d17e4bd5c29aae58c1e7c7">windowToPixelCoords</a>(double *x, double *y) const =0</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">pure virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1Module.html#ab848c8cbc6dab360eb5d37945c8b0111">~Module</a>()</td><td class="entry"><a class="el" href="classeve_1_1Module.html">eve::Module</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html#a4bc2070e1ce229a3885cf8f573f135e2">~Window</a>()</td><td class="entry"><a class="el" href="classeve_1_1window_1_1Window.html">eve::window::Window</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
+</table></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

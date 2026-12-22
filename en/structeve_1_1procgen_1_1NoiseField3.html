@@ -1,0 +1,895 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::NoiseField3 Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html">NoiseField3</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1procgen_1_1NoiseField3-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::NoiseField3 Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Deterministic 3D noise helpers for volumes / density fields. When period* &gt; 0, lattice indices wrap for seamless tiling.  
+ <a href="structeve_1_1procgen_1_1NoiseField3.html#details">More...</a></p>
+
+<p><code>#include &lt;NoiseField.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab74492fcb6119c828f10879a3758bc2e" id="r_ab74492fcb6119c828f10879a3758bc2e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#ab74492fcb6119c828f10879a3758bc2e">hash01</a> (int <a class="el" href="TimeStop_8cpp.html#a6250b9ea65a63012cee77e4eb1fdb55b">ix</a>, int <a class="el" href="TimeStop_8cpp.html#aa3cea7280273797a5beea37a800fbf6a">iy</a>, int iz) const</td></tr>
+<tr class="separator:ab74492fcb6119c828f10879a3758bc2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1115e97329026ca3c135014abe17e6e5" id="r_a1115e97329026ca3c135014abe17e6e5"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a1115e97329026ca3c135014abe17e6e5">whiteNoise</a> (int <a class="el" href="TimeStop_8cpp.html#a6250b9ea65a63012cee77e4eb1fdb55b">ix</a>, int <a class="el" href="TimeStop_8cpp.html#aa3cea7280273797a5beea37a800fbf6a">iy</a>, int iz) const</td></tr>
+<tr class="separator:a1115e97329026ca3c135014abe17e6e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1eadd1401319e21c6536884987f0e513" id="r_a1eadd1401319e21c6536884987f0e513"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a1eadd1401319e21c6536884987f0e513">valueNoise</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>) const</td></tr>
+<tr class="separator:a1eadd1401319e21c6536884987f0e513"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af9dc0b55f4498e275e74afbd1546bdca" id="r_af9dc0b55f4498e275e74afbd1546bdca"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#af9dc0b55f4498e275e74afbd1546bdca">perlinNoise</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>) const</td></tr>
+<tr class="separator:af9dc0b55f4498e275e74afbd1546bdca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c8814214932fde375e299e1ce6de9e4" id="r_a8c8814214932fde375e299e1ce6de9e4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a8c8814214932fde375e299e1ce6de9e4">simplexNoise</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>) const</td></tr>
+<tr class="separator:a8c8814214932fde375e299e1ce6de9e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4278d0c30312006e924fb28c465629e6" id="r_a4278d0c30312006e924fb28c465629e6"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a4278d0c30312006e924fb28c465629e6">worleyF1</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, float <a class="el" href="Cannonball_8cpp.html#ad2c82c8f2de838237db41248271d40b8">jitter</a>=1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3e054ee2f4a2b15dc33cefb45cada4b8">WorleyMetric</a> metric=<a class="el" href="namespaceeve_1_1procgen.html#a3e054ee2f4a2b15dc33cefb45cada4b8a3e43207685247008d9e1ae53ecf8cab3">WorleyMetric::Euclidean</a>) const</td></tr>
+<tr class="separator:a4278d0c30312006e924fb28c465629e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae4af3f18239aba634382f50fe8b8045f" id="r_ae4af3f18239aba634382f50fe8b8045f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#ae4af3f18239aba634382f50fe8b8045f">worleyNoise</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, float <a class="el" href="Cannonball_8cpp.html#ad2c82c8f2de838237db41248271d40b8">jitter</a>=1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3e054ee2f4a2b15dc33cefb45cada4b8">WorleyMetric</a> metric=<a class="el" href="namespaceeve_1_1procgen.html#a3e054ee2f4a2b15dc33cefb45cada4b8a3e43207685247008d9e1ae53ecf8cab3">WorleyMetric::Euclidean</a>) const</td></tr>
+<tr class="separator:ae4af3f18239aba634382f50fe8b8045f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91505c9cc2c56a565b6047279561e0cf" id="r_a91505c9cc2c56a565b6047279561e0cf"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a91505c9cc2c56a565b6047279561e0cf">fbm</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, int octaves=4, float lacunarity=2.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, float <a class="el" href="VehicleTires3D_8cpp.html#ac7b389a0254ed87600f959a5f6d58ab0">gain</a>=0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>) const</td></tr>
+<tr class="separator:a91505c9cc2c56a565b6047279561e0cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a357bd9f874a8e67fa85b4b2761cac254" id="r_a357bd9f874a8e67fa85b4b2761cac254"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a357bd9f874a8e67fa85b4b2761cac254">fbmPerlin</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, int octaves=4, float lacunarity=2.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, float <a class="el" href="VehicleTires3D_8cpp.html#ac7b389a0254ed87600f959a5f6d58ab0">gain</a>=0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>) const</td></tr>
+<tr class="separator:a357bd9f874a8e67fa85b4b2761cac254"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a562b86217cf6a0ca9d1e88de140a7e0d" id="r_a562b86217cf6a0ca9d1e88de140a7e0d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a562b86217cf6a0ca9d1e88de140a7e0d">ridged</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, int octaves=4, float lacunarity=2.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, float <a class="el" href="VehicleTires3D_8cpp.html#ac7b389a0254ed87600f959a5f6d58ab0">gain</a>=0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>) const</td></tr>
+<tr class="separator:a562b86217cf6a0ca9d1e88de140a7e0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a44cb02d383de57fa6c4b4a342835fcf0" id="r_a44cb02d383de57fa6c4b4a342835fcf0"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a44cb02d383de57fa6c4b4a342835fcf0">billow</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, int octaves=4, float lacunarity=2.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, float <a class="el" href="VehicleTires3D_8cpp.html#ac7b389a0254ed87600f959a5f6d58ab0">gain</a>=0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>) const</td></tr>
+<tr class="separator:a44cb02d383de57fa6c4b4a342835fcf0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95b9ba0b272a001ec1daa06f307d723f" id="r_a95b9ba0b272a001ec1daa06f307d723f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a95b9ba0b272a001ec1daa06f307d723f">gyroid</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>) const</td></tr>
+<tr class="separator:a95b9ba0b272a001ec1daa06f307d723f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe86694963431e490ed9e93a5be77adb" id="r_abe86694963431e490ed9e93a5be77adb"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#abe86694963431e490ed9e93a5be77adb">gyroidFbm</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, int octaves=4) const</td></tr>
+<tr class="separator:abe86694963431e490ed9e93a5be77adb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad58bf0fa755d1fae7f28a92d02c5800f" id="r_ad58bf0fa755d1fae7f28a92d02c5800f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#ad58bf0fa755d1fae7f28a92d02c5800f">perlinWorley</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, int octaves=3, float <a class="el" href="Cannonball_8cpp.html#ad2c82c8f2de838237db41248271d40b8">jitter</a>=1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>) const</td></tr>
+<tr class="separator:ad58bf0fa755d1fae7f28a92d02c5800f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a3be550a1be5a599fdccf8327a98a6e60" id="r_a3be550a1be5a599fdccf8327a98a6e60"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a3be550a1be5a599fdccf8327a98a6e60">seed</a> = 1</td></tr>
+<tr class="separator:a3be550a1be5a599fdccf8327a98a6e60"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a80d19e8605db9fcc694524929d238c79" id="r_a80d19e8605db9fcc694524929d238c79"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a80d19e8605db9fcc694524929d238c79">periodX</a> = 0</td></tr>
+<tr class="separator:a80d19e8605db9fcc694524929d238c79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d3b6f88d108b339a2f4daba55ee3e9f" id="r_a2d3b6f88d108b339a2f4daba55ee3e9f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a2d3b6f88d108b339a2f4daba55ee3e9f">periodY</a> = 0</td></tr>
+<tr class="separator:a2d3b6f88d108b339a2f4daba55ee3e9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64fcfdb300a067e72b358f48247270c5" id="r_a64fcfdb300a067e72b358f48247270c5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a64fcfdb300a067e72b358f48247270c5">periodZ</a> = 0</td></tr>
+<tr class="separator:a64fcfdb300a067e72b358f48247270c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Deterministic 3D noise helpers for volumes / density fields. When period* &gt; 0, lattice indices wrap for seamless tiling. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a44cb02d383de57fa6c4b4a342835fcf0" name="a44cb02d383de57fa6c4b4a342835fcf0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44cb02d383de57fa6c4b4a342835fcf0">&#9670;&#160;</a></span>billow()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::NoiseField3::billow </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>octaves</em> = <code>4</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>lacunarity</em> = <code>2.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>gain</em> = <code>0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="AcidSplash_8cpp.html#a18169e9f248b43386608618d6076ae24">amp</a>, <a class="el" href="VehicleTires3D_8cpp.html#ac7b389a0254ed87600f959a5f6d58ab0">gain</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a1eadd1401319e21c6536884987f0e513">valueNoise()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a91505c9cc2c56a565b6047279561e0cf" name="a91505c9cc2c56a565b6047279561e0cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91505c9cc2c56a565b6047279561e0cf">&#9670;&#160;</a></span>fbm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::NoiseField3::fbm </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>octaves</em> = <code>4</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>lacunarity</em> = <code>2.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>gain</em> = <code>0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="AcidSplash_8cpp.html#a18169e9f248b43386608618d6076ae24">amp</a>, <a class="el" href="VehicleTires3D_8cpp.html#ac7b389a0254ed87600f959a5f6d58ab0">gain</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a1eadd1401319e21c6536884987f0e513">valueNoise()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a357bd9f874a8e67fa85b4b2761cac254" name="a357bd9f874a8e67fa85b4b2761cac254"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a357bd9f874a8e67fa85b4b2761cac254">&#9670;&#160;</a></span>fbmPerlin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::NoiseField3::fbmPerlin </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>octaves</em> = <code>4</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>lacunarity</em> = <code>2.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>gain</em> = <code>0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="AcidSplash_8cpp.html#a18169e9f248b43386608618d6076ae24">amp</a>, <a class="el" href="VehicleTires3D_8cpp.html#ac7b389a0254ed87600f959a5f6d58ab0">gain</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#af9dc0b55f4498e275e74afbd1546bdca">perlinNoise()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#ad58bf0fa755d1fae7f28a92d02c5800f">perlinWorley()</a>.</p>
+
+</div>
+</div>
+<a id="a95b9ba0b272a001ec1daa06f307d723f" name="a95b9ba0b272a001ec1daa06f307d723f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95b9ba0b272a001ec1daa06f307d723f">&#9670;&#160;</a></span>gyroid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::NoiseField3::gyroid </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a3be550a1be5a599fdccf8327a98a6e60">seed</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="abe86694963431e490ed9e93a5be77adb" name="abe86694963431e490ed9e93a5be77adb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe86694963431e490ed9e93a5be77adb">&#9670;&#160;</a></span>gyroidFbm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::NoiseField3::gyroidFbm </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>octaves</em> = <code>4</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="BurnAway_8cpp.html#aadf58fc454d379b6927b98fc181099e6">ph</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a3be550a1be5a599fdccf8327a98a6e60">seed</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="ab74492fcb6119c828f10879a3758bc2e" name="ab74492fcb6119c828f10879a3758bc2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab74492fcb6119c828f10879a3758bc2e">&#9670;&#160;</a></span>hash01()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::NoiseField3::hash01 </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ix</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>iy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>iz</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="TimeStop_8cpp.html#a6250b9ea65a63012cee77e4eb1fdb55b">ix</a>, <a class="el" href="TimeStop_8cpp.html#aa3cea7280273797a5beea37a800fbf6a">iy</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a80d19e8605db9fcc694524929d238c79">periodX</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a2d3b6f88d108b339a2f4daba55ee3e9f">periodY</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a64fcfdb300a067e72b358f48247270c5">periodZ</a>, and <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a3be550a1be5a599fdccf8327a98a6e60">seed</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#af9dc0b55f4498e275e74afbd1546bdca">perlinNoise()</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a8c8814214932fde375e299e1ce6de9e4">simplexNoise()</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a1eadd1401319e21c6536884987f0e513">valueNoise()</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a1115e97329026ca3c135014abe17e6e5">whiteNoise()</a>, and <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a4278d0c30312006e924fb28c465629e6">worleyF1()</a>.</p>
+
+</div>
+</div>
+<a id="af9dc0b55f4498e275e74afbd1546bdca" name="af9dc0b55f4498e275e74afbd1546bdca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9dc0b55f4498e275e74afbd1546bdca">&#9670;&#160;</a></span>perlinNoise()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::NoiseField3::perlinNoise </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="CoinCollect_8cpp.html#aa7e88347476ef454086e7c3cd9865460">fx</a>, <a class="el" href="CoinCollect_8cpp.html#a03c4ce20c7e4b8c6d60a20b833be69fe">fy</a>, <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#ab74492fcb6119c828f10879a3758bc2e">hash01()</a>, <a class="el" href="TimeStop_8cpp.html#a6250b9ea65a63012cee77e4eb1fdb55b">ix</a>, <a class="el" href="TimeStop_8cpp.html#aa3cea7280273797a5beea37a800fbf6a">iy</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="ImageData_8cpp.html#aecb57814a4eed9c5ec6047d3af2a9488">px</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a709aad4619f93afb87fab238013812b2">py</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#ad14cf8d20cbd0a50cdc6cd204096aa46">pz</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="el" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a357bd9f874a8e67fa85b4b2761cac254">fbmPerlin()</a>.</p>
+
+</div>
+</div>
+<a id="ad58bf0fa755d1fae7f28a92d02c5800f" name="ad58bf0fa755d1fae7f28a92d02c5800f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad58bf0fa755d1fae7f28a92d02c5800f">&#9670;&#160;</a></span>perlinWorley()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::NoiseField3::perlinWorley </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>octaves</em> = <code>3</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>jitter</em> = <code>1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a357bd9f874a8e67fa85b4b2761cac254">fbmPerlin()</a>, <a class="el" href="Cannonball_8cpp.html#ad2c82c8f2de838237db41248271d40b8">jitter</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#ae4af3f18239aba634382f50fe8b8045f">worleyNoise()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a562b86217cf6a0ca9d1e88de140a7e0d" name="a562b86217cf6a0ca9d1e88de140a7e0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a562b86217cf6a0ca9d1e88de140a7e0d">&#9670;&#160;</a></span>ridged()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::NoiseField3::ridged </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>octaves</em> = <code>4</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>lacunarity</em> = <code>2.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>gain</em> = <code>0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="AcidSplash_8cpp.html#a18169e9f248b43386608618d6076ae24">amp</a>, <a class="el" href="VehicleTires3D_8cpp.html#ac7b389a0254ed87600f959a5f6d58ab0">gain</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a1eadd1401319e21c6536884987f0e513">valueNoise()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a8c8814214932fde375e299e1ce6de9e4" name="a8c8814214932fde375e299e1ce6de9e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c8814214932fde375e299e1ce6de9e4">&#9670;&#160;</a></span>simplexNoise()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::NoiseField3::simplexNoise </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#ab74492fcb6119c828f10879a3758bc2e">hash01()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Grass_8cpp.html#a3e5dec064fb5b002d1279f3a82ce8646">i1</a>, <a class="el" href="Grass_8cpp.html#a46199b2ccc22981c9582e98fcb9ec416">i2</a>, <a class="el" href="TimeStop_8cpp.html#a6250b9ea65a63012cee77e4eb1fdb55b">ix</a>, <a class="el" href="TimeStop_8cpp.html#aa3cea7280273797a5beea37a800fbf6a">iy</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="ImageData_8cpp.html#aecb57814a4eed9c5ec6047d3af2a9488">px</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a709aad4619f93afb87fab238013812b2">py</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#ad14cf8d20cbd0a50cdc6cd204096aa46">pz</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, <a class="el" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="el" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a>, <a class="el" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a1eadd1401319e21c6536884987f0e513" name="a1eadd1401319e21c6536884987f0e513"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1eadd1401319e21c6536884987f0e513">&#9670;&#160;</a></span>valueNoise()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::NoiseField3::valueNoise </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="CoinCollect_8cpp.html#aa7e88347476ef454086e7c3cd9865460">fx</a>, <a class="el" href="CoinCollect_8cpp.html#a03c4ce20c7e4b8c6d60a20b833be69fe">fy</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#ab74492fcb6119c828f10879a3758bc2e">hash01()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="el" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a44cb02d383de57fa6c4b4a342835fcf0">billow()</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a91505c9cc2c56a565b6047279561e0cf">fbm()</a>, and <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a562b86217cf6a0ca9d1e88de140a7e0d">ridged()</a>.</p>
+
+</div>
+</div>
+<a id="a1115e97329026ca3c135014abe17e6e5" name="a1115e97329026ca3c135014abe17e6e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1115e97329026ca3c135014abe17e6e5">&#9670;&#160;</a></span>whiteNoise()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::NoiseField3::whiteNoise </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ix</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>iy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>iz</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#ab74492fcb6119c828f10879a3758bc2e">hash01()</a>, <a class="el" href="TimeStop_8cpp.html#a6250b9ea65a63012cee77e4eb1fdb55b">ix</a>, and <a class="el" href="TimeStop_8cpp.html#aa3cea7280273797a5beea37a800fbf6a">iy</a>.</p>
+
+</div>
+</div>
+<a id="a4278d0c30312006e924fb28c465629e6" name="a4278d0c30312006e924fb28c465629e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4278d0c30312006e924fb28c465629e6">&#9670;&#160;</a></span>worleyF1()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::NoiseField3::worleyF1 </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>jitter</em> = <code>1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1procgen.html#a3e054ee2f4a2b15dc33cefb45cada4b8">WorleyMetric</a>&#160;</td>
+          <td class="paramname"><em>metric</em> = <code><a class="el" href="namespaceeve_1_1procgen.html#a3e054ee2f4a2b15dc33cefb45cada4b8a3e43207685247008d9e1ae53ecf8cab3">WorleyMetric::Euclidean</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#ab74492fcb6119c828f10879a3758bc2e">hash01()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="TimeStop_8cpp.html#a6250b9ea65a63012cee77e4eb1fdb55b">ix</a>, <a class="el" href="TimeStop_8cpp.html#aa3cea7280273797a5beea37a800fbf6a">iy</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="Cannonball_8cpp.html#ad2c82c8f2de838237db41248271d40b8">jitter</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="ImageData_8cpp.html#aecb57814a4eed9c5ec6047d3af2a9488">px</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a709aad4619f93afb87fab238013812b2">py</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#ad14cf8d20cbd0a50cdc6cd204096aa46">pz</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#ae4af3f18239aba634382f50fe8b8045f">worleyNoise()</a>.</p>
+
+</div>
+</div>
+<a id="ae4af3f18239aba634382f50fe8b8045f" name="ae4af3f18239aba634382f50fe8b8045f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4af3f18239aba634382f50fe8b8045f">&#9670;&#160;</a></span>worleyNoise()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::NoiseField3::worleyNoise </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>jitter</em> = <code>1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1procgen.html#a3e054ee2f4a2b15dc33cefb45cada4b8">WorleyMetric</a>&#160;</td>
+          <td class="paramname"><em>metric</em> = <code><a class="el" href="namespaceeve_1_1procgen.html#a3e054ee2f4a2b15dc33cefb45cada4b8a3e43207685247008d9e1ae53ecf8cab3">WorleyMetric::Euclidean</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="Cannonball_8cpp.html#ad2c82c8f2de838237db41248271d40b8">jitter</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a4278d0c30312006e924fb28c465629e6">worleyF1()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#ad58bf0fa755d1fae7f28a92d02c5800f">perlinWorley()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a80d19e8605db9fcc694524929d238c79" name="a80d19e8605db9fcc694524929d238c79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80d19e8605db9fcc694524929d238c79">&#9670;&#160;</a></span>periodX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::NoiseField3::periodX = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#ab74492fcb6119c828f10879a3758bc2e">hash01()</a>.</p>
+
+</div>
+</div>
+<a id="a2d3b6f88d108b339a2f4daba55ee3e9f" name="a2d3b6f88d108b339a2f4daba55ee3e9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d3b6f88d108b339a2f4daba55ee3e9f">&#9670;&#160;</a></span>periodY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::NoiseField3::periodY = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#ab74492fcb6119c828f10879a3758bc2e">hash01()</a>.</p>
+
+</div>
+</div>
+<a id="a64fcfdb300a067e72b358f48247270c5" name="a64fcfdb300a067e72b358f48247270c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64fcfdb300a067e72b358f48247270c5">&#9670;&#160;</a></span>periodZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::NoiseField3::periodZ = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#ab74492fcb6119c828f10879a3758bc2e">hash01()</a>.</p>
+
+</div>
+</div>
+<a id="a3be550a1be5a599fdccf8327a98a6e60" name="a3be550a1be5a599fdccf8327a98a6e60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3be550a1be5a599fdccf8327a98a6e60">&#9670;&#160;</a></span>seed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::procgen::NoiseField3::seed = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#a95b9ba0b272a001ec1daa06f307d723f">gyroid()</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#abe86694963431e490ed9e93a5be77adb">gyroidFbm()</a>, and <a class="el" href="structeve_1_1procgen_1_1NoiseField3.html#ab74492fcb6119c828f10879a3758bc2e">hash01()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/procgen/texture/<a class="el" href="NoiseField_8h.html">NoiseField.h</a></li>
+<li>src/modules/procgen/texture/<a class="el" href="NoiseField_8cpp.html">NoiseField.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

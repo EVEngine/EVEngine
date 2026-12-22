@@ -1,0 +1,267 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editing::PropertySchema Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editing.html">editing</a></li><li class="navelem"><a class="el" href="structeve_1_1editing_1_1PropertySchema.html">PropertySchema</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1editing_1_1PropertySchema-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editing::PropertySchema Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>EVENGINE_API_PLATFORM public API.  
+ <a href="structeve_1_1editing_1_1PropertySchema.html#details">More...</a></p>
+
+<p><code>#include &lt;EditingProperty.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:adb1650e8152384b2ff5123013b25ccce" id="r_adb1650e8152384b2ff5123013b25ccce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1editing_1_1PropertyDescriptorLookup.html">PropertyDescriptorLookup</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1PropertySchema.html#adb1650e8152384b2ff5123013b25ccce">find</a> (const <a class="el" href="classeve_1_1editing_1_1PropertyPath.html">PropertyPath</a> &amp;<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>) const</td></tr>
+<tr class="memdesc:adb1650e8152384b2ff5123013b25ccce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds find.  <br /></td></tr>
+<tr class="separator:adb1650e8152384b2ff5123013b25ccce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a90f289676e4f9869039bc1f0c2126457" id="r_a90f289676e4f9869039bc1f0c2126457"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1PropertySchema.html#a90f289676e4f9869039bc1f0c2126457">typeId</a></td></tr>
+<tr class="separator:a90f289676e4f9869039bc1f0c2126457"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9e2c892bbdbb65f4d58936214970866d" id="r_a9e2c892bbdbb65f4d58936214970866d"><td class="memItemLeft" align="right" valign="top">std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1PropertySchema.html#a9e2c892bbdbb65f4d58936214970866d">version</a> = 1</td></tr>
+<tr class="separator:a9e2c892bbdbb65f4d58936214970866d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4020b14546fac590b874f3decc6a1e3b" id="r_a4020b14546fac590b874f3decc6a1e3b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1editing_1_1PropertyDescriptor.html">PropertyDescriptor</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1PropertySchema.html#a4020b14546fac590b874f3decc6a1e3b">properties</a></td></tr>
+<tr class="separator:a4020b14546fac590b874f3decc6a1e3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab25dd926954fa49ee8481133e30bfa30" id="r_ab25dd926954fa49ee8481133e30bfa30"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1editing_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1PropertySchema.html#ab25dd926954fa49ee8481133e30bfa30">documentSchema</a></td></tr>
+<tr class="memdesc:ab25dd926954fa49ee8481133e30bfa30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owned complete JSON Schema for nested documents; mutually exclusive with properties.  <br /></td></tr>
+<tr class="separator:ab25dd926954fa49ee8481133e30bfa30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>EVENGINE_API_PLATFORM public API. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="adb1650e8152384b2ff5123013b25ccce" name="adb1650e8152384b2ff5123013b25ccce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb1650e8152384b2ff5123013b25ccce">&#9670;&#160;</a></span>find()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1editing_1_1PropertyDescriptorLookup.html">PropertyDescriptorLookup</a> eve::editing::PropertySchema::find </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1editing_1_1PropertyPath.html">PropertyPath</a> &amp;&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds find. </p>
+
+<p class="reference">References <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, and <a class="el" href="structeve_1_1editing_1_1PropertySchema.html#a4020b14546fac590b874f3decc6a1e3b">properties</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html#af5e1ce9f74ddb2b51b5f546ddb8a7824">eve::audio_editing::AudioSourceTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1decal__editing_1_1DecalDocumentTarget.html#a2638368352c63eb037f3e007b40e9e93">eve::decal_editing::DecalDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1lighting__editing_1_1LightingPropertyTargetBase.html#a42e39fe8bfbf7b193c3d2cbb9da5ecec">eve::lighting_editing::LightingPropertyTargetBase::applyDomainOperation()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialDocumentTarget.html#ab450a8a2fe3595e0a8185bd75e433f36">eve::material_editing::MaterialDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsColliderTarget.html#ae25c6fad33ba3c9f85acf1344bcf2fb8">eve::physics_editing::PhysicsColliderTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsJointTarget.html#aa12b89173ab7990f9d41265250db569e">eve::physics_editing::PhysicsJointTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1editor_1_1MaterialStudioController.html#a0491a56236caff0b9b06758f5e6736c9">eve::editor::MaterialStudioController::beginInteraction()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html#a0408945b1ae91a49f51cebcd6140aee5">eve::audio_editing::AudioSourceTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1lighting__editing_1_1LightingPropertyTargetBase.html#acf44a83db28722dddd143f63a4bd1366">eve::lighting_editing::LightingPropertyTargetBase::loadSnapshot()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialDocumentTarget.html#af62d116e2045260b2dd6a1275a60d7ee">eve::material_editing::MaterialDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsColliderTarget.html#a757b98a9f50fd9ee9498d14cbe44233d">eve::physics_editing::PhysicsColliderTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#ae1a43ba1d65c8a32f8e3524389adab53">eve::procgen_editing::ProcgenScriptDocumentTarget::makeReset()</a>, <a class="el" href="classeve_1_1scene__editor_1_1ScriptComponentPayloadProvider.html#a6a76ffe6b493dfda8aec95ec6e6d608b">eve::scene_editor::ScriptComponentPayloadProvider::makeReset()</a>, <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#a4535d6ba587b2179b237e5e04c056d9d">eve::avatar_editing::AvatarDocumentTarget::makeReset()</a>, <a class="el" href="classeve_1_1hd2d__editing_1_1Hd2dDocumentTarget.html#ae17dc71dafafd51c43e0ebef923754cc">eve::hd2d_editing::Hd2dDocumentTarget::makeReset()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#a8c9022463d1dfc5147cad2a03596e6e1">eve::biome_editing::BiomeDocumentTarget::makeReset()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1TextureRecipeTarget.html#a0268a58fccb0774de137a0fbef954fa2">eve::procgen_editing::TextureRecipeTarget::makeReset()</a>, <a class="el" href="classeve_1_1sceneloader__editing_1_1SceneImportTarget.html#a210aec718b294fc8ed3ebbe01027bc02">eve::sceneloader_editing::SceneImportTarget::makeReset()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html#a64b8efacfac1d8a18b9a8eb06803c279">eve::voxel_editing::VoxelCatalogTarget::makeReset()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelPaletteTarget.html#a507bcae6d5a54017d13d5a1c0b3f641d">eve::voxel_editing::VoxelPaletteTarget::makeReset()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#a9405347ab5251c231e5510e317b84b56">eve::editor::ActionTimelineTarget::makeReset()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#ace280e0c07860fa6c4abdf1e2b287f7a">eve::archspace_editing::ArchSpaceDocumentTarget::makeReset()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html#a4e8675d6a937869baee97a1ee13cd955">eve::audio_editing::AudioSourceTarget::makeReset()</a>, <a class="el" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#ac086ee43879dd288bfa1088db05cb7d6">eve::camera_editing::CameraDocumentTarget::makeReset()</a>, <a class="el" href="classeve_1_1decal__editing_1_1DecalDocumentTarget.html#aee94d03c074fb79e29d1b8b7e25bbda4">eve::decal_editing::DecalDocumentTarget::makeReset()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionSchemaFormTarget.html#a536eb42dc81e4ae21d52fc2ccecce3ee">eve::definitions_editing::DefinitionSchemaFormTarget::makeReset()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1FluidSimulationTarget.html#a45a53f483cc44719028e65e9c63ba4cb">eve::fluids_editing::FluidSimulationTarget::makeReset()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1SurfaceFluidTarget.html#ad112d0ffdb863a045ba244bc0baa71c0">eve::fluids_editing::SurfaceFluidTarget::makeReset()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1VolumeFluidTarget.html#ab78484cc0f09379b614ad895b1e6ff8d">eve::fluids_editing::VolumeFluidTarget::makeReset()</a>, <a class="el" href="classeve_1_1gpuagents__editing_1_1GpuAgentsDocumentTarget.html#a1123549dbd8bb1b782d88177687186c1">eve::gpuagents_editing::GpuAgentsDocumentTarget::makeReset()</a>, <a class="el" href="classeve_1_1lighting__editing_1_1LightingPropertyTargetBase.html#adf69486b31678569ca889484bd26d81b">eve::lighting_editing::LightingPropertyTargetBase::makeReset()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialBatchTarget.html#ab214f4172b4f9a83da736ccd6b95293e">eve::material_editing::MaterialBatchTarget::makeReset()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialDocumentTarget.html#ae44d57e924c447a1120f103d988758c5">eve::material_editing::MaterialDocumentTarget::makeReset()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsColliderTarget.html#a3cdf83f9e609e67e797f415d890938ba">eve::physics_editing::PhysicsColliderTarget::makeReset()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsJointTarget.html#af1439f774cc51e0f66144df56765cd67">eve::physics_editing::PhysicsJointTarget::makeReset()</a>, <a class="el" href="classeve_1_1housegen__editing_1_1HouseGenDocumentTarget.html#aa2d3b941090e563a47d7c6e641d72bec">eve::housegen_editing::HouseGenDocumentTarget::makeReset()</a>, <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#ac93c1a5658e2f433cb199a9691af4b27">eve::spritestack_editing::SpriteStackDocumentTarget::makeReset()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1StylizeRecipeTarget.html#aae76b95b14c13175682e073b9eb8720e">eve::stylize_editing::StylizeRecipeTarget::makeReset()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#a34aa330cce293c99e11796d36cb4d353">eve::ui_editing::UiDocumentTarget::makeReset()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#ac9cf82e37f695a012598b45a43ec6936">eve::ui_editing::UiThemeCatalogTarget::makeReset()</a>, <a class="el" href="classeve_1_1virtualgeometry__editing_1_1VirtualGeometryDocumentTarget.html#aeb7351d8d9434b59a7225d13637aebd6">eve::virtualgeometry_editing::VirtualGeometryDocumentTarget::makeReset()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a3b3228f52734b02d0bd9ed9bf98d22ec">eve::procgen_editing::ProcgenScriptDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1scene__editor_1_1ScriptComponentPayloadProvider.html#a44bc3f404a2467d8f6a0fb14053d1f37">eve::scene_editor::ScriptComponentPayloadProvider::makeSet()</a>, <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#a03ed78deede9695947305e6d5026b4fe">eve::avatar_editing::AvatarDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1hd2d__editing_1_1Hd2dDocumentTarget.html#ad6a21b8ff566f979395e20fa1ac70db0">eve::hd2d_editing::Hd2dDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#a387f963cdf575f69f89e1f8cee7df18f">eve::biome_editing::BiomeDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1TextureRecipeTarget.html#a09893003fb03d743d4a5431ac1e01bca">eve::procgen_editing::TextureRecipeTarget::makeSet()</a>, <a class="el" href="classeve_1_1sceneloader__editing_1_1SceneImportTarget.html#abd2e2cfc3ddb5d652e8b7802666960d6">eve::sceneloader_editing::SceneImportTarget::makeSet()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#aa2332f60943351f0cef48ad96ff05089">eve::editor::ActionTimelineTarget::makeSet()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a9bab1d9385777c144286847bb36afacd">eve::archspace_editing::ArchSpaceDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html#ac8ee99e08dd4f1cec422ef5bb2ea7a0c">eve::audio_editing::AudioSourceTarget::makeSet()</a>, <a class="el" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#a32e6198228bdb71ef1abbc0e17d7c83c">eve::camera_editing::CameraDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1decal__editing_1_1DecalDocumentTarget.html#aea6957d342da0ddd333a0feb24e5ac4c">eve::decal_editing::DecalDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionSchemaFormTarget.html#ac3e75a227500870a4e53ad14cb90d613">eve::definitions_editing::DefinitionSchemaFormTarget::makeSet()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1FluidSimulationTarget.html#a3f6140508d92c2ff2d07c4875261b03d">eve::fluids_editing::FluidSimulationTarget::makeSet()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1SurfaceFluidTarget.html#a8f971b4535165342b4125f17524919e6">eve::fluids_editing::SurfaceFluidTarget::makeSet()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1VolumeFluidTarget.html#ac4d33e2be5e524b00144c441b53ab1c6">eve::fluids_editing::VolumeFluidTarget::makeSet()</a>, <a class="el" href="classeve_1_1gpuagents__editing_1_1GpuAgentsDocumentTarget.html#a1375c9500a61f527555172f1941b9147">eve::gpuagents_editing::GpuAgentsDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1lighting__editing_1_1LightingPropertyTargetBase.html#acf6fdd371bacf08b02fbaf69df76d2a7">eve::lighting_editing::LightingPropertyTargetBase::makeSet()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialDocumentTarget.html#ae6b171479c19b5acfe4cfa33a68c7515">eve::material_editing::MaterialDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsColliderTarget.html#a9d1e527a29ab7c7bce4e548d1d2f1328">eve::physics_editing::PhysicsColliderTarget::makeSet()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsJointTarget.html#ad6b61510aebeecad6212ea187f44719e">eve::physics_editing::PhysicsJointTarget::makeSet()</a>, <a class="el" href="classeve_1_1housegen__editing_1_1HouseGenDocumentTarget.html#a6a7e979b63a327efe83a6f16e9c6d866">eve::housegen_editing::HouseGenDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#a4f92e4f1f7f88b24da0e149a951f6b1b">eve::spritestack_editing::SpriteStackDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1StylizeRecipeTarget.html#ae97260402caf186b22b9d4b4bf941150">eve::stylize_editing::StylizeRecipeTarget::makeSet()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#ad3adc55aa08bdb51f5bfc6a3a88d1961">eve::ui_editing::UiThemeCatalogTarget::makeSet()</a>, <a class="el" href="classeve_1_1virtualgeometry__editing_1_1VirtualGeometryDocumentTarget.html#a24debbcedbbbe2aadec159e85287179b">eve::virtualgeometry_editing::VirtualGeometryDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionSchemaFormTarget.html#abcc9be9ea192395354cf34435758024f">eve::definitions_editing::DefinitionSchemaFormTarget::read()</a>, <a class="el" href="classeve_1_1material__editor_1_1MaterialEditor.html#a3350dc987b778f4fb03f1671db0b7522">eve::material_editor::MaterialEditor::setProperties()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionSchemaFormTarget.html#aa90d1da9ca9a2ac0ff719f8f84498772">eve::definitions_editing::DefinitionSchemaFormTarget::validate()</a>, <a class="el" href="classeve_1_1animation__editor_1_1AnimationClipPresentation.html#a6f25489e38eefe744261083c782c4492">eve::animation_editor::AnimationClipPresentation::write()</a>, and <a class="el" href="classeve_1_1audio__editor_1_1AudioSourcePresentation.html#ae36a27c02e710582353a84e9c360ae6a">eve::audio_editor::AudioSourcePresentation::write()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="ab25dd926954fa49ee8481133e30bfa30" name="ab25dd926954fa49ee8481133e30bfa30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab25dd926954fa49ee8481133e30bfa30">&#9670;&#160;</a></span>documentSchema</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1editing_1_1Value.html">Value</a> eve::editing::PropertySchema::documentSchema</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Owned complete JSON Schema for nested documents; mutually exclusive with properties. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1editing.html#a9cf56f7bb330eb43183491ef7d021e89">eve::editing::propertySchemaToJsonSchema()</a>.</p>
+
+</div>
+</div>
+<a id="a4020b14546fac590b874f3decc6a1e3b" name="a4020b14546fac590b874f3decc6a1e3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4020b14546fac590b874f3decc6a1e3b">&#9670;&#160;</a></span>properties</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1editing_1_1PropertyDescriptor.html">PropertyDescriptor</a>&gt; eve::editing::PropertySchema::properties</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1editing_1_1PropertySchema.html#adb1650e8152384b2ff5123013b25ccce">find()</a>, <a class="el" href="namespaceeve_1_1physics__editing.html#aa1b1ebb24eacbdb20d6e7d9bb4841738">eve::physics_editing::fractureRecipeSchema()</a>, <a class="el" href="classeve_1_1lighting__editing_1_1LightingPropertyTargetBase.html#a733e392ca6c6e2fbf9c18210ea18a59e">eve::lighting_editing::LightingPropertyTargetBase::LightingPropertyTargetBase()</a>, <a class="el" href="classeve_1_1lighting__editing_1_1LightingPropertyTargetBase.html#acf44a83db28722dddd143f63a4bd1366">eve::lighting_editing::LightingPropertyTargetBase::loadSnapshot()</a>, <a class="el" href="namespaceeve_1_1voxel__editor.html#a5a979f2fb093725d245ba2732015de3f">eve::voxel_editor::makeVoxelEditorPackage()</a>, <a class="el" href="classeve_1_1editor_1_1DeveloperPropertyPresenter.html#aa62fdbe01cd4d0ec60dc1078612765ad">eve::editor::DeveloperPropertyPresenter::present()</a>, <a class="el" href="classeve_1_1editor_1_1RuntimePropertyPresenter.html#aa70fcddd2b01111e6bab5d44da74b7fa">eve::editor::RuntimePropertyPresenter::present()</a>, <a class="el" href="namespaceeve_1_1editing.html#a9cf56f7bb330eb43183491ef7d021e89">eve::editing::propertySchemaToJsonSchema()</a>, <a class="el" href="classeve_1_1animation__editor_1_1AnimationClipPresentation.html#a610df141287f5b6fce0a408f314bacf6">eve::animation_editor::AnimationClipPresentation::schema()</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioSourcePresentation.html#a0cd745d028a16de4439d870a7824a8ef">eve::audio_editor::AudioSourcePresentation::schema()</a>, <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#a6accfe49a9587efc986bfc3c9ca511e6">eve::avatar_editing::AvatarDocumentTarget::schema()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#aa029dcf4434c2779bbd4418b17ff5aa9">eve::biome_editing::BiomeDocumentTarget::schema()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html#ab11dbe03064e249be53e5b1f605ae627">eve::voxel_editing::VoxelCatalogTarget::schema()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#af7a28afc6fac4e24f90a15671add1ec3">eve::editor::ActionTimelineTarget::schema()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#af5d411b4b5736f6654b2da329577ae40">eve::archspace_editing::ArchSpaceDocumentTarget::schema()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1StylizeRecipeTarget.html#aac2f43fd06dc33ad8c75254d0b412e57">eve::stylize_editing::StylizeRecipeTarget::schema()</a>, <a class="el" href="namespaceeve_1_1physics__editing.html#a70ae10854fc8e3dee126e21b50cddce9">eve::physics_editing::softBody3DDefinitionSchema()</a>, <a class="el" href="namespaceeve_1_1ui__editing.html#a94e1f3c2e6c2bace6b80955a193c1d1c">eve::ui_editing::themeTokenSchema()</a>, and <a class="el" href="namespaceeve_1_1voxel__editing.html#a64039345962a72d4c9cfc160014d8feb">eve::voxel_editing::voxelEditingCommandDescriptors()</a>.</p>
+
+</div>
+</div>
+<a id="a90f289676e4f9869039bc1f0c2126457" name="a90f289676e4f9869039bc1f0c2126457"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90f289676e4f9869039bc1f0c2126457">&#9670;&#160;</a></span>typeId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::editing::PropertySchema::typeId</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1editing.html#ad1159216cc3c3e5e0b61bae3c9b477d7">eve::editing::emptyObjectPropertySchema()</a>, <a class="el" href="namespaceeve_1_1spawn__editing_1_1detail.html#add697ac24743b57267447fde134f5ac0">eve::spawn_editing::detail::formSchema()</a>, <a class="el" href="namespaceeve_1_1physics__editing.html#aa1b1ebb24eacbdb20d6e7d9bb4841738">eve::physics_editing::fractureRecipeSchema()</a>, <a class="el" href="namespaceeve_1_1gpuagents__editing.html#a0d45149ff41679b034682e1c44a7a1e2">eve::gpuagents_editing::gpuAgentsEffectSchema()</a>, <a class="el" href="classeve_1_1editor_1_1DeveloperPropertyPresenter.html#aa62fdbe01cd4d0ec60dc1078612765ad">eve::editor::DeveloperPropertyPresenter::present()</a>, <a class="el" href="classeve_1_1editor_1_1RuntimePropertyPresenter.html#aa70fcddd2b01111e6bab5d44da74b7fa">eve::editor::RuntimePropertyPresenter::present()</a>, <a class="el" href="namespaceeve_1_1editing.html#a9cf56f7bb330eb43183491ef7d021e89">eve::editing::propertySchemaToJsonSchema()</a>, <a class="el" href="classeve_1_1animation__editor_1_1AnimationClipPresentation.html#a610df141287f5b6fce0a408f314bacf6">eve::animation_editor::AnimationClipPresentation::schema()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a78fbcb634f2d91175f6bb52000da8330">eve::procgen_editing::ProcgenScriptDocumentTarget::schema()</a>, <a class="el" href="classeve_1_1graphics__editing_1_1VegetationFieldTarget.html#ab5d8a4f71023a564696a405c4d306d34">eve::graphics_editing::VegetationFieldTarget::schema()</a>, <a class="el" href="classeve_1_1scene__editor_1_1ScriptComponentPayloadProvider.html#a64fd21ad421cf365a13a073c8bae6666">eve::scene_editor::ScriptComponentPayloadProvider::schema()</a>, <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#a6accfe49a9587efc986bfc3c9ca511e6">eve::avatar_editing::AvatarDocumentTarget::schema()</a>, <a class="el" href="classeve_1_1input__editing_1_1InputMapTarget.html#a9c1c98997c4b4b8bbcb36e10eb22ed0d">eve::input_editing::InputMapTarget::schema()</a>, <a class="el" href="classeve_1_1hd2d__editing_1_1Hd2dDocumentTarget.html#a8210efa7239971d3c26bd88dc547d284">eve::hd2d_editing::Hd2dDocumentTarget::schema()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#aa029dcf4434c2779bbd4418b17ff5aa9">eve::biome_editing::BiomeDocumentTarget::schema()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1TextureRecipeTarget.html#a0c0b4cacc713cdeafbf7c49641669ce5">eve::procgen_editing::TextureRecipeTarget::schema()</a>, <a class="el" href="classeve_1_1sceneloader__editing_1_1SceneImportTarget.html#a1facbe4bcd1b35b0d5cd7bdc5a271fbb">eve::sceneloader_editing::SceneImportTarget::schema()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html#ab11dbe03064e249be53e5b1f605ae627">eve::voxel_editing::VoxelCatalogTarget::schema()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelPaletteTarget.html#ad4b577554066031a906bb78bf805d911">eve::voxel_editing::VoxelPaletteTarget::schema()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#af7a28afc6fac4e24f90a15671add1ec3">eve::editor::ActionTimelineTarget::schema()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#af5d411b4b5736f6654b2da329577ae40">eve::archspace_editing::ArchSpaceDocumentTarget::schema()</a>, <a class="el" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#ae103dc1492d0f387766078c52de226d4">eve::camera_editing::CameraDocumentTarget::schema()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionSchemaFormTarget.html#ae5253927005da04bb10b17b188b3c947">eve::definitions_editing::DefinitionSchemaFormTarget::schema()</a>, <a class="el" href="classeve_1_1editor_1_1ProjectSettingsTarget.html#a7a0742d8e9bb170f4f94173b8a023138">eve::editor::ProjectSettingsTarget::schema()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1FluidSimulationTarget.html#aa58cc056fab02eb4a2883589b943514d">eve::fluids_editing::FluidSimulationTarget::schema()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1SurfaceFluidTarget.html#a325e8d6c45dfabfcd457e7c48bb3cb5c">eve::fluids_editing::SurfaceFluidTarget::schema()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1VolumeFluidTarget.html#a1101fb92b6eb9b0b7b2eade9546db90e">eve::fluids_editing::VolumeFluidTarget::schema()</a>, <a class="el" href="classeve_1_1housegen__editing_1_1HouseGenDocumentTarget.html#a98293c55f8676f09d538451803b70483">eve::housegen_editing::HouseGenDocumentTarget::schema()</a>, <a class="el" href="classeve_1_1scene__editing_1_1ScenePropertyProvider.html#a564cff2b33d463629947079f10a6f44d">eve::scene_editing::ScenePropertyProvider::schema()</a>, <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#ae1f096df3c8e403a2863a63474730c43">eve::spritestack_editing::SpriteStackDocumentTarget::schema()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1StylizeRecipeTarget.html#aac2f43fd06dc33ad8c75254d0b412e57">eve::stylize_editing::StylizeRecipeTarget::schema()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#a250af6402f4a4d82d8f513dc9068ecb6">eve::ui_editing::UiDocumentTarget::schema()</a>, <a class="el" href="classeve_1_1virtualgeometry__editing_1_1VirtualGeometryDocumentTarget.html#ad361121592f2fec5ad8050566a20bfd6">eve::virtualgeometry_editing::VirtualGeometryDocumentTarget::schema()</a>, <a class="el" href="namespaceeve_1_1physics__editing.html#a70ae10854fc8e3dee126e21b50cddce9">eve::physics_editing::softBody3DDefinitionSchema()</a>, <a class="el" href="namespaceeve_1_1ui__editing.html#a94e1f3c2e6c2bace6b80955a193c1d1c">eve::ui_editing::themeTokenSchema()</a>, and <a class="el" href="namespaceeve_1_1voxel__editing.html#a64039345962a72d4c9cfc160014d8feb">eve::voxel_editing::voxelEditingCommandDescriptors()</a>.</p>
+
+</div>
+</div>
+<a id="a9e2c892bbdbb65f4d58936214970866d" name="a9e2c892bbdbb65f4d58936214970866d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e2c892bbdbb65f4d58936214970866d">&#9670;&#160;</a></span>version</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint32_t eve::editing::PropertySchema::version = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1editing.html#ad1159216cc3c3e5e0b61bae3c9b477d7">eve::editing::emptyObjectPropertySchema()</a>, <a class="el" href="namespaceeve_1_1physics__editing.html#aa1b1ebb24eacbdb20d6e7d9bb4841738">eve::physics_editing::fractureRecipeSchema()</a>, <a class="el" href="classeve_1_1editor_1_1DeveloperPropertyPresenter.html#aa62fdbe01cd4d0ec60dc1078612765ad">eve::editor::DeveloperPropertyPresenter::present()</a>, <a class="el" href="classeve_1_1editor_1_1RuntimePropertyPresenter.html#aa70fcddd2b01111e6bab5d44da74b7fa">eve::editor::RuntimePropertyPresenter::present()</a>, <a class="el" href="namespaceeve_1_1editing.html#a9cf56f7bb330eb43183491ef7d021e89">eve::editing::propertySchemaToJsonSchema()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#af7a28afc6fac4e24f90a15671add1ec3">eve::editor::ActionTimelineTarget::schema()</a>, and <a class="el" href="namespaceeve_1_1physics__editing.html#a70ae10854fc8e3dee126e21b50cddce9">eve::physics_editing::softBody3DDefinitionSchema()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/editing/<a class="el" href="EditingProperty_8h.html">EditingProperty.h</a></li>
+<li>src/modules/editing/<a class="el" href="EditingProperty_8cpp.html">EditingProperty.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

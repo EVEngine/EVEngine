@@ -1,0 +1,454 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::data::Compressor Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1data.html">data</a></li><li class="navelem"><a class="el" href="classeve_1_1data_1_1Compressor.html">Compressor</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pro-methods">Protected Member Functions</a> &#124;
+<a href="classeve_1_1data_1_1Compressor-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::data::Compressor Class Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Base class for backends for different compression formats.  
+ <a href="classeve_1_1data_1_1Compressor.html#details">More...</a></p>
+
+<p><code>#include &lt;Compressor.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::data::Compressor:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1data_1_1Compressor.png" usemap="#eve::data::Compressor_map" alt=""/>
+  <map id="eve::data::Compressor_map" name="eve::data::Compressor_map">
+<area href="classeve_1_1data_1_1LZ4Compressor.html" alt="eve::data::LZ4Compressor" shape="rect" coords="0,56,160,80"/>
+<area href="classeve_1_1data_1_1zlibCompressor.html" alt="eve::data::zlibCompressor" shape="rect" coords="170,56,330,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a946bd8b90ee86597831aadc8deeb940f" id="r_a946bd8b90ee86597831aadc8deeb940f"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1Compressor.html#a946bd8b90ee86597831aadc8deeb940f">~Compressor</a> ()</td></tr>
+<tr class="memdesc:a946bd8b90ee86597831aadc8deeb940f"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1data_1_1Compressor.html" title="Base class for backends for different compression formats.">Compressor</a>.  <br /></td></tr>
+<tr class="separator:a946bd8b90ee86597831aadc8deeb940f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d198c69509fa06c00cdabc961346a8c" id="r_a6d198c69509fa06c00cdabc961346a8c"><td class="memItemLeft" align="right" valign="top">virtual char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1Compressor.html#a6d198c69509fa06c00cdabc961346a8c">compress</a> (std::string <a class="el" href="VideoDecode_8cpp.html#aa72c2ba63fdaeaa22746299df5e4547a">format</a>, const char *data, size_t dataSize, int <a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a>, size_t &amp;<a class="el" href="EvaArchive_8cpp.html#a67e401259e535645812ef9542fabd2a5">compressedSize</a>)=0</td></tr>
+<tr class="memdesc:a6d198c69509fa06c00cdabc961346a8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compresses input data, and returns the compressed result.  <br /></td></tr>
+<tr class="separator:a6d198c69509fa06c00cdabc961346a8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95e40f271031aa9cbe5e8f317d479f78" id="r_a95e40f271031aa9cbe5e8f317d479f78"><td class="memItemLeft" align="right" valign="top">virtual char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1Compressor.html#a95e40f271031aa9cbe5e8f317d479f78">decompress</a> (std::string <a class="el" href="VideoDecode_8cpp.html#aa72c2ba63fdaeaa22746299df5e4547a">format</a>, const char *data, size_t dataSize, size_t &amp;decompressedSize)=0</td></tr>
+<tr class="memdesc:a95e40f271031aa9cbe5e8f317d479f78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decompresses compressed data, and returns the decompressed result.  <br /></td></tr>
+<tr class="separator:a95e40f271031aa9cbe5e8f317d479f78"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad54c24af478211fa25fb1bb163727e6c" id="r_ad54c24af478211fa25fb1bb163727e6c"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1Compressor.html#ad54c24af478211fa25fb1bb163727e6c">isSupported</a> (std::string <a class="el" href="VideoDecode_8cpp.html#aa72c2ba63fdaeaa22746299df5e4547a">format</a>) const =0</td></tr>
+<tr class="memdesc:ad54c24af478211fa25fb1bb163727e6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets whether a specific format is supported by this backend.  <br /></td></tr>
+<tr class="separator:ad54c24af478211fa25fb1bb163727e6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a2b96a6a501fddc85dfafc9be37bf872b" id="r_a2b96a6a501fddc85dfafc9be37bf872b"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1data_1_1Compressor.html">Compressor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1Compressor.html#a2b96a6a501fddc85dfafc9be37bf872b">getCompressor</a> (std::string <a class="el" href="VideoDecode_8cpp.html#aa72c2ba63fdaeaa22746299df5e4547a">format</a>)</td></tr>
+<tr class="memdesc:a2b96a6a501fddc85dfafc9be37bf872b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a <a class="el" href="classeve_1_1data_1_1Compressor.html" title="Base class for backends for different compression formats.">Compressor</a> that can compress and decompress a specific format. Returns null if there are no supported compressors for the given format. Available formats are:  <br /></td></tr>
+<tr class="separator:a2b96a6a501fddc85dfafc9be37bf872b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Protected Member Functions</h2></td></tr>
+<tr class="memitem:ad2980d1f27360ea512cadfc9b48a328d" id="r_ad2980d1f27360ea512cadfc9b48a328d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1Compressor.html#ad2980d1f27360ea512cadfc9b48a328d">Compressor</a> ()</td></tr>
+<tr class="memdesc:ad2980d1f27360ea512cadfc9b48a328d"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1data_1_1Compressor.html" title="Base class for backends for different compression formats.">Compressor</a>.  <br /></td></tr>
+<tr class="separator:ad2980d1f27360ea512cadfc9b48a328d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Base class for backends for different compression formats. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a946bd8b90ee86597831aadc8deeb940f" name="a946bd8b90ee86597831aadc8deeb940f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a946bd8b90ee86597831aadc8deeb940f">&#9670;&#160;</a></span>~Compressor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual eve::data::Compressor::~Compressor </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1data_1_1Compressor.html" title="Base class for backends for different compression formats.">Compressor</a>. </p>
+
+</div>
+</div>
+<a id="ad2980d1f27360ea512cadfc9b48a328d" name="ad2980d1f27360ea512cadfc9b48a328d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2980d1f27360ea512cadfc9b48a328d">&#9670;&#160;</a></span>Compressor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::data::Compressor::Compressor </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1data_1_1Compressor.html" title="Base class for backends for different compression formats.">Compressor</a>. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a6d198c69509fa06c00cdabc961346a8c" name="a6d198c69509fa06c00cdabc961346a8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d198c69509fa06c00cdabc961346a8c">&#9670;&#160;</a></span>compress()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual char * eve::data::Compressor::compress </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>format</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>dataSize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>level</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t &amp;&#160;</td>
+          <td class="paramname"><em>compressedSize</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compresses input data, and returns the compressed result. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">format</td><td>The format to compress to. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>The input (uncompressed) data. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dataSize</td><td>The size in bytes of the input data. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">level</td><td>The amount of compression to apply (between 0 and 9.) A value of -1 indicates the default amount of compression. Specific formats may not use every level. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">compressedSize</td><td>The size in bytes of the compressed result.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The newly compressed data (allocated with new[]). </dd></dl>
+
+<p>Implemented in <a class="el" href="classeve_1_1data_1_1LZ4Compressor.html#ab0b71ebb8e9205a890138afcec829c24">eve::data::LZ4Compressor</a>, and <a class="el" href="classeve_1_1data_1_1zlibCompressor.html#abc457d6e1ce5a45ea222ec9a6318a304">eve::data::zlibCompressor</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1data.html#a088ccd71e60172a653e95c5b81dafa55">eve::data::compress()</a>.</p>
+
+</div>
+</div>
+<a id="a95e40f271031aa9cbe5e8f317d479f78" name="a95e40f271031aa9cbe5e8f317d479f78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95e40f271031aa9cbe5e8f317d479f78">&#9670;&#160;</a></span>decompress()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual char * eve::data::Compressor::decompress </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>format</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>dataSize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t &amp;&#160;</td>
+          <td class="paramname"><em>decompressedSize</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Decompresses compressed data, and returns the decompressed result. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">format</td><td>The format the compressed data is in. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>The input (compressed) data. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">dataSize</td><td>The size in bytes of the compressed data. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">decompressedSize</td><td>On input, the size in bytes of the original uncompressed data, or 0 if unknown. On return, the size in bytes of the decompressed data.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The decompressed data (allocated with new[]). </dd></dl>
+
+<p>Implemented in <a class="el" href="classeve_1_1data_1_1LZ4Compressor.html#a595ac94127c6957a9372c8e5db155b47">eve::data::LZ4Compressor</a>, and <a class="el" href="classeve_1_1data_1_1zlibCompressor.html#ab8ca5a48eafb994b40b4cb236ee25a89">eve::data::zlibCompressor</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1data.html#a03d1008faf91c91f95be83d748d36c25">eve::data::decompress()</a>.</p>
+
+</div>
+</div>
+<a id="a2b96a6a501fddc85dfafc9be37bf872b" name="a2b96a6a501fddc85dfafc9be37bf872b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b96a6a501fddc85dfafc9be37bf872b">&#9670;&#160;</a></span>getCompressor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1data_1_1Compressor.html">Compressor</a> * eve::data::Compressor::getCompressor </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>format</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gets a <a class="el" href="classeve_1_1data_1_1Compressor.html" title="Base class for backends for different compression formats.">Compressor</a> that can compress and decompress a specific format. Returns null if there are no supported compressors for the given format. Available formats are: </p>
+<ul>
+<li>"lz4"</li>
+<li>"zlib"</li>
+<li>"gzip"</li>
+<li>"deflate" </li>
+</ul>
+
+<p class="reference">References <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, and <a class="el" href="VideoDecode_8cpp.html#aa72c2ba63fdaeaa22746299df5e4547a">format</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1data.html#a088ccd71e60172a653e95c5b81dafa55">eve::data::compress()</a>, and <a class="el" href="namespaceeve_1_1data.html#a03d1008faf91c91f95be83d748d36c25">eve::data::decompress()</a>.</p>
+
+</div>
+</div>
+<a id="ad54c24af478211fa25fb1bb163727e6c" name="ad54c24af478211fa25fb1bb163727e6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad54c24af478211fa25fb1bb163727e6c">&#9670;&#160;</a></span>isSupported()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool eve::data::Compressor::isSupported </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>format</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gets whether a specific format is supported by this backend. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1data_1_1LZ4Compressor.html#a95f75cfeeac9c16cdad78f140984ffd7">eve::data::LZ4Compressor</a>, and <a class="el" href="classeve_1_1data_1_1zlibCompressor.html#a3115c91b3f9a5a07b1612c0468e1d1bc">eve::data::zlibCompressor</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/data/<a class="el" href="Compressor_8h.html">Compressor.h</a></li>
+<li>src/modules/data/<a class="el" href="Compressor_8cpp.html">Compressor.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

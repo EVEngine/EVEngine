@@ -1,0 +1,868 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::rig 命名空间参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html">rig</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#typedef-members">类型定义</a> &#124;
+<a href="#enum-members">枚举</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::rig 命名空间参考</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html">AuthoredPose</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning effective rig pose plus exact source poseAt defined-property presence, independent of track lifetime.  <a href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Frame.html">Frame</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A bone-local coordinate frame; no shared mutable storage.  <a href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Frame.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Limb.html">Limb</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Two-segment inverse-kinematics result, with pole basis and clamped end point.  <a href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Limb.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1PartPixels.html">PartPixels</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Independent posed part with its own outline; name borrows a process-lifetime literal.  <a href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1PartPixels.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pixels.html">Pixels</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning sparse posed pixels with standing-body source indices; all arrays have color.size() entries.  <a href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pixels.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Screen-space pose inputs copied by solve; no entity, script or callback is retained.  <a href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html">PoseTrack</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable owning compiled pose track; sample time is supplied explicitly.  <a href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer.html">Rasterizer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Caller-thread-affine owner of bounded raster scratch; no callbacks or process-global mutable cache.  <a href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Skeleton.html">Skeleton</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning screen-space joint positions; no raw references to the solver.  <a href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Skeleton.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html">Solved</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning solved pose; all joints and frames are expressed in y-up local space.  <a href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+类型定义</h2></td></tr>
+<tr class="memitem:af965c4ac4da0136a931a2e8d93a20d81" id="r_af965c4ac4da0136a931a2e8d93a20d81"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">Vec</a> = std::array&lt; double, 3 &gt;</td></tr>
+<tr class="memdesc:af965c4ac4da0136a931a2e8d93a20d81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Double precision local 3D vector; solver y points up.  <br /></td></tr>
+<tr class="separator:af965c4ac4da0136a931a2e8d93a20d81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7241b5b0e850bb564ba8743ed71b83f9" id="r_a7241b5b0e850bb564ba8743ed71b83f9"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a7241b5b0e850bb564ba8743ed71b83f9">Mat</a> = std::array&lt; double, 9 &gt;</td></tr>
+<tr class="memdesc:a7241b5b0e850bb564ba8743ed71b83f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Row-major 3x3 rotation matrix.  <br /></td></tr>
+<tr class="separator:a7241b5b0e850bb564ba8743ed71b83f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:a5f2503c477d04b65bdf9f60017edc033" id="r_a5f2503c477d04b65bdf9f60017edc033"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033">Weapon</a> { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033a6adf97f83acf6453d4a6a4b1070f3754">None</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033a6c198603789a4928477eccd5d550b6b2">Sword</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033ae2369bbd0b9c9a40268c8a5a11e40668">Greatsword</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033a1c5c62b5cff296764b792468a69fa041">Dagger</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033a1b84a9aa056c2d10119875c2508983ec">Spear</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033ae16aadf94681c0f97fa7a25d37e3c8c9">Hammer</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033aba29015816109e1654fa7dedd0ef5e08">Scythe</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033a734cef5e5aac0f9756c9ea6b28500840">Claw</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033a48fce5d02f6935e50f256d5dedac4437">Bow</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033a524b64722661b303ed5754c492c0ef14">Pistol</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033a14f571fdbfded75cb6d48e6645da7934">Launcher</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033ac0eab4629ee23a645d4747074335ba60">Handle</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a5f2503c477d04b65bdf9f60017edc033"><td class="mdescLeft">&#160;</td><td class="mdescRight">Authored weapon families with source-owned grip geometry.  <a href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033">更多...</a><br /></td></tr>
+<tr class="separator:a5f2503c477d04b65bdf9f60017edc033"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad21d67dc63f66671c20f345026709ceb" id="r_ad21d67dc63f66671c20f345026709ceb"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceb">PoseField</a> { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba6050cb77ad130996b02ddecdb822b6cd">Lean</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba497f1e75bc31c926497e67df9688f51d">Crouch</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709cebac5d6d1002e8ca364762309fe642a2327">Yaw</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709cebaf0e431f65f7d4ebfcc25ce52f573821c">Fx</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709cebaf766019a16d6507c72ffa4527ceb893d">Fy</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba73bf6a94cbb822129396b68f05534c1e">Bx</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba53e5aa2c97fef1555d2511de8218c544">By</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba7a481745f12fe402a1f998ca298c98f3">Ffx</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba882289a9576b69eaee9be88e1d57c331">Ffy</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba34e912e18a9d9f90a0448e84b943af20">Fbx</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba1ad7dd57df85eb8d9b27baa22298a4c1">Fby</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba02129bb861061d1a052c592e2dc6b383">X</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba57cec4137b614c87cb4e24a3d003a3e0">Y</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709cebae55bb1ae59b6a64858a85a2f48c53036">Sa</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba1fd4ba71d49e7505473733a8f5f530bd">Wl</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba41149b0084a740475ea9b08928702c4f">Wz</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709cebaa80d865c12c4d5d9986c33ae4390e1f6">Twist</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba0d0b4e3b3ded537ba0e471c90904e19e">Hy</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709cebac6c23ec3b7cd6e1cc19fc4a106643cbf">Hx</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709cebada16f2cb03094a7bacfd9c425df967dc">Sb</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba6b12be2513bab07567150f54467bc568">Turn</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba4e47d3258c616ecb98f949bef7c01e7a">Fz</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba338565467469af42c7b06f6238570053">Bz</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba9d04e8874dab30ec02d949947df227dd">Fzz</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba4aab6f10a34238e3242712fa8f0d55b8">Bzz</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba18c83669920215a818638ad0e5421e4b">Weapon</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba767638472b3725173909771f7d9af6cd">OffWeapon</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709cebaaada29daee1d64ed0fe907043855cb7e">Two</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709cebaa3d87a05489b40520afa71a916bdc2c8">ArmsFront</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba66f83ef7a3af7268c74e5dcbb4debc6f">ToeF</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba9f1dc63c05d5e7d76c4c4d60568cf8b2">ToeB</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba718f59718640c6506b3721fbc8bf3a4d">Pull</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709cebaea1e70bb2131e7d75077bfbbf0caab4e">Nocked</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba401357e57c765967393ba391a338e89b">Ghost</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba8af5861002f3c157f9ba842bba10aa3f">Face</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709cebae93f994f01c537c4e2f7d8528c3eb5e9">Count</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ad21d67dc63f66671c20f345026709ceb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Typed source pose properties; ordinal bits are process-local and are not a persistent format.  <a href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceb">更多...</a><br /></td></tr>
+<tr class="separator:ad21d67dc63f66671c20f345026709ceb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaec2ca76d5b26bd18158b672f5136c22" id="r_aaec2ca76d5b26bd18158b672f5136c22"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22">Bone</a> { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ad34d4761444db085a989bca5da9be02b">Pelvis</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ad96414f5cfbd621bb6368bb260d5240c">Waist</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a080a546abcbea74459f27ba33313993d">Chest</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a98921133d10fbdb0fb6dbb7b2648befe">Head</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a6833e5c3ce1911011c2bb97d48a0a24b">Neck</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22abe18bedf9b820d0c602f07b73e4efc2d">UpperN</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a294a51fa571d30ccfb1d649d68751cd2">ForeN</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ac7c4d821c0b1a4c3133afab9e066bd4b">UpperF</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ac0d3bb0c6b1259dabc6f95ad25f4993e">ForeF</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a86cfe0ca3c4264bf50f5b30c56d7d6e3">ThighN</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22afcabd2e4c5456b85758b9dd9b659a336">ShinN</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a4fcad56b06be36579e384c1b198a52bc">ThighF</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a999d4ae624c3fbd00e7e2f6d3178ac5b">ShinF</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22af6f4409fe8dd678ba3e84f2ffaa8fc22">FootN</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22adcd7a1438fbaccc335b48b7b6a6c1e23">FootF</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ae93f994f01c537c4e2f7d8528c3eb5e9">Count</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:aaec2ca76d5b26bd18158b672f5136c22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable source frame order used by rest-pixel mapping.  <a href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22">更多...</a><br /></td></tr>
+<tr class="separator:aaec2ca76d5b26bd18158b672f5136c22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a225d9824f015d23fa122586019d29612" id="r_a225d9824f015d23fa122586019d29612"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612">Joint</a> { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612ad34d4761444db085a989bca5da9be02b">Pelvis</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612ad96414f5cfbd621bb6368bb260d5240c">Waist</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612a080a546abcbea74459f27ba33313993d">Chest</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612a6833e5c3ce1911011c2bb97d48a0a24b">Neck</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612a98921133d10fbdb0fb6dbb7b2648befe">Head</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612ae95a34ce4e7feb3a2939c52ddac5d175">Crown</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612a8d601be0ffa8726e1baa6fafcf91929e">ShoulderN</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612a4b6047d4f6dae2a31f02c3979dff93c5">ElbowN</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612afb147d3a3ed5d55f56723486f9c88f7d">HandN</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612a8cab1e00cdbe7f9d5a6b7af6b4392f57">ShoulderF</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612a0237a1b853aba73cf1aecf6f6b9a82b4">ElbowF</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612a0c00ba6951bdc6091ce80cd648d284ec">HandF</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612a17aaa23ecd8592cdfa43723ceaef7fb3">HipN</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612a551a944cef11bdbda78d1501d3ae534e">KneeN</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612a1f2103003b069d8b3412a1e6872dde93">AnkleN</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612ab691379c40ce0e60afe96e128d8d00fd">ToeN</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612ac23eec34ba9fc597ffa2b66a91524d7e">HipF</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612a1fe1912efd8f8babffa209aff19a3cf2">KneeF</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612a7493aceba5f6fc2c8068402dac7cd869">AnkleF</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612a66f83ef7a3af7268c74e5dcbb4debc6f">ToeF</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612ae93f994f01c537c4e2f7d8528c3eb5e9">Count</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a225d9824f015d23fa122586019d29612"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source joint order; coordinates returned by skeleton use screen y-down.  <a href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612">更多...</a><br /></td></tr>
+<tr class="separator:a225d9824f015d23fa122586019d29612"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ace53acf42b7c605248baeb21ad347c92" id="r_ace53acf42b7c605248baeb21ad347c92"><td class="memItemLeft" align="right" valign="top">std::span&lt; const std::string_view &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ace53acf42b7c605248baeb21ad347c92">poseFieldNames</a> ()</td></tr>
+<tr class="memdesc:ace53acf42b7c605248baeb21ad347c92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow immutable codec names in PoseField order, valid for process lifetime; concurrent reads are safe.  <br /></td></tr>
+<tr class="separator:ace53acf42b7c605248baeb21ad347c92"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24ecbea900c45af9b42cd0be4522a2c3" id="r_a24ecbea900c45af9b42cd0be4522a2c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html">AuthoredPose</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a24ecbea900c45af9b42cd0be4522a2c3">rasterCacheKey</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html">AuthoredPose</a> &amp;<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>)</td></tr>
+<tr class="memdesc:a24ecbea900c45af9b42cd0be4522a2c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the source posed-cache identity: defined fields, rounded numeric values and airborne clipping.  <br /></td></tr>
+<tr class="separator:a24ecbea900c45af9b42cd0be4522a2c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8529e6102f7ab8f61f4aebfbd6b8fba8" id="r_a8529e6102f7ab8f61f4aebfbd6b8fba8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html">AuthoredPose</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a8529e6102f7ab8f61f4aebfbd6b8fba8">standPose</a> ()</td></tr>
+<tr class="memdesc:a8529e6102f7ab8f61f4aebfbd6b8fba8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return an owning source STAND pose and its defined fields; no allocation, time, RNG or callbacks.  <br /></td></tr>
+<tr class="separator:a8529e6102f7ab8f61f4aebfbd6b8fba8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a541578f9c45eafd7bd025e33ea93572b" id="r_a541578f9c45eafd7bd025e33ea93572b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a541578f9c45eafd7bd025e33ea93572b">encodePose</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a> &amp;<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>)</td></tr>
+<tr class="memdesc:a541578f9c45eafd7bd025e33ea93572b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode an owning eve.pixelfx.pose v1 input document; no pose references are retained. @cost Copies a fixed set of scalar pose fields once per explicit serialization.  <br /></td></tr>
+<tr class="separator:a541578f9c45eafd7bd025e33ea93572b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a07db64c3fb3bed73ccdefa1a0c831239" id="r_a07db64c3fb3bed73ccdefa1a0c831239"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a07db64c3fb3bed73ccdefa1a0c831239">decodePose</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>)</td></tr>
+<tr class="memdesc:a07db64c3fb3bed73ccdefa1a0c831239"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode and validate an owning replacement pose; missing fields use STAND defaults.  <br /></td></tr>
+<tr class="separator:a07db64c3fb3bed73ccdefa1a0c831239"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4eeb9573532c91aea1054cdfeff2854f" id="r_a4eeb9573532c91aea1054cdfeff2854f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html">Solved</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a4eeb9573532c91aea1054cdfeff2854f">solve</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a> &amp;<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>)</td></tr>
+<tr class="memdesc:a4eeb9573532c91aea1054cdfeff2854f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate a pose and solve its fixed-length limbs and body frames without publication.  <br /></td></tr>
+<tr class="separator:a4eeb9573532c91aea1054cdfeff2854f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a664760e87db3804ccb1dc3bbdfb23206" id="r_a664760e87db3804ccb1dc3bbdfb23206"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a664760e87db3804ccb1dc3bbdfb23206">turnAll</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html">Solved</a> &amp;state, double <a class="el" href="PortableWorldSnapshot_8cpp.html#ab8ef1bf8a70cc07c6d55823c390a7e76">angle</a>)</td></tr>
+<tr class="memdesc:a664760e87db3804ccb1dc3bbdfb23206"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotate an owned solved pose about its vertical foot axis; no callbacks or allocations.  <br /></td></tr>
+<tr class="separator:a664760e87db3804ccb1dc3bbdfb23206"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a002e3b656f87c866ef3203f617861bc0" id="r_a002e3b656f87c866ef3203f617861bc0"><td class="memItemLeft" align="right" valign="top">std::span&lt; const std::string_view &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a002e3b656f87c866ef3203f617861bc0">jointNames</a> ()</td></tr>
+<tr class="memdesc:a002e3b656f87c866ef3203f617861bc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow immutable joint names for process lifetime; order matches Joint.  <br /></td></tr>
+<tr class="separator:a002e3b656f87c866ef3203f617861bc0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec8c72a7848942f3e96a406c119a1299" id="r_aec8c72a7848942f3e96a406c119a1299"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Skeleton.html">Skeleton</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aec8c72a7848942f3e96a406c119a1299">skeleton</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a> &amp;<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>)</td></tr>
+<tr class="memdesc:aec8c72a7848942f3e96a406c119a1299"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solve and rotate an owning screen-space skeleton; input is borrowed only until return. @cost Fixed scalar work per pose; no raster allocation or callbacks.  <br /></td></tr>
+<tr class="separator:aec8c72a7848942f3e96a406c119a1299"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10ffc591af5c929d15250fb901339c6b" id="r_a10ffc591af5c929d15250fb901339c6b"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a10ffc591af5c929d15250fb901339c6b">shortfall</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html">Solved</a> &amp;state)</td></tr>
+<tr class="memdesc:a10ffc591af5c929d15250fb901339c6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the greatest hand-target shortfall for a solved pose, in logical pixels.  <br /></td></tr>
+<tr class="separator:a10ffc591af5c929d15250fb901339c6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">类型定义说明</h2>
+<a id="a7241b5b0e850bb564ba8743ed71b83f9" name="a7241b5b0e850bb564ba8743ed71b83f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7241b5b0e850bb564ba8743ed71b83f9">&#9670;&#160;</a></span>Mat</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a7241b5b0e850bb564ba8743ed71b83f9">eve::stylize::pixelfx::rig::Mat</a> = typedef std::array&lt;double, 9&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Row-major 3x3 rotation matrix. </p>
+
+</div>
+</div>
+<a id="af965c4ac4da0136a931a2e8d93a20d81" name="af965c4ac4da0136a931a2e8d93a20d81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af965c4ac4da0136a931a2e8d93a20d81">&#9670;&#160;</a></span>Vec</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#af965c4ac4da0136a931a2e8d93a20d81">eve::stylize::pixelfx::rig::Vec</a> = typedef std::array&lt;double, 3&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Double precision local 3D vector; solver y points up. </p>
+
+</div>
+</div>
+<h2 class="groupheader">枚举类型说明</h2>
+<a id="aaec2ca76d5b26bd18158b672f5136c22" name="aaec2ca76d5b26bd18158b672f5136c22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaec2ca76d5b26bd18158b672f5136c22">&#9670;&#160;</a></span>Bone</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22">eve::stylize::pixelfx::rig::Bone</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stable source frame order used by rest-pixel mapping. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="aaec2ca76d5b26bd18158b672f5136c22ad34d4761444db085a989bca5da9be02b" name="aaec2ca76d5b26bd18158b672f5136c22ad34d4761444db085a989bca5da9be02b"></a>Pelvis&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aaec2ca76d5b26bd18158b672f5136c22ad96414f5cfbd621bb6368bb260d5240c" name="aaec2ca76d5b26bd18158b672f5136c22ad96414f5cfbd621bb6368bb260d5240c"></a>Waist&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aaec2ca76d5b26bd18158b672f5136c22a080a546abcbea74459f27ba33313993d" name="aaec2ca76d5b26bd18158b672f5136c22a080a546abcbea74459f27ba33313993d"></a>Chest&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aaec2ca76d5b26bd18158b672f5136c22a98921133d10fbdb0fb6dbb7b2648befe" name="aaec2ca76d5b26bd18158b672f5136c22a98921133d10fbdb0fb6dbb7b2648befe"></a>Head&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aaec2ca76d5b26bd18158b672f5136c22a6833e5c3ce1911011c2bb97d48a0a24b" name="aaec2ca76d5b26bd18158b672f5136c22a6833e5c3ce1911011c2bb97d48a0a24b"></a>Neck&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aaec2ca76d5b26bd18158b672f5136c22abe18bedf9b820d0c602f07b73e4efc2d" name="aaec2ca76d5b26bd18158b672f5136c22abe18bedf9b820d0c602f07b73e4efc2d"></a>UpperN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aaec2ca76d5b26bd18158b672f5136c22a294a51fa571d30ccfb1d649d68751cd2" name="aaec2ca76d5b26bd18158b672f5136c22a294a51fa571d30ccfb1d649d68751cd2"></a>ForeN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aaec2ca76d5b26bd18158b672f5136c22ac7c4d821c0b1a4c3133afab9e066bd4b" name="aaec2ca76d5b26bd18158b672f5136c22ac7c4d821c0b1a4c3133afab9e066bd4b"></a>UpperF&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aaec2ca76d5b26bd18158b672f5136c22ac0d3bb0c6b1259dabc6f95ad25f4993e" name="aaec2ca76d5b26bd18158b672f5136c22ac0d3bb0c6b1259dabc6f95ad25f4993e"></a>ForeF&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aaec2ca76d5b26bd18158b672f5136c22a86cfe0ca3c4264bf50f5b30c56d7d6e3" name="aaec2ca76d5b26bd18158b672f5136c22a86cfe0ca3c4264bf50f5b30c56d7d6e3"></a>ThighN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aaec2ca76d5b26bd18158b672f5136c22afcabd2e4c5456b85758b9dd9b659a336" name="aaec2ca76d5b26bd18158b672f5136c22afcabd2e4c5456b85758b9dd9b659a336"></a>ShinN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aaec2ca76d5b26bd18158b672f5136c22a4fcad56b06be36579e384c1b198a52bc" name="aaec2ca76d5b26bd18158b672f5136c22a4fcad56b06be36579e384c1b198a52bc"></a>ThighF&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aaec2ca76d5b26bd18158b672f5136c22a999d4ae624c3fbd00e7e2f6d3178ac5b" name="aaec2ca76d5b26bd18158b672f5136c22a999d4ae624c3fbd00e7e2f6d3178ac5b"></a>ShinF&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aaec2ca76d5b26bd18158b672f5136c22af6f4409fe8dd678ba3e84f2ffaa8fc22" name="aaec2ca76d5b26bd18158b672f5136c22af6f4409fe8dd678ba3e84f2ffaa8fc22"></a>FootN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aaec2ca76d5b26bd18158b672f5136c22adcd7a1438fbaccc335b48b7b6a6c1e23" name="aaec2ca76d5b26bd18158b672f5136c22adcd7a1438fbaccc335b48b7b6a6c1e23"></a>FootF&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aaec2ca76d5b26bd18158b672f5136c22ae93f994f01c537c4e2f7d8528c3eb5e9" name="aaec2ca76d5b26bd18158b672f5136c22ae93f994f01c537c4e2f7d8528c3eb5e9"></a>Count&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a225d9824f015d23fa122586019d29612" name="a225d9824f015d23fa122586019d29612"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a225d9824f015d23fa122586019d29612">&#9670;&#160;</a></span>Joint</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a225d9824f015d23fa122586019d29612">eve::stylize::pixelfx::rig::Joint</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Source joint order; coordinates returned by skeleton use screen y-down. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612ad34d4761444db085a989bca5da9be02b" name="a225d9824f015d23fa122586019d29612ad34d4761444db085a989bca5da9be02b"></a>Pelvis&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612ad96414f5cfbd621bb6368bb260d5240c" name="a225d9824f015d23fa122586019d29612ad96414f5cfbd621bb6368bb260d5240c"></a>Waist&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612a080a546abcbea74459f27ba33313993d" name="a225d9824f015d23fa122586019d29612a080a546abcbea74459f27ba33313993d"></a>Chest&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612a6833e5c3ce1911011c2bb97d48a0a24b" name="a225d9824f015d23fa122586019d29612a6833e5c3ce1911011c2bb97d48a0a24b"></a>Neck&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612a98921133d10fbdb0fb6dbb7b2648befe" name="a225d9824f015d23fa122586019d29612a98921133d10fbdb0fb6dbb7b2648befe"></a>Head&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612ae95a34ce4e7feb3a2939c52ddac5d175" name="a225d9824f015d23fa122586019d29612ae95a34ce4e7feb3a2939c52ddac5d175"></a>Crown&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612a8d601be0ffa8726e1baa6fafcf91929e" name="a225d9824f015d23fa122586019d29612a8d601be0ffa8726e1baa6fafcf91929e"></a>ShoulderN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612a4b6047d4f6dae2a31f02c3979dff93c5" name="a225d9824f015d23fa122586019d29612a4b6047d4f6dae2a31f02c3979dff93c5"></a>ElbowN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612afb147d3a3ed5d55f56723486f9c88f7d" name="a225d9824f015d23fa122586019d29612afb147d3a3ed5d55f56723486f9c88f7d"></a>HandN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612a8cab1e00cdbe7f9d5a6b7af6b4392f57" name="a225d9824f015d23fa122586019d29612a8cab1e00cdbe7f9d5a6b7af6b4392f57"></a>ShoulderF&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612a0237a1b853aba73cf1aecf6f6b9a82b4" name="a225d9824f015d23fa122586019d29612a0237a1b853aba73cf1aecf6f6b9a82b4"></a>ElbowF&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612a0c00ba6951bdc6091ce80cd648d284ec" name="a225d9824f015d23fa122586019d29612a0c00ba6951bdc6091ce80cd648d284ec"></a>HandF&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612a17aaa23ecd8592cdfa43723ceaef7fb3" name="a225d9824f015d23fa122586019d29612a17aaa23ecd8592cdfa43723ceaef7fb3"></a>HipN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612a551a944cef11bdbda78d1501d3ae534e" name="a225d9824f015d23fa122586019d29612a551a944cef11bdbda78d1501d3ae534e"></a>KneeN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612a1f2103003b069d8b3412a1e6872dde93" name="a225d9824f015d23fa122586019d29612a1f2103003b069d8b3412a1e6872dde93"></a>AnkleN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612ab691379c40ce0e60afe96e128d8d00fd" name="a225d9824f015d23fa122586019d29612ab691379c40ce0e60afe96e128d8d00fd"></a>ToeN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612ac23eec34ba9fc597ffa2b66a91524d7e" name="a225d9824f015d23fa122586019d29612ac23eec34ba9fc597ffa2b66a91524d7e"></a>HipF&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612a1fe1912efd8f8babffa209aff19a3cf2" name="a225d9824f015d23fa122586019d29612a1fe1912efd8f8babffa209aff19a3cf2"></a>KneeF&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612a7493aceba5f6fc2c8068402dac7cd869" name="a225d9824f015d23fa122586019d29612a7493aceba5f6fc2c8068402dac7cd869"></a>AnkleF&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612a66f83ef7a3af7268c74e5dcbb4debc6f" name="a225d9824f015d23fa122586019d29612a66f83ef7a3af7268c74e5dcbb4debc6f"></a>ToeF&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a225d9824f015d23fa122586019d29612ae93f994f01c537c4e2f7d8528c3eb5e9" name="a225d9824f015d23fa122586019d29612ae93f994f01c537c4e2f7d8528c3eb5e9"></a>Count&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="ad21d67dc63f66671c20f345026709ceb" name="ad21d67dc63f66671c20f345026709ceb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad21d67dc63f66671c20f345026709ceb">&#9670;&#160;</a></span>PoseField</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceb">eve::stylize::pixelfx::rig::PoseField</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Typed source pose properties; ordinal bits are process-local and are not a persistent format. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba6050cb77ad130996b02ddecdb822b6cd" name="ad21d67dc63f66671c20f345026709ceba6050cb77ad130996b02ddecdb822b6cd"></a>Lean&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba497f1e75bc31c926497e67df9688f51d" name="ad21d67dc63f66671c20f345026709ceba497f1e75bc31c926497e67df9688f51d"></a>Crouch&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709cebac5d6d1002e8ca364762309fe642a2327" name="ad21d67dc63f66671c20f345026709cebac5d6d1002e8ca364762309fe642a2327"></a>Yaw&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709cebaf0e431f65f7d4ebfcc25ce52f573821c" name="ad21d67dc63f66671c20f345026709cebaf0e431f65f7d4ebfcc25ce52f573821c"></a>Fx&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709cebaf766019a16d6507c72ffa4527ceb893d" name="ad21d67dc63f66671c20f345026709cebaf766019a16d6507c72ffa4527ceb893d"></a>Fy&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba73bf6a94cbb822129396b68f05534c1e" name="ad21d67dc63f66671c20f345026709ceba73bf6a94cbb822129396b68f05534c1e"></a>Bx&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba53e5aa2c97fef1555d2511de8218c544" name="ad21d67dc63f66671c20f345026709ceba53e5aa2c97fef1555d2511de8218c544"></a>By&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba7a481745f12fe402a1f998ca298c98f3" name="ad21d67dc63f66671c20f345026709ceba7a481745f12fe402a1f998ca298c98f3"></a>Ffx&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba882289a9576b69eaee9be88e1d57c331" name="ad21d67dc63f66671c20f345026709ceba882289a9576b69eaee9be88e1d57c331"></a>Ffy&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba34e912e18a9d9f90a0448e84b943af20" name="ad21d67dc63f66671c20f345026709ceba34e912e18a9d9f90a0448e84b943af20"></a>Fbx&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba1ad7dd57df85eb8d9b27baa22298a4c1" name="ad21d67dc63f66671c20f345026709ceba1ad7dd57df85eb8d9b27baa22298a4c1"></a>Fby&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba02129bb861061d1a052c592e2dc6b383" name="ad21d67dc63f66671c20f345026709ceba02129bb861061d1a052c592e2dc6b383"></a>X&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba57cec4137b614c87cb4e24a3d003a3e0" name="ad21d67dc63f66671c20f345026709ceba57cec4137b614c87cb4e24a3d003a3e0"></a>Y&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709cebae55bb1ae59b6a64858a85a2f48c53036" name="ad21d67dc63f66671c20f345026709cebae55bb1ae59b6a64858a85a2f48c53036"></a>Sa&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba1fd4ba71d49e7505473733a8f5f530bd" name="ad21d67dc63f66671c20f345026709ceba1fd4ba71d49e7505473733a8f5f530bd"></a>Wl&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba41149b0084a740475ea9b08928702c4f" name="ad21d67dc63f66671c20f345026709ceba41149b0084a740475ea9b08928702c4f"></a>Wz&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709cebaa80d865c12c4d5d9986c33ae4390e1f6" name="ad21d67dc63f66671c20f345026709cebaa80d865c12c4d5d9986c33ae4390e1f6"></a>Twist&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba0d0b4e3b3ded537ba0e471c90904e19e" name="ad21d67dc63f66671c20f345026709ceba0d0b4e3b3ded537ba0e471c90904e19e"></a>Hy&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709cebac6c23ec3b7cd6e1cc19fc4a106643cbf" name="ad21d67dc63f66671c20f345026709cebac6c23ec3b7cd6e1cc19fc4a106643cbf"></a>Hx&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709cebada16f2cb03094a7bacfd9c425df967dc" name="ad21d67dc63f66671c20f345026709cebada16f2cb03094a7bacfd9c425df967dc"></a>Sb&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba6b12be2513bab07567150f54467bc568" name="ad21d67dc63f66671c20f345026709ceba6b12be2513bab07567150f54467bc568"></a>Turn&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba4e47d3258c616ecb98f949bef7c01e7a" name="ad21d67dc63f66671c20f345026709ceba4e47d3258c616ecb98f949bef7c01e7a"></a>Fz&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba338565467469af42c7b06f6238570053" name="ad21d67dc63f66671c20f345026709ceba338565467469af42c7b06f6238570053"></a>Bz&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba9d04e8874dab30ec02d949947df227dd" name="ad21d67dc63f66671c20f345026709ceba9d04e8874dab30ec02d949947df227dd"></a>Fzz&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba4aab6f10a34238e3242712fa8f0d55b8" name="ad21d67dc63f66671c20f345026709ceba4aab6f10a34238e3242712fa8f0d55b8"></a>Bzz&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba18c83669920215a818638ad0e5421e4b" name="ad21d67dc63f66671c20f345026709ceba18c83669920215a818638ad0e5421e4b"></a>Weapon&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba767638472b3725173909771f7d9af6cd" name="ad21d67dc63f66671c20f345026709ceba767638472b3725173909771f7d9af6cd"></a>OffWeapon&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709cebaaada29daee1d64ed0fe907043855cb7e" name="ad21d67dc63f66671c20f345026709cebaaada29daee1d64ed0fe907043855cb7e"></a>Two&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709cebaa3d87a05489b40520afa71a916bdc2c8" name="ad21d67dc63f66671c20f345026709cebaa3d87a05489b40520afa71a916bdc2c8"></a>ArmsFront&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba66f83ef7a3af7268c74e5dcbb4debc6f" name="ad21d67dc63f66671c20f345026709ceba66f83ef7a3af7268c74e5dcbb4debc6f"></a>ToeF&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba9f1dc63c05d5e7d76c4c4d60568cf8b2" name="ad21d67dc63f66671c20f345026709ceba9f1dc63c05d5e7d76c4c4d60568cf8b2"></a>ToeB&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba718f59718640c6506b3721fbc8bf3a4d" name="ad21d67dc63f66671c20f345026709ceba718f59718640c6506b3721fbc8bf3a4d"></a>Pull&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709cebaea1e70bb2131e7d75077bfbbf0caab4e" name="ad21d67dc63f66671c20f345026709cebaea1e70bb2131e7d75077bfbbf0caab4e"></a>Nocked&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba401357e57c765967393ba391a338e89b" name="ad21d67dc63f66671c20f345026709ceba401357e57c765967393ba391a338e89b"></a>Ghost&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709ceba8af5861002f3c157f9ba842bba10aa3f" name="ad21d67dc63f66671c20f345026709ceba8af5861002f3c157f9ba842bba10aa3f"></a>Face&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad21d67dc63f66671c20f345026709cebae93f994f01c537c4e2f7d8528c3eb5e9" name="ad21d67dc63f66671c20f345026709cebae93f994f01c537c4e2f7d8528c3eb5e9"></a>Count&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a5f2503c477d04b65bdf9f60017edc033" name="a5f2503c477d04b65bdf9f60017edc033"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f2503c477d04b65bdf9f60017edc033">&#9670;&#160;</a></span>Weapon</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033">eve::stylize::pixelfx::rig::Weapon</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Authored weapon families with source-owned grip geometry. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a5f2503c477d04b65bdf9f60017edc033a6adf97f83acf6453d4a6a4b1070f3754" name="a5f2503c477d04b65bdf9f60017edc033a6adf97f83acf6453d4a6a4b1070f3754"></a>None&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a5f2503c477d04b65bdf9f60017edc033a6c198603789a4928477eccd5d550b6b2" name="a5f2503c477d04b65bdf9f60017edc033a6c198603789a4928477eccd5d550b6b2"></a>Sword&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a5f2503c477d04b65bdf9f60017edc033ae2369bbd0b9c9a40268c8a5a11e40668" name="a5f2503c477d04b65bdf9f60017edc033ae2369bbd0b9c9a40268c8a5a11e40668"></a>Greatsword&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a5f2503c477d04b65bdf9f60017edc033a1c5c62b5cff296764b792468a69fa041" name="a5f2503c477d04b65bdf9f60017edc033a1c5c62b5cff296764b792468a69fa041"></a>Dagger&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a5f2503c477d04b65bdf9f60017edc033a1b84a9aa056c2d10119875c2508983ec" name="a5f2503c477d04b65bdf9f60017edc033a1b84a9aa056c2d10119875c2508983ec"></a>Spear&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a5f2503c477d04b65bdf9f60017edc033ae16aadf94681c0f97fa7a25d37e3c8c9" name="a5f2503c477d04b65bdf9f60017edc033ae16aadf94681c0f97fa7a25d37e3c8c9"></a>Hammer&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a5f2503c477d04b65bdf9f60017edc033aba29015816109e1654fa7dedd0ef5e08" name="a5f2503c477d04b65bdf9f60017edc033aba29015816109e1654fa7dedd0ef5e08"></a>Scythe&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a5f2503c477d04b65bdf9f60017edc033a734cef5e5aac0f9756c9ea6b28500840" name="a5f2503c477d04b65bdf9f60017edc033a734cef5e5aac0f9756c9ea6b28500840"></a>Claw&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a5f2503c477d04b65bdf9f60017edc033a48fce5d02f6935e50f256d5dedac4437" name="a5f2503c477d04b65bdf9f60017edc033a48fce5d02f6935e50f256d5dedac4437"></a>Bow&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a5f2503c477d04b65bdf9f60017edc033a524b64722661b303ed5754c492c0ef14" name="a5f2503c477d04b65bdf9f60017edc033a524b64722661b303ed5754c492c0ef14"></a>Pistol&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a5f2503c477d04b65bdf9f60017edc033a14f571fdbfded75cb6d48e6645da7934" name="a5f2503c477d04b65bdf9f60017edc033a14f571fdbfded75cb6d48e6645da7934"></a>Launcher&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a5f2503c477d04b65bdf9f60017edc033ac0eab4629ee23a645d4747074335ba60" name="a5f2503c477d04b65bdf9f60017edc033ac0eab4629ee23a645d4747074335ba60"></a>Handle&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">函数说明</h2>
+<a id="a07db64c3fb3bed73ccdefa1a0c831239" name="a07db64c3fb3bed73ccdefa1a0c831239"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07db64c3fb3bed73ccdefa1a0c831239">&#9670;&#160;</a></span>decodePose()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a> &gt; eve::stylize::pixelfx::rig::decodePose </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>document</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decode and validate an owning replacement pose; missing fields use STAND defaults. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">document</td><td>Borrowed schema/version/fields object; unknown fields and versions reject. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Owning pose or structured diagnostic, with no partially published state. @cost Validates a fixed set of scalar fields once per explicit decode; no raster allocation. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, <a class="el" href="namespaceeve.html#a835e96ad5cbfc3e4c4c391a6d039e0c7a902b0d55fddef6f8d651fe1035b7d4bd">eve::Error</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="ECS_8cpp.html#acf26f1505f276ea0dbf631c4bf19727a">fields</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="Rig_8cpp.html#a570dacd6ea00e9e4e72df92a449c0138">member</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a44766ce89c0a6bd59c7e1860e782fc78">eve::UnknownVersion</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a> , 以及 <a class="el" href="PluginProject_8cpp.html#a728b969e374aba4020e39aea7e02e64f">version</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1stylize.html#ae9234a824a58198e750a1b3036042ba5">eve::stylize::exposePixelFx()</a> , 以及 <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html#a7c81e1918e8f9bff317128ee2e70afc6">eve::stylize::pixelfx::rig::PoseTrack::prepare()</a>.</p>
+
+</div>
+</div>
+<a id="a541578f9c45eafd7bd025e33ea93572b" name="a541578f9c45eafd7bd025e33ea93572b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a541578f9c45eafd7bd025e33ea93572b">&#9670;&#160;</a></span>encodePose()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Value.html">Value</a> eve::stylize::pixelfx::rig::encodePose </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a> &amp;&#160;</td>
+          <td class="paramname"><em>pose</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Encode an owning eve.pixelfx.pose v1 input document; no pose references are retained. @cost Copies a fixed set of scalar pose fields once per explicit serialization. </p>
+
+<p class="reference">引用了 <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="ECS_8cpp.html#acf26f1505f276ea0dbf631c4bf19727a">fields</a>, <a class="el" href="Rig_8cpp.html#a570dacd6ea00e9e4e72df92a449c0138">member</a>, <a class="el" href="classeve_1_1Value.html#aec1ab0607c4131a57cf5d0a706aa5d92">eve::Value::object()</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a> , 以及 <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1stylize.html#ae9234a824a58198e750a1b3036042ba5">eve::stylize::exposePixelFx()</a>.</p>
+
+</div>
+</div>
+<a id="a002e3b656f87c866ef3203f617861bc0" name="a002e3b656f87c866ef3203f617861bc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a002e3b656f87c866ef3203f617861bc0">&#9670;&#160;</a></span>jointNames()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> std::span&lt; const std::string_view &gt; eve::stylize::pixelfx::rig::jointNames </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrow immutable joint names for process lifetime; order matches Joint. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1stylize.html#ae9234a824a58198e750a1b3036042ba5">eve::stylize::exposePixelFx()</a>.</p>
+
+</div>
+</div>
+<a id="ace53acf42b7c605248baeb21ad347c92" name="ace53acf42b7c605248baeb21ad347c92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace53acf42b7c605248baeb21ad347c92">&#9670;&#160;</a></span>poseFieldNames()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> std::span&lt; const std::string_view &gt; eve::stylize::pixelfx::rig::poseFieldNames </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrow immutable codec names in PoseField order, valid for process lifetime; concurrent reads are safe. </p>
+<dl class="section return"><dt>返回</dt><dd>Non-owning metadata span; no mutable state, callbacks or allocation after constant-sized initialization. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709cebae93f994f01c537c4e2f7d8528c3eb5e9">Count</a>, <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>, <a class="el" href="ECS_8cpp.html#acf26f1505f276ea0dbf631c4bf19727a">fields</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a> , 以及 <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>.</p>
+
+</div>
+</div>
+<a id="a24ecbea900c45af9b42cd0be4522a2c3" name="a24ecbea900c45af9b42cd0be4522a2c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24ecbea900c45af9b42cd0be4522a2c3">&#9670;&#160;</a></span>rasterCacheKey()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html">AuthoredPose</a> eve::stylize::pixelfx::rig::rasterCacheKey </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html">AuthoredPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>pose</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Build the source posed-cache identity: defined fields, rounded numeric values and airborne clipping. </p>
+<dl class="section note"><dt>注解</dt><dd>Pure process-local identity, not a persisted format; ignores x/y/ghost except y's clipping threshold. @cost One fixed scalar-field pass with no allocations or raster work. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="ECS_8cpp.html#acf26f1505f276ea0dbf631c4bf19727a">fields</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba401357e57c765967393ba391a338e89b">Ghost</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="HomingMissile_8cpp.html#ab86371171518ede03cf68d9cfd682442">M</a>, <a class="el" href="Rig_8cpp.html#a570dacd6ea00e9e4e72df92a449c0138">member</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html#a35b775cff5fdaa423d596e90f31e560a">eve::stylize::pixelfx::rig::AuthoredPose::presence</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709cebae55bb1ae59b6a64858a85a2f48c53036">Sa</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709cebada16f2cb03094a7bacfd9c425df967dc">Sb</a>, <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba6b12be2513bab07567150f54467bc568">Turn</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba1fd4ba71d49e7505473733a8f5f530bd">Wl</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba02129bb861061d1a052c592e2dc6b383">X</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba57cec4137b614c87cb4e24a3d003a3e0">Y</a> , 以及 <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709cebac5d6d1002e8ca364762309fe642a2327">Yaw</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html#a696d84702400f2bdd04435b5b3617166">eve::stylize::pixelfx::ActRenderSession::State::raster()</a>.</p>
+
+</div>
+</div>
+<a id="a10ffc591af5c929d15250fb901339c6b" name="a10ffc591af5c929d15250fb901339c6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10ffc591af5c929d15250fb901339c6b">&#9670;&#160;</a></span>shortfall()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> double eve::stylize::pixelfx::rig::shortfall </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html">Solved</a> &amp;&#160;</td>
+          <td class="paramname"><em>S</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the greatest hand-target shortfall for a solved pose, in logical pixels. </p>
+
+<p class="reference">引用了 <a class="el" href="HolyPillar_8cpp.html#add1a608db25e8e3befb6775a16867611">far</a>, <a class="el" href="Freeze_8cpp.html#ad4bd51cdbe6ba41894905207ed94974f">len</a>, <a class="el" href="Blizzard_8cpp.html#af4dd7a642563f8312e59c8bcce2344f3">near</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <a class="el" href="Boulder_8cpp.html#a98d18a4a54d1290a3f277a1fb514e8d9">S</a> , 以及 <a class="el" href="Achievement_8cpp.html#a020c193a82d20482db5e835758dbdd9c">sub</a>.</p>
+
+</div>
+</div>
+<a id="aec8c72a7848942f3e96a406c119a1299" name="aec8c72a7848942f3e96a406c119a1299"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec8c72a7848942f3e96a406c119a1299">&#9670;&#160;</a></span>skeleton()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Skeleton.html">Skeleton</a> &gt; eve::stylize::pixelfx::rig::skeleton </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a> &amp;&#160;</td>
+          <td class="paramname"><em>pose</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Solve and rotate an owning screen-space skeleton; input is borrowed only until return. @cost Fixed scalar work per pose; no raster allocation or callbacks. </p>
+
+<p class="reference">引用了 <a class="el" href="UnityVegetationPreset_8cpp.html#af1f11291c39b6010d450a6cc8b755b99">at</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a080a546abcbea74459f27ba33313993d">Chest</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22adcd7a1438fbaccc335b48b7b6a6c1e23">FootF</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22af6f4409fe8dd678ba3e84f2ffaa8fc22">FootN</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a98921133d10fbdb0fb6dbb7b2648befe">Head</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Skeleton.html#ab2944b5eda0fdc19a67579920a602c12">eve::stylize::pixelfx::rig::Skeleton::joints</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a6833e5c3ce1911011c2bb97d48a0a24b">Neck</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ad34d4761444db085a989bca5da9be02b">Pelvis</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#adb223317c7f30bc6cd60b70657ecf13d">eve::stylize::pixelfx::PI</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="Boulder_8cpp.html#a98d18a4a54d1290a3f277a1fb514e8d9">S</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a4eeb9573532c91aea1054cdfeff2854f">solve()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a664760e87db3804ccb1dc3bbdfb23206">turnAll()</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a> , 以及 <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ad96414f5cfbd621bb6368bb260d5240c">Waist</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1stylize.html#ae9234a824a58198e750a1b3036042ba5">eve::stylize::exposePixelFx()</a>.</p>
+
+</div>
+</div>
+<a id="a4eeb9573532c91aea1054cdfeff2854f" name="a4eeb9573532c91aea1054cdfeff2854f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4eeb9573532c91aea1054cdfeff2854f">&#9670;&#160;</a></span>solve()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html">Solved</a> &gt; eve::stylize::pixelfx::rig::solve </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a> &amp;&#160;</td>
+          <td class="paramname"><em>pose</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate a pose and solve its fixed-length limbs and body frames without publication. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pose</td><td>Borrowed for this synchronous call; every input is copied before return. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Owning solved state or field diagnostic; no externally observable state changes on failure. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>Caller-thread affine by convention; this pure solver has no globals, RNG, time or callbacks. @cost Fixed work per pose, including up to sixteen pole candidates per armed hand; no raster allocation. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="BurnAway_8cpp.html#a186da13e70f9f18c313243d23b2308d0">A</a>, <a class="el" href="HexRiverMesh_8cpp.html#a95b3f5e9d388a3b295bf3c023de232dc">across</a>, <a class="el" href="RockMesh_8cpp.html#a01441754e4e635f75c1ef0d5dd04b070">axisZ</a>, <a class="el" href="Achievement_8cpp.html#ac9130d1aee637c5335caeca697cb9b19">B</a>, <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="TacticsPath_8cpp.html#afb5c888046070dcfd5008e34354b90d6">best</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a080a546abcbea74459f27ba33313993d">Chest</a>, <a class="el" href="DialoguePayment_8cpp.html#a83ad5ebb4500167c45453f141add02ad">cost</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="DarkExplosion_8cpp.html#adb38bb25adfe6833110d9e3551363207">flat</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22adcd7a1438fbaccc335b48b7b6a6c1e23">FootF</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22af6f4409fe8dd678ba3e84f2ffaa8fc22">FootN</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ac0d3bb0c6b1259dabc6f95ad25f4993e">ForeF</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a294a51fa571d30ccfb1d649d68751cd2">ForeN</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="Curse_8cpp.html#af756039ea8fa9eeada13c4db67b5b5c4">head</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a98921133d10fbdb0fb6dbb7b2648befe">Head</a>, <a class="el" href="SwordSlash_8cpp.html#a0a9471525b4e593c3874452b603787a2">hold</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Freeze_8cpp.html#ad4bd51cdbe6ba41894905207ed94974f">len</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a6833e5c3ce1911011c2bb97d48a0a24b">Neck</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a5f2503c477d04b65bdf9f60017edc033a6adf97f83acf6453d4a6a4b1070f3754">None</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ad34d4761444db085a989bca5da9be02b">Pelvis</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#adb223317c7f30bc6cd60b70657ecf13d">eve::stylize::pixelfx::PI</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html#a414b6667ee3cc0287e5a9e4d44ee5368">eve::stylize::pixelfx::rig::Solved::pose</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#a26fd84d522945b6038221d9e38c7cc39">roll</a>, <a class="el" href="Boulder_8cpp.html#a98d18a4a54d1290a3f277a1fb514e8d9">S</a>, <a class="el" href="Agent_8cpp.html#a40a24ec85daa9ac70aa74e4ca744f838">score</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a999d4ae624c3fbd00e7e2f6d3178ac5b">ShinF</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22afcabd2e4c5456b85758b9dd9b659a336">ShinN</a>, <a class="el" href="Bat_8cpp.html#add91a8c25070b42064145eefea3db728">shoulder</a>, <a class="el" href="Achievement_8cpp.html#a020c193a82d20482db5e835758dbdd9c">sub</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a4fcad56b06be36579e384c1b198a52bc">ThighF</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22a86cfe0ca3c4264bf50f5b30c56d7d6e3">ThighN</a>, <a class="el" href="TreeMesh_8cpp.html#a8b07a56c9e764ad9c06fe53521fcf86d">tilt</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a8f53a853d53616e68dce5e5688ea3311">top</a>, <a class="el" href="ArcaneOrb_8cpp.html#aaefa47f4fdf865c2358c22b542a993e4">turn</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>, <a class="el" href="HexSphereMesh_8cpp.html#a3ac73cb3882ce4d27f939ed60e19fdae">up</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ac7c4d821c0b1a4c3133afab9e066bd4b">UpperF</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22abe18bedf9b820d0c602f07b73e4efc2d">UpperN</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aaec2ca76d5b26bd18158b672f5136c22ad96414f5cfbd621bb6368bb260d5240c">Waist</a>, <a class="el" href="SoulRise_8cpp.html#a8e34bdf15052ccf439b6c9b0ad9a836f">waist</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html#a996ed7569e1cf2e94024775f23cb58f0">eve::stylize::pixelfx::rig::Pose::weapon</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aec8c72a7848942f3e96a406c119a1299">skeleton()</a> , 以及 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer_1_1State.html#a49fceacd22e4202d16fb995d4beed50e">eve::stylize::pixelfx::rig::Rasterizer::State::State()</a>.</p>
+
+</div>
+</div>
+<a id="a8529e6102f7ab8f61f4aebfbd6b8fba8" name="a8529e6102f7ab8f61f4aebfbd6b8fba8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8529e6102f7ab8f61f4aebfbd6b8fba8">&#9670;&#160;</a></span>standPose()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html">AuthoredPose</a> eve::stylize::pixelfx::rig::standPose </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return an owning source STAND pose and its defined fields; no allocation, time, RNG or callbacks. </p>
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#acf26f1505f276ea0dbf631c4bf19727a">fields</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="BuildingFx_8cpp.html#ab77cc972f3ee899689ba053015472ccd">mask</a> , 以及 <a class="el" href="Rig_8cpp.html#ad3aa347ea9d917720c9c166eaf866eb4">stand</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a8874fb6b2d987d07f1e0b6a4e91700bf">eve::stylize::pixelfx::ActRuntime::prepareBounds()</a>.</p>
+
+</div>
+</div>
+<a id="a664760e87db3804ccb1dc3bbdfb23206" name="a664760e87db3804ccb1dc3bbdfb23206"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a664760e87db3804ccb1dc3bbdfb23206">&#9670;&#160;</a></span>turnAll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> void eve::stylize::pixelfx::rig::turnAll </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Solved.html">Solved</a> &amp;&#160;</td>
+          <td class="paramname"><em>state</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>angle</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rotate an owned solved pose about its vertical foot axis; no callbacks or allocations. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">state</td><td>Owned mutable state; no references are retained. </td></tr>
+    <tr><td class="paramname">angle</td><td>Finite radians, validated by the caller's pose boundary. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="PortableWorldSnapshot_8cpp.html#ab8ef1bf8a70cc07c6d55823c390a7e76">angle</a>, <a class="el" href="Assert_8h.html#aea3f8f4629b6e05814f9228e022d10fd">EV_PARAM_CHECK</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="Boulder_8cpp.html#a98d18a4a54d1290a3f277a1fb514e8d9">S</a> , 以及 <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#aec8c72a7848942f3e96a406c119a1299">skeleton()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

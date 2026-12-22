@@ -1,0 +1,287 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::CaveWaterTableInput Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="structeve_1_1procgen_1_1CaveWaterTableInput.html">CaveWaterTableInput</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1procgen_1_1CaveWaterTableInput-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::CaveWaterTableInput Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Inputs for a staged epiphreatic water-table corrosion belt.  
+ <a href="structeve_1_1procgen_1_1CaveWaterTableInput.html#details">More...</a></p>
+
+<p><code>#include &lt;CaveWaterTable.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:abc189fca909f9b68a43219f437aeee03" id="r_abc189fca909f9b68a43219f437aeee03"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1CaveWaterTableInput.html#abc189fca909f9b68a43219f437aeee03">y</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:abc189fca909f9b68a43219f437aeee03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8df326fba4d6fa7296c6284200e3ed7e" id="r_a8df326fba4d6fa7296c6284200e3ed7e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1CaveWaterTableInput.html#a8df326fba4d6fa7296c6284200e3ed7e">passageAngle</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a8df326fba4d6fa7296c6284200e3ed7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d9cc4084c5b3f4d25bfbc911eb7e5e3" id="r_a2d9cc4084c5b3f4d25bfbc911eb7e5e3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1CaveWaterTableInput.html#a2d9cc4084c5b3f4d25bfbc911eb7e5e3">along</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a2d9cc4084c5b3f4d25bfbc911eb7e5e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a420c3fffc99c10859e245d7bcc19b7a4" id="r_a420c3fffc99c10859e245d7bcc19b7a4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1CaveWaterTableInput.html#a420c3fffc99c10859e245d7bcc19b7a4">level</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a420c3fffc99c10859e245d7bcc19b7a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a763420a3332cb8251584df7eea6683b3" id="r_a763420a3332cb8251584df7eea6683b3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1CaveWaterTableInput.html#a763420a3332cb8251584df7eea6683b3">stageDrop</a> = 0.18<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a763420a3332cb8251584df7eea6683b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5a1a21120e6f3eca3ae9df3ab045b37" id="r_ae5a1a21120e6f3eca3ae9df3ab045b37"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1CaveWaterTableInput.html#ae5a1a21120e6f3eca3ae9df3ab045b37">fluctuation</a> = 0.35<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ae5a1a21120e6f3eca3ae9df3ab045b37"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a20f51664034dad579479511fc46ec13a" id="r_a20f51664034dad579479511fc46ec13a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1CaveWaterTableInput.html#a20f51664034dad579479511fc46ec13a">stages</a> = 1</td></tr>
+<tr class="separator:a20f51664034dad579479511fc46ec13a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0216a8e941cb5e9edbde0c2a22566bfe" id="r_a0216a8e941cb5e9edbde0c2a22566bfe"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1CaveWaterTableInput.html#a0216a8e941cb5e9edbde0c2a22566bfe">seed</a> = 0</td></tr>
+<tr class="separator:a0216a8e941cb5e9edbde0c2a22566bfe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Inputs for a staged epiphreatic water-table corrosion belt. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a2d9cc4084c5b3f4d25bfbc911eb7e5e3" name="a2d9cc4084c5b3f4d25bfbc911eb7e5e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d9cc4084c5b3f4d25bfbc911eb7e5e3">&#9670;&#160;</a></span>along</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::CaveWaterTableInput::along = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae5a1a21120e6f3eca3ae9df3ab045b37" name="ae5a1a21120e6f3eca3ae9df3ab045b37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5a1a21120e6f3eca3ae9df3ab045b37">&#9670;&#160;</a></span>fluctuation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::CaveWaterTableInput::fluctuation = 0.35<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a420c3fffc99c10859e245d7bcc19b7a4" name="a420c3fffc99c10859e245d7bcc19b7a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a420c3fffc99c10859e245d7bcc19b7a4">&#9670;&#160;</a></span>level</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::CaveWaterTableInput::level = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8df326fba4d6fa7296c6284200e3ed7e" name="a8df326fba4d6fa7296c6284200e3ed7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8df326fba4d6fa7296c6284200e3ed7e">&#9670;&#160;</a></span>passageAngle</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::CaveWaterTableInput::passageAngle = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0216a8e941cb5e9edbde0c2a22566bfe" name="a0216a8e941cb5e9edbde0c2a22566bfe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0216a8e941cb5e9edbde0c2a22566bfe">&#9670;&#160;</a></span>seed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::procgen::CaveWaterTableInput::seed = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a763420a3332cb8251584df7eea6683b3" name="a763420a3332cb8251584df7eea6683b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a763420a3332cb8251584df7eea6683b3">&#9670;&#160;</a></span>stageDrop</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::CaveWaterTableInput::stageDrop = 0.18<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a20f51664034dad579479511fc46ec13a" name="a20f51664034dad579479511fc46ec13a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20f51664034dad579479511fc46ec13a">&#9670;&#160;</a></span>stages</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::CaveWaterTableInput::stages = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abc189fca909f9b68a43219f437aeee03" name="abc189fca909f9b68a43219f437aeee03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc189fca909f9b68a43219f437aeee03">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::CaveWaterTableInput::y = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/procgen/algorithms/<a class="el" href="CaveWaterTable_8h.html">CaveWaterTable.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

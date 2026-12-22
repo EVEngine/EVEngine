@@ -1,0 +1,250 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: File Members</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contents">
+<div class="textblock">Here is a list of all variables with links to the files they belong to:</div>
+
+<h3><a id="index_l" name="index_l"></a>- l -</h3><ul>
+<li>L&#160;:&#160;<a class="el" href="TeslaCoil_8cpp.html#a2442c8274ae11905a74c1bf95501af09">TeslaCoil.cpp</a>, <a class="el" href="Freeze_8cpp.html#a61b43f3326e96036caf1c76875b794cc">Freeze.cpp</a>, <a class="el" href="WhipCrack_8cpp.html#a047809198cbf2ebfd058ed4c3da89e47">WhipCrack.cpp</a></li>
+<li>l0&#160;:&#160;<a class="el" href="Storm_8cpp.html#aefe12a663a66f84ab21f97ccf78421e1">Storm.cpp</a></li>
+<li>l1&#160;:&#160;<a class="el" href="Storm_8cpp.html#ad7a541093aca44890413459c6248db6c">Storm.cpp</a></li>
+<li>label&#160;:&#160;<a class="el" href="McpArchitectureTools_8cpp.html#a1dd28f5ea7b5b0780013e960944ddaa0">McpArchitectureTools.cpp</a>, <a class="el" href="DnutCompiler_8cpp.html#a1dd28f5ea7b5b0780013e960944ddaa0">DnutCompiler.cpp</a>, <a class="el" href="ComboCounter_8cpp.html#af18a04d69efe2c3ddc25462ca3abb124">ComboCounter.cpp</a>, <a class="el" href="CritNumber_8cpp.html#af18a04d69efe2c3ddc25462ca3abb124">CritNumber.cpp</a></li>
+<li>lake&#160;:&#160;<a class="el" href="HexTerrain_8cpp.html#ab28b55ad58cd09258fe6a4a10f5ff82e">HexTerrain.cpp</a></li>
+<li>lam&#160;:&#160;<a class="el" href="Aurora_8cpp.html#af312b2122f3d219b3f8e12f7563225a5">Aurora.cpp</a>, <a class="el" href="ShadowTendrils_8cpp.html#af312b2122f3d219b3f8e12f7563225a5">ShadowTendrils.cpp</a></li>
+<li>land&#160;:&#160;<a class="el" href="Blessing_8cpp.html#a2ae55264e8ca9d515024dd9f6507f9ec">Blessing.cpp</a></li>
+<li>landCells&#160;:&#160;<a class="el" href="HexMapGenerator_8cpp.html#a24a70f958bd2980173770d5115386e85">HexMapGenerator.cpp</a></li>
+<li>landed&#160;:&#160;<a class="el" href="Exclamation_8cpp.html#a7ad1f0d292503076f162c409b80c8330">Exclamation.cpp</a>, <a class="el" href="Thunderclap_8cpp.html#ad66b082d7f55567dc1e8e02ab16fa0e7">Thunderclap.cpp</a>, <a class="el" href="SwordSlash_8cpp.html#a7ad1f0d292503076f162c409b80c8330">SwordSlash.cpp</a>, <a class="el" href="StarFall_8cpp.html#a7ad1f0d292503076f162c409b80c8330">StarFall.cpp</a>, <a class="el" href="LevelUp_8cpp.html#a7ad1f0d292503076f162c409b80c8330">LevelUp.cpp</a>, <a class="el" href="IcicleFall_8cpp.html#a7ad1f0d292503076f162c409b80c8330">IcicleFall.cpp</a></li>
+<li>landings&#160;:&#160;<a class="el" href="Blessing_8cpp.html#a9eaf406aad18f9ccb99fea001c710abc">Blessing.cpp</a></li>
+<li>landPercentage&#160;:&#160;<a class="el" href="HexMapGenerator_8cpp.html#ab9368240e9e2fe681a1e47e80f6d6efb">HexMapGenerator.cpp</a></li>
+<li>lanes&#160;:&#160;<a class="el" href="DnutCompiler_8cpp.html#a9bec86faf9f0897d0d6febb6d3d77e2e">DnutCompiler.cpp</a></li>
+<li>last&#160;:&#160;<a class="el" href="NinePatch_8cpp.html#a72e27dee31b1c4c6a504fbed29542d97">NinePatch.cpp</a>, <a class="el" href="Glitch_8cpp.html#a72e27dee31b1c4c6a504fbed29542d97">Glitch.cpp</a>, <a class="el" href="Meteor_8cpp.html#a6fce0404dee3df539176394dfb71360a">Meteor.cpp</a></li>
+<li>lastAge&#160;:&#160;<a class="el" href="ActionAttackVfxHandler_8cpp.html#a40ae553f64d79deb64cbf0c2aea07c1e">ActionAttackVfxHandler.cpp</a></li>
+<li>lastCrashAt&#160;:&#160;<a class="el" href="McpRuntimeTools_8cpp.html#ab5008f90aaf50f512f26a9eaa41479c3">McpRuntimeTools.cpp</a></li>
+<li>lastMessage&#160;:&#160;<a class="el" href="SquirrelBinding_8cpp.html#ad9c4253b3eca999b467a7b4cc2c9796f">SquirrelBinding.cpp</a></li>
+<li>lastPath&#160;:&#160;<a class="el" href="EditorHostHotReload_8cpp.html#a231b23ebab142da67296d9e415b49aa7">EditorHostHotReload.cpp</a></li>
+<li>lastResult&#160;:&#160;<a class="el" href="EditorHostHotReload_8cpp.html#a8b14d2d0c6c571eb879d9b99966a791d">EditorHostHotReload.cpp</a></li>
+<li>lastRow&#160;:&#160;<a class="el" href="Heal_8cpp.html#a9b191311d1376976698ff3c2cf547bfd">Heal.cpp</a>, <a class="el" href="WarpIn_8cpp.html#a9b191311d1376976698ff3c2cf547bfd">WarpIn.cpp</a></li>
+<li>lastTear&#160;:&#160;<a class="el" href="ScytheReap_8cpp.html#a022e300d547e9c96d68c825aa87a696f">ScytheReap.cpp</a></li>
+<li>lastU&#160;:&#160;<a class="el" href="SpearSweep_8cpp.html#a49e80c208bc958e33bbb23f39a62902c">SpearSweep.cpp</a>, <a class="el" href="SpinSlash_8cpp.html#a49e80c208bc958e33bbb23f39a62902c">SpinSlash.cpp</a></li>
+<li>lat&#160;:&#160;<a class="el" href="ForceField_8cpp.html#a7972334534f68166121a6e51b0aac2d6">ForceField.cpp</a></li>
+<li>lateral&#160;:&#160;<a class="el" href="ArrowGenerator_8cpp.html#afc5ccde6408c786d0970383f966e8d29">ArrowGenerator.cpp</a>, <a class="el" href="VehicleTires3D_8cpp.html#a235a7f62f01cba2d6829bab76d8b584e">VehicleTires3D.cpp</a></li>
+<li>lateralInverseMass&#160;:&#160;<a class="el" href="ForceBindings_8cpp.html#aa7b4353ebb4ac139cbfda5fc7f708d9a">ForceBindings.cpp</a></li>
+<li>lateralVelocity&#160;:&#160;<a class="el" href="ForceBindings_8cpp.html#a4bff7f6cfdbf47d908eeb3b4c60db937">ForceBindings.cpp</a></li>
+<li>latitudes&#160;:&#160;<a class="el" href="DivineShield_8cpp.html#aa96b89f72439879086fb5cd2d8d68bcf">DivineShield.cpp</a></li>
+<li>lattice&#160;:&#160;<a class="el" href="DiamondWipe_8cpp.html#a24f1151e31ac40b5b1dbc12b3ad6cfef">DiamondWipe.cpp</a></li>
+<li>layer&#160;:&#160;<a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">Pathfinder.cpp</a>, <a class="el" href="MapSpawnLoad_8cpp.html#a541ba2627625c0ce67f43edf5a8bc8d0">MapSpawnLoad.cpp</a></li>
+<li>layerRevision&#160;:&#160;<a class="el" href="Pathfinder_8cpp.html#aab8bfcbd2564f7710c7d40cd5cdb2169">Pathfinder.cpp</a></li>
+<li>layers&#160;:&#160;<a class="el" href="TiledSpawnImport_8cpp.html#a039d4914cfa1d70de86f059c98767071">TiledSpawnImport.cpp</a></li>
+<li>layout&#160;:&#160;<a class="el" href="FloorTextures_8cpp.html#accc3e5dba688a899c37c57e53edddb7f">FloorTextures.cpp</a>, <a class="el" href="ui_2EditorHost_8cpp.html#accc3e5dba688a899c37c57e53edddb7f">EditorHost.cpp</a></li>
+<li>LC&#160;:&#160;<a class="el" href="SlashWipe_8cpp.html#a08e79dc0867759e8f040f763b8f609f2">SlashWipe.cpp</a></li>
+<li>ldrawLibrary&#160;:&#160;<a class="el" href="AssetCommand_8cpp.html#a0775fb9355cb7fa6884d5d4eca7f7686">AssetCommand.cpp</a></li>
+<li>leafScale&#160;:&#160;<a class="el" href="TreeMesh_8cpp.html#ab9c88b1d7c3bc2695133c96719a6c56a">TreeMesh.cpp</a></li>
+<li>lean&#160;:&#160;<a class="el" href="Grass_8cpp.html#ae8b4162664b18c72979e3dcf34858dac">Grass.cpp</a>, <a class="el" href="EarthSpike_8cpp.html#a5943e0c54ed1c78e4f8ac00c99f2a251">EarthSpike.cpp</a>, <a class="el" href="FrostNova_8cpp.html#a5943e0c54ed1c78e4f8ac00c99f2a251">FrostNova.cpp</a>, <a class="el" href="GraspingHands_8cpp.html#a5943e0c54ed1c78e4f8ac00c99f2a251">GraspingHands.cpp</a>, <a class="el" href="IceSpikes_8cpp.html#a5943e0c54ed1c78e4f8ac00c99f2a251">IceSpikes.cpp</a>, <a class="el" href="ShadowTendrils_8cpp.html#a5943e0c54ed1c78e4f8ac00c99f2a251">ShadowTendrils.cpp</a>, <a class="el" href="ShatterDeath_8cpp.html#a5943e0c54ed1c78e4f8ac00c99f2a251">ShatterDeath.cpp</a>, <a class="el" href="Slime_8cpp.html#a5943e0c54ed1c78e4f8ac00c99f2a251">Slime.cpp</a>, <a class="el" href="Thorns_8cpp.html#a5943e0c54ed1c78e4f8ac00c99f2a251">Thorns.cpp</a></li>
+<li>lease&#160;:&#160;<a class="el" href="PrefabActionCapabilities_8cpp.html#ac1e879ba858768ec5f3c8454d722a29b">PrefabActionCapabilities.cpp</a>, <a class="el" href="UIAutomationCapabilities_8cpp.html#a6881b25f38fea427d6767786f9aff8d6">UIAutomationCapabilities.cpp</a></li>
+<li>leavesPerPlane&#160;:&#160;<a class="el" href="TreeMesh_8cpp.html#a087e9ddce8a8ace3efea19fa66d7dc2c">TreeMesh.cpp</a></li>
+<li>left&#160;:&#160;<a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">HexSphereMesh.cpp</a>, <a class="el" href="HexTerrainMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">HexTerrainMesh.cpp</a>, <a class="el" href="MeshContactBlend_8cpp.html#a4ca6cf8e6cbae677eb95d2248b5bb21e">MeshContactBlend.cpp</a>, <a class="el" href="RPGBalance_8cpp.html#a143abc2b8cfc9024560a257698a33cf0">RPGBalance.cpp</a>, <a class="el" href="SettlementRules_8cpp.html#a9e18ff64ccfde0a8ba47196c3d7dce72">SettlementRules.cpp</a>, <a class="el" href="SoulRise_8cpp.html#aef0ceba738a4b7216ac568b5a5c137d3">SoulRise.cpp</a>, <a class="el" href="WorldAnchorProjection_8cpp.html#a7d10b0c779bad3aabf067d52035f7052">WorldAnchorProjection.cpp</a></li>
+<li>leftCell&#160;:&#160;<a class="el" href="HexSphereMesh_8cpp.html#a44f171d9a30c160e67d3e2720352e408">HexSphereMesh.cpp</a>, <a class="el" href="HexTerrainMesh_8cpp.html#a44f171d9a30c160e67d3e2720352e408">HexTerrainMesh.cpp</a></li>
+<li>leg&#160;:&#160;<a class="el" href="Frog_8cpp.html#ae9466e5f8d16530c215c3c542f06184f">Frog.cpp</a>, <a class="el" href="RootSnare_8cpp.html#ae9466e5f8d16530c215c3c542f06184f">RootSnare.cpp</a></li>
+<li>len&#160;:&#160;<a class="el" href="Freeze_8cpp.html#ad4bd51cdbe6ba41894905207ed94974f">Freeze.cpp</a>, <a class="el" href="Meteor_8cpp.html#a5814ca9c91e276225814c38abb17e6f5">Meteor.cpp</a>, <a class="el" href="Rain_8cpp.html#ad4bd51cdbe6ba41894905207ed94974f">Rain.cpp</a>, <a class="el" href="TeslaCoil_8cpp.html#afed088663f8704004425cdae2120b9b3">TeslaCoil.cpp</a></li>
+<li>len0&#160;:&#160;<a class="el" href="Blizzard_8cpp.html#a0d58eff7fcb82a19f54f94fd85df9305">Blizzard.cpp</a></li>
+<li>len1&#160;:&#160;<a class="el" href="Blizzard_8cpp.html#a7fd739280c259fa257a931e89688c7a2">Blizzard.cpp</a></li>
+<li>length&#160;:&#160;<a class="el" href="HammerSmash_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">HammerSmash.cpp</a>, <a class="el" href="HealAoe_8cpp.html#a9f59b34b1f25fe00023291b678246bcc">HealAoe.cpp</a>, <a class="el" href="HealingBloom_8cpp.html#a9f59b34b1f25fe00023291b678246bcc">HealingBloom.cpp</a>, <a class="el" href="HitFlash_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">HitFlash.cpp</a>, <a class="el" href="HitSpark_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">HitSpark.cpp</a>, <a class="el" href="Jellyfish_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">Jellyfish.cpp</a>, <a class="el" href="LevelUp_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">LevelUp.cpp</a>, <a class="el" href="PixelDissolve_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">PixelDissolve.cpp</a>, <a class="el" href="QuestComplete_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">QuestComplete.cpp</a>, <a class="el" href="Smite_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">Smite.cpp</a>, <a class="el" href="Thrust_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">Thrust.cpp</a>, <a class="el" href="Uppercut_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">Uppercut.cpp</a>, <a class="el" href="WaterSplash_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">WaterSplash.cpp</a>, <a class="el" href="ShadowTendrils_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">ShadowTendrils.cpp</a>, <a class="el" href="Bat_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">Bat.cpp</a>, <a class="el" href="GraspingHands_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">GraspingHands.cpp</a>, <a class="el" href="RoadTraffic_8cpp.html#a6150639f5295064e97e299a9206d16b1">RoadTraffic.cpp</a>, <a class="el" href="UrbanGenerator_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">UrbanGenerator.cpp</a>, <a class="el" href="AcidSplash_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">AcidSplash.cpp</a>, <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">Joint2DBindings.cpp</a>, <a class="el" href="BluntHit_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">BluntHit.cpp</a>, <a class="el" href="CartoonPow_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">CartoonPow.cpp</a>, <a class="el" href="ChestOpen_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">ChestOpen.cpp</a>, <a class="el" href="ComboCounter_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">ComboCounter.cpp</a>, <a class="el" href="Countdown_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">Countdown.cpp</a>, <a class="el" href="CritNumber_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">CritNumber.cpp</a>, <a class="el" href="DamageNumber_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">DamageNumber.cpp</a>, <a class="el" href="Eclipse_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">Eclipse.cpp</a>, <a class="el" href="Frozen_8cpp.html#a928b11f5716331f0b89abe7d8d4124b4">Frozen.cpp</a></li>
+<li>lengthFalloff&#160;:&#160;<a class="el" href="TreeMesh_8cpp.html#a0b4c0c791b68e95b5d272f4f2cf75350">TreeMesh.cpp</a></li>
+<li>lengths&#160;:&#160;<a class="el" href="Bat_8cpp.html#a3ff90ccd84aafcb00d26084b4566000d">Bat.cpp</a></li>
+<li>letters&#160;:&#160;<a class="el" href="CartoonPow_8cpp.html#a1fa5cbfe7e38b6ab240f2b507694fa8a">CartoonPow.cpp</a>, <a class="el" href="LevelUp_8cpp.html#a92fe2355208e5583ff0c79522be3e5e5">LevelUp.cpp</a></li>
+<li>level&#160;:&#160;<a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">ModuleAssembly.cpp</a>, <a class="el" href="LevelUp_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">LevelUp.cpp</a></li>
+<li>levels&#160;:&#160;<a class="el" href="Haste_8cpp.html#a1dd2b07f6189b55ca8b43134ff6a3e19">Haste.cpp</a></li>
+<li>lid&#160;:&#160;<a class="el" href="ChestOpen_8cpp.html#ad321647ce89ca79cb0eda955a3e49fa2">ChestOpen.cpp</a>, <a class="el" href="BarrelExplosion_8cpp.html#ae878de3fef15a943fe19f3c7d096dfb0">BarrelExplosion.cpp</a></li>
+<li>life&#160;:&#160;<a class="el" href="RootSnare_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">RootSnare.cpp</a>, <a class="el" href="Resurrection_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">Resurrection.cpp</a>, <a class="el" href="RespawnBeam_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">RespawnBeam.cpp</a>, <a class="el" href="Quake_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">Quake.cpp</a>, <a class="el" href="Poof_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">Poof.cpp</a>, <a class="el" href="PlasmaExplosion_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">PlasmaExplosion.cpp</a>, <a class="el" href="Nuke_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">Nuke.cpp</a>, <a class="el" href="Meteor_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">Meteor.cpp</a>, <a class="el" href="ManaBurst_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">ManaBurst.cpp</a>, <a class="el" href="MagicMissile_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">MagicMissile.cpp</a>, <a class="el" href="MagicCircleCast_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">MagicCircleCast.cpp</a>, <a class="el" href="LightningStrike_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">LightningStrike.cpp</a>, <a class="el" href="LifeSteal_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">LifeSteal.cpp</a>, <a class="el" href="LevelUp_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">LevelUp.cpp</a>, <a class="el" href="IceShatter_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">IceShatter.cpp</a>, <a class="el" href="Implosion_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">Implosion.cpp</a>, <a class="el" href="IcicleFall_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">IcicleFall.cpp</a>, <a class="el" href="IceSpikes_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">IceSpikes.cpp</a>, <a class="el" href="GroundSlam_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">GroundSlam.cpp</a>, <a class="el" href="SpawnPortal_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">SpawnPortal.cpp</a>, <a class="el" href="ZapHit_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">ZapHit.cpp</a>, <a class="el" href="WaveCrash_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">WaveCrash.cpp</a>, <a class="el" href="VineWhip_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">VineWhip.cpp</a>, <a class="el" href="TimeStop_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">TimeStop.cpp</a>, <a class="el" href="Thunderclap_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">Thunderclap.cpp</a>, <a class="el" href="Thorns_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">Thorns.cpp</a>, <a class="el" href="SummonRise_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">SummonRise.cpp</a>, <a class="el" href="StarFall_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">StarFall.cpp</a>, <a class="el" href="SporeBurst_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">SporeBurst.cpp</a>, <a class="el" href="ScytheReap_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">ScytheReap.cpp</a>, <a class="el" href="SoulRise_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">SoulRise.cpp</a>, <a class="el" href="SnowflakeBurst_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">SnowflakeBurst.cpp</a>, <a class="el" href="SmokeBomb_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">SmokeBomb.cpp</a>, <a class="el" href="Smite_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">Smite.cpp</a>, <a class="el" href="SmallExplosion_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">SmallExplosion.cpp</a>, <a class="el" href="ShootingStars_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">ShootingStars.cpp</a>, <a class="el" href="ShatterDeath_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">ShatterDeath.cpp</a>, <a class="el" href="ShadowTendrils_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">ShadowTendrils.cpp</a>, <a class="el" href="Boulder_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">Boulder.cpp</a>, <a class="el" href="DirtExplosion_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">DirtExplosion.cpp</a>, <a class="el" href="DarkExplosion_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">DarkExplosion.cpp</a>, <a class="el" href="Curse_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">Curse.cpp</a>, <a class="el" href="CollectBurst_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">CollectBurst.cpp</a>, <a class="el" href="CoinDrop_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">CoinDrop.cpp</a>, <a class="el" href="ChestOpen_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">ChestOpen.cpp</a>, <a class="el" href="ChargeUp_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">ChargeUp.cpp</a>, <a class="el" href="ChainLightning_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">ChainLightning.cpp</a>, <a class="el" href="CartoonPow_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">CartoonPow.cpp</a>, <a class="el" href="HexSigil_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">HexSigil.cpp</a>, <a class="el" href="BluntHit_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">BluntHit.cpp</a>, <a class="el" href="BlinkOut_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">BlinkOut.cpp</a>, <a class="el" href="BlinkIn_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">BlinkIn.cpp</a>, <a class="el" href="BigExplosion_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">BigExplosion.cpp</a>, <a class="el" href="BarrelExplosion_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">BarrelExplosion.cpp</a>, <a class="el" href="ArcaneMissiles_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">ArcaneMissiles.cpp</a>, <a class="el" href="ActRuntime_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">ActRuntime.cpp</a>, <a class="el" href="AcidSplash_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">AcidSplash.cpp</a>, <a class="el" href="DissolveBurn_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">DissolveBurn.cpp</a>, <a class="el" href="HomingMissile_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">HomingMissile.cpp</a>, <a class="el" href="HealingBloom_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">HealingBloom.cpp</a>, <a class="el" href="HealAoe_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">HealAoe.cpp</a>, <a class="el" href="Heal_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">Heal.cpp</a>, <a class="el" href="Grenade_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">Grenade.cpp</a>, <a class="el" href="GraspingHands_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">GraspingHands.cpp</a>, <a class="el" href="FrostNova_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">FrostNova.cpp</a>, <a class="el" href="Freeze_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">Freeze.cpp</a>, <a class="el" href="FlyingSkull_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">FlyingSkull.cpp</a>, <a class="el" href="FireworkRocket_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">FireworkRocket.cpp</a>, <a class="el" href="FireworkBurst_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">FireworkBurst.cpp</a>, <a class="el" href="FireRing_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">FireRing.cpp</a>, <a class="el" href="FeatherBurst_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">FeatherBurst.cpp</a>, <a class="el" href="EmpBlast_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">EmpBlast.cpp</a>, <a class="el" href="EggHatch_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">EggHatch.cpp</a>, <a class="el" href="EarthSpike_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">EarthSpike.cpp</a>, <a class="el" href="Disintegrate_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">Disintegrate.cpp</a>, <a class="el" href="FlamePillar_8cpp.html#a80d455e15ddc17ccfb9c284a947ac183">FlamePillar.cpp</a></li>
+<li>life0&#160;:&#160;<a class="el" href="Clouds_8cpp.html#ae3bb4d756f0d4dc46cc0b23e2e3fd613">Clouds.cpp</a></li>
+<li>life1&#160;:&#160;<a class="el" href="Clouds_8cpp.html#ae0d61b31b5e8f3be24ac5de37e262fb0">Clouds.cpp</a></li>
+<li>lifeFraction&#160;:&#160;<a class="el" href="PlasmaShot_8cpp.html#a707753cdbd41bbc0e7611f679fdb37e6">PlasmaShot.cpp</a></li>
+<li>lifetime&#160;:&#160;<a class="el" href="Joint2DBindings_8cpp.html#acb8c56924b6437938d12471ec2ccfe3c">Joint2DBindings.cpp</a>, <a class="el" href="PhysicsWorldQueries_8cpp.html#acb8c56924b6437938d12471ec2ccfe3c">PhysicsWorldQueries.cpp</a></li>
+<li>lifetimeOps&#160;:&#160;<a class="el" href="SpellFragmentCompiler_8cpp.html#a15dea9d4fb207e75fb66de2c7e17b407">SpellFragmentCompiler.cpp</a></li>
+<li>lift&#160;:&#160;<a class="el" href="Bat_8cpp.html#a0135de314be8f4ce4d84b72957d4582c">Bat.cpp</a>, <a class="el" href="BluntHit_8cpp.html#a0135de314be8f4ce4d84b72957d4582c">BluntHit.cpp</a>, <a class="el" href="Disintegrate_8cpp.html#a0135de314be8f4ce4d84b72957d4582c">Disintegrate.cpp</a>, <a class="el" href="TractorBeam_8cpp.html#a0135de314be8f4ce4d84b72957d4582c">TractorBeam.cpp</a></li>
+<li>lifted&#160;:&#160;<a class="el" href="WarpOut_8cpp.html#a6382230ccc5d66808e87821bfcc3f6a4">WarpOut.cpp</a></li>
+<li>liftSlope&#160;:&#160;<a class="el" href="ForceBindings_8cpp.html#a03d05bb7ccb4ac419db5f8eb7dbdb667">ForceBindings.cpp</a></li>
+<li>light&#160;:&#160;<a class="el" href="Shadow_8cpp.html#a6d1763a0649bb8d1e7bb07e1f9f63a02">Shadow.cpp</a>, <a class="el" href="SmallExplosion_8cpp.html#a2b9660adee6c44c56ee418b1f697b750">SmallExplosion.cpp</a>, <a class="el" href="PixelFxActBindings_8cpp.html#ab36d5e61930fa9082c6adc3580db5cf3">PixelFxActBindings.cpp</a>, <a class="el" href="ChestOpen_8cpp.html#ac18a65c61bd84fbd2f45e846f6676324">ChestOpen.cpp</a>, <a class="el" href="FlamePillar_8cpp.html#a2b9660adee6c44c56ee418b1f697b750">FlamePillar.cpp</a></li>
+<li>lightColor&#160;:&#160;<a class="el" href="webgpu_2GraphicsDeferredLighting_8cpp.html#a1591ea0f27f1977991944f530de58061">GraphicsDeferredLighting.cpp</a>, <a class="el" href="GraphicsVirtualGeometry_8cpp.html#a1591ea0f27f1977991944f530de58061">GraphicsVirtualGeometry.cpp</a></li>
+<li>lightDir&#160;:&#160;<a class="el" href="webgpu_2GraphicsDeferredLighting_8cpp.html#a5c1ba42a2425ee119b707f90769face3">GraphicsDeferredLighting.cpp</a>, <a class="el" href="GraphicsVirtualGeometry_8cpp.html#a5c1ba42a2425ee119b707f90769face3">GraphicsVirtualGeometry.cpp</a></li>
+<li>lighting&#160;:&#160;<a class="el" href="RenderSystem3D_8cpp.html#aca19a5737361a1d9d610c1ca0936eda9">RenderSystem3D.cpp</a></li>
+<li>lightProbeUsage&#160;:&#160;<a class="el" href="RenderSystem3D_8cpp.html#a7f47ac49edd0e3aed25867ac277d0ff9">RenderSystem3D.cpp</a></li>
+<li>lights&#160;:&#160;<a class="el" href="Nuke_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Nuke.cpp</a>, <a class="el" href="ShadowTendrils_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">ShadowTendrils.cpp</a>, <a class="el" href="Parry_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Parry.cpp</a>, <a class="el" href="Petrified_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Petrified.cpp</a>, <a class="el" href="PlasmaExplosion_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">PlasmaExplosion.cpp</a>, <a class="el" href="Poof_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Poof.cpp</a>, <a class="el" href="Quake_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Quake.cpp</a>, <a class="el" href="QuestComplete_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">QuestComplete.cpp</a>, <a class="el" href="RespawnBeam_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">RespawnBeam.cpp</a>, <a class="el" href="Resurrection_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Resurrection.cpp</a>, <a class="el" href="Ricochet_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Ricochet.cpp</a>, <a class="el" href="RootSnare_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">RootSnare.cpp</a>, <a class="el" href="ScytheReap_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">ScytheReap.cpp</a>, <a class="el" href="HitSpark_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">HitSpark.cpp</a>, <a class="el" href="Meteor_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Meteor.cpp</a>, <a class="el" href="ManaBurst_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">ManaBurst.cpp</a>, <a class="el" href="MagicMissile_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">MagicMissile.cpp</a>, <a class="el" href="MagicCircleCast_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">MagicCircleCast.cpp</a>, <a class="el" href="LightningStrike_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">LightningStrike.cpp</a>, <a class="el" href="LifeSteal_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">LifeSteal.cpp</a>, <a class="el" href="LevelUp_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">LevelUp.cpp</a>, <a class="el" href="Iris_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Iris.cpp</a>, <a class="el" href="Implosion_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Implosion.cpp</a>, <a class="el" href="IcicleFall_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">IcicleFall.cpp</a>, <a class="el" href="IceSpikes_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">IceSpikes.cpp</a>, <a class="el" href="IceShatter_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">IceShatter.cpp</a>, <a class="el" href="HomingMissile_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">HomingMissile.cpp</a>, <a class="el" href="HolyPillar_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">HolyPillar.cpp</a>, <a class="el" href="SoulRise_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">SoulRise.cpp</a>, <a class="el" href="StarIris_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">StarIris.cpp</a>, <a class="el" href="ZapHit_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">ZapHit.cpp</a>, <a class="el" href="WhipCrack_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">WhipCrack.cpp</a>, <a class="el" href="WaveCrash_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">WaveCrash.cpp</a>, <a class="el" href="WaterSplash_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">WaterSplash.cpp</a>, <a class="el" href="WarpOut_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">WarpOut.cpp</a>, <a class="el" href="WarpIn_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">WarpIn.cpp</a>, <a class="el" href="VineWhip_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">VineWhip.cpp</a>, <a class="el" href="Uppercut_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Uppercut.cpp</a>, <a class="el" href="TimeStop_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">TimeStop.cpp</a>, <a class="el" href="Thunderclap_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Thunderclap.cpp</a>, <a class="el" href="Thrust_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Thrust.cpp</a>, <a class="el" href="Thorns_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Thorns.cpp</a>, <a class="el" href="SummonRise_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">SummonRise.cpp</a>, <a class="el" href="ShatterDeath_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">ShatterDeath.cpp</a>, <a class="el" href="StarFall_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">StarFall.cpp</a>, <a class="el" href="SporeBurst_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">SporeBurst.cpp</a>, <a class="el" href="SpinSlash_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">SpinSlash.cpp</a>, <a class="el" href="SpearSweep_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">SpearSweep.cpp</a>, <a class="el" href="SpawnPortal_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">SpawnPortal.cpp</a>, <a class="el" href="SnowflakeBurst_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">SnowflakeBurst.cpp</a>, <a class="el" href="SmokeBomb_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">SmokeBomb.cpp</a>, <a class="el" href="Smite_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Smite.cpp</a>, <a class="el" href="SmallExplosion_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">SmallExplosion.cpp</a>, <a class="el" href="SlashWipe_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">SlashWipe.cpp</a>, <a class="el" href="SignalFlare_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">SignalFlare.cpp</a>, <a class="el" href="ShieldBlock_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">ShieldBlock.cpp</a>, <a class="el" href="ShatterWipe_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">ShatterWipe.cpp</a>, <a class="el" href="Cannonball_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Cannonball.cpp</a>, <a class="el" href="DaggerFlurry_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">DaggerFlurry.cpp</a>, <a class="el" href="Curse_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Curse.cpp</a>, <a class="el" href="CritNumber_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">CritNumber.cpp</a>, <a class="el" href="CritHit_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">CritHit.cpp</a>, <a class="el" href="Countdown_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Countdown.cpp</a>, <a class="el" href="Confetti_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Confetti.cpp</a>, <a class="el" href="ComboCounter_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">ComboCounter.cpp</a>, <a class="el" href="CollectBurst_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">CollectBurst.cpp</a>, <a class="el" href="CoinDrop_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">CoinDrop.cpp</a>, <a class="el" href="CoinCollect_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">CoinCollect.cpp</a>, <a class="el" href="ClawSwipe_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">ClawSwipe.cpp</a>, <a class="el" href="ChestOpen_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">ChestOpen.cpp</a>, <a class="el" href="ChargeUp_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">ChargeUp.cpp</a>, <a class="el" href="ChainLightning_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">ChainLightning.cpp</a>, <a class="el" href="HexSigil_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">HexSigil.cpp</a>, <a class="el" href="BurnAway_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">BurnAway.cpp</a>, <a class="el" href="BulletImpact_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">BulletImpact.cpp</a>, <a class="el" href="Boulder_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Boulder.cpp</a>, <a class="el" href="BluntHit_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">BluntHit.cpp</a>, <a class="el" href="BlinkOut_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">BlinkOut.cpp</a>, <a class="el" href="BlinkIn_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">BlinkIn.cpp</a>, <a class="el" href="BigExplosion_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">BigExplosion.cpp</a>, <a class="el" href="BarrelExplosion_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">BarrelExplosion.cpp</a>, <a class="el" href="ArcaneMissiles_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">ArcaneMissiles.cpp</a>, <a class="el" href="AcidSplash_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">AcidSplash.cpp</a>, <a class="el" href="Achievement_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Achievement.cpp</a>, <a class="el" href="GraphicsCapabilities_8cpp.html#a077dda809960357baa7871349cb24855">GraphicsCapabilities.cpp</a>, <a class="el" href="HitFlash_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">HitFlash.cpp</a>, <a class="el" href="DarkExplosion_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">DarkExplosion.cpp</a>, <a class="el" href="HeavyCleave_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">HeavyCleave.cpp</a>, <a class="el" href="HeartLost_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">HeartLost.cpp</a>, <a class="el" href="HealthBarHit_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">HealthBarHit.cpp</a>, <a class="el" href="HealingBloom_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">HealingBloom.cpp</a>, <a class="el" href="HealAoe_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">HealAoe.cpp</a>, <a class="el" href="Heal_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Heal.cpp</a>, <a class="el" href="HammerSmash_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">HammerSmash.cpp</a>, <a class="el" href="GroundSlam_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">GroundSlam.cpp</a>, <a class="el" href="Grenade_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Grenade.cpp</a>, <a class="el" href="GraspingHands_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">GraspingHands.cpp</a>, <a class="el" href="Geyser_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Geyser.cpp</a>, <a class="el" href="FrostNova_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">FrostNova.cpp</a>, <a class="el" href="Freeze_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Freeze.cpp</a>, <a class="el" href="FireworkRocket_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">FireworkRocket.cpp</a>, <a class="el" href="FireworkBurst_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">FireworkBurst.cpp</a>, <a class="el" href="FireRing_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">FireRing.cpp</a>, <a class="el" href="FeatherBurst_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">FeatherBurst.cpp</a>, <a class="el" href="Exclamation_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Exclamation.cpp</a>, <a class="el" href="EmpBlast_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">EmpBlast.cpp</a>, <a class="el" href="EggHatch_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">EggHatch.cpp</a>, <a class="el" href="EarthSpike_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">EarthSpike.cpp</a>, <a class="el" href="DoubleSlash_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">DoubleSlash.cpp</a>, <a class="el" href="DissolveBurn_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">DissolveBurn.cpp</a>, <a class="el" href="Disintegrate_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">Disintegrate.cpp</a>, <a class="el" href="DirtExplosion_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">DirtExplosion.cpp</a>, <a class="el" href="DamageNumber_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">DamageNumber.cpp</a>, <a class="el" href="FlamePillar_8cpp.html#a6b44ae492363cf1900f1409f9c2e7935">FlamePillar.cpp</a></li>
+<li>lightVP&#160;:&#160;<a class="el" href="Shadow_8cpp.html#a6ae17a7864cf0b40731948d9367a2cef">Shadow.cpp</a></li>
+<li>limit&#160;:&#160;<a class="el" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">TreeMesh.cpp</a></li>
+<li>limits&#160;:&#160;<a class="el" href="AnimFullBodyIK_8cpp.html#aeda48b4af1772698a3088b1355e25b13">AnimFullBodyIK.cpp</a>, <a class="el" href="UnityVegetationPreset_8cpp.html#ac305f1e828b2cf82b0d6fed8194ce85c">UnityVegetationPreset.cpp</a></li>
+<li>line&#160;:&#160;<a class="el" href="ScriptStructure_8cpp.html#a05ef0c4dbeec4fc8ccb225de9c26d896">ScriptStructure.cpp</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a05ef0c4dbeec4fc8ccb225de9c26d896">ProjectIndexGraph.cpp</a>, <a class="el" href="ConversationImporter_8cpp.html#a41ebd28ef1d7c6ade45642cb6acc1039">ConversationImporter.cpp</a>, <a class="el" href="DnutParser_8cpp.html#a41ebd28ef1d7c6ade45642cb6acc1039">DnutParser.cpp</a>, <a class="el" href="ConversationDialect_8cpp.html#a41ebd28ef1d7c6ade45642cb6acc1039">ConversationDialect.cpp</a>, <a class="el" href="DnutCompiler_8cpp.html#a41ebd28ef1d7c6ade45642cb6acc1039">DnutCompiler.cpp</a>, <a class="el" href="SettlementRules_8cpp.html#a053c9ceec697d4fbb801bcd7bc06d139">SettlementRules.cpp</a>, <a class="el" href="SoulDrain_8cpp.html#a178448bb4d6d83c01610fec5d40f7c5c">SoulDrain.cpp</a></li>
+<li>linear&#160;:&#160;<a class="el" href="ForceBindings_8cpp.html#aa7d568a84fe0f3179836f663743d6be2">ForceBindings.cpp</a>, <a class="el" href="VehicleTires3D_8cpp.html#a36219af616a4d8ad08991861df056970">VehicleTires3D.cpp</a>, <a class="el" href="Coupling3DStep_8cpp.html#a60f0add37dfc8d397deb2731f05ce1f6">Coupling3DStep.cpp</a></li>
+<li>lines&#160;:&#160;<a class="el" href="UnityVegetationPreset_8cpp.html#a04e3df4951a6df4882a716dce2fc166c">UnityVegetationPreset.cpp</a>, <a class="el" href="Thrust_8cpp.html#abf7637e921518d5f64af3bdc663478ea">Thrust.cpp</a>, <a class="el" href="SoulDrain_8cpp.html#a32939685e64849e342f8a29e663ba805">SoulDrain.cpp</a>, <a class="el" href="Poof_8cpp.html#a88ad6acbf88e2b450b9c2594a825f72d">Poof.cpp</a>, <a class="el" href="HitFlash_8cpp.html#a582190a7a28cf35c81613fd4cde56a8c">HitFlash.cpp</a>, <a class="el" href="HammerSmash_8cpp.html#a5e5df94f3ce94a66d5695943ededc5ef">HammerSmash.cpp</a>, <a class="el" href="CritNumber_8cpp.html#af2ed61cfb8ae6adc17696028a7520c4a">CritNumber.cpp</a>, <a class="el" href="CartoonPow_8cpp.html#a99de425fa32b4f5c5f1115987b38391e">CartoonPow.cpp</a>, <a class="el" href="HeavyCleave_8cpp.html#a5e5df94f3ce94a66d5695943ededc5ef">HeavyCleave.cpp</a></li>
+<li>link&#160;:&#160;<a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">Joint2DBindings.cpp</a></li>
+<li>list&#160;:&#160;<a class="el" href="Thorns_8cpp.html#a1f9bb8f4924de20afffa3e797650981b">Thorns.cpp</a></li>
+<li>listeners&#160;:&#160;<a class="el" href="Capability_8cpp.html#ad2aa2f85f5727288db0c2d11540ff084">Capability.cpp</a></li>
+<li>LIT&#160;:&#160;<a class="el" href="BurnAway_8cpp.html#af5043a97d4bf51c1afa65fc61d193c5b">BurnAway.cpp</a></li>
+<li>lit&#160;:&#160;<a class="el" href="Freeze_8cpp.html#a639ac857fceb50a9cc69a8c138943b6e">Freeze.cpp</a>, <a class="el" href="HeavyLanding_8cpp.html#ae3c0508047602fc2d4cb375beb899c68">HeavyLanding.cpp</a>, <a class="el" href="IceCrystal_8cpp.html#a639ac857fceb50a9cc69a8c138943b6e">IceCrystal.cpp</a>, <a class="el" href="StormCloud_8cpp.html#acdd3b744e84d087d248269f91a72fc55">StormCloud.cpp</a>, <a class="el" href="stylize_2pixelfx_2Waterfall_8cpp.html#a831876ab02d11cd02439e868e2ae6c89">Waterfall.cpp</a></li>
+<li>literal&#160;:&#160;<a class="el" href="SettlementRules_8cpp.html#a8f1388fa9a6e766ec51debbd2849ebe5">SettlementRules.cpp</a></li>
+<li>litter&#160;:&#160;<a class="el" href="FallingLeaves_8cpp.html#a8f232a890438f8c58a19f5114e7127cf">FallingLeaves.cpp</a></li>
+<li>little&#160;:&#160;<a class="el" href="SourcePng_8cpp.html#a62e9884dc53d891e14fa6521e86c0ae5">SourcePng.cpp</a></li>
+<li>live&#160;:&#160;<a class="el" href="ClimbingServices_8cpp.html#a7a4b77771014f8d8727fe84f51158bca">ClimbingServices.cpp</a>, <a class="el" href="TileCollisionScriptSink_8cpp.html#aefd482a41a492416a8fb8f1930eaf849">TileCollisionScriptSink.cpp</a>, <a class="el" href="ScriptLinks_8cpp.html#af3d4efbd1e421b50207956843a1985c5">ScriptLinks.cpp</a>, <a class="el" href="SensingScriptCandidateSeam_8cpp.html#a996a0d03949f061d34fd6c381dd011c1">SensingScriptCandidateSeam.cpp</a>, <a class="el" href="PcgPhotoModeApplySeam_8cpp.html#afa12bd36af4cc714a30a84b186b82ec4">PcgPhotoModeApplySeam.cpp</a>, <a class="el" href="Vehicle_8cpp.html#a1d155204ce18e77b00aa9dab715eedec">Vehicle.cpp</a>, <a class="el" href="WeaponSystem_8cpp.html#a067dc34401cbbbbee0c8b3f9026508cf">WeaponSystem.cpp</a></li>
+<li>liveBytes&#160;:&#160;<a class="el" href="OnnxQuant_8cpp.html#ab06ae65c6f7505002c024a613dcc4d1a">OnnxQuant.cpp</a></li>
+<li>liveMutations&#160;:&#160;<a class="el" href="StateAccessScriptSeam_8cpp.html#a38359539f7a56846fc3e8f92c7fd7b9e">StateAccessScriptSeam.cpp</a></li>
+<li>liveQueries&#160;:&#160;<a class="el" href="StateAccessScriptSeam_8cpp.html#a3c7b7113641d6e2e7c5bccdfa33905b7">StateAccessScriptSeam.cpp</a></li>
+<li>lo&#160;:&#160;<a class="el" href="Poof_8cpp.html#a38679ec7be54767d8559b4bdac308746">Poof.cpp</a></li>
+<li>lobes&#160;:&#160;<a class="el" href="SmokeBomb_8cpp.html#afc97c1c9563540017b93e994645a58f7">SmokeBomb.cpp</a>, <a class="el" href="FeatherBurst_8cpp.html#a1d043f973359b050c9f52bca578af838">FeatherBurst.cpp</a></li>
+<li>local&#160;:&#160;<a class="el" href="LanguageIndex_8cpp.html#a8a71cf98f1ad6795a6d5c2397672e40d">LanguageIndex.cpp</a>, <a class="el" href="SceneEditorSession_8cpp.html#a2a0a5b2f4e3f6d2077c75b8fd6ca7310">SceneEditorSession.cpp</a>, <a class="el" href="TerrainGenerationSession_8cpp.html#a31b0ce30013e6e0e2106b3556ad31841">TerrainGenerationSession.cpp</a></li>
+<li>localOffset&#160;:&#160;<a class="el" href="EvaArchive_8cpp.html#a691296d922444c545504a57b6916adf6">EvaArchive.cpp</a>, <a class="el" href="GraphicsParticles_8cpp.html#a70fd7048b85c7efe75c53150b2c40323">GraphicsParticles.cpp</a></li>
+<li>localToken&#160;:&#160;<a class="el" href="LanguageIndex_8cpp.html#a6f341a49a875c4188fc5415bb010ba29">LanguageIndex.cpp</a></li>
+<li>localU&#160;:&#160;<a class="el" href="FloorTextures_8cpp.html#a605b7d9a991e4efa1207b5c94e524cea">FloorTextures.cpp</a></li>
+<li>localV&#160;:&#160;<a class="el" href="FloorTextures_8cpp.html#a9f250452bae0d1f3a866191aa778f65d">FloorTextures.cpp</a></li>
+<li>locked&#160;:&#160;<a class="el" href="ActionTimelineWidget_8cpp.html#a18a0f1e6c3d21c252b14ea6ae162e2ff">ActionTimelineWidget.cpp</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a18a0f1e6c3d21c252b14ea6ae162e2ff">GtsMeshSimplifier.cpp</a>, <a class="el" href="ShatterDeath_8cpp.html#a18a0f1e6c3d21c252b14ea6ae162e2ff">ShatterDeath.cpp</a></li>
+<li>lod&#160;:&#160;<a class="el" href="RoadArtifact_8cpp.html#aeeb22885352df48057a1ed79059f2d8e">RoadArtifact.cpp</a></li>
+<li>lodFadeReverse&#160;:&#160;<a class="el" href="RenderSystem3D_8cpp.html#a06bad526956dd0987ded87a3516aad14">RenderSystem3D.cpp</a></li>
+<li>lodLevel&#160;:&#160;<a class="el" href="RenderSystem3D_8cpp.html#a5f804297d441e753f7d4ef25af27c99a">RenderSystem3D.cpp</a></li>
+<li>lodWeight&#160;:&#160;<a class="el" href="RenderSystem3D_8cpp.html#a7b4402dae729374aa09250e9ad8c002f">RenderSystem3D.cpp</a></li>
+<li>logRadius&#160;:&#160;<a class="el" href="VoidOrb_8cpp.html#a718250f18687aa1bd627447b090c84ae">VoidOrb.cpp</a></li>
+<li>lon&#160;:&#160;<a class="el" href="ForceField_8cpp.html#aa96391e04b5977c50b96d77bea86a01d">ForceField.cpp</a></li>
+<li>longitudinalInverseMass&#160;:&#160;<a class="el" href="ForceBindings_8cpp.html#a6619f50fac207c8eb52c6e71fdea541a">ForceBindings.cpp</a></li>
+<li>longitudinalStiffness&#160;:&#160;<a class="el" href="ForceBindings_8cpp.html#a7e81f363ad5936aeb017e87ec41f171c">ForceBindings.cpp</a></li>
+<li>longitudinalVelocity&#160;:&#160;<a class="el" href="ForceBindings_8cpp.html#a53d20fa3d5ba2094f894a6e8510a875d">ForceBindings.cpp</a></li>
+<li>look&#160;:&#160;<a class="el" href="EarthSpike_8cpp.html#ad9adee4c4b4695145453b327e77cd42d">EarthSpike.cpp</a></li>
+<li>loop&#160;:&#160;<a class="el" href="LegacyAnimationImporter_8cpp.html#a5ed2b25d9f2f070cb0ee764aa0985308">LegacyAnimationImporter.cpp</a></li>
+<li>loopNodeId&#160;:&#160;<a class="el" href="DnutCompiler_8cpp.html#a0a4737f8491f9509fbafd9c0899cf5f1">DnutCompiler.cpp</a></li>
+<li>loose&#160;:&#160;<a class="el" href="FeatherBurst_8cpp.html#a7cda71df57f787be9fede3e2d083943a">FeatherBurst.cpp</a>, <a class="el" href="Resurrection_8cpp.html#a7cda71df57f787be9fede3e2d083943a">Resurrection.cpp</a></li>
+<li>loot&#160;:&#160;<a class="el" href="ChestOpen_8cpp.html#a73ee33e8d2b7a65e446d1bef4453d576">ChestOpen.cpp</a></li>
+<li>lowerLeafCoverage&#160;:&#160;<a class="el" href="TreeMesh_8cpp.html#a1d32b93fc216418dd48a529ac6e9eb6e">TreeMesh.cpp</a></li>
+<li>lowTemperature&#160;:&#160;<a class="el" href="HexMapGenerator_8cpp.html#a8c2203a4013c96e3504e85da491026cc">HexMapGenerator.cpp</a></li>
+<li>lp&#160;:&#160;<a class="el" href="ShatterWipe_8cpp.html#a7e1da14fb01aaefaf4820efe14697412">ShatterWipe.cpp</a></li>
+<li>luma0&#160;:&#160;<a class="el" href="Grass_8cpp.html#a823619a286eaa235c1c89c821f797c2a">Grass.cpp</a></li>
+<li>luma1&#160;:&#160;<a class="el" href="Grass_8cpp.html#add806f7cd4f6ab8d4e45519d3c8de19e">Grass.cpp</a></li>
+<li>luminance&#160;:&#160;<a class="el" href="SkyAtmosphereLuts_8cpp.html#ac6328751cb5e24fbb3672c8ff59cf2c1">SkyAtmosphereLuts.cpp</a></li>
+<li>lumps&#160;:&#160;<a class="el" href="stylize_2pixelfx_2Waterfall_8cpp.html#a87d318511fb19627c1f71372bb43b62a">Waterfall.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

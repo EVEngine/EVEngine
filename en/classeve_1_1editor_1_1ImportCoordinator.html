@@ -1,0 +1,299 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editor::ImportCoordinator Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editor.html">editor</a></li><li class="navelem"><a class="el" href="classeve_1_1editor_1_1ImportCoordinator.html">ImportCoordinator</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1editor_1_1ImportCoordinator-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editor::ImportCoordinator Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Small coordinator that validates importer output before atomic index publication.  
+ <a href="classeve_1_1editor_1_1ImportCoordinator.html#details">More...</a></p>
+
+<p><code>#include &lt;EditorAssetDatabase.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ae60056f065bba969118d104afdb22205" id="r_ae60056f065bba969118d104afdb22205"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ImportCoordinator.html#ae60056f065bba969118d104afdb22205">ImportCoordinator</a> (<a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html">MemoryAssetDatabase</a> *database)</td></tr>
+<tr class="memdesc:ae60056f065bba969118d104afdb22205"><td class="mdescLeft">&#160;</td><td class="mdescRight">Import coordinator.  <br /></td></tr>
+<tr class="separator:ae60056f065bba969118d104afdb22205"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6987d1892c224962c6b0896ef8d878d0" id="r_a6987d1892c224962c6b0896ef8d878d0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1AssetRecord.html">AssetRecord</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ImportCoordinator.html#a6987d1892c224962c6b0896ef8d878d0">publish</a> (<a class="el" href="structeve_1_1editor_1_1ImportProduct.html">ImportProduct</a> product)</td></tr>
+<tr class="memdesc:a6987d1892c224962c6b0896ef8d878d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate and publish a completed import product.  <br /></td></tr>
+<tr class="separator:a6987d1892c224962c6b0896ef8d878d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac67fde39c717921f15a59dd1e38dcc5f" id="r_ac67fde39c717921f15a59dd1e38dcc5f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1ImportTicket.html">ImportTicket</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ImportCoordinator.html#ac67fde39c717921f15a59dd1e38dcc5f">begin</a> (const <a class="el" href="namespaceeve_1_1editor.html#acc02156a7f46022e25968c48ad92852b">AssetGuid</a> &amp;asset, std::string sourceHash, std::string importerId, std::uint32_t importerVersion)</td></tr>
+<tr class="memdesc:ac67fde39c717921f15a59dd1e38dcc5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start or supersede one asset import and return its immutable generation ticket.  <br /></td></tr>
+<tr class="separator:ac67fde39c717921f15a59dd1e38dcc5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60e490cadfc60235a5c4e8e47c61cafc" id="r_a60e490cadfc60235a5c4e8e47c61cafc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1AssetRecord.html">AssetRecord</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ImportCoordinator.html#a60e490cadfc60235a5c4e8e47c61cafc">publish</a> (const <a class="el" href="structeve_1_1editor_1_1ImportTicket.html">ImportTicket</a> &amp;ticket, <a class="el" href="structeve_1_1editor_1_1ImportProduct.html">ImportProduct</a> product)</td></tr>
+<tr class="memdesc:a60e490cadfc60235a5c4e8e47c61cafc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically publish only when the worker ticket is still current and product-complete.  <br /></td></tr>
+<tr class="separator:a60e490cadfc60235a5c4e8e47c61cafc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Small coordinator that validates importer output before atomic index publication. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ae60056f065bba969118d104afdb22205" name="ae60056f065bba969118d104afdb22205"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae60056f065bba969118d104afdb22205">&#9670;&#160;</a></span>ImportCoordinator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::editor::ImportCoordinator::ImportCoordinator </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html">MemoryAssetDatabase</a> *&#160;</td>
+          <td class="paramname"><em>database</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Import coordinator. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ac67fde39c717921f15a59dd1e38dcc5f" name="ac67fde39c717921f15a59dd1e38dcc5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac67fde39c717921f15a59dd1e38dcc5f">&#9670;&#160;</a></span>begin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1ImportTicket.html">ImportTicket</a> &gt; eve::editor::ImportCoordinator::begin </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editor.html#acc02156a7f46022e25968c48ad92852b">AssetGuid</a> &amp;&#160;</td>
+          <td class="paramname"><em>asset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>sourceHash</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>importerId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>importerVersion</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Start or supersede one asset import and return its immutable generation ticket. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnEditor_8cpp.html#aa9c65a8aa22c57435fe20bfa8fee4e8a">asset</a>, and <a class="el" href="ECS_8cpp.html#a53722de7c6c943c26ef6cd0e41ec958c">generation</a>.</p>
+
+</div>
+</div>
+<a id="a60e490cadfc60235a5c4e8e47c61cafc" name="a60e490cadfc60235a5c4e8e47c61cafc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60e490cadfc60235a5c4e8e47c61cafc">&#9670;&#160;</a></span>publish() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1AssetRecord.html">AssetRecord</a> &gt; eve::editor::ImportCoordinator::publish </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1ImportTicket.html">ImportTicket</a> &amp;&#160;</td>
+          <td class="paramname"><em>ticket</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1editor_1_1ImportProduct.html">ImportProduct</a>&#160;</td>
+          <td class="paramname"><em>product</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically publish only when the worker ticket is still current and product-complete. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1editor_1_1ImportTicket.html#a5bb4e710e7e6ec223f0ca7aee49f229f">eve::editor::ImportTicket::asset</a>, <a class="el" href="structeve_1_1editor_1_1ImportProduct.html#aeae9638b1a8b90dd3b9d81b957bb63b3">eve::editor::ImportProduct::dependencies</a>, <a class="el" href="PluginProject_8cpp.html#a626fbf21737ffee7b3c1dbc7af729378">diagnostic</a>, <a class="el" href="ECS_8cpp.html#a53722de7c6c943c26ef6cd0e41ec958c">generation</a>, <a class="el" href="structeve_1_1editor_1_1ImportTicket.html#a3916ee334bc77877390d360cbe33d46b">eve::editor::ImportTicket::generation</a>, <a class="el" href="structeve_1_1editor_1_1ImportTicket.html#a7fbae865c256d21248f95a642ee0c5f0">eve::editor::ImportTicket::importerId</a>, <a class="el" href="structeve_1_1editor_1_1ImportTicket.html#a20e014a31b34bc5ff7289d589e63104c">eve::editor::ImportTicket::importerVersion</a>, <a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#af3662d533a984a0b3c8c156af2bd8811">eve::editor::MemoryAssetDatabase::publish()</a>, <a class="el" href="ECS_8cpp.html#a91ff65d2f46d256d56ba9b7f09e93e0b">record</a>, <a class="el" href="structeve_1_1editor_1_1ImportProduct.html#a8eaa91caa68388f072c792a18c162b6a">eve::editor::ImportProduct::record</a>, and <a class="el" href="structeve_1_1editor_1_1ImportTicket.html#a675d9f514abe13e880eec68cbe0cb68d">eve::editor::ImportTicket::sourceHash</a>.</p>
+
+</div>
+</div>
+<a id="a6987d1892c224962c6b0896ef8d878d0" name="a6987d1892c224962c6b0896ef8d878d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6987d1892c224962c6b0896ef8d878d0">&#9670;&#160;</a></span>publish() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1AssetRecord.html">AssetRecord</a> &gt; eve::editor::ImportCoordinator::publish </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1editor_1_1ImportProduct.html">ImportProduct</a>&#160;</td>
+          <td class="paramname"><em>product</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate and publish a completed import product. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1editor_1_1ImportProduct.html#aeae9638b1a8b90dd3b9d81b957bb63b3">eve::editor::ImportProduct::dependencies</a>, <a class="el" href="structeve_1_1editor_1_1AssetRecord.html#a7b1d0e59ab83a23e805e93d1199f05f3">eve::editor::AssetRecord::importerId</a>, <a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#af3662d533a984a0b3c8c156af2bd8811">eve::editor::MemoryAssetDatabase::publish()</a>, <a class="el" href="structeve_1_1editor_1_1ImportProduct.html#a8eaa91caa68388f072c792a18c162b6a">eve::editor::ImportProduct::record</a>, and <a class="el" href="structeve_1_1editor_1_1AssetRecord.html#ad7cf17b66a96788d96b025f955a0a83b">eve::editor::AssetRecord::sourceUri</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/editor/<a class="el" href="EditorAssetDatabase_8h.html">EditorAssetDatabase.h</a></li>
+<li>src/modules/editor/<a class="el" href="EditorAssetDatabase_8cpp.html">EditorAssetDatabase.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

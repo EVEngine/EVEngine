@@ -1,0 +1,1144 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rts::PreparedUnitArchetype::Impl Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rts.html">rts</a></li><li class="navelem"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a></li><li class="navelem"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html">Impl</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rts::PreparedUnitArchetype::Impl Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a71638034b338391c54339597a5aab1c3" id="r_a71638034b338391c54339597a5aab1c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1LogicalId.html">LogicalId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a71638034b338391c54339597a5aab1c3">definition</a></td></tr>
+<tr class="separator:a71638034b338391c54339597a5aab1c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2178c8a35b36cca6340e4f3600e5df82" id="r_a2178c8a35b36cca6340e4f3600e5df82"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a2178c8a35b36cca6340e4f3600e5df82">source</a></td></tr>
+<tr class="separator:a2178c8a35b36cca6340e4f3600e5df82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a222159c52711181867637a2856989662" id="r_a222159c52711181867637a2856989662"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a222159c52711181867637a2856989662">weapon</a></td></tr>
+<tr class="separator:a222159c52711181867637a2856989662"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae3b6e06ca220d91a01bb2d264fd8fa33" id="r_ae3b6e06ca220d91a01bb2d264fd8fa33"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#ae3b6e06ca220d91a01bb2d264fd8fa33">health</a></td></tr>
+<tr class="separator:ae3b6e06ca220d91a01bb2d264fd8fa33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a027deb02b4547594e5c8625716510bb1" id="r_a027deb02b4547594e5c8625716510bb1"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a027deb02b4547594e5c8625716510bb1">speed</a></td></tr>
+<tr class="separator:a027deb02b4547594e5c8625716510bb1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab60fbcc74e9fd318c0d5fa2883c4d518" id="r_ab60fbcc74e9fd318c0d5fa2883c4d518"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#ab60fbcc74e9fd318c0d5fa2883c4d518">radius</a></td></tr>
+<tr class="separator:ab60fbcc74e9fd318c0d5fa2883c4d518"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9476c031066097c151282c442ff68ec" id="r_ac9476c031066097c151282c442ff68ec"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#ac9476c031066097c151282c442ff68ec">sight</a></td></tr>
+<tr class="separator:ac9476c031066097c151282c442ff68ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a92d44ed72d7e976f081c07bedf21e09b" id="r_a92d44ed72d7e976f081c07bedf21e09b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a92d44ed72d7e976f081c07bedf21e09b">detection</a></td></tr>
+<tr class="separator:a92d44ed72d7e976f081c07bedf21e09b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a943ada4c64af3a850ba2021560e8ea8f" id="r_a943ada4c64af3a850ba2021560e8ea8f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a943ada4c64af3a850ba2021560e8ea8f">radar</a></td></tr>
+<tr class="separator:a943ada4c64af3a850ba2021560e8ea8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a31aea8bf60034778a6ae9e5266673721" id="r_a31aea8bf60034778a6ae9e5266673721"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a31aea8bf60034778a6ae9e5266673721">jamming</a></td></tr>
+<tr class="separator:a31aea8bf60034778a6ae9e5266673721"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9de81dd95b9ca59c37a75061b6b8153d" id="r_a9de81dd95b9ca59c37a75061b6b8153d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a9de81dd95b9ca59c37a75061b6b8153d">range</a></td></tr>
+<tr class="separator:a9de81dd95b9ca59c37a75061b6b8153d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa875c5145cdfefe37c0f11adaf416e02" id="r_aa875c5145cdfefe37c0f11adaf416e02"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#aa875c5145cdfefe37c0f11adaf416e02">role</a></td></tr>
+<tr class="separator:aa875c5145cdfefe37c0f11adaf416e02"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6fe323c9e65cd000fe87bd76a47cd717" id="r_a6fe323c9e65cd000fe87bd76a47cd717"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a6fe323c9e65cd000fe87bd76a47cd717">weaponType</a></td></tr>
+<tr class="separator:a6fe323c9e65cd000fe87bd76a47cd717"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9737921a80720cc97601043d94842410" id="r_a9737921a80720cc97601043d94842410"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rts_1_1TagSet.html">TagSet</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a9737921a80720cc97601043d94842410">targetTags</a></td></tr>
+<tr class="separator:a9737921a80720cc97601043d94842410"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a253ea10c45b4c4c0add8b50971d0e934" id="r_a253ea10c45b4c4c0add8b50971d0e934"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a253ea10c45b4c4c0add8b50971d0e934">capacity</a></td></tr>
+<tr class="separator:a253ea10c45b4c4c0add8b50971d0e934"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c0d507f6e168b578b1dba7b14690a51" id="r_a4c0d507f6e168b578b1dba7b14690a51"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a4c0d507f6e168b578b1dba7b14690a51">gatherResource</a></td></tr>
+<tr class="separator:a4c0d507f6e168b578b1dba7b14690a51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1c2402eebf6980dc287a70be4fa514a" id="r_ab1c2402eebf6980dc287a70be4fa514a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#ab1c2402eebf6980dc287a70be4fa514a">gather</a></td></tr>
+<tr class="separator:ab1c2402eebf6980dc287a70be4fa514a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2549c6e07b077e2676e5ab4fef8dfc3c" id="r_a2549c6e07b077e2676e5ab4fef8dfc3c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a2549c6e07b077e2676e5ab4fef8dfc3c">buildRate</a></td></tr>
+<tr class="separator:a2549c6e07b077e2676e5ab4fef8dfc3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e377c2eced310ebfc72f24fe0b718e3" id="r_a8e377c2eced310ebfc72f24fe0b718e3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a8e377c2eced310ebfc72f24fe0b718e3">repairRate</a></td></tr>
+<tr class="separator:a8e377c2eced310ebfc72f24fe0b718e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb68b7670cfe2c00986c7b4f0c6eef6c" id="r_acb68b7670cfe2c00986c7b4f0c6eef6c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#acb68b7670cfe2c00986c7b4f0c6eef6c">captureRate</a></td></tr>
+<tr class="separator:acb68b7670cfe2c00986c7b4f0c6eef6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a709523e6bdf8df35be787bb24590906e" id="r_a709523e6bdf8df35be787bb24590906e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a709523e6bdf8df35be787bb24590906e">shield</a></td></tr>
+<tr class="separator:a709523e6bdf8df35be787bb24590906e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16eb20e834baf1c4af82de139f5b5295" id="r_a16eb20e834baf1c4af82de139f5b5295"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a16eb20e834baf1c4af82de139f5b5295">shieldRegen</a></td></tr>
+<tr class="separator:a16eb20e834baf1c4af82de139f5b5295"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad50cd1b36e4f1087a7c1025cd84b7c6d" id="r_ad50cd1b36e4f1087a7c1025cd84b7c6d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#ad50cd1b36e4f1087a7c1025cd84b7c6d">shieldDelay</a></td></tr>
+<tr class="separator:ad50cd1b36e4f1087a7c1025cd84b7c6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad8b3efaea2cc2d9535284b2312a343b4" id="r_ad8b3efaea2cc2d9535284b2312a343b4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#ad8b3efaea2cc2d9535284b2312a343b4">transport</a></td></tr>
+<tr class="separator:ad8b3efaea2cc2d9535284b2312a343b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb4c675e6a7b0072f3192210092d0cb2" id="r_acb4c675e6a7b0072f3192210092d0cb2"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#acb4c675e6a7b0072f3192210092d0cb2">airborne</a></td></tr>
+<tr class="separator:acb4c675e6a7b0072f3192210092d0cb2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9924f2680b928ae2fde1882d8b2ae6d2" id="r_a9924f2680b928ae2fde1882d8b2ae6d2"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a9924f2680b928ae2fde1882d8b2ae6d2">suppression</a></td></tr>
+<tr class="separator:a9924f2680b928ae2fde1882d8b2ae6d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab529e510155138c805d1d7ee06dd8a66" id="r_ab529e510155138c805d1d7ee06dd8a66"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#ab529e510155138c805d1d7ee06dd8a66">suppressionRecovery</a></td></tr>
+<tr class="separator:ab529e510155138c805d1d7ee06dd8a66"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9eff9a43a174237b143d77d24cb4f1b0" id="r_a9eff9a43a174237b143d77d24cb4f1b0"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a9eff9a43a174237b143d77d24cb4f1b0">suppressedSpeed</a></td></tr>
+<tr class="separator:a9eff9a43a174237b143d77d24cb4f1b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a407f955ba4a15424c981456ecba5f920" id="r_a407f955ba4a15424c981456ecba5f920"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a407f955ba4a15424c981456ecba5f920">suppressedDamage</a></td></tr>
+<tr class="separator:a407f955ba4a15424c981456ecba5f920"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee7073c2a4e2be2219f1ff827f1e610d" id="r_aee7073c2a4e2be2219f1ff827f1e610d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#aee7073c2a4e2be2219f1ff827f1e610d">retreatEnabled</a></td></tr>
+<tr class="separator:aee7073c2a4e2be2219f1ff827f1e610d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a15483fc98626a1ead9a4ea75c5ab7a79" id="r_a15483fc98626a1ead9a4ea75c5ab7a79"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a15483fc98626a1ead9a4ea75c5ab7a79">retreatThreshold</a></td></tr>
+<tr class="separator:a15483fc98626a1ead9a4ea75c5ab7a79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10f670b3f6e48957538001532698fe26" id="r_a10f670b3f6e48957538001532698fe26"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a10f670b3f6e48957538001532698fe26">retreatDistance</a></td></tr>
+<tr class="separator:a10f670b3f6e48957538001532698fe26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f6aeef6bcf97649694c7a24a3a22487" id="r_a7f6aeef6bcf97649694c7a24a3a22487"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a7f6aeef6bcf97649694c7a24a3a22487">moraleRange</a></td></tr>
+<tr class="separator:a7f6aeef6bcf97649694c7a24a3a22487"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a68a2b156fa7ae29b42dd652cc829f17f" id="r_a68a2b156fa7ae29b42dd652cc829f17f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a68a2b156fa7ae29b42dd652cc829f17f">moraleFactor</a></td></tr>
+<tr class="separator:a68a2b156fa7ae29b42dd652cc829f17f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c845c46b0b04e7f4aa60c0dc3de8595" id="r_a8c845c46b0b04e7f4aa60c0dc3de8595"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a8c845c46b0b04e7f4aa60c0dc3de8595">moraleRecovery</a></td></tr>
+<tr class="separator:a8c845c46b0b04e7f4aa60c0dc3de8595"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf86136d0897ceea5dea9284cdfcee51" id="r_acf86136d0897ceea5dea9284cdfcee51"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#acf86136d0897ceea5dea9284cdfcee51">veteranThreshold</a></td></tr>
+<tr class="separator:acf86136d0897ceea5dea9284cdfcee51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9ba50911c58ac92de6aa8218ef38f854" id="r_a9ba50911c58ac92de6aa8218ef38f854"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a9ba50911c58ac92de6aa8218ef38f854">eliteThreshold</a></td></tr>
+<tr class="separator:a9ba50911c58ac92de6aa8218ef38f854"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad2476913f9841d79ffeca67240cfdd90" id="r_ad2476913f9841d79ffeca67240cfdd90"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#ad2476913f9841d79ffeca67240cfdd90">veteranDamage</a></td></tr>
+<tr class="separator:ad2476913f9841d79ffeca67240cfdd90"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a26689e1192f3eb847d90286a28597897" id="r_a26689e1192f3eb847d90286a28597897"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a26689e1192f3eb847d90286a28597897">eliteDamage</a></td></tr>
+<tr class="separator:a26689e1192f3eb847d90286a28597897"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:accff17dc04bfc3cf7859658f81d3e704" id="r_accff17dc04bfc3cf7859658f81d3e704"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#accff17dc04bfc3cf7859658f81d3e704">veteranHealth</a></td></tr>
+<tr class="separator:accff17dc04bfc3cf7859658f81d3e704"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a63fbbee18158198327d92d95f16cdc7c" id="r_a63fbbee18158198327d92d95f16cdc7c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a63fbbee18158198327d92d95f16cdc7c">eliteHealth</a></td></tr>
+<tr class="separator:a63fbbee18158198327d92d95f16cdc7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5fff3b3f14a624381603d0d34bd61c9" id="r_ab5fff3b3f14a624381603d0d34bd61c9"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#ab5fff3b3f14a624381603d0d34bd61c9">commandRange</a></td></tr>
+<tr class="separator:ab5fff3b3f14a624381603d0d34bd61c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93ac9137e2296913eaf3d56c5ffea007" id="r_a93ac9137e2296913eaf3d56c5ffea007"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a93ac9137e2296913eaf3d56c5ffea007">commandCapacity</a></td></tr>
+<tr class="separator:a93ac9137e2296913eaf3d56c5ffea007"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad94bc5830734463becea1a4e1c118f4a" id="r_ad94bc5830734463becea1a4e1c118f4a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#ad94bc5830734463becea1a4e1c118f4a">commandCost</a></td></tr>
+<tr class="separator:ad94bc5830734463becea1a4e1c118f4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51425dc7627d365a206d0bce1d4cf441" id="r_a51425dc7627d365a206d0bce1d4cf441"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a51425dc7627d365a206d0bce1d4cf441">commandPriority</a></td></tr>
+<tr class="separator:a51425dc7627d365a206d0bce1d4cf441"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bcc05ad7e105643f746d84fd05a321f" id="r_a1bcc05ad7e105643f746d84fd05a321f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a1bcc05ad7e105643f746d84fd05a321f">commandJamming</a></td></tr>
+<tr class="separator:a1bcc05ad7e105643f746d84fd05a321f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa35f8b8d3a670a48b2717cae2d3b4ea5" id="r_aa35f8b8d3a670a48b2717cae2d3b4ea5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#aa35f8b8d3a670a48b2717cae2d3b4ea5">commandRequired</a></td></tr>
+<tr class="separator:aa35f8b8d3a670a48b2717cae2d3b4ea5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67c704c661b414a84527a7fd25663495" id="r_a67c704c661b414a84527a7fd25663495"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a67c704c661b414a84527a7fd25663495">relayUplink</a></td></tr>
+<tr class="separator:a67c704c661b414a84527a7fd25663495"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc783dee650251ec2ed68cb3fb1b31a1" id="r_adc783dee650251ec2ed68cb3fb1b31a1"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#adc783dee650251ec2ed68cb3fb1b31a1">outOfCommandSpeed</a></td></tr>
+<tr class="separator:adc783dee650251ec2ed68cb3fb1b31a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afe4b975e45c98b687520e2fc39733e3e" id="r_afe4b975e45c98b687520e2fc39733e3e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#afe4b975e45c98b687520e2fc39733e3e">outOfCommandDamage</a></td></tr>
+<tr class="separator:afe4b975e45c98b687520e2fc39733e3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f583d46fede5a4ce93356771d12d914" id="r_a5f583d46fede5a4ce93356771d12d914"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a5f583d46fede5a4ce93356771d12d914">ammoCapacity</a></td></tr>
+<tr class="separator:a5f583d46fede5a4ce93356771d12d914"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b2e909400f43ae58418b3b7256cea98" id="r_a1b2e909400f43ae58418b3b7256cea98"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a1b2e909400f43ae58418b3b7256cea98">ammoRange</a></td></tr>
+<tr class="separator:a1b2e909400f43ae58418b3b7256cea98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a96536599ade3857ece670862bd7789be" id="r_a96536599ade3857ece670862bd7789be"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a96536599ade3857ece670862bd7789be">ammoRate</a></td></tr>
+<tr class="separator:a96536599ade3857ece670862bd7789be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae757aa3dff25243ab252c5cd1332630a" id="r_ae757aa3dff25243ab252c5cd1332630a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#ae757aa3dff25243ab252c5cd1332630a">ammoRelay</a></td></tr>
+<tr class="separator:ae757aa3dff25243ab252c5cd1332630a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a735821beb92cdadc5118f7b87d7e5d0d" id="r_a735821beb92cdadc5118f7b87d7e5d0d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a735821beb92cdadc5118f7b87d7e5d0d">autoResupply</a></td></tr>
+<tr class="separator:a735821beb92cdadc5118f7b87d7e5d0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a01997d1e9985748ce95b489d90b9af5b" id="r_a01997d1e9985748ce95b489d90b9af5b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a01997d1e9985748ce95b489d90b9af5b">autoThreshold</a></td></tr>
+<tr class="separator:a01997d1e9985748ce95b489d90b9af5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f048e85a6d4e4e6cbf44ebd9de21525" id="r_a3f048e85a6d4e4e6cbf44ebd9de21525"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a3f048e85a6d4e4e6cbf44ebd9de21525">reserveAmmo</a></td></tr>
+<tr class="separator:a3f048e85a6d4e4e6cbf44ebd9de21525"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abf7feee8c47988d2fbe07bc161a9d52f" id="r_abf7feee8c47988d2fbe07bc161a9d52f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#abf7feee8c47988d2fbe07bc161a9d52f">supplyPriority</a></td></tr>
+<tr class="separator:abf7feee8c47988d2fbe07bc161a9d52f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c1bd5cd43cac19c3a0253f0a326a692" id="r_a7c1bd5cd43cac19c3a0253f0a326a692"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a7c1bd5cd43cac19c3a0253f0a326a692">firingTurnRate</a></td></tr>
+<tr class="separator:a7c1bd5cd43cac19c3a0253f0a326a692"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a516b6e949e1be8dd5da9224b2f0af907" id="r_a516b6e949e1be8dd5da9224b2f0af907"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a516b6e949e1be8dd5da9224b2f0af907">firingArc</a></td></tr>
+<tr class="separator:a516b6e949e1be8dd5da9224b2f0af907"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab647995e7f998980f07243a43d02fe0d" id="r_ab647995e7f998980f07243a43d02fe0d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#ab647995e7f998980f07243a43d02fe0d">firingHeight</a></td></tr>
+<tr class="separator:ab647995e7f998980f07243a43d02fe0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a947cd1130d86a0142934021e270b76b0" id="r_a947cd1130d86a0142934021e270b76b0"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html#a947cd1130d86a0142934021e270b76b0">targetHeight</a></td></tr>
+<tr class="separator:a947cd1130d86a0142934021e270b76b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="acb4c675e6a7b0072f3192210092d0cb2" name="acb4c675e6a7b0072f3192210092d0cb2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb4c675e6a7b0072f3192210092d0cb2">&#9670;&#160;</a></span>airborne</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rts::PreparedUnitArchetype::Impl::airborne</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5f583d46fede5a4ce93356771d12d914" name="a5f583d46fede5a4ce93356771d12d914"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f583d46fede5a4ce93356771d12d914">&#9670;&#160;</a></span>ammoCapacity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::ammoCapacity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1b2e909400f43ae58418b3b7256cea98" name="a1b2e909400f43ae58418b3b7256cea98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b2e909400f43ae58418b3b7256cea98">&#9670;&#160;</a></span>ammoRange</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::ammoRange</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a96536599ade3857ece670862bd7789be" name="a96536599ade3857ece670862bd7789be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96536599ade3857ece670862bd7789be">&#9670;&#160;</a></span>ammoRate</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::ammoRate</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae757aa3dff25243ab252c5cd1332630a" name="ae757aa3dff25243ab252c5cd1332630a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae757aa3dff25243ab252c5cd1332630a">&#9670;&#160;</a></span>ammoRelay</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::PreparedUnitArchetype::Impl::ammoRelay</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a735821beb92cdadc5118f7b87d7e5d0d" name="a735821beb92cdadc5118f7b87d7e5d0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a735821beb92cdadc5118f7b87d7e5d0d">&#9670;&#160;</a></span>autoResupply</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::PreparedUnitArchetype::Impl::autoResupply</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a01997d1e9985748ce95b489d90b9af5b" name="a01997d1e9985748ce95b489d90b9af5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01997d1e9985748ce95b489d90b9af5b">&#9670;&#160;</a></span>autoThreshold</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::autoThreshold</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2549c6e07b077e2676e5ab4fef8dfc3c" name="a2549c6e07b077e2676e5ab4fef8dfc3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2549c6e07b077e2676e5ab4fef8dfc3c">&#9670;&#160;</a></span>buildRate</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::buildRate</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a253ea10c45b4c4c0add8b50971d0e934" name="a253ea10c45b4c4c0add8b50971d0e934"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a253ea10c45b4c4c0add8b50971d0e934">&#9670;&#160;</a></span>capacity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::capacity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acb68b7670cfe2c00986c7b4f0c6eef6c" name="acb68b7670cfe2c00986c7b4f0c6eef6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb68b7670cfe2c00986c7b4f0c6eef6c">&#9670;&#160;</a></span>captureRate</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::captureRate</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a93ac9137e2296913eaf3d56c5ffea007" name="a93ac9137e2296913eaf3d56c5ffea007"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93ac9137e2296913eaf3d56c5ffea007">&#9670;&#160;</a></span>commandCapacity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rts::PreparedUnitArchetype::Impl::commandCapacity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad94bc5830734463becea1a4e1c118f4a" name="ad94bc5830734463becea1a4e1c118f4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad94bc5830734463becea1a4e1c118f4a">&#9670;&#160;</a></span>commandCost</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rts::PreparedUnitArchetype::Impl::commandCost</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1bcc05ad7e105643f746d84fd05a321f" name="a1bcc05ad7e105643f746d84fd05a321f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bcc05ad7e105643f746d84fd05a321f">&#9670;&#160;</a></span>commandJamming</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::commandJamming</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a51425dc7627d365a206d0bce1d4cf441" name="a51425dc7627d365a206d0bce1d4cf441"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51425dc7627d365a206d0bce1d4cf441">&#9670;&#160;</a></span>commandPriority</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rts::PreparedUnitArchetype::Impl::commandPriority</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab5fff3b3f14a624381603d0d34bd61c9" name="ab5fff3b3f14a624381603d0d34bd61c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5fff3b3f14a624381603d0d34bd61c9">&#9670;&#160;</a></span>commandRange</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::commandRange</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa35f8b8d3a670a48b2717cae2d3b4ea5" name="aa35f8b8d3a670a48b2717cae2d3b4ea5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa35f8b8d3a670a48b2717cae2d3b4ea5">&#9670;&#160;</a></span>commandRequired</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::PreparedUnitArchetype::Impl::commandRequired</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a71638034b338391c54339597a5aab1c3" name="a71638034b338391c54339597a5aab1c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71638034b338391c54339597a5aab1c3">&#9670;&#160;</a></span>definition</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> eve::rts::PreparedUnitArchetype::Impl::definition</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a92d44ed72d7e976f081c07bedf21e09b" name="a92d44ed72d7e976f081c07bedf21e09b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92d44ed72d7e976f081c07bedf21e09b">&#9670;&#160;</a></span>detection</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::detection</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a26689e1192f3eb847d90286a28597897" name="a26689e1192f3eb847d90286a28597897"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26689e1192f3eb847d90286a28597897">&#9670;&#160;</a></span>eliteDamage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::eliteDamage</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a63fbbee18158198327d92d95f16cdc7c" name="a63fbbee18158198327d92d95f16cdc7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63fbbee18158198327d92d95f16cdc7c">&#9670;&#160;</a></span>eliteHealth</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::eliteHealth</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9ba50911c58ac92de6aa8218ef38f854" name="a9ba50911c58ac92de6aa8218ef38f854"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ba50911c58ac92de6aa8218ef38f854">&#9670;&#160;</a></span>eliteThreshold</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::eliteThreshold</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a516b6e949e1be8dd5da9224b2f0af907" name="a516b6e949e1be8dd5da9224b2f0af907"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a516b6e949e1be8dd5da9224b2f0af907">&#9670;&#160;</a></span>firingArc</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::firingArc</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab647995e7f998980f07243a43d02fe0d" name="ab647995e7f998980f07243a43d02fe0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab647995e7f998980f07243a43d02fe0d">&#9670;&#160;</a></span>firingHeight</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::firingHeight</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7c1bd5cd43cac19c3a0253f0a326a692" name="a7c1bd5cd43cac19c3a0253f0a326a692"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c1bd5cd43cac19c3a0253f0a326a692">&#9670;&#160;</a></span>firingTurnRate</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::firingTurnRate</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab1c2402eebf6980dc287a70be4fa514a" name="ab1c2402eebf6980dc287a70be4fa514a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1c2402eebf6980dc287a70be4fa514a">&#9670;&#160;</a></span>gather</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::gather</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4c0d507f6e168b578b1dba7b14690a51" name="a4c0d507f6e168b578b1dba7b14690a51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c0d507f6e168b578b1dba7b14690a51">&#9670;&#160;</a></span>gatherResource</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rts::PreparedUnitArchetype::Impl::gatherResource</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae3b6e06ca220d91a01bb2d264fd8fa33" name="ae3b6e06ca220d91a01bb2d264fd8fa33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3b6e06ca220d91a01bb2d264fd8fa33">&#9670;&#160;</a></span>health</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::health</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a31aea8bf60034778a6ae9e5266673721" name="a31aea8bf60034778a6ae9e5266673721"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31aea8bf60034778a6ae9e5266673721">&#9670;&#160;</a></span>jamming</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::jamming</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a68a2b156fa7ae29b42dd652cc829f17f" name="a68a2b156fa7ae29b42dd652cc829f17f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68a2b156fa7ae29b42dd652cc829f17f">&#9670;&#160;</a></span>moraleFactor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::moraleFactor</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7f6aeef6bcf97649694c7a24a3a22487" name="a7f6aeef6bcf97649694c7a24a3a22487"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f6aeef6bcf97649694c7a24a3a22487">&#9670;&#160;</a></span>moraleRange</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::moraleRange</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8c845c46b0b04e7f4aa60c0dc3de8595" name="a8c845c46b0b04e7f4aa60c0dc3de8595"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c845c46b0b04e7f4aa60c0dc3de8595">&#9670;&#160;</a></span>moraleRecovery</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::moraleRecovery</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afe4b975e45c98b687520e2fc39733e3e" name="afe4b975e45c98b687520e2fc39733e3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe4b975e45c98b687520e2fc39733e3e">&#9670;&#160;</a></span>outOfCommandDamage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::outOfCommandDamage</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adc783dee650251ec2ed68cb3fb1b31a1" name="adc783dee650251ec2ed68cb3fb1b31a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc783dee650251ec2ed68cb3fb1b31a1">&#9670;&#160;</a></span>outOfCommandSpeed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::outOfCommandSpeed</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a943ada4c64af3a850ba2021560e8ea8f" name="a943ada4c64af3a850ba2021560e8ea8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a943ada4c64af3a850ba2021560e8ea8f">&#9670;&#160;</a></span>radar</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::radar</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab60fbcc74e9fd318c0d5fa2883c4d518" name="ab60fbcc74e9fd318c0d5fa2883c4d518"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab60fbcc74e9fd318c0d5fa2883c4d518">&#9670;&#160;</a></span>radius</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::radius</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9de81dd95b9ca59c37a75061b6b8153d" name="a9de81dd95b9ca59c37a75061b6b8153d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9de81dd95b9ca59c37a75061b6b8153d">&#9670;&#160;</a></span>range</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::range</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a67c704c661b414a84527a7fd25663495" name="a67c704c661b414a84527a7fd25663495"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67c704c661b414a84527a7fd25663495">&#9670;&#160;</a></span>relayUplink</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::PreparedUnitArchetype::Impl::relayUplink</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8e377c2eced310ebfc72f24fe0b718e3" name="a8e377c2eced310ebfc72f24fe0b718e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e377c2eced310ebfc72f24fe0b718e3">&#9670;&#160;</a></span>repairRate</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::repairRate</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3f048e85a6d4e4e6cbf44ebd9de21525" name="a3f048e85a6d4e4e6cbf44ebd9de21525"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f048e85a6d4e4e6cbf44ebd9de21525">&#9670;&#160;</a></span>reserveAmmo</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::reserveAmmo</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a10f670b3f6e48957538001532698fe26" name="a10f670b3f6e48957538001532698fe26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10f670b3f6e48957538001532698fe26">&#9670;&#160;</a></span>retreatDistance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::retreatDistance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aee7073c2a4e2be2219f1ff827f1e610d" name="aee7073c2a4e2be2219f1ff827f1e610d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee7073c2a4e2be2219f1ff827f1e610d">&#9670;&#160;</a></span>retreatEnabled</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::PreparedUnitArchetype::Impl::retreatEnabled</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a15483fc98626a1ead9a4ea75c5ab7a79" name="a15483fc98626a1ead9a4ea75c5ab7a79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15483fc98626a1ead9a4ea75c5ab7a79">&#9670;&#160;</a></span>retreatThreshold</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::retreatThreshold</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa875c5145cdfefe37c0f11adaf416e02" name="aa875c5145cdfefe37c0f11adaf416e02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa875c5145cdfefe37c0f11adaf416e02">&#9670;&#160;</a></span>role</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rts::PreparedUnitArchetype::Impl::role</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a709523e6bdf8df35be787bb24590906e" name="a709523e6bdf8df35be787bb24590906e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a709523e6bdf8df35be787bb24590906e">&#9670;&#160;</a></span>shield</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::shield</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad50cd1b36e4f1087a7c1025cd84b7c6d" name="ad50cd1b36e4f1087a7c1025cd84b7c6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad50cd1b36e4f1087a7c1025cd84b7c6d">&#9670;&#160;</a></span>shieldDelay</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::shieldDelay</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a16eb20e834baf1c4af82de139f5b5295" name="a16eb20e834baf1c4af82de139f5b5295"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16eb20e834baf1c4af82de139f5b5295">&#9670;&#160;</a></span>shieldRegen</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::shieldRegen</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac9476c031066097c151282c442ff68ec" name="ac9476c031066097c151282c442ff68ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9476c031066097c151282c442ff68ec">&#9670;&#160;</a></span>sight</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::sight</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2178c8a35b36cca6340e4f3600e5df82" name="a2178c8a35b36cca6340e4f3600e5df82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2178c8a35b36cca6340e4f3600e5df82">&#9670;&#160;</a></span>source</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> eve::rts::PreparedUnitArchetype::Impl::source</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a027deb02b4547594e5c8625716510bb1" name="a027deb02b4547594e5c8625716510bb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a027deb02b4547594e5c8625716510bb1">&#9670;&#160;</a></span>speed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::speed</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abf7feee8c47988d2fbe07bc161a9d52f" name="abf7feee8c47988d2fbe07bc161a9d52f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf7feee8c47988d2fbe07bc161a9d52f">&#9670;&#160;</a></span>supplyPriority</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::supplyPriority</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a407f955ba4a15424c981456ecba5f920" name="a407f955ba4a15424c981456ecba5f920"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a407f955ba4a15424c981456ecba5f920">&#9670;&#160;</a></span>suppressedDamage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::suppressedDamage</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9eff9a43a174237b143d77d24cb4f1b0" name="a9eff9a43a174237b143d77d24cb4f1b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9eff9a43a174237b143d77d24cb4f1b0">&#9670;&#160;</a></span>suppressedSpeed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::suppressedSpeed</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9924f2680b928ae2fde1882d8b2ae6d2" name="a9924f2680b928ae2fde1882d8b2ae6d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9924f2680b928ae2fde1882d8b2ae6d2">&#9670;&#160;</a></span>suppression</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::suppression</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab529e510155138c805d1d7ee06dd8a66" name="ab529e510155138c805d1d7ee06dd8a66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab529e510155138c805d1d7ee06dd8a66">&#9670;&#160;</a></span>suppressionRecovery</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::suppressionRecovery</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a947cd1130d86a0142934021e270b76b0" name="a947cd1130d86a0142934021e270b76b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a947cd1130d86a0142934021e270b76b0">&#9670;&#160;</a></span>targetHeight</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::targetHeight</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9737921a80720cc97601043d94842410" name="a9737921a80720cc97601043d94842410"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9737921a80720cc97601043d94842410">&#9670;&#160;</a></span>targetTags</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rts_1_1TagSet.html">TagSet</a> eve::rts::PreparedUnitArchetype::Impl::targetTags</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad8b3efaea2cc2d9535284b2312a343b4" name="ad8b3efaea2cc2d9535284b2312a343b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8b3efaea2cc2d9535284b2312a343b4">&#9670;&#160;</a></span>transport</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rts::PreparedUnitArchetype::Impl::transport</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad2476913f9841d79ffeca67240cfdd90" name="ad2476913f9841d79ffeca67240cfdd90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2476913f9841d79ffeca67240cfdd90">&#9670;&#160;</a></span>veteranDamage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::veteranDamage</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="accff17dc04bfc3cf7859658f81d3e704" name="accff17dc04bfc3cf7859658f81d3e704"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accff17dc04bfc3cf7859658f81d3e704">&#9670;&#160;</a></span>veteranHealth</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::veteranHealth</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acf86136d0897ceea5dea9284cdfcee51" name="acf86136d0897ceea5dea9284cdfcee51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf86136d0897ceea5dea9284cdfcee51">&#9670;&#160;</a></span>veteranThreshold</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rts::PreparedUnitArchetype::Impl::veteranThreshold</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a222159c52711181867637a2856989662" name="a222159c52711181867637a2856989662"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a222159c52711181867637a2856989662">&#9670;&#160;</a></span>weapon</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a>&gt; eve::rts::PreparedUnitArchetype::Impl::weapon</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6fe323c9e65cd000fe87bd76a47cd717" name="a6fe323c9e65cd000fe87bd76a47cd717"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fe323c9e65cd000fe87bd76a47cd717">&#9670;&#160;</a></span>weaponType</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rts::PreparedUnitArchetype::Impl::weaponType</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/rts/<a class="el" href="RTSAction_8cpp.html">RTSAction.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

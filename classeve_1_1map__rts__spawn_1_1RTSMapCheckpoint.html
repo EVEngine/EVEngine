@@ -1,0 +1,704 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::map_rts_spawn::RTSMapCheckpoint类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1map__rts__spawn.html">map_rts_spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html">RTSMapCheckpoint</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#friends">友元</a> &#124;
+<a href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::map_rts_spawn::RTSMapCheckpoint类 参考<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Frozen participants from one quiescent capture boundary, owning all copied facts independently. @ownership Never retains a source session, facade, Table, Map, provider lease or callback. @thread Capture on the simulation owner thread; detached reads invoke no callbacks.  
+ <a href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#details">更多...</a></p>
+
+<p><code>#include &lt;RTSMapCheckpoint.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1RTSMapCheckpoint_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a21e4000c2a3e9e1719bcd46cb280579a" id="r_a21e4000c2a3e9e1719bcd46cb280579a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#a21e4000c2a3e9e1719bcd46cb280579a">~RTSMapCheckpoint</a> ()</td></tr>
+<tr class="memdesc:a21e4000c2a3e9e1719bcd46cb280579a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release detached facts only.  <br /></td></tr>
+<tr class="separator:a21e4000c2a3e9e1719bcd46cb280579a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec83ac06954530756f5be4f0b6ea0b12" id="r_aec83ac06954530756f5be4f0b6ea0b12"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#aec83ac06954530756f5be4f0b6ea0b12">RTSMapCheckpoint</a> (<a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html">RTSMapCheckpoint</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:aec83ac06954530756f5be4f0b6ea0b12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer detached facts.  <br /></td></tr>
+<tr class="separator:aec83ac06954530756f5be4f0b6ea0b12"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae72933641701cc953d03bad9004bd63a" id="r_ae72933641701cc953d03bad9004bd63a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html">RTSMapCheckpoint</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#ae72933641701cc953d03bad9004bd63a">operator=</a> (<a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html">RTSMapCheckpoint</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:ae72933641701cc953d03bad9004bd63a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace detached facts by move.  <br /></td></tr>
+<tr class="separator:ae72933641701cc953d03bad9004bd63a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a593c7562288f1edf334f37e728ba8a27" id="r_a593c7562288f1edf334f37e728ba8a27"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#a593c7562288f1edf334f37e728ba8a27">RTSMapCheckpoint</a> (const <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html">RTSMapCheckpoint</a> &amp;)=delete</td></tr>
+<tr class="separator:a593c7562288f1edf334f37e728ba8a27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70e4c8545b20f1d092bb31ac4a793b7e" id="r_a70e4c8545b20f1d092bb31ac4a793b7e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html">RTSMapCheckpoint</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#a70e4c8545b20f1d092bb31ac4a793b7e">operator=</a> (const <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html">RTSMapCheckpoint</a> &amp;)=delete</td></tr>
+<tr class="separator:a70e4c8545b20f1d092bb31ac4a793b7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf9f0942eddba591acd64df2147c47f1" id="r_aaf9f0942eddba591acd64df2147c47f1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#aaf9f0942eddba591acd64df2147c47f1">saveEpoch</a> () const noexcept</td></tr>
+<tr class="memdesc:aaf9f0942eddba591acd64df2147c47f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Joint identity, or nil after move.  <br /></td></tr>
+<tr class="separator:aaf9f0942eddba591acd64df2147c47f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaff2921cce969cd303a08839121c89a8" id="r_aaff2921cce969cd303a08839121c89a8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#aaff2921cce969cd303a08839121c89a8">revision</a> () const noexcept</td></tr>
+<tr class="memdesc:aaff2921cce969cd303a08839121c89a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Captured revision, or zero after move.  <br /></td></tr>
+<tr class="separator:aaff2921cce969cd303a08839121c89a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d42cf34b7f86bc564de1e527358ebfb" id="r_a4d42cf34b7f86bc564de1e527358ebfb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#a4d42cf34b7f86bc564de1e527358ebfb">coreTick</a> () const noexcept</td></tr>
+<tr class="memdesc:a4d42cf34b7f86bc564de1e527358ebfb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actual core consumed tick at capture, or zero after move; not an external domain clock.  <br /></td></tr>
+<tr class="separator:a4d42cf34b7f86bc564de1e527358ebfb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0b86ea4a68c21426a168a25362d616bf" id="r_a0b86ea4a68c21426a168a25362d616bf"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::reference_wrapper&lt; const <a class="el" href="classeve_1_1spawn_1_1SpawnCheckpoint.html">spawn::SpawnCheckpoint</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#a0b86ea4a68c21426a168a25362d616bf">core</a> () const noexcept</td></tr>
+<tr class="memdesc:a0b86ea4a68c21426a168a25362d616bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow detached core until move/destruction, or empty after move.  <br /></td></tr>
+<tr class="separator:a0b86ea4a68c21426a168a25362d616bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2c897869c3221aa28396109b1fa73c63" id="r_a2c897869c3221aa28396109b1fa73c63"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::reference_wrapper&lt; const <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnCapture.html">rts_spawn::RTSSpawnCapture</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#a2c897869c3221aa28396109b1fa73c63">provenance</a> () const noexcept</td></tr>
+<tr class="memdesc:a2c897869c3221aa28396109b1fa73c63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow detached source/content/weapon facts until move/destruction, or empty after move.  <br /></td></tr>
+<tr class="separator:a2c897869c3221aa28396109b1fa73c63"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aefef6f19f8ec78b26d34c2698b9c692d" id="r_aefef6f19f8ec78b26d34c2698b9c692d"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::reference_wrapper&lt; const <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html">rts::RTSStateSnapshot</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#aefef6f19f8ec78b26d34c2698b9c692d">roots</a> () const noexcept</td></tr>
+<tr class="memdesc:aefef6f19f8ec78b26d34c2698b9c692d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow detached canonical RTS root snapshot until move/destruction, or empty after move.  <br /></td></tr>
+<tr class="separator:aefef6f19f8ec78b26d34c2698b9c692d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d052382c483fdecc29302ef73379242" id="r_a7d052382c483fdecc29302ef73379242"><td class="memItemLeft" align="right" valign="top">std::span&lt; const <a class="el" href="structeve_1_1rts_1_1RTSFrameDamageEvent.html">rts::RTSFrameDamageEvent</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#a7d052382c483fdecc29302ef73379242">pendingDamage</a> () const noexcept</td></tr>
+<tr class="memdesc:a7d052382c483fdecc29302ef73379242"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow exact retained untranslated damage inputs in original order, including duplicates. @lifetime The checkpoint owns storage; borrow expires at move/destruction. No domain cache is polled or consumed.  <br /></td></tr>
+<tr class="separator:a7d052382c483fdecc29302ef73379242"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa275488ff104bbb62bb16cce6cdfefb" id="r_aaa275488ff104bbb62bb16cce6cdfefb"><td class="memItemLeft" align="right" valign="top">std::span&lt; const <a class="el" href="structeve_1_1spawn_1_1LifecycleInput.html">spawn::LifecycleInput</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#aaa275488ff104bbb62bb16cce6cdfefb">pendingLifecycle</a> () const noexcept</td></tr>
+<tr class="memdesc:aaa275488ff104bbb62bb16cce6cdfefb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow exact retained translated lifecycle inputs in original order until move/destruction.  <br /></td></tr>
+<tr class="separator:aaa275488ff104bbb62bb16cce6cdfefb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5b09ae56bdd01493d28960c62570a9d" id="r_ab5b09ae56bdd01493d28960c62570a9d"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; const <a class="el" href="classeve_1_1map__spawn_1_1MapSpawnAssets.html">map_spawn::MapSpawnAssets</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#ab5b09ae56bdd01493d28960c62570a9d">assets</a> () const noexcept</td></tr>
+<tr class="memdesc:ab5b09ae56bdd01493d28960c62570a9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Share immutable original structural inputs, independent of source lifetime; empty after move.  <br /></td></tr>
+<tr class="separator:ab5b09ae56bdd01493d28960c62570a9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a46874ef784e1a9ae5ee35591e49e004e" id="r_a46874ef784e1a9ae5ee35591e49e004e"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; const <a class="el" href="classeve_1_1map_1_1MapGridState.html">map::MapGridState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#a46874ef784e1a9ae5ee35591e49e004e">gridState</a> () const noexcept</td></tr>
+<tr class="memdesc:a46874ef784e1a9ae5ee35591e49e004e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Share immutable runtime grid facts, independent of source lifetime; empty after move.  <br /></td></tr>
+<tr class="separator:a46874ef784e1a9ae5ee35591e49e004e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+友元</h2></td></tr>
+<tr class="memitem:a5970f89c3c2b40b50b0013515c8f629c" id="r_a5970f89c3c2b40b50b0013515c8f629c"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#a5970f89c3c2b40b50b0013515c8f629c">RTSMapSession</a></td></tr>
+<tr class="separator:a5970f89c3c2b40b50b0013515c8f629c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4840fd3c09f6823a15da6f39685196af" id="r_a4840fd3c09f6823a15da6f39685196af"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html#a4840fd3c09f6823a15da6f39685196af">RTSRuntimeCheckpoint</a></td></tr>
+<tr class="separator:a4840fd3c09f6823a15da6f39685196af"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Frozen participants from one quiescent capture boundary, owning all copied facts independently. @ownership Never retains a source session, facade, Table, Map, provider lease or callback. @thread Capture on the simulation owner thread; detached reads invoke no callbacks. </p>
+<dl class="section remark"><dt>备注</dt><dd>Native root/weapon facts and scheduler may straddle a retained lifecycle handoff; both event stages are preserved explicitly. Caller still coordinates external domain/backend time. This is not a complete game checkpoint: Crowd/action, external clock/frame-cache context, non-generated weapon/content closure and other game participants are not sealed here. </dd></dl>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a21e4000c2a3e9e1719bcd46cb280579a" name="a21e4000c2a3e9e1719bcd46cb280579a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21e4000c2a3e9e1719bcd46cb280579a">&#9670;&#160;</a></span>~RTSMapCheckpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rts_spawn::RTSMapCheckpoint::~RTSMapCheckpoint </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release detached facts only. </p>
+
+</div>
+</div>
+<a id="aec83ac06954530756f5be4f0b6ea0b12" name="aec83ac06954530756f5be4f0b6ea0b12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec83ac06954530756f5be4f0b6ea0b12">&#9670;&#160;</a></span>RTSMapCheckpoint() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rts_spawn::RTSMapCheckpoint::RTSMapCheckpoint </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html">RTSMapCheckpoint</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer detached facts. </p>
+
+</div>
+</div>
+<a id="a593c7562288f1edf334f37e728ba8a27" name="a593c7562288f1edf334f37e728ba8a27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a593c7562288f1edf334f37e728ba8a27">&#9670;&#160;</a></span>RTSMapCheckpoint() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rts_spawn::RTSMapCheckpoint::RTSMapCheckpoint </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html">RTSMapCheckpoint</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="ab5b09ae56bdd01493d28960c62570a9d" name="ab5b09ae56bdd01493d28960c62570a9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5b09ae56bdd01493d28960c62570a9d">&#9670;&#160;</a></span>assets()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; const <a class="el" href="classeve_1_1map__spawn_1_1MapSpawnAssets.html">map_spawn::MapSpawnAssets</a> &gt; eve::map_rts_spawn::RTSMapCheckpoint::assets </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Share immutable original structural inputs, independent of source lifetime; empty after move. </p>
+
+</div>
+</div>
+<a id="a0b86ea4a68c21426a168a25362d616bf" name="a0b86ea4a68c21426a168a25362d616bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b86ea4a68c21426a168a25362d616bf">&#9670;&#160;</a></span>core()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::reference_wrapper&lt; const <a class="el" href="classeve_1_1spawn_1_1SpawnCheckpoint.html">spawn::SpawnCheckpoint</a> &gt; &gt; eve::map_rts_spawn::RTSMapCheckpoint::core </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow detached core until move/destruction, or empty after move. </p>
+
+</div>
+</div>
+<a id="a4d42cf34b7f86bc564de1e527358ebfb" name="a4d42cf34b7f86bc564de1e527358ebfb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d42cf34b7f86bc564de1e527358ebfb">&#9670;&#160;</a></span>coreTick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a> eve::map_rts_spawn::RTSMapCheckpoint::coreTick </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Actual core consumed tick at capture, or zero after move; not an external domain clock. </p>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#aa0953a6ce6374a85a399e06ef11db5ce">eve::detail::StrongUint64&lt; detail::SimulationTickTag &gt;::zero()</a>.</p>
+
+</div>
+</div>
+<a id="a46874ef784e1a9ae5ee35591e49e004e" name="a46874ef784e1a9ae5ee35591e49e004e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46874ef784e1a9ae5ee35591e49e004e">&#9670;&#160;</a></span>gridState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; const <a class="el" href="classeve_1_1map_1_1MapGridState.html">map::MapGridState</a> &gt; eve::map_rts_spawn::RTSMapCheckpoint::gridState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Share immutable runtime grid facts, independent of source lifetime; empty after move. </p>
+
+</div>
+</div>
+<a id="a70e4c8545b20f1d092bb31ac4a793b7e" name="a70e4c8545b20f1d092bb31ac4a793b7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70e4c8545b20f1d092bb31ac4a793b7e">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html">RTSMapCheckpoint</a> &amp; eve::map_rts_spawn::RTSMapCheckpoint::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html">RTSMapCheckpoint</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae72933641701cc953d03bad9004bd63a" name="ae72933641701cc953d03bad9004bd63a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae72933641701cc953d03bad9004bd63a">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html">RTSMapCheckpoint</a> &amp; eve::map_rts_spawn::RTSMapCheckpoint::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapCheckpoint.html">RTSMapCheckpoint</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replace detached facts by move. </p>
+
+</div>
+</div>
+<a id="a7d052382c483fdecc29302ef73379242" name="a7d052382c483fdecc29302ef73379242"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d052382c483fdecc29302ef73379242">&#9670;&#160;</a></span>pendingDamage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const <a class="el" href="structeve_1_1rts_1_1RTSFrameDamageEvent.html">rts::RTSFrameDamageEvent</a> &gt; eve::map_rts_spawn::RTSMapCheckpoint::pendingDamage </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow exact retained untranslated damage inputs in original order, including duplicates. @lifetime The checkpoint owns storage; borrow expires at move/destruction. No domain cache is polled or consumed. </p>
+
+</div>
+</div>
+<a id="aaa275488ff104bbb62bb16cce6cdfefb" name="aaa275488ff104bbb62bb16cce6cdfefb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa275488ff104bbb62bb16cce6cdfefb">&#9670;&#160;</a></span>pendingLifecycle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const <a class="el" href="structeve_1_1spawn_1_1LifecycleInput.html">spawn::LifecycleInput</a> &gt; eve::map_rts_spawn::RTSMapCheckpoint::pendingLifecycle </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow exact retained translated lifecycle inputs in original order until move/destruction. </p>
+
+</div>
+</div>
+<a id="a2c897869c3221aa28396109b1fa73c63" name="a2c897869c3221aa28396109b1fa73c63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c897869c3221aa28396109b1fa73c63">&#9670;&#160;</a></span>provenance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::reference_wrapper&lt; const <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnCapture.html">rts_spawn::RTSSpawnCapture</a> &gt; &gt; eve::map_rts_spawn::RTSMapCheckpoint::provenance </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow detached source/content/weapon facts until move/destruction, or empty after move. </p>
+
+</div>
+</div>
+<a id="aaff2921cce969cd303a08839121c89a8" name="aaff2921cce969cd303a08839121c89a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaff2921cce969cd303a08839121c89a8">&#9670;&#160;</a></span>revision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a> eve::map_rts_spawn::RTSMapCheckpoint::revision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Captured revision, or zero after move. </p>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#aa0953a6ce6374a85a399e06ef11db5ce">eve::detail::StrongUint64&lt; detail::RevisionTag &gt;::zero()</a>.</p>
+
+</div>
+</div>
+<a id="aefef6f19f8ec78b26d34c2698b9c692d" name="aefef6f19f8ec78b26d34c2698b9c692d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefef6f19f8ec78b26d34c2698b9c692d">&#9670;&#160;</a></span>roots()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::reference_wrapper&lt; const <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html">rts::RTSStateSnapshot</a> &gt; &gt; eve::map_rts_spawn::RTSMapCheckpoint::roots </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow detached canonical RTS root snapshot until move/destruction, or empty after move. </p>
+
+</div>
+</div>
+<a id="aaf9f0942eddba591acd64df2147c47f1" name="aaf9f0942eddba591acd64df2147c47f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf9f0942eddba591acd64df2147c47f1">&#9670;&#160;</a></span>saveEpoch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> eve::map_rts_spawn::RTSMapCheckpoint::saveEpoch </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Joint identity, or nil after move. </p>
+
+</div>
+</div>
+<h2 class="groupheader">友元及相关函数文档</h2>
+<a id="a5970f89c3c2b40b50b0013515c8f629c" name="a5970f89c3c2b40b50b0013515c8f629c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5970f89c3c2b40b50b0013515c8f629c">&#9670;&#160;</a></span>RTSMapSession</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapSession.html">RTSMapSession</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4840fd3c09f6823a15da6f39685196af" name="a4840fd3c09f6823a15da6f39685196af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4840fd3c09f6823a15da6f39685196af">&#9670;&#160;</a></span>RTSRuntimeCheckpoint</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint.html">RTSRuntimeCheckpoint</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/map/rts_spawn/<a class="el" href="RTSMapCheckpoint_8h.html">RTSMapCheckpoint.h</a></li>
+<li>src/modules/map/rts_spawn/<a class="el" href="RTSMapSession_8cpp.html">RTSMapSession.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

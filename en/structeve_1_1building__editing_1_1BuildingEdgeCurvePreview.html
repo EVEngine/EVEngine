@@ -1,0 +1,329 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::building_editing::BuildingEdgeCurvePreview Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1building__editing.html">building_editing</a></li><li class="navelem"><a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurvePreview.html">BuildingEdgeCurvePreview</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1building__editing_1_1BuildingEdgeCurvePreview-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::building_editing::BuildingEdgeCurvePreview Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Immutable revision-tagged result for one interactive cubic curve draft.  
+ <a href="structeve_1_1building__editing_1_1BuildingEdgeCurvePreview.html#details">More...</a></p>
+
+<p><code>#include &lt;BuildingTarget.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a912e177a4a02edb15acf7768cbcc8bc7" id="r_a912e177a4a02edb15acf7768cbcc8bc7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597f">EditorStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurvePreview.html#a912e177a4a02edb15acf7768cbcc8bc7">status</a> = EditorStatus::Failed</td></tr>
+<tr class="separator:a912e177a4a02edb15acf7768cbcc8bc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40eac2370d4df96814c310dce1bffca8" id="r_a40eac2370d4df96814c310dce1bffca8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1building__editing.html#a22e2e474edb1213671af27147ba6c33f">Revision</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurvePreview.html#a40eac2370d4df96814c310dce1bffca8">worldRevision</a> = 0</td></tr>
+<tr class="separator:a40eac2370d4df96814c310dce1bffca8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0bc5ef0e36d028bf45e92fe242225925" id="r_a0bc5ef0e36d028bf45e92fe242225925"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurvePoint.html">BuildingEdgeCurvePoint</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurvePreview.html#a0bc5ef0e36d028bf45e92fe242225925">controlPoints</a></td></tr>
+<tr class="separator:a0bc5ef0e36d028bf45e92fe242225925"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa83633896d71af61d066241a6a4c5503" id="r_aa83633896d71af61d066241a6a4c5503"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1building__editing_1_1BuildingEdgePathVertex.html">BuildingEdgePathVertex</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurvePreview.html#aa83633896d71af61d066241a6a4c5503">sampledVertices</a></td></tr>
+<tr class="separator:aa83633896d71af61d066241a6a4c5503"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0cafbba53e2515ab0dd58bebbd5df2eb" id="r_a0cafbba53e2515ab0dd58bebbd5df2eb"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurvePreviewEdge.html">BuildingEdgeCurvePreviewEdge</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurvePreview.html#a0cafbba53e2515ab0dd58bebbd5df2eb">edges</a></td></tr>
+<tr class="separator:a0cafbba53e2515ab0dd58bebbd5df2eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2121acec99d0e6fbcbee834b78eadaaa" id="r_a2121acec99d0e6fbcbee834b78eadaaa"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurvePreview.html#a2121acec99d0e6fbcbee834b78eadaaa">surfaceProviderName</a></td></tr>
+<tr class="separator:a2121acec99d0e6fbcbee834b78eadaaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a319e98bb063b6bf2e6bd13bbebf6c6c0" id="r_a319e98bb063b6bf2e6bd13bbebf6c6c0"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurvePreview.html#a319e98bb063b6bf2e6bd13bbebf6c6c0">surfaceId</a></td></tr>
+<tr class="separator:a319e98bb063b6bf2e6bd13bbebf6c6c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aad94f1c4e853d4c4be29fa604ff01ddd" id="r_aad94f1c4e853d4c4be29fa604ff01ddd"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurvePreview.html#aad94f1c4e853d4c4be29fa604ff01ddd">surfaceRevision</a> = 0</td></tr>
+<tr class="separator:aad94f1c4e853d4c4be29fa604ff01ddd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac5bfd6c33eb8c9febe50cbeda231ddd9" id="r_ac5bfd6c33eb8c9febe50cbeda231ddd9"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurveSurfaceSample.html">BuildingEdgeCurveSurfaceSample</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurvePreview.html#ac5bfd6c33eb8c9febe50cbeda231ddd9">surfaceSamples</a></td></tr>
+<tr class="separator:ac5bfd6c33eb8c9febe50cbeda231ddd9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40712f1ad522d2f10b76fbe286565981" id="r_a40712f1ad522d2f10b76fbe286565981"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="namespaceeve_1_1building__editing.html#aa1dc3c672e77b743cf2eac692395ddab">EditorDiagnostic</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurvePreview.html#a40712f1ad522d2f10b76fbe286565981">diagnostics</a></td></tr>
+<tr class="separator:a40712f1ad522d2f10b76fbe286565981"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Immutable revision-tagged result for one interactive cubic curve draft. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a0bc5ef0e36d028bf45e92fe242225925" name="a0bc5ef0e36d028bf45e92fe242225925"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0bc5ef0e36d028bf45e92fe242225925">&#9670;&#160;</a></span>controlPoints</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurvePoint.html">BuildingEdgeCurvePoint</a>&gt; eve::building_editing::BuildingEdgeCurvePreview::controlPoints</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a40712f1ad522d2f10b76fbe286565981" name="a40712f1ad522d2f10b76fbe286565981"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40712f1ad522d2f10b76fbe286565981">&#9670;&#160;</a></span>diagnostics</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="namespaceeve_1_1building__editing.html#aa1dc3c672e77b743cf2eac692395ddab">EditorDiagnostic</a>&gt; eve::building_editing::BuildingEdgeCurvePreview::diagnostics</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#af961816ef6e4014808e1c32de41b3d31">eve::building_editing::BuildingPlacementTarget::edgeCubicBezierGizmo()</a>.</p>
+
+</div>
+</div>
+<a id="a0cafbba53e2515ab0dd58bebbd5df2eb" name="a0cafbba53e2515ab0dd58bebbd5df2eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0cafbba53e2515ab0dd58bebbd5df2eb">&#9670;&#160;</a></span>edges</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurvePreviewEdge.html">BuildingEdgeCurvePreviewEdge</a>&gt; eve::building_editing::BuildingEdgeCurvePreview::edges</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa83633896d71af61d066241a6a4c5503" name="aa83633896d71af61d066241a6a4c5503"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa83633896d71af61d066241a6a4c5503">&#9670;&#160;</a></span>sampledVertices</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1building__editing_1_1BuildingEdgePathVertex.html">BuildingEdgePathVertex</a>&gt; eve::building_editing::BuildingEdgeCurvePreview::sampledVertices</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#af961816ef6e4014808e1c32de41b3d31">eve::building_editing::BuildingPlacementTarget::edgeCubicBezierGizmo()</a>.</p>
+
+</div>
+</div>
+<a id="a912e177a4a02edb15acf7768cbcc8bc7" name="a912e177a4a02edb15acf7768cbcc8bc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a912e177a4a02edb15acf7768cbcc8bc7">&#9670;&#160;</a></span>status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597f">EditorStatus</a> eve::building_editing::BuildingEdgeCurvePreview::status = EditorStatus::Failed</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#af961816ef6e4014808e1c32de41b3d31">eve::building_editing::BuildingPlacementTarget::edgeCubicBezierGizmo()</a>.</p>
+
+</div>
+</div>
+<a id="a319e98bb063b6bf2e6bd13bbebf6c6c0" name="a319e98bb063b6bf2e6bd13bbebf6c6c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a319e98bb063b6bf2e6bd13bbebf6c6c0">&#9670;&#160;</a></span>surfaceId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::building_editing::BuildingEdgeCurvePreview::surfaceId</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2121acec99d0e6fbcbee834b78eadaaa" name="a2121acec99d0e6fbcbee834b78eadaaa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2121acec99d0e6fbcbee834b78eadaaa">&#9670;&#160;</a></span>surfaceProviderName</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::building_editing::BuildingEdgeCurvePreview::surfaceProviderName</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aad94f1c4e853d4c4be29fa604ff01ddd" name="aad94f1c4e853d4c4be29fa604ff01ddd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad94f1c4e853d4c4be29fa604ff01ddd">&#9670;&#160;</a></span>surfaceRevision</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::building_editing::BuildingEdgeCurvePreview::surfaceRevision = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac5bfd6c33eb8c9febe50cbeda231ddd9" name="ac5bfd6c33eb8c9febe50cbeda231ddd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5bfd6c33eb8c9febe50cbeda231ddd9">&#9670;&#160;</a></span>surfaceSamples</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurveSurfaceSample.html">BuildingEdgeCurveSurfaceSample</a>&gt; eve::building_editing::BuildingEdgeCurvePreview::surfaceSamples</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#af961816ef6e4014808e1c32de41b3d31">eve::building_editing::BuildingPlacementTarget::edgeCubicBezierGizmo()</a>.</p>
+
+</div>
+</div>
+<a id="a40eac2370d4df96814c310dce1bffca8" name="a40eac2370d4df96814c310dce1bffca8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40eac2370d4df96814c310dce1bffca8">&#9670;&#160;</a></span>worldRevision</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1building__editing.html#a22e2e474edb1213671af27147ba6c33f">Revision</a> eve::building_editing::BuildingEdgeCurvePreview::worldRevision = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#ac8cd16d36504ab13613ce60f9db63a4a">eve::building_editing::BuildingPlacementTarget::previewEdgeCubicBezier()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/building/editing/<a class="el" href="BuildingTarget_8h.html">BuildingTarget.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

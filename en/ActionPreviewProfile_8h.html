@@ -1,0 +1,226 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/action/editor/ActionPreviewProfile.h File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_4132021be2fc4b1a23b2cac06bb68e21.html">action</a></li><li class="navelem"><a class="el" href="dir_e2877bc6242eb11d142b1e9b9d86d4c4.html">editor</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
+<a href="#func-members">Functions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle"><div class="title">ActionPreviewProfile.h File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Versioned action-editor preview settings and skeleton diagnostics.  
+<a href="#details">More...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="ActionTimeline_8h.html">action/ActionTimeline.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Export_8h.html">common/Export.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Result_8h.html">common/Result.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Value_8h.html">common/Value.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="EditorIds_8h.html">editor/EditorIds.h</a>&quot;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;filesystem&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editor_1_1ActionPreviewProfile.html">eve::editor::ActionPreviewProfile</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asset-specific editor state kept outside the runtime action timeline.  <a href="structeve_1_1editor_1_1ActionPreviewProfile.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editor_1_1ActionPreviewBone.html">eve::editor::ActionPreviewBone</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One owning bone entry used across optional asset-provider boundaries.  <a href="structeve_1_1editor_1_1ActionPreviewBone.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editor_1_1ActionPreviewSkeleton.html">eve::editor::ActionPreviewSkeleton</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning skeleton topology independent of animation backend object lifetimes.  <a href="structeve_1_1editor_1_1ActionPreviewSkeleton.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1IActionPreviewAssetProvider.html">eve::editor::IActionPreviewAssetProvider</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional provider implemented by an animation/model authoring integration.  <a href="classeve_1_1editor_1_1IActionPreviewAssetProvider.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editor_1_1ActionPreviewSectionDiagnostic.html">eve::editor::ActionPreviewSectionDiagnostic</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning diagnostic projection for one animation section.  <a href="structeve_1_1editor_1_1ActionPreviewSectionDiagnostic.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editor_1_1ActionPreviewCompatibilityReport.html">eve::editor::ActionPreviewCompatibilityReport</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Complete compatibility report suitable for timeline decoration and tooltips.  <a href="structeve_1_1editor_1_1ActionPreviewCompatibilityReport.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionPreviewCompatibilityAnalyzer.html">eve::editor::ActionPreviewCompatibilityAnalyzer</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stateless deterministic compatibility analysis over owning provider snapshots.  <a href="classeve_1_1editor_1_1ActionPreviewCompatibilityAnalyzer.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionPreviewProfileStore.html">eve::editor::ActionPreviewProfileStore</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disk sidecar store keyed only by stable action AssetGuid.  <a href="classeve_1_1editor_1_1ActionPreviewProfileStore.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1editor" id="r_namespaceeve_1_1editor"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1editor.html">eve::editor</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a7ea03b0d81272ac634d9e55dc59e8ac7" id="r_a7ea03b0d81272ac634d9e55dc59e8ac7"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1editor.html#a7ea03b0d81272ac634d9e55dc59e8ac7">eve::editor::ActionPreviewShading</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1editor.html#a7ea03b0d81272ac634d9e55dc59e8ac7ae5e556ecf935270736f5e46e73db06e4">eve::editor::Lit</a>
+, <a class="el" href="namespaceeve_1_1editor.html#a7ea03b0d81272ac634d9e55dc59e8ac7acfc126be5c3f5c76fb082aa773f24b3d">eve::editor::Unlit</a>
+ }</td></tr>
+<tr class="memdesc:a7ea03b0d81272ac634d9e55dc59e8ac7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renderer-neutral shading preference persisted only for editor preview.  <a href="namespaceeve_1_1editor.html#a7ea03b0d81272ac634d9e55dc59e8ac7">More...</a><br /></td></tr>
+<tr class="separator:a7ea03b0d81272ac634d9e55dc59e8ac7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5cd6b6c09234db6c345dc0168085e8ee" id="r_a5cd6b6c09234db6c345dc0168085e8ee"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1editor.html#a5cd6b6c09234db6c345dc0168085e8ee">eve::editor::ActionPreviewCompatibility</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1editor.html#a5cd6b6c09234db6c345dc0168085e8eea923b5fd7dc0ac6f70f77bcc7ec3f5546">eve::editor::Compatible</a>
+, <a class="el" href="namespaceeve_1_1editor.html#a5cd6b6c09234db6c345dc0168085e8eea6b4b8c4751f2aebe8f70453d54724e87">eve::editor::Retargetable</a>
+, <a class="el" href="namespaceeve_1_1editor.html#a5cd6b6c09234db6c345dc0168085e8eea2a208768bc7995cc26b7f3797d24b0b1">eve::editor::Incompatible</a>
+, <a class="el" href="namespaceeve_1_1editor.html#a5cd6b6c09234db6c345dc0168085e8eeab4080bdf74febf04d578ff105cce9d3f">eve::editor::Unsupported</a>
+ }</td></tr>
+<tr class="memdesc:a5cd6b6c09234db6c345dc0168085e8ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Severity of one animation section's compatibility with the preview target.  <a href="namespaceeve_1_1editor.html#a5cd6b6c09234db6c345dc0168085e8ee">More...</a><br /></td></tr>
+<tr class="separator:a5cd6b6c09234db6c345dc0168085e8ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a15b9c255a7e535847a491928b8d0ac73" id="r_a15b9c255a7e535847a491928b8d0ac73"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1editor.html#a15b9c255a7e535847a491928b8d0ac73">eve::editor::actionPreviewShadingName</a> (<a class="el" href="namespaceeve_1_1editor.html#a7ea03b0d81272ac634d9e55dc59e8ac7">ActionPreviewShading</a> shading) noexcept</td></tr>
+<tr class="memdesc:a15b9c255a7e535847a491928b8d0ac73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable protocol spelling for a shading option.  <br /></td></tr>
+<tr class="separator:a15b9c255a7e535847a491928b8d0ac73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a2c9862549d8ce6fcd005981a2c222385" id="r_a2c9862549d8ce6fcd005981a2c222385"><td class="memItemLeft" align="right" valign="top">constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1editor.html#a2c9862549d8ce6fcd005981a2c222385">eve::editor::kActionPreviewProfileSchemaId</a> = &quot;eve.action.preview-profile&quot;</td></tr>
+<tr class="separator:a2c9862549d8ce6fcd005981a2c222385"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7cc52563a819ea49f3725c28ff394c8" id="r_aa7cc52563a819ea49f3725c28ff394c8"><td class="memItemLeft" align="right" valign="top">constexpr std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1editor.html#aa7cc52563a819ea49f3725c28ff394c8">eve::editor::kActionPreviewProfileSchemaVersion</a> = 1</td></tr>
+<tr class="separator:aa7cc52563a819ea49f3725c28ff394c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Versioned action-editor preview settings and skeleton diagnostics. </p>
+</div></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

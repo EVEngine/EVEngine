@@ -1,0 +1,459 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::IProcgenQuery Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="classeve_1_1IProcgenQuery.html">IProcgenQuery</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
+<a href="classeve_1_1IProcgenQuery-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::IProcgenQuery Class Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Procedural generation query surface (provided by the procgen module).  
+ <a href="classeve_1_1IProcgenQuery.html#details">More...</a></p>
+
+<p><code>#include &lt;ProcgenQuery.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a9a86469153c68eededce0eef6f222a7f" id="r_a9a86469153c68eededce0eef6f222a7f"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IProcgenQuery.html#a9a86469153c68eededce0eef6f222a7f">~IProcgenQuery</a> ()=default</td></tr>
+<tr class="memdesc:a9a86469153c68eededce0eef6f222a7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">I procgen query.  <br /></td></tr>
+<tr class="separator:a9a86469153c68eededce0eef6f222a7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a74a6b44dc4b6541e7ddfb48fcea5b679" id="r_a74a6b44dc4b6541e7ddfb48fcea5b679"><td class="memItemLeft" align="right" valign="top">virtual std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IProcgenQuery.html#a74a6b44dc4b6541e7ddfb48fcea5b679">algorithms</a> ()=0</td></tr>
+<tr class="memdesc:a74a6b44dc4b6541e7ddfb48fcea5b679"><td class="mdescLeft">&#160;</td><td class="mdescRight">Algorithms.  <br /></td></tr>
+<tr class="separator:a74a6b44dc4b6541e7ddfb48fcea5b679"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d8ccd91bc7dd61aa57d007a25cd6a65" id="r_a1d8ccd91bc7dd61aa57d007a25cd6a65"><td class="memItemLeft" align="right" valign="top">virtual std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IProcgenQuery.html#a1d8ccd91bc7dd61aa57d007a25cd6a65">meshRecipes</a> ()=0</td></tr>
+<tr class="memdesc:a1d8ccd91bc7dd61aa57d007a25cd6a65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mesh recipes.  <br /></td></tr>
+<tr class="separator:a1d8ccd91bc7dd61aa57d007a25cd6a65"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf8ea628f007da21c1f1ebb65bcffff7" id="r_adf8ea628f007da21c1f1ebb65bcffff7"><td class="memItemLeft" align="right" valign="top">virtual std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IProcgenQuery.html#adf8ea628f007da21c1f1ebb65bcffff7">textureRecipes</a> ()=0</td></tr>
+<tr class="memdesc:adf8ea628f007da21c1f1ebb65bcffff7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Texture recipes.  <br /></td></tr>
+<tr class="separator:adf8ea628f007da21c1f1ebb65bcffff7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2fa4331c0f96d1a3f174e46870da8f1c" id="r_a2fa4331c0f96d1a3f174e46870da8f1c"><td class="memItemLeft" align="right" valign="top">virtual std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IProcgenQuery.html#a2fa4331c0f96d1a3f174e46870da8f1c">pbrRecipes</a> ()=0</td></tr>
+<tr class="memdesc:a2fa4331c0f96d1a3f174e46870da8f1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pbr recipes.  <br /></td></tr>
+<tr class="separator:a2fa4331c0f96d1a3f174e46870da8f1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91e377b7da1339ec671afe57ada26d8f" id="r_a91e377b7da1339ec671afe57ada26d8f"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IProcgenQuery.html#a91e377b7da1339ec671afe57ada26d8f">generateMap</a> (const std::string &amp;algorithm, int <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, int <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, uint32_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;<a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>)=0</td></tr>
+<tr class="memdesc:a91e377b7da1339ec671afe57ada26d8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate a grid and serialize it as JSON.  <br /></td></tr>
+<tr class="separator:a91e377b7da1339ec671afe57ada26d8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af5e9173c6538c5840c8cc2c75b25f9c3" id="r_af5e9173c6538c5840c8cc2c75b25f9c3"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IProcgenQuery.html#af5e9173c6538c5840c8cc2c75b25f9c3">buildMesh</a> (const std::string &amp;<a class="el" href="ParticleBakeRecording_8cpp.html#ab641a5e13bdc1be37aacbc14c3d4235a">recipe</a>, uint32_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, int <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, int <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, int <a class="el" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a>)=0</td></tr>
+<tr class="memdesc:af5e9173c6538c5840c8cc2c75b25f9c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build a mesh recipe and return a JSON vertex/triangle summary.  <br /></td></tr>
+<tr class="separator:af5e9173c6538c5840c8cc2c75b25f9c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:a27a624c3a335f940746e2be8320da1fb" id="r_a27a624c3a335f940746e2be8320da1fb"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IProcgenQuery.html#a27a624c3a335f940746e2be8320da1fb">capabilityName</a> = &quot;IProcgenQuery&quot;</td></tr>
+<tr class="separator:a27a624c3a335f940746e2be8320da1fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Procedural generation query surface (provided by the procgen module). </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a9a86469153c68eededce0eef6f222a7f" name="a9a86469153c68eededce0eef6f222a7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a86469153c68eededce0eef6f222a7f">&#9670;&#160;</a></span>~IProcgenQuery()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual eve::IProcgenQuery::~IProcgenQuery </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>I procgen query. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a74a6b44dc4b6541e7ddfb48fcea5b679" name="a74a6b44dc4b6541e7ddfb48fcea5b679"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74a6b44dc4b6541e7ddfb48fcea5b679">&#9670;&#160;</a></span>algorithms()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::vector&lt; std::string &gt; eve::IProcgenQuery::algorithms </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Algorithms. </p>
+
+</div>
+</div>
+<a id="af5e9173c6538c5840c8cc2c75b25f9c3" name="af5e9173c6538c5840c8cc2c75b25f9c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5e9173c6538c5840c8cc2c75b25f9c3">&#9670;&#160;</a></span>buildMesh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::IProcgenQuery::buildMesh </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>recipe</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>seed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>height</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>depth</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Build a mesh recipe and return a JSON vertex/triangle summary. </p>
+<dl class="section return"><dt>Returns</dt><dd>Summary JSON on success; Unsupported/Failed with diagnostics otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a91e377b7da1339ec671afe57ada26d8f" name="a91e377b7da1339ec671afe57ada26d8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91e377b7da1339ec671afe57ada26d8f">&#9670;&#160;</a></span>generateMap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::IProcgenQuery::generateMap </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>algorithm</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>height</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>seed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::pair&lt; std::string, std::string &gt; &gt; &amp;&#160;</td>
+          <td class="paramname"><em>params</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Generate a grid and serialize it as JSON. </p>
+<dl class="section return"><dt>Returns</dt><dd>Grid JSON on success; Unsupported/Failed with diagnostics otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a1d8ccd91bc7dd61aa57d007a25cd6a65" name="a1d8ccd91bc7dd61aa57d007a25cd6a65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d8ccd91bc7dd61aa57d007a25cd6a65">&#9670;&#160;</a></span>meshRecipes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::vector&lt; std::string &gt; eve::IProcgenQuery::meshRecipes </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mesh recipes. </p>
+
+</div>
+</div>
+<a id="a2fa4331c0f96d1a3f174e46870da8f1c" name="a2fa4331c0f96d1a3f174e46870da8f1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fa4331c0f96d1a3f174e46870da8f1c">&#9670;&#160;</a></span>pbrRecipes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::vector&lt; std::string &gt; eve::IProcgenQuery::pbrRecipes </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pbr recipes. </p>
+
+</div>
+</div>
+<a id="adf8ea628f007da21c1f1ebb65bcffff7" name="adf8ea628f007da21c1f1ebb65bcffff7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf8ea628f007da21c1f1ebb65bcffff7">&#9670;&#160;</a></span>textureRecipes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::vector&lt; std::string &gt; eve::IProcgenQuery::textureRecipes </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Texture recipes. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a27a624c3a335f940746e2be8320da1fb" name="a27a624c3a335f940746e2be8320da1fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27a624c3a335f940746e2be8320da1fb">&#9670;&#160;</a></span>capabilityName</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr const char* eve::IProcgenQuery::capabilityName = &quot;IProcgenQuery&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/engine/common/<a class="el" href="ProcgenQuery_8h.html">ProcgenQuery.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

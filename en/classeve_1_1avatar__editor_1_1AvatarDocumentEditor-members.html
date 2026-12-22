@@ -1,0 +1,201 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Member List</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1avatar__editor.html">avatar_editor</a></li><li class="navelem"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">AvatarDocumentEditor</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">eve::avatar_editor::AvatarDocumentEditor Member List</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>This is the complete list of members for <a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a>, including all inherited members.</p>
+<table class="directory">
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a8385cccd589e8240823f66a7a9b19e93">AvatarDocumentEditor</a>(std::string targetId)</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"><span class="mlabel">explicit</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#ab9e09d895815ee6dc5c618a31e90ec32">AvatarDocumentEditor</a>(const AvatarDocumentEditor &amp;)=delete</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a995158a7303f0fb118361b7b9d1081f7">canRedo</a>() const noexcept</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a12ede9b7b4df8c8e19603b1c48e9975c">canUndo</a>() const noexcept</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#ae9c3c73753e2884e13efdf1cbbb2ec93">configureWorkspace</a>(editor::EditorWorkspace &amp;workspace) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#ab45b14706baa5ede54545cda5b9f0d0e">createExpression</a>(std::string id, std::string name)</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a7e06eafe1fe2fce17ad019aef47b9319">createLayer</a>(std::string id, std::string name)</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a5f9e79c8ee8b727aebc16bb8b1606543">createParameter</a>(std::string id, std::string name)</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a0b9f13509a48c79299d38e303c7c6fd8">deleteSelectedExpression</a>()</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a63855e55ad39d100a617ad93e6bf52c8">deleteSelectedLayer</a>()</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a3637743ec15cbc145182bc3598815966">deleteSelectedParameter</a>()</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a74743b89599c9786f9432d97842da161">expressionChannelCount</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a004b7f2e5b007033f8b25a2438837178">expressionChannelName</a>(int expression, int channel) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a9561e0b6aa19273a90a20b0024bc4bad">expressionCount</a>() const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a224c77637b10ca827a3d2b7e6322238b">expressionId</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a40f4cfe1cdceff834fea8ca792413b8a">expressionName</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a7cbbfe3e8e2381757b200dd08615e3de">isExpressionSelected</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#af4ae180ed7822f5b4024ec2c73b0cba9">isLayerSelected</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a6241c9af67194b06880baaf0e73d1701">isParameterSelected</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#ae394c5298bec76e6d60bc9cf92980256">isPreviewSelected</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#aa1b774337b019606bf288f4b7a87109d">kind</a>() const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a75ad6d5d3d46ec2869046590c6b58a56">layerCount</a>() const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a1735d2e5273aed0c83e8535e14611e73">layerId</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#ad9cb5913ad64df413ea4972f3518c3b4">layerName</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#af0e25c3b1a91a0ff934ced1fb9657f75">layerVisible</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a379d76f7e91a38db483807aa356d1b2e">layerZ</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#add337bba4bb92ca8d1e851f0ba3e5f17">operator=</a>(const AvatarDocumentEditor &amp;)=delete</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a7f6b5abc6314ad5fad5199f38b0e07fc">parameterCount</a>() const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#ad6c1c06cca34f4361b50f7c0f58b86ab">parameterId</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a63e1a367a1c0857255b704e040bf6293">parameterMaximum</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a1afc14cf72719fa3422b361dd3d9e189">parameterMinimum</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#ab1f0a906318265b0788529ca5bb6888d">parameterName</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a1317bdf73eb41e2247b067035b9a76b5">parameterValue</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a5522feacd73c6a1aa91216f626021dfa">pointerDown</a>(float x, float y)</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a42afb03d9ac7c2d5cce2b67f72d4b8ff">previewA</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a4960823c498251e96c5059b1c71a4eaf">previewB</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#aa0ab1d343eea90f92b0377edad9ae5c2">previewG</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#aeda413803ea9d34b879a0ec9ab4a61f4">previewH</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a6ea5d57a29393b8873fd9cdd8d824c75">previewLayerCount</a>() const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a18cfab50c64c24ecbdfedb400ee18a8f">previewName</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#ae09860c06e21e4be82034c02cc74f81c">previewR</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a72ec3953e1cce82aa3237d2fe31103c7">previewRevision</a>() const noexcept</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a977d58458a10fd7b7299122fc77f8a77">previewW</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a333477120e13df505a2bf9ef0cbb07c8">previewX</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#af8d89d5e51d8d71f9cccdb76db9b11d5">previewY</a>(int index) const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a2658577628393116222d27698963f0d5">redo</a>()</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a9c2fc3e2be5320b109da8c965af749ff">revision</a>() const noexcept</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#ac53beca35a3237b1ffb3c49ac6c37c13">selectedId</a>() const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a3540f02f00fb2942e90423ccdf5980e0">selectedType</a>() const</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a3ce7a2eb041e187eb6e42d8345dcbca7">selectExpression</a>(std::string id)</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#ab6f077b6107a3224a0c058cd2f9f99ae">selectLayer</a>(std::string id)</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a302a6c63de548f271d10efaa72f3b301">selectParameter</a>(std::string id)</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#adf691e4a9e594427e4995aaeeebe0dfd">setLayerVisible</a>(bool visible)</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#ad200cac4afdfb0c0bf4f7183c0569ab9">setLayerZ</a>(int zIndex)</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a05b5426e577f909a6de6d2bace081053">setParameterValue</a>(double value)</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#a36613ab464fb5cf6d5ac2e0cc6661ae5">target</a>() const noexcept</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html#ad891680494b7d0b4f6e906dad8f52a05">undo</a>()</td><td class="entry"><a class="el" href="classeve_1_1avatar__editor_1_1AvatarDocumentEditor.html">eve::avatar_editor::AvatarDocumentEditor</a></td><td class="entry"></td></tr>
+</table></div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

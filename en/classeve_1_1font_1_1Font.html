@@ -1,0 +1,334 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::font::Font Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1font.html">font</a></li><li class="navelem"><a class="el" href="classeve_1_1font_1_1Font.html">Font</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1font_1_1Font-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::font::Font Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="classeve_1_1Resource.html" title="Resource is a game object that is managed by the ResourceManager. It can be loaded from a file or gen...">Resource</a> module for decoding TrueType / OpenType fonts via FreeType. Produces <a class="el" href="classeve_1_1font_1_1FontData.html" title="CPU-side decoded font face (FreeType FT_Face + owned font bytes). Does not upload to GPU — rasterize ...">FontData</a> (CPU metrics + glyph raster); GPU upload/draw is graphics'.  
+ <a href="classeve_1_1font_1_1Font.html#details">More...</a></p>
+
+<p><code>#include &lt;Font.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::font::Font:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1font_1_1Font.png" usemap="#eve::font::Font_map" alt=""/>
+  <map id="eve::font::Font_map" name="eve::font::Font_map">
+<area href="classeve_1_1Module.html" title="EVENGINE_API_FOUNDATION public API." alt="eve::Module" shape="rect" coords="0,0,91,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a37b310756e0b028d432900968cb30f1d" id="r_a37b310756e0b028d432900968cb30f1d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1font_1_1Font.html#a37b310756e0b028d432900968cb30f1d">Module_REG</a> (<a class="el" href="classeve_1_1font_1_1Font.html">Font</a>)</td></tr>
+<tr class="separator:a37b310756e0b028d432900968cb30f1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a44cac328f622ec3a243b626dd89dbfa4" id="r_a44cac328f622ec3a243b626dd89dbfa4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1font_1_1Font.html#a44cac328f622ec3a243b626dd89dbfa4">Font</a> ()</td></tr>
+<tr class="memdesc:a44cac328f622ec3a243b626dd89dbfa4"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1font_1_1Font.html" title="Resource module for decoding TrueType / OpenType fonts via FreeType. Produces FontData (CPU metrics +...">Font</a>.  <br /></td></tr>
+<tr class="separator:a44cac328f622ec3a243b626dd89dbfa4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff67332a727b8db000f87acf74f4fc8e" id="r_aff67332a727b8db000f87acf74f4fc8e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1font_1_1Font.html#aff67332a727b8db000f87acf74f4fc8e">~Font</a> () override</td></tr>
+<tr class="memdesc:aff67332a727b8db000f87acf74f4fc8e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1font_1_1Font.html" title="Resource module for decoding TrueType / OpenType fonts via FreeType. Produces FontData (CPU metrics +...">Font</a>.  <br /></td></tr>
+<tr class="separator:aff67332a727b8db000f87acf74f4fc8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0d9838603cd85d5ffa9151c0a156dbd7" id="r_a0d9838603cd85d5ffa9151c0a156dbd7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1font_1_1FontData.html">FontData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1font_1_1Font.html#a0d9838603cd85d5ffa9151c0a156dbd7">newFontData</a> (<a class="el" href="classeve_1_1Data.html">Data</a> *data, int <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>=16)</td></tr>
+<tr class="memdesc:a0d9838603cd85d5ffa9151c0a156dbd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode a font from in-memory bytes at the given pixel size.  <br /></td></tr>
+<tr class="separator:a0d9838603cd85d5ffa9151c0a156dbd7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10c992bebeaa64dce605fb6be6db0d71" id="r_a10c992bebeaa64dce605fb6be6db0d71"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1font_1_1FontData.html">FontData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1font_1_1Font.html#a10c992bebeaa64dce605fb6be6db0d71">newFontDataFromFile</a> (std::string <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, int <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>=16)</td></tr>
+<tr class="memdesc:a10c992bebeaa64dce605fb6be6db0d71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode a font from a VFS path (physfs) at the given pixel size.  <br /></td></tr>
+<tr class="separator:a10c992bebeaa64dce605fb6be6db0d71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1Module"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1Module')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1Module.html">eve::Module</a></td></tr>
+<tr class="memitem:ab848c8cbc6dab360eb5d37945c8b0111 inherit pub_methods_classeve_1_1Module" id="r_ab848c8cbc6dab360eb5d37945c8b0111"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Module.html#ab848c8cbc6dab360eb5d37945c8b0111">~Module</a> ()</td></tr>
+<tr class="memdesc:ab848c8cbc6dab360eb5d37945c8b0111 inherit pub_methods_classeve_1_1Module"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Module.html" title="EVENGINE_API_FOUNDATION public API.">Module</a>.  <br /></td></tr>
+<tr class="separator:ab848c8cbc6dab360eb5d37945c8b0111 inherit pub_methods_classeve_1_1Module"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae00d561f21eef86f21d032b53ca84da0 inherit pub_methods_classeve_1_1Module" id="r_ae00d561f21eef86f21d032b53ca84da0"><td class="memItemLeft" align="right" valign="top">virtual std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Module.html#ae00d561f21eef86f21d032b53ca84da0">getName</a> () const =0</td></tr>
+<tr class="memdesc:ae00d561f21eef86f21d032b53ca84da0 inherit pub_methods_classeve_1_1Module"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the name.  <br /></td></tr>
+<tr class="separator:ae00d561f21eef86f21d032b53ca84da0 inherit pub_methods_classeve_1_1Module"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="classeve_1_1Resource.html" title="Resource is a game object that is managed by the ResourceManager. It can be loaded from a file or gen...">Resource</a> module for decoding TrueType / OpenType fonts via FreeType. Produces <a class="el" href="classeve_1_1font_1_1FontData.html" title="CPU-side decoded font face (FreeType FT_Face + owned font bytes). Does not upload to GPU — rasterize ...">FontData</a> (CPU metrics + glyph raster); GPU upload/draw is graphics'. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a44cac328f622ec3a243b626dd89dbfa4" name="a44cac328f622ec3a243b626dd89dbfa4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44cac328f622ec3a243b626dd89dbfa4">&#9670;&#160;</a></span>Font()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::font::Font::Font </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1font_1_1Font.html" title="Resource module for decoding TrueType / OpenType fonts via FreeType. Produces FontData (CPU metrics +...">Font</a>. </p>
+
+</div>
+</div>
+<a id="aff67332a727b8db000f87acf74f4fc8e" name="aff67332a727b8db000f87acf74f4fc8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff67332a727b8db000f87acf74f4fc8e">&#9670;&#160;</a></span>~Font()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::font::Font::~Font </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1font_1_1Font.html" title="Resource module for decoding TrueType / OpenType fonts via FreeType. Produces FontData (CPU metrics +...">Font</a>. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a37b310756e0b028d432900968cb30f1d" name="a37b310756e0b028d432900968cb30f1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37b310756e0b028d432900968cb30f1d">&#9670;&#160;</a></span>Module_REG()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::font::Font::Module_REG </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1font_1_1Font.html">Font</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0d9838603cd85d5ffa9151c0a156dbd7" name="a0d9838603cd85d5ffa9151c0a156dbd7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d9838603cd85d5ffa9151c0a156dbd7">&#9670;&#160;</a></span>newFontData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1font_1_1FontData.html">FontData</a> * eve::font::Font::newFontData </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Data.html">Data</a> *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>size</em> = <code>16</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decode a font from in-memory bytes at the given pixel size. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>Encoded font bytes (e.g. FileData / ByteData). </td></tr>
+    <tr><td class="paramname">size</td><td>Pixel height (default 16). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#add9af9569af79ec26dd741fb226b38ba">ptr</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, and <a class="el" href="PrefabActionCapabilities_8cpp.html#a0b26cd6c56b8561ce83a9eff61dee7c0">uri</a>.</p>
+
+</div>
+</div>
+<a id="a10c992bebeaa64dce605fb6be6db0d71" name="a10c992bebeaa64dce605fb6be6db0d71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10c992bebeaa64dce605fb6be6db0d71">&#9670;&#160;</a></span>newFontDataFromFile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1font_1_1FontData.html">FontData</a> * eve::font::Font::newFontDataFromFile </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>size</em> = <code>16</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decode a font from a VFS path (physfs) at the given pixel size. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1ResourceManager.html#a3a179cad1e3622dc8d33c680eda161a5">eve::ResourceManager::get()</a>, <a class="el" href="classeve_1_1ResourceManager.html#afb017ed75003ade76187b1344dc45e44">eve::ResourceManager::getInstance()</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="classeve_1_1ResourceManager.html#ac6697138c08c8712dada9395a642755e">eve::ResourceManager::makeKey()</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="SettlementModule_8cpp.html#af2b932622a62edd2d074514bd4957b8a">resource</a>, and <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/font/<a class="el" href="font_2Font_8h.html">Font.h</a></li>
+<li>src/modules/font/<a class="el" href="font_2Font_8cpp.html">Font.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

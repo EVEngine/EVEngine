@@ -1,0 +1,472 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::map::MapGridState Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1map.html">map</a></li><li class="navelem"><a class="el" href="classeve_1_1map_1_1MapGridState.html">MapGridState</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1map_1_1MapGridState-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::map::MapGridState Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Immutable runtime cell, geometry, terrain and per-GID navigation state for structural map layers. @ownership Owns copied scalar/array data; independent of <a class="el" href="classeve_1_1map_1_1Map.html" title="Map module — factory + script binding for 2D tilemaps. Per-frame: TileConfigSystem (hot reload) → uni...">Map</a>, filesystem and render resource lifetimes. @thread Map/content owner thread; capture/admission invoke no gameplay callbacks.  
+ <a href="classeve_1_1map_1_1MapGridState.html#details">More...</a></p>
+
+<p><code>#include &lt;MapGridState.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map_1_1MapGridState_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a7e2d0ea7f06847372a02ea21244626e3" id="r_a7e2d0ea7f06847372a02ea21244626e3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map_1_1MapGridState.html#a7e2d0ea7f06847372a02ea21244626e3">~MapGridState</a> ()</td></tr>
+<tr class="memdesc:a7e2d0ea7f06847372a02ea21244626e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release owned data only.  <br /></td></tr>
+<tr class="separator:a7e2d0ea7f06847372a02ea21244626e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aecb1e3b325db05001df94b3d1b3995b8" id="r_aecb1e3b325db05001df94b3d1b3995b8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map_1_1MapGridState.html#aecb1e3b325db05001df94b3d1b3995b8">MapGridState</a> (const <a class="el" href="classeve_1_1map_1_1MapGridState.html">MapGridState</a> &amp;)=delete</td></tr>
+<tr class="separator:aecb1e3b325db05001df94b3d1b3995b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa04abe10b5b127d3b40c3f4e797f36f0" id="r_aa04abe10b5b127d3b40c3f4e797f36f0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map_1_1MapGridState.html">MapGridState</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map_1_1MapGridState.html#aa04abe10b5b127d3b40c3f4e797f36f0">operator=</a> (const <a class="el" href="classeve_1_1map_1_1MapGridState.html">MapGridState</a> &amp;)=delete</td></tr>
+<tr class="separator:aa04abe10b5b127d3b40c3f4e797f36f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ed19eacf8baf5399941b158a91a940b" id="r_a0ed19eacf8baf5399941b158a91a940b"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map_1_1MapGridState.html#a0ed19eacf8baf5399941b158a91a940b">layerCount</a> () const noexcept</td></tr>
+<tr class="memdesc:a0ed19eacf8baf5399941b158a91a940b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of owning layer records, in structural layer order.  <br /></td></tr>
+<tr class="separator:a0ed19eacf8baf5399941b158a91a940b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af958ebed9a05b9bc72e18e150481f42b" id="r_af958ebed9a05b9bc72e18e150481f42b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map_1_1MapGridState.html#af958ebed9a05b9bc72e18e150481f42b">seal</a> (<a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> saveEpoch, <a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a> <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;hashProvider) const</td></tr>
+<tr class="memdesc:af958ebed9a05b9bc72e18e150481f42b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seal <a class="el" href="namespaceeve_1_1map.html" title="放置世界：格子占用（多通道）+ 地形语义 + 已放置建筑实例。 行为由 PlacementSystem 提供；本类暴露便于脚本绑定的薄封装方法。 坐标换算统一走 eve::grid（支持 rectang...">eve.map</a>-grid-runtime/v1 using the coordinator's common boundary and injected digest.  <br /></td></tr>
+<tr class="separator:af958ebed9a05b9bc72e18e150481f42b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a12a5cd7012adbe768178a4c50fc1679b" id="r_a12a5cd7012adbe768178a4c50fc1679b"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::shared_ptr&lt; const <a class="el" href="classeve_1_1map_1_1MapGridState.html">MapGridState</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map_1_1MapGridState.html#a12a5cd7012adbe768178a4c50fc1679b">capture</a> (<a class="el" href="classeve_1_1map_1_1Map.html">Map</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)</td></tr>
+<tr class="memdesc:a12a5cd7012adbe768178a4c50fc1679b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capture actual visible map layers without changing them or reading original files.  <br /></td></tr>
+<tr class="separator:a12a5cd7012adbe768178a4c50fc1679b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e6b61603f7be9aceefcd0faa5b0f88d" id="r_a3e6b61603f7be9aceefcd0faa5b0f88d"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::shared_ptr&lt; const <a class="el" href="classeve_1_1map_1_1MapGridState.html">MapGridState</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map_1_1MapGridState.html#a3e6b61603f7be9aceefcd0faa5b0f88d">parse</a> (const <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &amp;envelope, <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> saveEpoch, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;hashProvider)</td></tr>
+<tr class="memdesc:a3e6b61603f7be9aceefcd0faa5b0f88d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify and own strict v1 runtime facts before any isolated-map application.  <br /></td></tr>
+<tr class="separator:a3e6b61603f7be9aceefcd0faa5b0f88d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:af8101768b380888379a1afa731eca37d" id="r_af8101768b380888379a1afa731eca37d"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map_1_1MapGridState.html#af8101768b380888379a1afa731eca37d">PreparedMapLoad</a></td></tr>
+<tr class="separator:af8101768b380888379a1afa731eca37d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Immutable runtime cell, geometry, terrain and per-GID navigation state for structural map layers. @ownership Owns copied scalar/array data; independent of <a class="el" href="classeve_1_1map_1_1Map.html" title="Map module — factory + script binding for 2D tilemaps. Per-frame: TileConfigSystem (hot reload) → uni...">Map</a>, filesystem and render resource lifetimes. @thread Map/content owner thread; capture/admission invoke no gameplay callbacks. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a7e2d0ea7f06847372a02ea21244626e3" name="a7e2d0ea7f06847372a02ea21244626e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e2d0ea7f06847372a02ea21244626e3">&#9670;&#160;</a></span>~MapGridState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map::MapGridState::~MapGridState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release owned data only. </p>
+
+</div>
+</div>
+<a id="aecb1e3b325db05001df94b3d1b3995b8" name="aecb1e3b325db05001df94b3d1b3995b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecb1e3b325db05001df94b3d1b3995b8">&#9670;&#160;</a></span>MapGridState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map::MapGridState::MapGridState </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map_1_1MapGridState.html">MapGridState</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a12a5cd7012adbe768178a4c50fc1679b" name="a12a5cd7012adbe768178a4c50fc1679b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12a5cd7012adbe768178a4c50fc1679b">&#9670;&#160;</a></span>capture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::shared_ptr&lt; const <a class="el" href="classeve_1_1map_1_1MapGridState.html">MapGridState</a> &gt; &gt; eve::map::MapGridState::capture </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map_1_1Map.html">Map</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Capture actual visible map layers without changing them or reading original files. </p>
+<dl class="section return"><dt>Returns</dt><dd>Immutable owner or invalid/inconsistent/oversized grid failure; empty maps reject. @ownership <a class="el" href="classeve_1_1map_1_1Map.html" title="Map module — factory + script binding for 2D tilemaps. Per-frame: TileConfigSystem (hot reload) → uni...">Map</a> is borrowed only during capture; no entity/component pointer is retained. @cost Copies all grid cells and navigation/terrain metadata per checkpoint; no derived grid capture. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Local copy failed without source mutation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="structeve_1_1map_1_1MapGridState_1_1Impl_1_1Layer.html#ac14bda680f590bf265e387c74dc8b9c2">eve::map::MapGridState::Impl::Layer::config</a>, <a class="el" href="structeve_1_1map_1_1TileLayer_1_1Config.html#acc2e524c98e598d53931461c65de7f8d">eve::map::TileLayer::Config::entity</a>, <a class="el" href="structeve_1_1map_1_1MapGridState_1_1Impl_1_1Layer.html#aa660ca91d0bd17b16680ec2d6bf5999b">eve::map::MapGridState::Impl::Layer::gids</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="structeve_1_1map_1_1MapGridState_1_1Impl.html#a2d42a6c53b80a1ce6452172aaa51626e">eve::map::MapGridState::Impl::layers</a>, <a class="el" href="structeve_1_1map_1_1MapGridState_1_1Impl_1_1Layer.html#a910cac260d1befee072660269d690ad2">eve::map::MapGridState::Impl::Layer::path</a>, <a class="el" href="structeve_1_1map_1_1MapGridState_1_1Impl_1_1Layer.html#ae1cd02fb2f8d93c056f6ed55a59cbdfd">eve::map::MapGridState::Impl::Layer::profiles</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="SettlementModule_8cpp.html#af2b932622a62edd2d074514bd4957b8a">resource</a>, <a class="el" href="structeve_1_1map_1_1MapGridState_1_1Impl_1_1Layer.html#a3d21a599e0982323d79d2f76fcc266ff">eve::map::MapGridState::Impl::Layer::revision</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="structeve_1_1map_1_1MapGridState_1_1Impl_1_1Layer.html#ae79d65787e7a5f28884e1f627c6c3098">eve::map::MapGridState::Impl::Layer::terrain</a>, <a class="el" href="RoguelikeGenerator_8cpp.html#a0c05430de08c4341b29a52bf20bd0ed1">tiles</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapSession.html#ab670881fa0655dc066939db571bddd32">eve::map_rts_spawn::RTSMapSession::capture()</a>.</p>
+
+</div>
+</div>
+<a id="a0ed19eacf8baf5399941b158a91a940b" name="a0ed19eacf8baf5399941b158a91a940b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ed19eacf8baf5399941b158a91a940b">&#9670;&#160;</a></span>layerCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::map::MapGridState::layerCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of owning layer records, in structural layer order. </p>
+
+</div>
+</div>
+<a id="aa04abe10b5b127d3b40c3f4e797f36f0" name="aa04abe10b5b127d3b40c3f4e797f36f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa04abe10b5b127d3b40c3f4e797f36f0">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map_1_1MapGridState.html">MapGridState</a> &amp; eve::map::MapGridState::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map_1_1MapGridState.html">MapGridState</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3e6b61603f7be9aceefcd0faa5b0f88d" name="a3e6b61603f7be9aceefcd0faa5b0f88d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e6b61603f7be9aceefcd0faa5b0f88d">&#9670;&#160;</a></span>parse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::shared_ptr&lt; const <a class="el" href="classeve_1_1map_1_1MapGridState.html">MapGridState</a> &gt; &gt; eve::map::MapGridState::parse </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &amp;&#160;</td>
+          <td class="paramname"><em>envelope</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>saveEpoch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hashProvider</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verify and own strict v1 runtime facts before any isolated-map application. </p>
+<dl class="section return"><dt>Returns</dt><dd>Immutable state or digest/schema/version/range/shape failure; unknown fields/versions reject. @ownership Copies the entire envelope before hash callbacks. Initial v1 has no inferred legacy migration. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Actual layer count/path binding is checked by <a class="el" href="classeve_1_1map_1_1PreparedMapLoad.html#a4513b887a378ce58a88c31b23bfacb94" title="Apply admitted runtime cells/terrain/navigation facts to this isolated structural candidate.">PreparedMapLoad::applyGridState</a>, not by parsing. @cost Whole envelope verification and bounded cell/metadata decoding per restoration attempt. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Local admission failed without input or map mutation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="Capability_8cpp.html#ad55031c6556322124ec04be72e3244de">impl</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, and <a class="el" href="namespaceeve.html#ad5d8395b0fceb7a8575aedbc1eaf7111">eve::verifySnapshotEnvelope()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint.html#a103a81ae3ab553634ee72d36fbd5cbb9">eve::map_rts_spawn::RTSRuntimeCheckpoint::parse()</a>, and <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapArchive.html#ab87b9bc4c6b4ba0ef22dc541ecafcb23">eve::map_rpg_spawn::RPGMapArchive::prepare()</a>.</p>
+
+</div>
+</div>
+<a id="af958ebed9a05b9bc72e18e150481f42b" name="af958ebed9a05b9bc72e18e150481f42b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af958ebed9a05b9bc72e18e150481f42b">&#9670;&#160;</a></span>seal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt; eve::map::MapGridState::seal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>saveEpoch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a>&#160;</td>
+          <td class="paramname"><em>revision</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hashProvider</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Seal <a class="el" href="namespaceeve_1_1map.html" title="放置世界：格子占用（多通道）+ 地形语义 + 已放置建筑实例。 行为由 PlacementSystem 提供；本类暴露便于脚本绑定的薄封装方法。 坐标换算统一走 eve::grid（支持 rectang...">eve.map</a>-grid-runtime/v1 using the coordinator's common boundary and injected digest. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning envelope or failure preserving these facts; callbacks must not destroy this owner. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>No default digest/security claim; only the hash provider executes callbacks, without locks. @cost Full cell/metadata encoding and canonical hashing per runtime map save artifact. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Local encoding allocation failed without source publication. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="namespaceeve.html#ac76179e8dadfe597a5c1a225b67e551b">eve::makeSnapshotEnvelope()</a>, <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, and <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="af8101768b380888379a1afa731eca37d" name="af8101768b380888379a1afa731eca37d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8101768b380888379a1afa731eca37d">&#9670;&#160;</a></span>PreparedMapLoad</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1map_1_1PreparedMapLoad.html">PreparedMapLoad</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/map/<a class="el" href="MapGridState_8h.html">MapGridState.h</a></li>
+<li>src/modules/map/<a class="el" href="MapGridState_8cpp.html">MapGridState.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

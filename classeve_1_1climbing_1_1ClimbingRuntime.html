@@ -1,0 +1,1741 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::climbing::ClimbingRuntime类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1climbing.html">climbing</a></li><li class="navelem"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html">ClimbingRuntime</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-attribs">静态 Public 属性</a> &#124;
+<a href="#friends">友元</a> &#124;
+<a href="classeve_1_1climbing_1_1ClimbingRuntime-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::climbing::ClimbingRuntime类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owner-thread climbing planner and executor for one character.  
+ <a href="classeve_1_1climbing_1_1ClimbingRuntime.html#details">更多...</a></p>
+
+<p><code>#include &lt;Climbing.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a71f99fc1e8dcfd2ad8b9925391684ff4" id="r_a71f99fc1e8dcfd2ad8b9925391684ff4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a71f99fc1e8dcfd2ad8b9925391684ff4">ClimbingRuntime</a> ()=default</td></tr>
+<tr class="memdesc:a71f99fc1e8dcfd2ad8b9925391684ff4"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1climbing_1_1Climbing.html" title="Script-facing factory and owner for independent climbing runtimes.">Climbing</a> runtime.  <br /></td></tr>
+<tr class="separator:a71f99fc1e8dcfd2ad8b9925391684ff4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58b3f3129d753fea64dce1a77a87f26f" id="r_a58b3f3129d753fea64dce1a77a87f26f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a58b3f3129d753fea64dce1a77a87f26f">ClimbingRuntime</a> (const <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html">ClimbingRuntime</a> &amp;)=delete</td></tr>
+<tr class="separator:a58b3f3129d753fea64dce1a77a87f26f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1019ae3bd92c89d4d0f7fb432362e353" id="r_a1019ae3bd92c89d4d0f7fb432362e353"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html">ClimbingRuntime</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a1019ae3bd92c89d4d0f7fb432362e353">operator=</a> (const <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html">ClimbingRuntime</a> &amp;)=delete</td></tr>
+<tr class="separator:a1019ae3bd92c89d4d0f7fb432362e353"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd7298328d6e527deb76641dcd2be97f" id="r_acd7298328d6e527deb76641dcd2be97f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#acd7298328d6e527deb76641dcd2be97f">ClimbingRuntime</a> (<a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html">ClimbingRuntime</a> &amp;&amp;) noexcept=default</td></tr>
+<tr class="memdesc:acd7298328d6e527deb76641dcd2be97f"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1climbing_1_1Climbing.html" title="Script-facing factory and owner for independent climbing runtimes.">Climbing</a> runtime.  <br /></td></tr>
+<tr class="separator:acd7298328d6e527deb76641dcd2be97f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:affb2be9da09765e0d2a9a994c46b8554" id="r_affb2be9da09765e0d2a9a994c46b8554"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html">ClimbingRuntime</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#affb2be9da09765e0d2a9a994c46b8554">operator=</a> (<a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html">ClimbingRuntime</a> &amp;&amp;) noexcept=default</td></tr>
+<tr class="memdesc:affb2be9da09765e0d2a9a994c46b8554"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator =.  <br /></td></tr>
+<tr class="separator:affb2be9da09765e0d2a9a994c46b8554"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5467444e3aa6f8fee38cfb0ad1609b4a" id="r_a5467444e3aa6f8fee38cfb0ad1609b4a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a5467444e3aa6f8fee38cfb0ad1609b4a">~ClimbingRuntime</a> () noexcept</td></tr>
+<tr class="memdesc:a5467444e3aa6f8fee38cfb0ad1609b4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases any live anchor reservation before runtime storage is destroyed.  <br /></td></tr>
+<tr class="separator:a5467444e3aa6f8fee38cfb0ad1609b4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a236187d335f3c4b648454900cab06905" id="r_a236187d335f3c4b648454900cab06905"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a236187d335f3c4b648454900cab06905">setProfile</a> (<a class="el" href="namespaceeve_1_1climbing.html#ad26c4f1f3b3fc84908059aed55a60acf">ClimbingProfile</a> <a class="el" href="Aurora_8cpp.html#afb74dd2d0b85359d8fa2dbb480067fea">profile</a>)</td></tr>
+<tr class="memdesc:a236187d335f3c4b648454900cab06905"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the runtime profile after validating all dimensions and action definitions.  <br /></td></tr>
+<tr class="separator:a236187d335f3c4b648454900cab06905"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98a935f03536575d75555269f0fe48f9" id="r_a98a935f03536575d75555269f0fe48f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a98a935f03536575d75555269f0fe48f9">reloadProfile</a> (<a class="el" href="namespaceeve_1_1climbing.html#ad26c4f1f3b3fc84908059aed55a60acf">ClimbingProfile</a> <a class="el" href="Aurora_8cpp.html#afb74dd2d0b85359d8fa2dbb480067fea">profile</a>)</td></tr>
+<tr class="memdesc:a98a935f03536575d75555269f0fe48f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically publishes a validated profile while pinning any active execution to its old snapshot.  <br /></td></tr>
+<tr class="separator:a98a935f03536575d75555269f0fe48f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9303168cc199764f92f95b7ef26d4d76" id="r_a9303168cc199764f92f95b7ef26d4d76"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a9303168cc199764f92f95b7ef26d4d76">setProfileJson</a> (std::string_view json)</td></tr>
+<tr class="memdesc:a9303168cc199764f92f95b7ef26d4d76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses and installs a canonical profile JSON document transactionally.  <br /></td></tr>
+<tr class="separator:a9303168cc199764f92f95b7ef26d4d76"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d380ab4988bbf29601bbd63a8e63c8c" id="r_a1d380ab4988bbf29601bbd63a8e63c8c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a1d380ab4988bbf29601bbd63a8e63c8c">reloadProfileJson</a> (std::string_view json)</td></tr>
+<tr class="memdesc:a1d380ab4988bbf29601bbd63a8e63c8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses and hot-reloads a canonical profile JSON document transactionally.  <br /></td></tr>
+<tr class="separator:a1d380ab4988bbf29601bbd63a8e63c8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad9afe9fc1cd1148ce56551f4bbdbde85" id="r_ad9afe9fc1cd1148ce56551f4bbdbde85"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#ad9afe9fc1cd1148ce56551f4bbdbde85">upsertAction</a> (<a class="el" href="structeve_1_1climbing_1_1ClimbingActionDefinition.html">ClimbingActionDefinition</a> action)</td></tr>
+<tr class="memdesc:ad9afe9fc1cd1148ce56551f4bbdbde85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds or replaces one action definition by stable id.  <br /></td></tr>
+<tr class="separator:ad9afe9fc1cd1148ce56551f4bbdbde85"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab552149f828b81c2d095d1a2542298be" id="r_ab552149f828b81c2d095d1a2542298be"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#ab552149f828b81c2d095d1a2542298be">validateAnimationBinding</a> (std::string_view actionId, const <a class="el" href="classeve_1_1animation_1_1AnimClip.html">animation::AnimClip</a> &amp;<a class="el" href="GraphicsVirtualGeometry_8cpp.html#a30a948bc4ba3defbec563e070a66fbc6">clip</a>)</td></tr>
+<tr class="memdesc:ab552149f828b81c2d095d1a2542298be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validates and records an action's clip notify contract without retaining the clip.  <br /></td></tr>
+<tr class="separator:ab552149f828b81c2d095d1a2542298be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2d8d480dccbf3746fc24216166a8add" id="r_aa2d8d480dccbf3746fc24216166a8add"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateSet.html">ClimbingCandidateSet</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#aa2d8d480dccbf3746fc24216166a8add">probe</a> (<a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, const <a class="el" href="structeve_1_1climbing_1_1ClimbingPose.html">ClimbingPose</a> &amp;<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>) const</td></tr>
+<tr class="memdesc:aa2d8d480dccbf3746fc24216166a8add"><td class="mdescLeft">&#160;</td><td class="mdescRight">Probes, validates, and deterministically sorts all matching candidates.  <br /></td></tr>
+<tr class="separator:aa2d8d480dccbf3746fc24216166a8add"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa3598ccdc4c05d75a7ff6d62fa00142a" id="r_aa3598ccdc4c05d75a7ff6d62fa00142a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#aa3598ccdc4c05d75a7ff6d62fa00142a">probeInto</a> (<a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, const <a class="el" href="structeve_1_1climbing_1_1ClimbingPose.html">ClimbingPose</a> &amp;<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateSet.html">ClimbingCandidateSet</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>=<a class="el" href="classeve_1_1detail_1_1StrongUint64.html#aa0953a6ce6374a85a399e06ef11db5ce">eve::SimulationTick::zero</a>()) const</td></tr>
+<tr class="memdesc:aa3598ccdc4c05d75a7ff6d62fa00142a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Probe into caller-retained fixed storage; successful calls atomically replace output.  <br /></td></tr>
+<tr class="separator:aa3598ccdc4c05d75a7ff6d62fa00142a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adffd1488ddfa8e74ee022bf2cb6cbd67" id="r_adffd1488ddfa8e74ee022bf2cb6cbd67"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html">ClimbingCandidate</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#adffd1488ddfa8e74ee022bf2cb6cbd67">tryBegin</a> (<a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, const <a class="el" href="structeve_1_1climbing_1_1ClimbingPose.html">ClimbingPose</a> &amp;<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>)</td></tr>
+<tr class="memdesc:adffd1488ddfa8e74ee022bf2cb6cbd67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Begins the best current candidate atomically, or returns NotFound without mutation.  <br /></td></tr>
+<tr class="separator:adffd1488ddfa8e74ee022bf2cb6cbd67"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf0f8ecd6ea47fd6942c3f606d90e9a4" id="r_acf0f8ecd6ea47fd6942c3f606d90e9a4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingPredictionDecision.html">ClimbingPredictionDecision</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#acf0f8ecd6ea47fd6942c3f606d90e9a4">tryBeginPredicted</a> (<a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, const <a class="el" href="structeve_1_1climbing_1_1ClimbingPose.html">ClimbingPose</a> &amp;<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, const <a class="el" href="structeve_1_1climbing_1_1ClimbingPredictionRequest.html">ClimbingPredictionRequest</a> &amp;<a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> serverTick, std::uint64_t maxClientTickLead)</td></tr>
+<tr class="memdesc:acf0f8ecd6ea47fd6942c3f606d90e9a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-probes authoritative state and commits only the exact server-matched predicted candidate.  <br /></td></tr>
+<tr class="separator:acf0f8ecd6ea47fd6942c3f606d90e9a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a62277560b5cedff4db28dbe424d9a894" id="r_a62277560b5cedff4db28dbe424d9a894"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html">ClimbingCandidate</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a62277560b5cedff4db28dbe424d9a894">tryBeginAnchor</a> (<a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, <a class="el" href="namespaceeve_1_1climbing.html#aa46e3edff6f2c3012e65b65a7fa78d5b">ClimbingAnchorGraphHandleRef</a> <a class="el" href="Package_8cpp.html#a8d10a8def83a0e25fb0e6300bc085eab">graph</a>, const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorNodeRef.html">ClimbingAnchorNodeRef</a> &amp;<a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="namespaceeve_1_1climbing.html#abb4cc5e9595447bc9f8d8b2112df9a8f">ClimbingAnchorAgentId</a> agentId, std::string_view actionId, const <a class="el" href="structeve_1_1climbing_1_1ClimbingPose.html">ClimbingPose</a> &amp;<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>)</td></tr>
+<tr class="memdesc:a62277560b5cedff4db28dbe424d9a894"><td class="mdescLeft">&#160;</td><td class="mdescRight">Begins an authored graph anchor using the same authoritative execution lifecycle.  <br /></td></tr>
+<tr class="separator:a62277560b5cedff4db28dbe424d9a894"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a2cb3416e332b9f59d5fc12b214b6d2" id="r_a0a2cb3416e332b9f59d5fc12b214b6d2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a0a2cb3416e332b9f59d5fc12b214b6d2">transitionAnchor</a> (<a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorNodeRef.html">ClimbingAnchorNodeRef</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="namespaceeve_1_1climbing.html#a2fc9253074969249a1158e7fdfcf75d8">ClimbingAnchorEdgeKind</a> edgeKind, std::string_view actionId, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>)</td></tr>
+<tr class="memdesc:a0a2cb3416e332b9f59d5fc12b214b6d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically moves a hanging graph execution to a reserved adjacent node.  <br /></td></tr>
+<tr class="separator:a0a2cb3416e332b9f59d5fc12b214b6d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a814b967b1e17ecc3c3e33673bc5280cc" id="r_a814b967b1e17ecc3c3e33673bc5280cc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAdvance.html">ClimbingAdvance</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a814b967b1e17ecc3c3e33673bc5280cc">advance</a> (<a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, <a class="el" href="structeve_1_1SimulationStep.html">eve::SimulationStep</a> <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>)</td></tr>
+<tr class="memdesc:a814b967b1e17ecc3c3e33673bc5280cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances the active trajectory through the world's capsule mover.  <br /></td></tr>
+<tr class="separator:a814b967b1e17ecc3c3e33673bc5280cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e19c1a5d0a6742eaa5b688854a1073d" id="r_a3e19c1a5d0a6742eaa5b688854a1073d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAdvance.html">ClimbingAdvance</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a3e19c1a5d0a6742eaa5b688854a1073d">advance</a> (<a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, <a class="el" href="structeve_1_1SimulationStep.html">eve::SimulationStep</a> <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>, const <a class="el" href="structeve_1_1climbing_1_1ClimbingMotionInput.html">ClimbingMotionInput</a> &amp;motion)</td></tr>
+<tr class="memdesc:a3e19c1a5d0a6742eaa5b688854a1073d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances with an authored root-motion delta before warp and capsule collision.  <br /></td></tr>
+<tr class="separator:a3e19c1a5d0a6742eaa5b688854a1073d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23c98be5811bb082ff6703b663cb1f24" id="r_a23c98be5811bb082ff6703b663cb1f24"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a23c98be5811bb082ff6703b663cb1f24">drop</a> (<a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>)</td></tr>
+<tr class="memdesc:a23c98be5811bb082ff6703b663cb1f24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enters an explicit physics-constrained drop from a hanging pose.  <br /></td></tr>
+<tr class="separator:a23c98be5811bb082ff6703b663cb1f24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acebb00d8ae8c137af0cf139d833ac1ab" id="r_acebb00d8ae8c137af0cf139d833ac1ab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#acebb00d8ae8c137af0cf139d833ac1ab">climbUp</a> (<a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>)</td></tr>
+<tr class="memdesc:acebb00d8ae8c137af0cf139d833ac1ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Branches from hanging into the best compatible mantle/climb-up definition.  <br /></td></tr>
+<tr class="separator:acebb00d8ae8c137af0cf139d833ac1ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab9305013bdecd908c2acfa17d73d5406" id="r_ab9305013bdecd908c2acfa17d73d5406"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#ab9305013bdecd908c2acfa17d73d5406">cancel</a> (<a class="el" href="namespaceeve_1_1climbing.html#a80317f0d52e26e9cd002325f87fdd88c">ClimbingCancelReason</a> reason, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>)</td></tr>
+<tr class="memdesc:ab9305013bdecd908c2acfa17d73d5406"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels an active execution with an injected tick and stable, strongly typed reason.  <br /></td></tr>
+<tr class="separator:ab9305013bdecd908c2acfa17d73d5406"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9be9652b2a5ea03d9895df6fc4d9ddd9" id="r_a9be9652b2a5ea03d9895df6fc4d9ddd9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingEvent.html">ClimbingEvent</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a9be9652b2a5ea03d9895df6fc4d9ddd9">drainEvents</a> ()</td></tr>
+<tr class="memdesc:a9be9652b2a5ea03d9895df6fc4d9ddd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically takes all events queued by simulation operations in stable production order.  <br /></td></tr>
+<tr class="separator:a9be9652b2a5ea03d9895df6fc4d9ddd9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa436317ad87d0e4ef8bcfc651b07e7cf" id="r_aa436317ad87d0e4ef8bcfc651b07e7cf"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#aa436317ad87d0e4ef8bcfc651b07e7cf">pendingEventCount</a> () const noexcept</td></tr>
+<tr class="memdesc:aa436317ad87d0e4ef8bcfc651b07e7cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of undelivered events currently owned by this runtime.  <br /></td></tr>
+<tr class="separator:aa436317ad87d0e4ef8bcfc651b07e7cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a12203fa5f42daf2598b0a48215653d3a" id="r_a12203fa5f42daf2598b0a48215653d3a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1climbing_1_1ClimbingDebugSnapshot.html">ClimbingDebugSnapshot</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a12203fa5f42daf2598b0a48215653d3a">inspect</a> () const</td></tr>
+<tr class="memdesc:a12203fa5f42daf2598b0a48215653d3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Captures the latest bounded owning diagnostics without querying Physics.  <br /></td></tr>
+<tr class="separator:a12203fa5f42daf2598b0a48215653d3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2fd23939f37413f96dcf81485f667b01" id="r_a2fd23939f37413f96dcf81485f667b01"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html">ClimbingRuntimeCounters</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a2fd23939f37413f96dcf81485f667b01">counters</a> () const noexcept</td></tr>
+<tr class="memdesc:a2fd23939f37413f96dcf81485f667b01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return allocation-free counters for the latest probe or active execution workload.  <br /></td></tr>
+<tr class="separator:a2fd23939f37413f96dcf81485f667b01"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35b64484b9e3a8144ab675e523d48715" id="r_a35b64484b9e3a8144ab675e523d48715"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1climbing_1_1ClimbingTelemetryBuffer.html">ClimbingTelemetryBuffer</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a35b64484b9e3a8144ab675e523d48715">telemetry</a> () const noexcept</td></tr>
+<tr class="memdesc:a35b64484b9e3a8144ab675e523d48715"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the runtime-owned fixed profiler ring.  <br /></td></tr>
+<tr class="separator:a35b64484b9e3a8144ab675e523d48715"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5ce9e60ea0fcde0c2963a328c2029f70" id="r_a5ce9e60ea0fcde0c2963a328c2029f70"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1climbing_1_1ClimbingLocomotionPolicy.html">ClimbingLocomotionPolicy</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a5ce9e60ea0fcde0c2963a328c2029f70">locomotionPolicy</a> () const noexcept</td></tr>
+<tr class="memdesc:a5ce9e60ea0fcde0c2963a328c2029f70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return an owning ordinary-locomotion policy snapshot safe across later profile reloads.  <br /></td></tr>
+<tr class="separator:a5ce9e60ea0fcde0c2963a328c2029f70"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58b3ea4d13bc9a12ca981c4afe18fb45" id="r_a58b3ea4d13bc9a12ca981c4afe18fb45"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a58b3ea4d13bc9a12ca981c4afe18fb45">clearTelemetry</a> () noexcept</td></tr>
+<tr class="memdesc:a58b3ea4d13bc9a12ca981c4afe18fb45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear profiler samples without affecting simulation state or diagnostic evidence.  <br /></td></tr>
+<tr class="separator:a58b3ea4d13bc9a12ca981c4afe18fb45"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3db08ed9f6d9fd0cfad33fbee4366466" id="r_a3db08ed9f6d9fd0cfad33fbee4366466"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a3db08ed9f6d9fd0cfad33fbee4366466">recordOrdinaryTick</a> (<a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, std::uint32_t queryCount=0, std::uint32_t moverIterations=0, std::uint64_t elapsedNanoseconds=0) noexcept</td></tr>
+<tr class="memdesc:a3db08ed9f6d9fd0cfad33fbee4366466"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record one ordinary locomotion tick and its bounded Physics mover work.  <br /></td></tr>
+<tr class="separator:a3db08ed9f6d9fd0cfad33fbee4366466"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee136cbee4b2c04978bf1b5099332f91" id="r_aee136cbee4b2c04978bf1b5099332f91"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#aee136cbee4b2c04978bf1b5099332f91">setDebugCapture</a> (<a class="el" href="namespaceeve_1_1climbing.html#a9219bcfc0a080e08eb1aa552a761efc6">ClimbingDebugCapture</a> <a class="el" href="SpawnDiagnosticsPanel_8cpp.html#adeecb04af0242a388348c00f82558bbd">capture</a>) noexcept</td></tr>
+<tr class="memdesc:aee136cbee4b2c04978bf1b5099332f91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables or disables bounded diagnostic capture; disabling immediately releases captured data.  <br /></td></tr>
+<tr class="separator:aee136cbee4b2c04978bf1b5099332f91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a925798fe8dc241c04de4f38d05e1c238" id="r_a925798fe8dc241c04de4f38d05e1c238"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1Value.html">eve::Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a925798fe8dc241c04de4f38d05e1c238">snapshot</a> () const</td></tr>
+<tr class="memdesc:a925798fe8dc241c04de4f38d05e1c238"><td class="mdescLeft">&#160;</td><td class="mdescRight">Captures deterministic runtime state; debug candidates and final bone poses are excluded.  <br /></td></tr>
+<tr class="separator:a925798fe8dc241c04de4f38d05e1c238"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04b13b3301b263914776bb5ef1858acd" id="r_a04b13b3301b263914776bb5ef1858acd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a04b13b3301b263914776bb5ef1858acd">snapshotJson</a> () const</td></tr>
+<tr class="memdesc:a04b13b3301b263914776bb5ef1858acd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serializes the canonical runtime snapshot as JSON.  <br /></td></tr>
+<tr class="separator:a04b13b3301b263914776bb5ef1858acd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abbd32a7427d69e05b2bf4ce201d59191" id="r_abbd32a7427d69e05b2bf4ce201d59191"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#abbd32a7427d69e05b2bf4ce201d59191">restore</a> (const <a class="el" href="classeve_1_1Value.html">eve::Value</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>)</td></tr>
+<tr class="memdesc:abbd32a7427d69e05b2bf4ce201d59191"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restores a fully parsed candidate atomically after revalidating all process-local Physics links.  <br /></td></tr>
+<tr class="separator:abbd32a7427d69e05b2bf4ce201d59191"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e6b0ab2b9e20be8c2fc874c84353539" id="r_a7e6b0ab2b9e20be8c2fc874c84353539"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a7e6b0ab2b9e20be8c2fc874c84353539">restoreJson</a> (std::string_view json, <a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>)</td></tr>
+<tr class="memdesc:a7e6b0ab2b9e20be8c2fc874c84353539"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses and atomically restores a canonical runtime snapshot JSON document.  <br /></td></tr>
+<tr class="separator:a7e6b0ab2b9e20be8c2fc874c84353539"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad665ad2af1a31d2efba777b8c1b5f168" id="r_ad665ad2af1a31d2efba777b8c1b5f168"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfc">ClimbingPhase</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#ad665ad2af1a31d2efba777b8c1b5f168">phase</a> () const noexcept</td></tr>
+<tr class="memdesc:ad665ad2af1a31d2efba777b8c1b5f168"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current lifecycle phase.  <br /></td></tr>
+<tr class="separator:ad665ad2af1a31d2efba777b8c1b5f168"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad2095c44baa3ecae251e525322cbbc92" id="r_ad2095c44baa3ecae251e525322cbbc92"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1climbing.html#a0c90e23dd460d557efb3ac463500332f">ClimbingExecutionId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#ad2095c44baa3ecae251e525322cbbc92">executionId</a> () const noexcept</td></tr>
+<tr class="memdesc:ad2095c44baa3ecae251e525322cbbc92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current execution identity, or zero when no execution is active or retained.  <br /></td></tr>
+<tr class="separator:ad2095c44baa3ecae251e525322cbbc92"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8e19d478f1dab144a05c9d72b0d0bc4" id="r_ab8e19d478f1dab144a05c9d72b0d0bc4"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#ab8e19d478f1dab144a05c9d72b0d0bc4">definitionGeneration</a> () const noexcept</td></tr>
+<tr class="memdesc:ab8e19d478f1dab144a05c9d72b0d0bc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current monotonically increasing profile/action definition generation.  <br /></td></tr>
+<tr class="separator:ab8e19d478f1dab144a05c9d72b0d0bc4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac378174c7d0689dca11aa4ab919257f0" id="r_ac378174c7d0689dca11aa4ab919257f0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorNodeRef.html">ClimbingAnchorNodeRef</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#ac378174c7d0689dca11aa4ab919257f0">currentAnchor</a> () const</td></tr>
+<tr class="memdesc:ac378174c7d0689dca11aa4ab919257f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the current graph node reference, or NotFound when execution is probe-only.  <br /></td></tr>
+<tr class="separator:ac378174c7d0689dca11aa4ab919257f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+静态 Public 属性</h2></td></tr>
+<tr class="memitem:adf67967a1654e5a33b8a508d063c7dc8" id="r_adf67967a1654e5a33b8a508d063c7dc8"><td class="memItemLeft" align="right" valign="top">static constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#adf67967a1654e5a33b8a508d063c7dc8">SnapshotSchemaId</a> = &quot;evengine.climbing-runtime&quot;</td></tr>
+<tr class="memdesc:adf67967a1654e5a33b8a508d063c7dc8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable schema id for owning runtime snapshots.  <br /></td></tr>
+<tr class="separator:adf67967a1654e5a33b8a508d063c7dc8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7641673c0873c00b8822c4e81641f9ae" id="r_a7641673c0873c00b8822c4e81641f9ae"><td class="memItemLeft" align="right" valign="top">static constexpr std::int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a7641673c0873c00b8822c4e81641f9ae">SnapshotSchemaVersion</a> = 5</td></tr>
+<tr class="memdesc:a7641673c0873c00b8822c4e81641f9ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current runtime snapshot version; v3 is N-1 and historical v2/v1/v0 remain migratable.  <br /></td></tr>
+<tr class="separator:a7641673c0873c00b8822c4e81641f9ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae2cfe718afe014bcbfde94d2031f340e" id="r_ae2cfe718afe014bcbfde94d2031f340e"><td class="memItemLeft" align="right" valign="top">static constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#ae2cfe718afe014bcbfde94d2031f340e">PendingEventCapacity</a> = 64</td></tr>
+<tr class="memdesc:ae2cfe718afe014bcbfde94d2031f340e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hard bound for undelivered post-simulation events owned by one runtime.  <br /></td></tr>
+<tr class="separator:ae2cfe718afe014bcbfde94d2031f340e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+友元</h2></td></tr>
+<tr class="memitem:a805cbf8617a473bf416b1bc4f6ef9f28" id="r_a805cbf8617a473bf416b1bc4f6ef9f28"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a805cbf8617a473bf416b1bc4f6ef9f28">ClimbingSelectionSystem</a></td></tr>
+<tr class="separator:a805cbf8617a473bf416b1bc4f6ef9f28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8295bcc2f65d32097b951074055e5526" id="r_a8295bcc2f65d32097b951074055e5526"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a8295bcc2f65d32097b951074055e5526">ClimbingServiceSelectionSystem</a></td></tr>
+<tr class="separator:a8295bcc2f65d32097b951074055e5526"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Owner-thread climbing planner and executor for one character. </p>
+<p>The runtime owns definitions and execution state, but never retains a World3D pointer. Every physics call accepts a borrowed world for that synchronous call and validates its runtime handle. </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a71f99fc1e8dcfd2ad8b9925391684ff4" name="a71f99fc1e8dcfd2ad8b9925391684ff4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71f99fc1e8dcfd2ad8b9925391684ff4">&#9670;&#160;</a></span>ClimbingRuntime() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::climbing::ClimbingRuntime::ClimbingRuntime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1climbing_1_1Climbing.html" title="Script-facing factory and owner for independent climbing runtimes.">Climbing</a> runtime. </p>
+
+</div>
+</div>
+<a id="a58b3f3129d753fea64dce1a77a87f26f" name="a58b3f3129d753fea64dce1a77a87f26f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58b3f3129d753fea64dce1a77a87f26f">&#9670;&#160;</a></span>ClimbingRuntime() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::climbing::ClimbingRuntime::ClimbingRuntime </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html">ClimbingRuntime</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acd7298328d6e527deb76641dcd2be97f" name="acd7298328d6e527deb76641dcd2be97f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd7298328d6e527deb76641dcd2be97f">&#9670;&#160;</a></span>ClimbingRuntime() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::climbing::ClimbingRuntime::ClimbingRuntime </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html">ClimbingRuntime</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1climbing_1_1Climbing.html" title="Script-facing factory and owner for independent climbing runtimes.">Climbing</a> runtime. </p>
+
+</div>
+</div>
+<a id="a5467444e3aa6f8fee38cfb0ad1609b4a" name="a5467444e3aa6f8fee38cfb0ad1609b4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5467444e3aa6f8fee38cfb0ad1609b4a">&#9670;&#160;</a></span>~ClimbingRuntime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::climbing::ClimbingRuntime::~ClimbingRuntime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Releases any live anchor reservation before runtime storage is destroyed. </p>
+
+<p class="reference">引用了 <a class="el" href="ChargeUp_8cpp.html#a91c2547547fac2e62cda07211affbde7">released</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a814b967b1e17ecc3c3e33673bc5280cc" name="a814b967b1e17ecc3c3e33673bc5280cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a814b967b1e17ecc3c3e33673bc5280cc">&#9670;&#160;</a></span>advance() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAdvance.html">ClimbingAdvance</a> &gt; eve::climbing::ClimbingRuntime::advance </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1SimulationStep.html">eve::SimulationStep</a>&#160;</td>
+          <td class="paramname"><em>step</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advances the active trajectory through the world's capsule mover. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">world</td><td>Borrowed for this synchronous owner-thread call only; never retained. </td></tr>
+    <tr><td class="paramname">step</td><td>Injected deterministic simulation step; duplicate/non-increasing ticks are rejected. @cost More expensive than reading the current pose: bounded capsule queries and up to two foot rays per active simulation step; reuse the owning result for all presentation consumers that tick. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a814b967b1e17ecc3c3e33673bc5280cc">advance()</a>, <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a814b967b1e17ecc3c3e33673bc5280cc">advance()</a>.</p>
+
+</div>
+</div>
+<a id="a3e19c1a5d0a6742eaa5b688854a1073d" name="a3e19c1a5d0a6742eaa5b688854a1073d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e19c1a5d0a6742eaa5b688854a1073d">&#9670;&#160;</a></span>advance() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAdvance.html">ClimbingAdvance</a> &gt; eve::climbing::ClimbingRuntime::advance </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1SimulationStep.html">eve::SimulationStep</a>&#160;</td>
+          <td class="paramname"><em>step</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingMotionInput.html">ClimbingMotionInput</a> &amp;&#160;</td>
+          <td class="paramname"><em>motion</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advances with an authored root-motion delta before warp and capsule collision. </p>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1climbing_1_1ClimbingAdvance.html#af851ecd6d487aba23da776be99d71041">eve::climbing::ClimbingAdvance::actionId</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingDebugQuery.html#a99391aaee599733df45d845e5619f896">eve::climbing::ClimbingDebugQuery::actionId</a>, <a class="el" href="namespaceeve_1_1climbing.html#aca2871b7d813a9d98fd9beeeb761c701a4d3d769b812b6faa6b76e1a8abaece2d">eve::climbing::Active</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingQueryBudgets.html#a46faa9eafb043664c2368189fe7de8f7">eve::climbing::ClimbingQueryBudgets::Active</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#a889f33b609246a56e45ee2eac2a5cda2">eve::climbing::runtime_detail::activeBranchComboTag()</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#ad9da873bc7789e4de62ab5bc2e782f75">eve::climbing::runtime_detail::activeBranchWindow()</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#a6ba77592e9eb348ca1f98f2065b2cddf">eve::climbing::runtime_detail::activeContactWeight()</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#a5ce28f5e1a834848b2791d25002d5066">eve::climbing::runtime_detail::activeWarpChannels()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfca8c5da05f74ecb045d6ca746373aec07d">eve::climbing::Aligning</a>, <a class="el" href="namespaceeve_1_1climbing.html#aa7e99cef33504bc2287efe51bed3be8ba9db7b285728a77f5ea1664c15a724c65">eve::climbing::AnchorReached</a>, <a class="el" href="namespaceeve_1_1climbing.html#a950e338a4f2832b637d96bade4bae644aa0478e6a730afbbe63cc9bc8885beb25">eve::climbing::ApplyActionWarp</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfcac6589f5236c0c434d0c63dc5f9a856f2">eve::climbing::Balanced</a>, <a class="el" href="namespaceeve_1_1climbing.html#aacb744d21984866a964734aa39b6507aacd573af471053ed1f0c5e6cf50dad9fd">eve::climbing::BarSwing</a>, <a class="el" href="namespaceeve_1_1climbing.html#aacb744d21984866a964734aa39b6507aac5fdb127957dcc109df3543a3285fdfd">eve::climbing::BeamBalance</a>, <a class="el" href="ScriptStructure_8cpp.html#aac83a4c2da46afd4932602be91f84961">begin</a>, <a class="el" href="HexTerrain_8cpp.html#a9ac2274b5c433a584adfb0f337eab980">blend</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#ac7e8bae73fe43c21a75a2075eac21ad9">eve::climbing::runtime_detail::boundedDebugPush()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a94db2eacfda20c9ee85f665159f3171ba95153bdd2e430b982f508517df268cf1">eve::climbing::BranchClose</a>, <a class="el" href="namespaceeve_1_1climbing.html#a94db2eacfda20c9ee85f665159f3171bacfcf20a1744200df775ab8f9b482d823">eve::climbing::BranchOpen</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#ae842764ede8f1539a251e34c3b17a87f">eve::climbing::ClimbingProfileDefinition::cameraCueProfile</a>, <a class="el" href="namespaceeve_1_1climbing.html#aa7e99cef33504bc2287efe51bed3be8baa149e85a44aeec9140e92733d9ed694e">eve::climbing::Cancelled</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#a73b87eb5d16bb43c3a2ba25e748c5370">eve::climbing::ClimbingProfileDefinition::capsuleHeight</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#ac61f0bce6d57bbfa850eec2de75ba594">eve::climbing::ClimbingProfileDefinition::capsuleRadius</a>, <a class="el" href="OceanRenderBindings_8cpp.html#af66d3611fb0f892ae16c305d1c161642">center</a>, <a class="el" href="AnimCurveLibrary_8cpp.html#ae5ab33526a898cd88aee2f589a88c8ae">channels</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#ab62faa07e363013e5f462dad5459b7b6">eve::climbing::runtime_detail::clampMagnitude()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfcaaebc7dfafde486758efb13d78f7219fd">eve::climbing::Climbing</a>, <a class="el" href="namespaceeve_1_1climbing.html#aacb744d21984866a964734aa39b6507aafd6e10603101ddbb236462573eb15721">eve::climbing::ClimbUp</a>, <a class="el" href="namespaceeve_1_1climbing.html#a146530ee311707021a1c6ae014dad269aadc27a188efef0785eadc2f4af3dcdd8">eve::climbing::Collide</a>, <a class="el" href="namespaceeve_1_1climbing.html#a94db2eacfda20c9ee85f665159f3171ba9aa7eadf5fcf0a5f5d5c99a4264d3c53">eve::climbing::CollisionCompact</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#aef7a141bc9599dbffd29205cc7fbc2bf">eve::climbing::ClimbingProfileDefinition::compactCapsuleHeight</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfca07ca5050e697392c9ed47e6453f1453f">eve::climbing::Completed</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="structeve_1_1physics_1_1CapsuleMove3D.html#a505481e0b6b664b0f3a51f256a2ebf86">eve::physics::CapsuleMove3D::constrained</a>, <a class="el" href="VehicleTires3D_8cpp.html#a3459849ab29ad684658dbcd0cf8c5d5a">contact</a>, <a class="el" href="namespaceeve_1_1climbing.html#a94db2eacfda20c9ee85f665159f3171bad92613c19ff43fde11e48d1e4cd33c1f">eve::climbing::ContactLeftHand</a>, <a class="el" href="namespaceeve_1_1climbing.html#a94db2eacfda20c9ee85f665159f3171bab89daa0526a76a6f78cbcff8253a11a7">eve::climbing::ContactRightHand</a>, <a class="el" href="namespaceeve_1_1climbing.html#aacb744d21984866a964734aa39b6507aac455b4d9a6744f05c2fc47c1dee9cb3e">eve::climbing::CornerInner</a>, <a class="el" href="namespaceeve_1_1climbing.html#aacb744d21984866a964734aa39b6507aaf90f4e8e748afec8bd296461c80803b5">eve::climbing::CornerOuter</a>, <a class="el" href="namespaceeve_1_1climbing_1_1detail.html#ab9c50f602521f82f0d281c7cd6abbb27">eve::climbing::detail::cornerPathPoint()</a>, <a class="el" href="structeve_1_1physics_1_1CapsuleMove3D.html#ab366df6ffdc060a6f2387570c0c7aa4f">eve::physics::CapsuleMove3D::deltaX</a>, <a class="el" href="structeve_1_1physics_1_1CapsuleMove3D.html#a82ef2b6717c4985374850f2e453e95fb">eve::physics::CapsuleMove3D::deltaY</a>, <a class="el" href="structeve_1_1physics_1_1CapsuleMove3D.html#ac9f86de07c9235e30dad4e850cd35788">eve::physics::CapsuleMove3D::deltaZ</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfcae454078fd0dc337cdec22fed9a407ee5">eve::climbing::Dropping</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="namespaceeve_1_1climbing.html#a9219bcfc0a080e08eb1aa552a761efc6a00d23a76e43b46dae9ec7aa9dcbebb32">eve::climbing::Enabled</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#aa51ae8b3e5ee79b40b23f39f3da66c85">eve::climbing::runtime_detail::epsilon</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="RTSAction_8cpp.html#ab2a3fd4744885d2bc07a9c2ae301d59f">execution</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingMotionInput.html#a6502941dee57d5f85382fb004795c3ab">eve::climbing::ClimbingMotionInput::facing</a>, <a class="el" href="namespaceeve_1_1climbing.html#aa7e99cef33504bc2287efe51bed3be8bad7c8c85bf79bbe1b7188497c32c3b0ca">eve::climbing::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="SceneLoader_8cpp.html#a61e0e449fd7e8647d521cafd4f1d55a3">filter</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#a8c3bd32783a54dfc27ceb51571de3040">eve::climbing::runtime_detail::finalWarpWindowEnd()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="classeve_1_1physics_1_1Body3D.html#afc889781de44b461f96bd242c5901a0b">eve::physics::Body3D::getLinearVelocityX()</a>, <a class="el" href="classeve_1_1physics_1_1Body3D.html#a23f65d3580e937cb47b24c7ad22d6032">eve::physics::Body3D::getLinearVelocityY()</a>, <a class="el" href="classeve_1_1physics_1_1Body3D.html#adc6742377e51316753871f23377fd43e">eve::physics::Body3D::getLinearVelocityZ()</a>, <a class="el" href="Package_8cpp.html#a8d10a8def83a0e25fb0e6300bc085eab">graph</a>, <a class="el" href="structeve_1_1physics_1_1CapsuleMove3D.html#a2a10b4332fbf255f47c3c03a56b2c83e">eve::physics::CapsuleMove3D::grounded</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfcaaefea37c8d478f0968d6606e6095beb7">eve::climbing::Hanging</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingMotionInput.html#a54df2680a296f66cc3876020d38970cf">eve::climbing::ClimbingMotionInput::hasRootMotion</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a60be6f7b3d0d908fcedf0842fd96c1f4">hit</a>, <a class="el" href="structeve_1_1physics_1_1QueryFilter3D.html#a5080d55b251fdf916bbf005019840e1d">eve::physics::QueryFilter3D::ignoredBodyId</a>, <a class="el" href="namespaceeve_1_1climbing.html#a146530ee311707021a1c6ae014dad269a5bdf9e710b8fd63d9f0a03ff32bc2147">eve::climbing::IgnoreTraversedShape</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#ad46451fc8377885da929950de2ef3d64">eve::climbing::runtime_detail::isActivePhase()</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#aed25edb4b5ad3bfe784d9a00b983cf8f">eve::climbing::runtime_detail::isAnchorHangEnd()</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#ab85faa28d5189b7415098a7ff64dfe67">eve::climbing::runtime_detail::isFinite()</a>, <a class="el" href="structeve_1_1physics_1_1CapsuleMove3D.html#a0882d60eda876c3da140c4a06b502301">eve::physics::CapsuleMove3D::iterations</a>, <a class="el" href="namespaceeve_1_1climbing.html#aacb744d21984866a964734aa39b6507aa8cb6f7f8073766e8b8e9085233186446">eve::climbing::LadderDismount</a>, <a class="el" href="namespaceeve_1_1climbing.html#a428a0a7cfcc51ee54b15c14add4e7085a56d68f4c4eae31046f6e9f48244aaf97">eve::climbing::LadderRung</a>, <a class="el" href="namespaceeve_1_1climbing.html#a94db2eacfda20c9ee85f665159f3171ba512ef7c688a2c8572d5e16f44e17e869">eve::climbing::Land</a>, <a class="el" href="namespaceeve_1_1climbing.html#aa7e99cef33504bc2287efe51bed3be8bad686e9ef2eb30c76874d445ae35bccc2">eve::climbing::Landed</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfca41bd61e268fedccfb0d91dd571dd28b2">eve::climbing::Landing</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfcae22c7feec7213c222a1620424621a830">eve::climbing::Launching</a>, <a class="el" href="namespaceeve_1_1climbing.html#aacb744d21984866a964734aa39b6507aa372b60ab76d177fdafe91c490484a293">eve::climbing::LedgeGrab</a>, <a class="el" href="namespaceeve_1_1climbing.html#a42055de14c851e78e6b609668dc412f4ae81960506fa9c17a1fa39c529ae1bf50">eve::climbing::LeftFoot</a>, <a class="el" href="namespaceeve_1_1climbing.html#a42055de14c851e78e6b609668dc412f4a03f7bbbc02c9006ea393ec4ef5843d7b">eve::climbing::LeftHand</a>, <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, <a class="el" href="ForceBindings_8cpp.html#aa7d568a84fe0f3179836f663743d6be2">linear</a>, <a class="el" href="classeve_1_1physics_1_1Body3D.html#a6d7c0922a484136a6a6e2838c7b74543">eve::physics::Body3D::localToWorldPointOwned()</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#a4b5e4671e31bc7744948bd9ae25350e7">eve::climbing::ClimbingProfileDefinition::maxPelvisDeviation</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#a69360c45132c54f5bdf8aa00db5ad2f3">eve::climbing::ClimbingProfileDefinition::maxPlatformSpeed</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#acf92eff5fc6e2dd9fee477344d76e07c">eve::climbing::ClimbingProfileDefinition::maxTotalWarpBudget</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#aeaa1a18967353f14fb97f7ca5b66b543">eve::climbing::ClimbingProfileDefinition::maxWarpResidual</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html#a1a758bcce03dfcf19b4e1f4b2a67e8b9">eve::climbing::ClimbingRuntimeCounters::moverIterations</a>, <a class="el" href="namespaceeve_1_1climbing.html#a994006b3ffa55e2113e3c949a674590fa6adf97f83acf6453d4a6a4b1070f3754">eve::climbing::None</a>, <a class="el" href="ModelRenderer_8cpp.html#a7fc298ed6f70a0822720769c13216978">normal</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingMotionInput.html#acc85e6efa246ccf3d9f29d922f5c5db9">eve::climbing::ClimbingMotionInput::notifies</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingMotionInput.html#ac3dbbb2f1591ef1e1c94ebd19d08f972">eve::climbing::ClimbingMotionInput::obstacleCollision</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="namespaceeve_1_1climbing.html#a42055de14c851e78e6b609668dc412f4ad34d4761444db085a989bca5da9be02b">eve::climbing::Pelvis</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingMotionInput.html#a41261bcf63ccaab2575a6d2c216a4cfd">eve::climbing::ClimbingMotionInput::pelvisOffset</a>, <a class="el" href="namespaceeve_1_1climbing.html#aacb744d21984866a964734aa39b6507aa7b6f9830793b0667b570be37f3a4b67a">eve::climbing::PoleSwing</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="namespaceeve_1_1climbing.html#a950e338a4f2832b637d96bade4bae644a1f6b8d5fb59818713ec8581866e76896">eve::climbing::PreserveSuppliedDelta</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html#a557b0000da9aaa0e9097870268dc1900">eve::climbing::ClimbingRuntimeCounters::queryBudget</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html#af9e65c959496fc6515b57ed204af7666">eve::climbing::ClimbingRuntimeCounters::queryCount</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#a618e9e1b717f30f346859c3f49ede179">eve::climbing::ClimbingProfileDefinition::queryFilter</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfca74e9d494d732494a8362f360203bbb68">eve::climbing::Recovering</a>, <a class="el" href="ChargeUp_8cpp.html#a91c2547547fac2e62cda07211affbde7">released</a>, <a class="el" href="classeve_1_1climbing_1_1Climbing.html#a6677877b4ee76ae1b6665d9d29a828d3">eve::climbing::Climbing::resolveAnchorGraph()</a>, <a class="el" href="RoadPresetDocument_8cpp.html#a81c8a7a43eff63cf5a8f8bd49bfb2617">resolved</a>, <a class="el" href="namespaceeve_1_1climbing.html#a42055de14c851e78e6b609668dc412f4ac901c64cc70540fbd6d7f6c71b047a6a">eve::climbing::RightFoot</a>, <a class="el" href="namespaceeve_1_1climbing.html#a42055de14c851e78e6b609668dc412f4aa51983e0f69f76a68e55efe2e7b700b5">eve::climbing::RightHand</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingMotionInput.html#aee592090e828389973bfb593385fbb57">eve::climbing::ClimbingMotionInput::rootMotionPolicy</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingMotionInput.html#a323608cba49bb10aedd7fe8939073c32">eve::climbing::ClimbingMotionInput::rootTranslation</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingMotionInput.html#ae479d56e5050baf8674b7dc7f4bd9914">eve::climbing::ClimbingMotionInput::rootYawRadians</a>, <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, <a class="el" href="classeve_1_1Duration.html#ab023911ce0a6b5948eeaf3f588557ee7">eve::Duration::seconds()</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html#afbc0e86e35351e12308d77e1a3162d66">eve::climbing::ClimbingRuntimeCounters::selectedCost</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#ade7de8ba4d7dae35de8e287dd93b3663">eve::climbing::runtime_detail::signedHorizontalAngle()</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#a5e6ea75e76483e0cb739710447132444">eve::climbing::ClimbingProfileDefinition::skin</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>, <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfca79fd76949ebabad26838892208db69a2">eve::climbing::Swinging</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#aed1c1f243da66ee24561b86ea5b3be1e">eve::climbing::runtime_detail::terminalVelocityFor()</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingMotionEvidence.html#ae8355ba73258dd0cea14dd98b3239c35">eve::climbing::ClimbingMotionEvidence::tick</a>, <a class="el" href="namespaceeve_1_1climbing_1_1detail.html#a880df0f996f6163661a0cef0f2119432">eve::climbing::detail::trajectoryPoint()</a>, <a class="el" href="classeve_1_1Duration.html#a1dd53b2ae9ec1942f2bafde94d6b8dec">eve::Duration::tryAdd()</a>, <a class="el" href="namespaceeve_1_1climbing.html#aacb744d21984866a964734aa39b6507aa48d2a5428e415790306fd6b13dd7213a">eve::climbing::WallRun</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html#a01cdf4e0c0cdc9aee916b64eb5cab63b">eve::climbing::ClimbingRuntimeCounters::warpResidual</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html#a817b556001947d887ac84f5904b882a4">eve::climbing::ClimbingRuntimeCounters::workload</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, <a class="el" href="structeve_1_1climbing_1_1Vec3.html#ae3d650f867e1bfc411e4bb22fd8fc58d">eve::climbing::Vec3::x</a>, <a class="el" href="structeve_1_1climbing_1_1Vec3.html#ac5bfe23fcc1bdea4481c7f9e1b0b3fec">eve::climbing::Vec3::y</a> , 以及 <a class="el" href="structeve_1_1climbing_1_1Vec3.html#a5b31e48396556ac0b992d64be2d2478f">eve::climbing::Vec3::z</a>.</p>
+
+</div>
+</div>
+<a id="ab9305013bdecd908c2acfa17d73d5406" name="ab9305013bdecd908c2acfa17d73d5406"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9305013bdecd908c2acfa17d73d5406">&#9670;&#160;</a></span>cancel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::climbing::ClimbingRuntime::cancel </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1climbing.html#a80317f0d52e26e9cd002325f87fdd88c">ClimbingCancelReason</a>&#160;</td>
+          <td class="paramname"><em>reason</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cancels an active execution with an injected tick and stable, strongly typed reason. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reason</td><td>Authoritative terminal reason. </td></tr>
+    <tr><td class="paramname">tick</td><td>Simulation tick recorded on the queued cancellation event. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="PlayHost_8cpp.html#a057699cf114942bd42087102f39351f4">action</a>, <a class="el" href="namespaceeve_1_1climbing.html#a80317f0d52e26e9cd002325f87fdd88ca2edec7ea439acedb4bbac83f2c0d7175">eve::climbing::AnchorStale</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="namespaceeve_1_1climbing.html#aa7e99cef33504bc2287efe51bed3be8baa149e85a44aeec9140e92733d9ed694e">eve::climbing::Cancelled</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfcae454078fd0dc337cdec22fed9a407ee5">eve::climbing::Dropping</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfcaaefea37c8d478f0968d6606e6095beb7">eve::climbing::Hanging</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#ad46451fc8377885da929950de2ef3d64">eve::climbing::runtime_detail::isActivePhase()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a80317f0d52e26e9cd002325f87fdd88caf23ac7727f42cd9c2b039f6d13b98a85">eve::climbing::LinkStale</a>, <a class="el" href="namespaceeve_1_1climbing.html#a80317f0d52e26e9cd002325f87fdd88ca0972d23b0d50b6280ffeb9a7012ee653">eve::climbing::MotionBlocked</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="ChargeUp_8cpp.html#a91c2547547fac2e62cda07211affbde7">released</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a> , 以及 <a class="el" href="namespaceeve_1_1climbing.html#a80317f0d52e26e9cd002325f87fdd88caa29570606eb3fd761021a7001418a59a">eve::climbing::WarpBudgetExceeded</a>.</p>
+
+</div>
+</div>
+<a id="a58b3ea4d13bc9a12ca981c4afe18fb45" name="a58b3ea4d13bc9a12ca981c4afe18fb45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58b3ea4d13bc9a12ca981c4afe18fb45">&#9670;&#160;</a></span>clearTelemetry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::climbing::ClimbingRuntime::clearTelemetry </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clear profiler samples without affecting simulation state or diagnostic evidence. </p>
+
+</div>
+</div>
+<a id="acebb00d8ae8c137af0cf139d833ac1ab" name="acebb00d8ae8c137af0cf139d833ac1ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acebb00d8ae8c137af0cf139d833ac1ab">&#9670;&#160;</a></span>climbUp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::climbing::ClimbingRuntime::climbUp </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Branches from hanging into the best compatible mantle/climb-up definition. </p>
+
+<p class="reference">引用了 <a class="el" href="PlayHost_8cpp.html#a057699cf114942bd42087102f39351f4">action</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#abb6dc5292cf7b2f117f55e6ba3d627b0">eve::climbing::ClimbingProfileDefinition::actions</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="namespaceeve_1_1climbing.html#aacb744d21984866a964734aa39b6507aafd6e10603101ddbb236462573eb15721">eve::climbing::ClimbUp</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfcaaefea37c8d478f0968d6606e6095beb7">eve::climbing::Hanging</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfcae22c7feec7213c222a1620424621a830">eve::climbing::Launching</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="ChargeUp_8cpp.html#a91c2547547fac2e62cda07211affbde7">released</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a> , 以及 <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">eve::Duration::zero()</a>.</p>
+
+</div>
+</div>
+<a id="a2fd23939f37413f96dcf81485f667b01" name="a2fd23939f37413f96dcf81485f667b01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fd23939f37413f96dcf81485f667b01">&#9670;&#160;</a></span>counters()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html">ClimbingRuntimeCounters</a> eve::climbing::ClimbingRuntime::counters </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return allocation-free counters for the latest probe or active execution workload. </p>
+
+</div>
+</div>
+<a id="ac378174c7d0689dca11aa4ab919257f0" name="ac378174c7d0689dca11aa4ab919257f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac378174c7d0689dca11aa4ab919257f0">&#9670;&#160;</a></span>currentAnchor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorNodeRef.html">ClimbingAnchorNodeRef</a> &gt; eve::climbing::ClimbingRuntime::currentAnchor </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the current graph node reference, or NotFound when execution is probe-only. </p>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ab8e19d478f1dab144a05c9d72b0d0bc4" name="ab8e19d478f1dab144a05c9d72b0d0bc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8e19d478f1dab144a05c9d72b0d0bc4">&#9670;&#160;</a></span>definitionGeneration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::climbing::ClimbingRuntime::definitionGeneration </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Current monotonically increasing profile/action definition generation. </p>
+
+</div>
+</div>
+<a id="a9be9652b2a5ea03d9895df6fc4d9ddd9" name="a9be9652b2a5ea03d9895df6fc4d9ddd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9be9652b2a5ea03d9895df6fc4d9ddd9">&#9670;&#160;</a></span>drainEvents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingEvent.html">ClimbingEvent</a> &gt; &gt; eve::climbing::ClimbingRuntime::drainEvents </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically takes all events queued by simulation operations in stable production order. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning event batch; callbacks and scripts may be invoked only after this method returns. @thread Call on the runtime owner thread after the simulation phase. @reentrancy The returned batch is detached before user code can run; events produced reentrantly remain queued. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="GltfAnimation_8cpp.html#ae9304e5e48b5f29bd2351ffc45b2b11a">code</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa60832e2e4bbebccf26555b9ba658bad5">eve::NoOp</a> , 以及 <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>.</p>
+
+</div>
+</div>
+<a id="a23c98be5811bb082ff6703b663cb1f24" name="a23c98be5811bb082ff6703b663cb1f24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23c98be5811bb082ff6703b663cb1f24">&#9670;&#160;</a></span>drop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::climbing::ClimbingRuntime::drop </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enters an explicit physics-constrained drop from a hanging pose. </p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#ae6478f17af314f6125667d87d6b159bb">eve::climbing::ClimbingProfileDefinition::dropInitialSpeed</a>, <a class="el" href="namespaceeve_1_1climbing.html#aa7e99cef33504bc2287efe51bed3be8ba74339e8d9916761b9b69183a081076c6">eve::climbing::Dropped</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfcae454078fd0dc337cdec22fed9a407ee5">eve::climbing::Dropping</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfcaaefea37c8d478f0968d6606e6095beb7">eve::climbing::Hanging</a>, <a class="el" href="namespaceeve_1_1climbing.html#a994006b3ffa55e2113e3c949a674590fa6adf97f83acf6453d4a6a4b1070f3754">eve::climbing::None</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="ChargeUp_8cpp.html#a91c2547547fac2e62cda07211affbde7">released</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>.</p>
+
+</div>
+</div>
+<a id="ad2095c44baa3ecae251e525322cbbc92" name="ad2095c44baa3ecae251e525322cbbc92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2095c44baa3ecae251e525322cbbc92">&#9670;&#160;</a></span>executionId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1climbing.html#a0c90e23dd460d557efb3ac463500332f">ClimbingExecutionId</a> eve::climbing::ClimbingRuntime::executionId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Current execution identity, or zero when no execution is active or retained. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a62277560b5cedff4db28dbe424d9a894">tryBeginAnchor()</a>.</p>
+
+</div>
+</div>
+<a id="a12203fa5f42daf2598b0a48215653d3a" name="a12203fa5f42daf2598b0a48215653d3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12203fa5f42daf2598b0a48215653d3a">&#9670;&#160;</a></span>inspect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1climbing_1_1ClimbingDebugSnapshot.html">ClimbingDebugSnapshot</a> eve::climbing::ClimbingRuntime::inspect </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Captures the latest bounded owning diagnostics without querying Physics. </p>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html#ab7d2153480ce1503144ac6efd15493da">eve::climbing::ClimbingRuntimeCounters::broadPhaseHitCount</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html#a42889577eaa10e8f10d2345ccbd530a6">eve::climbing::ClimbingRuntimeCounters::broadPhaseQueryCount</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingDebugSnapshot.html#ade41f17e590d797fb7ec8d6330b63efb">eve::climbing::ClimbingDebugSnapshot::phase</a> , 以及 <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a925798fe8dc241c04de4f38d05e1c238">snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="a5ce9e60ea0fcde0c2963a328c2029f70" name="a5ce9e60ea0fcde0c2963a328c2029f70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ce9e60ea0fcde0c2963a328c2029f70">&#9670;&#160;</a></span>locomotionPolicy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1climbing_1_1ClimbingLocomotionPolicy.html">ClimbingLocomotionPolicy</a> eve::climbing::ClimbingRuntime::locomotionPolicy </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return an owning ordinary-locomotion policy snapshot safe across later profile reloads. </p>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#afb5ddc8cdd2e023b1cae160248c79595">eve::climbing::ClimbingProfileDefinition::airControl</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#a839d8ac031b84146ccf815fd1c32bb9c">eve::climbing::ClimbingProfileDefinition::coyoteTicks</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#aa70d740fa21865c430a21b9f16a56067">eve::climbing::ClimbingProfileDefinition::gravity</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#a2b9f28bc7e8ae2f108b3b361ceed2692">eve::climbing::ClimbingProfileDefinition::groundAcceleration</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#a47d09bb2dcf06a91bf322d35ab0a85ba">eve::climbing::ClimbingProfileDefinition::groundBraking</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#a4f3d39e0dcae1cf0ae8bed93a776c9cd">eve::climbing::ClimbingProfileDefinition::jumpSpeed</a> , 以及 <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#a618e9e1b717f30f346859c3f49ede179">eve::climbing::ClimbingProfileDefinition::queryFilter</a>.</p>
+
+</div>
+</div>
+<a id="affb2be9da09765e0d2a9a994c46b8554" name="affb2be9da09765e0d2a9a994c46b8554"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affb2be9da09765e0d2a9a994c46b8554">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html">ClimbingRuntime</a> &amp; eve::climbing::ClimbingRuntime::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html">ClimbingRuntime</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator =. </p>
+
+</div>
+</div>
+<a id="a1019ae3bd92c89d4d0f7fb432362e353" name="a1019ae3bd92c89d4d0f7fb432362e353"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1019ae3bd92c89d4d0f7fb432362e353">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html">ClimbingRuntime</a> &amp; eve::climbing::ClimbingRuntime::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html">ClimbingRuntime</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa436317ad87d0e4ef8bcfc651b07e7cf" name="aa436317ad87d0e4ef8bcfc651b07e7cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa436317ad87d0e4ef8bcfc651b07e7cf">&#9670;&#160;</a></span>pendingEventCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::climbing::ClimbingRuntime::pendingEventCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of undelivered events currently owned by this runtime. </p>
+
+</div>
+</div>
+<a id="ad665ad2af1a31d2efba777b8c1b5f168" name="ad665ad2af1a31d2efba777b8c1b5f168"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad665ad2af1a31d2efba777b8c1b5f168">&#9670;&#160;</a></span>phase()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfc">ClimbingPhase</a> eve::climbing::ClimbingRuntime::phase </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Current lifecycle phase. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1climbing_1_1ClimbingControl.html#a236d6441656d6f8ed16aaf2cff38ce53">eve::climbing::ClimbingControl::availableGameplayActions()</a> , 以及 <a class="el" href="classeve_1_1climbing_1_1ClimbingControl.html#a37c8d5f0ab7fe6dac4a2ea3bcd84337e">eve::climbing::ClimbingControl::observeGameplay()</a>.</p>
+
+</div>
+</div>
+<a id="aa2d8d480dccbf3746fc24216166a8add" name="aa2d8d480dccbf3746fc24216166a8add"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2d8d480dccbf3746fc24216166a8add">&#9670;&#160;</a></span>probe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateSet.html">ClimbingCandidateSet</a> &gt; eve::climbing::ClimbingRuntime::probe </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingPose.html">ClimbingPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>pose</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Probes, validates, and deterministically sorts all matching candidates. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">world</td><td>Borrowed for this synchronous owner-thread call only; never retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Owning candidate vector sorted by score and stable action id. @thread Call on the runtime and physics world's shared simulation thread. @reentrancy Does not invoke callbacks or scripts. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#aa3598ccdc4c05d75a7ff6d62fa00142a">probeInto()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#acf0f8ecd6ea47fd6942c3f606d90e9a4">tryBeginPredicted()</a>.</p>
+
+</div>
+</div>
+<a id="aa3598ccdc4c05d75a7ff6d62fa00142a" name="aa3598ccdc4c05d75a7ff6d62fa00142a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3598ccdc4c05d75a7ff6d62fa00142a">&#9670;&#160;</a></span>probeInto()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::climbing::ClimbingRuntime::probeInto </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingPose.html">ClimbingPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>pose</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateSet.html">ClimbingCandidateSet</a> &amp;&#160;</td>
+          <td class="paramname"><em>output</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em> = <code><a class="el" href="classeve_1_1detail_1_1StrongUint64.html#aa0953a6ce6374a85a399e06ef11db5ce">eve::SimulationTick::zero</a>()</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Probe into caller-retained fixed storage; successful calls atomically replace output. </p>
+<dl class="section remark"><dt>备注</dt><dd>Reusing output avoids candidate-container and action-id allocation after warmup. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="PlayHost_8cpp.html#a057699cf114942bd42087102f39351f4">action</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#abb6dc5292cf7b2f117f55e6ba3d627b0">eve::climbing::ClimbingProfileDefinition::actions</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#ae27d64bb3cffd3ceb7b688005fd67fc6">eve::climbing::ClimbingCandidate::bodyLocalLanding</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a863e447adaee3871873757a94fd7ab9d">eve::climbing::ClimbingCandidate::bodyLocalTop</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#ac7e8bae73fe43c21a75a2075eac21ad9">eve::climbing::runtime_detail::boundedDebugPush()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a994006b3ffa55e2113e3c949a674590fac1ec82ca840b1b398b6091e79638d5e9">eve::climbing::Braced</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html#ab7d2153480ce1503144ac6efd15493da">eve::climbing::ClimbingRuntimeCounters::broadPhaseHitCount</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html#a42889577eaa10e8f10d2345ccbd530a6">eve::climbing::ClimbingRuntimeCounters::broadPhaseQueryCount</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html#a92212e80ab7a20ed71d45f17f33d80b1">eve::climbing::ClimbingRuntimeCounters::budgetState</a>, <a class="el" href="namespaceeve_1_1climbing.html#aca2871b7d813a9d98fd9beeeb761c701ada0af61b22c8af030769e080c376024c">eve::climbing::CandidateProbe</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingQueryBudgets.html#a3ae359ae9f0bc87d819ba8c6d1f943be">eve::climbing::ClimbingQueryBudgets::CandidateProbe</a>, <a class="el" href="Sensing_8cpp.html#a8c9732ddb5e4e996650278d7f8b95bf1">candidates</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#a73b87eb5d16bb43c3a2ba25e748c5370">eve::climbing::ClimbingProfileDefinition::capsuleHeight</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#ac61f0bce6d57bbfa850eec2de75ba594">eve::climbing::ClimbingProfileDefinition::capsuleRadius</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateSet.html#af71c722a54fbbd8b72dd021bfc547a5e">eve::climbing::ClimbingCandidateSet::clear()</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a283baf44cac56071c72d85cf52adb26a">eve::climbing::ClimbingCandidate::clearanceHeight</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#aef7a141bc9599dbffd29205cc7fbc2bf">eve::climbing::ClimbingProfileDefinition::compactCapsuleHeight</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a2a639950a3d80b8ceb525ec19fd920ec">eve::climbing::ClimbingCandidate::curvature</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a6e40fb65d60390c53d41091db8ca472e">eve::climbing::ClimbingCandidate::definitionGeneration</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="namespaceeve_1_1climbing.html#a9219bcfc0a080e08eb1aa552a761efc6a00d23a76e43b46dae9ec7aa9dcbebb32">eve::climbing::Enabled</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#aa51ae8b3e5ee79b40b23f39f3da66c85">eve::climbing::runtime_detail::epsilon</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a6aae1964648ba2626944955ea2d7cb68ae2db06b840e9430b11fc2dcf488ba799">eve::climbing::Exceeded</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="SceneLoader_8cpp.html#a61e0e449fd7e8647d521cafd4f1d55a3">filter</a>, <a class="el" href="VehicleTires3D_8cpp.html#a41694d5f784f19074af5a03f8c929abd">forward</a>, <a class="el" href="namespaceeve_1_1climbing.html#a994006b3ffa55e2113e3c949a674590fab24ce0cd392a5b0b8dedc66c25213594">eve::climbing::Free</a>, <a class="el" href="FlyingSkull_8cpp.html#a163881df13d825e76b41029d27b7a412">front</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a18fa91e62eb601a54a7e50273f20125e">eve::climbing::ClimbingCandidate::frontPoint</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a1c6c7fc35bfc33ec26bb1a0e97a12978">eve::climbing::ClimbingCandidate::gapDistance</a>, <a class="el" href="RoadTerrainWorkspace_8cpp.html#aa8eddaa65e7f9f44ec37b1aace29d274">ground</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a60be6f7b3d0d908fcedf0842fd96c1f4">hit</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#ac1615284e5b6325cc1ec75f29e893c68">eve::climbing::ClimbingCandidate::ignoredBodyId</a>, <a class="el" href="structeve_1_1physics_1_1QueryFilter3D.html#a5080d55b251fdf916bbf005019840e1d">eve::physics::QueryFilter3D::ignoredBodyId</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#a050a1b918aea2aae261967a9af88d6fd">eve::climbing::runtime_detail::isActionEnabledForPose()</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#ab85faa28d5189b7415098a7ff64dfe67">eve::climbing::runtime_detail::isFinite()</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#ac99817dce846f23fbfdf68824d2b5d0c">eve::climbing::runtime_detail::isObstacleProbeKind()</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#a6f8ceb01e7e107884238db8378a4cc58">eve::climbing::runtime_detail::isProbeRecipeMatchingKind()</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#a312510d78343d2c3679dd01caef05ea4">eve::climbing::runtime_detail::isRuntimeProbeKind()</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#aad97d01013d9fd42ce690ec22fef6e03">eve::climbing::runtime_detail::isSupportSelectorMatch()</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a79b8aa30b0ccc04d9d6bcc89caa010e7">eve::climbing::ClimbingCandidate::kind</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#ad8af1ec4516032e734e73f407ccf0631">eve::climbing::ClimbingCandidate::landingFeet</a>, <a class="el" href="namespaceeve_1_1climbing.html#aacb744d21984866a964734aa39b6507aa372b60ab76d177fdafe91c490484a293">eve::climbing::LedgeGrab</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a868cda027616fca9a83f17389f96e2a5">eve::climbing::ClimbingCandidate::leftHandAnchor</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#a7ffece5710209f9142a356f343a4312b">eve::climbing::runtime_detail::lengthSquared()</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#ad87e41417190ecc22ac1a94c60aa6a3a">eve::climbing::ClimbingProfileDefinition::maxCandidates</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#a8ea0e2996d26bcef8ccee0916f8de481">eve::climbing::ClimbingProfileDefinition::maxObstacleHeight</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#a9784258e67c682512a69e3f90c53657a">eve::climbing::ClimbingProfileDefinition::maxProbeDistance</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#a64b88e5b11bcd41a00f786a9377acbc1">eve::climbing::ClimbingProfileDefinition::minTopNormalY</a>, <a class="el" href="namespaceeve_1_1climbing.html#a994006b3ffa55e2113e3c949a674590fa6adf97f83acf6453d4a6a4b1070f3754">eve::climbing::None</a>, <a class="el" href="ModelRenderer_8cpp.html#a7fc298ed6f70a0822720769c13216978">normal</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#a58bb59cd09c7e3a6ceb760878f31ccb8">eve::climbing::runtime_detail::normalizedHorizontal()</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#acccb40714d0719411263835c8c13c2e4">eve::climbing::ClimbingCandidate::obstacleBody</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a4b672fdc99e5e2d1edfcf5d63adba53d">eve::climbing::ClimbingCandidate::obstacleBodyId</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a850d34250d1548372114d8c39601749a">eve::climbing::ClimbingCandidate::obstacleDepth</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a7ebbb661118a453a16a909df6afd82a0">eve::climbing::ClimbingCandidate::obstacleHeight</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#af9809e152d431e738617a262edc9e990">eve::climbing::ClimbingCandidate::obstacleShape</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a1c91e204b94028879328a634eeff0cda">eve::climbing::ClimbingCandidate::obstacleShapeId</a>, <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a684216b32baccb1874a6371972b855ef">eve::climbing::ClimbingCandidate::probeRecipe</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#a3b73aff11376f0aac1878a1220c18670">eve::climbing::ClimbingProfileDefinition::probeSectors</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#a52d5923ba62ee5618e12e5a62075ecf5">eve::climbing::runtime_detail::quantizeMillimeters()</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html#a557b0000da9aaa0e9097870268dc1900">eve::climbing::ClimbingRuntimeCounters::queryBudget</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html#af9e65c959496fc6515b57ed204af7666">eve::climbing::ClimbingRuntimeCounters::queryCount</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#a618e9e1b717f30f346859c3f49ede179">eve::climbing::ClimbingProfileDefinition::queryFilter</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html#a3af6b2dd8f92890c00f70dff593b895c">eve::climbing::ClimbingRuntimeCounters::rejectCount</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#ac76b3e5308f8aec9dd5f6c3c9220d723">eve::climbing::ClimbingCandidate::rightHandAnchor</a>, <a class="el" href="Agent_8cpp.html#a40a24ec85daa9ac70aa74e4ca744f838">score</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a561b8815f48e4faee5d7b827a578ff5d">eve::climbing::ClimbingCandidate::score</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html#afbc0e86e35351e12308d77e1a3162d66">eve::climbing::ClimbingRuntimeCounters::selectedCost</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#a05dc1e31dc1e0cc29d73ddc8c943cfb1">eve::climbing::runtime_detail::selectionCost()</a>, <a class="el" href="GraphicsShaderResources_8cpp.html#ac49da6a9b4532c873ea3cd746ab99862">shape</a>, <a class="el" href="TreeMesh_8cpp.html#a8e87157d34798f60f3b3427902fa78e9">sides</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#a5e6ea75e76483e0cb739710447132444">eve::climbing::ClimbingProfileDefinition::skin</a>, <a class="el" href="namespaceeve_1_1climbing.html#aacb744d21984866a964734aa39b6507aa6160a53ece50ce6d4f5ef4452549835e">eve::climbing::Slide</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a831af65cdaba912af2dd21c4a629428c">eve::climbing::ClimbingCandidate::slopeRadians</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a37a1c4488843e3b6cc703ecb7f3c4d3e">eve::climbing::ClimbingCandidate::support</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a1bde08189d1c8d299e35840705d50228">eve::climbing::ClimbingCandidate::supportMaterialId</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a4a27365c4ef1a28683b209f110355022">eve::climbing::ClimbingCandidate::supportShapeTag</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a5ba876ac43422fcfef51425f8f9db7ee">eve::climbing::ClimbingCandidate::surfaceNormal</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a2a38a93d067e418134c411d55fced4a8">eve::climbing::ClimbingCandidate::surfaceTangent</a>, <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a8f53a853d53616e68dce5e5688ea3311">top</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#a42328761599864e55cd2d773e59aff05">eve::climbing::ClimbingCandidate::topPoint</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="namespaceeve_1_1climbing.html#ac0e42c017be64ed71504545c07571b32">eve::climbing::validateClimbingProfileDefinition()</a>, <a class="el" href="namespaceeve_1_1climbing.html#aacb744d21984866a964734aa39b6507aa48d2a5428e415790306fd6b13dd7213a">eve::climbing::WallRun</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingRuntimeCounters.html#a817b556001947d887ac84f5904b882a4">eve::climbing::ClimbingRuntimeCounters::workload</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html#ab86bf5ce70cc39f7231cd31c6415d638">eve::climbing::ClimbingCandidate::world</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, <a class="el" href="structeve_1_1climbing_1_1Vec3.html#ae3d650f867e1bfc411e4bb22fd8fc58d">eve::climbing::Vec3::x</a>, <a class="el" href="structeve_1_1climbing_1_1Vec3.html#ac5bfe23fcc1bdea4481c7f9e1b0b3fec">eve::climbing::Vec3::y</a> , 以及 <a class="el" href="structeve_1_1climbing_1_1Vec3.html#a5b31e48396556ac0b992d64be2d2478f">eve::climbing::Vec3::z</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#aa2d8d480dccbf3746fc24216166a8add">probe()</a>.</p>
+
+</div>
+</div>
+<a id="a3db08ed9f6d9fd0cfad33fbee4366466" name="a3db08ed9f6d9fd0cfad33fbee4366466"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3db08ed9f6d9fd0cfad33fbee4366466">&#9670;&#160;</a></span>recordOrdinaryTick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::climbing::ClimbingRuntime::recordOrdinaryTick </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>queryCount</em> = <code>0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>moverIterations</em> = <code>0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>elapsedNanoseconds</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Record one ordinary locomotion tick and its bounded Physics mover work. </p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1climbing.html#a6aae1964648ba2626944955ea2d7cb68ae2db06b840e9430b11fc2dcf488ba799">eve::climbing::Exceeded</a>, <a class="el" href="namespaceeve_1_1climbing.html#aca2871b7d813a9d98fd9beeeb761c701a5681660b68aa20365a8e3279790ea419">eve::climbing::Ordinary</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingQueryBudgets.html#add5b6eef1315caafd3525e681c276759">eve::climbing::ClimbingQueryBudgets::Ordinary</a> , 以及 <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>.</p>
+
+</div>
+</div>
+<a id="a98a935f03536575d75555269f0fe48f9" name="a98a935f03536575d75555269f0fe48f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98a935f03536575d75555269f0fe48f9">&#9670;&#160;</a></span>reloadProfile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::climbing::ClimbingRuntime::reloadProfile </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1climbing.html#ad26c4f1f3b3fc84908059aed55a60acf">ClimbingProfile</a>&#160;</td>
+          <td class="paramname"><em>profile</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically publishes a validated profile while pinning any active execution to its old snapshot. </p>
+<dl class="section return"><dt>返回</dt><dd>Applied on publication; failure leaves both the active execution and current profile unchanged. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="Aurora_8cpp.html#afb74dd2d0b85359d8fa2dbb480067fea">profile</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a1d380ab4988bbf29601bbd63a8e63c8c">reloadProfileJson()</a>.</p>
+
+</div>
+</div>
+<a id="a1d380ab4988bbf29601bbd63a8e63c8c" name="a1d380ab4988bbf29601bbd63a8e63c8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d380ab4988bbf29601bbd63a8e63c8c">&#9670;&#160;</a></span>reloadProfileJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::climbing::ClimbingRuntime::reloadProfileJson </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>json</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Parses and hot-reloads a canonical profile JSON document transactionally. </p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1climbing.html#a46c239b1784c080059c57fa6c9b16952">eve::climbing::decodeClimbingProfileDefinition()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="Aurora_8cpp.html#afb74dd2d0b85359d8fa2dbb480067fea">profile</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a98a935f03536575d75555269f0fe48f9">reloadProfile()</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="abbd32a7427d69e05b2bf4ce201d59191" name="abbd32a7427d69e05b2bf4ce201d59191"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbd32a7427d69e05b2bf4ce201d59191">&#9670;&#160;</a></span>restore()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::climbing::ClimbingRuntime::restore </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">eve::Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restores a fully parsed candidate atomically after revalidating all process-local Physics links. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>Owning schema v4, N-1 v3, or migratable historical v2/v1/v0 snapshot payload. </td></tr>
+    <tr><td class="paramname">world</td><td>Borrowed synchronously for link validation and never retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="PlayHost_8cpp.html#a057699cf114942bd42087102f39351f4">action</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4049402926f04b4632bbe7fe5e0948a8">eve::climbing::decodeClimbingActionDefinition()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a46c239b1784c080059c57fa6c9b16952">eve::climbing::decodeClimbingProfileDefinition()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="AudioCapabilities_8cpp.html#a1e11c85f1aad307665738c1449cb9546">executionId</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="classeve_1_1Duration.html#a3623bb018fddaebe73fe6646d1ea3ebe">eve::Duration::fromNanoseconds()</a>, <a class="el" href="classeve_1_1RuntimeHandle.html#a2243a81b2b955024fb1a673279a2fd16">eve::RuntimeHandle&lt; Tag &gt;::fromPacked()</a>, <a class="el" href="classeve_1_1Value.html#ad40218aab1f03170b5739b0bc7b1bd3a">eve::Value::getIf()</a>, <a class="el" href="Package_8cpp.html#a8d10a8def83a0e25fb0e6300bc085eab">graph</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad5577819bdd3dadf2ce8cd0c265ff6b5">eve::InvariantViolation</a>, <a class="el" href="classeve_1_1Value.html#acf548a17814ead4723572a22b30a23d8">eve::Value::isNull()</a>, <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="RoadPresetDocument_8cpp.html#a81c8a7a43eff63cf5a8f8bd49bfb2617">resolved</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a44766ce89c0a6bd59c7e1860e782fc78">eve::UnknownVersion</a>, <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#a4e1ffb51e8e6387410884ff57360300d">eve::detail::StrongUint64&lt; Tag &gt;::value()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="PluginProject_8cpp.html#a728b969e374aba4020e39aea7e02e64f">version</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a7e6b0ab2b9e20be8c2fc874c84353539">restoreJson()</a>.</p>
+
+</div>
+</div>
+<a id="a7e6b0ab2b9e20be8c2fc874c84353539" name="a7e6b0ab2b9e20be8c2fc874c84353539"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e6b0ab2b9e20be8c2fc874c84353539">&#9670;&#160;</a></span>restoreJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::climbing::ClimbingRuntime::restoreJson </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>json</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Parses and atomically restores a canonical runtime snapshot JSON document. </p>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#abbd32a7427d69e05b2bf4ce201d59191">restore()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="aee136cbee4b2c04978bf1b5099332f91" name="aee136cbee4b2c04978bf1b5099332f91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee136cbee4b2c04978bf1b5099332f91">&#9670;&#160;</a></span>setDebugCapture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::climbing::ClimbingRuntime::setDebugCapture </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1climbing.html#a9219bcfc0a080e08eb1aa552a761efc6">ClimbingDebugCapture</a>&#160;</td>
+          <td class="paramname"><em>capture</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Enables or disables bounded diagnostic capture; disabling immediately releases captured data. </p>
+
+<p class="reference">引用了 <a class="el" href="SpawnDiagnosticsPanel_8cpp.html#adeecb04af0242a388348c00f82558bbd">capture</a> , 以及 <a class="el" href="namespaceeve_1_1climbing.html#a9219bcfc0a080e08eb1aa552a761efc6ab9f5c797ebbf55adccdd8539a65a0241">eve::climbing::Disabled</a>.</p>
+
+</div>
+</div>
+<a id="a236187d335f3c4b648454900cab06905" name="a236187d335f3c4b648454900cab06905"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a236187d335f3c4b648454900cab06905">&#9670;&#160;</a></span>setProfile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::climbing::ClimbingRuntime::setProfile </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1climbing.html#ad26c4f1f3b3fc84908059aed55a60acf">ClimbingProfile</a>&#160;</td>
+          <td class="paramname"><em>profile</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replaces the runtime profile after validating all dimensions and action definitions. </p>
+
+<p class="reference">引用了 <a class="el" href="Aurora_8cpp.html#afb74dd2d0b85359d8fa2dbb480067fea">profile</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a9303168cc199764f92f95b7ef26d4d76">setProfileJson()</a>.</p>
+
+</div>
+</div>
+<a id="a9303168cc199764f92f95b7ef26d4d76" name="a9303168cc199764f92f95b7ef26d4d76"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9303168cc199764f92f95b7ef26d4d76">&#9670;&#160;</a></span>setProfileJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::climbing::ClimbingRuntime::setProfileJson </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>json</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Parses and installs a canonical profile JSON document transactionally. </p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1climbing.html#a46c239b1784c080059c57fa6c9b16952">eve::climbing::decodeClimbingProfileDefinition()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="Aurora_8cpp.html#afb74dd2d0b85359d8fa2dbb480067fea">profile</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a236187d335f3c4b648454900cab06905">setProfile()</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a925798fe8dc241c04de4f38d05e1c238" name="a925798fe8dc241c04de4f38d05e1c238"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a925798fe8dc241c04de4f38d05e1c238">&#9670;&#160;</a></span>snapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1Value.html">eve::Value</a> &gt; eve::climbing::ClimbingRuntime::snapshot </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Captures deterministic runtime state; debug candidates and final bone poses are excluded. </p>
+
+<p class="reference">引用了 <a class="el" href="PlayHost_8cpp.html#a057699cf114942bd42087102f39351f4">action</a>, <a class="el" href="namespaceeve_1_1climbing.html#a844a8fd90b42f69c5c683cfec9149fe2">eve::climbing::encodeClimbingActionDefinition()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a44f3bb59aec426154e3f0354c713afce">eve::climbing::encodeClimbingProfileDefinition()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Value.html#aec1ab0607c4131a57cf5d0a706aa5d92">eve::Value::object()</a>, <a class="el" href="Aurora_8cpp.html#afb74dd2d0b85359d8fa2dbb480067fea">profile</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#adf67967a1654e5a33b8a508d063c7dc8">SnapshotSchemaId</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a7641673c0873c00b8822c4e81641f9ae">SnapshotSchemaVersion</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a12203fa5f42daf2598b0a48215653d3a">inspect()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingControl.html#a37c8d5f0ab7fe6dac4a2ea3bcd84337e">eve::climbing::ClimbingControl::observeGameplay()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a04b13b3301b263914776bb5ef1858acd">snapshotJson()</a> , 以及 <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#acf0f8ecd6ea47fd6942c3f606d90e9a4">tryBeginPredicted()</a>.</p>
+
+</div>
+</div>
+<a id="a04b13b3301b263914776bb5ef1858acd" name="a04b13b3301b263914776bb5ef1858acd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04b13b3301b263914776bb5ef1858acd">&#9670;&#160;</a></span>snapshotJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::string &gt; eve::climbing::ClimbingRuntime::snapshotJson </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Serializes the canonical runtime snapshot as JSON. </p>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a925798fe8dc241c04de4f38d05e1c238">snapshot()</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a35b64484b9e3a8144ab675e523d48715" name="a35b64484b9e3a8144ab675e523d48715"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35b64484b9e3a8144ab675e523d48715">&#9670;&#160;</a></span>telemetry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1climbing_1_1ClimbingTelemetryBuffer.html">ClimbingTelemetryBuffer</a> &amp; eve::climbing::ClimbingRuntime::telemetry </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the runtime-owned fixed profiler ring. </p>
+
+</div>
+</div>
+<a id="a0a2cb3416e332b9f59d5fc12b214b6d2" name="a0a2cb3416e332b9f59d5fc12b214b6d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a2cb3416e332b9f59d5fc12b214b6d2">&#9670;&#160;</a></span>transitionAnchor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::climbing::ClimbingRuntime::transitionAnchor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorNodeRef.html">ClimbingAnchorNodeRef</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1climbing.html#a2fc9253074969249a1158e7fdfcf75d8">ClimbingAnchorEdgeKind</a>&#160;</td>
+          <td class="paramname"><em>edgeKind</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>actionId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically moves a hanging graph execution to a reserved adjacent node. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">world</td><td>Borrowed synchronously for target resolution and capsule clearance. </td></tr>
+    <tr><td class="paramname">target</td><td>Current-generation destination reference from the same graph. </td></tr>
+    <tr><td class="paramname">edgeKind</td><td>Required authored edge semantic. </td></tr>
+    <tr><td class="paramname">actionId</td><td>Registered graph-only action definition matching the edge. </td></tr>
+    <tr><td class="paramname">tick</td><td>New simulation tick for the branch commit. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="PlayHost_8cpp.html#a057699cf114942bd42087102f39351f4">action</a>, <a class="el" href="namespaceeve_1_1climbing.html#aa7e99cef33504bc2287efe51bed3be8bab03f3d8fbee331eee16d6901258d9d9d">eve::climbing::AnchorTransitionStarted</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfcac6589f5236c0c434d0c63dc5f9a856f2">eve::climbing::Balanced</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a6e1a666aaa9b44fde4499dd9e35b493f">edges</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#aa51ae8b3e5ee79b40b23f39f3da66c85">eve::climbing::runtime_detail::epsilon</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#a4c0e84fae791696152245e019606cbc8">eve::climbing::runtime_detail::findAction()</a>, <a class="el" href="Package_8cpp.html#a8d10a8def83a0e25fb0e6300bc085eab">graph</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfcaaefea37c8d478f0968d6606e6095beb7">eve::climbing::Hanging</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfcae22c7feec7213c222a1620424621a830">eve::climbing::Launching</a>, <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="ChargeUp_8cpp.html#a91c2547547fac2e62cda07211affbde7">released</a>, <a class="el" href="classeve_1_1climbing_1_1Climbing.html#a6677877b4ee76ae1b6665d9d29a828d3">eve::climbing::Climbing::resolveAnchorGraph()</a>, <a class="el" href="RoadPresetDocument_8cpp.html#a81c8a7a43eff63cf5a8f8bd49bfb2617">resolved</a>, <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4db23751bf842aefd0b32fbb13f29dfca79fd76949ebabad26838892208db69a2">eve::climbing::Swinging</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a> , 以及 <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">eve::Duration::zero()</a>.</p>
+
+</div>
+</div>
+<a id="adffd1488ddfa8e74ee022bf2cb6cbd67" name="adffd1488ddfa8e74ee022bf2cb6cbd67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adffd1488ddfa8e74ee022bf2cb6cbd67">&#9670;&#160;</a></span>tryBegin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html">ClimbingCandidate</a> &gt; eve::climbing::ClimbingRuntime::tryBegin </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingPose.html">ClimbingPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>pose</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Begins the best current candidate atomically, or returns NotFound without mutation. </p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="Coupling3DStep_8cpp.html#a28712f511a3687635fff96e084fdab9a">committed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="a62277560b5cedff4db28dbe424d9a894" name="a62277560b5cedff4db28dbe424d9a894"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62277560b5cedff4db28dbe424d9a894">&#9670;&#160;</a></span>tryBeginAnchor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html">ClimbingCandidate</a> &gt; eve::climbing::ClimbingRuntime::tryBeginAnchor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1climbing.html#aa46e3edff6f2c3012e65b65a7fa78d5b">ClimbingAnchorGraphHandleRef</a>&#160;</td>
+          <td class="paramname"><em>graph</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorNodeRef.html">ClimbingAnchorNodeRef</a> &amp;&#160;</td>
+          <td class="paramname"><em>node</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1climbing.html#abb4cc5e9595447bc9f8d8b2112df9a8f">ClimbingAnchorAgentId</a>&#160;</td>
+          <td class="paramname"><em>agentId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>actionId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingPose.html">ClimbingPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>pose</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Begins an authored graph anchor using the same authoritative execution lifecycle. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">graph</td><td>Module-owned generation-qualified graph instance. </td></tr>
+    <tr><td class="paramname">node</td><td>Current-generation anchor node reference. </td></tr>
+    <tr><td class="paramname">agentId</td><td>Stable non-zero character identity used for occupancy arbitration. </td></tr>
+    <tr><td class="paramname">actionId</td><td>Registered ledge-grab or ladder-mount definition used to approach the anchor. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="PlayHost_8cpp.html#a057699cf114942bd42087102f39351f4">action</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="Coupling3DStep_8cpp.html#a28712f511a3687635fff96e084fdab9a">committed</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#aa51ae8b3e5ee79b40b23f39f3da66c85">eve::climbing::runtime_detail::epsilon</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#ad2095c44baa3ecae251e525322cbbc92">executionId()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#a4c0e84fae791696152245e019606cbc8">eve::climbing::runtime_detail::findAction()</a>, <a class="el" href="Package_8cpp.html#a8d10a8def83a0e25fb0e6300bc085eab">graph</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#ac462d732a1c94f60944b884ac9fdc83d">eve::detail::StrongUint64&lt; Tag &gt;::isZero()</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="classeve_1_1climbing_1_1Climbing.html#a6677877b4ee76ae1b6665d9d29a828d3">eve::climbing::Climbing::resolveAnchorGraph()</a>, <a class="el" href="RoadPresetDocument_8cpp.html#a81c8a7a43eff63cf5a8f8bd49bfb2617">resolved</a>, <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#a4e1ffb51e8e6387410884ff57360300d">eve::detail::StrongUint64&lt; Tag &gt;::value()</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="acf0f8ecd6ea47fd6942c3f606d90e9a4" name="acf0f8ecd6ea47fd6942c3f606d90e9a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf0f8ecd6ea47fd6942c3f606d90e9a4">&#9670;&#160;</a></span>tryBeginPredicted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingPredictionDecision.html">ClimbingPredictionDecision</a> &gt; eve::climbing::ClimbingRuntime::tryBeginPredicted </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingPose.html">ClimbingPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>pose</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingPredictionRequest.html">ClimbingPredictionRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>serverTick</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>maxClientTickLead</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Re-probes authoritative state and commits only the exact server-matched predicted candidate. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pose</td><td>Server-owned character pose; no pose or target position is read from the request. </td></tr>
+    <tr><td class="paramname">serverTick</td><td>Authoritative execution tick used for commit and snapshot. </td></tr>
+    <tr><td class="paramname">maxClientTickLead</td><td>Maximum accepted positive client tick lead. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>A protocol decision with an authoritative snapshot; transport/probe/serialization faults fail <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a>. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1climbing.html#a6f53518f1d079c5fea52da3e927ac3b3a382ab522931673c11e398ead1b7b1678">eve::climbing::Accepted</a>, <a class="el" href="namespaceeve_1_1climbing.html#a6517d0f3b9480ad0471f5e9341cccbd6ac6d7ac16ed87e2b783bd269e8477d9a6">eve::climbing::CandidateMismatch</a>, <a class="el" href="Sensing_8cpp.html#a8c9732ddb5e4e996650278d7f8b95bf1">candidates</a>, <a class="el" href="Coupling3DStep_8cpp.html#a28712f511a3687635fff96e084fdab9a">committed</a>, <a class="el" href="namespaceeve_1_1climbing.html#a6f53518f1d079c5fea52da3e927ac3b3aed192e05ddebca335f87c3da697fb10e">eve::climbing::Corrected</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a99d77d9dc4b9f80f014f532c3800672a">decision</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve_1_1climbing.html#a6517d0f3b9480ad0471f5e9341cccbd6ad544eb3da2f68d24cf92a8519ed53a31">eve::climbing::InvalidRequest</a>, <a class="el" href="namespaceeve_1_1climbing.html#ac105ab4218d7b5403dd3e4006f1b01c9">eve::climbing::makeClimbingCandidateKey()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a6517d0f3b9480ad0471f5e9341cccbd6aef8672fc16fc4a85aef4eeb8d94b3182">eve::climbing::NoCandidate</a>, <a class="el" href="namespaceeve_1_1climbing.html#a6517d0f3b9480ad0471f5e9341cccbd6a6adf97f83acf6453d4a6a4b1070f3754">eve::climbing::None</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#aa2d8d480dccbf3746fc24216166a8add">probe()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a6f53518f1d079c5fea52da3e927ac3b3ad37b1f6c0512e2118cee17fea015b699">eve::climbing::Rejected</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="namespaceeve_1_1climbing.html#a6517d0f3b9480ad0471f5e9341cccbd6a06f5939c9b4311e383665d32e4f5657c">eve::climbing::RuntimeBusy</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingPredictionDecision.html#a23fdeb0876528dfa57a1de412b11629c">eve::climbing::ClimbingPredictionDecision::sequence</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a925798fe8dc241c04de4f38d05e1c238">snapshot()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a6517d0f3b9480ad0471f5e9341cccbd6ac8b84c4dc64324c6e677cbf2dd3acbaa">eve::climbing::TickTooFarAhead</a>, <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#a4e1ffb51e8e6387410884ff57360300d">eve::detail::StrongUint64&lt; Tag &gt;::value()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="ad9afe9fc1cd1148ce56551f4bbdbde85" name="ad9afe9fc1cd1148ce56551f4bbdbde85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9afe9fc1cd1148ce56551f4bbdbde85">&#9670;&#160;</a></span>upsertAction()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::climbing::ClimbingRuntime::upsertAction </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1climbing_1_1ClimbingActionDefinition.html">ClimbingActionDefinition</a>&#160;</td>
+          <td class="paramname"><em>action</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adds or replaces one action definition by stable id. </p>
+
+<p class="reference">引用了 <a class="el" href="PlayHost_8cpp.html#a057699cf114942bd42087102f39351f4">action</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingProfileDefinition.html#abb6dc5292cf7b2f117f55e6ba3d627b0">eve::climbing::ClimbingProfileDefinition::actions</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a> , 以及 <a class="el" href="namespaceeve_1_1climbing.html#a987bff001a9386beedc40ee8f22b40f1">eve::climbing::validateClimbingActionDefinition()</a>.</p>
+
+</div>
+</div>
+<a id="ab552149f828b81c2d095d1a2542298be" name="ab552149f828b81c2d095d1a2542298be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab552149f828b81c2d095d1a2542298be">&#9670;&#160;</a></span>validateAnimationBinding()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::climbing::ClimbingRuntime::validateAnimationBinding </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>actionId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimClip.html">animation::AnimClip</a> &amp;&#160;</td>
+          <td class="paramname"><em>clip</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validates and records an action's clip notify contract without retaining the clip. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">actionId</td><td>Registered stable definition id. </td></tr>
+    <tr><td class="paramname">clip</td><td>Borrowed synchronously; the runtime stores only validation evidence. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="PlayHost_8cpp.html#a057699cf114942bd42087102f39351f4">action</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="GraphicsVirtualGeometry_8cpp.html#a30a948bc4ba3defbec563e070a66fbc6">clip</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#a4c0e84fae791696152245e019606cbc8">eve::climbing::runtime_detail::findAction()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">友元及相关函数文档</h2>
+<a id="a805cbf8617a473bf416b1bc4f6ef9f28" name="a805cbf8617a473bf416b1bc4f6ef9f28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a805cbf8617a473bf416b1bc4f6ef9f28">&#9670;&#160;</a></span>ClimbingSelectionSystem</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1climbing_1_1ClimbingSelectionSystem.html">ClimbingSelectionSystem</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8295bcc2f65d32097b951074055e5526" name="a8295bcc2f65d32097b951074055e5526"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8295bcc2f65d32097b951074055e5526">&#9670;&#160;</a></span>ClimbingServiceSelectionSystem</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1climbing_1_1ClimbingServiceSelectionSystem.html">ClimbingServiceSelectionSystem</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">类成员变量说明</h2>
+<a id="ae2cfe718afe014bcbfde94d2031f340e" name="ae2cfe718afe014bcbfde94d2031f340e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2cfe718afe014bcbfde94d2031f340e">&#9670;&#160;</a></span>PendingEventCapacity</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::size_t eve::climbing::ClimbingRuntime::PendingEventCapacity = 64</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Hard bound for undelivered post-simulation events owned by one runtime. </p>
+
+</div>
+</div>
+<a id="adf67967a1654e5a33b8a508d063c7dc8" name="adf67967a1654e5a33b8a508d063c7dc8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf67967a1654e5a33b8a508d063c7dc8">&#9670;&#160;</a></span>SnapshotSchemaId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::string_view eve::climbing::ClimbingRuntime::SnapshotSchemaId = &quot;evengine.climbing-runtime&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stable schema id for owning runtime snapshots. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a925798fe8dc241c04de4f38d05e1c238">snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="a7641673c0873c00b8822c4e81641f9ae" name="a7641673c0873c00b8822c4e81641f9ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7641673c0873c00b8822c4e81641f9ae">&#9670;&#160;</a></span>SnapshotSchemaVersion</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::int64_t eve::climbing::ClimbingRuntime::SnapshotSchemaVersion = 5</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Current runtime snapshot version; v3 is N-1 and historical v2/v1/v0 remain migratable. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a925798fe8dc241c04de4f38d05e1c238">snapshot()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/climbing/<a class="el" href="Climbing_8h.html">Climbing.h</a></li>
+<li>src/modules/climbing/<a class="el" href="Climbing_8cpp.html">Climbing.cpp</a></li>
+<li>src/modules/climbing/<a class="el" href="ClimbingAnchorExecution_8cpp.html">ClimbingAnchorExecution.cpp</a></li>
+<li>src/modules/climbing/<a class="el" href="ClimbingExecution_8cpp.html">ClimbingExecution.cpp</a></li>
+<li>src/modules/climbing/<a class="el" href="ClimbingInput_8cpp.html">ClimbingInput.cpp</a></li>
+<li>src/modules/climbing/<a class="el" href="ClimbingSelection_8cpp.html">ClimbingSelection.cpp</a></li>
+<li>src/modules/climbing/<a class="el" href="ClimbingSnapshot_8cpp.html">ClimbingSnapshot.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

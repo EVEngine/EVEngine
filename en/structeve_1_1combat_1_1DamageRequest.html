@@ -1,0 +1,393 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::combat::DamageRequest Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1combat.html">combat</a></li><li class="navelem"><a class="el" href="structeve_1_1combat_1_1DamageRequest.html">DamageRequest</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1combat_1_1DamageRequest-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::combat::DamageRequest Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning input for one damage transaction.  
+ <a href="structeve_1_1combat_1_1DamageRequest.html#details">More...</a></p>
+
+<p><code>#include &lt;Damage.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a9bf3513c81a8930ef24000b0cfadaead" id="r_a9bf3513c81a8930ef24000b0cfadaead"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a74b09fdcf18b26aea79409bf319c562c">EVENGINE_API_BACKENDS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1DamageRequest.html#a9bf3513c81a8930ef24000b0cfadaead">validate</a> () const</td></tr>
+<tr class="memdesc:a9bf3513c81a8930ef24000b0cfadaead"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate target, canonical gameplay-tag damage type and finite amounts.  <br /></td></tr>
+<tr class="separator:a9bf3513c81a8930ef24000b0cfadaead"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ab3d573ed7b3257afbb6dc592839b117e" id="r_ab3d573ed7b3257afbb6dc592839b117e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1DamageRequest.html#ab3d573ed7b3257afbb6dc592839b117e">source</a></td></tr>
+<tr class="separator:ab3d573ed7b3257afbb6dc592839b117e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af946e08441a0b2c316933c91987d28d2" id="r_af946e08441a0b2c316933c91987d28d2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1DamageRequest.html#af946e08441a0b2c316933c91987d28d2">target</a></td></tr>
+<tr class="separator:af946e08441a0b2c316933c91987d28d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afee212d27fe03a28502657c2a204d25e" id="r_afee212d27fe03a28502657c2a204d25e"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="namespaceeve_1_1action.html#a96ab42e2e0a0c22be2fd2a059a3dc272">action::ActionExecutionId</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1DamageRequest.html#afee212d27fe03a28502657c2a204d25e">actionExecution</a></td></tr>
+<tr class="separator:afee212d27fe03a28502657c2a204d25e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a790439733d913fbd0419e6f2ab5a0e9c" id="r_a790439733d913fbd0419e6f2ab5a0e9c"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1DamageRequest.html#a790439733d913fbd0419e6f2ab5a0e9c">damageType</a></td></tr>
+<tr class="separator:a790439733d913fbd0419e6f2ab5a0e9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a3641bb6636e3e47d82b14a26daaf8e" id="r_a1a3641bb6636e3e47d82b14a26daaf8e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1DamageRequest.html#a1a3641bb6636e3e47d82b14a26daaf8e">healthDamage</a> = 0.0</td></tr>
+<tr class="separator:a1a3641bb6636e3e47d82b14a26daaf8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad5160bb8aefb5196382cd2611b75692c" id="r_ad5160bb8aefb5196382cd2611b75692c"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1DamageRequest.html#ad5160bb8aefb5196382cd2611b75692c">poiseDamage</a> = 0.0</td></tr>
+<tr class="separator:ad5160bb8aefb5196382cd2611b75692c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acdc4b84c0ebb9bd5325d7e3633f6d40e" id="r_acdc4b84c0ebb9bd5325d7e3633f6d40e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1DamageRequest.html#acdc4b84c0ebb9bd5325d7e3633f6d40e">incomingDamageMultiplier</a> = 1.0</td></tr>
+<tr class="memdesc:acdc4b84c0ebb9bd5325d7e3633f6d40e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Target-owned effect multiplier applied in the target-mitigation settlement stage.  <br /></td></tr>
+<tr class="separator:acdc4b84c0ebb9bd5325d7e3633f6d40e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9fe4c4274bfb43785102bdc71c570399" id="r_a9fe4c4274bfb43785102bdc71c570399"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1DamageRequest.html#a9fe4c4274bfb43785102bdc71c570399">availableShield</a> = 0.0</td></tr>
+<tr class="memdesc:a9fe4c4274bfb43785102bdc71c570399"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shield balance available to this transaction; the caller commits reported consumption.  <br /></td></tr>
+<tr class="separator:a9fe4c4274bfb43785102bdc71c570399"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf336220bccf34a12bb84abd31c55e1f" id="r_acf336220bccf34a12bb84abd31c55e1f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1combat_1_1Impulse3.html">Impulse3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1DamageRequest.html#acf336220bccf34a12bb84abd31c55e1f">knockback</a></td></tr>
+<tr class="separator:acf336220bccf34a12bb84abd31c55e1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af3bbf1ab7f480b40ff973bf4ac99a3ea" id="r_af3bbf1ab7f480b40ff973bf4ac99a3ea"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1DamageRequest.html#af3bbf1ab7f480b40ff973bf4ac99a3ea">tick</a> = <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#aa0953a6ce6374a85a399e06ef11db5ce">SimulationTick::zero</a>()</td></tr>
+<tr class="memdesc:af3bbf1ab7f480b40ff973bf4ac99a3ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Injected simulation tick recorded by the canonical settlement.  <br /></td></tr>
+<tr class="separator:af3bbf1ab7f480b40ff973bf4ac99a3ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60bc284b4a3a1fb1aa86b017b5cb09d3" id="r_a60bc284b4a3a1fb1aa86b017b5cb09d3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1DamageRequest.html#a60bc284b4a3a1fb1aa86b017b5cb09d3">critical</a> = false</td></tr>
+<tr class="memdesc:a60bc284b4a3a1fb1aa86b017b5cb09d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Presentation flag; healthDamage already includes any critical multiplier.  <br /></td></tr>
+<tr class="separator:a60bc284b4a3a1fb1aa86b017b5cb09d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning input for one damage transaction. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a9bf3513c81a8930ef24000b0cfadaead" name="a9bf3513c81a8930ef24000b0cfadaead"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9bf3513c81a8930ef24000b0cfadaead">&#9670;&#160;</a></span>validate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::combat::DamageRequest::validate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate target, canonical gameplay-tag damage type and finite amounts. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1combat_1_1DamageRequest.html#a9fe4c4274bfb43785102bdc71c570399">availableShield</a>, <a class="el" href="structeve_1_1combat_1_1DamageRequest.html#a790439733d913fbd0419e6f2ab5a0e9c">damageType</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1combat_1_1DamageRequest.html#a1a3641bb6636e3e47d82b14a26daaf8e">healthDamage</a>, <a class="el" href="structeve_1_1combat_1_1DamageRequest.html#acdc4b84c0ebb9bd5325d7e3633f6d40e">incomingDamageMultiplier</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1SubjectRef.html#aeb1cb6a613d35e0c38fdf44fe89a284c">eve::SubjectRef::isValid()</a>, <a class="el" href="namespaceeve_1_1tags.html#a043473e87829eb9c3c70e3c6b363d4fc">eve::tags::isValidGameplayTagName()</a>, <a class="el" href="structeve_1_1combat_1_1DamageRequest.html#acf336220bccf34a12bb84abd31c55e1f">knockback</a>, <a class="el" href="structeve_1_1combat_1_1DamageRequest.html#ad5160bb8aefb5196382cd2611b75692c">poiseDamage</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="structeve_1_1combat_1_1DamageRequest.html#af946e08441a0b2c316933c91987d28d2">target</a>, <a class="el" href="structeve_1_1combat_1_1Impulse3.html#a4d372c6587057933eba67b5a7fbf2e4c">eve::combat::Impulse3::x</a>, <a class="el" href="structeve_1_1combat_1_1Impulse3.html#a16c092732e4eb557b484d6847909c4ad">eve::combat::Impulse3::y</a>, and <a class="el" href="structeve_1_1combat_1_1Impulse3.html#abc8a8ed0ada7e40efe10786489583d76">eve::combat::Impulse3::z</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="afee212d27fe03a28502657c2a204d25e" name="afee212d27fe03a28502657c2a204d25e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afee212d27fe03a28502657c2a204d25e">&#9670;&#160;</a></span>actionExecution</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="namespaceeve_1_1action.html#a96ab42e2e0a0c22be2fd2a059a3dc272">action::ActionExecutionId</a>&gt; eve::combat::DamageRequest::actionExecution</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9fe4c4274bfb43785102bdc71c570399" name="a9fe4c4274bfb43785102bdc71c570399"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fe4c4274bfb43785102bdc71c570399">&#9670;&#160;</a></span>availableShield</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::combat::DamageRequest::availableShield = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Shield balance available to this transaction; the caller commits reported consumption. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1combat_1_1DamageRequest.html#a9bf3513c81a8930ef24000b0cfadaead">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a60bc284b4a3a1fb1aa86b017b5cb09d3" name="a60bc284b4a3a1fb1aa86b017b5cb09d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60bc284b4a3a1fb1aa86b017b5cb09d3">&#9670;&#160;</a></span>critical</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::combat::DamageRequest::critical = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Presentation flag; healthDamage already includes any critical multiplier. </p>
+
+</div>
+</div>
+<a id="a790439733d913fbd0419e6f2ab5a0e9c" name="a790439733d913fbd0419e6f2ab5a0e9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a790439733d913fbd0419e6f2ab5a0e9c">&#9670;&#160;</a></span>damageType</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::combat::DamageRequest::damageType</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1combat_1_1DamageRequest.html#a9bf3513c81a8930ef24000b0cfadaead">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a1a3641bb6636e3e47d82b14a26daaf8e" name="a1a3641bb6636e3e47d82b14a26daaf8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a3641bb6636e3e47d82b14a26daaf8e">&#9670;&#160;</a></span>healthDamage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::combat::DamageRequest::healthDamage = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1combat_1_1DamageRequest.html#a9bf3513c81a8930ef24000b0cfadaead">validate()</a>.</p>
+
+</div>
+</div>
+<a id="acdc4b84c0ebb9bd5325d7e3633f6d40e" name="acdc4b84c0ebb9bd5325d7e3633f6d40e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdc4b84c0ebb9bd5325d7e3633f6d40e">&#9670;&#160;</a></span>incomingDamageMultiplier</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::combat::DamageRequest::incomingDamageMultiplier = 1.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Target-owned effect multiplier applied in the target-mitigation settlement stage. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1combat_1_1BodyPartDamageRule.html#a538b662fc45fe6667f34c81f08488db2">eve::combat::BodyPartDamageRule::evaluateForPart()</a>, and <a class="el" href="structeve_1_1combat_1_1DamageRequest.html#a9bf3513c81a8930ef24000b0cfadaead">validate()</a>.</p>
+
+</div>
+</div>
+<a id="acf336220bccf34a12bb84abd31c55e1f" name="acf336220bccf34a12bb84abd31c55e1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf336220bccf34a12bb84abd31c55e1f">&#9670;&#160;</a></span>knockback</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1combat_1_1Impulse3.html">Impulse3</a> eve::combat::DamageRequest::knockback</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1combat_1_1DamageRequest.html#a9bf3513c81a8930ef24000b0cfadaead">validate()</a>.</p>
+
+</div>
+</div>
+<a id="ad5160bb8aefb5196382cd2611b75692c" name="ad5160bb8aefb5196382cd2611b75692c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5160bb8aefb5196382cd2611b75692c">&#9670;&#160;</a></span>poiseDamage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::combat::DamageRequest::poiseDamage = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1combat_1_1DamageRequest.html#a9bf3513c81a8930ef24000b0cfadaead">validate()</a>.</p>
+
+</div>
+</div>
+<a id="ab3d573ed7b3257afbb6dc592839b117e" name="ab3d573ed7b3257afbb6dc592839b117e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3d573ed7b3257afbb6dc592839b117e">&#9670;&#160;</a></span>source</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> eve::combat::DamageRequest::source</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1combat_1_1CombatActionDamageSink.html#a3297cc1976b118fc412b2fe26680d565">eve::combat::CombatActionDamageSink::apply()</a>, <a class="el" href="classeve_1_1combat_1_1MeleeHitRuntime.html#a9e5e41bb39272fbae75c7b2d5c6d6c1e">eve::combat::MeleeHitRuntime::applyHits()</a>, <a class="el" href="classeve_1_1rts_1_1TacticsSystem.html#ae6242556ab8a92a90ba58217ed8e4baf">eve::rts::TacticsSystem::step()</a>, and <a class="el" href="classeve_1_1rts_1_1RTSProjectileSystem.html#a42f6f1398574d7dbd3f3d780e72938a6">eve::rts::RTSProjectileSystem::step()</a>.</p>
+
+</div>
+</div>
+<a id="af946e08441a0b2c316933c91987d28d2" name="af946e08441a0b2c316933c91987d28d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af946e08441a0b2c316933c91987d28d2">&#9670;&#160;</a></span>target</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> eve::combat::DamageRequest::target</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1combat_1_1DamageRequest.html#a9bf3513c81a8930ef24000b0cfadaead">validate()</a>.</p>
+
+</div>
+</div>
+<a id="af3bbf1ab7f480b40ff973bf4ac99a3ea" name="af3bbf1ab7f480b40ff973bf4ac99a3ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3bbf1ab7f480b40ff973bf4ac99a3ea">&#9670;&#160;</a></span>tick</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a> eve::combat::DamageRequest::tick = <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#aa0953a6ce6374a85a399e06ef11db5ce">SimulationTick::zero</a>()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Injected simulation tick recorded by the canonical settlement. </p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/combat/<a class="el" href="Damage_8h.html">Damage.h</a></li>
+<li>src/modules/combat/<a class="el" href="Damage_8cpp.html">Damage.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

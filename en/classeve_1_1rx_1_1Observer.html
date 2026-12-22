@@ -1,0 +1,466 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rx::Observer&lt; T &gt; Class Template Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rx.html">rx</a></li><li class="navelem"><a class="el" href="classeve_1_1rx_1_1Observer.html">Observer</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="classeve_1_1rx_1_1Observer-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rx::Observer&lt; T &gt; Class Template Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Callback bundle pushed to a subscriber. Once <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error()</a> or <a class="el" href="RPGMapRuntime_8cpp.html#a56c48fee9f7c122cc68930da981c135a">completed()</a> fires the observer is stopped and later notifications are ignored.  
+ <a href="classeve_1_1rx_1_1Observer.html#details">More...</a></p>
+
+<p><code>#include &lt;Rx.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a19d1d30b773b22d1f444d20d2167e443" id="r_a19d1d30b773b22d1f444d20d2167e443"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Observer.html#a19d1d30b773b22d1f444d20d2167e443">NextFn</a> = std::function&lt; void(const <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &amp;)&gt;</td></tr>
+<tr class="separator:a19d1d30b773b22d1f444d20d2167e443"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37c83357ed053bd0221bbbce7a3dbe23" id="r_a37c83357ed053bd0221bbbce7a3dbe23"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Observer.html#a37c83357ed053bd0221bbbce7a3dbe23">ErrorFn</a> = std::function&lt; void(const std::string &amp;)&gt;</td></tr>
+<tr class="separator:a37c83357ed053bd0221bbbce7a3dbe23"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94bd87594dce031bebc931093e95a4e3" id="r_a94bd87594dce031bebc931093e95a4e3"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Observer.html#a94bd87594dce031bebc931093e95a4e3">CompletedFn</a> = std::function&lt; void()&gt;</td></tr>
+<tr class="separator:a94bd87594dce031bebc931093e95a4e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a3d8c8baeae97fd514faa3a1b7464acc0" id="r_a3d8c8baeae97fd514faa3a1b7464acc0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Observer.html#a3d8c8baeae97fd514faa3a1b7464acc0">isStopped</a> () const</td></tr>
+<tr class="memdesc:a3d8c8baeae97fd514faa3a1b7464acc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">True after <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error()</a>/completed() (or <a class="el" href="classeve_1_1rx_1_1Observer.html#af6a07adbec438312f383823c7ac6d732" title="Manually marks the observer stopped (used by operators).">setStopped()</a>).  <br /></td></tr>
+<tr class="separator:a3d8c8baeae97fd514faa3a1b7464acc0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6a07adbec438312f383823c7ac6d732" id="r_af6a07adbec438312f383823c7ac6d732"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Observer.html#af6a07adbec438312f383823c7ac6d732">setStopped</a> () const</td></tr>
+<tr class="memdesc:af6a07adbec438312f383823c7ac6d732"><td class="mdescLeft">&#160;</td><td class="mdescRight">Manually marks the observer stopped (used by operators).  <br /></td></tr>
+<tr class="separator:af6a07adbec438312f383823c7ac6d732"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aad8c696024622a011a71e14d6723ec34" id="r_aad8c696024622a011a71e14d6723ec34"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Observer.html#aad8c696024622a011a71e14d6723ec34">next</a> (const <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &amp;<a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>) const</td></tr>
+<tr class="memdesc:aad8c696024622a011a71e14d6723ec34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delivers a value unless stopped.  <br /></td></tr>
+<tr class="separator:aad8c696024622a011a71e14d6723ec34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ad8c56cada244bcd8bec9c496a71ce6" id="r_a0ad8c56cada244bcd8bec9c496a71ce6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Observer.html#a0ad8c56cada244bcd8bec9c496a71ce6">error</a> (const std::string &amp;<a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>) const</td></tr>
+<tr class="memdesc:a0ad8c56cada244bcd8bec9c496a71ce6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delivers a terminal error and stops.  <br /></td></tr>
+<tr class="separator:a0ad8c56cada244bcd8bec9c496a71ce6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21840e8a4faad9169ec02b01f77f575c" id="r_a21840e8a4faad9169ec02b01f77f575c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Observer.html#a21840e8a4faad9169ec02b01f77f575c">completed</a> () const</td></tr>
+<tr class="memdesc:a21840e8a4faad9169ec02b01f77f575c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delivers a terminal completion and stops.  <br /></td></tr>
+<tr class="separator:a21840e8a4faad9169ec02b01f77f575c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a3436b8d07a0c2b548756704f20908721" id="r_a3436b8d07a0c2b548756704f20908721"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rx_1_1Observer.html#a19d1d30b773b22d1f444d20d2167e443">NextFn</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Observer.html#a3436b8d07a0c2b548756704f20908721">onNext</a></td></tr>
+<tr class="memdesc:a3436b8d07a0c2b548756704f20908721"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1rx_1_1Value.html" title="Runtime variant used by the script-facing (Squirrel) streams. The C++ core is templated (Observer&lt;T&gt;/...">Value</a> callback.  <br /></td></tr>
+<tr class="separator:a3436b8d07a0c2b548756704f20908721"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61c1e0d56b2e8cc5bba0247493f09945" id="r_a61c1e0d56b2e8cc5bba0247493f09945"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rx_1_1Observer.html#a37c83357ed053bd0221bbbce7a3dbe23">ErrorFn</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Observer.html#a61c1e0d56b2e8cc5bba0247493f09945">onError</a></td></tr>
+<tr class="memdesc:a61c1e0d56b2e8cc5bba0247493f09945"><td class="mdescLeft">&#160;</td><td class="mdescRight">Error callback (terminal).  <br /></td></tr>
+<tr class="separator:a61c1e0d56b2e8cc5bba0247493f09945"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a087761d9b97920458062d37534773652" id="r_a087761d9b97920458062d37534773652"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rx_1_1Observer.html#a94bd87594dce031bebc931093e95a4e3">CompletedFn</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Observer.html#a087761d9b97920458062d37534773652">onCompleted</a></td></tr>
+<tr class="memdesc:a087761d9b97920458062d37534773652"><td class="mdescLeft">&#160;</td><td class="mdescRight">Completion callback (terminal).  <br /></td></tr>
+<tr class="separator:a087761d9b97920458062d37534773652"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>&gt;<br />
+class eve::rx::Observer&lt; T &gt;</div><p>Callback bundle pushed to a subscriber. Once <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error()</a> or <a class="el" href="RPGMapRuntime_8cpp.html#a56c48fee9f7c122cc68930da981c135a">completed()</a> fires the observer is stopped and later notifications are ignored. </p>
+<p><a class="el" href="classeve_1_1rx_1_1Observer.html" title="Callback bundle pushed to a subscriber. Once error() or completed() fires the observer is stopped and...">Observer</a> public API. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
+<a id="a94bd87594dce031bebc931093e95a4e3" name="a94bd87594dce031bebc931093e95a4e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94bd87594dce031bebc931093e95a4e3">&#9670;&#160;</a></span>CompletedFn</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1rx_1_1Observer.html">eve::rx::Observer</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt;::CompletedFn =  std::function&lt;void()&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a37c83357ed053bd0221bbbce7a3dbe23" name="a37c83357ed053bd0221bbbce7a3dbe23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37c83357ed053bd0221bbbce7a3dbe23">&#9670;&#160;</a></span>ErrorFn</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1rx_1_1Observer.html">eve::rx::Observer</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt;::ErrorFn =  std::function&lt;void(const std::string&amp;)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a19d1d30b773b22d1f444d20d2167e443" name="a19d1d30b773b22d1f444d20d2167e443"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19d1d30b773b22d1f444d20d2167e443">&#9670;&#160;</a></span>NextFn</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1rx_1_1Observer.html">eve::rx::Observer</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt;::NextFn =  std::function&lt;void(const <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>&amp;)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a21840e8a4faad9169ec02b01f77f575c" name="a21840e8a4faad9169ec02b01f77f575c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21840e8a4faad9169ec02b01f77f575c">&#9670;&#160;</a></span>completed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classeve_1_1rx_1_1Observer.html">eve::rx::Observer</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt;::completed </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Delivers a terminal completion and stops. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1rx_1_1Observer.html#a087761d9b97920458062d37534773652">eve::rx::Observer&lt; T &gt;::onCompleted</a>.</p>
+
+</div>
+</div>
+<a id="a0ad8c56cada244bcd8bec9c496a71ce6" name="a0ad8c56cada244bcd8bec9c496a71ce6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ad8c56cada244bcd8bec9c496a71ce6">&#9670;&#160;</a></span>error()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classeve_1_1rx_1_1Observer.html">eve::rx::Observer</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt;::error </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>e</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Delivers a terminal error and stops. </p>
+
+<p class="reference">References <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, and <a class="el" href="classeve_1_1rx_1_1Observer.html#a61c1e0d56b2e8cc5bba0247493f09945">eve::rx::Observer&lt; T &gt;::onError</a>.</p>
+
+</div>
+</div>
+<a id="a3d8c8baeae97fd514faa3a1b7464acc0" name="a3d8c8baeae97fd514faa3a1b7464acc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d8c8baeae97fd514faa3a1b7464acc0">&#9670;&#160;</a></span>isStopped()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classeve_1_1rx_1_1Observer.html">eve::rx::Observer</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt;::isStopped </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True after <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error()</a>/completed() (or <a class="el" href="classeve_1_1rx_1_1Observer.html#af6a07adbec438312f383823c7ac6d732" title="Manually marks the observer stopped (used by operators).">setStopped()</a>). </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rx_1_1ReplaySubject.html#a6e0780e9a72528d3b53e0bafec01a45d">eve::rx::ReplaySubject&lt; T &gt;::subscribe()</a>.</p>
+
+</div>
+</div>
+<a id="aad8c696024622a011a71e14d6723ec34" name="aad8c696024622a011a71e14d6723ec34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad8c696024622a011a71e14d6723ec34">&#9670;&#160;</a></span>next()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classeve_1_1rx_1_1Observer.html">eve::rx::Observer</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt;::next </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &amp;&#160;</td>
+          <td class="paramname"><em>v</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Delivers a value unless stopped. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1rx_1_1Observer.html#a3436b8d07a0c2b548756704f20908721">eve::rx::Observer&lt; T &gt;::onNext</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rx_1_1BehaviorSubject.html#acc39741d0f586a9e774013e02e8d821f">eve::rx::BehaviorSubject&lt; T &gt;::subscribe()</a>, and <a class="el" href="classeve_1_1rx_1_1ReplaySubject.html#a6e0780e9a72528d3b53e0bafec01a45d">eve::rx::ReplaySubject&lt; T &gt;::subscribe()</a>.</p>
+
+</div>
+</div>
+<a id="af6a07adbec438312f383823c7ac6d732" name="af6a07adbec438312f383823c7ac6d732"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6a07adbec438312f383823c7ac6d732">&#9670;&#160;</a></span>setStopped()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classeve_1_1rx_1_1Observer.html">eve::rx::Observer</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt;::setStopped </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Manually marks the observer stopped (used by operators). </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a087761d9b97920458062d37534773652" name="a087761d9b97920458062d37534773652"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a087761d9b97920458062d37534773652">&#9670;&#160;</a></span>onCompleted</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rx_1_1Observer.html#a94bd87594dce031bebc931093e95a4e3">CompletedFn</a> <a class="el" href="classeve_1_1rx_1_1Observer.html">eve::rx::Observer</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt;::onCompleted</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Completion callback (terminal). </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rx_1_1Observer.html#a21840e8a4faad9169ec02b01f77f575c">eve::rx::Observer&lt; T &gt;::completed()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#a13bdafa0c9354a622ddbecf86aefec6e">eve::rx::Observable&lt; T &gt;::distinctUntilChanged()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#a0ed82e277dd27ccfaddcb75a8d2bf2bc">eve::rx::Observable&lt; T &gt;::filter()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#ab9ae1c11ceaee723a5e6b4fcfa33295c">eve::rx::Observable&lt; T &gt;::first()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#a4be7edbce7daf26a25060ad88913f09e">eve::rx::Observable&lt; T &gt;::map()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#a984aa93139a5e4178f9c654fa03229e3">eve::rx::Observable&lt; T &gt;::skip()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#afbec68fce99f78a81084f6e91b63c566">eve::rx::Observable&lt; T &gt;::subscribe()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#aa97aabcb0e369cdb71aa09070b9fa236">eve::rx::Observable&lt; T &gt;::take()</a>, and <a class="el" href="classeve_1_1rx_1_1Observable.html#a4566c364cdfc5718575a1f21fdcd4b09">eve::rx::Observable&lt; T &gt;::takeUntil()</a>.</p>
+
+</div>
+</div>
+<a id="a61c1e0d56b2e8cc5bba0247493f09945" name="a61c1e0d56b2e8cc5bba0247493f09945"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61c1e0d56b2e8cc5bba0247493f09945">&#9670;&#160;</a></span>onError</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rx_1_1Observer.html#a37c83357ed053bd0221bbbce7a3dbe23">ErrorFn</a> <a class="el" href="classeve_1_1rx_1_1Observer.html">eve::rx::Observer</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt;::onError</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Error callback (terminal). </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rx_1_1Observable.html#a13bdafa0c9354a622ddbecf86aefec6e">eve::rx::Observable&lt; T &gt;::distinctUntilChanged()</a>, <a class="el" href="classeve_1_1rx_1_1Observer.html#a0ad8c56cada244bcd8bec9c496a71ce6">eve::rx::Observer&lt; T &gt;::error()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#a0ed82e277dd27ccfaddcb75a8d2bf2bc">eve::rx::Observable&lt; T &gt;::filter()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#ab9ae1c11ceaee723a5e6b4fcfa33295c">eve::rx::Observable&lt; T &gt;::first()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#a4be7edbce7daf26a25060ad88913f09e">eve::rx::Observable&lt; T &gt;::map()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#a984aa93139a5e4178f9c654fa03229e3">eve::rx::Observable&lt; T &gt;::skip()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#afbec68fce99f78a81084f6e91b63c566">eve::rx::Observable&lt; T &gt;::subscribe()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#aa97aabcb0e369cdb71aa09070b9fa236">eve::rx::Observable&lt; T &gt;::take()</a>, and <a class="el" href="classeve_1_1rx_1_1Observable.html#a4566c364cdfc5718575a1f21fdcd4b09">eve::rx::Observable&lt; T &gt;::takeUntil()</a>.</p>
+
+</div>
+</div>
+<a id="a3436b8d07a0c2b548756704f20908721" name="a3436b8d07a0c2b548756704f20908721"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3436b8d07a0c2b548756704f20908721">&#9670;&#160;</a></span>onNext</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rx_1_1Observer.html#a19d1d30b773b22d1f444d20d2167e443">NextFn</a> <a class="el" href="classeve_1_1rx_1_1Observer.html">eve::rx::Observer</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt;::onNext</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1rx_1_1Value.html" title="Runtime variant used by the script-facing (Squirrel) streams. The C++ core is templated (Observer&lt;T&gt;/...">Value</a> callback. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rx_1_1Observable.html#a13bdafa0c9354a622ddbecf86aefec6e">eve::rx::Observable&lt; T &gt;::distinctUntilChanged()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#a0ed82e277dd27ccfaddcb75a8d2bf2bc">eve::rx::Observable&lt; T &gt;::filter()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#ab9ae1c11ceaee723a5e6b4fcfa33295c">eve::rx::Observable&lt; T &gt;::first()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#a4be7edbce7daf26a25060ad88913f09e">eve::rx::Observable&lt; T &gt;::map()</a>, <a class="el" href="classeve_1_1rx_1_1Observer.html#aad8c696024622a011a71e14d6723ec34">eve::rx::Observer&lt; T &gt;::next()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#a984aa93139a5e4178f9c654fa03229e3">eve::rx::Observable&lt; T &gt;::skip()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#a607a61a6ec5fb990eb6154ec85ea7c34">eve::rx::Observable&lt; T &gt;::subscribe()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#afbec68fce99f78a81084f6e91b63c566">eve::rx::Observable&lt; T &gt;::subscribe()</a>, <a class="el" href="classeve_1_1rx_1_1Observable.html#aa97aabcb0e369cdb71aa09070b9fa236">eve::rx::Observable&lt; T &gt;::take()</a>, and <a class="el" href="classeve_1_1rx_1_1Observable.html#a4566c364cdfc5718575a1f21fdcd4b09">eve::rx::Observable&lt; T &gt;::takeUntil()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/modules/rx/<a class="el" href="Rx_8h.html">Rx.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

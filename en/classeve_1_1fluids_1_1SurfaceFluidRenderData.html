@@ -1,0 +1,288 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::fluids::SurfaceFluidRenderData Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1fluids.html">fluids</a></li><li class="navelem"><a class="el" href="classeve_1_1fluids_1_1SurfaceFluidRenderData.html">SurfaceFluidRenderData</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1fluids_1_1SurfaceFluidRenderData-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::fluids::SurfaceFluidRenderData Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Builds renderer-independent droplet instances and wet PBR parameters.  
+ <a href="classeve_1_1fluids_1_1SurfaceFluidRenderData.html#details">More...</a></p>
+
+<p><code>#include &lt;SurfaceFluidRenderData.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a71e274cdc69a430c8c2d3d888f158947" id="r_a71e274cdc69a430c8c2d3d888f158947"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1fluids_1_1SurfaceFluidRenderData.html#a71e274cdc69a430c8c2d3d888f158947">update</a> (<a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="classeve_1_1fluids_1_1FluidSurfaceBinding.html">FluidSurfaceBinding</a> &amp;<a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="classeve_1_1fluids_1_1SurfaceDropletSimulation.html">SurfaceDropletSimulation</a> &amp;simulation, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="classeve_1_1fluids_1_1SurfaceWetnessField.html">SurfaceWetnessField</a> *<a class="el" href="CaveSurfaceReactivity_8cpp.html#adefadd5f7d46703f67d4af65c05cc71a">wetness</a>=<a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">nullptr</a>, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="structeve_1_1fluids_1_1SurfaceFluidRenderParams.html">SurfaceFluidRenderParams</a> &amp;<a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>={})</td></tr>
+<tr class="memdesc:a71e274cdc69a430c8c2d3d888f158947"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rebuild attached droplet instances from the latest simulation pose.  <br /></td></tr>
+<tr class="separator:a71e274cdc69a430c8c2d3d888f158947"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93271908fdfe3b7e0f4ef3b649235f58" id="r_a93271908fdfe3b7e0f4ef3b649235f58"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> std::vector&lt; <a class="el" href="structeve_1_1fluids_1_1SurfaceDropletRenderInstance.html">SurfaceDropletRenderInstance</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1fluids_1_1SurfaceFluidRenderData.html#a93271908fdfe3b7e0f4ef3b649235f58">droplets</a> () <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a></td></tr>
+<tr class="memdesc:a93271908fdfe3b7e0f4ef3b649235f58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Droplets.  <br /></td></tr>
+<tr class="separator:a93271908fdfe3b7e0f4ef3b649235f58"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:ac2e703d2d58d07277f8f582c28ed8114" id="r_ac2e703d2d58d07277f8f582c28ed8114"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">static</a> <a class="el" href="structeve_1_1fluids_1_1WetSurfaceMaterialSample.html">WetSurfaceMaterialSample</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1fluids_1_1SurfaceFluidRenderData.html#ac2e703d2d58d07277f8f582c28ed8114">evaluateMaterial</a> (<a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a> <a class="el" href="CaveSurfaceReactivity_8cpp.html#adefadd5f7d46703f67d4af65c05cc71a">wetness</a>, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="structeve_1_1fluids_1_1WetSurfaceMaterialParams.html">WetSurfaceMaterialParams</a> &amp;<a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>={})</td></tr>
+<tr class="memdesc:ac2e703d2d58d07277f8f582c28ed8114"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate wet PBR values from a normalized wetness input.  <br /></td></tr>
+<tr class="separator:ac2e703d2d58d07277f8f582c28ed8114"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Builds renderer-independent droplet instances and wet PBR parameters. </p>
+<p>Major/minor axes lie in the current surface tangent plane. Their footprint preserves area while velocity changes aspect ratio, avoiding billboard-like circles and keeping the data usable by Vulkan, WebGPU and CPU references. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a93271908fdfe3b7e0f4ef3b649235f58" name="a93271908fdfe3b7e0f4ef3b649235f58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93271908fdfe3b7e0f4ef3b649235f58">&#9670;&#160;</a></span>droplets()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> std::vector&lt; <a class="el" href="structeve_1_1fluids_1_1SurfaceDropletRenderInstance.html">SurfaceDropletRenderInstance</a> &gt; &amp; eve::fluids::SurfaceFluidRenderData::droplets </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Droplets. </p>
+<dl class="section return"><dt>Returns</dt><dd>current oriented droplet instances. </dd></dl>
+
+</div>
+</div>
+<a id="ac2e703d2d58d07277f8f582c28ed8114" name="ac2e703d2d58d07277f8f582c28ed8114"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2e703d2d58d07277f8f582c28ed8114">&#9670;&#160;</a></span>evaluateMaterial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1fluids_1_1WetSurfaceMaterialSample.html">WetSurfaceMaterialSample</a> eve::fluids::SurfaceFluidRenderData::evaluateMaterial </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a>&#160;</td>
+          <td class="paramname"><em>wetness</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="structeve_1_1fluids_1_1WetSurfaceMaterialParams.html">WetSurfaceMaterialParams</a> &amp;&#160;</td>
+          <td class="paramname"><em>params</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Evaluate wet PBR values from a normalized wetness input. </p>
+
+<p class="reference">References <a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>, <a class="el" href="McpFrameCapture_8cpp.html#ae27b4f22721ba0592f8aacd5d2bbc8c3">response</a>, and <a class="el" href="CaveSurfaceReactivity_8cpp.html#adefadd5f7d46703f67d4af65c05cc71a">wetness</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1fluids_1_1SurfaceFluidSceneRenderer.html#a9831033a53e2007c7e0febb3b0b001aa">eve::fluids::SurfaceFluidSceneRenderer::draw()</a>.</p>
+
+</div>
+</div>
+<a id="a71e274cdc69a430c8c2d3d888f158947" name="a71e274cdc69a430c8c2d3d888f158947"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71e274cdc69a430c8c2d3d888f158947">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">void</a> eve::fluids::SurfaceFluidRenderData::update </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="classeve_1_1fluids_1_1FluidSurfaceBinding.html">FluidSurfaceBinding</a> &amp;&#160;</td>
+          <td class="paramname"><em>binding</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="classeve_1_1fluids_1_1SurfaceDropletSimulation.html">SurfaceDropletSimulation</a> &amp;&#160;</td>
+          <td class="paramname"><em>simulation</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="classeve_1_1fluids_1_1SurfaceWetnessField.html">SurfaceWetnessField</a> *&#160;</td>
+          <td class="paramname"><em>wetness</em> = <code><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">nullptr</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="structeve_1_1fluids_1_1SurfaceFluidRenderParams.html">SurfaceFluidRenderParams</a> &amp;&#160;</td>
+          <td class="paramname"><em>params</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rebuild attached droplet instances from the latest simulation pose. </p>
+
+<p class="reference">References <a class="el" href="HexRiverMesh_8cpp.html#a95b3f5e9d388a3b295bf3c023de232dc">across</a>, <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="structeve_1_1fluids_1_1SurfaceSample.html#a722c61b5873651f4a235359a3e3f6564">eve::fluids::SurfaceSample::bitangent</a>, <a class="el" href="structeve_1_1fluids_1_1SurfaceDropletRenderInstance.html#a20f11fa81184bbe40942a0d8a6e128e7">eve::fluids::SurfaceDropletRenderInstance::capHeight</a>, <a class="el" href="structeve_1_1fluids_1_1SurfaceDropletParams.html#a946f5829604e173c8b451fd3456131be">eve::fluids::SurfaceDropletParams::contactAngleDegrees</a>, <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="classeve_1_1fluids_1_1SurfaceDropletSimulation.html#ab75ea697e1987a8959ce7a5663ee4e5a">eve::fluids::SurfaceDropletSimulation::dropletRadius()</a>, <a class="el" href="classeve_1_1fluids_1_1SurfaceDropletSimulation.html#ab374e1cfcaea44877eea7f15ca6d4bc2">eve::fluids::SurfaceDropletSimulation::droplets()</a>, <a class="el" href="structeve_1_1fluids_1_1SurfaceDropletRenderInstance.html#a59469c70913373de2aa19b84a8267323">eve::fluids::SurfaceDropletRenderInstance::id</a>, <a class="el" href="structeve_1_1fluids_1_1SurfaceDropletRenderInstance.html#a0bfe08d70b1fdaba3c294924d42f5b3f">eve::fluids::SurfaceDropletRenderInstance::majorAxis</a>, <a class="el" href="structeve_1_1fluids_1_1SurfaceDropletRenderInstance.html#a240546dffc7bbe2f2d0b3184b2cf76e4">eve::fluids::SurfaceDropletRenderInstance::minorAxis</a>, <a class="el" href="structeve_1_1fluids_1_1SurfaceSample.html#a0d4e1c0c5fb77b2617b63cd91bb96780">eve::fluids::SurfaceSample::normal</a>, <a class="el" href="structeve_1_1fluids_1_1SurfaceDropletRenderInstance.html#af6605f5a7ad928c3ad1bbf6480d5a31f">eve::fluids::SurfaceDropletRenderInstance::normal</a>, <a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>, <a class="el" href="classeve_1_1fluids_1_1SurfaceDropletSimulation.html#a952fca8e4fa465e257d14d55db8cbd38">eve::fluids::SurfaceDropletSimulation::params()</a>, <a class="el" href="structeve_1_1fluids_1_1SurfaceSample.html#a0a1aae1e49581b97cff45bb8f5ea42a8">eve::fluids::SurfaceSample::position</a>, <a class="el" href="structeve_1_1fluids_1_1SurfaceDropletRenderInstance.html#a87281ec7b487cc01cb1c85067873f117">eve::fluids::SurfaceDropletRenderInstance::position</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="CollectBurst_8cpp.html#a6dc6e6f3c75c509ce943163afb5dade7">speed</a>, <a class="el" href="structeve_1_1fluids_1_1SurfaceSample.html#a04739a655c8de43b852fea7bad4934e5">eve::fluids::SurfaceSample::tangent</a>, <a class="el" href="HolyPillar_8cpp.html#aca81c35c21e3a5f7f3a8d24504e76664">theta</a>, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">eve::fluids::ocean_script::vector()</a>, <a class="el" href="structeve_1_1fluids_1_1SurfaceSample.html#a9d01cc9a3187a36ad49991a5d829cf0c">eve::fluids::SurfaceSample::velocity</a>, <a class="el" href="structeve_1_1fluids_1_1SurfaceDropletRenderInstance.html#a88478c6294c5abfe7103c6e3c03e6054">eve::fluids::SurfaceDropletRenderInstance::velocity</a>, <a class="el" href="structeve_1_1fluids_1_1SurfaceDropletRenderInstance.html#a24435fafd2ea703e2d95a508ccb2f160">eve::fluids::SurfaceDropletRenderInstance::wetness</a>, and <a class="el" href="CaveSurfaceReactivity_8cpp.html#adefadd5f7d46703f67d4af65c05cc71a">wetness</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/fluids/<a class="el" href="SurfaceFluidRenderData_8h.html">SurfaceFluidRenderData.h</a></li>
+<li>src/modules/fluids/<a class="el" href="SurfaceDropletSimulation_8cpp.html">SurfaceDropletSimulation.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

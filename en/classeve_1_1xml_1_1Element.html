@@ -1,0 +1,480 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::xml::Element Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1xml.html">xml</a></li><li class="navelem"><a class="el" href="classeve_1_1xml_1_1Element.html">Element</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1xml_1_1Element-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::xml::Element Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;Xml.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a24f18d84d3a2b8b8c725c2565d697512" id="r_a24f18d84d3a2b8b8c725c2565d697512"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1xml_1_1Element.html#a24f18d84d3a2b8b8c725c2565d697512">Element</a> ()=default</td></tr>
+<tr class="separator:a24f18d84d3a2b8b8c725c2565d697512"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a064861aa9dd0dfbfc4cd4b0c036092e1" id="r_a064861aa9dd0dfbfc4cd4b0c036092e1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1xml_1_1Element.html#a064861aa9dd0dfbfc4cd4b0c036092e1">operator bool</a> () const</td></tr>
+<tr class="separator:a064861aa9dd0dfbfc4cd4b0c036092e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b4d35ef70a263504724dac94f7a4e35" id="r_a2b4d35ef70a263504724dac94f7a4e35"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1xml_1_1Element.html#a2b4d35ef70a263504724dac94f7a4e35">operator==</a> (const <a class="el" href="classeve_1_1xml_1_1Element.html">Element</a> &amp;other) const</td></tr>
+<tr class="separator:a2b4d35ef70a263504724dac94f7a4e35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa5a04f3f32b51b2cc7f4084185a9a0f6" id="r_aa5a04f3f32b51b2cc7f4084185a9a0f6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1xml_1_1Element.html#aa5a04f3f32b51b2cc7f4084185a9a0f6">operator!=</a> (const <a class="el" href="classeve_1_1xml_1_1Element.html">Element</a> &amp;other) const</td></tr>
+<tr class="separator:aa5a04f3f32b51b2cc7f4084185a9a0f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a906a339b5097dc506fd60cc1cb8b0745" id="r_a906a339b5097dc506fd60cc1cb8b0745"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1xml_1_1Element.html#a906a339b5097dc506fd60cc1cb8b0745">tagName</a> () const</td></tr>
+<tr class="separator:a906a339b5097dc506fd60cc1cb8b0745"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71138c0a5f237f0aa1cde76effe71e4b" id="r_a71138c0a5f237f0aa1cde76effe71e4b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1xml_1_1Element.html">Element</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1xml_1_1Element.html#a71138c0a5f237f0aa1cde76effe71e4b">parent</a> () const</td></tr>
+<tr class="separator:a71138c0a5f237f0aa1cde76effe71e4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a32bb96acb9c5fef0314c21f259631864" id="r_a32bb96acb9c5fef0314c21f259631864"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1xml_1_1Element.html#a32bb96acb9c5fef0314c21f259631864">hasAttribute</a> (const char *<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="separator:a32bb96acb9c5fef0314c21f259631864"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9aa56c1544cd0ded41f375558a6f2b74" id="r_a9aa56c1544cd0ded41f375558a6f2b74"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1xml_1_1Element.html#a9aa56c1544cd0ded41f375558a6f2b74">getAttribute</a> (const char *<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, const std::string &amp;fallback={}) const</td></tr>
+<tr class="separator:a9aa56c1544cd0ded41f375558a6f2b74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa202c7a72fc0c0022077ff111d4416d6" id="r_aa202c7a72fc0c0022077ff111d4416d6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1xml_1_1Element.html#aa202c7a72fc0c0022077ff111d4416d6">getIntAttribute</a> (const char *<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, int fallback=0) const</td></tr>
+<tr class="separator:aa202c7a72fc0c0022077ff111d4416d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6bce17d03cfa40fb38c5c560fabd1320" id="r_a6bce17d03cfa40fb38c5c560fabd1320"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classeve_1_1xml_1_1Element.html">Element</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1xml_1_1Element.html#a6bce17d03cfa40fb38c5c560fabd1320">children</a> (const char *<a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>=nullptr) const</td></tr>
+<tr class="separator:a6bce17d03cfa40fb38c5c560fabd1320"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0b6cd3c1257c67a66927bf9dc824549" id="r_ab0b6cd3c1257c67a66927bf9dc824549"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classeve_1_1xml_1_1Element.html">Element</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1xml_1_1Element.html#ab0b6cd3c1257c67a66927bf9dc824549">elementsByTag</a> (const char *<a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>) const</td></tr>
+<tr class="separator:ab0b6cd3c1257c67a66927bf9dc824549"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a883538034e58fc5c0de7d4e4cab3cef7" id="r_a883538034e58fc5c0de7d4e4cab3cef7"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1xml_1_1Element.html#a883538034e58fc5c0de7d4e4cab3cef7">Document</a></td></tr>
+<tr class="separator:a883538034e58fc5c0de7d4e4cab3cef7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Handle to one element of a parsed <a class="el" href="classeve_1_1xml_1_1Document.html">Document</a>. Cheap to copy; valid while the owning <a class="el" href="classeve_1_1xml_1_1Document.html">Document</a> lives. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a24f18d84d3a2b8b8c725c2565d697512" name="a24f18d84d3a2b8b8c725c2565d697512"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24f18d84d3a2b8b8c725c2565d697512">&#9670;&#160;</a></span>Element()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::xml::Element::Element </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1xml_1_1Element.html#a6bce17d03cfa40fb38c5c560fabd1320">children()</a>, <a class="el" href="classeve_1_1xml_1_1Element.html#ab0b6cd3c1257c67a66927bf9dc824549">elementsByTag()</a>, and <a class="el" href="classeve_1_1xml_1_1Element.html#a71138c0a5f237f0aa1cde76effe71e4b">parent()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a6bce17d03cfa40fb38c5c560fabd1320" name="a6bce17d03cfa40fb38c5c560fabd1320"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bce17d03cfa40fb38c5c560fabd1320">&#9670;&#160;</a></span>children()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="classeve_1_1xml_1_1Element.html">Element</a> &gt; eve::xml::Element::children </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>tag</em> = <code>nullptr</code></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Direct child elements. When <code>tag</code> is non-null, only children whose tag equals <code>tag</code> are returned. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1xml_1_1Node.html#ae7249dd1168175cf998859ed5b94e61f">eve::xml::Node::children</a>, <a class="el" href="classeve_1_1xml_1_1Element.html#a24f18d84d3a2b8b8c725c2565d697512">Element()</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, and <a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>.</p>
+
+</div>
+</div>
+<a id="ab0b6cd3c1257c67a66927bf9dc824549" name="ab0b6cd3c1257c67a66927bf9dc824549"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0b6cd3c1257c67a66927bf9dc824549">&#9670;&#160;</a></span>elementsByTag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="classeve_1_1xml_1_1Element.html">Element</a> &gt; eve::xml::Element::elementsByTag </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>tag</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Descendant elements with the given tag (document order), matching the common getElementsByTagName shape used by config loaders. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1xml_1_1Element.html#a24f18d84d3a2b8b8c725c2565d697512">Element()</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, and <a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>.</p>
+
+</div>
+</div>
+<a id="a9aa56c1544cd0ded41f375558a6f2b74" name="a9aa56c1544cd0ded41f375558a6f2b74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9aa56c1544cd0ded41f375558a6f2b74">&#9670;&#160;</a></span>getAttribute()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::xml::Element::getAttribute </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>fallback</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1xml_1_1Node.html#a2bdefa875627846e570925d988d1b47b">eve::xml::Node::attributes</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1xml_1_1Element.html#aa202c7a72fc0c0022077ff111d4416d6">getIntAttribute()</a>.</p>
+
+</div>
+</div>
+<a id="aa202c7a72fc0c0022077ff111d4416d6" name="aa202c7a72fc0c0022077ff111d4416d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa202c7a72fc0c0022077ff111d4416d6">&#9670;&#160;</a></span>getIntAttribute()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::xml::Element::getIntAttribute </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>fallback</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1xml_1_1Element.html#a9aa56c1544cd0ded41f375558a6f2b74">getAttribute()</a>, <a class="el" href="classeve_1_1xml_1_1Element.html#a32bb96acb9c5fef0314c21f259631864">hasAttribute()</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a32bb96acb9c5fef0314c21f259631864" name="a32bb96acb9c5fef0314c21f259631864"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32bb96acb9c5fef0314c21f259631864">&#9670;&#160;</a></span>hasAttribute()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::xml::Element::hasAttribute </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1xml_1_1Node.html#a2bdefa875627846e570925d988d1b47b">eve::xml::Node::attributes</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1xml_1_1Element.html#aa202c7a72fc0c0022077ff111d4416d6">getIntAttribute()</a>.</p>
+
+</div>
+</div>
+<a id="a064861aa9dd0dfbfc4cd4b0c036092e1" name="a064861aa9dd0dfbfc4cd4b0c036092e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a064861aa9dd0dfbfc4cd4b0c036092e1">&#9670;&#160;</a></span>operator bool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::xml::Element::operator bool </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>True when this handle refers to an actual element. </p>
+
+</div>
+</div>
+<a id="aa5a04f3f32b51b2cc7f4084185a9a0f6" name="aa5a04f3f32b51b2cc7f4084185a9a0f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5a04f3f32b51b2cc7f4084185a9a0f6">&#9670;&#160;</a></span>operator!=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::xml::Element::operator!= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1xml_1_1Element.html">Element</a> &amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2b4d35ef70a263504724dac94f7a4e35" name="a2b4d35ef70a263504724dac94f7a4e35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b4d35ef70a263504724dac94f7a4e35">&#9670;&#160;</a></span>operator==()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::xml::Element::operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1xml_1_1Element.html">Element</a> &amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a71138c0a5f237f0aa1cde76effe71e4b" name="a71138c0a5f237f0aa1cde76effe71e4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71138c0a5f237f0aa1cde76effe71e4b">&#9670;&#160;</a></span>parent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1xml_1_1Element.html">Element</a> eve::xml::Element::parent </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Parent element, or a null <a class="el" href="classeve_1_1xml_1_1Element.html">Element</a> for the document root / invalid. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1xml_1_1Element.html#a24f18d84d3a2b8b8c725c2565d697512">Element()</a>, and <a class="el" href="structeve_1_1xml_1_1Node.html#afd153df96b820e5e53e43a618eef6618">eve::xml::Node::parent</a>.</p>
+
+</div>
+</div>
+<a id="a906a339b5097dc506fd60cc1cb8b0745" name="a906a339b5097dc506fd60cc1cb8b0745"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a906a339b5097dc506fd60cc1cb8b0745">&#9670;&#160;</a></span>tagName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::xml::Element::tagName </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Local tag name (no namespace prefix stripping). Empty when invalid. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1xml_1_1Node.html#a174f2cdf774165e4b64d949a095f48b3">eve::xml::Node::tag</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a883538034e58fc5c0de7d4e4cab3cef7" name="a883538034e58fc5c0de7d4e4cab3cef7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a883538034e58fc5c0de7d4e4cab3cef7">&#9670;&#160;</a></span>Document</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1xml_1_1Document.html">Document</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/engine/common/<a class="el" href="Xml_8h.html">Xml.h</a></li>
+<li>src/engine/common/<a class="el" href="Xml_8cpp.html">Xml.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

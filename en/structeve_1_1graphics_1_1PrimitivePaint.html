@@ -1,0 +1,284 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::PrimitivePaint Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics_1_1PrimitivePaint.html">PrimitivePaint</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1graphics_1_1PrimitivePaint-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::PrimitivePaint Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Backend-neutral fill and stroke paint.  
+ <a href="structeve_1_1graphics_1_1PrimitivePaint.html#details">More...</a></p>
+
+<p><code>#include &lt;PrimitiveTypes.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::graphics::PrimitivePaint:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="structeve_1_1graphics_1_1PrimitivePaint.png" usemap="#eve::graphics::PrimitivePaint_map" alt=""/>
+  <map id="eve::graphics::PrimitivePaint_map" name="eve::graphics::PrimitivePaint_map">
+<area href="structeve_1_1graphics_1_1ScenePrimitivePaint.html" title="Additional scene-pass state carried by every 3D command." alt="eve::graphics::ScenePrimitivePaint" shape="rect" coords="0,56,206,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a203545cdc9946fe6bc769b50d2c7de74" id="r_a203545cdc9946fe6bc769b50d2c7de74"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PrimitivePaint.html#a203545cdc9946fe6bc769b50d2c7de74">validate</a> () const</td></tr>
+<tr class="memdesc:a203545cdc9946fe6bc769b50d2c7de74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validates paint state used by a draw command.  <br /></td></tr>
+<tr class="separator:a203545cdc9946fe6bc769b50d2c7de74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a6602329c06586ae3b2c004198caf644c" id="r_a6602329c06586ae3b2c004198caf644c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1graphics.html#a48a7ad247237d3f4710ceabe4251d6c5">Color</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PrimitivePaint.html#a6602329c06586ae3b2c004198caf644c">color</a> = <a class="el" href="namespaceeve_1_1graphics.html#a48a7ad247237d3f4710ceabe4251d6c5">Color</a>(1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>)</td></tr>
+<tr class="separator:a6602329c06586ae3b2c004198caf644c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95b42c8d045af34e0416d9ede8c8f6ef" id="r_a95b42c8d045af34e0416d9ede8c8f6ef"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1graphics.html#a3c999b9b6ed51f6349bf0cb1a3c7011c">PaintMode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PrimitivePaint.html#a95b42c8d045af34e0416d9ede8c8f6ef">mode</a> = <a class="el" href="namespaceeve_1_1graphics.html#a3c999b9b6ed51f6349bf0cb1a3c7011cadb3e3f51c9107e26c9bccf9a188ce2ed">PaintMode::Fill</a></td></tr>
+<tr class="separator:a95b42c8d045af34e0416d9ede8c8f6ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab48136054b3aa9eef4db92c23f15f260" id="r_ab48136054b3aa9eef4db92c23f15f260"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1graphics_1_1StrokeStyle.html">StrokeStyle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PrimitivePaint.html#ab48136054b3aa9eef4db92c23f15f260">stroke</a> {}</td></tr>
+<tr class="separator:ab48136054b3aa9eef4db92c23f15f260"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae4720dccc12bc3f44a9e1b8f7c666b69" id="r_ae4720dccc12bc3f44a9e1b8f7c666b69"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a94b084122b6234e8c62af43363840980">BlendMode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PrimitivePaint.html#ae4720dccc12bc3f44a9e1b8f7c666b69">blend</a> = <a class="el" href="namespaceeve.html#a94b084122b6234e8c62af43363840980a6132295fcf5570fb8b0a944ef322a598">BlendMode::Alpha</a></td></tr>
+<tr class="separator:ae4720dccc12bc3f44a9e1b8f7c666b69"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa79cae0462edba5b81429a2f224ba8cc" id="r_aa79cae0462edba5b81429a2f224ba8cc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PrimitivePaint.html#aa79cae0462edba5b81429a2f224ba8cc">antialias</a> = true</td></tr>
+<tr class="separator:aa79cae0462edba5b81429a2f224ba8cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Backend-neutral fill and stroke paint. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a203545cdc9946fe6bc769b50d2c7de74" name="a203545cdc9946fe6bc769b50d2c7de74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a203545cdc9946fe6bc769b50d2c7de74">&#9670;&#160;</a></span>validate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::PrimitivePaint::validate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validates paint state used by a draw command. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1graphics_1_1PrimitivePaint.html#ab48136054b3aa9eef4db92c23f15f260">stroke</a>, and <a class="el" href="structeve_1_1graphics_1_1StrokeStyle.html#a3da521ceab8e78dc7548fc1d3130cbd2">eve::graphics::StrokeStyle::validate()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#ac617979071a169286b92d9acd1b8b5f4">eve::graphics::PrimitiveSceneCanvas3D::drawTriangle()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveCanvas2D.html#aff378c94b909e064cb45d3b5bda88fa2">eve::graphics::PrimitiveCanvas2D::tryDrawPolyline()</a>, and <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#af827bc0fefb6ee511020033deb3f8f5c">eve::graphics::PrimitiveSceneCanvas3D::tryDrawPolyline()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="aa79cae0462edba5b81429a2f224ba8cc" name="aa79cae0462edba5b81429a2f224ba8cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa79cae0462edba5b81429a2f224ba8cc">&#9670;&#160;</a></span>antialias</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::PrimitivePaint::antialias = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae4720dccc12bc3f44a9e1b8f7c666b69" name="ae4720dccc12bc3f44a9e1b8f7c666b69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4720dccc12bc3f44a9e1b8f7c666b69">&#9670;&#160;</a></span>blend</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a94b084122b6234e8c62af43363840980">BlendMode</a> eve::graphics::PrimitivePaint::blend = <a class="el" href="namespaceeve.html#a94b084122b6234e8c62af43363840980a6132295fcf5570fb8b0a944ef322a598">BlendMode::Alpha</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6602329c06586ae3b2c004198caf644c" name="a6602329c06586ae3b2c004198caf644c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6602329c06586ae3b2c004198caf644c">&#9670;&#160;</a></span>color</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1graphics.html#a48a7ad247237d3f4710ceabe4251d6c5">Color</a> eve::graphics::PrimitivePaint::color = <a class="el" href="namespaceeve_1_1graphics.html#a48a7ad247237d3f4710ceabe4251d6c5">Color</a>(1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a95b42c8d045af34e0416d9ede8c8f6ef" name="a95b42c8d045af34e0416d9ede8c8f6ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95b42c8d045af34e0416d9ede8c8f6ef">&#9670;&#160;</a></span>mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1graphics.html#a3c999b9b6ed51f6349bf0cb1a3c7011c">PaintMode</a> eve::graphics::PrimitivePaint::mode = <a class="el" href="namespaceeve_1_1graphics.html#a3c999b9b6ed51f6349bf0cb1a3c7011cadb3e3f51c9107e26c9bccf9a188ce2ed">PaintMode::Fill</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#a8ead7e62ee003213d81fe56e28593c28">eve::graphics::PrimitiveSceneCanvas3D::drawAabb()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveCanvas2D.html#a7042d72befc409de97eff2003bdec28a">eve::graphics::PrimitiveCanvas2D::drawArc()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#ab0544949ae904031bdb690352f0d075c">eve::graphics::PrimitiveSceneCanvas3D::drawArc()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#aee3008bafc51fe9a29326155486dbc71">eve::graphics::PrimitiveSceneCanvas3D::drawCone()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#ab2b316a64808310f0ca83aa1aa16fcea">eve::graphics::PrimitiveSceneCanvas3D::drawCylinder()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#ac5442a53cfd60befbe7e85bfe9101831">eve::graphics::PrimitiveSceneCanvas3D::drawDisk()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveCanvas2D.html#a2ee50a6355b24ff2b8562a6ce8a88098">eve::graphics::PrimitiveCanvas2D::drawEllipse()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#a8c57a79d87e609299d80a2ca67d64e6b">eve::graphics::PrimitiveSceneCanvas3D::drawFrustum()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveCanvas2D.html#ab7d53fa1557c7f9907df301cc7115ea0">eve::graphics::PrimitiveCanvas2D::drawPath()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveCanvas2D.html#ad25b2663ad0663618106b9ed9c64f86d">eve::graphics::PrimitiveCanvas2D::drawPoint()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#ae635f48d566ae0946e352467259a81fb">eve::graphics::PrimitiveSceneCanvas3D::drawQuad()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveCanvas2D.html#a73e7f069b6b1447e27d819d0d2ad0cf8">eve::graphics::PrimitiveCanvas2D::drawRect()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveCanvas2D.html#a7cdcd5ef863155711746c1d490ae9d0c">eve::graphics::PrimitiveCanvas2D::drawRoundedRect()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#a58ea235fd639d33c455843566c5637b3">eve::graphics::PrimitiveSceneCanvas3D::drawSphere()</a>, and <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#ac617979071a169286b92d9acd1b8b5f4">eve::graphics::PrimitiveSceneCanvas3D::drawTriangle()</a>.</p>
+
+</div>
+</div>
+<a id="ab48136054b3aa9eef4db92c23f15f260" name="ab48136054b3aa9eef4db92c23f15f260"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab48136054b3aa9eef4db92c23f15f260">&#9670;&#160;</a></span>stroke</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1graphics_1_1StrokeStyle.html">StrokeStyle</a> eve::graphics::PrimitivePaint::stroke {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1PrimitiveCanvas2D.html#ad25b2663ad0663618106b9ed9c64f86d">eve::graphics::PrimitiveCanvas2D::drawPoint()</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#abc49ff908c474042859f386badd0f7f2">eve::graphics::PrimitiveSceneCanvas3D::drawPoint()</a>, and <a class="el" href="structeve_1_1graphics_1_1PrimitivePaint.html#a203545cdc9946fe6bc769b50d2c7de74">validate()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/graphics/<a class="el" href="PrimitiveTypes_8h.html">PrimitiveTypes.h</a></li>
+<li>src/modules/graphics/<a class="el" href="PrimitivePath_8cpp.html">PrimitivePath.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

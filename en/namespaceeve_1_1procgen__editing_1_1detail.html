@@ -1,0 +1,2197 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen_editing::detail Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen__editing.html">procgen_editing</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html">detail</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen_editing::detail Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:a5d3358d081a09efe66ad456597ce0230" id="r_a5d3358d081a09efe66ad456597ce0230"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a5d3358d081a09efe66ad456597ce0230">RoadCodecValue</a> = <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a></td></tr>
+<tr class="separator:a5d3358d081a09efe66ad456597ce0230"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:acecc46d2d7787d7c6140c5379d186445" id="r_acecc46d2d7787d7c6140c5379d186445"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#acecc46d2d7787d7c6140c5379d186445">readSmallInt</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, const char *<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, int <a class="el" href="GltfImporter_8cpp.html#a909c88a187a1961fa2765ce3b9cecb24">minimum</a>, int <a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>, int &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>)</td></tr>
+<tr class="separator:acecc46d2d7787d7c6140c5379d186445"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae799f3c87390b7c62c7e9c2f755a8f21" id="r_ae799f3c87390b7c62c7e9c2f755a8f21"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; RoadIntersection &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ae799f3c87390b7c62c7e9c2f755a8f21">findUniqueInteriorIntersection</a> (const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;<a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;<a class="el" href="HexSphereTopology_8cpp.html#a1d0c825b660865150899766db0ec7361">second</a>, float maximumHeightDelta)</td></tr>
+<tr class="separator:ae799f3c87390b7c62c7e9c2f755a8f21"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0aa0f015185d9a7bc3f30214bd49d382" id="r_a0aa0f015185d9a7bc3f30214bd49d382"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a0aa0f015185d9a7bc3f30214bd49d382">encodeNode</a> (std::uint32_t <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>)</td></tr>
+<tr class="separator:a0aa0f015185d9a7bc3f30214bd49d382"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7412d44315387835553c205ee426a14e" id="r_a7412d44315387835553c205ee426a14e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a7412d44315387835553c205ee426a14e">encodeNodeRadius</a> (std::uint32_t <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, float junctionRadius)</td></tr>
+<tr class="separator:a7412d44315387835553c205ee426a14e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c6821df7109744c07889c41966aae7c" id="r_a8c6821df7109744c07889c41966aae7c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8c6821df7109744c07889c41966aae7c">decodeNodeRadius</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, std::uint32_t &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, float &amp;junctionRadius)</td></tr>
+<tr class="separator:a8c6821df7109744c07889c41966aae7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9834c38fce7b3da348c58d188eb46808" id="r_a9834c38fce7b3da348c58d188eb46808"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a9834c38fce7b3da348c58d188eb46808">encodeNodeControl</a> (std::uint32_t <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a25300a7fc4b8033f76dbd448f4bb48e8">procgen::road::RoadJunctionControl</a> control)</td></tr>
+<tr class="separator:a9834c38fce7b3da348c58d188eb46808"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8e35ac9e123528eab43d7d4ce576d1a" id="r_ae8e35ac9e123528eab43d7d4ce576d1a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ae8e35ac9e123528eab43d7d4ce576d1a">decodeNodeControl</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, std::uint32_t &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a25300a7fc4b8033f76dbd448f4bb48e8">procgen::road::RoadJunctionControl</a> &amp;control)</td></tr>
+<tr class="separator:ae8e35ac9e123528eab43d7d4ce576d1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1bde4f5d1fe884b4b8415bce2099e7b" id="r_af1bde4f5d1fe884b4b8415bce2099e7b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#af1bde4f5d1fe884b4b8415bce2099e7b">encodeBlockedLink</a> (const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &amp;<a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>, bool restoreActive)</td></tr>
+<tr class="separator:af1bde4f5d1fe884b4b8415bce2099e7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acdda5cbe663baaa3fbbf0642c631135e" id="r_acdda5cbe663baaa3fbbf0642c631135e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#acdda5cbe663baaa3fbbf0642c631135e">decodeBlockedLink</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &amp;<a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>, bool &amp;restoreActive)</td></tr>
+<tr class="separator:acdda5cbe663baaa3fbbf0642c631135e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4acac8b7a10aa94870ab69641757faec" id="r_a4acac8b7a10aa94870ab69641757faec"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a4acac8b7a10aa94870ab69641757faec">sameLink</a> (const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &amp;<a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &amp;<a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>)</td></tr>
+<tr class="separator:a4acac8b7a10aa94870ab69641757faec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1ac79c8d02d21db351f73a61b43640a" id="r_ad1ac79c8d02d21db351f73a61b43640a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ad1ac79c8d02d21db351f73a61b43640a">encodeLinks</a> (const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;links)</td></tr>
+<tr class="separator:ad1ac79c8d02d21db351f73a61b43640a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a48130b0e8f91f07b815a5088fefc1b3f" id="r_a48130b0e8f91f07b815a5088fefc1b3f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a48130b0e8f91f07b815a5088fefc1b3f">decodeLinks</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;links)</td></tr>
+<tr class="separator:a48130b0e8f91f07b815a5088fefc1b3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aedc8f312cedbd0942fc98243b8e4d1dc" id="r_aedc8f312cedbd0942fc98243b8e4d1dc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#aedc8f312cedbd0942fc98243b8e4d1dc">encodeLaneCounts</a> (std::uint32_t edgeId, int lanesForward, int lanesBackward, const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;restoreLinks, const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;restoreBlockedLinks)</td></tr>
+<tr class="separator:aedc8f312cedbd0942fc98243b8e4d1dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c8be9026a9025e7b8f8ec12d1253dc0" id="r_a8c8be9026a9025e7b8f8ec12d1253dc0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8c8be9026a9025e7b8f8ec12d1253dc0">decodeLaneCounts</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, std::uint32_t &amp;edgeId, int &amp;lanesForward, int &amp;lanesBackward, std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;restoreLinks, std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;restoreBlockedLinks)</td></tr>
+<tr class="separator:a8c8be9026a9025e7b8f8ec12d1253dc0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a07f5aa0ce8d7bca4a0f3efcfd4bb5089" id="r_a07f5aa0ce8d7bca4a0f3efcfd4bb5089"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a07f5aa0ce8d7bca4a0f3efcfd4bb5089">encodeReconnectEndpoint</a> (std::uint32_t edgeId, bool fromEndpoint, std::uint32_t <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;restoreLinks, const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;restoreBlockedLinks)</td></tr>
+<tr class="separator:a07f5aa0ce8d7bca4a0f3efcfd4bb5089"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace2bc9b8bec4ce8c23f0f3282a0bf53c" id="r_ace2bc9b8bec4ce8c23f0f3282a0bf53c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ace2bc9b8bec4ce8c23f0f3282a0bf53c">decodeReconnectEndpoint</a> (<a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> const &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, std::uint32_t &amp;edgeId, bool &amp;fromEndpoint, std::uint32_t &amp;<a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;restoreLinks, std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;restoreBlockedLinks)</td></tr>
+<tr class="separator:ace2bc9b8bec4ce8c23f0f3282a0bf53c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac66af99e113e0c8ed9480e8b5696f041" id="r_ac66af99e113e0c8ed9480e8b5696f041"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ac66af99e113e0c8ed9480e8b5696f041">encodeDetachEndpoint</a> (std::uint32_t edgeId, bool fromEndpoint, std::uint32_t <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>)</td></tr>
+<tr class="separator:ac66af99e113e0c8ed9480e8b5696f041"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1725ed785a7c60ada68d94ef6a95a46d" id="r_a1725ed785a7c60ada68d94ef6a95a46d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a1725ed785a7c60ada68d94ef6a95a46d">decodeDetachEndpoint</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, std::uint32_t &amp;edgeId, bool &amp;fromEndpoint, std::uint32_t &amp;<a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>)</td></tr>
+<tr class="separator:a1725ed785a7c60ada68d94ef6a95a46d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae172742910b6f7c7117400823bdbf9fe" id="r_ae172742910b6f7c7117400823bdbf9fe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ae172742910b6f7c7117400823bdbf9fe">encodeReattachEndpoint</a> (std::uint32_t edgeId, bool fromEndpoint, std::uint32_t oldNodeId, std::uint32_t detachedNodeId, const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;restoreLinks, const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;restoreBlockedLinks)</td></tr>
+<tr class="separator:ae172742910b6f7c7117400823bdbf9fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f45d1cd49b601aee7c5a038b148c905" id="r_a0f45d1cd49b601aee7c5a038b148c905"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a0f45d1cd49b601aee7c5a038b148c905">decodeReattachEndpoint</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, std::uint32_t &amp;edgeId, bool &amp;fromEndpoint, std::uint32_t &amp;oldNodeId, std::uint32_t &amp;detachedNodeId, std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;restoreLinks, std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;restoreBlockedLinks)</td></tr>
+<tr class="separator:a0f45d1cd49b601aee7c5a038b148c905"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a195273638ef544a05d7b80fc3d3d1c44" id="r_a195273638ef544a05d7b80fc3d3d1c44"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a195273638ef544a05d7b80fc3d3d1c44">encodeSplit</a> (std::uint32_t edgeId, std::size_t controlPointIndex, float junctionRadius, const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdgeSplitResult.html">procgen::road::RoadEdgeSplitResult</a> &amp;<a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>)</td></tr>
+<tr class="separator:a195273638ef544a05d7b80fc3d3d1c44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad416e5f7aab7bfd0e927be00ff4fe915" id="r_ad416e5f7aab7bfd0e927be00ff4fe915"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ad416e5f7aab7bfd0e927be00ff4fe915">decodeSplit</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, std::uint32_t &amp;edgeId, std::size_t &amp;controlPointIndex, float &amp;junctionRadius, std::uint32_t &amp;<a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, std::uint32_t &amp;secondEdgeId)</td></tr>
+<tr class="separator:ad416e5f7aab7bfd0e927be00ff4fe915"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1d85d2c47f772cae2d68dd72ba84c6d" id="r_af1d85d2c47f772cae2d68dd72ba84c6d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#af1d85d2c47f772cae2d68dd72ba84c6d">encodePositionSplit</a> (std::uint32_t edgeId, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a> <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, float maxDistance, float junctionRadius, const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdgeSplitResult.html">procgen::road::RoadEdgeSplitResult</a> &amp;<a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>)</td></tr>
+<tr class="separator:af1d85d2c47f772cae2d68dd72ba84c6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70657dd2bde159352fbad2f9415cd4c7" id="r_a70657dd2bde159352fbad2f9415cd4c7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a70657dd2bde159352fbad2f9415cd4c7">decodePositionSplit</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, std::uint32_t &amp;edgeId, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a> &amp;<a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, float &amp;maxDistance, float &amp;junctionRadius, std::uint32_t &amp;<a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, std::uint32_t &amp;secondEdgeId)</td></tr>
+<tr class="separator:a70657dd2bde159352fbad2f9415cd4c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a68d26d436746f4e91b3caaff31b13988" id="r_a68d26d436746f4e91b3caaff31b13988"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a68d26d436746f4e91b3caaff31b13988">encodeMergeNodes</a> (std::uint32_t keepNodeId, std::uint32_t removeNodeId, float maxDistance)</td></tr>
+<tr class="separator:a68d26d436746f4e91b3caaff31b13988"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2c298e2893e37b98946ddfac625c8752" id="r_a2c298e2893e37b98946ddfac625c8752"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a2c298e2893e37b98946ddfac625c8752">decodeMergeNodes</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, std::uint32_t &amp;keepNodeId, std::uint32_t &amp;removeNodeId, float &amp;maxDistance)</td></tr>
+<tr class="separator:a2c298e2893e37b98946ddfac625c8752"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40f135d5b74790037e329e75f990e0a9" id="r_a40f135d5b74790037e329e75f990e0a9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a40f135d5b74790037e329e75f990e0a9">encodeUnmergeNodes</a> (const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadNode.html">procgen::road::RoadNode</a> &amp;removedNode, const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &gt; &amp;affectedEdges, const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;affectedLinks, const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;affectedBlockedLinks)</td></tr>
+<tr class="separator:a40f135d5b74790037e329e75f990e0a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8819a2080e6c06a36ea666ddbebad957" id="r_a8819a2080e6c06a36ea666ddbebad957"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8819a2080e6c06a36ea666ddbebad957">decodeUnmergeNodes</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadNode.html">procgen::road::RoadNode</a> &amp;removedNode, std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &gt; &amp;affectedEdges, std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;affectedLinks, std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;affectedBlockedLinks)</td></tr>
+<tr class="separator:a8819a2080e6c06a36ea666ddbebad957"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae51d845b5b832bebaa0123e4aca2a67" id="r_aae51d845b5b832bebaa0123e4aca2a67"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#aae51d845b5b832bebaa0123e4aca2a67">encodeUnsplit</a> (const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;<a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;links, const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;blockedLinks, std::uint32_t <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, std::uint32_t secondEdgeId)</td></tr>
+<tr class="separator:aae51d845b5b832bebaa0123e4aca2a67"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e3fb2f9ea0f5ed9838d18e1bcc8a3fd" id="r_a8e3fb2f9ea0f5ed9838d18e1bcc8a3fd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8e3fb2f9ea0f5ed9838d18e1bcc8a3fd">decodeUnsplit</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;<a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;links, std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;blockedLinks, std::uint32_t &amp;<a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, std::uint32_t &amp;secondEdgeId)</td></tr>
+<tr class="separator:a8e3fb2f9ea0f5ed9838d18e1bcc8a3fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40f382be5ab0448dace1a520cef07105" id="r_a40f382be5ab0448dace1a520cef07105"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a40f382be5ab0448dace1a520cef07105">encodeConnectAtPosition</a> (std::uint32_t edgeId, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a> <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, float maxDistance, float junctionRadius, const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdgeSplitResult.html">procgen::road::RoadEdgeSplitResult</a> &amp;<a class="el" href="EarthSpike_8cpp.html#a780a64c254a001f0dd4b2d469c227419">split</a>, const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;branch)</td></tr>
+<tr class="separator:a40f382be5ab0448dace1a520cef07105"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9b8d3afb1da8251e9e1dc8e95715780" id="r_ac9b8d3afb1da8251e9e1dc8e95715780"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ac9b8d3afb1da8251e9e1dc8e95715780">decodeConnectAtPosition</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, std::uint32_t &amp;edgeId, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a> &amp;<a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, float &amp;maxDistance, float &amp;junctionRadius, std::uint32_t &amp;<a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, std::uint32_t &amp;secondEdgeId, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;branch)</td></tr>
+<tr class="separator:ac9b8d3afb1da8251e9e1dc8e95715780"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2afb7bed6bba4cbea74503ac5a8fbcc6" id="r_a2afb7bed6bba4cbea74503ac5a8fbcc6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a2afb7bed6bba4cbea74503ac5a8fbcc6">encodeDisconnectAtPosition</a> (const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;original, const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;originalLinks, const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;originalBlockedLinks, std::uint32_t <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, std::uint32_t secondEdgeId, std::uint32_t branchEdgeId)</td></tr>
+<tr class="separator:a2afb7bed6bba4cbea74503ac5a8fbcc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a13e88bf2dfc44dc528ef9cf2e751fa2b" id="r_a13e88bf2dfc44dc528ef9cf2e751fa2b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a13e88bf2dfc44dc528ef9cf2e751fa2b">decodeDisconnectAtPosition</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;original, std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;originalLinks, std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;originalBlockedLinks, std::uint32_t &amp;<a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, std::uint32_t &amp;secondEdgeId, std::uint32_t &amp;branchEdgeId)</td></tr>
+<tr class="separator:a13e88bf2dfc44dc528ef9cf2e751fa2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1414b50ac73c25882134d8c828210ad5" id="r_a1414b50ac73c25882134d8c828210ad5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a1414b50ac73c25882134d8c828210ad5">encodeIntersectionConnect</a> (std::uint32_t firstEdgeId, std::uint32_t secondEdgeId, float firstParameter, float secondParameter, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a> mergedPoint, float maximumHeightDelta, float junctionRadius, const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdgeSplitResult.html">procgen::road::RoadEdgeSplitResult</a> &amp;firstSplit, const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdgeSplitResult.html">procgen::road::RoadEdgeSplitResult</a> &amp;secondSplit)</td></tr>
+<tr class="separator:a1414b50ac73c25882134d8c828210ad5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a2242f05abdf1565699f9507141f5a6" id="r_a4a2242f05abdf1565699f9507141f5a6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a4a2242f05abdf1565699f9507141f5a6">decodePoint</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, const char *<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a> &amp;point)</td></tr>
+<tr class="separator:a4a2242f05abdf1565699f9507141f5a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac322cb47c9854e491aed60c5d010a85b" id="r_ac322cb47c9854e491aed60c5d010a85b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ac322cb47c9854e491aed60c5d010a85b">decodeIntersectionConnect</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, std::uint32_t &amp;firstEdgeId, std::uint32_t &amp;secondEdgeId, float &amp;firstParameter, float &amp;secondParameter, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a> &amp;mergedPoint, float &amp;maximumHeightDelta, float &amp;junctionRadius, std::uint32_t &amp;firstNodeId, std::uint32_t &amp;firstSecondEdgeId, std::uint32_t &amp;secondNodeId, std::uint32_t &amp;secondSecondEdgeId)</td></tr>
+<tr class="separator:ac322cb47c9854e491aed60c5d010a85b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5406fe7004243b9f220134c54e1478c8" id="r_a5406fe7004243b9f220134c54e1478c8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a5406fe7004243b9f220134c54e1478c8">encodeIntersectionDisconnect</a> (const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;<a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;<a class="el" href="HexSphereTopology_8cpp.html#a1d0c825b660865150899766db0ec7361">second</a>, const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;links, const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;blockedLinks, std::uint32_t sharedNodeId, std::uint32_t firstSecondEdgeId, std::uint32_t secondSecondEdgeId)</td></tr>
+<tr class="separator:a5406fe7004243b9f220134c54e1478c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aab1722148443c952596139533402a654" id="r_aab1722148443c952596139533402a654"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#aab1722148443c952596139533402a654">decodeIntersectionDisconnect</a> (const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;<a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;<a class="el" href="HexSphereTopology_8cpp.html#a1d0c825b660865150899766db0ec7361">second</a>, std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;links, std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;blockedLinks, std::uint32_t &amp;sharedNodeId, std::uint32_t &amp;firstSecondEdgeId, std::uint32_t &amp;secondSecondEdgeId)</td></tr>
+<tr class="separator:aab1722148443c952596139533402a654"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c683b0ac5ea96e3752e61cbabdedfb4" id="r_a0c683b0ac5ea96e3752e61cbabdedfb4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1editing_1_1GizmoPrimitive.html">editing::GizmoPrimitive</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a0c683b0ac5ea96e3752e61cbabdedfb4">linePrimitive</a> (std::string <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a> &amp;<a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a> &amp;<a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>)</td></tr>
+<tr class="separator:a0c683b0ac5ea96e3752e61cbabdedfb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="a5d3358d081a09efe66ad456597ce0230" name="a5d3358d081a09efe66ad456597ce0230"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d3358d081a09efe66ad456597ce0230">&#9670;&#160;</a></span>RoadCodecValue</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a5d3358d081a09efe66ad456597ce0230">eve::procgen_editing::detail::RoadCodecValue</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="acdda5cbe663baaa3fbbf0642c631135e" name="acdda5cbe663baaa3fbbf0642c631135e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdda5cbe663baaa3fbbf0642c631135e">&#9670;&#160;</a></span>decodeBlockedLink()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodeBlockedLink </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &amp;&#160;</td>
+          <td class="paramname"><em>link</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool &amp;&#160;</td>
+          <td class="paramname"><em>restoreActive</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#acdda5cbe663baaa3fbbf0642c631135e">decodeBlockedLink()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="RPGSpawnSession_8cpp.html#a3c83caf4edb832178a58839197fbe677">flag</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#acdda5cbe663baaa3fbbf0642c631135e">decodeBlockedLink()</a>.</p>
+
+</div>
+</div>
+<a id="ac9b8d3afb1da8251e9e1dc8e95715780" name="ac9b8d3afb1da8251e9e1dc8e95715780"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9b8d3afb1da8251e9e1dc8e95715780">&#9670;&#160;</a></span>decodeConnectAtPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodeConnectAtPosition </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>edgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a> &amp;&#160;</td>
+          <td class="paramname"><em>position</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>maxDistance</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>junctionRadius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>nodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>secondEdgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;&#160;</td>
+          <td class="paramname"><em>branch</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ac9b8d3afb1da8251e9e1dc8e95715780">decodeConnectAtPosition()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a70657dd2bde159352fbad2f9415cd4c7">decodePositionSplit()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ac9b8d3afb1da8251e9e1dc8e95715780">decodeConnectAtPosition()</a>.</p>
+
+</div>
+</div>
+<a id="a1725ed785a7c60ada68d94ef6a95a46d" name="a1725ed785a7c60ada68d94ef6a95a46d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1725ed785a7c60ada68d94ef6a95a46d">&#9670;&#160;</a></span>decodeDetachEndpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodeDetachEndpoint </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>edgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool &amp;&#160;</td>
+          <td class="paramname"><em>fromEndpoint</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>nodeId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a1725ed785a7c60ada68d94ef6a95a46d">decodeDetachEndpoint()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a1725ed785a7c60ada68d94ef6a95a46d">decodeDetachEndpoint()</a>.</p>
+
+</div>
+</div>
+<a id="a13e88bf2dfc44dc528ef9cf2e751fa2b" name="a13e88bf2dfc44dc528ef9cf2e751fa2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13e88bf2dfc44dc528ef9cf2e751fa2b">&#9670;&#160;</a></span>decodeDisconnectAtPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodeDisconnectAtPosition </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;&#160;</td>
+          <td class="paramname"><em>original</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>originalLinks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>originalBlockedLinks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>nodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>secondEdgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>branchEdgeId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a13e88bf2dfc44dc528ef9cf2e751fa2b">decodeDisconnectAtPosition()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8e3fb2f9ea0f5ed9838d18e1bcc8a3fd">decodeUnsplit()</a>, <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a13e88bf2dfc44dc528ef9cf2e751fa2b">decodeDisconnectAtPosition()</a>.</p>
+
+</div>
+</div>
+<a id="ac322cb47c9854e491aed60c5d010a85b" name="ac322cb47c9854e491aed60c5d010a85b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac322cb47c9854e491aed60c5d010a85b">&#9670;&#160;</a></span>decodeIntersectionConnect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodeIntersectionConnect </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>firstEdgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>secondEdgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>firstParameter</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>secondParameter</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a> &amp;&#160;</td>
+          <td class="paramname"><em>mergedPoint</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>maximumHeightDelta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>junctionRadius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>firstNodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>firstSecondEdgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>secondNodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>secondSecondEdgeId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ac322cb47c9854e491aed60c5d010a85b">decodeIntersectionConnect()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a4a2242f05abdf1565699f9507141f5a6">decodePoint()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ac322cb47c9854e491aed60c5d010a85b">decodeIntersectionConnect()</a>.</p>
+
+</div>
+</div>
+<a id="aab1722148443c952596139533402a654" name="aab1722148443c952596139533402a654"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab1722148443c952596139533402a654">&#9670;&#160;</a></span>decodeIntersectionDisconnect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodeIntersectionDisconnect </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;&#160;</td>
+          <td class="paramname"><em>first</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;&#160;</td>
+          <td class="paramname"><em>second</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>links</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>blockedLinks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>sharedNodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>firstSecondEdgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>secondSecondEdgeId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#aab1722148443c952596139533402a654">decodeIntersectionDisconnect()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>, <a class="el" href="HexSphereTopology_8cpp.html#a1d0c825b660865150899766db0ec7361">second</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#aab1722148443c952596139533402a654">decodeIntersectionDisconnect()</a>.</p>
+
+</div>
+</div>
+<a id="a8c8be9026a9025e7b8f8ec12d1253dc0" name="a8c8be9026a9025e7b8f8ec12d1253dc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c8be9026a9025e7b8f8ec12d1253dc0">&#9670;&#160;</a></span>decodeLaneCounts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodeLaneCounts </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>edgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&#160;</td>
+          <td class="paramname"><em>lanesForward</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&#160;</td>
+          <td class="paramname"><em>lanesBackward</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>restoreLinks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>restoreBlockedLinks</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8c8be9026a9025e7b8f8ec12d1253dc0">decodeLaneCounts()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a48130b0e8f91f07b815a5088fefc1b3f">decodeLinks()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#acecc46d2d7787d7c6140c5379d186445">readSmallInt()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8c8be9026a9025e7b8f8ec12d1253dc0">decodeLaneCounts()</a>.</p>
+
+</div>
+</div>
+<a id="a48130b0e8f91f07b815a5088fefc1b3f" name="a48130b0e8f91f07b815a5088fefc1b3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48130b0e8f91f07b815a5088fefc1b3f">&#9670;&#160;</a></span>decodeLinks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodeLinks </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>links</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a48130b0e8f91f07b815a5088fefc1b3f">decodeLinks()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8c8be9026a9025e7b8f8ec12d1253dc0">decodeLaneCounts()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a48130b0e8f91f07b815a5088fefc1b3f">decodeLinks()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a0f45d1cd49b601aee7c5a038b148c905">decodeReattachEndpoint()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ace2bc9b8bec4ce8c23f0f3282a0bf53c">decodeReconnectEndpoint()</a>.</p>
+
+</div>
+</div>
+<a id="a2c298e2893e37b98946ddfac625c8752" name="a2c298e2893e37b98946ddfac625c8752"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c298e2893e37b98946ddfac625c8752">&#9670;&#160;</a></span>decodeMergeNodes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodeMergeNodes </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>keepNodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>removeNodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>maxDistance</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a2c298e2893e37b98946ddfac625c8752">decodeMergeNodes()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a2c298e2893e37b98946ddfac625c8752">decodeMergeNodes()</a>.</p>
+
+</div>
+</div>
+<a id="ae8e35ac9e123528eab43d7d4ce576d1a" name="ae8e35ac9e123528eab43d7d4ce576d1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8e35ac9e123528eab43d7d4ce576d1a">&#9670;&#160;</a></span>decodeNodeControl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodeNodeControl </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1procgen_1_1road.html#a25300a7fc4b8033f76dbd448f4bb48e8">procgen::road::RoadJunctionControl</a> &amp;&#160;</td>
+          <td class="paramname"><em>control</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ae8e35ac9e123528eab43d7d4ce576d1a">decodeNodeControl()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#acecc46d2d7787d7c6140c5379d186445">readSmallInt()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ae8e35ac9e123528eab43d7d4ce576d1a">decodeNodeControl()</a>.</p>
+
+</div>
+</div>
+<a id="a8c6821df7109744c07889c41966aae7c" name="a8c6821df7109744c07889c41966aae7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c6821df7109744c07889c41966aae7c">&#9670;&#160;</a></span>decodeNodeRadius()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodeNodeRadius </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>junctionRadius</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8c6821df7109744c07889c41966aae7c">decodeNodeRadius()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8c6821df7109744c07889c41966aae7c">decodeNodeRadius()</a>.</p>
+
+</div>
+</div>
+<a id="a4a2242f05abdf1565699f9507141f5a6" name="a4a2242f05abdf1565699f9507141f5a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a2242f05abdf1565699f9507141f5a6">&#9670;&#160;</a></span>decodePoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodePoint </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a> &amp;&#160;</td>
+          <td class="paramname"><em>point</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a4a2242f05abdf1565699f9507141f5a6">decodePoint()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ac322cb47c9854e491aed60c5d010a85b">decodeIntersectionConnect()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a4a2242f05abdf1565699f9507141f5a6">decodePoint()</a>.</p>
+
+</div>
+</div>
+<a id="a70657dd2bde159352fbad2f9415cd4c7" name="a70657dd2bde159352fbad2f9415cd4c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70657dd2bde159352fbad2f9415cd4c7">&#9670;&#160;</a></span>decodePositionSplit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodePositionSplit </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>edgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a> &amp;&#160;</td>
+          <td class="paramname"><em>position</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>maxDistance</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>junctionRadius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>nodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>secondEdgeId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a70657dd2bde159352fbad2f9415cd4c7">decodePositionSplit()</a>, <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ac9b8d3afb1da8251e9e1dc8e95715780">decodeConnectAtPosition()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a70657dd2bde159352fbad2f9415cd4c7">decodePositionSplit()</a>.</p>
+
+</div>
+</div>
+<a id="a0f45d1cd49b601aee7c5a038b148c905" name="a0f45d1cd49b601aee7c5a038b148c905"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f45d1cd49b601aee7c5a038b148c905">&#9670;&#160;</a></span>decodeReattachEndpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodeReattachEndpoint </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>edgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool &amp;&#160;</td>
+          <td class="paramname"><em>fromEndpoint</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>oldNodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>detachedNodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>restoreLinks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>restoreBlockedLinks</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a48130b0e8f91f07b815a5088fefc1b3f">decodeLinks()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a0f45d1cd49b601aee7c5a038b148c905">decodeReattachEndpoint()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a0f45d1cd49b601aee7c5a038b148c905">decodeReattachEndpoint()</a>.</p>
+
+</div>
+</div>
+<a id="ace2bc9b8bec4ce8c23f0f3282a0bf53c" name="ace2bc9b8bec4ce8c23f0f3282a0bf53c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace2bc9b8bec4ce8c23f0f3282a0bf53c">&#9670;&#160;</a></span>decodeReconnectEndpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodeReconnectEndpoint </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> const &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>edgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool &amp;&#160;</td>
+          <td class="paramname"><em>fromEndpoint</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>nodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>restoreLinks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>restoreBlockedLinks</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a48130b0e8f91f07b815a5088fefc1b3f">decodeLinks()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ace2bc9b8bec4ce8c23f0f3282a0bf53c">decodeReconnectEndpoint()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ace2bc9b8bec4ce8c23f0f3282a0bf53c">decodeReconnectEndpoint()</a>.</p>
+
+</div>
+</div>
+<a id="ad416e5f7aab7bfd0e927be00ff4fe915" name="ad416e5f7aab7bfd0e927be00ff4fe915"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad416e5f7aab7bfd0e927be00ff4fe915">&#9670;&#160;</a></span>decodeSplit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodeSplit </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>edgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t &amp;&#160;</td>
+          <td class="paramname"><em>controlPointIndex</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>junctionRadius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>nodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>secondEdgeId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ad416e5f7aab7bfd0e927be00ff4fe915">decodeSplit()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ad416e5f7aab7bfd0e927be00ff4fe915">decodeSplit()</a>.</p>
+
+</div>
+</div>
+<a id="a8819a2080e6c06a36ea666ddbebad957" name="a8819a2080e6c06a36ea666ddbebad957"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8819a2080e6c06a36ea666ddbebad957">&#9670;&#160;</a></span>decodeUnmergeNodes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodeUnmergeNodes </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadNode.html">procgen::road::RoadNode</a> &amp;&#160;</td>
+          <td class="paramname"><em>removedNode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>affectedEdges</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>affectedLinks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>affectedBlockedLinks</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8819a2080e6c06a36ea666ddbebad957">decodeUnmergeNodes()</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a6e1a666aaa9b44fde4499dd9e35b493f">edges</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8819a2080e6c06a36ea666ddbebad957">decodeUnmergeNodes()</a>.</p>
+
+</div>
+</div>
+<a id="a8e3fb2f9ea0f5ed9838d18e1bcc8a3fd" name="a8e3fb2f9ea0f5ed9838d18e1bcc8a3fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e3fb2f9ea0f5ed9838d18e1bcc8a3fd">&#9670;&#160;</a></span>decodeUnsplit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::decodeUnsplit </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;&#160;</td>
+          <td class="paramname"><em>edge</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>links</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>blockedLinks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>nodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t &amp;&#160;</td>
+          <td class="paramname"><em>secondEdgeId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8e3fb2f9ea0f5ed9838d18e1bcc8a3fd">decodeUnsplit()</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a13e88bf2dfc44dc528ef9cf2e751fa2b">decodeDisconnectAtPosition()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8e3fb2f9ea0f5ed9838d18e1bcc8a3fd">decodeUnsplit()</a>.</p>
+
+</div>
+</div>
+<a id="af1bde4f5d1fe884b4b8415bce2099e7b" name="af1bde4f5d1fe884b4b8415bce2099e7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1bde4f5d1fe884b4b8415bce2099e7b">&#9670;&#160;</a></span>encodeBlockedLink()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodeBlockedLink </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &amp;&#160;</td>
+          <td class="paramname"><em>link</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>restoreActive</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#af1bde4f5d1fe884b4b8415bce2099e7b">encodeBlockedLink()</a>, <a class="el" href="classeve_1_1editing_1_1Value.html#af38afcaa2d6048edb43ecc098158a3f2">eve::editing::Value::getIf()</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>, and <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#af1bde4f5d1fe884b4b8415bce2099e7b">encodeBlockedLink()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a05154e0d1c9ef9a08d4b3167a781d219">eve::procgen_editing::RoadNetworkEditTarget::makeBlockLaneLink()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ad7d8dbb898c50cad4449983dc0159975">eve::procgen_editing::RoadNetworkEditTarget::makeUnblockLaneLink()</a>.</p>
+
+</div>
+</div>
+<a id="a40f382be5ab0448dace1a520cef07105" name="a40f382be5ab0448dace1a520cef07105"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40f382be5ab0448dace1a520cef07105">&#9670;&#160;</a></span>encodeConnectAtPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodeConnectAtPosition </td>
+          <td>(</td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>edgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a>&#160;</td>
+          <td class="paramname"><em>position</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxDistance</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>junctionRadius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdgeSplitResult.html">procgen::road::RoadEdgeSplitResult</a> &amp;&#160;</td>
+          <td class="paramname"><em>split</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;&#160;</td>
+          <td class="paramname"><em>branch</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a40f382be5ab0448dace1a520cef07105">encodeConnectAtPosition()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#af1d85d2c47f772cae2d68dd72ba84c6d">encodePositionSplit()</a>, <a class="el" href="classeve_1_1editing_1_1Value.html#af38afcaa2d6048edb43ecc098158a3f2">eve::editing::Value::getIf()</a>, <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, and <a class="el" href="EarthSpike_8cpp.html#a780a64c254a001f0dd4b2d469c227419">split</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a40f382be5ab0448dace1a520cef07105">encodeConnectAtPosition()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#aa04e1b4f16b2b3e30462cc5731552e5a">eve::procgen_editing::RoadNetworkEditTarget::makeConnectNodeAtPosition()</a>.</p>
+
+</div>
+</div>
+<a id="ac66af99e113e0c8ed9480e8b5696f041" name="ac66af99e113e0c8ed9480e8b5696f041"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac66af99e113e0c8ed9480e8b5696f041">&#9670;&#160;</a></span>encodeDetachEndpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodeDetachEndpoint </td>
+          <td>(</td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>edgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>fromEndpoint</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>nodeId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ac66af99e113e0c8ed9480e8b5696f041">encodeDetachEndpoint()</a>, and <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ac66af99e113e0c8ed9480e8b5696f041">encodeDetachEndpoint()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ada0b5bc88cc7d041c2aaa307e2b49b87">eve::procgen_editing::RoadNetworkEditTarget::makeDetachEdgeEndpoint()</a>.</p>
+
+</div>
+</div>
+<a id="a2afb7bed6bba4cbea74503ac5a8fbcc6" name="a2afb7bed6bba4cbea74503ac5a8fbcc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2afb7bed6bba4cbea74503ac5a8fbcc6">&#9670;&#160;</a></span>encodeDisconnectAtPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodeDisconnectAtPosition </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;&#160;</td>
+          <td class="paramname"><em>original</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>originalLinks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>originalBlockedLinks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>nodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>secondEdgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>branchEdgeId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a2afb7bed6bba4cbea74503ac5a8fbcc6">encodeDisconnectAtPosition()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#aae51d845b5b832bebaa0123e4aca2a67">encodeUnsplit()</a>, <a class="el" href="classeve_1_1editing_1_1Value.html#af38afcaa2d6048edb43ecc098158a3f2">eve::editing::Value::getIf()</a>, <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, and <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a2afb7bed6bba4cbea74503ac5a8fbcc6">encodeDisconnectAtPosition()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#aa04e1b4f16b2b3e30462cc5731552e5a">eve::procgen_editing::RoadNetworkEditTarget::makeConnectNodeAtPosition()</a>.</p>
+
+</div>
+</div>
+<a id="a1414b50ac73c25882134d8c828210ad5" name="a1414b50ac73c25882134d8c828210ad5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1414b50ac73c25882134d8c828210ad5">&#9670;&#160;</a></span>encodeIntersectionConnect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodeIntersectionConnect </td>
+          <td>(</td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>firstEdgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>secondEdgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>firstParameter</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>secondParameter</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a>&#160;</td>
+          <td class="paramname"><em>mergedPoint</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maximumHeightDelta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>junctionRadius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdgeSplitResult.html">procgen::road::RoadEdgeSplitResult</a> &amp;&#160;</td>
+          <td class="paramname"><em>firstSplit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdgeSplitResult.html">procgen::road::RoadEdgeSplitResult</a> &amp;&#160;</td>
+          <td class="paramname"><em>secondSplit</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a1414b50ac73c25882134d8c828210ad5">encodeIntersectionConnect()</a>, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdgeSplitResult.html#a3c918bdd943872d2ce552e8fedbf1821">eve::procgen::road::RoadEdgeSplitResult::nodeId</a>, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdgeSplitResult.html#aa40efb06f7fcde6102cfc33870536284">eve::procgen::road::RoadEdgeSplitResult::secondEdgeId</a>, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html#aeef09fabca1cd7e0afa0ea7fa02c86b4">eve::procgen::road::RoadControlPoint::x</a>, <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html#a52c96465eee9df751b8fcc6561582fa5">eve::procgen::road::RoadControlPoint::y</a>, and <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html#ab59b35a94427ca5de31545f424a56eea">eve::procgen::road::RoadControlPoint::z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a1414b50ac73c25882134d8c828210ad5">encodeIntersectionConnect()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ac86c17c0a0374b58fb8ba6c666a5f098">eve::procgen_editing::RoadNetworkEditTarget::makeConnectEdgeIntersection()</a>.</p>
+
+</div>
+</div>
+<a id="a5406fe7004243b9f220134c54e1478c8" name="a5406fe7004243b9f220134c54e1478c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5406fe7004243b9f220134c54e1478c8">&#9670;&#160;</a></span>encodeIntersectionDisconnect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodeIntersectionDisconnect </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;&#160;</td>
+          <td class="paramname"><em>first</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;&#160;</td>
+          <td class="paramname"><em>second</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>links</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>blockedLinks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>sharedNodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>firstSecondEdgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>secondSecondEdgeId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a5406fe7004243b9f220134c54e1478c8">encodeIntersectionDisconnect()</a>, <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>, and <a class="el" href="HexSphereTopology_8cpp.html#a1d0c825b660865150899766db0ec7361">second</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a5406fe7004243b9f220134c54e1478c8">encodeIntersectionDisconnect()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ac86c17c0a0374b58fb8ba6c666a5f098">eve::procgen_editing::RoadNetworkEditTarget::makeConnectEdgeIntersection()</a>.</p>
+
+</div>
+</div>
+<a id="aedc8f312cedbd0942fc98243b8e4d1dc" name="aedc8f312cedbd0942fc98243b8e4d1dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedc8f312cedbd0942fc98243b8e4d1dc">&#9670;&#160;</a></span>encodeLaneCounts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodeLaneCounts </td>
+          <td>(</td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>edgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>lanesForward</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>lanesBackward</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>restoreLinks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>restoreBlockedLinks</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#aedc8f312cedbd0942fc98243b8e4d1dc">encodeLaneCounts()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ad1ac79c8d02d21db351f73a61b43640a">encodeLinks()</a>, and <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#aedc8f312cedbd0942fc98243b8e4d1dc">encodeLaneCounts()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a16777a68f7549e69663a4cb6f853a273">eve::procgen_editing::RoadNetworkEditTarget::makeSetEdgeLaneCounts()</a>.</p>
+
+</div>
+</div>
+<a id="ad1ac79c8d02d21db351f73a61b43640a" name="ad1ac79c8d02d21db351f73a61b43640a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1ac79c8d02d21db351f73a61b43640a">&#9670;&#160;</a></span>encodeLinks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodeLinks </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>links</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ad1ac79c8d02d21db351f73a61b43640a">encodeLinks()</a>, and <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#aedc8f312cedbd0942fc98243b8e4d1dc">encodeLaneCounts()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ad1ac79c8d02d21db351f73a61b43640a">encodeLinks()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ae172742910b6f7c7117400823bdbf9fe">encodeReattachEndpoint()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a07f5aa0ce8d7bca4a0f3efcfd4bb5089">encodeReconnectEndpoint()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a6043b9b577409c440b2f64665379f833">eve::procgen_editing::RoadNetworkEditTarget::makeConnectAllTurns()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a6b6813da00bfa10724cc6cdfdecdc520">eve::procgen_editing::RoadNetworkEditTarget::makeReconnectEdgeEndpointAndConnect()</a>.</p>
+
+</div>
+</div>
+<a id="a68d26d436746f4e91b3caaff31b13988" name="a68d26d436746f4e91b3caaff31b13988"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68d26d436746f4e91b3caaff31b13988">&#9670;&#160;</a></span>encodeMergeNodes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodeMergeNodes </td>
+          <td>(</td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>keepNodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>removeNodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxDistance</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a68d26d436746f4e91b3caaff31b13988">encodeMergeNodes()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a68d26d436746f4e91b3caaff31b13988">encodeMergeNodes()</a>.</p>
+
+</div>
+</div>
+<a id="a0aa0f015185d9a7bc3f30214bd49d382" name="a0aa0f015185d9a7bc3f30214bd49d382"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0aa0f015185d9a7bc3f30214bd49d382">&#9670;&#160;</a></span>encodeNode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodeNode </td>
+          <td>(</td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a0aa0f015185d9a7bc3f30214bd49d382">encodeNode()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a0aa0f015185d9a7bc3f30214bd49d382">encodeNode()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ae9c5553c8d67bd4b467f6fb8362438ae">eve::procgen_editing::RoadNetworkEditTarget::makeMoveNode()</a>.</p>
+
+</div>
+</div>
+<a id="a9834c38fce7b3da348c58d188eb46808" name="a9834c38fce7b3da348c58d188eb46808"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9834c38fce7b3da348c58d188eb46808">&#9670;&#160;</a></span>encodeNodeControl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodeNodeControl </td>
+          <td>(</td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1procgen_1_1road.html#a25300a7fc4b8033f76dbd448f4bb48e8">procgen::road::RoadJunctionControl</a>&#160;</td>
+          <td class="paramname"><em>control</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a9834c38fce7b3da348c58d188eb46808">encodeNodeControl()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a9834c38fce7b3da348c58d188eb46808">encodeNodeControl()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a89e148bdc777b16305a701ae6e85796a">eve::procgen_editing::RoadNetworkEditTarget::makeSetNodeJunctionControl()</a>.</p>
+
+</div>
+</div>
+<a id="a7412d44315387835553c205ee426a14e" name="a7412d44315387835553c205ee426a14e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7412d44315387835553c205ee426a14e">&#9670;&#160;</a></span>encodeNodeRadius()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodeNodeRadius </td>
+          <td>(</td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>junctionRadius</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a7412d44315387835553c205ee426a14e">encodeNodeRadius()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a7412d44315387835553c205ee426a14e">encodeNodeRadius()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ae37cb546bd21aca51faec92f870c8cec">eve::procgen_editing::RoadNetworkEditTarget::makeSetNodeJunctionRadius()</a>.</p>
+
+</div>
+</div>
+<a id="af1d85d2c47f772cae2d68dd72ba84c6d" name="af1d85d2c47f772cae2d68dd72ba84c6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1d85d2c47f772cae2d68dd72ba84c6d">&#9670;&#160;</a></span>encodePositionSplit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodePositionSplit </td>
+          <td>(</td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>edgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a>&#160;</td>
+          <td class="paramname"><em>position</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxDistance</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>junctionRadius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdgeSplitResult.html">procgen::road::RoadEdgeSplitResult</a> &amp;&#160;</td>
+          <td class="paramname"><em>result</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#af1d85d2c47f772cae2d68dd72ba84c6d">encodePositionSplit()</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, and <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a40f382be5ab0448dace1a520cef07105">encodeConnectAtPosition()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#af1d85d2c47f772cae2d68dd72ba84c6d">encodePositionSplit()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a88085fe17bc534242c5f1fa53ab086fb">eve::procgen_editing::RoadNetworkEditTarget::makeSplitEdgeAtPosition()</a>.</p>
+
+</div>
+</div>
+<a id="ae172742910b6f7c7117400823bdbf9fe" name="ae172742910b6f7c7117400823bdbf9fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae172742910b6f7c7117400823bdbf9fe">&#9670;&#160;</a></span>encodeReattachEndpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodeReattachEndpoint </td>
+          <td>(</td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>edgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>fromEndpoint</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>oldNodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>detachedNodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>restoreLinks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>restoreBlockedLinks</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ad1ac79c8d02d21db351f73a61b43640a">encodeLinks()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ae172742910b6f7c7117400823bdbf9fe">encodeReattachEndpoint()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ae172742910b6f7c7117400823bdbf9fe">encodeReattachEndpoint()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ada0b5bc88cc7d041c2aaa307e2b49b87">eve::procgen_editing::RoadNetworkEditTarget::makeDetachEdgeEndpoint()</a>.</p>
+
+</div>
+</div>
+<a id="a07f5aa0ce8d7bca4a0f3efcfd4bb5089" name="a07f5aa0ce8d7bca4a0f3efcfd4bb5089"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07f5aa0ce8d7bca4a0f3efcfd4bb5089">&#9670;&#160;</a></span>encodeReconnectEndpoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodeReconnectEndpoint </td>
+          <td>(</td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>edgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>fromEndpoint</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>nodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>restoreLinks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>restoreBlockedLinks</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ad1ac79c8d02d21db351f73a61b43640a">encodeLinks()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a07f5aa0ce8d7bca4a0f3efcfd4bb5089">encodeReconnectEndpoint()</a>, and <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a07f5aa0ce8d7bca4a0f3efcfd4bb5089">encodeReconnectEndpoint()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a1cf92699e512253a9da4694c0202bb24">eve::procgen_editing::RoadNetworkEditTarget::makeReconnectEdgeEndpoint()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a6b6813da00bfa10724cc6cdfdecdc520">eve::procgen_editing::RoadNetworkEditTarget::makeReconnectEdgeEndpointAndConnect()</a>.</p>
+
+</div>
+</div>
+<a id="a195273638ef544a05d7b80fc3d3d1c44" name="a195273638ef544a05d7b80fc3d3d1c44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a195273638ef544a05d7b80fc3d3d1c44">&#9670;&#160;</a></span>encodeSplit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodeSplit </td>
+          <td>(</td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>edgeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>controlPointIndex</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>junctionRadius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdgeSplitResult.html">procgen::road::RoadEdgeSplitResult</a> &amp;&#160;</td>
+          <td class="paramname"><em>result</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a195273638ef544a05d7b80fc3d3d1c44">encodeSplit()</a>, and <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a195273638ef544a05d7b80fc3d3d1c44">encodeSplit()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a3cabcd66c1ce6b698ab0e4fe03a3faa4">eve::procgen_editing::RoadNetworkEditTarget::makeSplitEdge()</a>.</p>
+
+</div>
+</div>
+<a id="a40f135d5b74790037e329e75f990e0a9" name="a40f135d5b74790037e329e75f990e0a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40f135d5b74790037e329e75f990e0a9">&#9670;&#160;</a></span>encodeUnmergeNodes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodeUnmergeNodes </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadNode.html">procgen::road::RoadNode</a> &amp;&#160;</td>
+          <td class="paramname"><em>removedNode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>affectedEdges</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>affectedLinks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>affectedBlockedLinks</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a6e1a666aaa9b44fde4499dd9e35b493f">edges</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a40f135d5b74790037e329e75f990e0a9">encodeUnmergeNodes()</a>, and <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a40f135d5b74790037e329e75f990e0a9">encodeUnmergeNodes()</a>.</p>
+
+</div>
+</div>
+<a id="aae51d845b5b832bebaa0123e4aca2a67" name="aae51d845b5b832bebaa0123e4aca2a67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae51d845b5b832bebaa0123e4aca2a67">&#9670;&#160;</a></span>encodeUnsplit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> eve::procgen_editing::detail::encodeUnsplit </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;&#160;</td>
+          <td class="paramname"><em>edge</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>links</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>blockedLinks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>nodeId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>secondEdgeId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#aae51d845b5b832bebaa0123e4aca2a67">encodeUnsplit()</a>, and <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a2afb7bed6bba4cbea74503ac5a8fbcc6">encodeDisconnectAtPosition()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#aae51d845b5b832bebaa0123e4aca2a67">encodeUnsplit()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a3cabcd66c1ce6b698ab0e4fe03a3faa4">eve::procgen_editing::RoadNetworkEditTarget::makeSplitEdge()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a88085fe17bc534242c5f1fa53ab086fb">eve::procgen_editing::RoadNetworkEditTarget::makeSplitEdgeAtPosition()</a>.</p>
+
+</div>
+</div>
+<a id="ae799f3c87390b7c62c7e9c2f755a8f21" name="ae799f3c87390b7c62c7e9c2f755a8f21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae799f3c87390b7c62c7e9c2f755a8f21">&#9670;&#160;</a></span>findUniqueInteriorIntersection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; RoadIntersection &gt; eve::procgen_editing::detail::findUniqueInteriorIntersection </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;&#160;</td>
+          <td class="paramname"><em>first</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">procgen::road::RoadEdge</a> &amp;&#160;</td>
+          <td class="paramname"><em>second</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maximumHeightDelta</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="structeve_1_1procgen_1_1SplinePoint.html#aa4d0178e1e76d62130f2e596de469a79">eve::procgen::SplinePoint::alignStraightEnd</a>, <a class="el" href="structeve_1_1procgen_1_1SplinePoint.html#a594efc44ed9ccf541122bd73008a9d4b">eve::procgen::SplinePoint::alignStraightStart</a>, <a class="el" href="HealingBloom_8cpp.html#a9d8d973bb53fc6f8b61c92a7d1178080">az</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="FireworkRocket_8cpp.html#a4f2308ba06a1f517e1f1babc5603d79a">bx</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="structeve_1_1procgen_1_1SplinePoint.html#aaf6c92d88317dc661f490b17b02b6b85">eve::procgen::SplinePoint::circularFromEnd</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ae799f3c87390b7c62c7e9c2f755a8f21">findUniqueInteriorIntersection()</a>, <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="RPGBalance_8cpp.html#a87357fc793f22ba01a78f0037cb06555">parameter</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a98140a22cd03891977c8a250866529f8">qx</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#acaf3a0afe6f4380cb5168e1fe888cfcd">qz</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="Portal_8cpp.html#a7fcdc676efc52d3bc1359eb1490ebe81">rx</a>, <a class="el" href="HexSphereTopology_8cpp.html#a1d0c825b660865150899766db0ec7361">second</a>, <a class="el" href="classeve_1_1procgen_1_1SplinePath.html#a8be7b9bc3387a1992291fcfbabe689eb">eve::procgen::SplinePath::setKindResult()</a>, <a class="el" href="structeve_1_1procgen_1_1SplinePoint.html#a0acdb77ec0e6520f075a34521a8129a0">eve::procgen::SplinePoint::spanControl</a>, <a class="el" href="structeve_1_1procgen_1_1SplinePoint.html#a32c85252a32c2c8e29399f6d4ceeaf1a">eve::procgen::SplinePoint::spanStrength</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#ae5a7fb9ce69778fd8de7ed7ca3d501ee">sx</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#ac6d32aabb85617974e6e5ac197bca39a">sz</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="structeve_1_1procgen_1_1SplinePoint.html#a3ba729252bee1a39e3f3d31505b7767b">eve::procgen::SplinePoint::x</a>, <a class="el" href="structeve_1_1procgen_1_1SplinePoint.html#ae157bb85941823b0b17e8c4b7c26cf1e">eve::procgen::SplinePoint::y</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, and <a class="el" href="structeve_1_1procgen_1_1SplinePoint.html#a9444d949cadb12b3dee9296bd9823326">eve::procgen::SplinePoint::z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ae799f3c87390b7c62c7e9c2f755a8f21">findUniqueInteriorIntersection()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ac86c17c0a0374b58fb8ba6c666a5f098">eve::procgen_editing::RoadNetworkEditTarget::makeConnectEdgeIntersection()</a>.</p>
+
+</div>
+</div>
+<a id="a0c683b0ac5ea96e3752e61cbabdedfb4" name="a0c683b0ac5ea96e3752e61cbabdedfb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c683b0ac5ea96e3752e61cbabdedfb4">&#9670;&#160;</a></span>linePrimitive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1editing_1_1GizmoPrimitive.html">editing::GizmoPrimitive</a> eve::procgen_editing::detail::linePrimitive </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a> &amp;&#160;</td>
+          <td class="paramname"><em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadControlPoint.html">procgen::road::RoadControlPoint</a> &amp;&#160;</td>
+          <td class="paramname"><em>to</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, <a class="el" href="structeve_1_1editing_1_1GizmoPrimitive.html#a6b439b69b1c3e23b1b34647d56046761">eve::editing::GizmoPrimitive::id</a>, <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, <a class="el" href="ScriptStructure_8cpp.html#a05ef0c4dbeec4fc8ccb225de9c26d896">line</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a0c683b0ac5ea96e3752e61cbabdedfb4">linePrimitive()</a>, and <a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#aa5038e4342894b5544ecfa0c294de3a7">eve::procgen_editing::RoadNetworkEditTarget::gizmo()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a0c683b0ac5ea96e3752e61cbabdedfb4">linePrimitive()</a>.</p>
+
+</div>
+</div>
+<a id="acecc46d2d7787d7c6140c5379d186445" name="acecc46d2d7787d7c6140c5379d186445"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acecc46d2d7787d7c6140c5379d186445">&#9670;&#160;</a></span>readSmallInt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::readSmallInt </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editing.html#a69c9bf05ec03afaf2b389ee7df89f13e">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>minimum</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>maximum</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&#160;</td>
+          <td class="paramname"><em>output</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#acecc46d2d7787d7c6140c5379d186445">readSmallInt()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8c8be9026a9025e7b8f8ec12d1253dc0">decodeLaneCounts()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ae8e35ac9e123528eab43d7d4ce576d1a">decodeNodeControl()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#acecc46d2d7787d7c6140c5379d186445">readSmallInt()</a>, and <a class="el" href="namespaceeve_1_1procgen__editing.html#a5e8312e6a48b5a29f6aae8bd9fdb7cba">eve::procgen_editing::registerRoadNetworkEditingCommands()</a>.</p>
+
+</div>
+</div>
+<a id="a4acac8b7a10aa94870ab69641757faec" name="a4acac8b7a10aa94870ab69641757faec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4acac8b7a10aa94870ab69641757faec">&#9670;&#160;</a></span>sameLink()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen_editing::detail::sameLink </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &amp;&#160;</td>
+          <td class="paramname"><em>left</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadLaneConnection.html">procgen::road::RoadLaneConnection</a> &amp;&#160;</td>
+          <td class="paramname"><em>right</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, <a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, and <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a4acac8b7a10aa94870ab69641757faec">sameLink()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a4acac8b7a10aa94870ab69641757faec">sameLink()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

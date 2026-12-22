@@ -1,0 +1,768 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::economy::EconomySystem Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1economy.html">economy</a></li><li class="navelem"><a class="el" href="classeve_1_1economy_1_1EconomySystem.html">EconomySystem</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1economy_1_1EconomySystem-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::economy::EconomySystem Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>经济系统门面：按玩家持有账本、转发事件、注册钩子。  
+ <a href="classeve_1_1economy_1_1EconomySystem.html#details">More...</a></p>
+
+<p><code>#include &lt;EconomySystem.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a3d0221ad7e17a102ba81415d1301d355" id="r_a3d0221ad7e17a102ba81415d1301d355"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1EconomySystem.html#a3d0221ad7e17a102ba81415d1301d355">clear</a> ()</td></tr>
+<tr class="memdesc:a3d0221ad7e17a102ba81415d1301d355"><td class="mdescLeft">&#160;</td><td class="mdescRight">重置所有玩家账本、事件与钩子（测试用）。  <br /></td></tr>
+<tr class="separator:a3d0221ad7e17a102ba81415d1301d355"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0df7acdae5b78021cf3cfe50ddfcdf7b" id="r_a0df7acdae5b78021cf3cfe50ddfcdf7b"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1EconomySystem.html#a0df7acdae5b78021cf3cfe50ddfcdf7b">credit</a> (int <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, int amount)</td></tr>
+<tr class="memdesc:a0df7acdae5b78021cf3cfe50ddfcdf7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">入账并广播事件。  <br /></td></tr>
+<tr class="separator:a0df7acdae5b78021cf3cfe50ddfcdf7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8dbc9f5865943867af4d124ed46de7a0" id="r_a8dbc9f5865943867af4d124ed46de7a0"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1EconomySystem.html#a8dbc9f5865943867af4d124ed46de7a0">debit</a> (int <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, int amount)</td></tr>
+<tr class="memdesc:a8dbc9f5865943867af4d124ed46de7a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">出账并广播事件；余额不足返回 false。  <br /></td></tr>
+<tr class="separator:a8dbc9f5865943867af4d124ed46de7a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5670ca85b4c3dcb1862c100382cab81" id="r_ae5670ca85b4c3dcb1862c100382cab81"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1EconomySystem.html#ae5670ca85b4c3dcb1862c100382cab81">get</a> (int <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>)</td></tr>
+<tr class="memdesc:ae5670ca85b4c3dcb1862c100382cab81"><td class="mdescLeft">&#160;</td><td class="mdescRight">玩家当前持有量。  <br /></td></tr>
+<tr class="separator:ae5670ca85b4c3dcb1862c100382cab81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae219857fadfd9c0bdf2a06808c44ecce" id="r_ae219857fadfd9c0bdf2a06808c44ecce"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1EconomySystem.html#ae219857fadfd9c0bdf2a06808c44ecce">getCap</a> (int <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>)</td></tr>
+<tr class="memdesc:ae219857fadfd9c0bdf2a06808c44ecce"><td class="mdescLeft">&#160;</td><td class="mdescRight">玩家该类型持有上限（0=不限）。  <br /></td></tr>
+<tr class="separator:ae219857fadfd9c0bdf2a06808c44ecce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7ea77694ee64ad0909636bcfbdfcca7b" id="r_a7ea77694ee64ad0909636bcfbdfcca7b"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1EconomySystem.html#a7ea77694ee64ad0909636bcfbdfcca7b">getWasted</a> (int <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>)</td></tr>
+<tr class="memdesc:a7ea77694ee64ad0909636bcfbdfcca7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">因满仓浪费的累计量。  <br /></td></tr>
+<tr class="separator:a7ea77694ee64ad0909636bcfbdfcca7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a959c04053c503a4540250ae30db3e9fa" id="r_a959c04053c503a4540250ae30db3e9fa"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1EconomySystem.html#a959c04053c503a4540250ae30db3e9fa">getIncome</a> (int <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>)</td></tr>
+<tr class="memdesc:a959c04053c503a4540250ae30db3e9fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">累计入账量。  <br /></td></tr>
+<tr class="separator:a959c04053c503a4540250ae30db3e9fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8a3ca9a10737ee8f2a5d82e1e7a16e51" id="r_a8a3ca9a10737ee8f2a5d82e1e7a16e51"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1EconomySystem.html#a8a3ca9a10737ee8f2a5d82e1e7a16e51">getExpense</a> (int <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>)</td></tr>
+<tr class="memdesc:a8a3ca9a10737ee8f2a5d82e1e7a16e51"><td class="mdescLeft">&#160;</td><td class="mdescRight">累计出账量。  <br /></td></tr>
+<tr class="separator:a8a3ca9a10737ee8f2a5d82e1e7a16e51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e8324408d5a66283da4148573a2c55a" id="r_a8e8324408d5a66283da4148573a2c55a"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1economy_1_1EconomyLedger_1_1Snapshot.html">EconomyLedger::Snapshot</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1EconomySystem.html#a8e8324408d5a66283da4148573a2c55a">snapshot</a> (int <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>)</td></tr>
+<tr class="memdesc:a8e8324408d5a66283da4148573a2c55a"><td class="mdescLeft">&#160;</td><td class="mdescRight">取一个玩家账本的完整只读快照（含未注册类型的余额与流水）。  <br /></td></tr>
+<tr class="separator:a8e8324408d5a66283da4148573a2c55a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7bc9ae799a70da9c7530914d463ed859" id="r_a7bc9ae799a70da9c7530914d463ed859"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1EconomySystem.html#a7bc9ae799a70da9c7530914d463ed859">registerHook</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="namespaceeve_1_1economy.html#adf1c221e7dd80d23a365fcff24cb352b">EconomyHook</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:a7bc9ae799a70da9c7530914d463ed859"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册事件钩子（同名替换）。  <br /></td></tr>
+<tr class="separator:a7bc9ae799a70da9c7530914d463ed859"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1f4840809c15a8d25f46fdcb6ea8f90" id="r_ad1f4840809c15a8d25f46fdcb6ea8f90"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1EconomySystem.html#ad1f4840809c15a8d25f46fdcb6ea8f90">unregisterHook</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:ad1f4840809c15a8d25f46fdcb6ea8f90"><td class="mdescLeft">&#160;</td><td class="mdescRight">注销事件钩子。  <br /></td></tr>
+<tr class="separator:ad1f4840809c15a8d25f46fdcb6ea8f90"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acfbbf0f184a96e49d66eb4134f7a7add" id="r_acfbbf0f184a96e49d66eb4134f7a7add"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1EconomySystem.html#acfbbf0f184a96e49d66eb4134f7a7add">clearEvents</a> ()</td></tr>
+<tr class="memdesc:acfbbf0f184a96e49d66eb4134f7a7add"><td class="mdescLeft">&#160;</td><td class="mdescRight">事件队列（按发生顺序）。  <br /></td></tr>
+<tr class="separator:acfbbf0f184a96e49d66eb4134f7a7add"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1ff934058a8bf735ce90a12b66cc0da" id="r_ae1ff934058a8bf735ce90a12b66cc0da"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1EconomySystem.html#ae1ff934058a8bf735ce90a12b66cc0da">eventCount</a> ()</td></tr>
+<tr class="memdesc:ae1ff934058a8bf735ce90a12b66cc0da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event count.  <br /></td></tr>
+<tr class="separator:ae1ff934058a8bf735ce90a12b66cc0da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a4396ed5e62997b813c81d2522e107f" id="r_a1a4396ed5e62997b813c81d2522e107f"><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="structeve_1_1economy_1_1EconomyEvent.html">EconomyEvent</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1EconomySystem.html#a1a4396ed5e62997b813c81d2522e107f">eventAt</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>)</td></tr>
+<tr class="memdesc:a1a4396ed5e62997b813c81d2522e107f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event at.  <br /></td></tr>
+<tr class="separator:a1a4396ed5e62997b813c81d2522e107f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf2f8c42298ff214671c01d56bcbf41b" id="r_acf2f8c42298ff214671c01d56bcbf41b"><td class="memItemLeft" align="right" valign="top">static std::shared_ptr&lt; <a class="el" href="classeve_1_1resource_1_1IResourceAccount.html">resource::IResourceAccount</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1economy_1_1EconomySystem.html#acf2f8c42298ff214671c01d56bcbf41b">resourceAccount</a> (int <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>)</td></tr>
+<tr class="memdesc:acf2f8c42298ff214671c01d56bcbf41b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Share a cached protocol adapter over the canonical player ledger. @ownership The adapter is shared; <a class="el" href="classeve_1_1economy_1_1EconomySystem.html" title="经济系统门面：按玩家持有账本、转发事件、注册钩子。">EconomySystem</a> retains the ledger. clear invalidates existing adapters before destroying ledgers; stale calls fail. @thread Simulation owner thread; no callbacks or reentry.  <br /></td></tr>
+<tr class="separator:acf2f8c42298ff214671c01d56bcbf41b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>经济系统门面：按玩家持有账本、转发事件、注册钩子。 </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a3d0221ad7e17a102ba81415d1301d355" name="a3d0221ad7e17a102ba81415d1301d355"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d0221ad7e17a102ba81415d1301d355">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::economy::EconomySystem::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>重置所有玩家账本、事件与钩子（测试用）。 </p>
+
+</div>
+</div>
+<a id="acfbbf0f184a96e49d66eb4134f7a7add" name="acfbbf0f184a96e49d66eb4134f7a7add"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfbbf0f184a96e49d66eb4134f7a7add">&#9670;&#160;</a></span>clearEvents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::economy::EconomySystem::clearEvents </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>事件队列（按发生顺序）。 </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1economy_1_1Economy.html#abd85c06f35a883e68c737b038689f87a">eve::economy::Economy::clearEvents()</a>.</p>
+
+</div>
+</div>
+<a id="a0df7acdae5b78021cf3cfe50ddfcdf7b" name="a0df7acdae5b78021cf3cfe50ddfcdf7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0df7acdae5b78021cf3cfe50ddfcdf7b">&#9670;&#160;</a></span>credit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::economy::EconomySystem::credit </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>amount</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>入账并广播事件。 </p>
+<dl class="section return"><dt>Returns</dt><dd>实际入账量。 </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1economy_1_1EconomyLedger.html#a6486d1435e332ba75f658fd75f565b5d">eve::economy::EconomyLedger::credit()</a>, <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1economy_1_1Economy.html#ac7b0e8e50d01631e5aadbf7f1ef5c409">eve::economy::Economy::credit()</a>, and <a class="el" href="classeve_1_1economy_1_1EconomyControl.html#a0992a73a3438ffd83e9f4c5a6fd68d76">eve::economy::EconomyControl::submitGameplay()</a>.</p>
+
+</div>
+</div>
+<a id="a8dbc9f5865943867af4d124ed46de7a0" name="a8dbc9f5865943867af4d124ed46de7a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8dbc9f5865943867af4d124ed46de7a0">&#9670;&#160;</a></span>debit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::economy::EconomySystem::debit </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>amount</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>出账并广播事件；余额不足返回 false。 </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1economy_1_1EconomySystem.html#a8dbc9f5865943867af4d124ed46de7a0">debit()</a>, <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1economy_1_1EconomySystem.html#a8dbc9f5865943867af4d124ed46de7a0">debit()</a>, <a class="el" href="classeve_1_1economy_1_1Economy.html#a65c6a899a14c303c162a7ba0e67dea29">eve::economy::Economy::debit()</a>, and <a class="el" href="classeve_1_1economy_1_1EconomyControl.html#a0992a73a3438ffd83e9f4c5a6fd68d76">eve::economy::EconomyControl::submitGameplay()</a>.</p>
+
+</div>
+</div>
+<a id="a1a4396ed5e62997b813c81d2522e107f" name="a1a4396ed5e62997b813c81d2522e107f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a4396ed5e62997b813c81d2522e107f">&#9670;&#160;</a></span>eventAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1economy_1_1EconomyEvent.html">EconomyEvent</a> &amp; eve::economy::EconomySystem::eventAt </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Event at. </p>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#aea3f8f4629b6e05814f9228e022d10fd">EV_PARAM_CHECK</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, and <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1economy_1_1Economy.html#adaef164b285cffb02c21e50bfa6f4fb3">eve::economy::Economy::eventAction()</a>, <a class="el" href="classeve_1_1economy_1_1Economy.html#a338deb911243be2b06a58fb126fc976d">eve::economy::Economy::eventAmount()</a>, <a class="el" href="classeve_1_1economy_1_1Economy.html#a721e79dab590a1997cd783f9756e73d2">eve::economy::Economy::eventPlayer()</a>, and <a class="el" href="classeve_1_1economy_1_1Economy.html#a513cdf2c07dca4575365d4a85a9a7ad2">eve::economy::Economy::eventType()</a>.</p>
+
+</div>
+</div>
+<a id="ae1ff934058a8bf735ce90a12b66cc0da" name="ae1ff934058a8bf735ce90a12b66cc0da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1ff934058a8bf735ce90a12b66cc0da">&#9670;&#160;</a></span>eventCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::economy::EconomySystem::eventCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Event count. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1economy_1_1Economy.html#adaef164b285cffb02c21e50bfa6f4fb3">eve::economy::Economy::eventAction()</a>, <a class="el" href="classeve_1_1economy_1_1Economy.html#a338deb911243be2b06a58fb126fc976d">eve::economy::Economy::eventAmount()</a>, <a class="el" href="classeve_1_1economy_1_1Economy.html#aef488ac8f5bfe880e74b8e0be8c8be13">eve::economy::Economy::eventCount()</a>, <a class="el" href="classeve_1_1economy_1_1Economy.html#a721e79dab590a1997cd783f9756e73d2">eve::economy::Economy::eventPlayer()</a>, and <a class="el" href="classeve_1_1economy_1_1Economy.html#a513cdf2c07dca4575365d4a85a9a7ad2">eve::economy::Economy::eventType()</a>.</p>
+
+</div>
+</div>
+<a id="ae5670ca85b4c3dcb1862c100382cab81" name="ae5670ca85b4c3dcb1862c100382cab81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5670ca85b4c3dcb1862c100382cab81">&#9670;&#160;</a></span>get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::economy::EconomySystem::get </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>玩家当前持有量。 </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1economy_1_1EconomyLedger.html#acc839dc10fd24f2cc31bf731f73da8c7">eve::economy::EconomyLedger::get()</a>, <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1economy_1_1Economy.html#a358320100c3a27f8ae2a9a33665dcca3">eve::economy::Economy::get()</a>, and <a class="el" href="classeve_1_1economy_1_1EconomyControl.html#a0992a73a3438ffd83e9f4c5a6fd68d76">eve::economy::EconomyControl::submitGameplay()</a>.</p>
+
+</div>
+</div>
+<a id="ae219857fadfd9c0bdf2a06808c44ecce" name="ae219857fadfd9c0bdf2a06808c44ecce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae219857fadfd9c0bdf2a06808c44ecce">&#9670;&#160;</a></span>getCap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::economy::EconomySystem::getCap </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>玩家该类型持有上限（0=不限）。 </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1economy_1_1EconomyLedger.html#af083c28b70d7b6d9d79f2d4e44063346">eve::economy::EconomyLedger::getCap()</a>, <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1economy_1_1Economy.html#a95e8638c2860b7ef923416200ced7bb5">eve::economy::Economy::getCap()</a>.</p>
+
+</div>
+</div>
+<a id="a8a3ca9a10737ee8f2a5d82e1e7a16e51" name="a8a3ca9a10737ee8f2a5d82e1e7a16e51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a3ca9a10737ee8f2a5d82e1e7a16e51">&#9670;&#160;</a></span>getExpense()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::economy::EconomySystem::getExpense </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>累计出账量。 </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1economy_1_1EconomyLedger.html#abb50ff278bf98b46d6ad439da4fa6378">eve::economy::EconomyLedger::getExpense()</a>, <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1economy_1_1Economy.html#aa9a5b144abd4c87b0bca5cba7e473bca">eve::economy::Economy::getExpense()</a>.</p>
+
+</div>
+</div>
+<a id="a959c04053c503a4540250ae30db3e9fa" name="a959c04053c503a4540250ae30db3e9fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a959c04053c503a4540250ae30db3e9fa">&#9670;&#160;</a></span>getIncome()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::economy::EconomySystem::getIncome </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>累计入账量。 </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1economy_1_1EconomyLedger.html#a98c89d75ffd5d367122461f4944faee8">eve::economy::EconomyLedger::getIncome()</a>, <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1economy_1_1Economy.html#a1eb9526a1e1c816d8c2f40dc7fc4c649">eve::economy::Economy::getIncome()</a>.</p>
+
+</div>
+</div>
+<a id="a7ea77694ee64ad0909636bcfbdfcca7b" name="a7ea77694ee64ad0909636bcfbdfcca7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ea77694ee64ad0909636bcfbdfcca7b">&#9670;&#160;</a></span>getWasted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::economy::EconomySystem::getWasted </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>player</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>type</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>因满仓浪费的累计量。 </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1economy_1_1EconomyLedger.html#af677cf1f13bdd15874a4b591b7fc4e79">eve::economy::EconomyLedger::getWasted()</a>, <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1economy_1_1Economy.html#a25ba60ffbfe10b3f6c8b5a66d7211dd3">eve::economy::Economy::getWasted()</a>.</p>
+
+</div>
+</div>
+<a id="a7bc9ae799a70da9c7530914d463ed859" name="a7bc9ae799a70da9c7530914d463ed859"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7bc9ae799a70da9c7530914d463ed859">&#9670;&#160;</a></span>registerHook()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::economy::EconomySystem::registerHook </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1economy.html#adf1c221e7dd80d23a365fcff24cb352b">EconomyHook</a>&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>注册事件钩子（同名替换）。 </p>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#aea3f8f4629b6e05814f9228e022d10fd">EV_PARAM_CHECK</a>, <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="acf2f8c42298ff214671c01d56bcbf41b" name="acf2f8c42298ff214671c01d56bcbf41b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf2f8c42298ff214671c01d56bcbf41b">&#9670;&#160;</a></span>resourceAccount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; <a class="el" href="classeve_1_1resource_1_1IResourceAccount.html">resource::IResourceAccount</a> &gt; eve::economy::EconomySystem::resourceAccount </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>player</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Share a cached protocol adapter over the canonical player ledger. @ownership The adapter is shared; <a class="el" href="classeve_1_1economy_1_1EconomySystem.html" title="经济系统门面：按玩家持有账本、转发事件、注册钩子。">EconomySystem</a> retains the ledger. clear invalidates existing adapters before destroying ledgers; stale calls fail. @thread Simulation owner thread; no callbacks or reentry. </p>
+
+<p class="reference">References <a class="el" href="DialoguePayment_8cpp.html#ae8ae5102f9ee2a73efc07b521079dfc9">account</a>, <a class="el" href="TiledSpawnImport_8cpp.html#a121f5baa8b18e4788f879d4eb687e731">existing</a>, <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, and <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>.</p>
+
+</div>
+</div>
+<a id="a8e8324408d5a66283da4148573a2c55a" name="a8e8324408d5a66283da4148573a2c55a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e8324408d5a66283da4148573a2c55a">&#9670;&#160;</a></span>snapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1economy_1_1EconomyLedger_1_1Snapshot.html">EconomyLedger::Snapshot</a> eve::economy::EconomySystem::snapshot </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>player</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>取一个玩家账本的完整只读快照（含未注册类型的余额与流水）。 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player</td><td>玩家 id。 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>拥有型快照，键按字典序；用于观察 / 调试 / MCP 投影。 </dd></dl>
+
+<p class="reference">References <a class="el" href="PeerRoom_8cpp.html#abcbbbc1bc378447b6f93e54b8bbd4abd">player</a>, and <a class="el" href="classeve_1_1economy_1_1EconomyLedger.html#a413669efbe47b5c8e7ad9b4ce748452e">eve::economy::EconomyLedger::snapshot()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1economy_1_1EconomyControl.html#a0992a73a3438ffd83e9f4c5a6fd68d76">eve::economy::EconomyControl::submitGameplay()</a>.</p>
+
+</div>
+</div>
+<a id="ad1f4840809c15a8d25f46fdcb6ea8f90" name="ad1f4840809c15a8d25f46fdcb6ea8f90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1f4840809c15a8d25f46fdcb6ea8f90">&#9670;&#160;</a></span>unregisterHook()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::economy::EconomySystem::unregisterHook </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>注销事件钩子。 </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/economy/<a class="el" href="EconomySystem_8h.html">EconomySystem.h</a></li>
+<li>src/modules/economy/<a class="el" href="EconomySystem_8cpp.html">EconomySystem.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

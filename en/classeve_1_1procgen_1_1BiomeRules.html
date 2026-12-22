@@ -1,0 +1,669 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::BiomeRules Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="classeve_1_1procgen_1_1BiomeRules.html">BiomeRules</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1procgen_1_1BiomeRules-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::BiomeRules Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Data-driven biome distribution rules compatible with <a class="el" href="classeve_1_1procgen_1_1PointGraph.html" title="EVENGINE_API_DOMAINS public API.">PointGraph</a> and scene batches.  
+ <a href="classeve_1_1procgen_1_1BiomeRules.html#details">More...</a></p>
+
+<p><code>#include &lt;Biome.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab9072aa43fb342161f11f044b23d10a1" id="r_ab9072aa43fb342161f11f044b23d10a1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#ab9072aa43fb342161f11f044b23d10a1">clear</a> ()</td></tr>
+<tr class="memdesc:ab9072aa43fb342161f11f044b23d10a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove layers and exclusions.  <br /></td></tr>
+<tr class="separator:ab9072aa43fb342161f11f044b23d10a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2dd6b97a948c17590e2074d16b80eb1" id="r_aa2dd6b97a948c17590e2074d16b80eb1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#aa2dd6b97a948c17590e2074d16b80eb1">addLayer</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="classeve_1_1procgen_1_1SpatialData.html">SpatialData</a> *spatial, int <a class="el" href="Capability_8cpp.html#acec9ce2df15222151ad66fcb1d74eb9f">priority</a>, float <a class="el" href="ForceBindings_8cpp.html#af5d1a3cc4fffecd94d9cb9eb0096b071">density</a>)</td></tr>
+<tr class="memdesc:aa2dd6b97a948c17590e2074d16b80eb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a named spatial layer. Names are unique.  <br /></td></tr>
+<tr class="separator:aa2dd6b97a948c17590e2074d16b80eb1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4bed15e7c36978b99897badbece9008" id="r_ab4bed15e7c36978b99897badbece9008"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#ab4bed15e7c36978b99897badbece9008">removeLayer</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:ab4bed15e7c36978b99897badbece9008"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes layer.  <br /></td></tr>
+<tr class="separator:ab4bed15e7c36978b99897badbece9008"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a81166d3598dbe3ffc4960e82627a0cf5" id="r_a81166d3598dbe3ffc4960e82627a0cf5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#a81166d3598dbe3ffc4960e82627a0cf5">hasLayer</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="memdesc:a81166d3598dbe3ffc4960e82627a0cf5"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when layer.  <br /></td></tr>
+<tr class="separator:a81166d3598dbe3ffc4960e82627a0cf5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a958fd636eefe5d8bcd74b67aa945c3f1" id="r_a958fd636eefe5d8bcd74b67aa945c3f1"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#a958fd636eefe5d8bcd74b67aa945c3f1">getLayerCount</a> () const</td></tr>
+<tr class="memdesc:a958fd636eefe5d8bcd74b67aa945c3f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the layer count.  <br /></td></tr>
+<tr class="separator:a958fd636eefe5d8bcd74b67aa945c3f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a271dfa1d9cd1eea490b67cbabab04658" id="r_a271dfa1d9cd1eea490b67cbabab04658"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#a271dfa1d9cd1eea490b67cbabab04658">getLayerName</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a271dfa1d9cd1eea490b67cbabab04658"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the layer name.  <br /></td></tr>
+<tr class="separator:a271dfa1d9cd1eea490b67cbabab04658"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f527ef0dcb3beba7ebc49da351090f9" id="r_a5f527ef0dcb3beba7ebc49da351090f9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#a5f527ef0dcb3beba7ebc49da351090f9">getLayerPriority</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="memdesc:a5f527ef0dcb3beba7ebc49da351090f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the layer priority.  <br /></td></tr>
+<tr class="separator:a5f527ef0dcb3beba7ebc49da351090f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d1735f01b1b5dc7a4f987a83a694ec5" id="r_a6d1735f01b1b5dc7a4f987a83a694ec5"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#a6d1735f01b1b5dc7a4f987a83a694ec5">getLayerDensity</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="memdesc:a6d1735f01b1b5dc7a4f987a83a694ec5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the layer density.  <br /></td></tr>
+<tr class="separator:a6d1735f01b1b5dc7a4f987a83a694ec5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4bbc82ff4a1a693a012c560b04d3e421" id="r_a4bbc82ff4a1a693a012c560b04d3e421"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#a4bbc82ff4a1a693a012c560b04d3e421">addAsset</a> (const std::string &amp;layerName, const std::string &amp;asset, float <a class="el" href="UnityVegetationScene_8cpp.html#a99108733d00274978a4979dc072bd513">weight</a>, float minScale, float maxScale, bool randomYaw)</td></tr>
+<tr class="memdesc:a4bbc82ff4a1a693a012c560b04d3e421"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a weighted asset rule to a layer.  <br /></td></tr>
+<tr class="separator:a4bbc82ff4a1a693a012c560b04d3e421"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82b562ef96be5a202e7f43281d890fee" id="r_a82b562ef96be5a202e7f43281d890fee"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#a82b562ef96be5a202e7f43281d890fee">getAssetCount</a> (const std::string &amp;layerName) const</td></tr>
+<tr class="memdesc:a82b562ef96be5a202e7f43281d890fee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the asset count.  <br /></td></tr>
+<tr class="separator:a82b562ef96be5a202e7f43281d890fee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f65e278ec6c621ca967a5eaf06036c4" id="r_a7f65e278ec6c621ca967a5eaf06036c4"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#a7f65e278ec6c621ca967a5eaf06036c4">getAssetName</a> (const std::string &amp;layerName, int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a7f65e278ec6c621ca967a5eaf06036c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the asset name.  <br /></td></tr>
+<tr class="separator:a7f65e278ec6c621ca967a5eaf06036c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3b21036b90def83aa96a2bb667e409d" id="r_ac3b21036b90def83aa96a2bb667e409d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#ac3b21036b90def83aa96a2bb667e409d">addExclusion</a> (<a class="el" href="classeve_1_1procgen_1_1SpatialData.html">SpatialData</a> *spatial)</td></tr>
+<tr class="memdesc:ac3b21036b90def83aa96a2bb667e409d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a copied spatial exclusion shared by every layer.  <br /></td></tr>
+<tr class="separator:ac3b21036b90def83aa96a2bb667e409d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a380026091847dc5fdc9df3b56b8312db" id="r_a380026091847dc5fdc9df3b56b8312db"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#a380026091847dc5fdc9df3b56b8312db">getExclusionCount</a> () const</td></tr>
+<tr class="memdesc:a380026091847dc5fdc9df3b56b8312db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the exclusion count.  <br /></td></tr>
+<tr class="separator:a380026091847dc5fdc9df3b56b8312db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa411ca1621752df6c44dc1ec75b119c" id="r_afa411ca1621752df6c44dc1ec75b119c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1procgen_1_1PointSet.html">PointSet</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#afa411ca1621752df6c44dc1ec75b119c">generate</a> (<a class="el" href="classeve_1_1procgen_1_1SpatialData.html">SpatialData</a> *<a class="el" href="QuestGeneration_8cpp.html#a22d28998e6b1ab632c64a0d0c563e6a6">domain</a>, float <a class="el" href="TileConfig_8cpp.html#a12acf4cc0533ead229b8b9f6c86b7fe6">spacing</a>, uint32_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, float <a class="el" href="Cannonball_8cpp.html#ad2c82c8f2de838237db41248271d40b8">jitter</a>)</td></tr>
+<tr class="memdesc:afa411ca1621752df6c44dc1ec75b119c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate attributed biome points.  <br /></td></tr>
+<tr class="separator:afa411ca1621752df6c44dc1ec75b119c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51a4ac20aa82b4007f1c3bae31269d5d" id="r_a51a4ac20aa82b4007f1c3bae31269d5d"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#a51a4ac20aa82b4007f1c3bae31269d5d">getError</a> () const</td></tr>
+<tr class="memdesc:a51a4ac20aa82b4007f1c3bae31269d5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the error.  <br /></td></tr>
+<tr class="separator:a51a4ac20aa82b4007f1c3bae31269d5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8a3a40d1381ef65be97f1f814744bb2" id="r_ac8a3a40d1381ef65be97f1f814744bb2"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#ac8a3a40d1381ef65be97f1f814744bb2">debugReport</a> () const</td></tr>
+<tr class="memdesc:ac8a3a40d1381ef65be97f1f814744bb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Debug report.  <br /></td></tr>
+<tr class="separator:ac8a3a40d1381ef65be97f1f814744bb2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Data-driven biome distribution rules compatible with <a class="el" href="classeve_1_1procgen_1_1PointGraph.html" title="EVENGINE_API_DOMAINS public API.">PointGraph</a> and scene batches. </p>
+<p>Candidates are sampled from a caller-provided domain, rejected by exclusion domains, assigned to the highest-priority matching layer, then deterministically select a weighted asset and transform from their independent point seed. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a4bbc82ff4a1a693a012c560b04d3e421" name="a4bbc82ff4a1a693a012c560b04d3e421"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4bbc82ff4a1a693a012c560b04d3e421">&#9670;&#160;</a></span>addAsset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::BiomeRules::addAsset </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>layerName</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>asset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>weight</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>minScale</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxScale</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>randomYaw</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Add a weighted asset rule to a layer. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnEditor_8cpp.html#aa9c65a8aa22c57435fe20bfa8fee4e8a">asset</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#a99108733d00274978a4979dc072bd513">weight</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a96365ceb98a542f1a1150f1e4c5ba0fc">eve::procgen::exposeBiomeRules()</a>.</p>
+
+</div>
+</div>
+<a id="ac3b21036b90def83aa96a2bb667e409d" name="ac3b21036b90def83aa96a2bb667e409d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3b21036b90def83aa96a2bb667e409d">&#9670;&#160;</a></span>addExclusion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::BiomeRules::addExclusion </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1SpatialData.html">SpatialData</a> *&#160;</td>
+          <td class="paramname"><em>spatial</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Add a copied spatial exclusion shared by every layer. </p>
+
+<p class="reference">References <a class="el" href="AudioCapabilities_8cpp.html#adf0da39502aa431965caf19e71ca6e12">spatial</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a96365ceb98a542f1a1150f1e4c5ba0fc">eve::procgen::exposeBiomeRules()</a>.</p>
+
+</div>
+</div>
+<a id="aa2dd6b97a948c17590e2074d16b80eb1" name="aa2dd6b97a948c17590e2074d16b80eb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2dd6b97a948c17590e2074d16b80eb1">&#9670;&#160;</a></span>addLayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::BiomeRules::addLayer </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1SpatialData.html">SpatialData</a> *&#160;</td>
+          <td class="paramname"><em>spatial</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>priority</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>density</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Add a named spatial layer. Names are unique. </p>
+
+<p class="reference">References <a class="el" href="ForceBindings_8cpp.html#af5d1a3cc4fffecd94d9cb9eb0096b071">density</a>, <a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#a81166d3598dbe3ffc4960e82627a0cf5">hasLayer()</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="structeve_1_1procgen_1_1BiomeLayerRule.html#aa5f341cda3cd0077e7871334454c8a4d">eve::procgen::BiomeLayerRule::name</a>, <a class="el" href="Capability_8cpp.html#acec9ce2df15222151ad66fcb1d74eb9f">priority</a>, and <a class="el" href="AudioCapabilities_8cpp.html#adf0da39502aa431965caf19e71ca6e12">spatial</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a96365ceb98a542f1a1150f1e4c5ba0fc">eve::procgen::exposeBiomeRules()</a>.</p>
+
+</div>
+</div>
+<a id="ab9072aa43fb342161f11f044b23d10a1" name="ab9072aa43fb342161f11f044b23d10a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9072aa43fb342161f11f044b23d10a1">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::BiomeRules::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove layers and exclusions. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a96365ceb98a542f1a1150f1e4c5ba0fc">eve::procgen::exposeBiomeRules()</a>.</p>
+
+</div>
+</div>
+<a id="ac8a3a40d1381ef65be97f1f814744bb2" name="ac8a3a40d1381ef65be97f1f814744bb2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8a3a40d1381ef65be97f1f814744bb2">&#9670;&#160;</a></span>debugReport()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::procgen::BiomeRules::debugReport </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Debug report. </p>
+
+<p class="reference">References <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a96365ceb98a542f1a1150f1e4c5ba0fc">eve::procgen::exposeBiomeRules()</a>.</p>
+
+</div>
+</div>
+<a id="afa411ca1621752df6c44dc1ec75b119c" name="afa411ca1621752df6c44dc1ec75b119c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa411ca1621752df6c44dc1ec75b119c">&#9670;&#160;</a></span>generate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1procgen_1_1PointSet.html">PointSet</a> * eve::procgen::BiomeRules::generate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1SpatialData.html">SpatialData</a> *&#160;</td>
+          <td class="paramname"><em>domain</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>spacing</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>seed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>jitter</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Generate attributed biome points. </p>
+<dl class="section return"><dt>Returns</dt><dd>Caller-owned <a class="el" href="classeve_1_1procgen_1_1PointSet.html" title="Script-friendly collection of attributed 3D samples.">PointSet</a> with <code>biome</code> and <code>asset</code> string attributes. </dd></dl>
+
+<p class="reference">References <a class="el" href="RPGSpawnEditor_8cpp.html#aa9c65a8aa22c57435fe20bfa8fee4e8a">asset</a>, <a class="el" href="structeve_1_1procgen_1_1BiomeAssetRule.html#a7889dc104058f7335762766f8aa03ae2">eve::procgen::BiomeAssetRule::asset</a>, <a class="el" href="Sensing_8cpp.html#a8c9732ddb5e4e996650278d7f8b95bf1">candidates</a>, <a class="el" href="QuestGeneration_8cpp.html#a22d28998e6b1ab632c64a0d0c563e6a6">domain</a>, <a class="el" href="Cannonball_8cpp.html#ad2c82c8f2de838237db41248271d40b8">jitter</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="structeve_1_1procgen_1_1BiomeAssetRule.html#a7c842dda5f8ba4ba1a360ee17fa469b1">eve::procgen::BiomeAssetRule::maxScale</a>, <a class="el" href="structeve_1_1procgen_1_1BiomeAssetRule.html#a0ca1c46656482d8ca89c0351f0945b78">eve::procgen::BiomeAssetRule::minScale</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="classeve_1_1procgen_1_1PointSet.html#ab660f2ffdd15bde1c7d2abb843306b2e">eve::procgen::PointSet::points()</a>, <a class="el" href="structeve_1_1procgen_1_1BiomeAssetRule.html#a29d3587b22a3b408ab40ee97cba04070">eve::procgen::BiomeAssetRule::randomYaw</a>, <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, <a class="el" href="AnimationClipPreview_8cpp.html#a01e96676554675519ff3fe08ef33ddb1">selected</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, and <a class="el" href="TileConfig_8cpp.html#a12acf4cc0533ead229b8b9f6c86b7fe6">spacing</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a96365ceb98a542f1a1150f1e4c5ba0fc">eve::procgen::exposeBiomeRules()</a>.</p>
+
+</div>
+</div>
+<a id="a82b562ef96be5a202e7f43281d890fee" name="a82b562ef96be5a202e7f43281d890fee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82b562ef96be5a202e7f43281d890fee">&#9670;&#160;</a></span>getAssetCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::BiomeRules::getAssetCount </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>layerName</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the asset count. </p>
+
+<p class="reference">References <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a96365ceb98a542f1a1150f1e4c5ba0fc">eve::procgen::exposeBiomeRules()</a>.</p>
+
+</div>
+</div>
+<a id="a7f65e278ec6c621ca967a5eaf06036c4" name="a7f65e278ec6c621ca967a5eaf06036c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f65e278ec6c621ca967a5eaf06036c4">&#9670;&#160;</a></span>getAssetName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::procgen::BiomeRules::getAssetName </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>layerName</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the asset name. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, and <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a96365ceb98a542f1a1150f1e4c5ba0fc">eve::procgen::exposeBiomeRules()</a>.</p>
+
+</div>
+</div>
+<a id="a51a4ac20aa82b4007f1c3bae31269d5d" name="a51a4ac20aa82b4007f1c3bae31269d5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51a4ac20aa82b4007f1c3bae31269d5d">&#9670;&#160;</a></span>getError()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::procgen::BiomeRules::getError </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the error. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a96365ceb98a542f1a1150f1e4c5ba0fc">eve::procgen::exposeBiomeRules()</a>.</p>
+
+</div>
+</div>
+<a id="a380026091847dc5fdc9df3b56b8312db" name="a380026091847dc5fdc9df3b56b8312db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a380026091847dc5fdc9df3b56b8312db">&#9670;&#160;</a></span>getExclusionCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::BiomeRules::getExclusionCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the exclusion count. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a96365ceb98a542f1a1150f1e4c5ba0fc">eve::procgen::exposeBiomeRules()</a>.</p>
+
+</div>
+</div>
+<a id="a958fd636eefe5d8bcd74b67aa945c3f1" name="a958fd636eefe5d8bcd74b67aa945c3f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a958fd636eefe5d8bcd74b67aa945c3f1">&#9670;&#160;</a></span>getLayerCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::BiomeRules::getLayerCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the layer count. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a96365ceb98a542f1a1150f1e4c5ba0fc">eve::procgen::exposeBiomeRules()</a>.</p>
+
+</div>
+</div>
+<a id="a6d1735f01b1b5dc7a4f987a83a694ec5" name="a6d1735f01b1b5dc7a4f987a83a694ec5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d1735f01b1b5dc7a4f987a83a694ec5">&#9670;&#160;</a></span>getLayerDensity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::BiomeRules::getLayerDensity </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the layer density. </p>
+
+<p class="reference">References <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a96365ceb98a542f1a1150f1e4c5ba0fc">eve::procgen::exposeBiomeRules()</a>.</p>
+
+</div>
+</div>
+<a id="a271dfa1d9cd1eea490b67cbabab04658" name="a271dfa1d9cd1eea490b67cbabab04658"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a271dfa1d9cd1eea490b67cbabab04658">&#9670;&#160;</a></span>getLayerName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::procgen::BiomeRules::getLayerName </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the layer name. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a96365ceb98a542f1a1150f1e4c5ba0fc">eve::procgen::exposeBiomeRules()</a>.</p>
+
+</div>
+</div>
+<a id="a5f527ef0dcb3beba7ebc49da351090f9" name="a5f527ef0dcb3beba7ebc49da351090f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f527ef0dcb3beba7ebc49da351090f9">&#9670;&#160;</a></span>getLayerPriority()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::BiomeRules::getLayerPriority </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the layer priority. </p>
+
+<p class="reference">References <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a96365ceb98a542f1a1150f1e4c5ba0fc">eve::procgen::exposeBiomeRules()</a>.</p>
+
+</div>
+</div>
+<a id="a81166d3598dbe3ffc4960e82627a0cf5" name="a81166d3598dbe3ffc4960e82627a0cf5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81166d3598dbe3ffc4960e82627a0cf5">&#9670;&#160;</a></span>hasLayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::BiomeRules::hasLayer </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True when layer. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1BiomeRules.html#aa2dd6b97a948c17590e2074d16b80eb1">addLayer()</a>, and <a class="el" href="namespaceeve_1_1procgen.html#a96365ceb98a542f1a1150f1e4c5ba0fc">eve::procgen::exposeBiomeRules()</a>.</p>
+
+</div>
+</div>
+<a id="ab4bed15e7c36978b99897badbece9008" name="ab4bed15e7c36978b99897badbece9008"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4bed15e7c36978b99897badbece9008">&#9670;&#160;</a></span>removeLayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::BiomeRules::removeLayer </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Removes layer. </p>
+
+<p class="reference">References <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, and <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a96365ceb98a542f1a1150f1e4c5ba0fc">eve::procgen::exposeBiomeRules()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/procgen/<a class="el" href="Biome_8h.html">Biome.h</a></li>
+<li>src/modules/procgen/<a class="el" href="Biome_8cpp.html">Biome.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

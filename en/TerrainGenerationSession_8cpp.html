@@ -1,0 +1,669 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/procgen/heightmap/TerrainGenerationSession.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_b9cecc0e175b6763f5f5f897464db2c3.html">procgen</a></li><li class="navelem"><a class="el" href="dir_b9c657a246498501ab092b57bd39800c.html">heightmap</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#define-members">Macros</a>  </div>
+  <div class="headertitle"><div class="title">TerrainGenerationSession.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="TerrainGenerationSession_8h.html">procgen/heightmap/TerrainGenerationSession.h</a>&quot;</code><br />
+<code>#include &lt;bit&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;optional&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;type_traits&gt;</code><br />
+<code>#include &lt;variant&gt;</code><br />
+<code>#include &quot;<a class="el" href="Value_8h.html">common/Value.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TerrainEffect_8h.html">procgen/heightmap/TerrainEffect.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TerrainErosion_8h.html">procgen/heightmap/TerrainErosion.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TerrainRasterInternal_8h.html">procgen/heightmap/TerrainRasterInternal.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TerrainStamp_8h.html">procgen/heightmap/TerrainStamp.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TerrainWaterField_8h.html">procgen/heightmap/TerrainWaterField.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1TerrainGenerationSession_1_1Command.html">eve::procgen::TerrainGenerationSession::Command</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1TerrainGenerationSession_1_1Impl.html">eve::procgen::TerrainGenerationSession::Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1procgen" id="r_namespaceeve_1_1procgen"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html">eve::procgen</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ad4636288cbaab336d47fd576f9089086" id="r_ad4636288cbaab336d47fd576f9089086"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TerrainGenerationSession_8cpp.html#ad4636288cbaab336d47fd576f9089086">SESSION_STAMP_FIELDS</a>(<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>)&#160;&#160;&#160;<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(originZ) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="TerrainMultiTile_8cpp.html#a8e300545fd138aff61cd8aa6447fa5f9">spacingX</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="TerrainMultiTile_8cpp.html#a67605dabf645f45d01548c32f19a8d52">spacingZ</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(centerX) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(centerZ) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="AnimPose_8cpp.html#a4cb37757c6881944eda79373308b9301">rotation</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="HolyPillar_8cpp.html#a6c934725ba6039510ede8a079b96a676">amplitude</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(baseHeight) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(blendStrength) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>)</td></tr>
+<tr class="separator:ad4636288cbaab336d47fd576f9089086"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5a9a6673b07e3488fdb9b43538f00946" id="r_a5a9a6673b07e3488fdb9b43538f00946"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TerrainGenerationSession_8cpp.html#a5a9a6673b07e3488fdb9b43538f00946">SESSION_SMOOTH_FIELDS</a>(<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>)&#160;&#160;&#160;<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(verticality) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>)</td></tr>
+<tr class="separator:a5a9a6673b07e3488fdb9b43538f00946"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae47fca2612ed4ef73553ffbe324db2bc" id="r_ae47fca2612ed4ef73553ffbe324db2bc"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TerrainGenerationSession_8cpp.html#ae47fca2612ed4ef73553ffbe324db2bc">SESSION_RIDGE_FIELDS</a>(<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>)&#160;&#160;&#160;<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(mixStrength) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(exponent) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="GltfImporter_8cpp.html#a909c88a187a1961fa2765ce3b9cecb24">minimum</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(passes)</td></tr>
+<tr class="separator:ae47fca2612ed4ef73553ffbe324db2bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abf27a7828107a261ce745f9e8e7191e9" id="r_abf27a7828107a261ce745f9e8e7191e9"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TerrainGenerationSession_8cpp.html#abf27a7828107a261ce745f9e8e7191e9">SESSION_TERRACE_FIELDS</a>(<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>)&#160;&#160;&#160;<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="FloorTextures_8cpp.html#a115c007200b21bd7f6ede0609e3a1eb1">bevel</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>)</td></tr>
+<tr class="separator:abf27a7828107a261ce745f9e8e7191e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab342dd226d31d8a684779f4dc0f0fb99" id="r_ab342dd226d31d8a684779f4dc0f0fb99"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TerrainGenerationSession_8cpp.html#ab342dd226d31d8a684779f4dc0f0fb99">SESSION_MIX_FIELDS</a>(<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>)&#160;&#160;&#160;<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="GltfImporter_8cpp.html#a909c88a187a1961fa2765ce3b9cecb24">minimum</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(midpoint) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(clipMinimum) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(clipMaximum)</td></tr>
+<tr class="separator:ab342dd226d31d8a684779f4dc0f0fb99"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a707ab610b1aea46a28bf1d9595f930b7" id="r_a707ab610b1aea46a28bf1d9595f930b7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TerrainGenerationSession_8cpp.html#a707ab610b1aea46a28bf1d9595f930b7">SESSION_WATER_FIELDS</a>(<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>)&#160;&#160;&#160;<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="TerrainMultiTile_8cpp.html#a8e300545fd138aff61cd8aa6447fa5f9">spacingX</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="TerrainMultiTile_8cpp.html#a67605dabf645f45d01548c32f19a8d52">spacingZ</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="WaterSplashMesh_8cpp.html#abf93e1e5ae2f6baff49c75741529f033">heightScale</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(waterScale) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(precipitation) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(evaporation) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(flowAcceleration)</td></tr>
+<tr class="separator:a707ab610b1aea46a28bf1d9595f930b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6447fb44d565ce967477af2e98d800d4" id="r_a6447fb44d565ce967477af2e98d800d4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TerrainGenerationSession_8cpp.html#a6447fb44d565ce967477af2e98d800d4">SESSION_SEDIMENT_FIELDS</a>(<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>)&#160;&#160;&#160;<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(depositRate) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(bankDeposit) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(bedDeposit)</td></tr>
+<tr class="separator:a6447fb44d565ce967477af2e98d800d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ba66d60b75b66a891040c3c2f3fa10a" id="r_a4ba66d60b75b66a891040c3c2f3fa10a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TerrainGenerationSession_8cpp.html#a4ba66d60b75b66a891040c3c2f3fa10a">SESSION_THERMAL_FIELDS</a>(<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>)&#160;&#160;&#160;<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="TerrainMultiTile_8cpp.html#a8e300545fd138aff61cd8aa6447fa5f9">spacingX</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="TerrainMultiTile_8cpp.html#a67605dabf645f45d01548c32f19a8d52">spacingZ</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="WaterSplashMesh_8cpp.html#abf93e1e5ae2f6baff49c75741529f033">heightScale</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(reposeSlope) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="TreeMesh_8cpp.html#a1d10e252e778731e59f0f71afd7e727e">iterations</a>)</td></tr>
+<tr class="separator:a4ba66d60b75b66a891040c3c2f3fa10a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a486cf86a753ecd4178661b2e8e9eea61" id="r_a486cf86a753ecd4178661b2e8e9eea61"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TerrainGenerationSession_8cpp.html#a486cf86a753ecd4178661b2e8e9eea61">SESSION_WRITE_FIELD</a>(<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)&#160;&#160;&#160;writer.scalar(<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">value.name</a>);</td></tr>
+<tr class="separator:a486cf86a753ecd4178661b2e8e9eea61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae4b6e45b8c0debaac4b0a6ee3169d63e" id="r_ae4b6e45b8c0debaac4b0a6ee3169d63e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TerrainGenerationSession_8cpp.html#ae4b6e45b8c0debaac4b0a6ee3169d63e">SESSION_READ_FIELD</a>(<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)&#160;&#160;&#160;if (!reader.scalar(<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">value.name</a>)) return false;</td></tr>
+<tr class="separator:ae4b6e45b8c0debaac4b0a6ee3169d63e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="ab342dd226d31d8a684779f4dc0f0fb99" name="ab342dd226d31d8a684779f4dc0f0fb99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab342dd226d31d8a684779f4dc0f0fb99">&#9670;&#160;</a></span>SESSION_MIX_FIELDS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SESSION_MIX_FIELDS</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a></td><td>)</td>
+          <td>&#160;&#160;&#160;<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="GltfImporter_8cpp.html#a909c88a187a1961fa2765ce3b9cecb24">minimum</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(midpoint) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(clipMinimum) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(clipMaximum)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae4b6e45b8c0debaac4b0a6ee3169d63e" name="ae4b6e45b8c0debaac4b0a6ee3169d63e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4b6e45b8c0debaac4b0a6ee3169d63e">&#9670;&#160;</a></span>SESSION_READ_FIELD</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SESSION_READ_FIELD</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a></td><td>)</td>
+          <td>&#160;&#160;&#160;if (!reader.scalar(<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">value.name</a>)) return false;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae47fca2612ed4ef73553ffbe324db2bc" name="ae47fca2612ed4ef73553ffbe324db2bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae47fca2612ed4ef73553ffbe324db2bc">&#9670;&#160;</a></span>SESSION_RIDGE_FIELDS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SESSION_RIDGE_FIELDS</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a></td><td>)</td>
+          <td>&#160;&#160;&#160;<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(mixStrength) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(exponent) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="GltfImporter_8cpp.html#a909c88a187a1961fa2765ce3b9cecb24">minimum</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(passes)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6447fb44d565ce967477af2e98d800d4" name="a6447fb44d565ce967477af2e98d800d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6447fb44d565ce967477af2e98d800d4">&#9670;&#160;</a></span>SESSION_SEDIMENT_FIELDS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SESSION_SEDIMENT_FIELDS</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a></td><td>)</td>
+          <td>&#160;&#160;&#160;<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(depositRate) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(bankDeposit) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(bedDeposit)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5a9a6673b07e3488fdb9b43538f00946" name="a5a9a6673b07e3488fdb9b43538f00946"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a9a6673b07e3488fdb9b43538f00946">&#9670;&#160;</a></span>SESSION_SMOOTH_FIELDS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SESSION_SMOOTH_FIELDS</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a></td><td>)</td>
+          <td>&#160;&#160;&#160;<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(verticality) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad4636288cbaab336d47fd576f9089086" name="ad4636288cbaab336d47fd576f9089086"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4636288cbaab336d47fd576f9089086">&#9670;&#160;</a></span>SESSION_STAMP_FIELDS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SESSION_STAMP_FIELDS</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a></td><td>)</td>
+          <td>&#160;&#160;&#160;<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(originZ) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="TerrainMultiTile_8cpp.html#a8e300545fd138aff61cd8aa6447fa5f9">spacingX</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="TerrainMultiTile_8cpp.html#a67605dabf645f45d01548c32f19a8d52">spacingZ</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(centerX) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(centerZ) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="AnimPose_8cpp.html#a4cb37757c6881944eda79373308b9301">rotation</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="HolyPillar_8cpp.html#a6c934725ba6039510ede8a079b96a676">amplitude</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(baseHeight) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(blendStrength) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abf27a7828107a261ce745f9e8e7191e9" name="abf27a7828107a261ce745f9e8e7191e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf27a7828107a261ce745f9e8e7191e9">&#9670;&#160;</a></span>SESSION_TERRACE_FIELDS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SESSION_TERRACE_FIELDS</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a></td><td>)</td>
+          <td>&#160;&#160;&#160;<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="FloorTextures_8cpp.html#a115c007200b21bd7f6ede0609e3a1eb1">bevel</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4ba66d60b75b66a891040c3c2f3fa10a" name="a4ba66d60b75b66a891040c3c2f3fa10a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ba66d60b75b66a891040c3c2f3fa10a">&#9670;&#160;</a></span>SESSION_THERMAL_FIELDS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SESSION_THERMAL_FIELDS</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a></td><td>)</td>
+          <td>&#160;&#160;&#160;<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="TerrainMultiTile_8cpp.html#a8e300545fd138aff61cd8aa6447fa5f9">spacingX</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="TerrainMultiTile_8cpp.html#a67605dabf645f45d01548c32f19a8d52">spacingZ</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="WaterSplashMesh_8cpp.html#abf93e1e5ae2f6baff49c75741529f033">heightScale</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(reposeSlope) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="TreeMesh_8cpp.html#a1d10e252e778731e59f0f71afd7e727e">iterations</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a707ab610b1aea46a28bf1d9595f930b7" name="a707ab610b1aea46a28bf1d9595f930b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a707ab610b1aea46a28bf1d9595f930b7">&#9670;&#160;</a></span>SESSION_WATER_FIELDS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SESSION_WATER_FIELDS</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a></td><td>)</td>
+          <td>&#160;&#160;&#160;<a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="TerrainMultiTile_8cpp.html#a8e300545fd138aff61cd8aa6447fa5f9">spacingX</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="TerrainMultiTile_8cpp.html#a67605dabf645f45d01548c32f19a8d52">spacingZ</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="WaterSplashMesh_8cpp.html#abf93e1e5ae2f6baff49c75741529f033">heightScale</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(waterScale) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(<a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(precipitation) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(evaporation) <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>(flowAcceleration)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a486cf86a753ecd4178661b2e8e9eea61" name="a486cf86a753ecd4178661b2e8e9eea61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a486cf86a753ecd4178661b2e8e9eea61">&#9670;&#160;</a></span>SESSION_WRITE_FIELD</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SESSION_WRITE_FIELD</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a></td><td>)</td>
+          <td>&#160;&#160;&#160;writer.scalar(<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">value.name</a>);</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="aec18d81ef516dc793c620556720f29df" name="aec18d81ef516dc793c620556720f29df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec18d81ef516dc793c620556720f29df">&#9670;&#160;</a></span>bytes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string_view bytes</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a278e616fc7e696932a959a2290b83515" name="a278e616fc7e696932a959a2290b83515"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a278e616fc7e696932a959a2290b83515">&#9670;&#160;</a></span>curve</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Heightmap curve</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1action.html#a70bc27c1fa81b3c36a2321ccb8bf2668">eve::action::actionBlendCurveName()</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1StrandsDatas.html#a8f61f578287fdcebe326299500ae5ae4">eve::graphics::hair::StrandsDatas::addCurve()</a>, <a class="el" href="classeve_1_1camera_1_1CameraController.html#a433cc27b2618992089a2a35b6ce72bc5">eve::camera::CameraController::addTimelineCutWithCurve()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainCollisionMaskStack.html#a4687df5638b8c821ed9c43371f4a0079">eve::procgen::TerrainCollisionMaskStack::apply()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a364cb96387b3a9dba44fab8d6cfe1cf8">eve::procgen::applyTerrainGlobalSpawnerMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#afe13234469bdf9ea33c6eafaa802629d">eve::procgen::applyTerrainHeightCurve()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a86ad7f83d67f58aeea5244331f6ce4d7">eve::procgen::applyTerrainStrength()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa74559bc50ee339384dbe8a6c1f44aa1">eve::procgen::bakeTerrainCurveTexture()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainRiverMeshBuilder.html#a977ef46639b6daeb9432cdb37f404811">eve::procgen::TerrainRiverMeshBuilder::build()</a>, <a class="el" href="classeve_1_1building_1_1AssemblyService.html#aeac067093155dc3b5f400fb918e5c827">eve::building::AssemblyService::capture()</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#a3a346e9253c1512c911383ee0821c5d4">eve::editor::EditorCurveDocument::commitDomainState()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1raster__detail.html#a412aeb80b80cddc17dff26483ca1a32a">eve::procgen::raster_detail::curveSample()</a>, <a class="el" href="classeve_1_1building_1_1AssemblyService.html#a7b77322aa3a81020ade99625e6e5d7b7">eve::building::AssemblyService::decodeBlueprint()</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1GroomBinding.html#ab43484623bcaeb677fb1c08e012c9a65">eve::graphics::hair::GroomBinding::deform()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a4e75982f1312bac4220beea15a51a02d">eve::editor::ActionTimelineWidget::draw()</a>, <a class="el" href="classeve_1_1camera_1_1CameraController.html#aa9d28258f49a74934f2efa8a59bc136c">eve::camera::CameraController::editTimelineCut()</a>, <a class="el" href="namespaceeve_1_1action.html#ae74283f3449697192e8abe9374b220b2">eve::action::evaluateActionBlendCurve()</a>, <a class="el" href="namespaceeve_1_1editor.html#a86252321182991debc011aaa825d34b3">eve::editor::exposeActionTimelineScriptBindings()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a080f0cb5eee7fec50ec21cd46d3778b5">eve::procgen::exposeTerrainCurveTexture()</a>, <a class="el" href="namespaceeve_1_1graphics.html#ab5f6a8e2d535020a10f476421ecac97b">eve::graphics::exposeWaterUnderwaterEffectsBindings()</a>, <a class="el" href="namespaceeve_1_1graphics_1_1hair.html#a702c112f64d9faff2a9e8da0e75d3c36">eve::graphics::hair::extractGuides()</a>, <a class="el" href="namespaceeve_1_1graphics_1_1hair.html#a829929ee52326b43959c636786f7856c">eve::graphics::hair::filterStrandsByCurves()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3bd0fbd84da754dd6c8b77de9c3bf48f">eve::procgen::generateBushMesh()</a>, <a class="el" href="namespaceeve_1_1graphics_1_1hair.html#a866914b7fdc265df799536421d2950e1">eve::graphics::hair::generateOnMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa8ee2c332c03c0d039ec0f940900d4c8">eve::procgen::generateTerrainConcavityMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a2d7cbedf03a788815bd6a7e19155a431">eve::procgen::generateTerrainCurvatureMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a96d24705a95fe97a4f19b8e6c493e16c">eve::procgen::generateTerrainErosionMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a1b52b1aa8c943e41548b6fbd2f0a24c6">eve::procgen::generateTerrainImageMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a88ca469b2784ba7aa3f4f9b70c2bff9d">eve::procgen::generateTerrainImageMaskFromImage()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a221824707c7d46ffc56c879f51b59709">eve::procgen::generateTerrainNoiseMask()</a>, <a class="el" href="classeve_1_1buildingfx_1_1BuildingFx.html#afbb5ed73216a3d9787aa3bff10505fb6">eve::buildingfx::BuildingFx::getCurveVisualFallbackReason()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad974aad7282051c5f9b942b586bd348a">eve::procgen::growShrinkTerrainMask()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainGenerationSession.html#a688aceb74766fd925c4bafce4b98366e">eve::procgen::TerrainGenerationSession::heightCurve()</a>, <a class="el" href="namespaceeve_1_1graphics_1_1hair.html#a83db56941741443e17e27f52b14ddf0c">eve::graphics::hair::interpolateStrands()</a>, <a class="el" href="classeve_1_1camera_1_1CameraController.html#a1158b94184e37ee8ab173b7c59e38672">eve::camera::CameraController::isBlendCurve()</a>, <a class="el" href="classeve_1_1graphics_1_1SkyWispsAsset.html#aef39b3796ab54b5a748569289c3a7cc1">eve::graphics::SkyWispsAsset::load()</a>, <a class="el" href="classeve_1_1building_1_1AssemblyService.html#a82e128a92adbaae1907eb75e2aadf406">eve::building::AssemblyService::prepareMove()</a>, <a class="el" href="classeve_1_1building_1_1AssemblyService.html#adbae6086be754f7238f4b6114c0882fa">eve::building::AssemblyService::preparePlacement()</a>, <a class="el" href="classeve_1_1animation_1_1AnimCurveLibrary.html#a1947c473e25062fef1f543cd2307e32d">eve::animation::AnimCurveLibrary::sample()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1detail.html#a2bdd3437aec3eb16b7948b53972180d1">eve::procgen::detail::sampleCircularArcXZ()</a>, <a class="el" href="classeve_1_1animation_1_1AnimPlayer.html#a62a09944fb8917847e646cac0107817c">eve::animation::AnimPlayer::setBlendCurve()</a>, <a class="el" href="classeve_1_1camera_1_1CameraController.html#ad8cc7908d6ebcdfabdf51e32d2c3f826">eve::camera::CameraController::setRigTransition()</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a46aaf2ed6852b0552f7444831c347a1c">eve::graphics::hair::GuideSimulator::snapshot()</a>, <a class="el" href="structeve_1_1stylize_1_1MeshVfxAsset.html#ad7358adeb45684ce993b30674e241cf1">eve::stylize::MeshVfxAsset::toJson()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a1e456dbc87e70bb73a5fb8c3be5a246a">eve::procgen::transformTerrainMask()</a>, <a class="el" href="classeve_1_1stylize_1_1MeshVfxAssetInstance.html#a52a534dafccf54c0d52ae36c51e86c3a">eve::stylize::MeshVfxAssetInstance::update()</a>, <a class="el" href="structeve_1_1stylize_1_1MeshVfxAsset.html#a4b10fb7ab7b94b4e9cfbcc6c59f6b88d">eve::stylize::MeshVfxAsset::validate()</a>, <a class="el" href="structeve_1_1weapon_1_1CarrierRecipe.html#a2f77abd6a5431353c872e2b8e0cae794">eve::weapon::CarrierRecipe::validate()</a>, and <a class="el" href="classeve_1_1action_1_1ActionNotifyRegistry.html#a240ff69f0a81ce1dd652698d9b5ff474">eve::action::ActionNotifyRegistry::validate()</a>.</p>
+
+</div>
+</div>
+<a id="a845896541a0621f5fbd11f0d115ce463" name="a845896541a0621f5fbd11f0d115ce463"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a845896541a0621f5fbd11f0d115ce463">&#9670;&#160;</a></span>depth</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float depth</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ada74a2ad46bf78a90752295c71bd31ef" name="ada74a2ad46bf78a90752295c71bd31ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada74a2ad46bf78a90752295c71bd31ef">&#9670;&#160;</a></span>featureSize</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float featureSize</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a33a1a7d915208556cf72be7707d14ed0">eve::procgen::applyTerrainContrast()</a>, and <a class="el" href="classeve_1_1procgen_1_1TerrainGenerationSession.html#a5ec61532e405dac0014b2e33b9682d8b">eve::procgen::TerrainGenerationSession::contrast()</a>.</p>
+
+</div>
+</div>
+<a id="ac97c7885e9e0d6f6b3c7de60763dcc01" name="ac97c7885e9e0d6f6b3c7de60763dcc01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac97c7885e9e0d6f6b3c7de60763dcc01">&#9670;&#160;</a></span>global</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Heightmap global</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a7714475aee7c5afce31730dff099af09">eve::procgen::applyTerrainHeightMix()</a>, <a class="el" href="classeve_1_1dialogue_1_1Dialogue.html#a2468c73a49bcbdd696a3103ee7334d02">eve::dialogue::Dialogue::captureState()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainGenerationSession.html#a9d84fd8e274337b5c2b8ad73a1731860">eve::procgen::TerrainGenerationSession::heightMix()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a133a3f2de0c49833554d60430d23e706">eve::graphics::restoreVegetationDetails()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainGenerationSession.html#abf570e734681f1f6d9a57a60de7ecffe">eve::procgen::TerrainGenerationSession::stamp()</a>, and <a class="el" href="classeve_1_1procgen_1_1TerrainWorldWorkspace.html#a7ae931ef46e252104dc064b69180b14c">eve::procgen::TerrainWorldWorkspace::stamp()</a>.</p>
+
+</div>
+</div>
+<a id="a1d10e252e778731e59f0f71afd7e727e" name="a1d10e252e778731e59f0f71afd7e727e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d10e252e778731e59f0f71afd7e727e">&#9670;&#160;</a></span>iterations</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int iterations</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a31b0ce30013e6e0e2106b3556ad31841" name="a31b0ce30013e6e0e2106b3556ad31841"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31b0ce30013e6e0e2106b3556ad31841">&#9670;&#160;</a></span>local</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Heightmap local</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4df7944ad3187b6ea01af05755575aef" name="a4df7944ad3187b6ea01af05755575aef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4df7944ad3187b6ea01af05755575aef">&#9670;&#160;</a></span>mask</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Heightmap mask</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a466d4dab1bd38a43438c2e5e6ad5534e" name="a466d4dab1bd38a43438c2e5e6ad5534e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a466d4dab1bd38a43438c2e5e6ad5534e">&#9670;&#160;</a></span>maximum</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float maximum</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1fac701369b1197497f7c698ad74386d" name="a1fac701369b1197497f7c698ad74386d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fac701369b1197497f7c698ad74386d">&#9670;&#160;</a></span>minimum</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float minimum</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afe4250469344e85893111b93fddc96ca" name="afe4250469344e85893111b93fddc96ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe4250469344e85893111b93fddc96ca">&#9670;&#160;</a></span>offset</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t offset = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af2eae6b68aca1a3174f57157c50f58f1" name="af2eae6b68aca1a3174f57157c50f58f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2eae6b68aca1a3174f57157c50f58f1">&#9670;&#160;</a></span>power</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float power</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af9e7f534ea5badd816197740ff5e739a" name="af9e7f534ea5badd816197740ff5e739a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9e7f534ea5badd816197740ff5e739a">&#9670;&#160;</a></span>sediment</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TerrainSedimentSettings sediment</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#af81c046ae5416921d93b07560ff8825a">eve::procgen::addCaveSediment()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainWaterField.html#a0433acfc7496460737475c3b79d54f91">eve::procgen::TerrainWaterField::advanceHydraulic()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a18f013dc497456166f9b8441a37c1208">eve::procgen::applyTerrainLegacyHydraulic()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ac7e126c84507014bf3de05cf542d02f7">eve::procgen::applyTerrainSediment()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae0f9fb91821185f2cdbabe339ef5c7fb">eve::procgen::applyTerrainThermal()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a720bc11c00e29d5b7cddded84e8ca157">eve::procgen::carveCaveParagenesis()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a2ea59d5ce3e283f07180ee2d84c53e7c">eve::procgen::TerrainPipeline::erodeHydraulic()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainGenerationSession.html#a6b90d91108633e53c3e130e8b37e42e8">eve::procgen::TerrainGenerationSession::hydraulic()</a>, and <a class="el" href="namespaceeve_1_1procgen.html#aeabb5d5db268b4455e1248c028ecbc31">eve::procgen::isCaveSedimentSurface()</a>.</p>
+
+</div>
+</div>
+<a id="a2cb7ed603050f09effb7bd111713786c" name="a2cb7ed603050f09effb7bd111713786c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cb7ed603050f09effb7bd111713786c">&#9670;&#160;</a></span>settings</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TerrainHeightMixSettings settings</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab9d19fcc0b6e8fc6fac3aba346526ceb" name="ab9d19fcc0b6e8fc6fac3aba346526ceb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9d19fcc0b6e8fc6fac3aba346526ceb">&#9670;&#160;</a></span>stamp</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Heightmap stamp</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2c1c8f9331368f38bfc3eaee260b59a6" name="a2c1c8f9331368f38bfc3eaee260b59a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c1c8f9331368f38bfc3eaee260b59a6">&#9670;&#160;</a></span>strength</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float strength</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab225741e441f6ef3549a7f4c33361032" name="ab225741e441f6ef3549a7f4c33361032"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab225741e441f6ef3549a7f4c33361032">&#9670;&#160;</a></span>terrain</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Heightmap terrain</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac122ff54e730a3b95041ee352ec4c9f3" name="ac122ff54e730a3b95041ee352ec4c9f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac122ff54e730a3b95041ee352ec4c9f3">&#9670;&#160;</a></span>thermal</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TerrainThermalSettings thermal</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainWaterField.html#a0433acfc7496460737475c3b79d54f91">eve::procgen::TerrainWaterField::advanceHydraulic()</a>, and <a class="el" href="classeve_1_1procgen_1_1TerrainGenerationSession.html#a6b90d91108633e53c3e130e8b37e42e8">eve::procgen::TerrainGenerationSession::hydraulic()</a>.</p>
+
+</div>
+</div>
+<a id="aad880fc4455c253781e8968f2239d56f" name="aad880fc4455c253781e8968f2239d56f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad880fc4455c253781e8968f2239d56f">&#9670;&#160;</a></span>version</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int version = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1972015c6f5c8aeefbe46fb68b01a024" name="a1972015c6f5c8aeefbe46fb68b01a024"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1972015c6f5c8aeefbe46fb68b01a024">&#9670;&#160;</a></span>water</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TerrainWaterSettings water</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

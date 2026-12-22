@@ -1,0 +1,312 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::daynight::SkyTimeline Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1daynight.html">daynight</a></li><li class="navelem"><a class="el" href="classeve_1_1daynight_1_1SkyTimeline.html">SkyTimeline</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1daynight_1_1SkyTimeline-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::daynight::SkyTimeline Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owns one independent sky clock, weather transition and integrated cloud travel.  
+ <a href="classeve_1_1daynight_1_1SkyTimeline.html#details">More...</a></p>
+
+<p><code>#include &lt;SkyTimeline.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a117488ee70f16721285efa1909d28cd3" id="r_a117488ee70f16721285efa1909d28cd3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1daynight_1_1SkyTimeline.html#a117488ee70f16721285efa1909d28cd3">advance</a> (<a class="el" href="classeve_1_1Duration.html">Duration</a> <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>)</td></tr>
+<tr class="memdesc:a117488ee70f16721285efa1909d28cd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance by a nonnegative injected simulation duration, rejecting overflow.  <br /></td></tr>
+<tr class="separator:a117488ee70f16721285efa1909d28cd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8d6c641c55a65697ae687c75239f0e3e" id="r_a8d6c641c55a65697ae687c75239f0e3e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1daynight_1_1SkyTimeline.html#a8d6c641c55a65697ae687c75239f0e3e">transitionTo</a> (const <a class="el" href="structeve_1_1daynight_1_1SkyWeather.html">SkyWeather</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="classeve_1_1Duration.html">Duration</a> <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>)</td></tr>
+<tr class="memdesc:a8d6c641c55a65697ae687c75239f0e3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start a linear weather transition from the current sampled weather.  <br /></td></tr>
+<tr class="separator:a8d6c641c55a65697ae687c75239f0e3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a708ba124e4a55dedf380204d841af42b" id="r_a708ba124e4a55dedf380204d841af42b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1daynight_1_1SkyFrame.html">SkyFrame</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1daynight_1_1SkyTimeline.html#a708ba124e4a55dedf380204d841af42b">frame</a> () const noexcept</td></tr>
+<tr class="memdesc:a708ba124e4a55dedf380204d841af42b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the authoritative evaluated state; no provider pointers escape.  <br /></td></tr>
+<tr class="separator:a708ba124e4a55dedf380204d841af42b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a6045e12ec0955762d077b58463d5ff55" id="r_a6045e12ec0955762d077b58463d5ff55"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1daynight_1_1SkyTimeline.html">SkyTimeline</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1daynight_1_1SkyTimeline.html#a6045e12ec0955762d077b58463d5ff55">create</a> (const <a class="el" href="structeve_1_1daynight_1_1SkyClock.html">SkyClock</a> &amp;clock, const <a class="el" href="structeve_1_1daynight_1_1SkyWeather.html">SkyWeather</a> &amp;weather)</td></tr>
+<tr class="memdesc:a6045e12ec0955762d077b58463d5ff55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct validated state. Clock hours are [0,24), speed [0,24] hours/second.  <br /></td></tr>
+<tr class="separator:a6045e12ec0955762d077b58463d5ff55"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owns one independent sky clock, weather transition and integrated cloud travel. </p>
+<p>This is a value-owned simulation, not an ECS System or global singleton. The caller injects elapsed time; no wall clock or random source is consulted. Equal commands at equal simulation times produce equal results to double-precision rounding; tests allow 1e-9 at ordinary scene durations. No bitwise cross-platform claim. Values are runtime-only; this class does not define a persistent file format. @thread One simulation thread owns mutations. Copy <a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame()</a> for render consumers. @reentrancy No callbacks, services, locks or borrowed objects are retained. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a117488ee70f16721285efa1909d28cd3" name="a117488ee70f16721285efa1909d28cd3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a117488ee70f16721285efa1909d28cd3">&#9670;&#160;</a></span>advance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::daynight::SkyTimeline::advance </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td>
+          <td class="paramname"><em>duration</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advance by a nonnegative injected simulation duration, rejecting overflow. </p>
+<dl class="section return"><dt>Returns</dt><dd>Success, or InvalidArgument leaving the previous state unchanged. </dd></dl>
+
+<p class="reference">References <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>, and <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>.</p>
+
+</div>
+</div>
+<a id="a6045e12ec0955762d077b58463d5ff55" name="a6045e12ec0955762d077b58463d5ff55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6045e12ec0955762d077b58463d5ff55">&#9670;&#160;</a></span>create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1daynight_1_1SkyTimeline.html">SkyTimeline</a> &gt; eve::daynight::SkyTimeline::create </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1daynight_1_1SkyClock.html">SkyClock</a> &amp;&#160;</td>
+          <td class="paramname"><em>clock</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1daynight_1_1SkyWeather.html">SkyWeather</a> &amp;&#160;</td>
+          <td class="paramname"><em>weather</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct validated state. Clock hours are [0,24), speed [0,24] hours/second. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning timeline, or InvalidArgument without publishing any state. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1daynight_1_1SkyClock.html#abedd6c9d3a421fc42aca8939d2795cc8">eve::daynight::SkyClock::hoursPerSecond</a>, and <a class="el" href="structeve_1_1daynight_1_1SkyClock.html#a4b046e571fa9a263997d7b3ea8d99574">eve::daynight::SkyClock::initialHour</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1daynight_1_1SkyProfile.html#a4fa4d4a445d270c728466c33edaf65f6">eve::daynight::SkyProfile::decode()</a>, and <a class="el" href="classeve_1_1daynight_1_1SkyRuntime.html#a2b711220aff66ce321748551c7582d62">eve::daynight::SkyRuntime::prepare()</a>.</p>
+
+</div>
+</div>
+<a id="a708ba124e4a55dedf380204d841af42b" name="a708ba124e4a55dedf380204d841af42b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a708ba124e4a55dedf380204d841af42b">&#9670;&#160;</a></span>frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1daynight_1_1SkyFrame.html">SkyFrame</a> eve::daynight::SkyTimeline::frame </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy the authoritative evaluated state; no provider pointers escape. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="ActRuntime_8cpp.html#a1ee8d58aac49b258d938f5ec6a1a77f6">age</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae10a8406c828c4e67a5a81a81280531f">axis</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>, <a class="el" href="structeve_1_1daynight_1_1SkyFrame.html#afb9c1332d8567ffd2d679224afee2ea4">eve::daynight::SkyFrame::elapsedSeconds</a>, <a class="el" href="VehicleTires3D_8cpp.html#a27d4b30c99badaef20fd27a74112b5ec">fraction</a>, <a class="el" href="IceShatter_8cpp.html#abbd628111342a0d31f1ebc073b90fbff">ramp</a>, and <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<a id="a8d6c641c55a65697ae687c75239f0e3e" name="a8d6c641c55a65697ae687c75239f0e3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d6c641c55a65697ae687c75239f0e3e">&#9670;&#160;</a></span>transitionTo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::daynight::SkyTimeline::transitionTo </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1daynight_1_1SkyWeather.html">SkyWeather</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td>
+          <td class="paramname"><em>duration</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Start a linear weather transition from the current sampled weather. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">target</td><td>Coverage [0,10], fog/rain/snow [0,1], each wind axis [-1000,1000]. </td></tr>
+    <tr><td class="paramname">duration</td><td>Nonnegative simulation duration; zero applies immediately without moving clouds. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Success, or InvalidArgument without changing the active transition. </dd></dl>
+
+<p class="reference">References <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>, <a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/daynight/sky/<a class="el" href="SkyTimeline_8h.html">SkyTimeline.h</a></li>
+<li>src/modules/daynight/sky/<a class="el" href="SkyTimeline_8cpp.html">SkyTimeline.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

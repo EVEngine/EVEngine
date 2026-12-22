@@ -1,0 +1,591 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::animation::ControlRig类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation.html">animation</a></li><li class="navelem"><a class="el" href="classeve_1_1animation_1_1ControlRig.html">ControlRig</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="classeve_1_1animation_1_1ControlRig-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::animation::ControlRig类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Compiled rig with an owned skeleton snapshot and indexed solve schedule. @ownership Owns all retained inputs. Returned pose/transform values are independent. @thread One owner thread per instance; independent instances may evaluate concurrently. @reentrancy No callbacks. Inputs are borrowed only for each synchronous call.  
+ <a href="classeve_1_1animation_1_1ControlRig.html#details">更多...</a></p>
+
+<p><code>#include &lt;ControlRig.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1ControlRig_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a13a9c7c7aa6139fad5be032b7e781662" id="r_a13a9c7c7aa6139fad5be032b7e781662"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlRig.html#a13a9c7c7aa6139fad5be032b7e781662">~ControlRig</a> ()</td></tr>
+<tr class="memdesc:a13a9c7c7aa6139fad5be032b7e781662"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy the owned compiled program and skeleton.  <br /></td></tr>
+<tr class="separator:a13a9c7c7aa6139fad5be032b7e781662"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93f66d7084569416247b4c75b9736a04" id="r_a93f66d7084569416247b4c75b9736a04"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlRig.html#a93f66d7084569416247b4c75b9736a04">ControlRig</a> (const <a class="el" href="classeve_1_1animation_1_1ControlRig.html">ControlRig</a> &amp;)=delete</td></tr>
+<tr class="separator:a93f66d7084569416247b4c75b9736a04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7555c3e7e0b4e718fa950821eeceddb" id="r_ae7555c3e7e0b4e718fa950821eeceddb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1ControlRig.html">ControlRig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlRig.html#ae7555c3e7e0b4e718fa950821eeceddb">operator=</a> (const <a class="el" href="classeve_1_1animation_1_1ControlRig.html">ControlRig</a> &amp;)=delete</td></tr>
+<tr class="separator:ae7555c3e7e0b4e718fa950821eeceddb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f88f70a89a4776548b0fbb9748af972" id="r_a6f88f70a89a4776548b0fbb9748af972"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlRig.html#a6f88f70a89a4776548b0fbb9748af972">evaluate</a> (double seconds, const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;<a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, const std::vector&lt; <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &gt; &amp;overrides={}) const</td></tr>
+<tr class="memdesc:a6f88f70a89a4776548b0fbb9748af972"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate controls at seconds over input pose, publishing output only on success.  <br /></td></tr>
+<tr class="separator:a6f88f70a89a4776548b0fbb9748af972"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ddc979abf856d42fb596ea9a954ad78" id="r_a8ddc979abf856d42fb596ea9a954ad78"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1animation_1_1RigSolveMeasurement.html">RigSolveMeasurement</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlRig.html#a8ddc979abf856d42fb596ea9a954ad78">evaluateWithDiagnostics</a> (double seconds, const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;<a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, const std::vector&lt; <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &gt; &amp;overrides={}) const</td></tr>
+<tr class="memdesc:a8ddc979abf856d42fb596ea9a954ad78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate and collect per-step diagnostics for active IK and Body Mover nodes. @ownership Owns the returned measurements. Inputs and overrides are borrowed only during the call.  <br /></td></tr>
+<tr class="separator:a8ddc979abf856d42fb596ea9a954ad78"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a862aaea28346f5a51b7c6c03eb8575bc" id="r_a862aaea28346f5a51b7c6c03eb8575bc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlRig.html#a862aaea28346f5a51b7c6c03eb8575bc">sampleControls</a> (double seconds) const</td></tr>
+<tr class="memdesc:a862aaea28346f5a51b7c6c03eb8575bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample parent-local control transforms in declaration order; returns owning values.  <br /></td></tr>
+<tr class="separator:a862aaea28346f5a51b7c6c03eb8575bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78da6cb28ef8ac5bdfa6af3f7a8c7e71" id="r_a78da6cb28ef8ac5bdfa6af3f7a8c7e71"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlRig.html#a78da6cb28ef8ac5bdfa6af3f7a8c7e71">controlWorlds</a> (const std::vector&lt; <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &gt; &amp;locals) const</td></tr>
+<tr class="memdesc:a78da6cb28ef8ac5bdfa6af3f7a8c7e71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert validated local controls to model space in declaration order.  <br /></td></tr>
+<tr class="separator:a78da6cb28ef8ac5bdfa6af3f7a8c7e71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6959e876706feca7eefdc21d7b6a31dd" id="r_a6959e876706feca7eefdc21d7b6a31dd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlRig.html#a6959e876706feca7eefdc21d7b6a31dd">localFromWorld</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, const <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, double seconds) const</td></tr>
+<tr class="memdesc:a6959e876706feca7eefdc21d7b6a31dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a model-space edit into the control's sampled parent space.  <br /></td></tr>
+<tr class="separator:a6959e876706feca7eefdc21d7b6a31dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0bfa234679bda7e6556bbac4bd766164" id="r_a0bfa234679bda7e6556bbac4bd766164"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlRig.html#a0bfa234679bda7e6556bbac4bd766164">matchFK</a> (const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>) const</td></tr>
+<tr class="memdesc:a0bfa234679bda7e6556bbac4bd766164"><td class="mdescLeft">&#160;</td><td class="mdescRight">Match unique full-weight FK controls to a pose; rejects non-FK or ambiguous graphs.  <br /></td></tr>
+<tr class="separator:a0bfa234679bda7e6556bbac4bd766164"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71455d995f3ac7de02eb2f9cdf723b61" id="r_a71455d995f3ac7de02eb2f9cdf723b61"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1animation_1_1AnimClip.html">AnimClip</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlRig.html#a71455d995f3ac7de02eb2f9cdf723b61">bake</a> (double sampleRate, const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;<a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>) const</td></tr>
+<tr class="memdesc:a71455d995f3ac7de02eb2f9cdf723b61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bake sampled rig output into a new caller-owned clip; no live clip is mutated. @cost Offline work proportional to frames times solve nodes/bones; reuse the returned clip.  <br /></td></tr>
+<tr class="separator:a71455d995f3ac7de02eb2f9cdf723b61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a18bdf6e250bef3e6ded949d80ae35f64" id="r_a18bdf6e250bef3e6ded949d80ae35f64"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1animation_1_1ControlRig.html">ControlRig</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlRig.html#a18bdf6e250bef3e6ded949d80ae35f64">compile</a> (const <a class="el" href="structeve_1_1animation_1_1RigDefinition.html">RigDefinition</a> &amp;definition, const <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> &amp;skeleton)</td></tr>
+<tr class="memdesc:a18bdf6e250bef3e6ded949d80ae35f64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate and compile an owning rig snapshot; failure publishes nothing. @cost Higher than evaluation; name resolution and graph sorting amortized per document revision.  <br /></td></tr>
+<tr class="separator:a18bdf6e250bef3e6ded949d80ae35f64"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Compiled rig with an owned skeleton snapshot and indexed solve schedule. @ownership Owns all retained inputs. Returned pose/transform values are independent. @thread One owner thread per instance; independent instances may evaluate concurrently. @reentrancy No callbacks. Inputs are borrowed only for each synchronous call. </p>
+<p>Controls use positive uniform scale to avoid unrepresentable shear. Compilation resolves names; evaluation uses indices. Time is supplied explicitly, clamped to duration. </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a13a9c7c7aa6139fad5be032b7e781662" name="a13a9c7c7aa6139fad5be032b7e781662"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13a9c7c7aa6139fad5be032b7e781662">&#9670;&#160;</a></span>~ControlRig()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::animation::ControlRig::~ControlRig </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Destroy the owned compiled program and skeleton. </p>
+
+</div>
+</div>
+<a id="a93f66d7084569416247b4c75b9736a04" name="a93f66d7084569416247b4c75b9736a04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93f66d7084569416247b4c75b9736a04">&#9670;&#160;</a></span>ControlRig()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::animation::ControlRig::ControlRig </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1ControlRig.html">ControlRig</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a71455d995f3ac7de02eb2f9cdf723b61" name="a71455d995f3ac7de02eb2f9cdf723b61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71455d995f3ac7de02eb2f9cdf723b61">&#9670;&#160;</a></span>bake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1animation_1_1AnimClip.html">AnimClip</a> &gt; &gt; eve::animation::ControlRig::bake </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>sampleRate</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>input</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bake sampled rig output into a new caller-owned clip; no live clip is mutated. @cost Offline work proportional to frames times solve nodes/bones; reuse the returned clip. </p>
+
+<p class="reference">引用了 <a class="el" href="AnimFullBodyIK_8cpp.html#a879433977cf1b60713c6a31704c91ab6">bone</a>, <a class="el" href="GraphicsVirtualGeometry_8cpp.html#a30a948bc4ba3defbec563e070a66fbc6">clip</a>, <a class="el" href="classeve_1_1animation_1_1ControlRig.html#a6f88f70a89a4776548b0fbb9748af972">evaluate()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a0b872fb569a8d6ca3c6e55e3d7182e57">rate</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a> , 以及 <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>.</p>
+
+</div>
+</div>
+<a id="a18bdf6e250bef3e6ded949d80ae35f64" name="a18bdf6e250bef3e6ded949d80ae35f64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18bdf6e250bef3e6ded949d80ae35f64">&#9670;&#160;</a></span>compile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1animation_1_1ControlRig.html">ControlRig</a> &gt; &gt; eve::animation::ControlRig::compile </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1animation_1_1RigDefinition.html">RigDefinition</a> &amp;&#160;</td>
+          <td class="paramname"><em>definition</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> &amp;&#160;</td>
+          <td class="paramname"><em>skeleton</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Validate and compile an owning rig snapshot; failure publishes nothing. @cost Higher than evaluation; name resolution and graph sorting amortized per document revision. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="PlatformPluginRuntime_8cpp.html#a9fec294565128b5012cbe5fd8a566ac8">active</a>, <a class="el" href="ActRuntime_8cpp.html#a5af43bb6d920ac78bcfad8eaaf497263">authored</a>, <a class="el" href="PhysicsBakeGraphics_8cpp.html#ac375d0a1084ffbf7c3556ced958281f8">bindings</a>, <a class="el" href="AnimFullBodyIK_8cpp.html#a879433977cf1b60713c6a31704c91ab6">bone</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve_1_1animation.html#a86cee98dbd36031c3df0351772f3e6ca">eve::animation::constrainRigControl()</a>, <a class="el" href="VehicleTires3D_8cpp.html#a3459849ab29ad684658dbcd0cf8c5d5a">contact</a>, <a class="el" href="namespaceeve_1_1animation_1_1rig__detail.html#a584ba55f51707fd72fa35d4c593eaeb8">eve::animation::rig_detail::controlIndex()</a>, <a class="el" href="namespaceeve_1_1animation_1_1rig__detail.html#aee715ea54f44c24f807201c4dd18b297">eve::animation::rig_detail::controlOrder()</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="namespaceeve_1_1animation.html#a96de1b0e6e3b4618eec99ac3b8330689a974f24b6b936d5ca041d8d24b5708299">eve::animation::Fabrik</a>, <a class="el" href="namespaceeve_1_1animation.html#a96de1b0e6e3b4618eec99ac3b8330689a8c8ba29dafd95af91e280d1e80b81773">eve::animation::FK</a>, <a class="el" href="namespaceeve_1_1animation.html#aa6913a66782f96b8b2b41e6fc593af9dab24ce0cd392a5b0b8dedc66c25213594">eve::animation::Free</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="structeve_1_1animation_1_1ControlRig_1_1Impl_1_1Node.html#a8b55b10a6ce435a87a65d1972512c6fc">eve::animation::ControlRig::Impl::Node::operation</a>, <a class="el" href="MeshContactBlend_8cpp.html#a60a7fb4d9322c3ce2c36a55154a398bd">order</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="LDrawImporter_8cpp.html#aa77d8b2654f3ab520ecdff679da7f8c4">parent</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="AnimSmr_8cpp.html#a1c9d70cc647795cd9a3a01cca5005e15">tip</a>, <a class="el" href="namespaceeve_1_1animation.html#a96de1b0e6e3b4618eec99ac3b8330689a706778778d0885820cabed26fa23c43a">eve::animation::TwoBoneIK</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="namespaceeve_1_1animation.html#ae3256aded4b0cd3aed7a9700d3468bfc">eve::animation::validateRigDefinition()</a> , 以及 <a class="el" href="namespaceeve_1_1animation_1_1rig__detail.html#ab666ca8e18e9f522d54ced2b28d3a7fa">eve::animation::rig_detail::validTRS()</a>.</p>
+
+</div>
+</div>
+<a id="a78da6cb28ef8ac5bdfa6af3f7a8c7e71" name="a78da6cb28ef8ac5bdfa6af3f7a8c7e71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78da6cb28ef8ac5bdfa6af3f7a8c7e71">&#9670;&#160;</a></span>controlWorlds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &gt; &gt; eve::animation::ControlRig::controlWorlds </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>locals</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Convert validated local controls to model space in declaration order. </p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1animation.html#a86cee98dbd36031c3df0351772f3e6ca">eve::animation::constrainRigControl()</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve_1_1animation_1_1detail.html#a71bfd0ef46682a24df3f304d0b5530cb">eve::animation::detail::mulTRS()</a>, <a class="el" href="LDrawImporter_8cpp.html#aa77d8b2654f3ab520ecdff679da7f8c4">parent</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="namespaceeve_1_1animation_1_1rig__detail.html#ab666ca8e18e9f522d54ced2b28d3a7fa">eve::animation::rig_detail::validTRS()</a> , 以及 <a class="el" href="World3D_8cpp.html#aef14c9b7c8984576d293b8744c502e7b">worlds</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1animation_1_1ControlRig.html#a6959e876706feca7eefdc21d7b6a31dd">localFromWorld()</a> , 以及 <a class="el" href="classeve_1_1animation_1_1ControlRig.html#a0bfa234679bda7e6556bbac4bd766164">matchFK()</a>.</p>
+
+</div>
+</div>
+<a id="a6f88f70a89a4776548b0fbb9748af972" name="a6f88f70a89a4776548b0fbb9748af972"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f88f70a89a4776548b0fbb9748af972">&#9670;&#160;</a></span>evaluate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::animation::ControlRig::evaluate </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>seconds</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>input</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>output</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>overrides</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Evaluate controls at seconds over input pose, publishing output only on success. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">overrides</td><td>Optional complete parent-local control array; empty samples authored tracks. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Structured diagnostic for incompatible pose, degenerate solve or invalid time/TRS. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a> , 以及 <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1animation_1_1ControlRig.html#a71455d995f3ac7de02eb2f9cdf723b61">bake()</a>.</p>
+
+</div>
+</div>
+<a id="a8ddc979abf856d42fb596ea9a954ad78" name="a8ddc979abf856d42fb596ea9a954ad78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ddc979abf856d42fb596ea9a954ad78">&#9670;&#160;</a></span>evaluateWithDiagnostics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1animation_1_1RigSolveMeasurement.html">RigSolveMeasurement</a> &gt; &gt; eve::animation::ControlRig::evaluateWithDiagnostics </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>seconds</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>input</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>output</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>overrides</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Evaluate and collect per-step diagnostics for active IK and Body Mover nodes. @ownership Owns the returned measurements. Inputs and overrides are borrowed only during the call. </p>
+<dl class="section return"><dt>返回</dt><dd>Measurements on success. Failure leaves output unchanged. @cost Adds timing, per-pass FABRIK bookkeeping and per-goal snapshots to evaluation. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a> , 以及 <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<a id="a6959e876706feca7eefdc21d7b6a31dd" name="a6959e876706feca7eefdc21d7b6a31dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6959e876706feca7eefdc21d7b6a31dd">&#9670;&#160;</a></span>localFromWorld()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &gt; eve::animation::ControlRig::localFromWorld </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>seconds</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Convert a model-space edit into the control's sampled parent space. </p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1animation.html#a86cee98dbd36031c3df0351772f3e6ca">eve::animation::constrainRigControl()</a>, <a class="el" href="classeve_1_1animation_1_1ControlRig.html#a78da6cb28ef8ac5bdfa6af3f7a8c7e71">controlWorlds()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="LDrawImporter_8cpp.html#aa77d8b2654f3ab520ecdff679da7f8c4">parent</a>, <a class="el" href="AnimSmr_8cpp.html#a7078437dd00bf5eac56c91fdcd3a50e9">relative</a>, <a class="el" href="classeve_1_1animation_1_1ControlRig.html#a862aaea28346f5a51b7c6c03eb8575bc">sampleControls()</a>, <a class="el" href="namespaceeve_1_1animation_1_1rig__detail.html#ab666ca8e18e9f522d54ced2b28d3a7fa">eve::animation::rig_detail::validTRS()</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a> , 以及 <a class="el" href="World3D_8cpp.html#aef14c9b7c8984576d293b8744c502e7b">worlds</a>.</p>
+
+</div>
+</div>
+<a id="a0bfa234679bda7e6556bbac4bd766164" name="a0bfa234679bda7e6556bbac4bd766164"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0bfa234679bda7e6556bbac4bd766164">&#9670;&#160;</a></span>matchFK()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &gt; &gt; eve::animation::ControlRig::matchFK </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>pose</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Match unique full-weight FK controls to a pose; rejects non-FK or ambiguous graphs. </p>
+
+<p class="reference">引用了 <a class="el" href="LegacyAnimationImporter_8cpp.html#a58fb98effd5fe6180e79cd9cfc3fd6de">bones</a>, <a class="el" href="classeve_1_1animation_1_1AnimPose.html#ae67161166c1e3fd7311093102b2c9601">eve::animation::AnimPose::computeWorld()</a>, <a class="el" href="namespaceeve_1_1animation.html#a86cee98dbd36031c3df0351772f3e6ca">eve::animation::constrainRigControl()</a>, <a class="el" href="classeve_1_1animation_1_1ControlRig.html#a78da6cb28ef8ac5bdfa6af3f7a8c7e71">controlWorlds()</a>, <a class="el" href="classeve_1_1animation_1_1AnimPose.html#acc150d76b9d3ea4d86972aeaca80a220">eve::animation::AnimPose::copyFrom()</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="namespaceeve_1_1animation.html#a96de1b0e6e3b4618eec99ac3b8330689a8c8ba29dafd95af91e280d1e80b81773">eve::animation::FK</a>, <a class="el" href="classeve_1_1animation_1_1AnimPose.html#a0ed094bb92a573ec49063c9c8074be78">eve::animation::AnimPose::getBoneCount()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="AnimSmr_8cpp.html#a7078437dd00bf5eac56c91fdcd3a50e9">relative</a>, <a class="el" href="classeve_1_1animation_1_1ControlRig.html#a862aaea28346f5a51b7c6c03eb8575bc">sampleControls()</a>, <a class="el" href="namespaceeve_1_1animation_1_1rig__detail.html#ab666ca8e18e9f522d54ced2b28d3a7fa">eve::animation::rig_detail::validTRS()</a>, <a class="el" href="classeve_1_1animation_1_1AnimPose.html#a76de637014f47fbc06dd816a9be8cdb3">eve::animation::AnimPose::world()</a> , 以及 <a class="el" href="World3D_8cpp.html#aef14c9b7c8984576d293b8744c502e7b">worlds</a>.</p>
+
+</div>
+</div>
+<a id="ae7555c3e7e0b4e718fa950821eeceddb" name="ae7555c3e7e0b4e718fa950821eeceddb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7555c3e7e0b4e718fa950821eeceddb">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1ControlRig.html">ControlRig</a> &amp; eve::animation::ControlRig::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1ControlRig.html">ControlRig</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a862aaea28346f5a51b7c6c03eb8575bc" name="a862aaea28346f5a51b7c6c03eb8575bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a862aaea28346f5a51b7c6c03eb8575bc">&#9670;&#160;</a></span>sampleControls()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &gt; &gt; eve::animation::ControlRig::sampleControls </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>seconds</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sample parent-local control transforms in declaration order; returns owning values. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="namespaceeve_1_1animation.html#a1a2ffd146fc223f785b3f49cec7d3604">eve::animation::blendTRS()</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve_1_1animation.html#a86cee98dbd36031c3df0351772f3e6ca">eve::animation::constrainRigControl()</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a> , 以及 <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1animation_1_1ControlRig.html#a6959e876706feca7eefdc21d7b6a31dd">localFromWorld()</a> , 以及 <a class="el" href="classeve_1_1animation_1_1ControlRig.html#a0bfa234679bda7e6556bbac4bd766164">matchFK()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/animation/<a class="el" href="ControlRig_8h.html">ControlRig.h</a></li>
+<li>src/modules/animation/<a class="el" href="ControlRig_8cpp.html">ControlRig.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

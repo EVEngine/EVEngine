@@ -1,0 +1,453 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::raster_detail Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen_1_1raster__detail.html">raster_detail</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::raster_detail Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a878d586b5dd783ddf1a124a7a7429da8" id="r_a878d586b5dd783ddf1a124a7a7429da8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1raster__detail.html#a878d586b5dd783ddf1a124a7a7429da8">validRaster</a> (const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;map)</td></tr>
+<tr class="memdesc:a878d586b5dd783ddf1a124a7a7429da8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valid raster.  <br /></td></tr>
+<tr class="separator:a878d586b5dd783ddf1a124a7a7429da8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac70ee5cf2b438340799cdb35f5fd4165" id="r_ac70ee5cf2b438340799cdb35f5fd4165"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1raster__detail.html#ac70ee5cf2b438340799cdb35f5fd4165">invalid</a> (std::string <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>)</td></tr>
+<tr class="memdesc:ac70ee5cf2b438340799cdb35f5fd4165"><td class="mdescLeft">&#160;</td><td class="mdescRight">Invalid.  <br /></td></tr>
+<tr class="separator:ac70ee5cf2b438340799cdb35f5fd4165"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad50f779fc92a526a89c15c93db78a0de" id="r_ad50f779fc92a526a89c15c93db78a0de"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1raster__detail.html#ad50f779fc92a526a89c15c93db78a0de">isRepresentable</a> (double <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:ad50f779fc92a526a89c15c93db78a0de"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when representable.  <br /></td></tr>
+<tr class="separator:ad50f779fc92a526a89c15c93db78a0de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2fe0bd87c84c8eb21fae3f4f0f200722" id="r_a2fe0bd87c84c8eb21fae3f4f0f200722"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1raster__detail.html#a2fe0bd87c84c8eb21fae3f4f0f200722">textureSample</a> (const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;map, double <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, double <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="memdesc:a2fe0bd87c84c8eb21fae3f4f0f200722"><td class="mdescLeft">&#160;</td><td class="mdescRight">Texture sample.  <br /></td></tr>
+<tr class="separator:a2fe0bd87c84c8eb21fae3f4f0f200722"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41f6005867e523f5cdc2549335420b4b" id="r_a41f6005867e523f5cdc2549335420b4b"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1raster__detail.html#a41f6005867e523f5cdc2549335420b4b">sample</a> (const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;map, double <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, double <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="memdesc:a41f6005867e523f5cdc2549335420b4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample.  <br /></td></tr>
+<tr class="separator:a41f6005867e523f5cdc2549335420b4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b19b25bd92b98f1848e9e51c4cdc5b6" id="r_a7b19b25bd92b98f1848e9e51c4cdc5b6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1raster__detail.html#a7b19b25bd92b98f1848e9e51c4cdc5b6">publish</a> (<a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, std::vector&lt; float &gt; candidate)</td></tr>
+<tr class="memdesc:a7b19b25bd92b98f1848e9e51c4cdc5b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publish.  <br /></td></tr>
+<tr class="separator:a7b19b25bd92b98f1848e9e51c4cdc5b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a412aeb80b80cddc17dff26483ca1a32a" id="r_a412aeb80b80cddc17dff26483ca1a32a"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1raster__detail.html#a412aeb80b80cddc17dff26483ca1a32a">curveSample</a> (const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;<a class="el" href="TerrainGenerationSession_8cpp.html#a278e616fc7e696932a959a2290b83515">curve</a>, double <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a412aeb80b80cddc17dff26483ca1a32a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Curve sample.  <br /></td></tr>
+<tr class="separator:a412aeb80b80cddc17dff26483ca1a32a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="a412aeb80b80cddc17dff26483ca1a32a" name="a412aeb80b80cddc17dff26483ca1a32a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a412aeb80b80cddc17dff26483ca1a32a">&#9670;&#160;</a></span>curveSample()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::raster_detail::curveSample </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>curve</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Curve sample. </p>
+<p>Lerp.</p>
+
+<p class="reference">References <a class="el" href="TerrainGenerationSession_8cpp.html#a278e616fc7e696932a959a2290b83515">curve</a>, <a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, <a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainCollisionMaskStack.html#a4687df5638b8c821ed9c43371f4a0079">eve::procgen::TerrainCollisionMaskStack::apply()</a>, <a class="el" href="namespaceeve_1_1procgen.html#afe13234469bdf9ea33c6eafaa802629d">eve::procgen::applyTerrainHeightCurve()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a86ad7f83d67f58aeea5244331f6ce4d7">eve::procgen::applyTerrainStrength()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a2d7cbedf03a788815bd6a7e19155a431">eve::procgen::generateTerrainCurvatureMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a189d51e97e77fa8ffd2b039fe38a7975">eve::procgen::generateTerrainDistanceMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a1b52b1aa8c943e41548b6fbd2f0a24c6">eve::procgen::generateTerrainImageMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a221824707c7d46ffc56c879f51b59709">eve::procgen::generateTerrainNoiseMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a1ebe79352ae8f952f14e105202ad7ac4">eve::procgen::generateTerrainRangeMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad974aad7282051c5f9b942b586bd348a">eve::procgen::growShrinkTerrainMask()</a>, and <a class="el" href="namespaceeve_1_1procgen.html#a1e456dbc87e70bb73a5fb8c3be5a246a">eve::procgen::transformTerrainMask()</a>.</p>
+
+</div>
+</div>
+<a id="ac70ee5cf2b438340799cdb35f5fd4165" name="ac70ee5cf2b438340799cdb35f5fd4165"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac70ee5cf2b438340799cdb35f5fd4165">&#9670;&#160;</a></span>invalid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt; eve::procgen::raster_detail::invalid </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>message</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Invalid. </p>
+<p>Failure.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, and <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainSplatPalette.html#a662f806813dc82bdf12635e6f43701a0">eve::procgen::TerrainSplatPalette::addColor()</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainObjectPlacementSettings.html#aa01d6bbd3f3bcba48052d1ca9f8f56e8">eve::procgen::TerrainObjectPlacementSettings::addInstance()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainCollisionMaskStack.html#a4de8a51d4adae32acf356454ac7cdb00">eve::procgen::TerrainCollisionMaskStack::addLayer()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html#ae25ffa169d4b4a3845a03dd2f0b1c9c9">eve::procgen::GtsPackedLayerSet::addLayer()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPolygonMask.html#a5071eaea62ca24b76d6e15132d4b1228">eve::procgen::TerrainPolygonMask::addNode()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainMultiObjectWorkspace.html#a78433a20d6c702dfa29f09014fa97370">eve::procgen::TerrainMultiObjectWorkspace::addTile()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainWaterField.html#ade19636828f86c577f110282c07b47fa">eve::procgen::TerrainWaterField::advance()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainWaterField.html#a0433acfc7496460737475c3b79d54f91">eve::procgen::TerrainWaterField::advanceHydraulic()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a273f76b4c7d9747bb4ff832dbe134575">eve::procgen::analyzeTerrainTerraces()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainDetailLayer.html#a67b3cac93940a2984bee38b71dc2d154">eve::procgen::TerrainDetailLayer::apply()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainMultiObjectWorkspace.html#a90b124fa364f2a316079382709e8b270">eve::procgen::TerrainMultiObjectWorkspace::apply()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainCollisionMaskStack.html#a4687df5638b8c821ed9c43371f4a0079">eve::procgen::TerrainCollisionMaskStack::apply()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a33a1a7d915208556cf72be7707d14ed0">eve::procgen::applyTerrainContrast()</a>, <a class="el" href="namespaceeve_1_1procgen.html#afe13234469bdf9ea33c6eafaa802629d">eve::procgen::applyTerrainHeightCurve()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3b6874eafd605fc78e2588e69c9d70a6">eve::procgen::applyTerrainHeightmapRasterArithmetic()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aeeba0f09e127769ab179962498db4c91">eve::procgen::applyTerrainHeightmapScalarArithmetic()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a7714475aee7c5afce31730dff099af09">eve::procgen::applyTerrainHeightMix()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a432839f1f8b8d81d6bff2d8997089760">eve::procgen::applyTerrainLegacyDistributedErosion()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a18f013dc497456166f9b8441a37c1208">eve::procgen::applyTerrainLegacyHydraulic()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a499fecd3a4a882c98acfd02965f9858e">eve::procgen::applyTerrainLegacySteepestErosion()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a7e28618f26fc960f09f3544d746d3a7f">eve::procgen::applyTerrainPower()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab21f6100195e08e8e4e6cd077a9589da">eve::procgen::applyTerrainRidges()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ac7e126c84507014bf3de05cf542d02f7">eve::procgen::applyTerrainSediment()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a7b7912d3cf773f305c8e1ce139b549e5">eve::procgen::applyTerrainSmooth()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa0dbf8829c12ce3aa08a165718e9b635">eve::procgen::applyTerrainStamp()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a86ad7f83d67f58aeea5244331f6ce4d7">eve::procgen::applyTerrainStrength()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a1191c62836dd2aa349ae1ab451f185b4">eve::procgen::applyTerrainTerrace()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae0f9fb91821185f2cdbabe339ef5c7fb">eve::procgen::applyTerrainThermal()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainMeshStampBuilder.html#acf52dbc6b15fbb1970e4de2727bdf55a">eve::procgen::TerrainMeshStampBuilder::bake()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a01fcdb5111f7362374dba1e68fd1c7e7">eve::procgen::bakeGtsColorMapAlbedo()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae23b77edf3e94a82952510e2dcc0f5bd">eve::procgen::bakeGtsDetailSurface()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a66838f3e56aca534908ff6c2c648e6ba">eve::procgen::bakeGtsGeologicalSurface()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aeb3d65fa01aa4004a672853d1525e374">eve::procgen::bakeGtsMacroVariationAlbedo()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a81ab554183ca0623cf0c31f0cca315c1">eve::procgen::bakeGtsWeatherAlbedo()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ac0db7a1b123034a3885014f4e3415afb">eve::procgen::bakeGtsWeatherPbr()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a5fecc06e045f65bc56737538f3030632">eve::procgen::blendTerrainBrush()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a40605197ed6f4bab195cd7fea9d8c4c9">eve::procgen::blendTerrainMask()</a>, <a class="el" href="classeve_1_1procgen_1_1ArrowGenerator.html#a31f16c43b8a15760f8adb88aca14aac2">eve::procgen::ArrowGenerator::buildMeshResult()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainDetailLayer.html#a533e5e533abde6e9a8137025fb362ba6">eve::procgen::TerrainDetailLayer::clearResource()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a1a1eacd7a6b67b254ea2e73c5a7f8dfe">eve::procgen::combinePcgMaskMapChannels()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3ac4b07e9e7390960077b983ff05f41e">eve::procgen::configureTerrainBrushWorld()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a617e9824b2a643d99043545eb2a60671">eve::procgen::convolveTerrainHeightmap()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainGenerationSession.html#a31f87a1f7951eba18114111044464326">eve::procgen::TerrainGenerationSession::copySediment()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainGenerationSession.html#a70054d2d13a16e5e2b8ae8770e8ef4c2">eve::procgen::TerrainGenerationSession::copyTerrain()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a632c8da326a8d937ced0d19214e34e72">eve::procgen::copyTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a27577e595e578513ad6c698fca367af4">eve::procgen::copyTerrainHeightmapClamped()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a8be271ad4b4ad2e22f3eef6679477a2f">eve::procgen::deriveTerrainSlope()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainWaterField.html#a8fe93ada35e3ab177bf5c9d3cc116fe2">eve::procgen::TerrainWaterField::exportChannel()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aea01e44a2229528a09529dddbe759f54">eve::procgen::exportTerrainDetailPoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#add2f3396b7222f74f65994b04c76c4a7">eve::procgen::exportTerrainObjectPoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a332c6a228bfd9371bedfe8f9286291d7">eve::procgen::exportTerrainProbePoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad49bf6ac775b73fce21edd30dea35c0f">eve::procgen::exportTerrainTreePoints()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainGenerationSession.html#a3694e8878ff89ffea798649786880846">eve::procgen::TerrainGenerationSession::exportWater()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a5cbe096b8c8aff6d6850254b72ee3e8d">eve::procgen::fillTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#abbc5b97a82e05fb93a6207f82ec05a5c">eve::procgen::filterTerrainHeightmapNeighborhood()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3d602328d8cc3f0f1bcfec07651b277b">eve::procgen::flipTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a37f397b552116222c8cc56f0a91c54b6">eve::procgen::generateCabinet()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a08c7de459072d07d5b34df0fc8be2833">eve::procgen::generateGtsGlobalBlendDistance()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa8ee2c332c03c0d039ec0f940900d4c8">eve::procgen::generateTerrainConcavityMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a2d7cbedf03a788815bd6a7e19155a431">eve::procgen::generateTerrainCurvatureMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a189d51e97e77fa8ffd2b039fe38a7975">eve::procgen::generateTerrainDistanceMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad14c031abb6311674e3e5370b4dc55ba">eve::procgen::generateTerrainHeightmapAspect()</a>, <a class="el" href="namespaceeve_1_1procgen.html#affd921d530fc02ff3b90f6ab974f97a0">eve::procgen::generateTerrainHeightmapCurvature()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a16168e0f37f7c010586acf5365ca55b6">eve::procgen::generateTerrainHeightmapSlope()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a1b52b1aa8c943e41548b6fbd2f0a24c6">eve::procgen::generateTerrainImageMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a88ca469b2784ba7aa3f4f9b70c2bff9d">eve::procgen::generateTerrainImageMaskFromImage()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a221824707c7d46ffc56c879f51b59709">eve::procgen::generateTerrainNoiseMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a1ebe79352ae8f952f14e105202ad7ac4">eve::procgen::generateTerrainRangeMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a521ecf1bd89a4d5b1e880e316767e047">eve::procgen::generateTerrainTraversalCosts()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a07536f530737468b92c75864844fa090">eve::procgen::generateTerrainVelocityFlowMap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aced362fc1997805f8ec3a74a89bf45cf">eve::procgen::generateTerrainWaterFlowMap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad974aad7282051c5f9b942b586bd348a">eve::procgen::growShrinkTerrainMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#acd4526a9ab9ded75d9dd955d4fc7a65c">eve::procgen::lerpTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1detail.html#a51384a6bdb57f4e7eb5dbfe5c4525574">eve::procgen::detail::makeCircularArcXZ()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a0622a7286317609952d2a9f974c8cefc">eve::procgen::placePcgMaskMapTileInto()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab827375bd819e2db4edff6f9966b4682">eve::procgen::planGtsTerrainLodAssets()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a8f11843aa3311535cd14e4e030beb3a3">eve::procgen::quantizeTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a0da77c74cb5793a7f29de92b691281d1">eve::procgen::quantizeTerrainHeightmapTerraces()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPolygonMask.html#af76708862ba7a8558c5d8a60b353cd18">eve::procgen::TerrainPolygonMask::rasterize()</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainDetailLayer_1_1Impl.html#a1039668d6d58b4f70cb47bfb1032f2f4">eve::procgen::TerrainDetailLayer::Impl::rebuildTotals()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a02866a276ee755e5d3a0de4133a21d1c">eve::procgen::removeTerrainObjectPoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a8e03bfa6405dbb37e32e2a9b87595614">eve::procgen::removeTerrainTerraces()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a18b19025b38a6cdb42f7aa7c2091f289">eve::procgen::removeTerrainTreePoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3837a445981b5b555ab6ad3a5d404ed1">eve::procgen::rescaleTerrainTreePoints()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainGenerationSession.html#ad2de2e9f1995606c0f6d142ef53f08aa">eve::procgen::TerrainGenerationSession::reset()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainWaterField.html#ac4d5f5db20d3b7f0df382d70beb618c0">eve::procgen::TerrainWaterField::reset()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainDetailLayer.html#a34f325977d395b9273da090d3c1129a4">eve::procgen::TerrainDetailLayer::reset()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a8b0dd196edcd2b2135faa78ecb85dc05">eve::procgen::MeshBuild::restoreGroupData()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3874dc5bb2dfa28469d144cb2b8feb49">eve::procgen::revolveVesselSection()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainDetailLayer.html#a486bed2ce51416adace99268f6614fc3">eve::procgen::TerrainDetailLayer::sample()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainDetailLayer.html#addfb0014e7e85150d6ea22cd775b4ee0">eve::procgen::TerrainDetailLayer::sampleResource()</a>, <a class="el" href="classeve_1_1procgen_1_1ArrowGenerator.html#a756232b3dbe21a50cfb9e4dd013fdbc7">eve::procgen::ArrowGenerator::setBend()</a>, <a class="el" href="classeve_1_1procgen_1_1ArrowGenerator.html#a1c24cd0f4cd32dfd9503f8e505da2c0d">eve::procgen::ArrowGenerator::setBevel()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#ae141775902df49e4959222ab44a61c5a">eve::procgen::road::RoadNetwork::setEdgeLaneCounts()</a>, <a class="el" href="classeve_1_1procgen_1_1ArrowGenerator.html#abb78ad66d4a27eb024dc50981f7e9345">eve::procgen::ArrowGenerator::setEndpoints()</a>, <a class="el" href="classeve_1_1procgen_1_1ArrowGenerator.html#a40d98c612647be6a8718b6290946485e">eve::procgen::ArrowGenerator::setFlatProfile()</a>, <a class="el" href="classeve_1_1procgen_1_1ArrowGenerator.html#af8225b4e4f6659ed6ed366edbf758cc4">eve::procgen::ArrowGenerator::setHeadThicknessScale()</a>, <a class="el" href="classeve_1_1procgen_1_1ArrowGenerator.html#afb02c5db01dbff52461ee1a54c712cfa">eve::procgen::ArrowGenerator::setMode()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainGenerationSession.html#a817785bb08fb21c86382e2faa4dffc91">eve::procgen::TerrainGenerationSession::setOperationEnabled()</a>, <a class="el" href="classeve_1_1procgen_1_1ArrowGenerator.html#a162c12c422b1cfaef927792b5bf72dcb">eve::procgen::ArrowGenerator::setResolution()</a>, <a class="el" href="classeve_1_1procgen_1_1ArrowGenerator.html#ad3eb53e9324a7b651e61323bfd7fcb64">eve::procgen::ArrowGenerator::setSize()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainMeshStampBuilder.html#a522bc81f8dfe516348ad52dc6322eea9">eve::procgen::TerrainMeshStampBuilder::setSource()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6fe8486e409f9a76e0ca8b820a91553a">eve::procgen::setTerrainHeightmapColumn()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a231a05780be5f64a799da63586009013">eve::procgen::setTerrainHeightmapRow()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae345dd52cb270df95a85a61a76d275ce">eve::procgen::setTerrainHeightmapSafe()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a4a933b44cdc8f3afcc1c2225704f97b7">eve::procgen::smoothTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6012edd775ce9111ae52eddbcb63eba2">eve::procgen::smoothTerrainHeightmapRadius()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a76cb1dbed951153b3e213c4caea8c010">eve::procgen::smoothTerrainMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6ce8ba692785da89c63c622f0bcd8dd2">eve::procgen::transformTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a1e456dbc87e70bb73a5fb8c3be5a246a">eve::procgen::transformTerrainMask()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#add88b3e55d004641f929d1896aef0f16">eve::procgen::road::detail::validateRoadAuthoring()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a71eacd9f1e661ce91b78455f8d066a1d">eve::procgen::road::detail::validateSection()</a>.</p>
+
+</div>
+</div>
+<a id="ad50f779fc92a526a89c15c93db78a0de" name="ad50f779fc92a526a89c15c93db78a0de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad50f779fc92a526a89c15c93db78a0de">&#9670;&#160;</a></span>isRepresentable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::raster_detail::isRepresentable </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when representable. </p>
+<p>Isfinite.</p>
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainWaterField.html#ade19636828f86c577f110282c07b47fa">eve::procgen::TerrainWaterField::advance()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainCollisionMaskStack.html#a4687df5638b8c821ed9c43371f4a0079">eve::procgen::TerrainCollisionMaskStack::apply()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a33a1a7d915208556cf72be7707d14ed0">eve::procgen::applyTerrainContrast()</a>, <a class="el" href="namespaceeve_1_1procgen.html#afe13234469bdf9ea33c6eafaa802629d">eve::procgen::applyTerrainHeightCurve()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3b6874eafd605fc78e2588e69c9d70a6">eve::procgen::applyTerrainHeightmapRasterArithmetic()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aeeba0f09e127769ab179962498db4c91">eve::procgen::applyTerrainHeightmapScalarArithmetic()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a432839f1f8b8d81d6bff2d8997089760">eve::procgen::applyTerrainLegacyDistributedErosion()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a18f013dc497456166f9b8441a37c1208">eve::procgen::applyTerrainLegacyHydraulic()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a499fecd3a4a882c98acfd02965f9858e">eve::procgen::applyTerrainLegacySteepestErosion()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab2010be900fbb69330040a16c02163c7">eve::procgen::applyTerrainObjectsMultiTile()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a7e28618f26fc960f09f3544d746d3a7f">eve::procgen::applyTerrainPower()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aba949c8b6758102c068948b80b663f69">eve::procgen::applyTerrainProbesMultiTile()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ac7e126c84507014bf3de05cf542d02f7">eve::procgen::applyTerrainSediment()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a7b7912d3cf773f305c8e1ce139b549e5">eve::procgen::applyTerrainSmooth()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa0dbf8829c12ce3aa08a165718e9b635">eve::procgen::applyTerrainStamp()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a86ad7f83d67f58aeea5244331f6ce4d7">eve::procgen::applyTerrainStrength()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a1191c62836dd2aa349ae1ab451f185b4">eve::procgen::applyTerrainTerrace()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae0f9fb91821185f2cdbabe339ef5c7fb">eve::procgen::applyTerrainThermal()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6968f8bb8e8675bf1bf67bae601473c3">eve::procgen::applyTerrainTreesMultiTile()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainMeshStampBuilder.html#acf52dbc6b15fbb1970e4de2727bdf55a">eve::procgen::TerrainMeshStampBuilder::bake()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa74559bc50ee339384dbe8a6c1f44aa1">eve::procgen::bakeTerrainCurveTexture()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a5fecc06e045f65bc56737538f3030632">eve::procgen::blendTerrainBrush()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a40605197ed6f4bab195cd7fea9d8c4c9">eve::procgen::blendTerrainMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3ac4b07e9e7390960077b983ff05f41e">eve::procgen::configureTerrainBrushWorld()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a617e9824b2a643d99043545eb2a60671">eve::procgen::convolveTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aea01e44a2229528a09529dddbe759f54">eve::procgen::exportTerrainDetailPoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#add2f3396b7222f74f65994b04c76c4a7">eve::procgen::exportTerrainObjectPoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a332c6a228bfd9371bedfe8f9286291d7">eve::procgen::exportTerrainProbePoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad49bf6ac775b73fce21edd30dea35c0f">eve::procgen::exportTerrainTreePoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa8ee2c332c03c0d039ec0f940900d4c8">eve::procgen::generateTerrainConcavityMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a2d7cbedf03a788815bd6a7e19155a431">eve::procgen::generateTerrainCurvatureMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad14c031abb6311674e3e5370b4dc55ba">eve::procgen::generateTerrainHeightmapAspect()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a16168e0f37f7c010586acf5365ca55b6">eve::procgen::generateTerrainHeightmapSlope()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a1b52b1aa8c943e41548b6fbd2f0a24c6">eve::procgen::generateTerrainImageMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a221824707c7d46ffc56c879f51b59709">eve::procgen::generateTerrainNoiseMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a521ecf1bd89a4d5b1e880e316767e047">eve::procgen::generateTerrainTraversalCosts()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a07536f530737468b92c75864844fa090">eve::procgen::generateTerrainVelocityFlowMap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aced362fc1997805f8ec3a74a89bf45cf">eve::procgen::generateTerrainWaterFlowMap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad974aad7282051c5f9b942b586bd348a">eve::procgen::growShrinkTerrainMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#acd4526a9ab9ded75d9dd955d4fc7a65c">eve::procgen::lerpTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a8f11843aa3311535cd14e4e030beb3a3">eve::procgen::quantizeTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a0da77c74cb5793a7f29de92b691281d1">eve::procgen::quantizeTerrainHeightmapTerraces()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a8e03bfa6405dbb37e32e2a9b87595614">eve::procgen::removeTerrainTerraces()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3837a445981b5b555ab6ad3a5d404ed1">eve::procgen::rescaleTerrainTreePoints()</a>, and <a class="el" href="namespaceeve_1_1procgen.html#a6ce8ba692785da89c63c622f0bcd8dd2">eve::procgen::transformTerrainHeightmap()</a>.</p>
+
+</div>
+</div>
+<a id="a7b19b25bd92b98f1848e9e51c4cdc5b6" name="a7b19b25bd92b98f1848e9e51c4cdc5b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b19b25bd92b98f1848e9e51c4cdc5b6">&#9670;&#160;</a></span>publish()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt; eve::procgen::raster_detail::publish </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; float &gt;&#160;</td>
+          <td class="paramname"><em>candidate</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Publish. </p>
+<p>Success.</p>
+
+<p class="reference">References <a class="el" href="Coupling3DStep_8cpp.html#a1e97de47a8a461255d7e9130c8fcdee2">changed</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a273f76b4c7d9747bb4ff832dbe134575">eve::procgen::analyzeTerrainTerraces()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainCollisionMaskStack.html#a4687df5638b8c821ed9c43371f4a0079">eve::procgen::TerrainCollisionMaskStack::apply()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a33a1a7d915208556cf72be7707d14ed0">eve::procgen::applyTerrainContrast()</a>, <a class="el" href="namespaceeve_1_1procgen.html#afe13234469bdf9ea33c6eafaa802629d">eve::procgen::applyTerrainHeightCurve()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3b6874eafd605fc78e2588e69c9d70a6">eve::procgen::applyTerrainHeightmapRasterArithmetic()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aeeba0f09e127769ab179962498db4c91">eve::procgen::applyTerrainHeightmapScalarArithmetic()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a7714475aee7c5afce31730dff099af09">eve::procgen::applyTerrainHeightMix()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a432839f1f8b8d81d6bff2d8997089760">eve::procgen::applyTerrainLegacyDistributedErosion()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a499fecd3a4a882c98acfd02965f9858e">eve::procgen::applyTerrainLegacySteepestErosion()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a7e28618f26fc960f09f3544d746d3a7f">eve::procgen::applyTerrainPower()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab21f6100195e08e8e4e6cd077a9589da">eve::procgen::applyTerrainRidges()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a7b7912d3cf773f305c8e1ce139b549e5">eve::procgen::applyTerrainSmooth()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa0dbf8829c12ce3aa08a165718e9b635">eve::procgen::applyTerrainStamp()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a86ad7f83d67f58aeea5244331f6ce4d7">eve::procgen::applyTerrainStrength()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a1191c62836dd2aa349ae1ab451f185b4">eve::procgen::applyTerrainTerrace()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a5fecc06e045f65bc56737538f3030632">eve::procgen::blendTerrainBrush()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a40605197ed6f4bab195cd7fea9d8c4c9">eve::procgen::blendTerrainMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a617e9824b2a643d99043545eb2a60671">eve::procgen::convolveTerrainHeightmap()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainBakedMaskCache.html#ae6caeb9dfb963c3c00ca89482b125798">eve::procgen::TerrainBakedMaskCache::copyMask()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainGenerationSession.html#a31f87a1f7951eba18114111044464326">eve::procgen::TerrainGenerationSession::copySediment()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainGenerationSession.html#a70054d2d13a16e5e2b8ae8770e8ef4c2">eve::procgen::TerrainGenerationSession::copyTerrain()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a632c8da326a8d937ced0d19214e34e72">eve::procgen::copyTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a27577e595e578513ad6c698fca367af4">eve::procgen::copyTerrainHeightmapClamped()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainMultiTileWorkspace.html#a57355ad53b265963f330bcfa6264dd9e">eve::procgen::TerrainMultiTileWorkspace::copyTile()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a8be271ad4b4ad2e22f3eef6679477a2f">eve::procgen::deriveTerrainSlope()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainWaterField.html#a8fe93ada35e3ab177bf5c9d3cc116fe2">eve::procgen::TerrainWaterField::exportChannel()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a5cbe096b8c8aff6d6850254b72ee3e8d">eve::procgen::fillTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#abbc5b97a82e05fb93a6207f82ec05a5c">eve::procgen::filterTerrainHeightmapNeighborhood()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa8ee2c332c03c0d039ec0f940900d4c8">eve::procgen::generateTerrainConcavityMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a2d7cbedf03a788815bd6a7e19155a431">eve::procgen::generateTerrainCurvatureMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a189d51e97e77fa8ffd2b039fe38a7975">eve::procgen::generateTerrainDistanceMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a96d24705a95fe97a4f19b8e6c493e16c">eve::procgen::generateTerrainErosionMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad14c031abb6311674e3e5370b4dc55ba">eve::procgen::generateTerrainHeightmapAspect()</a>, <a class="el" href="namespaceeve_1_1procgen.html#affd921d530fc02ff3b90f6ab974f97a0">eve::procgen::generateTerrainHeightmapCurvature()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a16168e0f37f7c010586acf5365ca55b6">eve::procgen::generateTerrainHeightmapSlope()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a1b52b1aa8c943e41548b6fbd2f0a24c6">eve::procgen::generateTerrainImageMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a221824707c7d46ffc56c879f51b59709">eve::procgen::generateTerrainNoiseMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a1ebe79352ae8f952f14e105202ad7ac4">eve::procgen::generateTerrainRangeMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a521ecf1bd89a4d5b1e880e316767e047">eve::procgen::generateTerrainTraversalCosts()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a07536f530737468b92c75864844fa090">eve::procgen::generateTerrainVelocityFlowMap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aced362fc1997805f8ec3a74a89bf45cf">eve::procgen::generateTerrainWaterFlowMap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad974aad7282051c5f9b942b586bd348a">eve::procgen::growShrinkTerrainMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#acd4526a9ab9ded75d9dd955d4fc7a65c">eve::procgen::lerpTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a8f11843aa3311535cd14e4e030beb3a3">eve::procgen::quantizeTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a0da77c74cb5793a7f29de92b691281d1">eve::procgen::quantizeTerrainHeightmapTerraces()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPolygonMask.html#af76708862ba7a8558c5d8a60b353cd18">eve::procgen::TerrainPolygonMask::rasterize()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a8e03bfa6405dbb37e32e2a9b87595614">eve::procgen::removeTerrainTerraces()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6fe8486e409f9a76e0ca8b820a91553a">eve::procgen::setTerrainHeightmapColumn()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a231a05780be5f64a799da63586009013">eve::procgen::setTerrainHeightmapRow()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae345dd52cb270df95a85a61a76d275ce">eve::procgen::setTerrainHeightmapSafe()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a4a933b44cdc8f3afcc1c2225704f97b7">eve::procgen::smoothTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6012edd775ce9111ae52eddbcb63eba2">eve::procgen::smoothTerrainHeightmapRadius()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a76cb1dbed951153b3e213c4caea8c010">eve::procgen::smoothTerrainMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6ce8ba692785da89c63c622f0bcd8dd2">eve::procgen::transformTerrainHeightmap()</a>, and <a class="el" href="namespaceeve_1_1procgen.html#a1e456dbc87e70bb73a5fb8c3be5a246a">eve::procgen::transformTerrainMask()</a>.</p>
+
+</div>
+</div>
+<a id="a41f6005867e523f5cdc2549335420b4b" name="a41f6005867e523f5cdc2549335420b4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41f6005867e523f5cdc2549335420b4b">&#9670;&#160;</a></span>sample()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::raster_detail::sample </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>map</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>u</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>v</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sample. </p>
+<p>Lerp.</p>
+
+<p class="reference">References <a class="el" href="WorldAnchorProjection_8cpp.html#a37c03c265e1d827465e655cfcc52976b">bottom</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#a14a4d05fb5bc0e9f5791ec98449c7856">eve::procgen::Heightmap::getHeight()</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#aefd7ef06b9f8ebf2c63b8548741dfe27">eve::procgen::Heightmap::getWidth()</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#abfce3ff058b6f39658192520a332f312">eve::procgen::Heightmap::height()</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a8f53a853d53616e68dce5e5688ea3311">top</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, <a class="el" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="el" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a>, and <a class="el" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#ab2010be900fbb69330040a16c02163c7">eve::procgen::applyTerrainObjectsMultiTile()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa0dbf8829c12ce3aa08a165718e9b635">eve::procgen::applyTerrainStamp()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6968f8bb8e8675bf1bf67bae601473c3">eve::procgen::applyTerrainTreesMultiTile()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab16821a049bb30216f1677a73284e038">eve::procgen::bakeGtsTerrainVertexColorsInto()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa74559bc50ee339384dbe8a6c1f44aa1">eve::procgen::bakeTerrainCurveTexture()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#a9ef0cae04e70da907547149e334544f8">eve::procgen::TerrainStreamingCache::buildWindow()</a>, <a class="el" href="classeve_1_1procgen_1_1SplinePath.html#aebcc1f55e9dc4b84afce1832ecb61168">eve::procgen::SplinePath::closestPointResult()</a>, <a class="el" href="classeve_1_1procgen_1_1PbrComposition.html#a018ce5a16501c4f2e3c1defa30b6ca53">eve::procgen::PbrComposition::compile()</a>, <a class="el" href="classeve_1_1procgen_1_1SplinePath.html#ab5ea7661bf9f48b1d6ee5ccfd81fefd6">eve::procgen::SplinePath::evaluateDistanceResult()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aea01e44a2229528a09529dddbe759f54">eve::procgen::exportTerrainDetailPoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#add2f3396b7222f74f65994b04c76c4a7">eve::procgen::exportTerrainObjectPoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad49bf6ac775b73fce21edd30dea35c0f">eve::procgen::exportTerrainTreePoints()</a>, <a class="el" href="classeve_1_1procgen_1_1EverydayMaterials.html#a3b687113490b094c430affa78753f525">eve::procgen::EverydayMaterials::generate()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa8ee2c332c03c0d039ec0f940900d4c8">eve::procgen::generateTerrainConcavityMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#af83a8a543cc895041dab31d6fc4c45b9">eve::procgen::heightToNormalImage()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1cave__detail.html#a1f67ac63340b3ccb239bd5d4998d0980">eve::procgen::cave_detail::latticeNoise()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#aa1e3fd43c8672e1d1e8fa7df89d74f4b">eve::procgen::road::detail::loftProfileClean()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a0622a7286317609952d2a9f974c8cefc">eve::procgen::placePcgMaskMapTileInto()</a>, <a class="el" href="classeve_1_1procgen_1_1SplinePath.html#a9f290a891bc205079fe12314871b9ee4">eve::procgen::SplinePath::polylineResult()</a>, <a class="el" href="classeve_1_1procgen_1_1SplineDistribution.html#a5ace34001653cda30b643a258e78ca12">eve::procgen::SplineDistribution::sampleResult()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#aef367c3d1aabb8e6b1d3e96c1dbe348e">eve::procgen::road::detail::sampleRoadParametricFrames()</a>, <a class="el" href="classeve_1_1procgen_1_1SpatialData.html#a19d8c38a6dce6f4a408588fb5f1e4073">eve::procgen::SpatialData::SpatialData()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#afbf951c5df3be9982a5956420e4a2647">eve::procgen::road::detail::splitRoadAuthoring()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainSampler.html#a2106b309db7b9a72ddb7a2a3bec31572">eve::procgen::TerrainSampler::TerrainSampler()</a>, and <a class="el" href="classeve_1_1procgen_1_1SplinePath.html#afb4555668ee33b4f3bc5838d0614324c">eve::procgen::SplinePath::travelFrameResult()</a>.</p>
+
+</div>
+</div>
+<a id="a2fe0bd87c84c8eb21fae3f4f0f200722" name="a2fe0bd87c84c8eb21fae3f4f0f200722"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fe0bd87c84c8eb21fae3f4f0f200722">&#9670;&#160;</a></span>textureSample()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::raster_detail::textureSample </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>map</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>u</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>v</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Texture sample. </p>
+<p>Lerp.</p>
+<p>Lerp.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#a14a4d05fb5bc0e9f5791ec98449c7856">eve::procgen::Heightmap::getHeight()</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#aefd7ef06b9f8ebf2c63b8548741dfe27">eve::procgen::Heightmap::getWidth()</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#abfce3ff058b6f39658192520a332f312">eve::procgen::Heightmap::height()</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, <a class="el" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainCollisionMaskStack.html#a4687df5638b8c821ed9c43371f4a0079">eve::procgen::TerrainCollisionMaskStack::apply()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aba949c8b6758102c068948b80b663f69">eve::procgen::applyTerrainProbesMultiTile()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a5fecc06e045f65bc56737538f3030632">eve::procgen::blendTerrainBrush()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainBakedMaskCache.html#ae6caeb9dfb963c3c00ca89482b125798">eve::procgen::TerrainBakedMaskCache::copyMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#add2f3396b7222f74f65994b04c76c4a7">eve::procgen::exportTerrainObjectPoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a332c6a228bfd9371bedfe8f9286291d7">eve::procgen::exportTerrainProbePoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad49bf6ac775b73fce21edd30dea35c0f">eve::procgen::exportTerrainTreePoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a2d7cbedf03a788815bd6a7e19155a431">eve::procgen::generateTerrainCurvatureMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a1b52b1aa8c943e41548b6fbd2f0a24c6">eve::procgen::generateTerrainImageMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad974aad7282051c5f9b942b586bd348a">eve::procgen::growShrinkTerrainMask()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPolygonMask.html#af76708862ba7a8558c5d8a60b353cd18">eve::procgen::TerrainPolygonMask::rasterize()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a02866a276ee755e5d3a0de4133a21d1c">eve::procgen::removeTerrainObjectPoints()</a>, and <a class="el" href="namespaceeve_1_1procgen.html#a18b19025b38a6cdb42f7aa7c2091f289">eve::procgen::removeTerrainTreePoints()</a>.</p>
+
+</div>
+</div>
+<a id="a878d586b5dd783ddf1a124a7a7429da8" name="a878d586b5dd783ddf1a124a7a7429da8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a878d586b5dd783ddf1a124a7a7429da8">&#9670;&#160;</a></span>validRaster()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::raster_detail::validRaster </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>map</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Valid raster. </p>
+<p>All of.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#a471826694bbbe6ff5975f5d0a03efc79">eve::procgen::Heightmap::data()</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#a14a4d05fb5bc0e9f5791ec98449c7856">eve::procgen::Heightmap::getHeight()</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#aefd7ef06b9f8ebf2c63b8548741dfe27">eve::procgen::Heightmap::getWidth()</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1GtsHeightBlendSet.html#a490ce91c8988074220b99edc5ccd40be">eve::procgen::GtsHeightBlendSet::addLayer()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainCollisionMaskStack.html#a4de8a51d4adae32acf356454ac7cdb00">eve::procgen::TerrainCollisionMaskStack::addLayer()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainMultiTileWorkspace.html#a9b85557c7f79eeff5b7db518b51690c1">eve::procgen::TerrainMultiTileWorkspace::addTile()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainMultiObjectWorkspace.html#a78433a20d6c702dfa29f09014fa97370">eve::procgen::TerrainMultiObjectWorkspace::addTile()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainMultiTreeWorkspace.html#a5b63f39b54d3ecc4259dcbabdb1fa4a6">eve::procgen::TerrainMultiTreeWorkspace::addTile()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainWaterField.html#ade19636828f86c577f110282c07b47fa">eve::procgen::TerrainWaterField::advance()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainWaterField.html#a0433acfc7496460737475c3b79d54f91">eve::procgen::TerrainWaterField::advanceHydraulic()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainCollisionMaskStack.html#a4687df5638b8c821ed9c43371f4a0079">eve::procgen::TerrainCollisionMaskStack::apply()</a>, <a class="el" href="namespaceeve_1_1procgen.html#afe13234469bdf9ea33c6eafaa802629d">eve::procgen::applyTerrainHeightCurve()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3b6874eafd605fc78e2588e69c9d70a6">eve::procgen::applyTerrainHeightmapRasterArithmetic()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aeeba0f09e127769ab179962498db4c91">eve::procgen::applyTerrainHeightmapScalarArithmetic()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a7714475aee7c5afce31730dff099af09">eve::procgen::applyTerrainHeightMix()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a432839f1f8b8d81d6bff2d8997089760">eve::procgen::applyTerrainLegacyDistributedErosion()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a18f013dc497456166f9b8441a37c1208">eve::procgen::applyTerrainLegacyHydraulic()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a499fecd3a4a882c98acfd02965f9858e">eve::procgen::applyTerrainLegacySteepestErosion()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab2010be900fbb69330040a16c02163c7">eve::procgen::applyTerrainObjectsMultiTile()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aba949c8b6758102c068948b80b663f69">eve::procgen::applyTerrainProbesMultiTile()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ac7e126c84507014bf3de05cf542d02f7">eve::procgen::applyTerrainSediment()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa0dbf8829c12ce3aa08a165718e9b635">eve::procgen::applyTerrainStamp()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a23bfb193d513bad27ffcd93b273ea77a">eve::procgen::applyTerrainStampMultiTile()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a86ad7f83d67f58aeea5244331f6ce4d7">eve::procgen::applyTerrainStrength()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae0f9fb91821185f2cdbabe339ef5c7fb">eve::procgen::applyTerrainThermal()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6968f8bb8e8675bf1bf67bae601473c3">eve::procgen::applyTerrainTreesMultiTile()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainMeshStampBuilder.html#acf52dbc6b15fbb1970e4de2727bdf55a">eve::procgen::TerrainMeshStampBuilder::bake()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a01fcdb5111f7362374dba1e68fd1c7e7">eve::procgen::bakeGtsColorMapAlbedo()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae23b77edf3e94a82952510e2dcc0f5bd">eve::procgen::bakeGtsDetailSurface()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a66838f3e56aca534908ff6c2c648e6ba">eve::procgen::bakeGtsGeologicalSurface()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a81ab554183ca0623cf0c31f0cca315c1">eve::procgen::bakeGtsWeatherAlbedo()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ac0db7a1b123034a3885014f4e3415afb">eve::procgen::bakeGtsWeatherPbr()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa74559bc50ee339384dbe8a6c1f44aa1">eve::procgen::bakeTerrainCurveTexture()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a5fecc06e045f65bc56737538f3030632">eve::procgen::blendTerrainBrush()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a40605197ed6f4bab195cd7fea9d8c4c9">eve::procgen::blendTerrainMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a617e9824b2a643d99043545eb2a60671">eve::procgen::convolveTerrainHeightmap()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainBakedMaskCache.html#ae6caeb9dfb963c3c00ca89482b125798">eve::procgen::TerrainBakedMaskCache::copyMask()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainGenerationSession.html#a31f87a1f7951eba18114111044464326">eve::procgen::TerrainGenerationSession::copySediment()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainGenerationSession.html#a70054d2d13a16e5e2b8ae8770e8ef4c2">eve::procgen::TerrainGenerationSession::copyTerrain()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a632c8da326a8d937ced0d19214e34e72">eve::procgen::copyTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a27577e595e578513ad6c698fca367af4">eve::procgen::copyTerrainHeightmapClamped()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainMultiTileWorkspace.html#a57355ad53b265963f330bcfa6264dd9e">eve::procgen::TerrainMultiTileWorkspace::copyTile()</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainGenerationSession_1_1Impl.html#ae0b152f7c1c716bf49afa5e7bf26cc12">eve::procgen::TerrainGenerationSession::Impl::editable()</a>, <a class="el" href="classeve_1_1procgen_1_1PcgRuntimeStamper.html#aeb63885dedfd037d166f0b9faed7b09b">eve::procgen::PcgRuntimeStamper::execute()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainWaterField.html#a8fe93ada35e3ab177bf5c9d3cc116fe2">eve::procgen::TerrainWaterField::exportChannel()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aea01e44a2229528a09529dddbe759f54">eve::procgen::exportTerrainDetailPoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#add2f3396b7222f74f65994b04c76c4a7">eve::procgen::exportTerrainObjectPoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a332c6a228bfd9371bedfe8f9286291d7">eve::procgen::exportTerrainProbePoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad49bf6ac775b73fce21edd30dea35c0f">eve::procgen::exportTerrainTreePoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a5cbe096b8c8aff6d6850254b72ee3e8d">eve::procgen::fillTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#abbc5b97a82e05fb93a6207f82ec05a5c">eve::procgen::filterTerrainHeightmapNeighborhood()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3d602328d8cc3f0f1bcfec07651b277b">eve::procgen::flipTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a08c7de459072d07d5b34df0fc8be2833">eve::procgen::generateGtsGlobalBlendDistance()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa8ee2c332c03c0d039ec0f940900d4c8">eve::procgen::generateTerrainConcavityMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a2d7cbedf03a788815bd6a7e19155a431">eve::procgen::generateTerrainCurvatureMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a189d51e97e77fa8ffd2b039fe38a7975">eve::procgen::generateTerrainDistanceMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a16168e0f37f7c010586acf5365ca55b6">eve::procgen::generateTerrainHeightmapSlope()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a1b52b1aa8c943e41548b6fbd2f0a24c6">eve::procgen::generateTerrainImageMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a88ca469b2784ba7aa3f4f9b70c2bff9d">eve::procgen::generateTerrainImageMaskFromImage()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a221824707c7d46ffc56c879f51b59709">eve::procgen::generateTerrainNoiseMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a521ecf1bd89a4d5b1e880e316767e047">eve::procgen::generateTerrainTraversalCosts()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a07536f530737468b92c75864844fa090">eve::procgen::generateTerrainVelocityFlowMap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aced362fc1997805f8ec3a74a89bf45cf">eve::procgen::generateTerrainWaterFlowMap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad974aad7282051c5f9b942b586bd348a">eve::procgen::growShrinkTerrainMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#acd4526a9ab9ded75d9dd955d4fc7a65c">eve::procgen::lerpTerrainHeightmap()</a>, <a class="el" href="classeve_1_1procgen_1_1PcgRuntimeStamper.html#aaca6634e6fb21eef59a28e093100efec">eve::procgen::PcgRuntimeStamper::loadStamp()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa607a134dcf2ff757ba0b34ba5bfb983">eve::procgen::measureTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aff2599121db887b306495f8d5ce6a597">eve::procgen::measureTerrainHeightmapSlope()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a266c55670a0181e16ea46336099f80b9">eve::procgen::paintTerrainSplatLayerMultiTile()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a8f11843aa3311535cd14e4e030beb3a3">eve::procgen::quantizeTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a0da77c74cb5793a7f29de92b691281d1">eve::procgen::quantizeTerrainHeightmapTerraces()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPolygonMask.html#af76708862ba7a8558c5d8a60b353cd18">eve::procgen::TerrainPolygonMask::rasterize()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a02866a276ee755e5d3a0de4133a21d1c">eve::procgen::removeTerrainObjectPoints()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a18b19025b38a6cdb42f7aa7c2091f289">eve::procgen::removeTerrainTreePoints()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainGenerationSession.html#ad2de2e9f1995606c0f6d142ef53f08aa">eve::procgen::TerrainGenerationSession::reset()</a>, <a class="el" href="namespaceeve_1_1procgen.html#acd398dcfe0bcf664f801976ba8c908aa">eve::procgen::sampleTerrainHeightmapNormalized()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a8c176244f995b767a7756cbe33f72e65">eve::procgen::sampleTerrainHeightmapSafe()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6fe8486e409f9a76e0ca8b820a91553a">eve::procgen::setTerrainHeightmapColumn()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a231a05780be5f64a799da63586009013">eve::procgen::setTerrainHeightmapRow()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae345dd52cb270df95a85a61a76d275ce">eve::procgen::setTerrainHeightmapSafe()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a4a933b44cdc8f3afcc1c2225704f97b7">eve::procgen::smoothTerrainHeightmap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6012edd775ce9111ae52eddbcb63eba2">eve::procgen::smoothTerrainHeightmapRadius()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a76cb1dbed951153b3e213c4caea8c010">eve::procgen::smoothTerrainMask()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa0a26fc4984267c07719726821f66f84">eve::procgen::stitchTerrainHeightmaps()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainBakedMaskCache.html#a959b51f6b4bf2e1f08f8deacc03f1f4b">eve::procgen::TerrainBakedMaskCache::store()</a>, and <a class="el" href="namespaceeve_1_1procgen.html#a6ce8ba692785da89c63c622f0bcd8dd2">eve::procgen::transformTerrainHeightmap()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

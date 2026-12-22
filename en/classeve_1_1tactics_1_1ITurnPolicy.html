@@ -1,0 +1,317 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::tactics::ITurnPolicy Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1tactics.html">tactics</a></li><li class="navelem"><a class="el" href="classeve_1_1tactics_1_1ITurnPolicy.html">ITurnPolicy</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1tactics_1_1ITurnPolicy-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::tactics::ITurnPolicy Class Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>One deterministic unit-activation ordering strategy.  
+ <a href="classeve_1_1tactics_1_1ITurnPolicy.html#details">More...</a></p>
+
+<p><code>#include &lt;TurnPolicy.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a63b02373b060d205561b18a5ca171a55" id="r_a63b02373b060d205561b18a5ca171a55"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tactics_1_1ITurnPolicy.html#a63b02373b060d205561b18a5ca171a55">~ITurnPolicy</a> ()=default</td></tr>
+<tr class="memdesc:a63b02373b060d205561b18a5ca171a55"><td class="mdescLeft">&#160;</td><td class="mdescRight">I turn policy.  <br /></td></tr>
+<tr class="separator:a63b02373b060d205561b18a5ca171a55"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a166c77512b0e532d19bbd7063958094f" id="r_a166c77512b0e532d19bbd7063958094f"><td class="memItemLeft" align="right" valign="top">virtual std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tactics_1_1ITurnPolicy.html#a166c77512b0e532d19bbd7063958094f">id</a> () const noexcept=0</td></tr>
+<tr class="memdesc:a166c77512b0e532d19bbd7063958094f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the stable protocol id this policy is registered under.  <br /></td></tr>
+<tr class="separator:a166c77512b0e532d19bbd7063958094f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59f309418f85fe026c8affa6897724f9" id="r_a59f309418f85fe026c8affa6897724f9"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="namespaceeve_1_1tactics.html#aa0b0002f176e1c38d286bfad13aeb72f">TurnOrder</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tactics_1_1ITurnPolicy.html#a59f309418f85fe026c8affa6897724f9">order</a> (const <a class="el" href="classeve_1_1tactics_1_1Battle.html">Battle</a> &amp;battle, const <a class="el" href="structeve_1_1tactics_1_1UnitOrder.html">UnitOrder</a> &amp;<a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, const <a class="el" href="structeve_1_1tactics_1_1UnitOrder.html">UnitOrder</a> &amp;<a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>) const =0</td></tr>
+<tr class="memdesc:a59f309418f85fe026c8affa6897724f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report the order of two units in the current round.  <br /></td></tr>
+<tr class="separator:a59f309418f85fe026c8affa6897724f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a11d525541453b193fb1287fa7cf846ed" id="r_a11d525541453b193fb1287fa7cf846ed"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="structeve_1_1tactics_1_1ChargeModel.html">ChargeModel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tactics_1_1ITurnPolicy.html#a11d525541453b193fb1287fa7cf846ed">chargeModel</a> (const <a class="el" href="classeve_1_1tactics_1_1Battle.html">Battle</a> &amp;battle) const</td></tr>
+<tr class="memdesc:a11d525541453b193fb1287fa7cf846ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Declare the charge rule this policy schedules by.  <br /></td></tr>
+<tr class="separator:a11d525541453b193fb1287fa7cf846ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>One deterministic unit-activation ordering strategy. </p>
+<p>A policy answers exactly one question — which of two units acts first inside a round — so policies cannot reach into resource resets, events or objectives. The caller owns the canonical-subject tie-break, which means every policy is automatically deterministic on equal keys and cannot restate that rule.</p>
+<p>Implementations are stateless value-like objects shared across battles. They must be pure: no clock reads, no random draws, no mutation of the battle. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a63b02373b060d205561b18a5ca171a55" name="a63b02373b060d205561b18a5ca171a55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63b02373b060d205561b18a5ca171a55">&#9670;&#160;</a></span>~ITurnPolicy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual eve::tactics::ITurnPolicy::~ITurnPolicy </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>I turn policy. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a11d525541453b193fb1287fa7cf846ed" name="a11d525541453b193fb1287fa7cf846ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11d525541453b193fb1287fa7cf846ed">&#9670;&#160;</a></span>chargeModel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1tactics_1_1ChargeModel.html">ChargeModel</a> eve::tactics::ITurnPolicy::chargeModel </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1tactics_1_1Battle.html">Battle</a> &amp;&#160;</td>
+          <td class="paramname"><em>battle</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Declare the charge rule this policy schedules by. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">battle</td><td>Read-only battle, for policies whose charge rule depends on it. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The charge rule; the default reports "no charge model". </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Implementations must be pure and must return the same value for the same battle state: the rule is applied to persisted per-unit charge, so a rule that changed between calls would make a restored battle schedule differently from the one that was saved. A rule with <code>threshold &gt; 0</code> must advance some unit's charge every round, or the round machine can never make progress; <code><a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#aec3aa8de9f2e0604d765cd6a8bb54795" title="Start a configured battle and emit battle.started.">BattleSystem::start</a></code> refuses a battle whose units could never reach that threshold. </dd></dl>
+
+</div>
+</div>
+<a id="a166c77512b0e532d19bbd7063958094f" name="a166c77512b0e532d19bbd7063958094f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a166c77512b0e532d19bbd7063958094f">&#9670;&#160;</a></span>id()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::string_view eve::tactics::ITurnPolicy::id </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the stable protocol id this policy is registered under. </p>
+
+</div>
+</div>
+<a id="a59f309418f85fe026c8affa6897724f9" name="a59f309418f85fe026c8affa6897724f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59f309418f85fe026c8affa6897724f9">&#9670;&#160;</a></span>order()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="namespaceeve_1_1tactics.html#aa0b0002f176e1c38d286bfad13aeb72f">TurnOrder</a> eve::tactics::ITurnPolicy::order </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1tactics_1_1Battle.html">Battle</a> &amp;&#160;</td>
+          <td class="paramname"><em>battle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1tactics_1_1UnitOrder.html">UnitOrder</a> &amp;&#160;</td>
+          <td class="paramname"><em>left</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1tactics_1_1UnitOrder.html">UnitOrder</a> &amp;&#160;</td>
+          <td class="paramname"><em>right</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Report the order of two units in the current round. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">battle</td><td>Read-only battle, for policies that depend on round or phase. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Which unit acts first, or <code>Equivalent</code> when the policy has no opinion and the caller's canonical tie-break must decide. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Must be antisymmetric and transitive over the three outcomes, so the caller can sort with it: <code><a class="el" href="MeshContactBlend_8cpp.html#a60a7fb4d9322c3ce2c36a55154a398bd">order(a,b)</a></code> and <code><a class="el" href="MeshContactBlend_8cpp.html#a60a7fb4d9322c3ce2c36a55154a398bd">order(b,a)</a></code> must not both report a winner, and <code>Equivalent</code> must be consistent. </dd></dl>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/tactics/<a class="el" href="TurnPolicy_8h.html">TurnPolicy.h</a></li>
+<li>src/modules/tactics/<a class="el" href="TurnPolicy_8cpp.html">TurnPolicy.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::weapon::PreparedWeaponRestore::Impl Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1weapon.html">weapon</a></li><li class="navelem"><a class="el" href="classeve_1_1weapon_1_1PreparedWeaponRestore.html">PreparedWeaponRestore</a></li><li class="navelem"><a class="el" href="structeve_1_1weapon_1_1PreparedWeaponRestore_1_1Impl.html">Impl</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1weapon_1_1PreparedWeaponRestore_1_1Impl-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::weapon::PreparedWeaponRestore::Impl Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:adf4e22676c04cc3ab72405adaae53bdd" id="r_adf4e22676c04cc3ab72405adaae53bdd"><td class="memItemLeft" align="right" valign="top">std::weak_ptr&lt; ecs::Table &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1PreparedWeaponRestore_1_1Impl.html#adf4e22676c04cc3ab72405adaae53bdd">world</a></td></tr>
+<tr class="separator:adf4e22676c04cc3ab72405adaae53bdd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a696a61f944db81fd58db0e1ec445a2ca" id="r_a696a61f944db81fd58db0e1ec445a2ca"><td class="memItemLeft" align="right" valign="top">ecs::EntityHandle&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1PreparedWeaponRestore_1_1Impl.html#a696a61f944db81fd58db0e1ec445a2ca">target</a></td></tr>
+<tr class="separator:a696a61f944db81fd58db0e1ec445a2ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ed043ae3d2038967162cc48ee741ebe" id="r_a8ed043ae3d2038967162cc48ee741ebe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1PreparedWeaponRestore_1_1Impl.html#a8ed043ae3d2038967162cc48ee741ebe">originalInstance</a></td></tr>
+<tr class="separator:a8ed043ae3d2038967162cc48ee741ebe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5bb84982b0edf47c212257806cc612aa" id="r_a5bb84982b0edf47c212257806cc612aa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1weapon_1_1WeaponEntity_1_1Identity.html">WeaponEntity::Identity</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1PreparedWeaponRestore_1_1Impl.html#a5bb84982b0edf47c212257806cc612aa">identity</a></td></tr>
+<tr class="separator:a5bb84982b0edf47c212257806cc612aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae825268d4793e004da269ecef8b6826a" id="r_ae825268d4793e004da269ecef8b6826a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1weapon_1_1WeaponEntity_1_1Definition.html">WeaponEntity::Definition</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1PreparedWeaponRestore_1_1Impl.html#ae825268d4793e004da269ecef8b6826a">definition</a></td></tr>
+<tr class="separator:ae825268d4793e004da269ecef8b6826a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1401af05a18cfd3d11507962cb8af0dd" id="r_a1401af05a18cfd3d11507962cb8af0dd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1weapon_1_1WeaponEntity_1_1DefinitionBinding.html">WeaponEntity::DefinitionBinding</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1PreparedWeaponRestore_1_1Impl.html#a1401af05a18cfd3d11507962cb8af0dd">binding</a></td></tr>
+<tr class="separator:a1401af05a18cfd3d11507962cb8af0dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e9954f10b75e159de6f8e4dd8da8c93" id="r_a0e9954f10b75e159de6f8e4dd8da8c93"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1weapon_1_1WeaponEntity_1_1State.html">WeaponEntity::State</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1PreparedWeaponRestore_1_1Impl.html#a0e9954f10b75e159de6f8e4dd8da8c93">state</a></td></tr>
+<tr class="separator:a0e9954f10b75e159de6f8e4dd8da8c93"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa09ad7c3be7def819e8d58fe6d5db229" id="r_aa09ad7c3be7def819e8d58fe6d5db229"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1weapon_1_1WeaponEntity_1_1Aim.html">WeaponEntity::Aim</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1PreparedWeaponRestore_1_1Impl.html#aa09ad7c3be7def819e8d58fe6d5db229">aim</a></td></tr>
+<tr class="separator:aa09ad7c3be7def819e8d58fe6d5db229"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac6e1eb1d6f0ae71da76fe68f711f3988" id="r_ac6e1eb1d6f0ae71da76fe68f711f3988"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html">CapturedAmmoPool</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1PreparedWeaponRestore_1_1Impl.html#ac6e1eb1d6f0ae71da76fe68f711f3988">pool</a></td></tr>
+<tr class="separator:ac6e1eb1d6f0ae71da76fe68f711f3988"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac16ae5af48d83cc172e5aca433091279" id="r_ac16ae5af48d83cc172e5aca433091279"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classeve_1_1attributes_1_1PreparedAttributeProjection.html">attributes::PreparedAttributeProjection</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1PreparedWeaponRestore_1_1Impl.html#ac16ae5af48d83cc172e5aca433091279">attributes</a></td></tr>
+<tr class="separator:ac16ae5af48d83cc172e5aca433091279"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acafdc5486f816d626a5290f16e88df77" id="r_acafdc5486f816d626a5290f16e88df77"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1PreparedWeaponRestore_1_1Impl.html#acafdc5486f816d626a5290f16e88df77">attributeSubject</a></td></tr>
+<tr class="separator:acafdc5486f816d626a5290f16e88df77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="aa09ad7c3be7def819e8d58fe6d5db229" name="aa09ad7c3be7def819e8d58fe6d5db229"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa09ad7c3be7def819e8d58fe6d5db229">&#9670;&#160;</a></span>aim</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1weapon_1_1WeaponEntity_1_1Aim.html">WeaponEntity::Aim</a> eve::weapon::PreparedWeaponRestore::Impl::aim</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac16ae5af48d83cc172e5aca433091279" name="ac16ae5af48d83cc172e5aca433091279"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac16ae5af48d83cc172e5aca433091279">&#9670;&#160;</a></span>attributes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="classeve_1_1attributes_1_1PreparedAttributeProjection.html">attributes::PreparedAttributeProjection</a>&gt; eve::weapon::PreparedWeaponRestore::Impl::attributes</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acafdc5486f816d626a5290f16e88df77" name="acafdc5486f816d626a5290f16e88df77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acafdc5486f816d626a5290f16e88df77">&#9670;&#160;</a></span>attributeSubject</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::weapon::PreparedWeaponRestore::Impl::attributeSubject</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1401af05a18cfd3d11507962cb8af0dd" name="a1401af05a18cfd3d11507962cb8af0dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1401af05a18cfd3d11507962cb8af0dd">&#9670;&#160;</a></span>binding</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1weapon_1_1WeaponEntity_1_1DefinitionBinding.html">WeaponEntity::DefinitionBinding</a> eve::weapon::PreparedWeaponRestore::Impl::binding</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae825268d4793e004da269ecef8b6826a" name="ae825268d4793e004da269ecef8b6826a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae825268d4793e004da269ecef8b6826a">&#9670;&#160;</a></span>definition</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1weapon_1_1WeaponEntity_1_1Definition.html">WeaponEntity::Definition</a> eve::weapon::PreparedWeaponRestore::Impl::definition</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5bb84982b0edf47c212257806cc612aa" name="a5bb84982b0edf47c212257806cc612aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bb84982b0edf47c212257806cc612aa">&#9670;&#160;</a></span>identity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1weapon_1_1WeaponEntity_1_1Identity.html">WeaponEntity::Identity</a> eve::weapon::PreparedWeaponRestore::Impl::identity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8ed043ae3d2038967162cc48ee741ebe" name="a8ed043ae3d2038967162cc48ee741ebe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ed043ae3d2038967162cc48ee741ebe">&#9670;&#160;</a></span>originalInstance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> eve::weapon::PreparedWeaponRestore::Impl::originalInstance</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac6e1eb1d6f0ae71da76fe68f711f3988" name="ac6e1eb1d6f0ae71da76fe68f711f3988"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6e1eb1d6f0ae71da76fe68f711f3988">&#9670;&#160;</a></span>pool</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html">CapturedAmmoPool</a>&gt; eve::weapon::PreparedWeaponRestore::Impl::pool</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0e9954f10b75e159de6f8e4dd8da8c93" name="a0e9954f10b75e159de6f8e4dd8da8c93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e9954f10b75e159de6f8e4dd8da8c93">&#9670;&#160;</a></span>state</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1weapon_1_1WeaponEntity_1_1State.html">WeaponEntity::State</a> eve::weapon::PreparedWeaponRestore::Impl::state</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a696a61f944db81fd58db0e1ec445a2ca" name="a696a61f944db81fd58db0e1ec445a2ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a696a61f944db81fd58db0e1ec445a2ca">&#9670;&#160;</a></span>target</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ecs::EntityHandle eve::weapon::PreparedWeaponRestore::Impl::target</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adf4e22676c04cc3ab72405adaae53bdd" name="adf4e22676c04cc3ab72405adaae53bdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf4e22676c04cc3ab72405adaae53bdd">&#9670;&#160;</a></span>world</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::weak_ptr&lt;ecs::Table&gt; eve::weapon::PreparedWeaponRestore::Impl::world</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/weapon/<a class="el" href="WeaponRestore_8cpp.html">WeaponRestore.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

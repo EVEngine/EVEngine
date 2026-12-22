@@ -1,0 +1,435 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::Debris Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html">Debris</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1stylize_1_1pixelfx_1_1Debris-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::Debris Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;Simulation.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::stylize::pixelfx::Debris:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="structeve_1_1stylize_1_1pixelfx_1_1Debris.png" usemap="#eve::stylize::pixelfx::Debris_map" alt=""/>
+  <map id="eve::stylize::pixelfx::Debris_map" name="eve::stylize::pixelfx::Debris_map">
+<area href="structeve_1_1stylize_1_1pixelfx_1_1impact_1_1Rock.html" title="Owning faceted clod state; Bits owns motion and this snapshot owns its source outline." alt="eve::stylize::pixelfx::impact::Rock" shape="rect" coords="0,56,192,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a3f21af37331f2ca39b781a1ca754f6db" id="r_a3f21af37331f2ca39b781a1ca754f6db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#af166fa2836a37c30253221f22ee11ff5">DebrisKind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html#a3f21af37331f2ca39b781a1ca754f6db">kind</a> = <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#af166fa2836a37c30253221f22ee11ff5adb99f31dec8ffc565d264c0154ba4428">DebrisKind::Shard</a></td></tr>
+<tr class="separator:a3f21af37331f2ca39b781a1ca754f6db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10ff5a9e5d375f4e4a968c8b2cfa346c" id="r_a10ff5a9e5d375f4e4a968c8b2cfa346c"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html#a10ff5a9e5d375f4e4a968c8b2cfa346c">x</a> = 0</td></tr>
+<tr class="separator:a10ff5a9e5d375f4e4a968c8b2cfa346c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e626e867ebc4d0b76a563adcb2dd277" id="r_a1e626e867ebc4d0b76a563adcb2dd277"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html#a1e626e867ebc4d0b76a563adcb2dd277">y</a> = 0</td></tr>
+<tr class="separator:a1e626e867ebc4d0b76a563adcb2dd277"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23dbc3b76c371524be62644db48a0259" id="r_a23dbc3b76c371524be62644db48a0259"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html#a23dbc3b76c371524be62644db48a0259">vx</a> = 0</td></tr>
+<tr class="separator:a23dbc3b76c371524be62644db48a0259"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8bb203e2262152e65aa81b45420a2355" id="r_a8bb203e2262152e65aa81b45420a2355"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html#a8bb203e2262152e65aa81b45420a2355">vy</a> = 0</td></tr>
+<tr class="separator:a8bb203e2262152e65aa81b45420a2355"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fbdd827c7ed20e87478550c2032d74f" id="r_a0fbdd827c7ed20e87478550c2032d74f"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html#a0fbdd827c7ed20e87478550c2032d74f">angle</a> = 0</td></tr>
+<tr class="separator:a0fbdd827c7ed20e87478550c2032d74f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a843e1451464e890d6eae02278a50c32c" id="r_a843e1451464e890d6eae02278a50c32c"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html#a843e1451464e890d6eae02278a50c32c">angularVelocity</a> = 0</td></tr>
+<tr class="separator:a843e1451464e890d6eae02278a50c32c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a22b144127c960536bd6f284d6e7f3966" id="r_a22b144127c960536bd6f284d6e7f3966"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html#a22b144127c960536bd6f284d6e7f3966">size</a> = 1</td></tr>
+<tr class="separator:a22b144127c960536bd6f284d6e7f3966"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2480c0f084027575717cab8f484799ce" id="r_a2480c0f084027575717cab8f484799ce"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html#a2480c0f084027575717cab8f484799ce">gravity</a> = 1</td></tr>
+<tr class="separator:a2480c0f084027575717cab8f484799ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad7f0da4d7fccda73b195439bea6ba1c5" id="r_ad7f0da4d7fccda73b195439bea6ba1c5"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html#ad7f0da4d7fccda73b195439bea6ba1c5">drag</a> = 0</td></tr>
+<tr class="separator:ad7f0da4d7fccda73b195439bea6ba1c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab94ecfdd1271c7f1f5d81e96197733d1" id="r_ab94ecfdd1271c7f1f5d81e96197733d1"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html#ab94ecfdd1271c7f1f5d81e96197733d1">bounce</a> = 0</td></tr>
+<tr class="separator:ab94ecfdd1271c7f1f5d81e96197733d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aabce945e41bc7edb994ef41b7b07a0de" id="r_aabce945e41bc7edb994ef41b7b07a0de"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html#aabce945e41bc7edb994ef41b7b07a0de">life</a> = 1</td></tr>
+<tr class="separator:aabce945e41bc7edb994ef41b7b07a0de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a68065843aec2ed65f6754fe0eca83243" id="r_a68065843aec2ed65f6754fe0eca83243"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html#a68065843aec2ed65f6754fe0eca83243">max</a> = 1</td></tr>
+<tr class="separator:a68065843aec2ed65f6754fe0eca83243"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa36681281cb898798fea138cf50f295" id="r_aaa36681281cb898798fea138cf50f295"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html#aaa36681281cb898798fea138cf50f295">color</a> = <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a369bb2c02a1c8f416e6c8c3e1ffad855">WHITE</a></td></tr>
+<tr class="separator:aaa36681281cb898798fea138cf50f295"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6fd171047f47dd14cf02531b6b18085a" id="r_a6fd171047f47dd14cf02531b6b18085a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html#a6fd171047f47dd14cf02531b6b18085a">rest</a> = false</td></tr>
+<tr class="separator:a6fd171047f47dd14cf02531b6b18085a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab7ba02248e585b349644276a0c5e827c" id="r_ab7ba02248e585b349644276a0c5e827c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html#ab7ba02248e585b349644276a0c5e827c">dusted</a> = false</td></tr>
+<tr class="separator:ab7ba02248e585b349644276a0c5e827c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f7387705a1eff4a527046893cdf89bb" id="r_a2f7387705a1eff4a527046893cdf89bb"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html#a2f7387705a1eff4a527046893cdf89bb">ramp</a></td></tr>
+<tr class="separator:a2f7387705a1eff4a527046893cdf89bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a0fbdd827c7ed20e87478550c2032d74f" name="a0fbdd827c7ed20e87478550c2032d74f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0fbdd827c7ed20e87478550c2032d74f">&#9670;&#160;</a></span>angle</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::Debris::angle = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a843e1451464e890d6eae02278a50c32c" name="a843e1451464e890d6eae02278a50c32c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a843e1451464e890d6eae02278a50c32c">&#9670;&#160;</a></span>angularVelocity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::Debris::angularVelocity = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab94ecfdd1271c7f1f5d81e96197733d1" name="ab94ecfdd1271c7f1f5d81e96197733d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab94ecfdd1271c7f1f5d81e96197733d1">&#9670;&#160;</a></span>bounce</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::Debris::bounce = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaa36681281cb898798fea138cf50f295" name="aaa36681281cb898798fea138cf50f295"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa36681281cb898798fea138cf50f295">&#9670;&#160;</a></span>color</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::stylize::pixelfx::Debris::color = <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a369bb2c02a1c8f416e6c8c3e1ffad855">WHITE</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad7f0da4d7fccda73b195439bea6ba1c5" name="ad7f0da4d7fccda73b195439bea6ba1c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7f0da4d7fccda73b195439bea6ba1c5">&#9670;&#160;</a></span>drag</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::Debris::drag = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab7ba02248e585b349644276a0c5e827c" name="ab7ba02248e585b349644276a0c5e827c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7ba02248e585b349644276a0c5e827c">&#9670;&#160;</a></span>dusted</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::stylize::pixelfx::Debris::dusted = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2480c0f084027575717cab8f484799ce" name="a2480c0f084027575717cab8f484799ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2480c0f084027575717cab8f484799ce">&#9670;&#160;</a></span>gravity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::Debris::gravity = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3f21af37331f2ca39b781a1ca754f6db" name="a3f21af37331f2ca39b781a1ca754f6db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f21af37331f2ca39b781a1ca754f6db">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#af166fa2836a37c30253221f22ee11ff5">DebrisKind</a> eve::stylize::pixelfx::Debris::kind = <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#af166fa2836a37c30253221f22ee11ff5adb99f31dec8ffc565d264c0154ba4428">DebrisKind::Shard</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aabce945e41bc7edb994ef41b7b07a0de" name="aabce945e41bc7edb994ef41b7b07a0de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabce945e41bc7edb994ef41b7b07a0de">&#9670;&#160;</a></span>life</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::Debris::life = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a68065843aec2ed65f6754fe0eca83243" name="a68065843aec2ed65f6754fe0eca83243"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68065843aec2ed65f6754fe0eca83243">&#9670;&#160;</a></span>max</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::Debris::max = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2f7387705a1eff4a527046893cdf89bb" name="a2f7387705a1eff4a527046893cdf89bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f7387705a1eff4a527046893cdf89bb">&#9670;&#160;</a></span>ramp</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint32_t&gt; eve::stylize::pixelfx::Debris::ramp</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6fd171047f47dd14cf02531b6b18085a" name="a6fd171047f47dd14cf02531b6b18085a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fd171047f47dd14cf02531b6b18085a">&#9670;&#160;</a></span>rest</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::stylize::pixelfx::Debris::rest = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a22b144127c960536bd6f284d6e7f3966" name="a22b144127c960536bd6f284d6e7f3966"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22b144127c960536bd6f284d6e7f3966">&#9670;&#160;</a></span>size</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::Debris::size = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a23dbc3b76c371524be62644db48a0259" name="a23dbc3b76c371524be62644db48a0259"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23dbc3b76c371524be62644db48a0259">&#9670;&#160;</a></span>vx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::Debris::vx = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8bb203e2262152e65aa81b45420a2355" name="a8bb203e2262152e65aa81b45420a2355"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8bb203e2262152e65aa81b45420a2355">&#9670;&#160;</a></span>vy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::Debris::vy = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a10ff5a9e5d375f4e4a968c8b2cfa346c" name="a10ff5a9e5d375f4e4a968c8b2cfa346c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10ff5a9e5d375f4e4a968c8b2cfa346c">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::Debris::x = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1e626e867ebc4d0b76a563adcb2dd277" name="a1e626e867ebc4d0b76a563adcb2dd277"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e626e867ebc4d0b76a563adcb2dd277">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::Debris::y = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/stylize/pixelfx/<a class="el" href="stylize_2pixelfx_2Simulation_8h.html">Simulation.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

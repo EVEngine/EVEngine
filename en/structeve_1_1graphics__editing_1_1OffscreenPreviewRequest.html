@@ -1,0 +1,247 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics_editing::OffscreenPreviewRequest Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics__editing.html">graphics_editing</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics__editing_1_1OffscreenPreviewRequest.html">OffscreenPreviewRequest</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1graphics__editing_1_1OffscreenPreviewRequest-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics_editing::OffscreenPreviewRequest Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Immutable request for one isolated Canvas render and CPU readback.  
+ <a href="structeve_1_1graphics__editing_1_1OffscreenPreviewRequest.html#details">More...</a></p>
+
+<p><code>#include &lt;OffscreenPreview.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:adfa8a25bf0dbd747064b94406d61c290" id="r_adfa8a25bf0dbd747064b94406d61c290"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1graphics__editing.html#a1438c476a84133bef14b311f032976d3">StableId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics__editing_1_1OffscreenPreviewRequest.html#adfa8a25bf0dbd747064b94406d61c290">previewId</a></td></tr>
+<tr class="separator:adfa8a25bf0dbd747064b94406d61c290"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a148fc7389dac89e5d180b351680397d4" id="r_a148fc7389dac89e5d180b351680397d4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1graphics__editing.html#a159d92d96c15e94289aa14b0ab6fe0b5">Revision</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics__editing_1_1OffscreenPreviewRequest.html#a148fc7389dac89e5d180b351680397d4">sourceRevision</a> = 0</td></tr>
+<tr class="separator:a148fc7389dac89e5d180b351680397d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b2a16adfa1d86b5c64285074b291f9e" id="r_a5b2a16adfa1d86b5c64285074b291f9e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics__editing_1_1OffscreenPreviewRequest.html#a5b2a16adfa1d86b5c64285074b291f9e">width</a> = 0</td></tr>
+<tr class="separator:a5b2a16adfa1d86b5c64285074b291f9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac818a57d6ab467595ee98a3f58e2b956" id="r_ac818a57d6ab467595ee98a3f58e2b956"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics__editing_1_1OffscreenPreviewRequest.html#ac818a57d6ab467595ee98a3f58e2b956">height</a> = 0</td></tr>
+<tr class="separator:ac818a57d6ab467595ee98a3f58e2b956"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aab6e9753bffe7f8ae3dbe8dcff95f055" id="r_aab6e9753bffe7f8ae3dbe8dcff95f055"><td class="memItemLeft" align="right" valign="top">std::array&lt; double, 4 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics__editing_1_1OffscreenPreviewRequest.html#aab6e9753bffe7f8ae3dbe8dcff95f055">clearColor</a> {0.08, 0.08, 0.10, 1.0}</td></tr>
+<tr class="separator:aab6e9753bffe7f8ae3dbe8dcff95f055"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Immutable request for one isolated Canvas render and CPU readback. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="aab6e9753bffe7f8ae3dbe8dcff95f055" name="aab6e9753bffe7f8ae3dbe8dcff95f055"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab6e9753bffe7f8ae3dbe8dcff95f055">&#9670;&#160;</a></span>clearColor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;double, 4&gt; eve::graphics_editing::OffscreenPreviewRequest::clearColor {0.08, 0.08, 0.10, 1.0}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac818a57d6ab467595ee98a3f58e2b956" name="ac818a57d6ab467595ee98a3f58e2b956"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac818a57d6ab467595ee98a3f58e2b956">&#9670;&#160;</a></span>height</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics_editing::OffscreenPreviewRequest::height = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1OffscreenMaterialPreviewRenderer.html#ac799dc825ea871ed74c6a450c296ab8c">eve::editor::OffscreenMaterialPreviewRenderer::render()</a>, <a class="el" href="classeve_1_1particles__graphics__editing_1_1ParticleOffscreenPreviewService.html#adcb05845e378478410e98554807b6958">eve::particles_graphics_editing::ParticleOffscreenPreviewService::render()</a>, and <a class="el" href="classeve_1_1editor_1_1SurfaceFluidOffscreenPreviewService.html#ac478c98a81c32b2cd1e34b8b670f559f">eve::editor::SurfaceFluidOffscreenPreviewService::render()</a>.</p>
+
+</div>
+</div>
+<a id="adfa8a25bf0dbd747064b94406d61c290" name="adfa8a25bf0dbd747064b94406d61c290"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfa8a25bf0dbd747064b94406d61c290">&#9670;&#160;</a></span>previewId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1graphics__editing.html#a1438c476a84133bef14b311f032976d3">StableId</a> eve::graphics_editing::OffscreenPreviewRequest::previewId</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1OffscreenMaterialPreviewRenderer.html#ac799dc825ea871ed74c6a450c296ab8c">eve::editor::OffscreenMaterialPreviewRenderer::render()</a>, <a class="el" href="classeve_1_1particles__graphics__editing_1_1ParticleOffscreenPreviewService.html#adcb05845e378478410e98554807b6958">eve::particles_graphics_editing::ParticleOffscreenPreviewService::render()</a>, <a class="el" href="classeve_1_1editor_1_1StylizeOffscreenPreviewService.html#a9b4b3197b6559c1efecab18bd14509b5">eve::editor::StylizeOffscreenPreviewService::render()</a>, <a class="el" href="classeve_1_1editor_1_1SurfaceFluidOffscreenPreviewService.html#ac478c98a81c32b2cd1e34b8b670f559f">eve::editor::SurfaceFluidOffscreenPreviewService::render()</a>, and <a class="el" href="classeve_1_1editor_1_1UiOffscreenPreviewRenderer.html#a4b25b09d77971483b87711c24fc06b95">eve::editor::UiOffscreenPreviewRenderer::render()</a>.</p>
+
+</div>
+</div>
+<a id="a148fc7389dac89e5d180b351680397d4" name="a148fc7389dac89e5d180b351680397d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a148fc7389dac89e5d180b351680397d4">&#9670;&#160;</a></span>sourceRevision</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1graphics__editing.html#a159d92d96c15e94289aa14b0ab6fe0b5">Revision</a> eve::graphics_editing::OffscreenPreviewRequest::sourceRevision = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1OffscreenMaterialPreviewRenderer.html#ac799dc825ea871ed74c6a450c296ab8c">eve::editor::OffscreenMaterialPreviewRenderer::render()</a>, <a class="el" href="classeve_1_1particles__graphics__editing_1_1ParticleOffscreenPreviewService.html#adcb05845e378478410e98554807b6958">eve::particles_graphics_editing::ParticleOffscreenPreviewService::render()</a>, and <a class="el" href="classeve_1_1editor_1_1SurfaceFluidOffscreenPreviewService.html#ac478c98a81c32b2cd1e34b8b670f559f">eve::editor::SurfaceFluidOffscreenPreviewService::render()</a>.</p>
+
+</div>
+</div>
+<a id="a5b2a16adfa1d86b5c64285074b291f9e" name="a5b2a16adfa1d86b5c64285074b291f9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b2a16adfa1d86b5c64285074b291f9e">&#9670;&#160;</a></span>width</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics_editing::OffscreenPreviewRequest::width = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1OffscreenMaterialPreviewRenderer.html#ac799dc825ea871ed74c6a450c296ab8c">eve::editor::OffscreenMaterialPreviewRenderer::render()</a>, <a class="el" href="classeve_1_1particles__graphics__editing_1_1ParticleOffscreenPreviewService.html#adcb05845e378478410e98554807b6958">eve::particles_graphics_editing::ParticleOffscreenPreviewService::render()</a>, and <a class="el" href="classeve_1_1editor_1_1SurfaceFluidOffscreenPreviewService.html#ac478c98a81c32b2cd1e34b8b670f559f">eve::editor::SurfaceFluidOffscreenPreviewService::render()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/graphics/editing/<a class="el" href="OffscreenPreview_8h.html">OffscreenPreview.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,588 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::physics::Coupling3D Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics.html">physics</a></li><li class="navelem"><a class="el" href="classeve_1_1physics_1_1Coupling3D.html">Coupling3D</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1physics_1_1Coupling3D-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::physics::Coupling3D Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning 3D transmission constraint, stepped transactionally by its <a class="el" href="classeve_1_1physics_1_1World3D.html" title="Box3D rigid-body world. Script coordinates are meters (Box3D native), unlike 2D World which uses pixe...">World3D</a>. @ownership Caller/VM owns wrapper; <a class="el" href="classeve_1_1physics_1_1World.html" title="Box2D world wrapper (2D physics) with pixel-space coordinates. Handles stepping, gravity,...">World</a> registers an observer and invalidates it before teardown. @lifetime Body/source-joint/world destruction invalidates the wrapper; no backend pointers persist across steps. @thread All operations and destruction require the simulation owner thread, outside callbacks/World3D<a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>. @reentrancy No callbacks or locks. Source references are borrowed only for construction.  
+ <a href="classeve_1_1physics_1_1Coupling3D.html#details">More...</a></p>
+
+<p><code>#include &lt;Coupling3D.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1Coupling3D_1_1Data.html">Data</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a0ceaebf2e53b3f4ec7a2ad8345ab4601" id="r_a0ceaebf2e53b3f4ec7a2ad8345ab4601"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1Coupling3D.html#a0ceaebf2e53b3f4ec7a2ad8345ab4601">~Coupling3D</a> ()</td></tr>
+<tr class="memdesc:a0ceaebf2e53b3f4ec7a2ad8345ab4601"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases the registration; source bodies and joints remain intact.  <br /></td></tr>
+<tr class="separator:a0ceaebf2e53b3f4ec7a2ad8345ab4601"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a518fe7ec602009f4c5ddf20b4c7cd42c" id="r_a518fe7ec602009f4c5ddf20b4c7cd42c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1Coupling3D.html#a518fe7ec602009f4c5ddf20b4c7cd42c">Coupling3D</a> (const <a class="el" href="classeve_1_1physics_1_1Coupling3D.html">Coupling3D</a> &amp;)=delete</td></tr>
+<tr class="separator:a518fe7ec602009f4c5ddf20b4c7cd42c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1dad630e9391a5e2365c4dc7dc7ec9b" id="r_ae1dad630e9391a5e2365c4dc7dc7ec9b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1physics_1_1Coupling3D.html">Coupling3D</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1Coupling3D.html#ae1dad630e9391a5e2365c4dc7dc7ec9b">operator=</a> (const <a class="el" href="classeve_1_1physics_1_1Coupling3D.html">Coupling3D</a> &amp;)=delete</td></tr>
+<tr class="separator:ae1dad630e9391a5e2365c4dc7dc7ec9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f18191f1a155c0855c6cf653e05db46" id="r_a7f18191f1a155c0855c6cf653e05db46"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1Coupling3D.html#a7f18191f1a155c0855c6cf653e05db46">isValid</a> () const noexcept</td></tr>
+<tr class="memdesc:a7f18191f1a155c0855c6cf653e05db46"><td class="mdescLeft">&#160;</td><td class="mdescRight">True while the world and all transmission sources exist.  <br /></td></tr>
+<tr class="separator:a7f18191f1a155c0855c6cf653e05db46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66d91a418997f12f4f5183cc0d3824de" id="r_a66d91a418997f12f4f5183cc0d3824de"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1Coupling3D.html#a66d91a418997f12f4f5183cc0d3824de">getId</a> () const noexcept</td></tr>
+<tr class="memdesc:a66d91a418997f12f4f5183cc0d3824de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable world-local transmission id, retained after invalidation.  <br /></td></tr>
+<tr class="separator:a66d91a418997f12f4f5183cc0d3824de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad96674d8d09de7e3a5c76f9b8b0e0c05" id="r_ad96674d8d09de7e3a5c76f9b8b0e0c05"><td class="memItemLeft" align="right" valign="top">std::weak_ptr&lt; const void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1Coupling3D.html#ad96674d8d09de7e3a5c76f9b8b0e0c05">lifetimeToken</a> () const noexcept</td></tr>
+<tr class="memdesc:ad96674d8d09de7e3a5c76f9b8b0e0c05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Weak identity token for owner-thread observers; expires on release, source/world destruction or restore. @ownership Does not own the transmission. Locking the token does not extend solver or world lifetime. @thread Simulation owner only; no callbacks or reentrancy.  <br /></td></tr>
+<tr class="separator:ad96674d8d09de7e3a5c76f9b8b0e0c05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afcf32be24aba2c00c443e2a47ac18ea0" id="r_afcf32be24aba2c00c443e2a47ac18ea0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1Coupling3D.html#afcf32be24aba2c00c443e2a47ac18ea0">setEnabled</a> (bool <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>)</td></tr>
+<tr class="memdesc:afcf32be24aba2c00c443e2a47ac18ea0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable/disable force projection while retaining phase tracking; locked/dead objects reject changes.  <br /></td></tr>
+<tr class="separator:afcf32be24aba2c00c443e2a47ac18ea0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa12545b44d8d06ceb5be660c5c261830" id="r_aa12545b44d8d06ceb5be660c5c261830"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1Coupling3DState.html">Coupling3DState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1Coupling3D.html#aa12545b44d8d06ceb5be660c5c261830">sample</a> () const</td></tr>
+<tr class="memdesc:aa12545b44d8d06ceb5be660c5c261830"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read current coordinates and last completed impulse without advancing phase tracking.  <br /></td></tr>
+<tr class="separator:aa12545b44d8d06ceb5be660c5c261830"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1fc5da16d6605b9a9824773760a76092" id="r_a1fc5da16d6605b9a9824773760a76092"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1Coupling3D.html#a1fc5da16d6605b9a9824773760a76092">destroy</a> ()</td></tr>
+<tr class="memdesc:a1fc5da16d6605b9a9824773760a76092"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove the transmission; repeated destruction succeeds, a stepping world rejects mutation.  <br /></td></tr>
+<tr class="separator:a1fc5da16d6605b9a9824773760a76092"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a6b4cf3f256cb8e72dbe3eb3ef2259e67" id="r_a6b4cf3f256cb8e72dbe3eb3ef2259e67"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1Coupling3D.html">Coupling3D</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1Coupling3D.html#a6b4cf3f256cb8e72dbe3eb3ef2259e67">createGear</a> (<a class="el" href="classeve_1_1physics_1_1World3D.html">World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, <a class="el" href="classeve_1_1physics_1_1Joint3D.html">Joint3D</a> &amp;<a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="classeve_1_1physics_1_1Joint3D.html">Joint3D</a> &amp;<a class="el" href="HexSphereTopology_8cpp.html#a1d0c825b660865150899766db0ec7361">second</a>, const <a class="el" href="structeve_1_1physics_1_1GearCoupling3DSettings.html">GearCoupling3DSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>)</td></tr>
+<tr class="memdesc:a6b4cf3f256cb8e72dbe3eb3ef2259e67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Couple two live same-world revolute/prismatic joints with finite nonzero signed ratio.  <br /></td></tr>
+<tr class="separator:a6b4cf3f256cb8e72dbe3eb3ef2259e67"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aebbbc0f464c6640e83305012924641af" id="r_aebbbc0f464c6640e83305012924641af"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1Coupling3D.html">Coupling3D</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1Coupling3D.html#aebbbc0f464c6640e83305012924641af">createPulley</a> (<a class="el" href="classeve_1_1physics_1_1World3D.html">World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, <a class="el" href="classeve_1_1physics_1_1Body3D.html">Body3D</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="classeve_1_1physics_1_1Body3D.html">Body3D</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, const <a class="el" href="structeve_1_1physics_1_1PulleyCoupling3DSettings.html">PulleyCoupling3DSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>)</td></tr>
+<tr class="memdesc:aebbbc0f464c6640e83305012924641af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Connect distinct same-world bodies to fixed guides with positive lengths and ratio.  <br /></td></tr>
+<tr class="separator:aebbbc0f464c6640e83305012924641af"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a8e149544dc4d48fbdfe8b8a6efc1fb9b" id="r_a8e149544dc4d48fbdfe8b8a6efc1fb9b"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1Coupling3D.html#a8e149544dc4d48fbdfe8b8a6efc1fb9b">World3D</a></td></tr>
+<tr class="separator:a8e149544dc4d48fbdfe8b8a6efc1fb9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7e72c22d80a8f76f40c38d1ba760dad" id="r_aa7e72c22d80a8f76f40c38d1ba760dad"><td class="memItemLeft" align="right" valign="top">struct&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1Coupling3D.html#aa7e72c22d80a8f76f40c38d1ba760dad">WorldSnapshotAccess</a></td></tr>
+<tr class="separator:aa7e72c22d80a8f76f40c38d1ba760dad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning 3D transmission constraint, stepped transactionally by its <a class="el" href="classeve_1_1physics_1_1World3D.html" title="Box3D rigid-body world. Script coordinates are meters (Box3D native), unlike 2D World which uses pixe...">World3D</a>. @ownership Caller/VM owns wrapper; <a class="el" href="classeve_1_1physics_1_1World.html" title="Box2D world wrapper (2D physics) with pixel-space coordinates. Handles stepping, gravity,...">World</a> registers an observer and invalidates it before teardown. @lifetime Body/source-joint/world destruction invalidates the wrapper; no backend pointers persist across steps. @thread All operations and destruction require the simulation owner thread, outside callbacks/World3D<a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>. @reentrancy No callbacks or locks. Source references are borrowed only for construction. </p>
+<p>Explicit velocity projection precedes the native solver; positional drift uses bounded bias correction. Revolute coordinates unwrap across turns and require less than pi radians of relative rotation per step. This is a finite-step transmission model; it does not simulate tooth contact or promise bit-exact replay. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a0ceaebf2e53b3f4ec7a2ad8345ab4601" name="a0ceaebf2e53b3f4ec7a2ad8345ab4601"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ceaebf2e53b3f4ec7a2ad8345ab4601">&#9670;&#160;</a></span>~Coupling3D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::physics::Coupling3D::~Coupling3D </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Releases the registration; source bodies and joints remain intact. </p>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>.</p>
+
+</div>
+</div>
+<a id="a518fe7ec602009f4c5ddf20b4c7cd42c" name="a518fe7ec602009f4c5ddf20b4c7cd42c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a518fe7ec602009f4c5ddf20b4c7cd42c">&#9670;&#160;</a></span>Coupling3D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::physics::Coupling3D::Coupling3D </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1physics_1_1Coupling3D.html">Coupling3D</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a6b4cf3f256cb8e72dbe3eb3ef2259e67" name="a6b4cf3f256cb8e72dbe3eb3ef2259e67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b4cf3f256cb8e72dbe3eb3ef2259e67">&#9670;&#160;</a></span>createGear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1Coupling3D.html">Coupling3D</a> &gt; &gt; eve::physics::Coupling3D::createGear </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">Joint3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>first</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1Joint3D.html">Joint3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>second</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1physics_1_1GearCoupling3DSettings.html">GearCoupling3DSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>settings</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Couple two live same-world revolute/prismatic joints with finite nonzero signed ratio. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning transmission or structured invalid/stale/locked/degenerate input failure; failure does not mutate bodies. @cost Endpoint lookup scales with world body count, plus wrapper allocation; amortize over simulation steps. </dd></dl>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve_1_1physics.html#a36d3775ef6b05dc0323b8acf4b6f6ed8a171f0a41200dfd456bfe2c1f4818c74d">eve::physics::Box3D</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1physics_1_1box3d_1_1Access.html#afa86e9ca8ecbc7379bcaf7d5ef189a5c">eve::physics::box3d::Access::jointId()</a>, <a class="el" href="AudioCapabilities_8cpp.html#a374e8573581fe9b64dadaf512dc7ddda">owned</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, <a class="el" href="HexSphereTopology_8cpp.html#a1d0c825b660865150899766db0ec7361">second</a>, <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, <a class="el" href="OceanSprayBindings_8cpp.html#ad6dfd92ccf0feac258295f908b682fdf">sources</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="namespaceeve_1_1physics_1_1coupling__detail.html#a23c5e3047ff4f4cf8988b74c12a03282">eve::physics::coupling_detail::validateResponse()</a>, and <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a6374e4781cb727c700ff9a7b3adf7480">eve::physics::WorldSnapshotAccess::restoreCouplings3D()</a>.</p>
+
+</div>
+</div>
+<a id="aebbbc0f464c6640e83305012924641af" name="aebbbc0f464c6640e83305012924641af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebbbc0f464c6640e83305012924641af">&#9670;&#160;</a></span>createPulley()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1Coupling3D.html">Coupling3D</a> &gt; &gt; eve::physics::Coupling3D::createPulley </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1Body3D.html">Body3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1Body3D.html">Body3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>b</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1physics_1_1PulleyCoupling3DSettings.html">PulleyCoupling3DSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>settings</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Connect distinct same-world bodies to fixed guides with positive lengths and ratio. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning transmission or structured failure; at least one movable degree of freedom is required. @cost Endpoint lookup scales with world body count, plus wrapper allocation; amortize over simulation steps. </dd></dl>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve_1_1physics.html#a36d3775ef6b05dc0323b8acf4b6f6ed8a171f0a41200dfd456bfe2c1f4818c74d">eve::physics::Box3D</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OnnxQuant_8cpp.html#a17baa4f903ac9966a0197d7067d9b425">finite</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="AudioCapabilities_8cpp.html#a374e8573581fe9b64dadaf512dc7ddda">owned</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="namespaceeve_1_1physics_1_1coupling__detail.html#a23c5e3047ff4f4cf8988b74c12a03282">eve::physics::coupling_detail::validateResponse()</a>, and <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a6374e4781cb727c700ff9a7b3adf7480">eve::physics::WorldSnapshotAccess::restoreCouplings3D()</a>.</p>
+
+</div>
+</div>
+<a id="a1fc5da16d6605b9a9824773760a76092" name="a1fc5da16d6605b9a9824773760a76092"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fc5da16d6605b9a9824773760a76092">&#9670;&#160;</a></span>destroy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::physics::Coupling3D::destroy </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove the transmission; repeated destruction succeeds, a stepping world rejects mutation. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a66d91a418997f12f4f5183cc0d3824de" name="a66d91a418997f12f4f5183cc0d3824de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66d91a418997f12f4f5183cc0d3824de">&#9670;&#160;</a></span>getId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::physics::Coupling3D::getId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stable world-local transmission id, retained after invalidation. </p>
+
+</div>
+</div>
+<a id="a7f18191f1a155c0855c6cf653e05db46" name="a7f18191f1a155c0855c6cf653e05db46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f18191f1a155c0855c6cf653e05db46">&#9670;&#160;</a></span>isValid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::physics::Coupling3D::isValid </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True while the world and all transmission sources exist. </p>
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, and <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1Coupling3D.html#afcf32be24aba2c00c443e2a47ac18ea0">setEnabled()</a>.</p>
+
+</div>
+</div>
+<a id="ad96674d8d09de7e3a5c76f9b8b0e0c05" name="ad96674d8d09de7e3a5c76f9b8b0e0c05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad96674d8d09de7e3a5c76f9b8b0e0c05">&#9670;&#160;</a></span>lifetimeToken()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::weak_ptr&lt; const void &gt; eve::physics::Coupling3D::lifetimeToken </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Weak identity token for owner-thread observers; expires on release, source/world destruction or restore. @ownership Does not own the transmission. Locking the token does not extend solver or world lifetime. @thread Simulation owner only; no callbacks or reentrancy. </p>
+
+</div>
+</div>
+<a id="ae1dad630e9391a5e2365c4dc7dc7ec9b" name="ae1dad630e9391a5e2365c4dc7dc7ec9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1dad630e9391a5e2365c4dc7dc7ec9b">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1physics_1_1Coupling3D.html">Coupling3D</a> &amp; eve::physics::Coupling3D::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1physics_1_1Coupling3D.html">Coupling3D</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa12545b44d8d06ceb5be660c5c261830" name="aa12545b44d8d06ceb5be660c5c261830"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa12545b44d8d06ceb5be660c5c261830">&#9670;&#160;</a></span>sample()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1Coupling3DState.html">Coupling3DState</a> &gt; eve::physics::Coupling3D::sample </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Read current coordinates and last completed impulse without advancing phase tracking. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="afcf32be24aba2c00c443e2a47ac18ea0" name="afcf32be24aba2c00c443e2a47ac18ea0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcf32be24aba2c00c443e2a47ac18ea0">&#9670;&#160;</a></span>setEnabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::physics::Coupling3D::setEnabled </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>enabled</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enable/disable force projection while retaining phase tracking; locked/dead objects reject changes. </p>
+
+<p class="reference">References <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>, <a class="el" href="classeve_1_1physics_1_1Coupling3D.html#a7f18191f1a155c0855c6cf653e05db46">isValid()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a8e149544dc4d48fbdfe8b8a6efc1fb9b" name="a8e149544dc4d48fbdfe8b8a6efc1fb9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e149544dc4d48fbdfe8b8a6efc1fb9b">&#9670;&#160;</a></span>World3D</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1physics_1_1World3D.html">World3D</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa7e72c22d80a8f76f40c38d1ba760dad" name="aa7e72c22d80a8f76f40c38d1ba760dad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7e72c22d80a8f76f40c38d1ba760dad">&#9670;&#160;</a></span>WorldSnapshotAccess</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend struct <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html">WorldSnapshotAccess</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/physics/mechanics/<a class="el" href="Coupling3D_8h.html">Coupling3D.h</a></li>
+<li>src/modules/physics/mechanics/<a class="el" href="Coupling3D_8cpp.html">Coupling3D.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

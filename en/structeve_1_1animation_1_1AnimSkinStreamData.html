@@ -1,0 +1,303 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::animation::AnimSkinStreamData Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation.html">animation</a></li><li class="navelem"><a class="el" href="structeve_1_1animation_1_1AnimSkinStreamData.html">AnimSkinStreamData</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1animation_1_1AnimSkinStreamData-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::animation::AnimSkinStreamData Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owned native streams for constructing a skin outside the model importer.  
+ <a href="structeve_1_1animation_1_1AnimSkinStreamData.html#details">More...</a></p>
+
+<p><code>#include &lt;AnimSkin.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a663fbe9bee0f54b517cddb15c65eba92" id="r_a663fbe9bee0f54b517cddb15c65eba92"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1AnimSkinStreamData.html#a663fbe9bee0f54b517cddb15c65eba92">vertexCount</a> = 0</td></tr>
+<tr class="separator:a663fbe9bee0f54b517cddb15c65eba92"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7632bf78fe6eb136bde49d820c12717f" id="r_a7632bf78fe6eb136bde49d820c12717f"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1AnimSkinStreamData.html#a7632bf78fe6eb136bde49d820c12717f">bindPositions</a></td></tr>
+<tr class="separator:a7632bf78fe6eb136bde49d820c12717f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a772be1c435587cf5705f310026963208" id="r_a772be1c435587cf5705f310026963208"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1AnimSkinStreamData.html#a772be1c435587cf5705f310026963208">bindNormals</a></td></tr>
+<tr class="separator:a772be1c435587cf5705f310026963208"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a540186741d00f43d8fa40442a7cc6850" id="r_a540186741d00f43d8fa40442a7cc6850"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1AnimSkinStreamData.html#a540186741d00f43d8fa40442a7cc6850">skeletonBones</a></td></tr>
+<tr class="separator:a540186741d00f43d8fa40442a7cc6850"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2fe953ce06c554dee31f637107124fd6" id="r_a2fe953ce06c554dee31f637107124fd6"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1AnimSkinStreamData.html#a2fe953ce06c554dee31f637107124fd6">boneNames</a></td></tr>
+<tr class="separator:a2fe953ce06c554dee31f637107124fd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a217b199e560fa86251a8a63fe2a9d8be" id="r_a217b199e560fa86251a8a63fe2a9d8be"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::array&lt; float, 16 &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1AnimSkinStreamData.html#a217b199e560fa86251a8a63fe2a9d8be">inverseBindMatrices</a></td></tr>
+<tr class="separator:a217b199e560fa86251a8a63fe2a9d8be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25cd02e77f9fe484503a4d5052aa3c29" id="r_a25cd02e77f9fe484503a4d5052aa3c29"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1AnimSkinStreamData.html#a25cd02e77f9fe484503a4d5052aa3c29">vertexSkinJoints</a></td></tr>
+<tr class="separator:a25cd02e77f9fe484503a4d5052aa3c29"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8953251dc541a8748890136acda5228e" id="r_a8953251dc541a8748890136acda5228e"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1AnimSkinStreamData.html#a8953251dc541a8748890136acda5228e">vertexWeights</a></td></tr>
+<tr class="separator:a8953251dc541a8748890136acda5228e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1518a58eea11b9b5b3010d3b0312776" id="r_ae1518a58eea11b9b5b3010d3b0312776"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::uint64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1AnimSkinStreamData.html#ae1518a58eea11b9b5b3010d3b0312776">topologyFingerprint</a></td></tr>
+<tr class="separator:ae1518a58eea11b9b5b3010d3b0312776"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owned native streams for constructing a skin outside the model importer. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a772be1c435587cf5705f310026963208" name="a772be1c435587cf5705f310026963208"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a772be1c435587cf5705f310026963208">&#9670;&#160;</a></span>bindNormals</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; eve::animation::AnimSkinStreamData::bindNormals</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7632bf78fe6eb136bde49d820c12717f" name="a7632bf78fe6eb136bde49d820c12717f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7632bf78fe6eb136bde49d820c12717f">&#9670;&#160;</a></span>bindPositions</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; eve::animation::AnimSkinStreamData::bindPositions</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2fe953ce06c554dee31f637107124fd6" name="a2fe953ce06c554dee31f637107124fd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fe953ce06c554dee31f637107124fd6">&#9670;&#160;</a></span>boneNames</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::string&gt; eve::animation::AnimSkinStreamData::boneNames</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a217b199e560fa86251a8a63fe2a9d8be" name="a217b199e560fa86251a8a63fe2a9d8be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a217b199e560fa86251a8a63fe2a9d8be">&#9670;&#160;</a></span>inverseBindMatrices</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::array&lt;float, 16&gt; &gt; eve::animation::AnimSkinStreamData::inverseBindMatrices</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a540186741d00f43d8fa40442a7cc6850" name="a540186741d00f43d8fa40442a7cc6850"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a540186741d00f43d8fa40442a7cc6850">&#9670;&#160;</a></span>skeletonBones</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;int&gt; eve::animation::AnimSkinStreamData::skeletonBones</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae1518a58eea11b9b5b3010d3b0312776" name="ae1518a58eea11b9b5b3010d3b0312776"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1518a58eea11b9b5b3010d3b0312776">&#9670;&#160;</a></span>topologyFingerprint</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;std::uint64_t&gt; eve::animation::AnimSkinStreamData::topologyFingerprint</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a663fbe9bee0f54b517cddb15c65eba92" name="a663fbe9bee0f54b517cddb15c65eba92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a663fbe9bee0f54b517cddb15c65eba92">&#9670;&#160;</a></span>vertexCount</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::AnimSkinStreamData::vertexCount = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a25cd02e77f9fe484503a4d5052aa3c29" name="a25cd02e77f9fe484503a4d5052aa3c29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25cd02e77f9fe484503a4d5052aa3c29">&#9670;&#160;</a></span>vertexSkinJoints</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;int&gt; eve::animation::AnimSkinStreamData::vertexSkinJoints</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8953251dc541a8748890136acda5228e" name="a8953251dc541a8748890136acda5228e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8953251dc541a8748890136acda5228e">&#9670;&#160;</a></span>vertexWeights</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; eve::animation::AnimSkinStreamData::vertexWeights</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/animation/<a class="el" href="AnimSkin_8h.html">AnimSkin.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

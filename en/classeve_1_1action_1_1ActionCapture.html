@@ -1,0 +1,614 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::action::ActionCapture Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1action.html">action</a></li><li class="navelem"><a class="el" href="classeve_1_1action_1_1ActionCapture.html">ActionCapture</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1action_1_1ActionCapture-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::action::ActionCapture Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Immutable move-only freeze of all executions and id allocation watermark. @ownership Owns definitions, requests, resolved targets, receipts and cursors; no Table, service or callback. @thread Capture on runtime owner thread. Source retirement cannot invalidate detached facts.  
+ <a href="classeve_1_1action_1_1ActionCapture.html#details">More...</a></p>
+
+<p><code>#include &lt;ActionCapture.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionCapture_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a0e7e753d1efd1f9b4c8fb44794c5a7af" id="r_a0e7e753d1efd1f9b4c8fb44794c5a7af"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionCapture.html#a0e7e753d1efd1f9b4c8fb44794c5a7af">~ActionCapture</a> ()</td></tr>
+<tr class="memdesc:a0e7e753d1efd1f9b4c8fb44794c5a7af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release detached facts.  <br /></td></tr>
+<tr class="separator:a0e7e753d1efd1f9b4c8fb44794c5a7af"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac30153eb0e48a9ec2d3a64e21bc9bf52" id="r_ac30153eb0e48a9ec2d3a64e21bc9bf52"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionCapture.html#ac30153eb0e48a9ec2d3a64e21bc9bf52">ActionCapture</a> (<a class="el" href="classeve_1_1action_1_1ActionCapture.html">ActionCapture</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:ac30153eb0e48a9ec2d3a64e21bc9bf52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer detached facts.  <br /></td></tr>
+<tr class="separator:ac30153eb0e48a9ec2d3a64e21bc9bf52"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4399a7711dd79ef35ce7e84ba491b158" id="r_a4399a7711dd79ef35ce7e84ba491b158"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1action_1_1ActionCapture.html">ActionCapture</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionCapture.html#a4399a7711dd79ef35ce7e84ba491b158">operator=</a> (<a class="el" href="classeve_1_1action_1_1ActionCapture.html">ActionCapture</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a4399a7711dd79ef35ce7e84ba491b158"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace detached facts by move.  <br /></td></tr>
+<tr class="separator:a4399a7711dd79ef35ce7e84ba491b158"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e813ab9faf271d6fbda7e104e34f8bc" id="r_a2e813ab9faf271d6fbda7e104e34f8bc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionCapture.html#a2e813ab9faf271d6fbda7e104e34f8bc">ActionCapture</a> (const <a class="el" href="classeve_1_1action_1_1ActionCapture.html">ActionCapture</a> &amp;)=delete</td></tr>
+<tr class="separator:a2e813ab9faf271d6fbda7e104e34f8bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0142f5535d8276f4a56ad3b99e1b12b3" id="r_a0142f5535d8276f4a56ad3b99e1b12b3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1action_1_1ActionCapture.html">ActionCapture</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionCapture.html#a0142f5535d8276f4a56ad3b99e1b12b3">operator=</a> (const <a class="el" href="classeve_1_1action_1_1ActionCapture.html">ActionCapture</a> &amp;)=delete</td></tr>
+<tr class="separator:a0142f5535d8276f4a56ad3b99e1b12b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a11e543d73bbdfd6fd43e4cc39751604b" id="r_a11e543d73bbdfd6fd43e4cc39751604b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionCapture.html#a11e543d73bbdfd6fd43e4cc39751604b">saveEpoch</a> () const noexcept</td></tr>
+<tr class="memdesc:a11e543d73bbdfd6fd43e4cc39751604b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Joint save identity, or nil after move.  <br /></td></tr>
+<tr class="separator:a11e543d73bbdfd6fd43e4cc39751604b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ba4996fecb9b6fd4a23757223046884" id="r_a8ba4996fecb9b6fd4a23757223046884"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="namespaceeve_1_1action.html#aece620f458a08bd9ae1f9cc0e5d2230c">ActionActivePipeline</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionCapture.html#a8ba4996fecb9b6fd4a23757223046884">activePipeline</a> () const noexcept</td></tr>
+<tr class="memdesc:a8ba4996fecb9b6fd4a23757223046884"><td class="mdescLeft">&#160;</td><td class="mdescRight">Original Active dispatch path, or empty after move; provider implementation identity is external.  <br /></td></tr>
+<tr class="separator:a8ba4996fecb9b6fd4a23757223046884"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a706b4e2712da2fc65d26320d371a00e0" id="r_a706b4e2712da2fc65d26320d371a00e0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1action.html#a96ab42e2e0a0c22be2fd2a059a3dc272">ActionExecutionId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionCapture.html#a706b4e2712da2fc65d26320d371a00e0">nextExecutionId</a> () const noexcept</td></tr>
+<tr class="memdesc:a706b4e2712da2fc65d26320d371a00e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exact next execution id, or zero after move.  <br /></td></tr>
+<tr class="separator:a706b4e2712da2fc65d26320d371a00e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad6d8a98ca2b4525fe2b04ec60b98f3f5" id="r_ad6d8a98ca2b4525fe2b04ec60b98f3f5"><td class="memItemLeft" align="right" valign="top">std::span&lt; const <a class="el" href="structeve_1_1action_1_1CapturedActionExecution.html">CapturedActionExecution</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionCapture.html#ad6d8a98ca2b4525fe2b04ec60b98f3f5">executions</a> () const noexcept</td></tr>
+<tr class="memdesc:ad6d8a98ca2b4525fe2b04ec60b98f3f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow id-ordered immutable executions until move/destruction.  <br /></td></tr>
+<tr class="separator:ad6d8a98ca2b4525fe2b04ec60b98f3f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b681f117f3d1d95051387b8cc98e7a9" id="r_a8b681f117f3d1d95051387b8cc98e7a9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionCapture.html#a8b681f117f3d1d95051387b8cc98e7a9">seal</a> (<a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a> <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;<a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>) const</td></tr>
+<tr class="memdesc:a8b681f117f3d1d95051387b8cc98e7a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seal complete detached executions as <a class="el" href="namespaceeve_1_1action.html">eve.action</a>-runtime / action:runtime v1.  <br /></td></tr>
+<tr class="separator:a8b681f117f3d1d95051387b8cc98e7a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:ad42944ef3ade92a94d4edaeb245944d5" id="r_ad42944ef3ade92a94d4edaeb245944d5"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1action_1_1ActionCapture.html">ActionCapture</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionCapture.html#ad42944ef3ade92a94d4edaeb245944d5">parse</a> (<a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> snapshot, <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;<a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>)</td></tr>
+<tr class="memdesc:ad42944ef3ade92a94d4edaeb245944d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admit strict v1 fields, ordered ids, phase/cursor facts and historical audits without execution.  <br /></td></tr>
+<tr class="separator:ad42944ef3ade92a94d4edaeb245944d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a9e511ea17ed03c2c43b0776dff6fae57" id="r_a9e511ea17ed03c2c43b0776dff6fae57"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionCapture.html#a9e511ea17ed03c2c43b0776dff6fae57">ActionRuntime</a></td></tr>
+<tr class="separator:a9e511ea17ed03c2c43b0776dff6fae57"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9056ac0f25443539057d1941865bbb9" id="r_ae9056ac0f25443539057d1941865bbb9"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionCapture.html#ae9056ac0f25443539057d1941865bbb9">PreparedActionRestore</a></td></tr>
+<tr class="separator:ae9056ac0f25443539057d1941865bbb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Immutable move-only freeze of all executions and id allocation watermark. @ownership Owns definitions, requests, resolved targets, receipts and cursors; no Table, service or callback. @thread Capture on runtime owner thread. Source retirement cannot invalidate detached facts. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Audit account nonces/execution ids are in-process values, not durable account identities. The game coordinator must join ledgers, adapter correlations, clocks and domain state before persistent publication. </dd></dl>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a0e7e753d1efd1f9b4c8fb44794c5a7af" name="a0e7e753d1efd1f9b4c8fb44794c5a7af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e7e753d1efd1f9b4c8fb44794c5a7af">&#9670;&#160;</a></span>~ActionCapture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::action::ActionCapture::~ActionCapture </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release detached facts. </p>
+
+</div>
+</div>
+<a id="ac30153eb0e48a9ec2d3a64e21bc9bf52" name="ac30153eb0e48a9ec2d3a64e21bc9bf52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac30153eb0e48a9ec2d3a64e21bc9bf52">&#9670;&#160;</a></span>ActionCapture() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::action::ActionCapture::ActionCapture </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1action_1_1ActionCapture.html">ActionCapture</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer detached facts. </p>
+
+</div>
+</div>
+<a id="a2e813ab9faf271d6fbda7e104e34f8bc" name="a2e813ab9faf271d6fbda7e104e34f8bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e813ab9faf271d6fbda7e104e34f8bc">&#9670;&#160;</a></span>ActionCapture() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::action::ActionCapture::ActionCapture </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1action_1_1ActionCapture.html">ActionCapture</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a8ba4996fecb9b6fd4a23757223046884" name="a8ba4996fecb9b6fd4a23757223046884"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ba4996fecb9b6fd4a23757223046884">&#9670;&#160;</a></span>activePipeline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="namespaceeve_1_1action.html#aece620f458a08bd9ae1f9cc0e5d2230c">ActionActivePipeline</a> &gt; eve::action::ActionCapture::activePipeline </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Original Active dispatch path, or empty after move; provider implementation identity is external. </p>
+
+</div>
+</div>
+<a id="ad6d8a98ca2b4525fe2b04ec60b98f3f5" name="ad6d8a98ca2b4525fe2b04ec60b98f3f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6d8a98ca2b4525fe2b04ec60b98f3f5">&#9670;&#160;</a></span>executions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const <a class="el" href="structeve_1_1action_1_1CapturedActionExecution.html">CapturedActionExecution</a> &gt; eve::action::ActionCapture::executions </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow id-ordered immutable executions until move/destruction. </p>
+
+</div>
+</div>
+<a id="a706b4e2712da2fc65d26320d371a00e0" name="a706b4e2712da2fc65d26320d371a00e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a706b4e2712da2fc65d26320d371a00e0">&#9670;&#160;</a></span>nextExecutionId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1action.html#a96ab42e2e0a0c22be2fd2a059a3dc272">ActionExecutionId</a> eve::action::ActionCapture::nextExecutionId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Exact next execution id, or zero after move. </p>
+
+</div>
+</div>
+<a id="a4399a7711dd79ef35ce7e84ba491b158" name="a4399a7711dd79ef35ce7e84ba491b158"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4399a7711dd79ef35ce7e84ba491b158">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1action_1_1ActionCapture.html">ActionCapture</a> &amp; eve::action::ActionCapture::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1action_1_1ActionCapture.html">ActionCapture</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replace detached facts by move. </p>
+
+</div>
+</div>
+<a id="a0142f5535d8276f4a56ad3b99e1b12b3" name="a0142f5535d8276f4a56ad3b99e1b12b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0142f5535d8276f4a56ad3b99e1b12b3">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1action_1_1ActionCapture.html">ActionCapture</a> &amp; eve::action::ActionCapture::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1action_1_1ActionCapture.html">ActionCapture</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad42944ef3ade92a94d4edaeb245944d5" name="ad42944ef3ade92a94d4edaeb245944d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad42944ef3ade92a94d4edaeb245944d5">&#9670;&#160;</a></span>parse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1action_1_1ActionCapture.html">ActionCapture</a> &gt; eve::action::ActionCapture::parse </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a>&#160;</td>
+          <td class="paramname"><em>snapshot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>epoch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hash</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Admit strict v1 fields, ordered ids, phase/cursor facts and historical audits without execution. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">snapshot</td><td>Owned envelope; epoch must match its nonnil instance identity. </td></tr>
+    <tr><td class="paramname">hash</td><td>Synchronous digest verifier; never retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Detached complete facts; initial v1 has no implicit migration or unknown fields. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>No account nonce/credential is recreated; provider identity, ledgers, clocks and domain correspondence still require joint admission and <a class="el" href="classeve_1_1action_1_1PreparedActionRestore.html" title="Fully copied execution candidate, with current target bindings and weak actual Table ownership....">PreparedActionRestore</a> binding before publication. @thread Pure CPU admission; no providers, time, RNG or effects are invoked. @cost Validates and copies every nested execution once per explicit load. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Input and live worlds remain unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="structeve_1_1action_1_1ActionRequest.html#a45e8e52dd21f3469bdfe4f162041c3f5">eve::action::ActionRequest::actionId</a>, <a class="el" href="namespaceeve_1_1action.html#a7de5593d842e98fdefb20c44a046f447a4d3d769b812b6faa6b76e1a8abaece2d">eve::action::Active</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597faa149e85a44aeec9140e92733d9ed694e">eve::Cancelled</a>, <a class="el" href="namespaceeve_1_1action.html#a7de5593d842e98fdefb20c44a046f447aa149e85a44aeec9140e92733d9ed694e">eve::action::Cancelled</a>, <a class="el" href="namespaceeve_1_1transaction.html#adaca344632314780dd628db7bb82fd8dafd8f656590df4b2d2b217b060b7204d3">eve::transaction::Committed</a>, <a class="el" href="namespaceeve_1_1action.html#a7de5593d842e98fdefb20c44a046f447a07ca5050e697392c9ed47e6453f1453f">eve::action::Completed</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="namespaceeve_1_1resource.html#ae2e0fbf8389685f0eeffa7d36555818da009534719f8c8221440a5629f497a784">eve::resource::Debit</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="namespaceeve_1_1action.html#a7de5593d842e98fdefb20c44a046f447ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::action::Failed</a>, <a class="el" href="classeve_1_1LogicalId.html#a0845c85926edc2b5f12f82f472ea0c6f">eve::LogicalId::fromParts()</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="structeve_1_1action_1_1ActionRequest.html#a23a24a438a4395900761019abef9af8d">eve::action::ActionRequest::parameters</a>, <a class="el" href="PathSceneCapture_8cpp.html#aa4484673c30efa0d7e8501cb938f84bc">parameters</a>, <a class="el" href="classeve_1_1LogicalId.html#a3d7ec7fe9744fb14a31f90d7759de528">eve::LogicalId::parse()</a>, <a class="el" href="structeve_1_1action_1_1ActionDefinition.html#a5685a67aad72b827a4f8f1fe5d950e14">eve::action::ActionDefinition::prepareState()</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="namespaceeve_1_1action.html#abb4f4a0ed7d1642bbcba0cd0f4464577a66c1b4c7f3dc385b68a9fa903ccd016d">eve::action::Query</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="LanguageIndex_8cpp.html#ad73a08b362d03aef0cbf46e78c9c0631">range</a>, <a class="el" href="namespaceeve_1_1action.html#a7de5593d842e98fdefb20c44a046f447a556b050ce914d18480d6ea30308c7790">eve::action::Recover</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="namespaceeve_1_1action.html#a7de5593d842e98fdefb20c44a046f447afcdf8a82eba24e303b63b2e49a507ecb">eve::action::Requested</a>, <a class="el" href="structeve_1_1action_1_1ActionRequest.html#a9a204ce83e5b99c8c17d275d81479381">eve::action::ActionRequest::requestedTick</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, <a class="el" href="structeve_1_1action_1_1CapturedActionExecution.html#a0dd4c8a476f7c875bc31b2183cc23002">eve::action::CapturedActionExecution::source</a>, <a class="el" href="structeve_1_1action_1_1ActionRequest.html#a9fe7d38da5487b0cfa39087cbd0384a2">eve::action::ActionRequest::sourceSubject</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="structeve_1_1action_1_1ActionRequest.html#aaf2045187ec2e36e0f947c492720af54">eve::action::ActionRequest::targetEntities</a>, <a class="el" href="structeve_1_1action_1_1ActionRequest.html#a5797e667b74982ca79242950b65414fb">eve::action::ActionRequest::targetingQuery</a>, <a class="el" href="structeve_1_1action_1_1ActionRequest.html#a16cd66b977d7a492b8a3b17d5b54fc37">eve::action::ActionRequest::targetSubjects</a>, <a class="el" href="structeve_1_1action_1_1ActionRequest.html#a74009264cd51207a16230430c47eb216">eve::action::ActionRequest::transactionId</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a44766ce89c0a6bd59c7e1860e782fc78">eve::UnknownVersion</a>, <a class="el" href="structeve_1_1action_1_1ActionRequest.html#a078668d74186f9c0478e26eb01ac5d71">eve::action::ActionRequest::validate()</a>, <a class="el" href="namespaceeve_1_1action.html#a7de5593d842e98fdefb20c44a046f447ac423b2af9f3f373c6576a8512645da9b">eve::action::Validating</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="namespaceeve.html#ad5d8395b0fceb7a8575aedbc1eaf7111">eve::verifySnapshotEnvelope()</a>, and <a class="el" href="namespaceeve_1_1action.html#a7de5593d842e98fdefb20c44a046f447a3d501c93b1c2ecdb8ca9ffc8ef9c7055">eve::action::Windup</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTSActionCapture.html#a84b80f7c336bad8ef21da00e1423236e">eve::rts::RTSActionCapture::parse()</a>.</p>
+
+</div>
+</div>
+<a id="a11e543d73bbdfd6fd43e4cc39751604b" name="a11e543d73bbdfd6fd43e4cc39751604b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11e543d73bbdfd6fd43e4cc39751604b">&#9670;&#160;</a></span>saveEpoch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> eve::action::ActionCapture::saveEpoch </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Joint save identity, or nil after move. </p>
+
+</div>
+</div>
+<a id="a8b681f117f3d1d95051387b8cc98e7a9" name="a8b681f117f3d1d95051387b8cc98e7a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b681f117f3d1d95051387b8cc98e7a9">&#9670;&#160;</a></span>seal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt; eve::action::ActionCapture::seal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a>&#160;</td>
+          <td class="paramname"><em>revision</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hash</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Seal complete detached executions as <a class="el" href="namespaceeve_1_1action.html">eve.action</a>-runtime / action:runtime v1. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">revision</td><td>Nonzero joint-save revision; tick is the externally coordinated frame boundary. </td></tr>
+    <tr><td class="paramname">hash</td><td>Synchronous digest provider; never retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Owning versioned envelope; no services, credentials or world references. @thread Caller synchronizes moves; immutable CPU encoding, no simulation advance. @cost Copies all execution/definition/target/receipt data once per explicit save. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Source and live worlds remain unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="classeve_1_1LogicalId.html#a0845c85926edc2b5f12f82f472ea0c6f">eve::LogicalId::fromParts()</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve.html#ac76179e8dadfe597a5c1a225b67e551b">eve::makeSnapshotEnvelope()</a>, <a class="el" href="classeve_1_1Value.html#aec1ab0607c4131a57cf5d0a706aa5d92">eve::Value::object()</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a>, and <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a9e511ea17ed03c2c43b0776dff6fae57" name="a9e511ea17ed03c2c43b0776dff6fae57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e511ea17ed03c2c43b0776dff6fae57">&#9670;&#160;</a></span>ActionRuntime</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1action_1_1ActionRuntime.html">ActionRuntime</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae9056ac0f25443539057d1941865bbb9" name="ae9056ac0f25443539057d1941865bbb9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9056ac0f25443539057d1941865bbb9">&#9670;&#160;</a></span>PreparedActionRestore</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1action_1_1PreparedActionRestore.html">PreparedActionRestore</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/action/<a class="el" href="ActionCapture_8h.html">ActionCapture.h</a></li>
+<li>src/modules/action/<a class="el" href="ActionCapture_8cpp.html">ActionCapture.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

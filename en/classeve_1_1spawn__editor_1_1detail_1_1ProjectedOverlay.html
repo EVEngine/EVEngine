@@ -1,0 +1,682 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::spawn_editor::detail::ProjectedOverlay Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1spawn__editor.html">spawn_editor</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html">detail</a></li><li class="navelem"><a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html">ProjectedOverlay</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::spawn_editor::detail::ProjectedOverlay Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+<div class="dynheader">
+Inheritance diagram for eve::spawn_editor::detail::ProjectedOverlay:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.png" usemap="#eve::spawn_5Feditor::detail::ProjectedOverlay_map" alt=""/>
+  <map id="eve::spawn_5Feditor::detail::ProjectedOverlay_map" name="eve::spawn_5Feditor::detail::ProjectedOverlay_map">
+<area href="classeve_1_1editor_1_1IEditorOverlay.html" title="Sink implemented by a 2D or 3D viewport to render tool feedback." alt="eve::editor::IEditorOverlay" shape="rect" coords="0,0,256,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a5578168f113b8dde637c167733322ed2" id="r_a5578168f113b8dde637c167733322ed2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a5578168f113b8dde637c167733322ed2">ProjectedOverlay</a> (<a class="el" href="structeve_1_1map__spawn_1_1PixelTransform.html">map_spawn::PixelTransform</a> <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html">MapViewportFrame</a> <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html">editor::IEditorOverlay</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>)</td></tr>
+<tr class="separator:a5578168f113b8dde637c167733322ed2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a907d7fe242c092f22b7f70333e92b24b" id="r_a907d7fe242c092f22b7f70333e92b24b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1OverlayPoint.html">editor::OverlayPoint</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a907d7fe242c092f22b7f70333e92b24b">project</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) const</td></tr>
+<tr class="separator:a907d7fe242c092f22b7f70333e92b24b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9677929ddddc20abe5004ab6fe9b1c05" id="r_a9677929ddddc20abe5004ab6fe9b1c05"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </td></tr>
+<tr class="memitem:a9677929ddddc20abe5004ab6fe9b1c05"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a9677929ddddc20abe5004ab6fe9b1c05">admit</a> (const <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; &amp;<a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>)</td></tr>
+<tr class="separator:a9677929ddddc20abe5004ab6fe9b1c05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd65673bb4c4a16179eafd92e6c21b5a" id="r_afd65673bb4c4a16179eafd92e6c21b5a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#afd65673bb4c4a16179eafd92e6c21b5a">worldLine</a> (double ax, double ay, double <a class="el" href="FireworkRocket_8cpp.html#a4f2308ba06a1f517e1f1babc5603d79a">bx</a>, double <a class="el" href="FireworkRocket_8cpp.html#a0a09dbcb752a501160228ab6239c70d0">by</a>, const <a class="el" href="structeve_1_1editor_1_1OverlayStyle.html">editor::OverlayStyle</a> &amp;style)</td></tr>
+<tr class="separator:afd65673bb4c4a16179eafd92e6c21b5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad6e52ed1df8f7db0a9f986f786f4f55c" id="r_ad6e52ed1df8f7db0a9f986f786f4f55c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#ad6e52ed1df8f7db0a9f986f786f4f55c">line</a> (const <a class="el" href="structeve_1_1editor_1_1OverlayPoint.html">editor::OverlayPoint</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1editor_1_1OverlayPoint.html">editor::OverlayPoint</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, const <a class="el" href="structeve_1_1editor_1_1OverlayStyle.html">editor::OverlayStyle</a> &amp;style) override</td></tr>
+<tr class="memdesc:ad6e52ed1df8f7db0a9f986f786f4f55c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a line between two viewport-space points.  <br /></td></tr>
+<tr class="separator:ad6e52ed1df8f7db0a9f986f786f4f55c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6197ca8f06a4831e6daf2a649bb16b06" id="r_a6197ca8f06a4831e6daf2a649bb16b06"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a6197ca8f06a4831e6daf2a649bb16b06">rectangle</a> (const <a class="el" href="structeve_1_1editor_1_1OverlayPoint.html">editor::OverlayPoint</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1editor_1_1OverlayPoint.html">editor::OverlayPoint</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, const <a class="el" href="structeve_1_1editor_1_1OverlayStyle.html">editor::OverlayStyle</a> &amp;style) override</td></tr>
+<tr class="memdesc:a6197ca8f06a4831e6daf2a649bb16b06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw an axis-aligned rectangle in viewport coordinates.  <br /></td></tr>
+<tr class="separator:a6197ca8f06a4831e6daf2a649bb16b06"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa3cf13ad090ec500e462777716ef820" id="r_afa3cf13ad090ec500e462777716ef820"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#afa3cf13ad090ec500e462777716ef820">worldCircle</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, double <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, const <a class="el" href="structeve_1_1editor_1_1OverlayStyle.html">editor::OverlayStyle</a> &amp;style)</td></tr>
+<tr class="separator:afa3cf13ad090ec500e462777716ef820"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad8ddb6d04fb615a9341c02a2a25038ce" id="r_ad8ddb6d04fb615a9341c02a2a25038ce"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#ad8ddb6d04fb615a9341c02a2a25038ce">circle</a> (const <a class="el" href="structeve_1_1editor_1_1OverlayPoint.html">editor::OverlayPoint</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#af66d3611fb0f892ae16c305d1c161642">center</a>, float <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, const <a class="el" href="structeve_1_1editor_1_1OverlayStyle.html">editor::OverlayStyle</a> &amp;style) override</td></tr>
+<tr class="memdesc:ad8ddb6d04fb615a9341c02a2a25038ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a circle whose orientation is supplied by the viewport.  <br /></td></tr>
+<tr class="separator:ad8ddb6d04fb615a9341c02a2a25038ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af69c67e0c3626390f8b5e55ef4054646" id="r_af69c67e0c3626390f8b5e55ef4054646"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#af69c67e0c3626390f8b5e55ef4054646">text</a> (const <a class="el" href="structeve_1_1editor_1_1OverlayPoint.html">editor::OverlayPoint</a> &amp;<a class="el" href="UnityVegetationPreset_8cpp.html#af1f11291c39b6010d450a6cc8b755b99">at</a>, const std::string &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, const <a class="el" href="structeve_1_1editor_1_1OverlayStyle.html">editor::OverlayStyle</a> &amp;style) override</td></tr>
+<tr class="memdesc:af69c67e0c3626390f8b5e55ef4054646"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a short text annotation.  <br /></td></tr>
+<tr class="separator:af69c67e0c3626390f8b5e55ef4054646"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1editor_1_1IEditorOverlay"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1editor_1_1IEditorOverlay')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html">eve::editor::IEditorOverlay</a></td></tr>
+<tr class="memitem:a9534474fd7cd945bf0d547d061214b70 inherit pub_methods_classeve_1_1editor_1_1IEditorOverlay" id="r_a9534474fd7cd945bf0d547d061214b70"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html#a9534474fd7cd945bf0d547d061214b70">~IEditorOverlay</a> ()=default</td></tr>
+<tr class="memdesc:a9534474fd7cd945bf0d547d061214b70 inherit pub_methods_classeve_1_1editor_1_1IEditorOverlay"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html" title="Sink implemented by a 2D or 3D viewport to render tool feedback.">IEditorOverlay</a> resources.  <br /></td></tr>
+<tr class="separator:a9534474fd7cd945bf0d547d061214b70 inherit pub_methods_classeve_1_1editor_1_1IEditorOverlay"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a687746049c3588b9387b15c77150bbe3" id="r_a687746049c3588b9387b15c77150bbe3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1map__spawn_1_1PixelTransform.html">map_spawn::PixelTransform</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a687746049c3588b9387b15c77150bbe3">transform</a></td></tr>
+<tr class="separator:a687746049c3588b9387b15c77150bbe3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c36b9e746f06372f073dd75bd022a2c" id="r_a9c36b9e746f06372f073dd75bd022a2c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html">MapViewportFrame</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a9c36b9e746f06372f073dd75bd022a2c">frame</a></td></tr>
+<tr class="separator:a9c36b9e746f06372f073dd75bd022a2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a494539857a360ba793fa94b20cef83d5" id="r_a494539857a360ba793fa94b20cef83d5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html">editor::IEditorOverlay</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a494539857a360ba793fa94b20cef83d5">sink</a></td></tr>
+<tr class="separator:a494539857a360ba793fa94b20cef83d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab04a2970120c070ca29ca91ea6813099" id="r_ab04a2970120c070ca29ca91ea6813099"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classeve_1_1Diagnostic.html">Diagnostic</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#ab04a2970120c070ca29ca91ea6813099">error</a></td></tr>
+<tr class="separator:ab04a2970120c070ca29ca91ea6813099"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a5578168f113b8dde637c167733322ed2" name="a5578168f113b8dde637c167733322ed2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5578168f113b8dde637c167733322ed2">&#9670;&#160;</a></span>ProjectedOverlay()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::spawn_editor::detail::ProjectedOverlay::ProjectedOverlay </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1map__spawn_1_1PixelTransform.html">map_spawn::PixelTransform</a>&#160;</td>
+          <td class="paramname"><em>t</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html">MapViewportFrame</a>&#160;</td>
+          <td class="paramname"><em>f</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html">editor::IEditorOverlay</a> &amp;&#160;</td>
+          <td class="paramname"><em>output</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a9677929ddddc20abe5004ab6fe9b1c05" name="a9677929ddddc20abe5004ab6fe9b1c05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9677929ddddc20abe5004ab6fe9b1c05">&#9670;&#160;</a></span>admit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::spawn_editor::detail::ProjectedOverlay::admit </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>result</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="RPGSpawnEditor_8cpp.html#a9e751d738de44e9cfbf4693e6a08cbda">diagnostics</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#ab04a2970120c070ca29ca91ea6813099">error</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, and <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#afca67973031132cc8de9a742a5b81fcd">eve::spawn_editor::detail::drawRegions()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a6197ca8f06a4831e6daf2a649bb16b06">rectangle()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#af69c67e0c3626390f8b5e55ef4054646">text()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#afa3cf13ad090ec500e462777716ef820">worldCircle()</a>, and <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#afd65673bb4c4a16179eafd92e6c21b5a">worldLine()</a>.</p>
+
+</div>
+</div>
+<a id="ad8ddb6d04fb615a9341c02a2a25038ce" name="ad8ddb6d04fb615a9341c02a2a25038ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8ddb6d04fb615a9341c02a2a25038ce">&#9670;&#160;</a></span>circle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::spawn_editor::detail::ProjectedOverlay::circle </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1OverlayPoint.html">editor::OverlayPoint</a> &amp;&#160;</td>
+          <td class="paramname"><em>center</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1OverlayStyle.html">editor::OverlayStyle</a> &amp;&#160;</td>
+          <td class="paramname"><em>style</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw a circle whose orientation is supplied by the viewport. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html#a7decf33b5af6d0c1b1e7ac55b566d85c">eve::editor::IEditorOverlay</a>.</p>
+
+<p class="reference">References <a class="el" href="OceanRenderBindings_8cpp.html#af66d3611fb0f892ae16c305d1c161642">center</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, and <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#afa3cf13ad090ec500e462777716ef820">worldCircle()</a>.</p>
+
+</div>
+</div>
+<a id="ad6e52ed1df8f7db0a9f986f786f4f55c" name="ad6e52ed1df8f7db0a9f986f786f4f55c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6e52ed1df8f7db0a9f986f786f4f55c">&#9670;&#160;</a></span>line()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::spawn_editor::detail::ProjectedOverlay::line </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1OverlayPoint.html">editor::OverlayPoint</a> &amp;&#160;</td>
+          <td class="paramname"><em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1OverlayPoint.html">editor::OverlayPoint</a> &amp;&#160;</td>
+          <td class="paramname"><em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1OverlayStyle.html">editor::OverlayStyle</a> &amp;&#160;</td>
+          <td class="paramname"><em>style</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw a line between two viewport-space points. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html#aaaa83da59f32b2b311b1775a7038d932">eve::editor::IEditorOverlay</a>.</p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, and <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#afd65673bb4c4a16179eafd92e6c21b5a">worldLine()</a>.</p>
+
+</div>
+</div>
+<a id="a907d7fe242c092f22b7f70333e92b24b" name="a907d7fe242c092f22b7f70333e92b24b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a907d7fe242c092f22b7f70333e92b24b">&#9670;&#160;</a></span>project()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1OverlayPoint.html">editor::OverlayPoint</a> &gt; eve::spawn_editor::detail::ProjectedOverlay::project </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a9c36b9e746f06372f073dd75bd022a2c">frame</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html#a5d11739254e10f765f3ce30470b3d4d2">eve::spawn_editor::MapViewportFrame::panX</a>, <a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html#aff338d5b865bfa368f5e3df51935fbaa">eve::spawn_editor::MapViewportFrame::panY</a>, <a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html#aa7446fe60397867fcd5a7bc8de199f6f">eve::spawn_editor::MapViewportFrame::screenX</a>, <a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html#abfa780fd0c0c6cbb7dadcad3ace84b10">eve::spawn_editor::MapViewportFrame::screenY</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#ae5a7fb9ce69778fd8de7ed7ca3d501ee">sx</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#a45a3b372c24413308bf197591146bde9">sy</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a687746049c3588b9387b15c77150bbe3">transform</a>, <a class="el" href="namespaceeve_1_1map__spawn.html#a0e276363b4cf8872fbc3c6623087c251">eve::map_spawn::worldToPixel()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html#a6fd154c86f84de8077cd0e0d2fb2d2fe">eve::spawn_editor::MapViewportFrame::zoom</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#afca67973031132cc8de9a742a5b81fcd">eve::spawn_editor::detail::drawRegions()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a6197ca8f06a4831e6daf2a649bb16b06">rectangle()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#af69c67e0c3626390f8b5e55ef4054646">text()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#afa3cf13ad090ec500e462777716ef820">worldCircle()</a>, and <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#afd65673bb4c4a16179eafd92e6c21b5a">worldLine()</a>.</p>
+
+</div>
+</div>
+<a id="a6197ca8f06a4831e6daf2a649bb16b06" name="a6197ca8f06a4831e6daf2a649bb16b06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6197ca8f06a4831e6daf2a649bb16b06">&#9670;&#160;</a></span>rectangle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::spawn_editor::detail::ProjectedOverlay::rectangle </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1OverlayPoint.html">editor::OverlayPoint</a> &amp;&#160;</td>
+          <td class="paramname"><em>minimum</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1OverlayPoint.html">editor::OverlayPoint</a> &amp;&#160;</td>
+          <td class="paramname"><em>maximum</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1OverlayStyle.html">editor::OverlayStyle</a> &amp;&#160;</td>
+          <td class="paramname"><em>style</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw an axis-aligned rectangle in viewport coordinates. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html#ab98b9aad43e31bfcf325f6dfa4bcf535">eve::editor::IEditorOverlay</a>.</p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a9677929ddddc20abe5004ab6fe9b1c05">admit()</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a907d7fe242c092f22b7f70333e92b24b">project()</a>, <a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html#ab98b9aad43e31bfcf325f6dfa4bcf535">eve::editor::IEditorOverlay::rectangle()</a>, <a class="el" href="HexSphereTopology_8cpp.html#a1d0c825b660865150899766db0ec7361">second</a>, and <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a494539857a360ba793fa94b20cef83d5">sink</a>.</p>
+
+</div>
+</div>
+<a id="af69c67e0c3626390f8b5e55ef4054646" name="af69c67e0c3626390f8b5e55ef4054646"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af69c67e0c3626390f8b5e55ef4054646">&#9670;&#160;</a></span>text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::spawn_editor::detail::ProjectedOverlay::text </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1OverlayPoint.html">editor::OverlayPoint</a> &amp;&#160;</td>
+          <td class="paramname"><em>position</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1OverlayStyle.html">editor::OverlayStyle</a> &amp;&#160;</td>
+          <td class="paramname"><em>style</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draw a short text annotation. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html#a1198741f91915a44277040b712830866">eve::editor::IEditorOverlay</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a9677929ddddc20abe5004ab6fe9b1c05">admit()</a>, <a class="el" href="UnityVegetationPreset_8cpp.html#af1f11291c39b6010d450a6cc8b755b99">at</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a907d7fe242c092f22b7f70333e92b24b">project()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a494539857a360ba793fa94b20cef83d5">sink</a>, <a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html#a1198741f91915a44277040b712830866">eve::editor::IEditorOverlay::text()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="afa3cf13ad090ec500e462777716ef820" name="afa3cf13ad090ec500e462777716ef820"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa3cf13ad090ec500e462777716ef820">&#9670;&#160;</a></span>worldCircle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::spawn_editor::detail::ProjectedOverlay::worldCircle </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1OverlayStyle.html">editor::OverlayStyle</a> &amp;&#160;</td>
+          <td class="paramname"><em>style</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a9677929ddddc20abe5004ab6fe9b1c05">admit()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#af66d3611fb0f892ae16c305d1c161642">center</a>, <a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html#a7decf33b5af6d0c1b1e7ac55b566d85c">eve::editor::IEditorOverlay::circle()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#ab04a2970120c070ca29ca91ea6813099">error</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a9c36b9e746f06372f073dd75bd022a2c">frame</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="PrototypeTextures_8cpp.html#a5e97f2110c1b66c571902dda9b85ab54">pixels</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a907d7fe242c092f22b7f70333e92b24b">project()</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="structeve_1_1map__spawn_1_1PixelTransform.html#a886b22f54023c945696612b36b3c2643">eve::map_spawn::PixelTransform::scale</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a494539857a360ba793fa94b20cef83d5">sink</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a687746049c3588b9387b15c77150bbe3">transform</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html#a6fd154c86f84de8077cd0e0d2fb2d2fe">eve::spawn_editor::MapViewportFrame::zoom</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#ad8ddb6d04fb615a9341c02a2a25038ce">circle()</a>, and <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#afca67973031132cc8de9a742a5b81fcd">eve::spawn_editor::detail::drawRegions()</a>.</p>
+
+</div>
+</div>
+<a id="afd65673bb4c4a16179eafd92e6c21b5a" name="afd65673bb4c4a16179eafd92e6c21b5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd65673bb4c4a16179eafd92e6c21b5a">&#9670;&#160;</a></span>worldLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::spawn_editor::detail::ProjectedOverlay::worldLine </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>ax</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>ay</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>bx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>by</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1OverlayStyle.html">editor::OverlayStyle</a> &amp;&#160;</td>
+          <td class="paramname"><em>style</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a9677929ddddc20abe5004ab6fe9b1c05">admit()</a>, <a class="el" href="FireworkRocket_8cpp.html#a4f2308ba06a1f517e1f1babc5603d79a">bx</a>, <a class="el" href="FireworkRocket_8cpp.html#a0a09dbcb752a501160228ab6239c70d0">by</a>, <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html#aaaa83da59f32b2b311b1775a7038d932">eve::editor::IEditorOverlay::line()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a907d7fe242c092f22b7f70333e92b24b">project()</a>, <a class="el" href="HexSphereTopology_8cpp.html#a1d0c825b660865150899766db0ec7361">second</a>, and <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a494539857a360ba793fa94b20cef83d5">sink</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#afca67973031132cc8de9a742a5b81fcd">eve::spawn_editor::detail::drawRegions()</a>, and <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#ad6e52ed1df8f7db0a9f986f786f4f55c">line()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="ab04a2970120c070ca29ca91ea6813099" name="ab04a2970120c070ca29ca91ea6813099"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab04a2970120c070ca29ca91ea6813099">&#9670;&#160;</a></span>error</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="classeve_1_1Diagnostic.html">Diagnostic</a>&gt; eve::spawn_editor::detail::ProjectedOverlay::error</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a9677929ddddc20abe5004ab6fe9b1c05">admit()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnMapViewport.html#a5e2d4b4099043c4c98797aa7966c12d7">eve::spawn_editor::SpawnMapViewport::drawOverlay()</a>, <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#afca67973031132cc8de9a742a5b81fcd">eve::spawn_editor::detail::drawRegions()</a>, and <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#afa3cf13ad090ec500e462777716ef820">worldCircle()</a>.</p>
+
+</div>
+</div>
+<a id="a9c36b9e746f06372f073dd75bd022a2c" name="a9c36b9e746f06372f073dd75bd022a2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c36b9e746f06372f073dd75bd022a2c">&#9670;&#160;</a></span>frame</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html">MapViewportFrame</a> eve::spawn_editor::detail::ProjectedOverlay::frame</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a907d7fe242c092f22b7f70333e92b24b">project()</a>, and <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#afa3cf13ad090ec500e462777716ef820">worldCircle()</a>.</p>
+
+</div>
+</div>
+<a id="a494539857a360ba793fa94b20cef83d5" name="a494539857a360ba793fa94b20cef83d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a494539857a360ba793fa94b20cef83d5">&#9670;&#160;</a></span>sink</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html">editor::IEditorOverlay</a>&amp; eve::spawn_editor::detail::ProjectedOverlay::sink</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a6197ca8f06a4831e6daf2a649bb16b06">rectangle()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#af69c67e0c3626390f8b5e55ef4054646">text()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#afa3cf13ad090ec500e462777716ef820">worldCircle()</a>, and <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#afd65673bb4c4a16179eafd92e6c21b5a">worldLine()</a>.</p>
+
+</div>
+</div>
+<a id="a687746049c3588b9387b15c77150bbe3" name="a687746049c3588b9387b15c77150bbe3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a687746049c3588b9387b15c77150bbe3">&#9670;&#160;</a></span>transform</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1map__spawn_1_1PixelTransform.html">map_spawn::PixelTransform</a> eve::spawn_editor::detail::ProjectedOverlay::transform</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a907d7fe242c092f22b7f70333e92b24b">project()</a>, and <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#afa3cf13ad090ec500e462777716ef820">worldCircle()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/modules/map/spawn/editor/<a class="el" href="SpawnOverlayProjection_8inl.html">SpawnOverlayProjection.inl</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

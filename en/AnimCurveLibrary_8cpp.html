@@ -1,0 +1,230 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/animation/AnimCurveLibrary.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_d4f94f5abbcd2420c156bb9358054568.html">animation</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#namespaces">Namespaces</a>  </div>
+  <div class="headertitle"><div class="title">AnimCurveLibrary.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="AnimCurveLibrary_8h.html">animation/AnimCurveLibrary.h</a>&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;bit&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;map&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &quot;<a class="el" href="Utf8Validation_8h.html">common/Utf8Validation.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1AnimCurveLibrary_1_1Impl.html">eve::animation::AnimCurveLibrary::Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1animation" id="r_namespaceeve_1_1animation"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1animation.html">eve::animation</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="ae5ab33526a898cd88aee2f589a88c8ae" name="ae5ab33526a898cd88aee2f589a88c8ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5ab33526a898cd88aee2f589a88c8ae">&#9670;&#160;</a></span>channels</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;std::string, std::vector&lt;Key&gt;, std::less&lt;&gt; &gt; channels</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a3e19c1a5d0a6742eaa5b688854a1073d">eve::climbing::ClimbingRuntime::advance()</a>, <a class="el" href="classeve_1_1avatar_1_1Appearance.html#a102d641df6dac50e687a512db54c29b6">eve::avatar::Appearance::applyMorphWeights()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a71282cb0454f8dbc4a023f976382c3aa">eve::asset_import::applyVegetationPreset()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ac0db7a1b123034a3885014f4e3415afb">eve::procgen::bakeGtsWeatherPbr()</a>, <a class="el" href="namespaceeve_1_1dev.html#aaf0b3c82603ad05c2bc5c4814f4ffb1c">eve::dev::callMcpFrameCaptureTool()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#affa785d9c52440131109d4a1cfb4f29c">eve::building::PlacementSystem::canPlaceEdge()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a1a1eacd7a6b67b254ea2e73c5a7f8dfe">eve::procgen::combinePcgMaskMapChannels()</a>, <a class="el" href="namespaceeve_1_1asset_1_1detail.html#a074f677ae24dec117a7c6ca4548d9d14">eve::asset::detail::decodeTgaRgba8()</a>, <a class="el" href="namespaceeve_1_1asset_1_1detail.html#a210c3cc2681684c1e715a65890b9e846">eve::asset::detail::decodeTiffRgba8()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ace41b50b6b45945b5ce0833e82cc9fcc">eve::building::PlacementSystem::edgeConnectionMask()</a>, <a class="el" href="classeve_1_1avatar_1_1Appearance.html#a4912f79d1a813a0950d2b1187f900a20">eve::avatar::Appearance::evaluate()</a>, <a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#a6aa85b3353c968cc871f926a9fa8e0e0">eve::tensor::onnx_detail::executeNeural()</a>, <a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#a420f1e151cdc0b747cee32ec60c28468">eve::tensor::onnx_detail::executeNumeric()</a>, <a class="el" href="namespaceeve_1_1audio.html#a96d8b3dbb25b958d02b53063a5e888b1">eve::audio::exposePcmStream()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#a749a9d9cc532137eaabe4bac280b8871">eve::building::PlacementWorld::getAnyCornerOccupantAtLevel()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#aba3d6198b18dd2f1433b7d8d8f80b74b">eve::building::PlacementWorld::getCornerOccupantAtLevel()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#a98194cebcfdd2dbd9651d7caf255a412">eve::building::PlacementWorld::getEdgeOccupantAtLevel()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ab188fc191b31cfcc9c386ff7f012b324">eve::building::PlacementSystem::moveEdgeResult()</a>, <a class="el" href="classeve_1_1sound_1_1Sound.html#ade5934d38c1432d0a621e25b787b15be">eve::sound::Sound::newDecoder()</a>, <a class="el" href="classeve_1_1audio_1_1Audio.html#ad18d01a4608f0eabaf9e1be5bd7efb3b">eve::audio::Audio::newPcmStream()</a>, <a class="el" href="classeve_1_1sound_1_1Sound.html#a8889c16acfe4203458f472ade179a60c">eve::sound::Sound::newSoundDataEmpty()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#aea038523f16830dbd45b3b35c1336217">eve::building::PlacementSystem::placeEdge()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#adea4896421a2f30ab23ce3448a57c351">eve::asset_import::prepareUnityNativeMesh()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a00a8a5954facdbdc402a4762d17b50ba">eve::graphics::webgpu::Graphics::readGBufferToImageData()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#aaeec549357ae29957becc78f00c6d5b3">eve::building::PlacementSystem::replaceBuildingResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a4b242d1f9c87fd75f3118e7a1d64f654">eve::building::PlacementSystem::restoreExact()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexNoise.html#aba8a1d8344854f8a22e08b348c912ff8">eve::hexmap::HexNoise::sample()</a>, <a class="el" href="classeve_1_1audio_1_1Source.html#a6ee5d27d72a6abf340945bd18199ba04">eve::audio::Source::setBalance()</a>, <a class="el" href="classeve_1_1camera_1_1CameraController.html#acfd4e5cf02d525c012ad0cb960b982d9">eve::camera::CameraController::setShakeChannels()</a>, <a class="el" href="classeve_1_1audio_1_1Source.html#ab05252aa31595d6fa4029b7dba485ebf">eve::audio::Source::setSpatialBlend()</a>, <a class="el" href="classeve_1_1sound_1_1SoundData.html#afaac4d1e28ed3d7e7d66e5cff001c7cb">eve::sound::SoundData::SoundData()</a>, and <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#a32de6ec9e98ea803c6a9431ce736dd21">eve::avatar_editing::AvatarDocumentTarget::validate()</a>.</p>
+
+</div>
+</div>
+<a id="a66625d8d6c0894b4828b43f826a09b8f" name="a66625d8d6c0894b4828b43f826a09b8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66625d8d6c0894b4828b43f826a09b8f">&#9670;&#160;</a></span>duration</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float duration</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#aa2c6aa7b1e5742eccd7f4181498eeab3">eve::action::ActionTimeline::activeBlocks()</a>, <a class="el" href="classeve_1_1camera_1_1CameraController.html#aa211e2d96f2f555af852a74eacb6e696">eve::camera::CameraController::addFovImpulse()</a>, <a class="el" href="classeve_1_1animation_1_1SpriteClip.html#a6ed68623418a18a42668bfe50fc2ef74">eve::animation::SpriteClip::addFrame()</a>, <a class="el" href="classeve_1_1animation_1_1SpriteClip.html#a8e4e6a2fa0d2d064098110a4847a1b7d">eve::animation::SpriteClip::addFrameByName()</a>, <a class="el" href="classeve_1_1camera_1_1CameraController.html#aaab5d18e46913f57b948e92049b3262f">eve::camera::CameraController::addImpulse()</a>, <a class="el" href="classeve_1_1animation_1_1SpriteClip.html#adb4dd69bd592dbe988c0ca04d3fa1d40">eve::animation::SpriteClip::addRange()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a978df547438b3a8a5b10fe4d30339fa4">eve::editor::ActionTimelineWidget::addStateAtCursor()</a>, <a class="el" href="classeve_1_1physics_1_1BakePlaybackClock.html#a6910fd0773b68d9aee30370c4cbd687c">eve::physics::BakePlaybackClock::advance()</a>, <a class="el" href="classeve_1_1daynight_1_1SkyRuntime.html#a30f9d4e2a324ac5875139a53bfffca2b">eve::daynight::SkyRuntime::advance()</a>, <a class="el" href="classeve_1_1daynight_1_1SkyTimeline.html#a117488ee70f16721285efa1909d28cd3">eve::daynight::SkyTimeline::advance()</a>, <a class="el" href="classeve_1_1crowd_1_1Crowd.html#a619c5bcb636617492cdcc8c3908b1ca0">eve::crowd::Crowd::advance()</a>, <a class="el" href="classeve_1_1logistics_1_1Logistics.html#a307434d249025bfa735f2a2945490e75">eve::logistics::Logistics::advance()</a>, <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#abfe6d483e27c6e02ede1d0f74277cfbb">eve::effects::EffectContainer::apply()</a>, <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#a154313900c4977c03d7da6702f697603">eve::effects::EffectContainer::apply()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#abda519d1c6302e20d1499ae4d052c95d">eve::rts::RTS::applyStatusEffect()</a>, <a class="el" href="classeve_1_1combat_1_1CombatCharacterRuntime.html#a151a8f6a822bcd69c6e1a3a00dfb3d0c">eve::combat::CombatCharacterRuntime::applyStun()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#aa9d9523613f065530b85d97358953980">eve::animation::MontagePlayer::beginBlendOut()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#a6be081a0b4cbac665e7de770416ed956">eve::audio_editing::AudioAuditionTransport::bind()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#aad347125ef545866b6b3e09926fbb6a2">eve::rts::RTS::build()</a>, <a class="el" href="classeve_1_1rts_1_1RTSProductionActionAdapter.html#a30ad93aa0f228ce84749db4e323887ce">eve::rts::RTSProductionActionAdapter::build()</a>, <a class="el" href="namespaceeve_1_1particles.html#a1be9f8effc55abd28e140b0061c7cfab">eve::particles::buildParticleTrack()</a>, <a class="el" href="namespaceeve_1_1particles.html#aa472051bcb305eae9a5df21dfb2dc14b">eve::particles::buildParticleTrack()</a>, <a class="el" href="namespaceeve_1_1animation.html#a18f7b541e3ec74a07ac0f18622e33eff">eve::animation::buildSmrFeatures()</a>, <a class="el" href="classeve_1_1queue__editing_1_1RuntimeQueueInspector.html#a3394ccd0b36860800fd2e8d5391ea7f7">eve::queue_editing::RuntimeQueueInspector::capture()</a>, <a class="el" href="classeve_1_1animation_1_1AnimClip.html#a85a4cc4d1b93aba38140aa3270897e83">eve::animation::AnimClip::collectNotifies()</a>, <a class="el" href="classeve_1_1camera_1_1CinemaDirector.html#adcf2e6122ec109ad3c0c05adf3803727">eve::camera::CinemaDirector::crane()</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a5e8cc957c77afffd2dba7ac10d75397a">eve::spawn::SpawnWorld::Impl::deadline()</a>, <a class="el" href="classeve_1_1authority_1_1Store.html#a22b543bc52f9db16bb93d593eb7bab93">eve::authority::Store::deny()</a>, <a class="el" href="classeve_1_1camera_1_1CinemaDirector.html#a8fb6033456822d40a432ac98f759549e">eve::camera::CinemaDirector::dolly()</a>, <a class="el" href="classeve_1_1particles__graphics__editing_1_1ParticleEmitterOffscreenPresenter.html#a0855b598956b48102d52f69b5cd9f28e">eve::particles_graphics_editing::ParticleEmitterOffscreenPresenter::draw()</a>, <a class="el" href="classeve_1_1rts_1_1ProductionComponent.html#a58fddec6b7a4e9d24f9d08b1bec70462">eve::rts::ProductionComponent::enqueue()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#ada1ceb08f3e634577f288f5153ee2231">eve::production::WorkQueue::enqueue()</a>, <a class="el" href="namespaceeve_1_1editor.html#a86252321182991debc011aaa825d34b3">eve::editor::exposeActionTimelineScriptBindings()</a>, <a class="el" href="namespaceeve_1_1animation.html#a533b9de152f74a372aacde7636900f34">eve::animation::exposeAnimInertializerBindings()</a>, <a class="el" href="namespaceeve_1_1camera.html#a41656095be97581f816af15e5adcd139">eve::camera::exposeCinemaDirectorBindings()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a74b0bc2d8f347353b66af1acf6e5e03a">eve::climbing::exposeClimbingMotionBindings()</a>, <a class="el" href="namespaceeve_1_1animation.html#a3d0c071f4d3b6287501bb21cf9be62f5">eve::animation::exposeMotionScriptBindings()</a>, <a class="el" href="namespaceeve_1_1daynight.html#af167cd47dfdb173fb08c7b0cf90c0563">eve::daynight::exposeSkyScriptBindings()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelinePayloadEditor.html#a4606a6c1c1f96ffde761e952dd2df6e1">eve::editor::ActionTimelinePayloadEditor::fitBlockToClip()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelinePayloadEditor.html#a5257772f523655ee735a29f25375b236">eve::editor::ActionTimelinePayloadEditor::fitClipToNaturalDuration()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1critter.html#a39d16442ec2b9fffec4ebc875e76500c">eve::stylize::pixelfx::critter::flameTongue()</a>, <a class="el" href="classeve_1_1daynight_1_1SkyTimeline.html#a708ba124e4a55dedf380204d841af42b">eve::daynight::SkyTimeline::frame()</a>, <a class="el" href="classeve_1_1animation_1_1SpriteClip.html#abb7f8337e2747fb5013bbf6de138e06b">eve::animation::SpriteClip::frameAtTime()</a>, <a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html#ac226e39a0c6c88919f316cc662e34050">eve::action::ActionPrefabSpawnBinding::fromPayload()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a32d7a7316364a2f04de20b25ef8d1b7a">eve::action::ActionTimeline::fromValue()</a>, <a class="el" href="classeve_1_1animation_1_1SpineSkeletonData.html#a030836c7e1ce4aa1db47d121fd497752">eve::animation::SpineSkeletonData::getAnimationDuration()</a>, <a class="el" href="classeve_1_1animation_1_1SpriteClip.html#a440936f2593b2e2c1c52016f7a089d18">eve::animation::SpriteClip::getFPS()</a>, <a class="el" href="classeve_1_1animation_1_1SpriteClip.html#afff5b5106656fcf73fd1efda8b9f19dd">eve::animation::SpriteClip::getFrameDuration()</a>, <a class="el" href="classeve_1_1authority_1_1Store.html#a84b8271aa48ade79bcbf4dfac483bfab">eve::authority::Store::grant()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationLocalizationCatalog.html#a33d44edf6fd11ae33976cc4f85895437">eve::dialogue::ConversationLocalizationCatalog::importCsv()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a5b899ad6bd85e79e650f92ca3ec944b0">eve::editor::ActionTimelineWidget::layout()</a>, <a class="el" href="namespaceeve_1_1animation_1_1detail.html#a3330f88eed4274b65cef6225d9d62da2">eve::animation::detail::legacyStep()</a>, <a class="el" href="namespaceeve_1_1animation.html#ad7d4b4f94e92f1156ab45a4777a1e061">eve::animation::loadAnimationTracks()</a>, <a class="el" href="namespaceeve_1_1animation.html#ac00d52f22259bd1933ad30ebcf0cfd15">eve::animation::loadCookedAnimationClip()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationClipDocumentTarget.html#aa498c1464c0275153f4d10dc3b6d97ad">eve::animation_editing::AnimationClipDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1localization__editing_1_1LocalizationDocument.html#a0db341336831345f962078cdb98b12c1">eve::localization_editing::LocalizationDocument::loadSnapshot()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1critter.html#a6152cebfebd502a46b42d9fb2d5e85fb">eve::stylize::pixelfx::critter::loopNoise()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#aa2332f60943351f0cef48ad96ff05089">eve::editor::ActionTimelineTarget::makeSet()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#af713a3a93272aac94c24d260ea18b82d">eve::animation::Animation::motion()</a>, <a class="el" href="classeve_1_1animation_1_1MotionBuilder.html#ac3c090a42094d312de24b8c6725a49d0">eve::animation::MotionBuilder::MotionBuilder()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#aaf0b5e6142dc00c837444175ffc3408a">eve::animation::Animation::motionColor()</a>, <a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#a2dd7fb4024af6b484b3e96f41e54bbec">eve::animation::MotionColorBuilder::MotionColorBuilder()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#abb90ba93d4217c02ee6347ba3b9f6b89">eve::animation::Animation::motionQuat()</a>, <a class="el" href="classeve_1_1animation_1_1MotionQuatBuilder.html#abc41e08ece28c2cd0c36b01d83d935c1">eve::animation::MotionQuatBuilder::MotionQuatBuilder()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#a07c681cda0f3ed50e72e45d16cb033fc">eve::animation::Animation::motionVec2()</a>, <a class="el" href="classeve_1_1animation_1_1MotionVec2Builder.html#adc057e578c4adc332df01f636bac88a0">eve::animation::MotionVec2Builder::MotionVec2Builder()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#a9de669811c4d5ffd229a531910548f5a">eve::animation::Animation::motionVec3()</a>, <a class="el" href="classeve_1_1animation_1_1MotionVec3Builder.html#a25a75b10d12736d67a6cf64fe76b6a5e">eve::animation::MotionVec3Builder::MotionVec3Builder()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEffect.html#a25cf5c223715b2582ad154dc90b6def0">eve::particles::ParticleEffect::naturalDuration()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#a0ea0b8c025df2629c5aa4b8fffacb7e8">eve::animation::Animation::newTween()</a>, <a class="el" href="classeve_1_1camera_1_1CinemaDirector.html#a02ac8e18ea5d85cb035212bf7f34b506">eve::camera::CinemaDirector::orbitReveal()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a95d6d2593b5d68baf7fdb3d55d2bb75d">eve::editor::ActionTimelineWidget::pan()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#af1832ae96613378d339b16d33276bdd2">eve::physics::snapshot_detail::parseObservation()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a72c331feb135f11ba484b03279cb0c9c">eve::graphics::planInspectionSamples()</a>, <a class="el" href="classeve_1_1physics_1_1ParticleTrack.html#a9403e01e224e568d6759c7424faebeb4">eve::physics::ParticleTrack::prepare()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#acb8f7725bb65385b927cae0025ac1bcd">eve::rts::RTS::prepareScriptUnit()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#abe589a2b04b5134a02cee8ca1f665647">eve::asset_import::prepareUnitySpriteAnimation()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#a284bf86b7a711be249a876bf7259c412">eve::animation::Animation::punch()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#a3f9fb10740dd0d30bf7a8d9c51ebb8dd">eve::animation::Animation::punchVec2()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#af8a118c8ac9d852bbbf4ad28c3c6bb52">eve::animation::Animation::punchVec3()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a220eb3e379baa9883ab9aa8af3360c12">eve::rts::RTS::queueScriptResearch()</a>, <a class="el" href="classeve_1_1dialogue_1_1DialogueVoice.html#afca429ac5907b43a4aff2bdfef4dfb45">eve::dialogue::DialogueVoice::registerClip()</a>, <a class="el" href="namespaceeve_1_1animation__editing.html#ac3f86be6adeacc3d4d69f463f8d5c5a0">eve::animation_editing::registerEditingCommands()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#a261d0784fda54ae5f1e899a82f8bdd3e">eve::animation::MontagePlayer::reloadClips()</a>, <a class="el" href="classeve_1_1rpg_1_1StoryEventCatalogue.html#ac55f530226de63c14c3b00e5bbee9da4">eve::rpg::StoryEventCatalogue::replaceFromJsonStrict()</a>, <a class="el" href="namespaceeve_1_1rts_1_1script__internal.html#aa04db86b3ad750a72960f9be398d95e6">eve::rts::script_internal::resolveEffectDefinition()</a>, <a class="el" href="structeve_1_1animation_1_1MotionDatabase_1_1SchemaSampler.html#a881576e89db17abb18640cf58b3958ca">eve::animation::MotionDatabase::SchemaSampler::root()</a>, <a class="el" href="classeve_1_1rts_1_1RTSLockstep.html#aea205cb813d5aef6ed22e7fd25ef6d1a">eve::rts::RTSLockstep::RTSLockstep()</a>, <a class="el" href="classeve_1_1editor_1_1AnimationRootMotionPreviewSource.html#ac7c779460c093565fd363024b2f21569">eve::editor::AnimationRootMotionPreviewSource::sampleRootMotion()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#ac27ae649ef3f330b15d723d2f2e08add">eve::action::ActionTimeline::sectionRange()</a>, <a class="el" href="classeve_1_1physics_1_1BakePlaybackClock.html#a38d71c9c0e7844ee12f9b2b386615905">eve::physics::BakePlaybackClock::seek()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#ab4603049883ab9b3aa27f311b619e12c">eve::audio_editing::AudioAuditionTransport::seek()</a>, <a class="el" href="classeve_1_1animation_1_1SpriteClip.html#aa05d05f07bad371c45d2cf756abc55e8">eve::animation::SpriteClip::setFPS()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#a6a9ed785a30ab7885b9e8610986413e0">eve::audio_editing::AudioAuditionTransport::setLoop()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a837c5a0fc8e6364e9e37fdf35e70951a">eve::graphics::Renderable3D::setMeshLodFadePolicy()</a>, <a class="el" href="classeve_1_1camera_1_1CameraController.html#ad8cc7908d6ebcdfabdf51e32d2c3f826">eve::camera::CameraController::setRigTransition()</a>, <a class="el" href="classeve_1_1joystick_1_1sdl_1_1Pad.html#acf79f8ba9c2e1b1b470d29b07427019a">eve::joystick::sdl::Pad::setVibration()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a94fdbf70febb4cab8192b5103f57f81c">eve::editor::ActionTimelineWidget::setVisibleRange()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#ad3239fb04be972745411757c1c622126">eve::animation::Animation::shake()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#a0d6e5d894b316b13dd557dced5e06629">eve::animation::Animation::shakeVec2()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#ac952c47e70efe9fe949e1006ea8acde0">eve::animation::Animation::shakeVec3()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1critter.html#a13e991b4e469c05821625529b5dbefea">eve::stylize::pixelfx::critter::shift()</a>, <a class="el" href="classeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend.html#aa5c5450944d9b26f63a19dfb657109f4">eve::scene_editor::ScenePhysicsPlacementBackend::step()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a7eefa17202ab107fdf789cb57f125851">eve::rts::RTS::stepScript()</a>, <a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html#afcb715e56668ce094fc73f56c9ad24fb">eve::touch::GestureRecognizer::submit()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1status.html#a26e5809954f8d1063f1f0bbea5988a21">eve::stylize::pixelfx::status::tnoise()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1status.html#a88d5875a4d531d6c1a1d60fdaddc4e8c">eve::stylize::pixelfx::status::tongue()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a225b11f30c96a41c4712bbc7c5bdc707">eve::action::ActionTimeline::toValue()</a>, <a class="el" href="classeve_1_1avatar_1_1AvatarInstance.html#aab4569ea4e13144efbd343144ae03832">eve::avatar::AvatarInstance::transitionExpression()</a>, <a class="el" href="classeve_1_1daynight_1_1SkyRuntime.html#a69340707732c621fbca651d32e51c020">eve::daynight::SkyRuntime::transitionTo()</a>, <a class="el" href="classeve_1_1daynight_1_1SkyTimeline.html#a8d6c641c55a65697ae687c75239f0e3e">eve::daynight::SkyTimeline::transitionTo()</a>, <a class="el" href="classeve_1_1vehicle_1_1VehiclePhysics.html#a4767d6acafafb0be92337547baed6c28">eve::vehicle::VehiclePhysics::tryWheelMove()</a>, <a class="el" href="classeve_1_1animation_1_1Tween.html#a76f9076d8ffd3d1b6b6e5a556f51cda8">eve::animation::Tween::Tween()</a>, <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#a853f45fb7342276c3cc034d6694f5aca">eve::effects::EffectContainer::update()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#a49522edddf682de4c7ade640c58462a4">eve::animation::Animation::update()</a>, <a class="el" href="classeve_1_1animation_1_1AnimPlayer.html#a5b36951ee92ed42666f993fc157805ca">eve::animation::AnimPlayer::update()</a>, <a class="el" href="classeve_1_1animation_1_1AnimStateMachine.html#a3c858d2a120764faec211054e03f1605">eve::animation::AnimStateMachine::update()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleSimSystem.html#ae059a64614ca2be24f84bfaed3b5dc29">eve::particles::ParticleSimSystem::update()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEffect.html#afc010f05604c40a6ea27679ace485521">eve::particles::ParticleEffect::updateTimeline()</a>, <a class="el" href="classeve_1_1video_1_1detail_1_1VideoAudio.html#a09108cd88b05d83491288a451cf9ffe3">eve::video::detail::VideoAudio::VideoAudio()</a>, and <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a9fb42bc917fc0b3de05f4755e144b797">eve::editor::ActionTimelineWidget::zoom()</a>.</p>
+
+</div>
+</div>
+<a id="a8b8dfe2335a5bf90695960dc6a1c5d3b" name="a8b8dfe2335a5bf90695960dc6a1c5d3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b8dfe2335a5bf90695960dc6a1c5d3b">&#9670;&#160;</a></span>time</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float time</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a17956fe0129d3d4c94ebc06cfef2ad82" name="a17956fe0129d3d4c94ebc06cfef2ad82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17956fe0129d3d4c94ebc06cfef2ad82">&#9670;&#160;</a></span>value</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float value</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

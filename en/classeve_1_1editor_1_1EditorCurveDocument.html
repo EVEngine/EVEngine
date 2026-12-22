@@ -1,0 +1,820 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editor::EditorCurveDocument Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editor.html">editor</a></li><li class="navelem"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html">EditorCurveDocument</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1editor_1_1EditorCurveDocument-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editor::EditorCurveDocument Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>UI-neutral reversible curve and gradient timeline document.  
+ <a href="classeve_1_1editor_1_1EditorCurveDocument.html#details">More...</a></p>
+
+<p><code>#include &lt;EditorCurveDocument.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::editor::EditorCurveDocument:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1editor_1_1EditorCurveDocument.png" usemap="#eve::editor::EditorCurveDocument_map" alt=""/>
+  <map id="eve::editor::EditorCurveDocument_map" name="eve::editor::EditorCurveDocument_map">
+<area href="classeve_1_1editing_1_1EditableTargetState.html" title="Dirty region and revision shared by every editable document target." alt="eve::editing::EditableTargetState" shape="rect" coords="0,56,261,80"/>
+<area href="classeve_1_1editing_1_1IEditableTarget.html" title="IEditableTarget public API." alt="eve::editing::IEditableTarget" shape="rect" coords="271,56,532,80"/>
+<area href="classeve_1_1editing_1_1IDomainOperationTarget.html" title="Editable-target capability that applies owning domain operations." alt="eve::editing::IDomainOperationTarget" shape="rect" coords="542,56,803,80"/>
+<area href="classeve_1_1editing_1_1IDomainOperationTargetStaging.html" title="Optional candidate/publish capability for atomic domain operations." alt="eve::editing::IDomainOperationTargetStaging" shape="rect" coords="813,56,1074,80"/>
+<area href="classeve_1_1editor_1_1ICurveDocumentEditTarget.html" title="Stable key/gradient editing capability shared by effects and animation presenters." alt="eve::editor::ICurveDocumentEditTarget" shape="rect" coords="1084,56,1345,80"/>
+<area href="classeve_1_1editing_1_1IEditableTarget.html" title="IEditableTarget public API." alt="eve::editing::IEditableTarget" shape="rect" coords="0,0,261,24"/>
+<area href="classeve_1_1editing_1_1IEditableTarget.html" title="IEditableTarget public API." alt="eve::editing::IEditableTarget" shape="rect" coords="542,0,803,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ac01eaa4110ee28259e0edce1fd4d772f" id="r_ac01eaa4110ee28259e0edce1fd4d772f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ac01eaa4110ee28259e0edce1fd4d772f">EditorCurveDocument</a> (std::string <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:ac01eaa4110ee28259e0edce1fd4d772f"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1editor_1_1Editor.html" title="Editor building blocks — not a shipped 3D/map editor app. Script: editor &lt;- eve.Editor();">Editor</a> curve document.  <br /></td></tr>
+<tr class="separator:ac01eaa4110ee28259e0edce1fd4d772f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abbef0f6bfc405a57c046135fc35c8916" id="r_abbef0f6bfc405a57c046135fc35c8916"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editor.html#a5cad32dd3db1b40e5875c1b258a4e3e5">TargetId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#abbef0f6bfc405a57c046135fc35c8916">targetId</a> () const override</td></tr>
+<tr class="memdesc:abbef0f6bfc405a57c046135fc35c8916"><td class="mdescLeft">&#160;</td><td class="mdescRight">Target id.  <br /></td></tr>
+<tr class="separator:abbef0f6bfc405a57c046135fc35c8916"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95ad099b725eddd06f247d113b376a48" id="r_a95ad099b725eddd06f247d113b376a48"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editor.html#a1d7639804ede2e98a069e5d7a6c8ad64">TargetDescriptor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#a95ad099b725eddd06f247d113b376a48">describe</a> () const override</td></tr>
+<tr class="memdesc:a95ad099b725eddd06f247d113b376a48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Describe.  <br /></td></tr>
+<tr class="separator:a95ad099b725eddd06f247d113b376a48"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae31c76e7af9dfec3e73e0a19734ec2ea" id="r_ae31c76e7af9dfec3e73e0a19734ec2ea"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ae31c76e7af9dfec3e73e0a19734ec2ea">queryCapability</a> (const <a class="el" href="namespaceeve_1_1editor.html#a833aebc8223a13bb0cd9d0b384c907db">CapabilityId</a> &amp;<a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#a1e541660312c789b59e0a247f6e614ac">capability</a>) override</td></tr>
+<tr class="memdesc:ae31c76e7af9dfec3e73e0a19734ec2ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query an optional target capability.  <br /></td></tr>
+<tr class="separator:ae31c76e7af9dfec3e73e0a19734ec2ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa3ade714805e4cd800867ae5f1ff05e8" id="r_aa3ade714805e4cd800867ae5f1ff05e8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#aa3ade714805e4cd800867ae5f1ff05e8">applyDomainOperation</a> (const <a class="el" href="namespaceeve_1_1editor.html#aa7967b6d88eb4a8202eeb8ebf49ecf51">DomainOperation</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>) override</td></tr>
+<tr class="memdesc:aa3ade714805e4cd800867ae5f1ff05e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies domain operation.  <br /></td></tr>
+<tr class="separator:aa3ade714805e4cd800867ae5f1ff05e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d6d48ed7256b909a07e6ed28bf7be30" id="r_a5d6d48ed7256b909a07e6ed28bf7be30"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="namespaceeve_1_1editor.html#a8036094c001270dda15b24cf94e004e7">IDomainOperationTarget</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#a5d6d48ed7256b909a07e6ed28bf7be30">cloneDomainState</a> () const override</td></tr>
+<tr class="memdesc:a5d6d48ed7256b909a07e6ed28bf7be30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clones domain state.  <br /></td></tr>
+<tr class="separator:a5d6d48ed7256b909a07e6ed28bf7be30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a346e9253c1512c911383ee0821c5d4" id="r_a3a346e9253c1512c911383ee0821c5d4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#a3a346e9253c1512c911383ee0821c5d4">commitDomainState</a> (std::unique_ptr&lt; <a class="el" href="namespaceeve_1_1editor.html#a8036094c001270dda15b24cf94e004e7">IDomainOperationTarget</a> &gt; candidate) override</td></tr>
+<tr class="memdesc:a3a346e9253c1512c911383ee0821c5d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Commits domain state.  <br /></td></tr>
+<tr class="separator:a3a346e9253c1512c911383ee0821c5d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab886ae4a721e310146fd94216ec0e28b" id="r_ab886ae4a721e310146fd94216ec0e28b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#aa7967b6d88eb4a8202eeb8ebf49ecf51">DomainOperation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ab886ae4a721e310146fd94216ec0e28b">makeSetKey</a> (const <a class="el" href="structeve_1_1editor_1_1EditorCurveKey.html">EditorCurveKey</a> &amp;<a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>) const override</td></tr>
+<tr class="memdesc:ab886ae4a721e310146fd94216ec0e28b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make set key.  <br /></td></tr>
+<tr class="separator:ab886ae4a721e310146fd94216ec0e28b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac5de4fce566763a489a05be71537da5d" id="r_ac5de4fce566763a489a05be71537da5d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#aa7967b6d88eb4a8202eeb8ebf49ecf51">DomainOperation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ac5de4fce566763a489a05be71537da5d">makeDeleteKey</a> (const <a class="el" href="namespaceeve_1_1editor.html#a0377b6158f0e722179dde541f17ebf93">StableId</a> &amp;<a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>) const override</td></tr>
+<tr class="memdesc:ac5de4fce566763a489a05be71537da5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make delete key.  <br /></td></tr>
+<tr class="separator:ac5de4fce566763a489a05be71537da5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf69382e2e0102914e9f102dfb670129" id="r_adf69382e2e0102914e9f102dfb670129"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#aa7967b6d88eb4a8202eeb8ebf49ecf51">DomainOperation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#adf69382e2e0102914e9f102dfb670129">makeSetStop</a> (const <a class="el" href="structeve_1_1editor_1_1EditorGradientStop.html">EditorGradientStop</a> &amp;stop) const override</td></tr>
+<tr class="memdesc:adf69382e2e0102914e9f102dfb670129"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make set stop.  <br /></td></tr>
+<tr class="separator:adf69382e2e0102914e9f102dfb670129"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab88e60d1a84f6e1da45e77c6fc709e27" id="r_ab88e60d1a84f6e1da45e77c6fc709e27"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#aa7967b6d88eb4a8202eeb8ebf49ecf51">DomainOperation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ab88e60d1a84f6e1da45e77c6fc709e27">makeDeleteStop</a> (const <a class="el" href="namespaceeve_1_1editor.html#a0377b6158f0e722179dde541f17ebf93">StableId</a> &amp;stop) const override</td></tr>
+<tr class="memdesc:ab88e60d1a84f6e1da45e77c6fc709e27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make delete stop.  <br /></td></tr>
+<tr class="separator:ab88e60d1a84f6e1da45e77c6fc709e27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a84873909a25aecb53e8b9d7c151ce89e" id="r_a84873909a25aecb53e8b9d7c151ce89e"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1editor_1_1EditorCurveKey.html">EditorCurveKey</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#a84873909a25aecb53e8b9d7c151ce89e">keys</a> () const</td></tr>
+<tr class="memdesc:a84873909a25aecb53e8b9d7c151ce89e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return scalar keys in stable timeline order.  <br /></td></tr>
+<tr class="separator:a84873909a25aecb53e8b9d7c151ce89e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad698908562b25beb2d14c17a263660b1" id="r_ad698908562b25beb2d14c17a263660b1"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1editor_1_1EditorGradientStop.html">EditorGradientStop</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ad698908562b25beb2d14c17a263660b1">stops</a> () const</td></tr>
+<tr class="memdesc:ad698908562b25beb2d14c17a263660b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return gradient stops in stable timeline order.  <br /></td></tr>
+<tr class="separator:ad698908562b25beb2d14c17a263660b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aad581bf437afc3d705ca3569cd5c43ea" id="r_aad581bf437afc3d705ca3569cd5c43ea"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#aad581bf437afc3d705ca3569cd5c43ea">sampleCurve</a> (double <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>) const</td></tr>
+<tr class="memdesc:aad581bf437afc3d705ca3569cd5c43ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample scalar curve at normalized time.  <br /></td></tr>
+<tr class="separator:aad581bf437afc3d705ca3569cd5c43ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1fc26af01c71faa7e3b9fb9a9b851a3" id="r_ae1fc26af01c71faa7e3b9fb9a9b851a3"><td class="memItemLeft" align="right" valign="top">std::array&lt; double, 4 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ae1fc26af01c71faa7e3b9fb9a9b851a3">sampleGradient</a> (double <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>) const</td></tr>
+<tr class="memdesc:ae1fc26af01c71faa7e3b9fb9a9b851a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample gradient at normalized time.  <br /></td></tr>
+<tr class="separator:ae1fc26af01c71faa7e3b9fb9a9b851a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f413f5e1e9eff5aea551ba4cdbc02be" id="r_a6f413f5e1e9eff5aea551ba4cdbc02be"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1editor_1_1EditorCurvePreview.html">EditorCurvePreview</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#a6f413f5e1e9eff5aea551ba4cdbc02be">preview</a> (int sampleCount, int maximumSamples=4096) const</td></tr>
+<tr class="memdesc:a6f413f5e1e9eff5aea551ba4cdbc02be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build a bounded lookup preview for viewport/material upload.  <br /></td></tr>
+<tr class="separator:a6f413f5e1e9eff5aea551ba4cdbc02be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab05463e01fe167e245e516cb7cd14f5e" id="r_ab05463e01fe167e245e516cb7cd14f5e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editor.html#a171c3d5c5551198b7c835a25378f6dbd">EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ab05463e01fe167e245e516cb7cd14f5e">snapshotValue</a> () const</td></tr>
+<tr class="memdesc:ab05463e01fe167e245e516cb7cd14f5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capture deterministic schema-version-one timeline data.  <br /></td></tr>
+<tr class="separator:ab05463e01fe167e245e516cb7cd14f5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab29c7e29c60e9232c9e5c392ecd65c12" id="r_ab29c7e29c60e9232c9e5c392ecd65c12"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ab29c7e29c60e9232c9e5c392ecd65c12">loadSnapshot</a> (const <a class="el" href="namespaceeve_1_1editor.html#a171c3d5c5551198b7c835a25378f6dbd">EditorValue</a> &amp;snapshot)</td></tr>
+<tr class="memdesc:ab29c7e29c60e9232c9e5c392ecd65c12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically load a validated timeline snapshot.  <br /></td></tr>
+<tr class="separator:ab29c7e29c60e9232c9e5c392ecd65c12"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1editing_1_1EditableTargetState"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1editing_1_1EditableTargetState')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html">eve::editing::EditableTargetState</a></td></tr>
+<tr class="memitem:a907871db41393a1121a88372f0c31b05 inherit pub_methods_classeve_1_1editing_1_1EditableTargetState" id="r_a907871db41393a1121a88372f0c31b05"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a907871db41393a1121a88372f0c31b05">EditableTargetState</a> (<a class="el" href="namespaceeve_1_1editing.html#a016bb7e827fad22a647b2c269348f3e8">Revision</a> initial=1)</td></tr>
+<tr class="memdesc:a907871db41393a1121a88372f0c31b05 inherit pub_methods_classeve_1_1editing_1_1EditableTargetState"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the shared state with an explicit initial revision.  <br /></td></tr>
+<tr class="separator:a907871db41393a1121a88372f0c31b05 inherit pub_methods_classeve_1_1editing_1_1EditableTargetState"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4504221484ea1a8187d9eca40877f891 inherit pub_methods_classeve_1_1editing_1_1EditableTargetState" id="r_a4504221484ea1a8187d9eca40877f891"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1editing_1_1EditRegion.html">EditRegion</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a4504221484ea1a8187d9eca40877f891">dirtyRegion</a> () const override</td></tr>
+<tr class="memdesc:a4504221484ea1a8187d9eca40877f891 inherit pub_methods_classeve_1_1editing_1_1EditableTargetState"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the accumulated dirty region.  <br /></td></tr>
+<tr class="separator:a4504221484ea1a8187d9eca40877f891 inherit pub_methods_classeve_1_1editing_1_1EditableTargetState"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a83edf3a3d1c9f54a5dee73ac095087ef inherit pub_methods_classeve_1_1editing_1_1EditableTargetState" id="r_a83edf3a3d1c9f54a5dee73ac095087ef"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a83edf3a3d1c9f54a5dee73ac095087ef">clearDirtyRegion</a> () override</td></tr>
+<tr class="memdesc:a83edf3a3d1c9f54a5dee73ac095087ef inherit pub_methods_classeve_1_1editing_1_1EditableTargetState"><td class="mdescLeft">&#160;</td><td class="mdescRight">Discard the dirty region; the revision does not change.  <br /></td></tr>
+<tr class="separator:a83edf3a3d1c9f54a5dee73ac095087ef inherit pub_methods_classeve_1_1editing_1_1EditableTargetState"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac367ba5b7c9c3b66876251c418432c84 inherit pub_methods_classeve_1_1editing_1_1EditableTargetState" id="r_ac367ba5b7c9c3b66876251c418432c84"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ac367ba5b7c9c3b66876251c418432c84">revision</a> () const override</td></tr>
+<tr class="memdesc:ac367ba5b7c9c3b66876251c418432c84 inherit pub_methods_classeve_1_1editing_1_1EditableTargetState"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the current revision.  <br /></td></tr>
+<tr class="separator:ac367ba5b7c9c3b66876251c418432c84 inherit pub_methods_classeve_1_1editing_1_1EditableTargetState"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa87053d78c6fd5c4c7b5956f023cebd9 inherit pub_methods_classeve_1_1editing_1_1EditableTargetState" id="r_aa87053d78c6fd5c4c7b5956f023cebd9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a016bb7e827fad22a647b2c269348f3e8">Revision</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#aa87053d78c6fd5c4c7b5956f023cebd9">revisionValue</a> () const noexcept</td></tr>
+<tr class="memdesc:aa87053d78c6fd5c4c7b5956f023cebd9 inherit pub_methods_classeve_1_1editing_1_1EditableTargetState"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the revision as the shared protocol revision type.  <br /></td></tr>
+<tr class="separator:aa87053d78c6fd5c4c7b5956f023cebd9 inherit pub_methods_classeve_1_1editing_1_1EditableTargetState"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1editing_1_1IEditableTarget"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1editing_1_1IEditableTarget')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html">eve::editing::IEditableTarget</a></td></tr>
+<tr class="memitem:aef4699204241c733a4ea7ae39bfdb9fc inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_aef4699204241c733a4ea7ae39bfdb9fc"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#aef4699204241c733a4ea7ae39bfdb9fc">~IEditableTarget</a> ()=default</td></tr>
+<tr class="memdesc:aef4699204241c733a4ea7ae39bfdb9fc inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html" title="IEditableTarget public API.">IEditableTarget</a> resources.  <br /></td></tr>
+<tr class="separator:aef4699204241c733a4ea7ae39bfdb9fc inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e541660312c789b59e0a247f6e614ac inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_a1e541660312c789b59e0a247f6e614ac"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </td></tr>
+<tr class="memitem:a1e541660312c789b59e0a247f6e614ac inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">eve::OptionalRef</a>&lt; <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#a1e541660312c789b59e0a247f6e614ac">capability</a> ()</td></tr>
+<tr class="memdesc:a1e541660312c789b59e0a247f6e614ac inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query a capability through its interface-owned stable identity.  <br /></td></tr>
+<tr class="separator:a1e541660312c789b59e0a247f6e614ac inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9b1ff8c3e6303775341b3ef9a4cf804 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_ac9b1ff8c3e6303775341b3ef9a4cf804"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </td></tr>
+<tr class="memitem:ac9b1ff8c3e6303775341b3ef9a4cf804 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">eve::OptionalRef</a>&lt; const <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#ac9b1ff8c3e6303775341b3ef9a4cf804">capability</a> () const</td></tr>
+<tr class="memdesc:ac9b1ff8c3e6303775341b3ef9a4cf804 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capability.  <br /></td></tr>
+<tr class="separator:ac9b1ff8c3e6303775341b3ef9a4cf804 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0f1bd1f6a96f49d37c185f6a3579d6c inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_ab0f1bd1f6a96f49d37c185f6a3579d6c"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </td></tr>
+<tr class="memitem:ab0f1bd1f6a96f49d37c185f6a3579d6c inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#ab0f1bd1f6a96f49d37c185f6a3579d6c">query</a> ()</td></tr>
+<tr class="memdesc:ab0f1bd1f6a96f49d37c185f6a3579d6c inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queries query.  <br /></td></tr>
+<tr class="separator:ab0f1bd1f6a96f49d37c185f6a3579d6c inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac235d153455fc2615a8857551d588812 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget" id="r_ac235d153455fc2615a8857551d588812"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </td></tr>
+<tr class="memitem:ac235d153455fc2615a8857551d588812 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memTemplItemLeft" align="right" valign="top">const <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#ac235d153455fc2615a8857551d588812">query</a> () const</td></tr>
+<tr class="memdesc:ac235d153455fc2615a8857551d588812 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queries query.  <br /></td></tr>
+<tr class="separator:ac235d153455fc2615a8857551d588812 inherit pub_methods_classeve_1_1editing_1_1IEditableTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1editing_1_1IDomainOperationTarget"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1editing_1_1IDomainOperationTarget')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1editing_1_1IDomainOperationTarget.html">eve::editing::IDomainOperationTarget</a></td></tr>
+<tr class="memitem:a2c13b149a0b37ca54f14636232983fb7 inherit pub_methods_classeve_1_1editing_1_1IDomainOperationTarget" id="r_a2c13b149a0b37ca54f14636232983fb7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IDomainOperationTarget.html#a2c13b149a0b37ca54f14636232983fb7">~IDomainOperationTarget</a> () override=default</td></tr>
+<tr class="memdesc:a2c13b149a0b37ca54f14636232983fb7 inherit pub_methods_classeve_1_1editing_1_1IDomainOperationTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1editing_1_1IDomainOperationTarget.html" title="Editable-target capability that applies owning domain operations.">IDomainOperationTarget</a> resources.  <br /></td></tr>
+<tr class="separator:a2c13b149a0b37ca54f14636232983fb7 inherit pub_methods_classeve_1_1editing_1_1IDomainOperationTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1editing_1_1IDomainOperationTargetStaging"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1editing_1_1IDomainOperationTargetStaging')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1editing_1_1IDomainOperationTargetStaging.html">eve::editing::IDomainOperationTargetStaging</a></td></tr>
+<tr class="memitem:aac59f1484d9f3abf0013d03b3b95779e inherit pub_methods_classeve_1_1editing_1_1IDomainOperationTargetStaging" id="r_aac59f1484d9f3abf0013d03b3b95779e"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IDomainOperationTargetStaging.html#aac59f1484d9f3abf0013d03b3b95779e">~IDomainOperationTargetStaging</a> ()=default</td></tr>
+<tr class="memdesc:aac59f1484d9f3abf0013d03b3b95779e inherit pub_methods_classeve_1_1editing_1_1IDomainOperationTargetStaging"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1editing_1_1IDomainOperationTargetStaging.html" title="Optional candidate/publish capability for atomic domain operations.">IDomainOperationTargetStaging</a> resources.  <br /></td></tr>
+<tr class="separator:aac59f1484d9f3abf0013d03b3b95779e inherit pub_methods_classeve_1_1editing_1_1IDomainOperationTargetStaging"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1editor_1_1ICurveDocumentEditTarget"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1editor_1_1ICurveDocumentEditTarget')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1editor_1_1ICurveDocumentEditTarget.html">eve::editor::ICurveDocumentEditTarget</a></td></tr>
+<tr class="memitem:a0b0fc8c8c631e36203daf8dbc7fc6787 inherit pub_methods_classeve_1_1editor_1_1ICurveDocumentEditTarget" id="r_a0b0fc8c8c631e36203daf8dbc7fc6787"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ICurveDocumentEditTarget.html#a0b0fc8c8c631e36203daf8dbc7fc6787">~ICurveDocumentEditTarget</a> ()=default</td></tr>
+<tr class="memdesc:a0b0fc8c8c631e36203daf8dbc7fc6787 inherit pub_methods_classeve_1_1editor_1_1ICurveDocumentEditTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1editor_1_1ICurveDocumentEditTarget.html" title="Stable key/gradient editing capability shared by effects and animation presenters.">ICurveDocumentEditTarget</a> resources.  <br /></td></tr>
+<tr class="separator:a0b0fc8c8c631e36203daf8dbc7fc6787 inherit pub_methods_classeve_1_1editor_1_1ICurveDocumentEditTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
+Additional Inherited Members</h2></td></tr>
+<tr class="inherit_header pub_static_methods_classeve_1_1editor_1_1ICurveDocumentEditTarget"><td colspan="2" onclick="javascript:toggleInherit('pub_static_methods_classeve_1_1editor_1_1ICurveDocumentEditTarget')"><img src="closed.png" alt="-"/>&#160;Static Public Member Functions inherited from <a class="el" href="classeve_1_1editor_1_1ICurveDocumentEditTarget.html">eve::editor::ICurveDocumentEditTarget</a></td></tr>
+<tr class="memitem:a650366b85b6fc209004f69a08c04e982 inherit pub_static_methods_classeve_1_1editor_1_1ICurveDocumentEditTarget" id="r_a650366b85b6fc209004f69a08c04e982"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespaceeve_1_1editor.html#a833aebc8223a13bb0cd9d0b384c907db">CapabilityId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ICurveDocumentEditTarget.html#a650366b85b6fc209004f69a08c04e982">editorCapabilityId</a> ()</td></tr>
+<tr class="memdesc:a650366b85b6fc209004f69a08c04e982 inherit pub_static_methods_classeve_1_1editor_1_1ICurveDocumentEditTarget"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1editor_1_1Editor.html" title="Editor building blocks — not a shipped 3D/map editor app. Script: editor &lt;- eve.Editor();">Editor</a> capability id.  <br /></td></tr>
+<tr class="separator:a650366b85b6fc209004f69a08c04e982 inherit pub_static_methods_classeve_1_1editor_1_1ICurveDocumentEditTarget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pro_methods_classeve_1_1editing_1_1EditableTargetState"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classeve_1_1editing_1_1EditableTargetState')"><img src="closed.png" alt="-"/>&#160;Protected Member Functions inherited from <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html">eve::editing::EditableTargetState</a></td></tr>
+<tr class="memitem:ab6b490fd192a7f775999269e04a094e0 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState" id="r_ab6b490fd192a7f775999269e04a094e0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ab6b490fd192a7f775999269e04a094e0">widenDirty</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="memdesc:ab6b490fd192a7f775999269e04a094e0 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="mdescLeft">&#160;</td><td class="mdescRight">Widen the dirty region without advancing the revision.  <br /></td></tr>
+<tr class="separator:ab6b490fd192a7f775999269e04a094e0 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a322a39184f2831548d99487624d2af0c inherit pro_methods_classeve_1_1editing_1_1EditableTargetState" id="r_a322a39184f2831548d99487624d2af0c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a322a39184f2831548d99487624d2af0c">widenDirty</a> (const <a class="el" href="structeve_1_1editing_1_1EditRegion.html">EditRegion</a> &amp;<a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>)</td></tr>
+<tr class="memdesc:a322a39184f2831548d99487624d2af0c inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="mdescLeft">&#160;</td><td class="mdescRight">Widen the dirty region without advancing the revision.  <br /></td></tr>
+<tr class="separator:a322a39184f2831548d99487624d2af0c inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:affab30b07de004b25672fac4f5aceeb7 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState" id="r_affab30b07de004b25672fac4f5aceeb7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#affab30b07de004b25672fac4f5aceeb7">widenDirty</a> ()</td></tr>
+<tr class="memdesc:affab30b07de004b25672fac4f5aceeb7 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark an unknown area dirty without advancing the revision.  <br /></td></tr>
+<tr class="separator:affab30b07de004b25672fac4f5aceeb7 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24a23a1d06c58cf15ed359c6a0abbf28 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState" id="r_a24a23a1d06c58cf15ed359c6a0abbf28"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a24a23a1d06c58cf15ed359c6a0abbf28">bumpRevision</a> ()</td></tr>
+<tr class="memdesc:a24a23a1d06c58cf15ed359c6a0abbf28 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance the revision without touching the dirty region.  <br /></td></tr>
+<tr class="separator:a24a23a1d06c58cf15ed359c6a0abbf28 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a095988c1a527744a8a61983f1bb70fe4 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState" id="r_a095988c1a527744a8a61983f1bb70fe4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a095988c1a527744a8a61983f1bb70fe4">setRevision</a> (<a class="el" href="namespaceeve_1_1editing.html#a016bb7e827fad22a647b2c269348f3e8">Revision</a> <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ac367ba5b7c9c3b66876251c418432c84">revision</a>)</td></tr>
+<tr class="memdesc:a095988c1a527744a8a61983f1bb70fe4 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adopt a revision observed elsewhere, without advancing it.  <br /></td></tr>
+<tr class="separator:a095988c1a527744a8a61983f1bb70fe4 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa249681bf525d4450fcbb223a5e77e84 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState" id="r_aa249681bf525d4450fcbb223a5e77e84"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#aa249681bf525d4450fcbb223a5e77e84">setDirtyRegion</a> (const <a class="el" href="structeve_1_1editing_1_1EditRegion.html">EditRegion</a> &amp;<a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>)</td></tr>
+<tr class="memdesc:aa249681bf525d4450fcbb223a5e77e84 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the dirty region wholesale, without advancing the revision.  <br /></td></tr>
+<tr class="separator:aa249681bf525d4450fcbb223a5e77e84 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4fcc01717dc32a588217610ebcdca4c6 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState" id="r_a4fcc01717dc32a588217610ebcdca4c6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a4fcc01717dc32a588217610ebcdca4c6">markDirty</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="memdesc:a4fcc01717dc32a588217610ebcdca4c6 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="mdescLeft">&#160;</td><td class="mdescRight">Include one cell in the dirty region and advance the revision.  <br /></td></tr>
+<tr class="separator:a4fcc01717dc32a588217610ebcdca4c6 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9ae4ea4a88ec3f17a721419dc425460 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState" id="r_ae9ae4ea4a88ec3f17a721419dc425460"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ae9ae4ea4a88ec3f17a721419dc425460">markDirty</a> (const <a class="el" href="structeve_1_1editing_1_1EditRegion.html">EditRegion</a> &amp;<a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>)</td></tr>
+<tr class="memdesc:ae9ae4ea4a88ec3f17a721419dc425460 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="mdescLeft">&#160;</td><td class="mdescRight">Include a whole region and advance the revision.  <br /></td></tr>
+<tr class="separator:ae9ae4ea4a88ec3f17a721419dc425460 inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8622d41bf7cafebdcb8b659504c676fe inherit pro_methods_classeve_1_1editing_1_1EditableTargetState" id="r_a8622d41bf7cafebdcb8b659504c676fe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a8622d41bf7cafebdcb8b659504c676fe">markDirty</a> ()</td></tr>
+<tr class="memdesc:a8622d41bf7cafebdcb8b659504c676fe inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark an unknown area dirty and advance the revision.  <br /></td></tr>
+<tr class="separator:a8622d41bf7cafebdcb8b659504c676fe inherit pro_methods_classeve_1_1editing_1_1EditableTargetState"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>UI-neutral reversible curve and gradient timeline document. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ac01eaa4110ee28259e0edce1fd4d772f" name="ac01eaa4110ee28259e0edce1fd4d772f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac01eaa4110ee28259e0edce1fd4d772f">&#9670;&#160;</a></span>EditorCurveDocument()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::editor::EditorCurveDocument::EditorCurveDocument </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1editor_1_1Editor.html" title="Editor building blocks — not a shipped 3D/map editor app. Script: editor &lt;- eve.Editor();">Editor</a> curve document. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="aa3ade714805e4cd800867ae5f1ff05e8" name="aa3ade714805e4cd800867ae5f1ff05e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3ade714805e4cd800867ae5f1ff05e8">&#9670;&#160;</a></span>applyDomainOperation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::EditorCurveDocument::applyDomainOperation </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editor.html#aa7967b6d88eb4a8202eeb8ebf49ecf51">DomainOperation</a> &amp;&#160;</td>
+          <td class="paramname"><em>operation</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Applies domain operation. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IDomainOperationTarget.html#a99935ff065354cd9e92b13ce3d5dd47a">eve::editing::IDomainOperationTarget</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a24a23a1d06c58cf15ed359c6a0abbf28">eve::editing::EditableTargetState::bumpRevision()</a>, <a class="el" href="structeve_1_1editing_1_1DomainOperation.html#a8c641fa2c3cb89009a96cfd545c3af5d">eve::editing::DomainOperation::payload</a>, <a class="el" href="structeve_1_1editing_1_1DomainOperation.html#aaa62c37b7885f279874c56f7f5d96022">eve::editing::DomainOperation::target</a>, <a class="el" href="structeve_1_1editing_1_1DomainOperation.html#a3494c9a2a799765f02e0dd075a639aa4">eve::editing::DomainOperation::type</a>, and <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#affab30b07de004b25672fac4f5aceeb7">eve::editing::EditableTargetState::widenDirty()</a>.</p>
+
+</div>
+</div>
+<a id="a5d6d48ed7256b909a07e6ed28bf7be30" name="a5d6d48ed7256b909a07e6ed28bf7be30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d6d48ed7256b909a07e6ed28bf7be30">&#9670;&#160;</a></span>cloneDomainState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="namespaceeve_1_1editor.html#a8036094c001270dda15b24cf94e004e7">IDomainOperationTarget</a> &gt; eve::editor::EditorCurveDocument::cloneDomainState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clones domain state. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IDomainOperationTargetStaging.html#a38fa0bcf976ff809974f54c41c284c00">eve::editing::IDomainOperationTargetStaging</a>.</p>
+
+</div>
+</div>
+<a id="a3a346e9253c1512c911383ee0821c5d4" name="a3a346e9253c1512c911383ee0821c5d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a346e9253c1512c911383ee0821c5d4">&#9670;&#160;</a></span>commitDomainState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::EditorCurveDocument::commitDomainState </td>
+          <td>(</td>
+          <td class="paramtype">std::unique_ptr&lt; <a class="el" href="namespaceeve_1_1editor.html#a8036094c001270dda15b24cf94e004e7">IDomainOperationTarget</a> &gt;&#160;</td>
+          <td class="paramname"><em>candidate</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Commits domain state. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IDomainOperationTargetStaging.html#aa89a3f39369f32d299d4aa6f2f4aa670">eve::editing::IDomainOperationTargetStaging</a>.</p>
+
+<p class="reference">References <a class="el" href="TerrainGenerationSession_8cpp.html#a278e616fc7e696932a959a2290b83515">curve</a>.</p>
+
+</div>
+</div>
+<a id="a95ad099b725eddd06f247d113b376a48" name="a95ad099b725eddd06f247d113b376a48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95ad099b725eddd06f247d113b376a48">&#9670;&#160;</a></span>describe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editor.html#a1d7639804ede2e98a069e5d7a6c8ad64">TargetDescriptor</a> eve::editor::EditorCurveDocument::describe </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Describe. </p>
+
+<p>Reimplemented from <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#af13b7927d4f01f4fe487f199b42bf5ae">eve::editing::IEditableTarget</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editor_1_1ICurveDocumentEditTarget.html#a650366b85b6fc209004f69a08c04e982">eve::editor::ICurveDocumentEditTarget::editorCapabilityId()</a>, and <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#aa87053d78c6fd5c4c7b5956f023cebd9">eve::editing::EditableTargetState::revisionValue()</a>.</p>
+
+</div>
+</div>
+<a id="a84873909a25aecb53e8b9d7c151ce89e" name="a84873909a25aecb53e8b9d7c151ce89e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84873909a25aecb53e8b9d7c151ce89e">&#9670;&#160;</a></span>keys()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1editor_1_1EditorCurveKey.html">EditorCurveKey</a> &gt; eve::editor::EditorCurveDocument::keys </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return scalar keys in stable timeline order. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ab29c7e29c60e9232c9e5c392ecd65c12">loadSnapshot()</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#aad581bf437afc3d705ca3569cd5c43ea">sampleCurve()</a>, and <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ab05463e01fe167e245e516cb7cd14f5e">snapshotValue()</a>.</p>
+
+</div>
+</div>
+<a id="ab29c7e29c60e9232c9e5c392ecd65c12" name="ab29c7e29c60e9232c9e5c392ecd65c12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab29c7e29c60e9232c9e5c392ecd65c12">&#9670;&#160;</a></span>loadSnapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::EditorCurveDocument::loadSnapshot </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editor.html#a171c3d5c5551198b7c835a25378f6dbd">EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>snapshot</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically load a validated timeline snapshot. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a83edf3a3d1c9f54a5dee73ac095087ef">eve::editing::EditableTargetState::clearDirtyRegion()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#a84873909a25aecb53e8b9d7c151ce89e">keys()</a>, <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#aa87053d78c6fd5c4c7b5956f023cebd9">eve::editing::EditableTargetState::revisionValue()</a>, <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#a095988c1a527744a8a61983f1bb70fe4">eve::editing::EditableTargetState::setRevision()</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ad698908562b25beb2d14c17a263660b1">stops()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="PluginProject_8cpp.html#a728b969e374aba4020e39aea7e02e64f">version</a>.</p>
+
+</div>
+</div>
+<a id="ac5de4fce566763a489a05be71537da5d" name="ac5de4fce566763a489a05be71537da5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5de4fce566763a489a05be71537da5d">&#9670;&#160;</a></span>makeDeleteKey()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#aa7967b6d88eb4a8202eeb8ebf49ecf51">DomainOperation</a> &gt; eve::editor::EditorCurveDocument::makeDeleteKey </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editor.html#a0377b6158f0e722179dde541f17ebf93">StableId</a> &amp;&#160;</td>
+          <td class="paramname"><em>key</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Make delete key. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editor_1_1ICurveDocumentEditTarget.html#aba173d2af67237b1adab399d44ef496d">eve::editor::ICurveDocumentEditTarget</a>.</p>
+
+<p class="reference">References <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>.</p>
+
+</div>
+</div>
+<a id="ab88e60d1a84f6e1da45e77c6fc709e27" name="ab88e60d1a84f6e1da45e77c6fc709e27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab88e60d1a84f6e1da45e77c6fc709e27">&#9670;&#160;</a></span>makeDeleteStop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#aa7967b6d88eb4a8202eeb8ebf49ecf51">DomainOperation</a> &gt; eve::editor::EditorCurveDocument::makeDeleteStop </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editor.html#a0377b6158f0e722179dde541f17ebf93">StableId</a> &amp;&#160;</td>
+          <td class="paramname"><em>stop</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Make delete stop. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editor_1_1ICurveDocumentEditTarget.html#a15396d40793f57b173acad6b9e7730d0">eve::editor::ICurveDocumentEditTarget</a>.</p>
+
+<p class="reference">References <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>.</p>
+
+</div>
+</div>
+<a id="ab886ae4a721e310146fd94216ec0e28b" name="ab886ae4a721e310146fd94216ec0e28b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab886ae4a721e310146fd94216ec0e28b">&#9670;&#160;</a></span>makeSetKey()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#aa7967b6d88eb4a8202eeb8ebf49ecf51">DomainOperation</a> &gt; eve::editor::EditorCurveDocument::makeSetKey </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1EditorCurveKey.html">EditorCurveKey</a> &amp;&#160;</td>
+          <td class="paramname"><em>key</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Make set key. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editor_1_1ICurveDocumentEditTarget.html#a323a6c7a461899a3bda9addf3a9d3081">eve::editor::ICurveDocumentEditTarget</a>.</p>
+
+<p class="reference">References <a class="el" href="McpRuntimeTools_8cpp.html#a6e480061dc5ecc1f85a71989a6352dfc">exists</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>.</p>
+
+</div>
+</div>
+<a id="adf69382e2e0102914e9f102dfb670129" name="adf69382e2e0102914e9f102dfb670129"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf69382e2e0102914e9f102dfb670129">&#9670;&#160;</a></span>makeSetStop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#aa7967b6d88eb4a8202eeb8ebf49ecf51">DomainOperation</a> &gt; eve::editor::EditorCurveDocument::makeSetStop </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1EditorGradientStop.html">EditorGradientStop</a> &amp;&#160;</td>
+          <td class="paramname"><em>stop</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Make set stop. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editor_1_1ICurveDocumentEditTarget.html#a9b53c3143e4eb3b981d5debb5d052caf">eve::editor::ICurveDocumentEditTarget</a>.</p>
+
+<p class="reference">References <a class="el" href="McpRuntimeTools_8cpp.html#a6e480061dc5ecc1f85a71989a6352dfc">exists</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="structeve_1_1editor_1_1EditorGradientStop.html#aa44f38d10d0d7f60a3afdbca811d5955">eve::editor::EditorGradientStop::id</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>.</p>
+
+</div>
+</div>
+<a id="a6f413f5e1e9eff5aea551ba4cdbc02be" name="a6f413f5e1e9eff5aea551ba4cdbc02be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f413f5e1e9eff5aea551ba4cdbc02be">&#9670;&#160;</a></span>preview()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1editor_1_1EditorCurvePreview.html">EditorCurvePreview</a> eve::editor::EditorCurveDocument::preview </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>sampleCount</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>maximumSamples</em> = <code>4096</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Build a bounded lookup preview for viewport/material upload. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1editor_1_1EditorCurvePreview.html#a2f0c9ededb5af5fe7d6a799006473d5b">eve::editor::EditorCurvePreview::documentRevision</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#aa87053d78c6fd5c4c7b5956f023cebd9">eve::editing::EditableTargetState::revisionValue()</a>, <a class="el" href="namespaceeve_1_1editing.html#abe147b990ec88e4155971b7836bad852">eve::editing::ruleDiagnostic()</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#aad581bf437afc3d705ca3569cd5c43ea">sampleCurve()</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ae1fc26af01c71faa7e3b9fb9a9b851a3">sampleGradient()</a>, and <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+</div>
+</div>
+<a id="ae31c76e7af9dfec3e73e0a19734ec2ea" name="ae31c76e7af9dfec3e73e0a19734ec2ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae31c76e7af9dfec3e73e0a19734ec2ea">&#9670;&#160;</a></span>queryCapability()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void * eve::editor::EditorCurveDocument::queryCapability </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editor.html#a833aebc8223a13bb0cd9d0b384c907db">CapabilityId</a> &amp;&#160;</td>
+          <td class="paramname"><em>capability</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Query an optional target capability. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed pointer owned by this target, or null. @lifetime Valid until this target is destroyed or mutated. </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#a3e202dd6b1ca3b75e726a90a82081653">eve::editing::IEditableTarget</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#a1e541660312c789b59e0a247f6e614ac">eve::editing::IEditableTarget::capability()</a>, and <a class="el" href="classeve_1_1editor_1_1ICurveDocumentEditTarget.html#a650366b85b6fc209004f69a08c04e982">eve::editor::ICurveDocumentEditTarget::editorCapabilityId()</a>.</p>
+
+</div>
+</div>
+<a id="aad581bf437afc3d705ca3569cd5c43ea" name="aad581bf437afc3d705ca3569cd5c43ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad581bf437afc3d705ca3569cd5c43ea">&#9670;&#160;</a></span>sampleCurve()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::editor::EditorCurveDocument::sampleCurve </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>time</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sample scalar curve at normalized time. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#a84873909a25aecb53e8b9d7c151ce89e">keys()</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>, and <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#a6f413f5e1e9eff5aea551ba4cdbc02be">preview()</a>.</p>
+
+</div>
+</div>
+<a id="ae1fc26af01c71faa7e3b9fb9a9b851a3" name="ae1fc26af01c71faa7e3b9fb9a9b851a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1fc26af01c71faa7e3b9fb9a9b851a3">&#9670;&#160;</a></span>sampleGradient()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt; double, 4 &gt; eve::editor::EditorCurveDocument::sampleGradient </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>time</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sample gradient at normalized time. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ad698908562b25beb2d14c17a263660b1">stops()</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>, and <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#a6f413f5e1e9eff5aea551ba4cdbc02be">preview()</a>.</p>
+
+</div>
+</div>
+<a id="ab05463e01fe167e245e516cb7cd14f5e" name="ab05463e01fe167e245e516cb7cd14f5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab05463e01fe167e245e516cb7cd14f5e">&#9670;&#160;</a></span>snapshotValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editor.html#a171c3d5c5551198b7c835a25378f6dbd">EditorValue</a> eve::editor::EditorCurveDocument::snapshotValue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Capture deterministic schema-version-one timeline data. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#a84873909a25aecb53e8b9d7c151ce89e">keys()</a>, and <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ad698908562b25beb2d14c17a263660b1">stops()</a>.</p>
+
+</div>
+</div>
+<a id="ad698908562b25beb2d14c17a263660b1" name="ad698908562b25beb2d14c17a263660b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad698908562b25beb2d14c17a263660b1">&#9670;&#160;</a></span>stops()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1editor_1_1EditorGradientStop.html">EditorGradientStop</a> &gt; eve::editor::EditorCurveDocument::stops </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return gradient stops in stable timeline order. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ab29c7e29c60e9232c9e5c392ecd65c12">loadSnapshot()</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ae1fc26af01c71faa7e3b9fb9a9b851a3">sampleGradient()</a>, and <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#ab05463e01fe167e245e516cb7cd14f5e">snapshotValue()</a>.</p>
+
+</div>
+</div>
+<a id="abbef0f6bfc405a57c046135fc35c8916" name="abbef0f6bfc405a57c046135fc35c8916"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbef0f6bfc405a57c046135fc35c8916">&#9670;&#160;</a></span>targetId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editor.html#a5cad32dd3db1b40e5875c1b258a4e3e5">TargetId</a> eve::editor::EditorCurveDocument::targetId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Target id. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html#a06480dbea1cae62902c62fcd7a5ac194">eve::editing::IEditableTarget</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/editor/<a class="el" href="EditorCurveDocument_8h.html">EditorCurveDocument.h</a></li>
+<li>src/modules/editor/<a class="el" href="EditorCurveDocument_8cpp.html">EditorCurveDocument.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

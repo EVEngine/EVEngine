@@ -1,0 +1,420 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::Descriptor结构体 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html">Descriptor</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public 属性</a> &#124;
+<a href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::Descriptor结构体 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Internal immutable process-lifetime metadata and trusted algorithm entry points.  
+ <a href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html#details">更多...</a></p>
+
+<p><code>#include &lt;Descriptor.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:afa4b471296bbcbf50dc2d86885a93634" id="r_afa4b471296bbcbf50dc2d86885a93634"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html#afa4b471296bbcbf50dc2d86885a93634">info</a></td></tr>
+<tr class="separator:afa4b471296bbcbf50dc2d86885a93634"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35265987395ca00146b57731b3992b86" id="r_a35265987395ca00146b57731b3992b86"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html#a35265987395ca00146b57731b3992b86">paletteSteps</a></td></tr>
+<tr class="separator:a35265987395ca00146b57731b3992b86"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3dd893b884d9181ce7491d59bf514a4a" id="r_a3dd893b884d9181ce7491d59bf514a4a"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html#a3dd893b884d9181ce7491d59bf514a4a">defaults</a> )(<a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;)</td></tr>
+<tr class="separator:a3dd893b884d9181ce7491d59bf514a4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b874ddf9c036f03b282d18a41ec8426" id="r_a2b874ddf9c036f03b282d18a41ec8426"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html#a2b874ddf9c036f03b282d18a41ec8426">draw</a> )(<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;, double, const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;)</td></tr>
+<tr class="separator:a2b874ddf9c036f03b282d18a41ec8426"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0cfb03c1441f1c899c0ce359c040b610" id="r_a0cfb03c1441f1c899c0ce359c040b610"><td class="memItemLeft" align="right" valign="top">std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Option.html">Option</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html#a0cfb03c1441f1c899c0ce359c040b610">options</a> {}</td></tr>
+<tr class="separator:a0cfb03c1441f1c899c0ce359c040b610"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4a93cad28a78be98b0b5c20080ca247" id="r_ab4a93cad28a78be98b0b5c20080ca247"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Kernel.html">Kernel</a> &gt;(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html#ab4a93cad28a78be98b0b5c20080ca247">create</a> )(const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;) = nullptr</td></tr>
+<tr class="separator:ab4a93cad28a78be98b0b5c20080ca247"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1716cf6d4a2c6b9b94fd14623d8b952" id="r_aa1716cf6d4a2c6b9b94fd14623d8b952"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html#aa1716cf6d4a2c6b9b94fd14623d8b952">drawBack</a> )(<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;, double, const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;) = nullptr</td></tr>
+<tr class="separator:aa1716cf6d4a2c6b9b94fd14623d8b952"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a84711d70a1e257b1454c123e7975ab51" id="r_a84711d70a1e257b1454c123e7975ab51"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1AnalyticKernel.html">AnalyticKernel</a> &gt;(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html#a84711d70a1e257b1454c123e7975ab51">prepareAnalytic</a> )(const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;) = nullptr</td></tr>
+<tr class="memdesc:a84711d70a1e257b1454c123e7975ab51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare owning immutable analytic geometry, without retaining inputs or external pointers. @cost Builds bounded authored maps once per configuration preparation, reused across frames and seeks.  <br /></td></tr>
+<tr class="separator:a84711d70a1e257b1454c123e7975ab51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae935444cb5f28317dd3ee3c59fb42596" id="r_ae935444cb5f28317dd3ee3c59fb42596"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html#ae935444cb5f28317dd3ee3c59fb42596">actorRequired</a> = false</td></tr>
+<tr class="memdesc:ae935444cb5f28317dd3ee3c59fb42596"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reject absent actor input when the source kernel requires a silhouette.  <br /></td></tr>
+<tr class="separator:ae935444cb5f28317dd3ee3c59fb42596"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30d65df51c69b02b5d42f5c5bd5226fb" id="r_a30d65df51c69b02b5d42f5c5bd5226fb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html#a30d65df51c69b02b5d42f5c5bd5226fb">minimumActorCells</a> = 0</td></tr>
+<tr class="memdesc:a30d65df51c69b02b5d42f5c5bd5226fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minimum occupied cells required before kernel construction; zero permits an empty mask.  <br /></td></tr>
+<tr class="separator:a30d65df51c69b02b5d42f5c5bd5226fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add5fe88326c2e15c33c1b54a164dfa0c" id="r_add5fe88326c2e15c33c1b54a164dfa0c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html#add5fe88326c2e15c33c1b54a164dfa0c">minimumActorHeight</a> = 1</td></tr>
+<tr class="memdesc:add5fe88326c2e15c33c1b54a164dfa0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source row-sampling lower bound; one accepts all otherwise valid actor heights.  <br /></td></tr>
+<tr class="separator:add5fe88326c2e15c33c1b54a164dfa0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b1ce2daedfd0ebcdd25fb1f9ea1b0e6" id="r_a4b1ce2daedfd0ebcdd25fb1f9ea1b0e6"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::reference_wrapper&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActorRule.html">ActorRule</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html#a4b1ce2daedfd0ebcdd25fb1f9ea1b0e6">actorRule</a> {}</td></tr>
+<tr class="memdesc:a4b1ce2daedfd0ebcdd25fb1f9ea1b0e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional process-lifetime source site rule, used only at cold validation/introspection.  <br /></td></tr>
+<tr class="separator:a4b1ce2daedfd0ebcdd25fb1f9ea1b0e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a01e1e0c5dc5b3607a9ab0d18b309f7b5" id="r_a01e1e0c5dc5b3607a9ab0d18b309f7b5"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1SimulationRecipe.html">SimulationRecipe</a> &gt;(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html#a01e1e0c5dc5b3607a9ab0d18b309f7b5">prepareSimulation</a> )(const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;) = nullptr</td></tr>
+<tr class="memdesc:a01e1e0c5dc5b3607a9ab0d18b309f7b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare the sole heavy simulation route; legacy create/analytic routes must be absent. @cost Builds bounded immutable maps/patterns once per configuration, amortized across resets/seeks.  <br /></td></tr>
+<tr class="separator:a01e1e0c5dc5b3607a9ab0d18b309f7b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Internal immutable process-lifetime metadata and trusted algorithm entry points. </p>
+</div><h2 class="groupheader">类成员变量说明</h2>
+<a id="ae935444cb5f28317dd3ee3c59fb42596" name="ae935444cb5f28317dd3ee3c59fb42596"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae935444cb5f28317dd3ee3c59fb42596">&#9670;&#160;</a></span>actorRequired</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::stylize::pixelfx::Descriptor::actorRequired = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reject absent actor input when the source kernel requires a silhouette. </p>
+
+</div>
+</div>
+<a id="a4b1ce2daedfd0ebcdd25fb1f9ea1b0e6" name="a4b1ce2daedfd0ebcdd25fb1f9ea1b0e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b1ce2daedfd0ebcdd25fb1f9ea1b0e6">&#9670;&#160;</a></span>actorRule</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;std::reference_wrapper&lt;const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActorRule.html">ActorRule</a>&gt; &gt; eve::stylize::pixelfx::Descriptor::actorRule {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Optional process-lifetime source site rule, used only at cold validation/introspection. </p>
+
+</div>
+</div>
+<a id="ab4a93cad28a78be98b0b5c20080ca247" name="ab4a93cad28a78be98b0b5c20080ca247"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4a93cad28a78be98b0b5c20080ca247">&#9670;&#160;</a></span>create</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Kernel.html">Kernel</a> &gt;(* eve::stylize::pixelfx::Descriptor::create) (const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;) = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1stylize_1_1PixelFx.html#aa0f14bea3702abb973db6190bf02d147">eve::stylize::PixelFx::isSimulated()</a>.</p>
+
+</div>
+</div>
+<a id="a3dd893b884d9181ce7491d59bf514a4a" name="a3dd893b884d9181ce7491d59bf514a4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3dd893b884d9181ce7491d59bf514a4a">&#9670;&#160;</a></span>defaults</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(* eve::stylize::pixelfx::Descriptor::defaults) (<a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2b874ddf9c036f03b282d18a41ec8426" name="a2b874ddf9c036f03b282d18a41ec8426"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b874ddf9c036f03b282d18a41ec8426">&#9670;&#160;</a></span>draw</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(* eve::stylize::pixelfx::Descriptor::draw) (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;, double, const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa1716cf6d4a2c6b9b94fd14623d8b952" name="aa1716cf6d4a2c6b9b94fd14623d8b952"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1716cf6d4a2c6b9b94fd14623d8b952">&#9670;&#160;</a></span>drawBack</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(* eve::stylize::pixelfx::Descriptor::drawBack) (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;, double, const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;) = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afa4b471296bbcbf50dc2d86885a93634" name="afa4b471296bbcbf50dc2d86885a93634"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa4b471296bbcbf50dc2d86885a93634">&#9670;&#160;</a></span>info</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a> eve::stylize::pixelfx::Descriptor::info</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a30d65df51c69b02b5d42f5c5bd5226fb" name="a30d65df51c69b02b5d42f5c5bd5226fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30d65df51c69b02b5d42f5c5bd5226fb">&#9670;&#160;</a></span>minimumActorCells</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::stylize::pixelfx::Descriptor::minimumActorCells = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Minimum occupied cells required before kernel construction; zero permits an empty mask. </p>
+
+</div>
+</div>
+<a id="add5fe88326c2e15c33c1b54a164dfa0c" name="add5fe88326c2e15c33c1b54a164dfa0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add5fe88326c2e15c33c1b54a164dfa0c">&#9670;&#160;</a></span>minimumActorHeight</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::stylize::pixelfx::Descriptor::minimumActorHeight = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Source row-sampling lower bound; one accepts all otherwise valid actor heights. </p>
+
+</div>
+</div>
+<a id="a0cfb03c1441f1c899c0ce359c040b610" name="a0cfb03c1441f1c899c0ce359c040b610"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0cfb03c1441f1c899c0ce359c040b610">&#9670;&#160;</a></span>options</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt;const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Option.html">Option</a>&gt; eve::stylize::pixelfx::Descriptor::options {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a35265987395ca00146b57731b3992b86" name="a35265987395ca00146b57731b3992b86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35265987395ca00146b57731b3992b86">&#9670;&#160;</a></span>paletteSteps</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::stylize::pixelfx::Descriptor::paletteSteps</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a84711d70a1e257b1454c123e7975ab51" name="a84711d70a1e257b1454c123e7975ab51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84711d70a1e257b1454c123e7975ab51">&#9670;&#160;</a></span>prepareAnalytic</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1AnalyticKernel.html">AnalyticKernel</a> &gt;(* eve::stylize::pixelfx::Descriptor::prepareAnalytic) (const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;) = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Prepare owning immutable analytic geometry, without retaining inputs or external pointers. @cost Builds bounded authored maps once per configuration preparation, reused across frames and seeks. </p>
+
+</div>
+</div>
+<a id="a01e1e0c5dc5b3607a9ab0d18b309f7b5" name="a01e1e0c5dc5b3607a9ab0d18b309f7b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01e1e0c5dc5b3607a9ab0d18b309f7b5">&#9670;&#160;</a></span>prepareSimulation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1SimulationRecipe.html">SimulationRecipe</a> &gt;(* eve::stylize::pixelfx::Descriptor::prepareSimulation) (const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;) = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Prepare the sole heavy simulation route; legacy create/analytic routes must be absent. @cost Builds bounded immutable maps/patterns once per configuration, amortized across resets/seeks. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1stylize_1_1PixelFx.html#aa0f14bea3702abb973db6190bf02d147">eve::stylize::PixelFx::isSimulated()</a>.</p>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li>src/modules/stylize/pixelfx/<a class="el" href="Descriptor_8h.html">Descriptor.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

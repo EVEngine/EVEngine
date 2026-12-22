@@ -1,0 +1,1973 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::inventory::InventorySystem Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1inventory.html">inventory</a></li><li class="navelem"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html">InventorySystem</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1inventory_1_1InventorySystem-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::inventory::InventorySystem Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>EVENGINE_API_FOUNDATION public API.  
+ <a href="classeve_1_1inventory_1_1InventorySystem.html#details">More...</a></p>
+
+<p><code>#include &lt;InventorySystem.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a8d7eadcfc5492411ced8dd78c55581b6" id="r_a8d7eadcfc5492411ced8dd78c55581b6"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a8d7eadcfc5492411ced8dd78c55581b6">AcceptFn</a> = std::function&lt; bool(const <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> &amp;bag, const <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html">ItemDefinition</a> &amp;def, int quantity, std::string *reason)&gt;</td></tr>
+<tr class="separator:a8d7eadcfc5492411ced8dd78c55581b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73f55fc4ff05f6c0b02912886b5d2abe" id="r_a73f55fc4ff05f6c0b02912886b5d2abe"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a73f55fc4ff05f6c0b02912886b5d2abe">CapacityFn</a> = std::function&lt; bool(const <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> &amp;bag, const <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html">ItemDefinition</a> &amp;def, int quantity, std::string *reason)&gt;</td></tr>
+<tr class="separator:a73f55fc4ff05f6c0b02912886b5d2abe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab96855112d060449449bf064c439e73e" id="r_ab96855112d060449449bf064c439e73e"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ab96855112d060449449bf064c439e73e">StackFn</a> = std::function&lt; bool(const <a class="el" href="structeve_1_1inventory_1_1ItemStack.html">ItemStack</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1inventory_1_1ItemStack.html">ItemStack</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, const <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html">ItemDefinition</a> &amp;def)&gt;</td></tr>
+<tr class="separator:ab96855112d060449449bf064c439e73e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d80e1fcfe55095047d243314b69a7ee" id="r_a4d80e1fcfe55095047d243314b69a7ee"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a4d80e1fcfe55095047d243314b69a7ee">ChangeHook</a> = std::function&lt; void(const <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html">InventoryChangeEvent</a> &amp;ev)&gt;</td></tr>
+<tr class="separator:a4d80e1fcfe55095047d243314b69a7ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a8f497c7bc6a095bf798ad7242b7b6bfd" id="r_a8f497c7bc6a095bf798ad7242b7b6bfd"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a8f497c7bc6a095bf798ad7242b7b6bfd">registerAcceptRule</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a8d7eadcfc5492411ced8dd78c55581b6">AcceptFn</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:a8f497c7bc6a095bf798ad7242b7b6bfd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers accept rule.  <br /></td></tr>
+<tr class="separator:a8f497c7bc6a095bf798ad7242b7b6bfd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4d20948756bfac1ac59b96953d5d51a" id="r_ab4d20948756bfac1ac59b96953d5d51a"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ab4d20948756bfac1ac59b96953d5d51a">unregisterAcceptRule</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:ab4d20948756bfac1ac59b96953d5d51a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregisters accept rule.  <br /></td></tr>
+<tr class="separator:ab4d20948756bfac1ac59b96953d5d51a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab45feab6470197bff0d11aa9a9456997" id="r_ab45feab6470197bff0d11aa9a9456997"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ab45feab6470197bff0d11aa9a9456997">hasAcceptRule</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:ab45feab6470197bff0d11aa9a9456997"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when accept rule.  <br /></td></tr>
+<tr class="separator:ab45feab6470197bff0d11aa9a9456997"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5fd35b9ef8ae097c2965889631c4b5aa" id="r_a5fd35b9ef8ae097c2965889631c4b5aa"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a5fd35b9ef8ae097c2965889631c4b5aa">registerCapacityPolicy</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a73f55fc4ff05f6c0b02912886b5d2abe">CapacityFn</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:a5fd35b9ef8ae097c2965889631c4b5aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers capacity policy.  <br /></td></tr>
+<tr class="separator:a5fd35b9ef8ae097c2965889631c4b5aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e7e59d27fc3e6d1381efa51039b6710" id="r_a7e7e59d27fc3e6d1381efa51039b6710"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a7e7e59d27fc3e6d1381efa51039b6710">unregisterCapacityPolicy</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a7e7e59d27fc3e6d1381efa51039b6710"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregisters capacity policy.  <br /></td></tr>
+<tr class="separator:a7e7e59d27fc3e6d1381efa51039b6710"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad21b72f0583a8dee89b79707545e82e8" id="r_ad21b72f0583a8dee89b79707545e82e8"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ad21b72f0583a8dee89b79707545e82e8">hasCapacityPolicy</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:ad21b72f0583a8dee89b79707545e82e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when capacity policy.  <br /></td></tr>
+<tr class="separator:ad21b72f0583a8dee89b79707545e82e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a19b374f8f8b5ea696a4c65f16f802ebb" id="r_a19b374f8f8b5ea696a4c65f16f802ebb"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a19b374f8f8b5ea696a4c65f16f802ebb">registerStackRule</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ab96855112d060449449bf064c439e73e">StackFn</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:a19b374f8f8b5ea696a4c65f16f802ebb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers stack rule.  <br /></td></tr>
+<tr class="separator:a19b374f8f8b5ea696a4c65f16f802ebb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0135c62835d01ef8d5768c283836f27d" id="r_a0135c62835d01ef8d5768c283836f27d"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a0135c62835d01ef8d5768c283836f27d">unregisterStackRule</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a0135c62835d01ef8d5768c283836f27d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregisters stack rule.  <br /></td></tr>
+<tr class="separator:a0135c62835d01ef8d5768c283836f27d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab233bccda408421bef3a6e668d7f42f3" id="r_ab233bccda408421bef3a6e668d7f42f3"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ab233bccda408421bef3a6e668d7f42f3">hasStackRule</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:ab233bccda408421bef3a6e668d7f42f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when stack rule.  <br /></td></tr>
+<tr class="separator:ab233bccda408421bef3a6e668d7f42f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2795195d01f8e47d3cd9febfb7c39cc" id="r_aa2795195d01f8e47d3cd9febfb7c39cc"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#aa2795195d01f8e47d3cd9febfb7c39cc">registerChangeHook</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a4d80e1fcfe55095047d243314b69a7ee">ChangeHook</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:aa2795195d01f8e47d3cd9febfb7c39cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers change hook.  <br /></td></tr>
+<tr class="separator:aa2795195d01f8e47d3cd9febfb7c39cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0f4ccbaeb4a6396a3ac8490e6f73731" id="r_ac0f4ccbaeb4a6396a3ac8490e6f73731"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ac0f4ccbaeb4a6396a3ac8490e6f73731">unregisterChangeHook</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:ac0f4ccbaeb4a6396a3ac8490e6f73731"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregisters change hook.  <br /></td></tr>
+<tr class="separator:ac0f4ccbaeb4a6396a3ac8490e6f73731"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a407a54dff07a260582a0566a554ca117" id="r_a407a54dff07a260582a0566a554ca117"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a407a54dff07a260582a0566a554ca117">hasChangeHook</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a407a54dff07a260582a0566a554ca117"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when change hook.  <br /></td></tr>
+<tr class="separator:a407a54dff07a260582a0566a554ca117"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25ac9a746a8b064df1cfdc8df5711f23" id="r_a25ac9a746a8b064df1cfdc8df5711f23"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a25ac9a746a8b064df1cfdc8df5711f23">ensureBuiltins</a> ()</td></tr>
+<tr class="memdesc:a25ac9a746a8b064df1cfdc8df5711f23"><td class="mdescLeft">&#160;</td><td class="mdescRight">确保内置规则已注册（模块首次使用时自动调用）。  <br /></td></tr>
+<tr class="separator:a25ac9a746a8b064df1cfdc8df5711f23"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37f939627eec09067c1fb7401dc8daa0" id="r_a37f939627eec09067c1fb7401dc8daa0"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a37f939627eec09067c1fb7401dc8daa0">canAdd</a> (<a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag, const std::string &amp;<a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, int quantity, std::string *reason=nullptr)</td></tr>
+<tr class="memdesc:a37f939627eec09067c1fb7401dc8daa0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Can add.  <br /></td></tr>
+<tr class="separator:a37f939627eec09067c1fb7401dc8daa0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a08a0c84c03938cb44a547ca7e15137dd" id="r_a08a0c84c03938cb44a547ca7e15137dd"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a08a0c84c03938cb44a547ca7e15137dd">addItem</a> (<a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag, const std::string &amp;<a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, int quantity)</td></tr>
+<tr class="memdesc:a08a0c84c03938cb44a547ca7e15137dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回实际放入数量（可能部分成功）。  <br /></td></tr>
+<tr class="separator:a08a0c84c03938cb44a547ca7e15137dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8463ec80a7aeaf32d6fa270082b74c3f" id="r_a8463ec80a7aeaf32d6fa270082b74c3f"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1inventory_1_1PreparedInventoryAdd.html">PreparedInventoryAdd</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a8463ec80a7aeaf32d6fa270082b74c3f">prepareAddBatch</a> (<a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag, const std::vector&lt; <a class="el" href="structeve_1_1inventory_1_1InventoryItemGrant.html">InventoryItemGrant</a> &gt; &amp;grants)</td></tr>
+<tr class="memdesc:a8463ec80a7aeaf32d6fa270082b74c3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate a multi-item addition against a private candidate <a class="el" href="classeve_1_1inventory_1_1Bag.html" title="格子型物品容器（脚本可直接操作）。">Bag</a>.  <br /></td></tr>
+<tr class="separator:a8463ec80a7aeaf32d6fa270082b74c3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75dcda89fed0bd952285b88c66f8e776" id="r_a75dcda89fed0bd952285b88c66f8e776"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a75dcda89fed0bd952285b88c66f8e776">commitAddBatch</a> (<a class="el" href="classeve_1_1inventory_1_1PreparedInventoryAdd.html">PreparedInventoryAdd</a> <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>)</td></tr>
+<tr class="memdesc:a75dcda89fed0bd952285b88c66f8e776"><td class="mdescLeft">&#160;</td><td class="mdescRight">Commit one prepared addition and then publish its change events.  <br /></td></tr>
+<tr class="separator:a75dcda89fed0bd952285b88c66f8e776"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed377ce51ef3a3dc3d1c948560877ebf" id="r_aed377ce51ef3a3dc3d1c948560877ebf"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1inventory_1_1PreparedInventoryRemove.html">PreparedInventoryRemove</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#aed377ce51ef3a3dc3d1c948560877ebf">prepareRemove</a> (<a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag, const std::string &amp;<a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, int quantity)</td></tr>
+<tr class="memdesc:aed377ce51ef3a3dc3d1c948560877ebf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare removal of one exact item quantity without mutation or events.  <br /></td></tr>
+<tr class="separator:aed377ce51ef3a3dc3d1c948560877ebf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41e4f206106a6c537c5c78c5b2bd6aaa" id="r_a41e4f206106a6c537c5c78c5b2bd6aaa"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a41e4f206106a6c537c5c78c5b2bd6aaa">commitRemove</a> (<a class="el" href="classeve_1_1inventory_1_1PreparedInventoryRemove.html">PreparedInventoryRemove</a> <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>)</td></tr>
+<tr class="memdesc:a41e4f206106a6c537c5c78c5b2bd6aaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Commit a prepared removal and publish its event after the no-fail slot swap.  <br /></td></tr>
+<tr class="separator:a41e4f206106a6c537c5c78c5b2bd6aaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac81d7731393193e2a4905d240da6befb" id="r_ac81d7731393193e2a4905d240da6befb"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ac81d7731393193e2a4905d240da6befb">removeItem</a> (<a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag, const std::string &amp;<a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, int quantity)</td></tr>
+<tr class="separator:ac81d7731393193e2a4905d240da6befb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac64613ff5617f8d6eadd9a817270212e" id="r_ac64613ff5617f8d6eadd9a817270212e"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ac64613ff5617f8d6eadd9a817270212e">removeAt</a> (<a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag, int <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, int quantity)</td></tr>
+<tr class="memdesc:ac64613ff5617f8d6eadd9a817270212e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes at.  <br /></td></tr>
+<tr class="separator:ac64613ff5617f8d6eadd9a817270212e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3902b808ec2508f04300dd910d487a27" id="r_a3902b808ec2508f04300dd910d487a27"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a3902b808ec2508f04300dd910d487a27">swapSlots</a> (<a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag, int slotA, int slotB)</td></tr>
+<tr class="memdesc:a3902b808ec2508f04300dd910d487a27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Swap slots.  <br /></td></tr>
+<tr class="separator:a3902b808ec2508f04300dd910d487a27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acbf8247863f8c3243a442fbd4981218f" id="r_acbf8247863f8c3243a442fbd4981218f"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#acbf8247863f8c3243a442fbd4981218f">moveSlot</a> (<a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag, int fromSlot, int toSlot)</td></tr>
+<tr class="memdesc:acbf8247863f8c3243a442fbd4981218f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves slot.  <br /></td></tr>
+<tr class="separator:acbf8247863f8c3243a442fbd4981218f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8a73172da09df6aac839afe7c86df768" id="r_a8a73172da09df6aac839afe7c86df768"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a8a73172da09df6aac839afe7c86df768">splitStack</a> (<a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag, int <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, int quantity, int toSlot)</td></tr>
+<tr class="memdesc:a8a73172da09df6aac839afe7c86df768"><td class="mdescLeft">&#160;</td><td class="mdescRight">Split stack.  <br /></td></tr>
+<tr class="separator:a8a73172da09df6aac839afe7c86df768"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab31aba04c73d2938346e6d5cdac6cce5" id="r_ab31aba04c73d2938346e6d5cdac6cce5"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ab31aba04c73d2938346e6d5cdac6cce5">transfer</a> (<a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *<a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *<a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>, const std::string &amp;<a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, int quantity)</td></tr>
+<tr class="memdesc:ab31aba04c73d2938346e6d5cdac6cce5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer.  <br /></td></tr>
+<tr class="separator:ab31aba04c73d2938346e6d5cdac6cce5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad87fac42c2013c42530f919fc7ed65e2" id="r_ad87fac42c2013c42530f919fc7ed65e2"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ad87fac42c2013c42530f919fc7ed65e2">transferSlot</a> (<a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *<a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, int fromSlot, <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *<a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>, int quantity)</td></tr>
+<tr class="memdesc:ad87fac42c2013c42530f919fc7ed65e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer slot.  <br /></td></tr>
+<tr class="separator:ad87fac42c2013c42530f919fc7ed65e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9e1ef39619ea7178739d638df8def8fb" id="r_a9e1ef39619ea7178739d638df8def8fb"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a9e1ef39619ea7178739d638df8def8fb">countItem</a> (const <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag, const std::string &amp;<a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>)</td></tr>
+<tr class="memdesc:a9e1ef39619ea7178739d638df8def8fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of item.  <br /></td></tr>
+<tr class="separator:a9e1ef39619ea7178739d638df8def8fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af8874497459214cb26cea921614744de" id="r_af8874497459214cb26cea921614744de"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#af8874497459214cb26cea921614744de">findItem</a> (const <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag, const std::string &amp;<a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>)</td></tr>
+<tr class="memdesc:af8874497459214cb26cea921614744de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds item.  <br /></td></tr>
+<tr class="separator:af8874497459214cb26cea921614744de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada5a833b8d9685be2f754a41e8431b5a" id="r_ada5a833b8d9685be2f754a41e8431b5a"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ada5a833b8d9685be2f754a41e8431b5a">findItemByTag</a> (const <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag, const std::string &amp;<a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>)</td></tr>
+<tr class="memdesc:ada5a833b8d9685be2f754a41e8431b5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds item by tag.  <br /></td></tr>
+<tr class="separator:ada5a833b8d9685be2f754a41e8431b5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e6a9a0f06b0bd0fea450f27ace2f603" id="r_a3e6a9a0f06b0bd0fea450f27ace2f603"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a3e6a9a0f06b0bd0fea450f27ace2f603">usedWeight</a> (const <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag)</td></tr>
+<tr class="memdesc:a3e6a9a0f06b0bd0fea450f27ace2f603"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used weight.  <br /></td></tr>
+<tr class="separator:a3e6a9a0f06b0bd0fea450f27ace2f603"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6177bfb465091a11c2f576d0c25f683b" id="r_a6177bfb465091a11c2f576d0c25f683b"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a6177bfb465091a11c2f576d0c25f683b">usedVolume</a> (const <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag)</td></tr>
+<tr class="memdesc:a6177bfb465091a11c2f576d0c25f683b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used volume.  <br /></td></tr>
+<tr class="separator:a6177bfb465091a11c2f576d0c25f683b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa675f464b280690e89214c2fc5734153" id="r_aa675f464b280690e89214c2fc5734153"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#aa675f464b280690e89214c2fc5734153">usedSlotCount</a> (const <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag)</td></tr>
+<tr class="memdesc:aa675f464b280690e89214c2fc5734153"><td class="mdescLeft">&#160;</td><td class="mdescRight">Used slot count.  <br /></td></tr>
+<tr class="separator:aa675f464b280690e89214c2fc5734153"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3007e15e970aacb3f06038b78e39d50" id="r_ab3007e15e970aacb3f06038b78e39d50"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ab3007e15e970aacb3f06038b78e39d50">clearBag</a> (<a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag)</td></tr>
+<tr class="memdesc:ab3007e15e970aacb3f06038b78e39d50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears bag.  <br /></td></tr>
+<tr class="separator:ab3007e15e970aacb3f06038b78e39d50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ce24df603cdbf3f972fa906033c656b" id="r_a1ce24df603cdbf3f972fa906033c656b"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a1ce24df603cdbf3f972fa906033c656b">equipFromBag</a> (<a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html">EquipmentSet</a> *eq, const std::string &amp;equipSlot, <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag, int <a class="el" href="EquipmentUpgrade_8cpp.html#aaa7e1796ba568b8538a4fd9f0e5050f9">bagSlot</a>)</td></tr>
+<tr class="memdesc:a1ce24df603cdbf3f972fa906033c656b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Equip from bag.  <br /></td></tr>
+<tr class="separator:a1ce24df603cdbf3f972fa906033c656b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a367c87a09740c8942f6d2096348d5971" id="r_a367c87a09740c8942f6d2096348d5971"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a367c87a09740c8942f6d2096348d5971">unequipToBag</a> (<a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html">EquipmentSet</a> *eq, const std::string &amp;equipSlot, <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *bag)</td></tr>
+<tr class="memdesc:a367c87a09740c8942f6d2096348d5971"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unequip to bag.  <br /></td></tr>
+<tr class="separator:a367c87a09740c8942f6d2096348d5971"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82e9b2c8e3705d17f6697468681141f6" id="r_a82e9b2c8e3705d17f6697468681141f6"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a82e9b2c8e3705d17f6697468681141f6">pushEvent</a> (<a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html">InventoryChangeEvent</a> ev)</td></tr>
+<tr class="memdesc:a82e9b2c8e3705d17f6697468681141f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pushes event.  <br /></td></tr>
+<tr class="separator:a82e9b2c8e3705d17f6697468681141f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae08871c391cdba3e87697ef8b6651d84" id="r_ae08871c391cdba3e87697ef8b6651d84"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ae08871c391cdba3e87697ef8b6651d84">pollEvents</a> (std::vector&lt; <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html">InventoryChangeEvent</a> &gt; &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:ae08871c391cdba3e87697ef8b6651d84"><td class="mdescLeft">&#160;</td><td class="mdescRight">Polls events.  <br /></td></tr>
+<tr class="separator:ae08871c391cdba3e87697ef8b6651d84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adacd80289f9a7e37012ca69bee5ab994" id="r_adacd80289f9a7e37012ca69bee5ab994"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#adacd80289f9a7e37012ca69bee5ab994">clearEvents</a> ()</td></tr>
+<tr class="memdesc:adacd80289f9a7e37012ca69bee5ab994"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears events.  <br /></td></tr>
+<tr class="separator:adacd80289f9a7e37012ca69bee5ab994"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a339b6b86915cec457816eb283e0cea52" id="r_a339b6b86915cec457816eb283e0cea52"><td class="memItemLeft" align="right" valign="top">static const std::vector&lt; <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html">InventoryChangeEvent</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a339b6b86915cec457816eb283e0cea52">events</a> ()</td></tr>
+<tr class="memdesc:a339b6b86915cec457816eb283e0cea52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Events.  <br /></td></tr>
+<tr class="separator:a339b6b86915cec457816eb283e0cea52"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f3e5eeb6128d34ea451f0d7678f7785" id="r_a7f3e5eeb6128d34ea451f0d7678f7785"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a7f3e5eeb6128d34ea451f0d7678f7785">nextInstanceId</a> ()</td></tr>
+<tr class="memdesc:a7f3e5eeb6128d34ea451f0d7678f7785"><td class="mdescLeft">&#160;</td><td class="mdescRight">Next instance id.  <br /></td></tr>
+<tr class="separator:a7f3e5eeb6128d34ea451f0d7678f7785"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a453abe91d1912146dd6198663d6e0aeb" id="r_a453abe91d1912146dd6198663d6e0aeb"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a453abe91d1912146dd6198663d6e0aeb">InventoryResourceAccount</a></td></tr>
+<tr class="separator:a453abe91d1912146dd6198663d6e0aeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8d48776c5fde609b79c171d7be5f93df" id="r_a8d48776c5fde609b79c171d7be5f93df"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a8d48776c5fde609b79c171d7be5f93df">InventorySaveSession</a></td></tr>
+<tr class="separator:a8d48776c5fde609b79c171d7be5f93df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>EVENGINE_API_FOUNDATION public API. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
+<a id="a8d7eadcfc5492411ced8dd78c55581b6" name="a8d7eadcfc5492411ced8dd78c55581b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d7eadcfc5492411ced8dd78c55581b6">&#9670;&#160;</a></span>AcceptFn</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a8d7eadcfc5492411ced8dd78c55581b6">eve::inventory::InventorySystem::AcceptFn</a> =  std::function&lt;bool(const <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> &amp;bag, const <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html">ItemDefinition</a> &amp;def, int quantity, std::string *reason)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a73f55fc4ff05f6c0b02912886b5d2abe" name="a73f55fc4ff05f6c0b02912886b5d2abe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73f55fc4ff05f6c0b02912886b5d2abe">&#9670;&#160;</a></span>CapacityFn</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a73f55fc4ff05f6c0b02912886b5d2abe">eve::inventory::InventorySystem::CapacityFn</a> =  std::function&lt;bool(const <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> &amp;bag, const <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html">ItemDefinition</a> &amp;def, int quantity, std::string *reason)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4d80e1fcfe55095047d243314b69a7ee" name="a4d80e1fcfe55095047d243314b69a7ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d80e1fcfe55095047d243314b69a7ee">&#9670;&#160;</a></span>ChangeHook</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a4d80e1fcfe55095047d243314b69a7ee">eve::inventory::InventorySystem::ChangeHook</a> =  std::function&lt;void(const <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html">InventoryChangeEvent</a> &amp;ev)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab96855112d060449449bf064c439e73e" name="ab96855112d060449449bf064c439e73e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab96855112d060449449bf064c439e73e">&#9670;&#160;</a></span>StackFn</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ab96855112d060449449bf064c439e73e">eve::inventory::InventorySystem::StackFn</a> =  std::function&lt;bool(const <a class="el" href="structeve_1_1inventory_1_1ItemStack.html">ItemStack</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1inventory_1_1ItemStack.html">ItemStack</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, const <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html">ItemDefinition</a> &amp;def)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a08a0c84c03938cb44a547ca7e15137dd" name="a08a0c84c03938cb44a547ca7e15137dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08a0c84c03938cb44a547ca7e15137dd">&#9670;&#160;</a></span>addItem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::inventory::InventorySystem::addItem </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>itemId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>quantity</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>返回实际放入数量（可能部分成功）。 </p>
+
+<p class="reference">References <a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Bag.html#a454c2c7062938849daedbec61f57d153">eve::inventory::Bag::addItem()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ab31aba04c73d2938346e6d5cdac6cce5">transfer()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ad87fac42c2013c42530f919fc7ed65e2">transferSlot()</a>, and <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a367c87a09740c8942f6d2096348d5971">unequipToBag()</a>.</p>
+
+</div>
+</div>
+<a id="a37f939627eec09067c1fb7401dc8daa0" name="a37f939627eec09067c1fb7401dc8daa0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37f939627eec09067c1fb7401dc8daa0">&#9670;&#160;</a></span>canAdd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::inventory::InventorySystem::canAdd </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>itemId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>quantity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string *&#160;</td>
+          <td class="paramname"><em>reason</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Can add. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1inventory_1_1ItemRegistry.html#ac833b618fa502b30a9c90ede74d4ae43">eve::inventory::ItemRegistry::find()</a>, and <a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Bag.html#a3430158687b454804bedf73066444045">eve::inventory::Bag::canAddItem()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a282d0998b3bb9586efa33c5103621467">eve::inventory::Bag::canAddItemReason()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ab31aba04c73d2938346e6d5cdac6cce5">transfer()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ad87fac42c2013c42530f919fc7ed65e2">transferSlot()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a367c87a09740c8942f6d2096348d5971">unequipToBag()</a>, and <a class="el" href="classeve_1_1inventory_1_1InventoryContainerAdapter.html#a586146f2842aaf0623b7749108088ccf">eve::inventory::InventoryContainerAdapter::validateInsert()</a>.</p>
+
+</div>
+</div>
+<a id="ab3007e15e970aacb3f06038b78e39d50" name="ab3007e15e970aacb3f06038b78e39d50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3007e15e970aacb3f06038b78e39d50">&#9670;&#160;</a></span>clearBag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::inventory::InventorySystem::clearBag </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clears bag. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a3276393251dc3bad99679a9c9d9ae516">eve::inventory::InventoryChangeEvent::action</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a4a7cb1c314add5353d9d3728de995dce">eve::inventory::InventoryChangeEvent::bagId</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a16764ffaa36f4c184648ef7f3fdfb52b">eve::inventory::Bag::getId()</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a556cc95a3418c4839f8500daa7c6fe7f">eve::inventory::InventoryChangeEvent::quantity</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, and <a class="el" href="classeve_1_1inventory_1_1Bag.html#a254d8fd01d8dd20b874f919cb9f73315">eve::inventory::Bag::slots()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Bag.html#aacd3c6c92654b5c3b5417103be6b0ca7">eve::inventory::Bag::clear()</a>.</p>
+
+</div>
+</div>
+<a id="adacd80289f9a7e37012ca69bee5ab994" name="adacd80289f9a7e37012ca69bee5ab994"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adacd80289f9a7e37012ca69bee5ab994">&#9670;&#160;</a></span>clearEvents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::inventory::InventorySystem::clearEvents </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clears events. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a74d330138def011ae7b13560de123351">eve::inventory::Inventory::clearChangeEvents()</a>.</p>
+
+</div>
+</div>
+<a id="a75dcda89fed0bd952285b88c66f8e776" name="a75dcda89fed0bd952285b88c66f8e776"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75dcda89fed0bd952285b88c66f8e776">&#9670;&#160;</a></span>commitAddBatch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt; eve::inventory::InventorySystem::commitAddBatch </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1PreparedInventoryAdd.html">PreparedInventoryAdd</a>&#160;</td>
+          <td class="paramname"><em>prepared</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Commit one prepared addition and then publish its change events. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">prepared</td><td>Prepared state returned by <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a8463ec80a7aeaf32d6fa270082b74c3f" title="Validate a multi-item addition against a private candidate Bag.">prepareAddBatch()</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Exact added quantity, or Conflict if the <a class="el" href="classeve_1_1inventory_1_1Bag.html" title="格子型物品容器（脚本可直接操作）。">Bag</a> changed before commit. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>The slot swap is the no-fail commit boundary. Hooks observe only the final <a class="el" href="classeve_1_1inventory_1_1Bag.html" title="格子型物品容器（脚本可直接操作）。">Bag</a> state; hook exceptions are isolated from authoritative state. @thread Call on the same simulation thread used for preparation. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1ShopTransaction.html#aeb51a7fc30bcaeabfb8be00b17b2f37c">eve::rpg::ShopTransaction::buy()</a>, <a class="el" href="classeve_1_1rpg_1_1QuestReward.html#a2c740b5d0c0396cded336f56e313d733">eve::rpg::QuestReward::claim()</a>, and <a class="el" href="classeve_1_1rpg_1_1WorldInteraction.html#ac97c3c4f13e20bd1f548b6bcf69ad868">eve::rpg::WorldInteraction::collectLoot()</a>.</p>
+
+</div>
+</div>
+<a id="a41e4f206106a6c537c5c78c5b2bd6aaa" name="a41e4f206106a6c537c5c78c5b2bd6aaa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41e4f206106a6c537c5c78c5b2bd6aaa">&#9670;&#160;</a></span>commitRemove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt; eve::inventory::InventorySystem::commitRemove </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1PreparedInventoryRemove.html">PreparedInventoryRemove</a>&#160;</td>
+          <td class="paramname"><em>prepared</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Commit a prepared removal and publish its event after the no-fail slot swap. </p>
+<dl class="section return"><dt>Returns</dt><dd>Exact removed quantity, or Conflict when the <a class="el" href="classeve_1_1inventory_1_1Bag.html" title="格子型物品容器（脚本可直接操作）。">Bag</a> changed after preparation. @thread Call on the same simulation thread used for preparation. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="SceneCapabilities_8cpp.html#aa72a7853b4a4529a809c8ecd8b06ce9b">removed</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1ShopTransaction.html#a127fa127b95182e868677f245b90644a">eve::rpg::ShopTransaction::sell()</a>.</p>
+
+</div>
+</div>
+<a id="a9e1ef39619ea7178739d638df8def8fb" name="a9e1ef39619ea7178739d638df8def8fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e1ef39619ea7178739d638df8def8fb">&#9670;&#160;</a></span>countItem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::inventory::InventorySystem::countItem </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>itemId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the number of item. </p>
+
+<p class="reference">References <a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, and <a class="el" href="classeve_1_1inventory_1_1Bag.html#a254d8fd01d8dd20b874f919cb9f73315">eve::inventory::Bag::slots()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Bag.html#a8a1adcadc0dbe88ccfe97af20e05a71a">eve::inventory::Bag::countItem()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#aed377ce51ef3a3dc3d1c948560877ebf">prepareRemove()</a>, and <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ab31aba04c73d2938346e6d5cdac6cce5">transfer()</a>.</p>
+
+</div>
+</div>
+<a id="a25ac9a746a8b064df1cfdc8df5711f23" name="a25ac9a746a8b064df1cfdc8df5711f23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25ac9a746a8b064df1cfdc8df5711f23">&#9670;&#160;</a></span>ensureBuiltins()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::inventory::InventorySystem::ensureBuiltins </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>确保内置规则已注册（模块首次使用时自动调用）。 </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a5ceb56844f29dc7fae2cc260ed47c550">eve::inventory::Bag::acceptTags()</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a24bf11751be81d8c3bc9da7cae3dcaf2">eve::inventory::Bag::getMaxVolume()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a4cfbef56a0c0ad690d76dbbdf8765f2c">eve::inventory::Bag::getMaxWeight()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a89dc3323528bb20fdcb386d2b5914eff">eve::inventory::Bag::getSlotCount()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a8f497c7bc6a095bf798ad7242b7b6bfd">registerAcceptRule()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a5fd35b9ef8ae097c2965889631c4b5aa">registerCapacityPolicy()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a19b374f8f8b5ea696a4c65f16f802ebb">registerStackRule()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a26abcc2162281c700c6ce6cd17151fe9">eve::inventory::Bag::rejectTags()</a>, <a class="el" href="AnimPose_8cpp.html#ad79b24850c2567c9ce2f14f608fb5669">space</a>, <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#a654ceeb598a706aab6b17ccae909cb52">eve::inventory::ItemDefinition::tags</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a6177bfb465091a11c2f576d0c25f683b">usedVolume()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a3e6a9a0f06b0bd0fea450f27ace2f603">usedWeight()</a>, <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#a3a6d82d31c7e0e6fc97903dadfaff536">eve::inventory::ItemDefinition::volume</a>, and <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#a53e4b85c5c8691d4e87864c478a3f728">eve::inventory::ItemDefinition::weight</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ab45feab6470197bff0d11aa9a9456997">hasAcceptRule()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ad21b72f0583a8dee89b79707545e82e8">hasCapacityPolicy()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ab233bccda408421bef3a6e668d7f42f3">hasStackRule()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a811d4d78c5edd5115f09585cfa81425a">eve::inventory::Inventory::newBag()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a387ecac349c847a4f030e9876af8e362">eve::inventory::Inventory::newEquipmentSet()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySaveSession.html#a88746a636869df7cfbaa8d5480dfc9b9">eve::inventory::InventorySaveSession::prepareRestoreSnapshotJson()</a>, and <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a7d01d096879fbb66da6d88d60f4ce06d">eve::inventory::Inventory::registerItemsFromJson()</a>.</p>
+
+</div>
+</div>
+<a id="a1ce24df603cdbf3f972fa906033c656b" name="a1ce24df603cdbf3f972fa906033c656b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ce24df603cdbf3f972fa906033c656b">&#9670;&#160;</a></span>equipFromBag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::inventory::InventorySystem::equipFromBag </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html">EquipmentSet</a> *&#160;</td>
+          <td class="paramname"><em>eq</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>equipSlot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>bagSlot</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Equip from bag. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a3276393251dc3bad99679a9c9d9ae516">eve::inventory::InventoryChangeEvent::action</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a4a7cb1c314add5353d9d3728de995dce">eve::inventory::InventoryChangeEvent::bagId</a>, <a class="el" href="EquipmentUpgrade_8cpp.html#aaa7e1796ba568b8538a4fd9f0e5050f9">bagSlot</a>, <a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html#af2811d8cb24b7514c309f1598c281a44">eve::inventory::EquipmentSet::canEquipFromBag()</a>, <a class="el" href="structeve_1_1inventory_1_1ItemStack.html#ade498a4a7f4ef036603a36002dbc73cc">eve::inventory::ItemStack::clear()</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a48f154722bebb56af34fc6056839b27c">eve::inventory::InventoryChangeEvent::equipSlot</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a16764ffaa36f4c184648ef7f3fdfb52b">eve::inventory::Bag::getId()</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a1f659e0aa93f90fcac43e1e9b3921e53">eve::inventory::InventoryChangeEvent::itemId</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a556cc95a3418c4839f8500daa7c6fe7f">eve::inventory::InventoryChangeEvent::quantity</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a9736152a5b38099e54b2bbc851480f41">eve::inventory::InventoryChangeEvent::slot</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a254d8fd01d8dd20b874f919cb9f73315">eve::inventory::Bag::slots()</a>, and <a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html#ab9dd0a22561e8e34d822c129e4832657">eve::inventory::EquipmentSet::stackAt()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html#aa0fe84e9e00cbecc3b84714cfadf5170">eve::inventory::EquipmentSet::equipFromBag()</a>.</p>
+
+</div>
+</div>
+<a id="a339b6b86915cec457816eb283e0cea52" name="a339b6b86915cec457816eb283e0cea52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a339b6b86915cec457816eb283e0cea52">&#9670;&#160;</a></span>events()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html">InventoryChangeEvent</a> &gt; &amp; eve::inventory::InventorySystem::events </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Events. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a5aaca95ae5514814701d2f5e8d320c6f">eve::inventory::Inventory::getChangeEventAction()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a89b4524f804c6981d2260ad69f2aa23b">eve::inventory::Inventory::getChangeEventBagId()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a9087f11272e7ead7024abc59cf4f569e">eve::inventory::Inventory::getChangeEventCount()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#addeb458c08fbc00d05d5f68fa7d3df4b">eve::inventory::Inventory::getChangeEventEquipSlot()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a206fa7f83c5fa1804e74a847f6f7cde4">eve::inventory::Inventory::getChangeEventItemId()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a1aa0515fff36176b2206e6f816a10e0e">eve::inventory::Inventory::getChangeEventOtherBagId()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a2494fcc38cd14b9d103175c3fea16e48">eve::inventory::Inventory::getChangeEventOtherSlot()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a979b6122a6ca43a6672ba25eb3d5404e">eve::inventory::Inventory::getChangeEventQuantity()</a>, and <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a6af092df02ee622e9329009436d75b59">eve::inventory::Inventory::getChangeEventSlot()</a>.</p>
+
+</div>
+</div>
+<a id="af8874497459214cb26cea921614744de" name="af8874497459214cb26cea921614744de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8874497459214cb26cea921614744de">&#9670;&#160;</a></span>findItem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::inventory::InventorySystem::findItem </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>itemId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Finds item. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1inventory_1_1Bag.html#a89dc3323528bb20fdcb386d2b5914eff">eve::inventory::Bag::getSlotCount()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, and <a class="el" href="classeve_1_1inventory_1_1Bag.html#a254d8fd01d8dd20b874f919cb9f73315">eve::inventory::Bag::slots()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Bag.html#a696d547df3155babb3e614045045d6d5">eve::inventory::Bag::findItem()</a>.</p>
+
+</div>
+</div>
+<a id="ada5a833b8d9685be2f754a41e8431b5a" name="ada5a833b8d9685be2f754a41e8431b5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada5a833b8d9685be2f754a41e8431b5a">&#9670;&#160;</a></span>findItemByTag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::inventory::InventorySystem::findItemByTag </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>tag</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Finds item by tag. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1inventory_1_1ItemRegistry.html#ac833b618fa502b30a9c90ede74d4ae43">eve::inventory::ItemRegistry::find()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a89dc3323528bb20fdcb386d2b5914eff">eve::inventory::Bag::getSlotCount()</a>, <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#aa1ffa094fa44bb5eb92fdc7de67a9291">eve::inventory::ItemDefinition::hasTag()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a254d8fd01d8dd20b874f919cb9f73315">eve::inventory::Bag::slots()</a>, and <a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Bag.html#adb2ef83a15dec731c2cf5e0287029786">eve::inventory::Bag::findItemByTag()</a>.</p>
+
+</div>
+</div>
+<a id="ab45feab6470197bff0d11aa9a9456997" name="ab45feab6470197bff0d11aa9a9456997"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab45feab6470197bff0d11aa9a9456997">&#9670;&#160;</a></span>hasAcceptRule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::inventory::InventorySystem::hasAcceptRule </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when accept rule. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a25ac9a746a8b064df1cfdc8df5711f23">ensureBuiltins()</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Inventory.html#ac051405e15a19d428715f1dfb11d3598">eve::inventory::Inventory::hasAcceptRule()</a>, and <a class="el" href="classeve_1_1inventory_1_1InventorySaveSession.html#a88746a636869df7cfbaa8d5480dfc9b9">eve::inventory::InventorySaveSession::prepareRestoreSnapshotJson()</a>.</p>
+
+</div>
+</div>
+<a id="ad21b72f0583a8dee89b79707545e82e8" name="ad21b72f0583a8dee89b79707545e82e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad21b72f0583a8dee89b79707545e82e8">&#9670;&#160;</a></span>hasCapacityPolicy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::inventory::InventorySystem::hasCapacityPolicy </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when capacity policy. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a25ac9a746a8b064df1cfdc8df5711f23">ensureBuiltins()</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Inventory.html#ad8313e0f386ba4c88b335bea018bec29">eve::inventory::Inventory::hasCapacityPolicy()</a>, and <a class="el" href="classeve_1_1inventory_1_1InventorySaveSession.html#a88746a636869df7cfbaa8d5480dfc9b9">eve::inventory::InventorySaveSession::prepareRestoreSnapshotJson()</a>.</p>
+
+</div>
+</div>
+<a id="a407a54dff07a260582a0566a554ca117" name="a407a54dff07a260582a0566a554ca117"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a407a54dff07a260582a0566a554ca117">&#9670;&#160;</a></span>hasChangeHook()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::inventory::InventorySystem::hasChangeHook </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when change hook. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="ab233bccda408421bef3a6e668d7f42f3" name="ab233bccda408421bef3a6e668d7f42f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab233bccda408421bef3a6e668d7f42f3">&#9670;&#160;</a></span>hasStackRule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::inventory::InventorySystem::hasStackRule </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when stack rule. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a25ac9a746a8b064df1cfdc8df5711f23">ensureBuiltins()</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a56691f83bfc0fb61574e5f0dd3f40fb0">eve::inventory::Inventory::hasStackRule()</a>, and <a class="el" href="classeve_1_1inventory_1_1InventorySaveSession.html#a88746a636869df7cfbaa8d5480dfc9b9">eve::inventory::InventorySaveSession::prepareRestoreSnapshotJson()</a>.</p>
+
+</div>
+</div>
+<a id="acbf8247863f8c3243a442fbd4981218f" name="acbf8247863f8c3243a442fbd4981218f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbf8247863f8c3243a442fbd4981218f">&#9670;&#160;</a></span>moveSlot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::inventory::InventorySystem::moveSlot </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>fromSlot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>toSlot</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Moves slot. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a3276393251dc3bad99679a9c9d9ae516">eve::inventory::InventoryChangeEvent::action</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a4a7cb1c314add5353d9d3728de995dce">eve::inventory::InventoryChangeEvent::bagId</a>, <a class="el" href="classeve_1_1inventory_1_1ItemRegistry.html#ac833b618fa502b30a9c90ede74d4ae43">eve::inventory::ItemRegistry::find()</a>, <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a16764ffaa36f4c184648ef7f3fdfb52b">eve::inventory::Bag::getId()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a89dc3323528bb20fdcb386d2b5914eff">eve::inventory::Bag::getSlotCount()</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a1f659e0aa93f90fcac43e1e9b3921e53">eve::inventory::InventoryChangeEvent::itemId</a>, <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#a8a6ad8ef90cdd638f200bc9116ae117b">eve::inventory::ItemDefinition::maxStack</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a857069d47ba96bc5d72fc31b6c916a40">eve::inventory::InventoryChangeEvent::otherSlot</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a556cc95a3418c4839f8500daa7c6fe7f">eve::inventory::InventoryChangeEvent::quantity</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a9736152a5b38099e54b2bbc851480f41">eve::inventory::InventoryChangeEvent::slot</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a254d8fd01d8dd20b874f919cb9f73315">eve::inventory::Bag::slots()</a>, <a class="el" href="AnimPose_8cpp.html#ad79b24850c2567c9ce2f14f608fb5669">space</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a3902b808ec2508f04300dd910d487a27">swapSlots()</a>, and <a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Bag.html#a89b1b248092c2a0972654cbb8bed1164">eve::inventory::Bag::moveSlot()</a>.</p>
+
+</div>
+</div>
+<a id="a7f3e5eeb6128d34ea451f0d7678f7785" name="a7f3e5eeb6128d34ea451f0d7678f7785"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f3e5eeb6128d34ea451f0d7678f7785">&#9670;&#160;</a></span>nextInstanceId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::inventory::InventorySystem::nextInstanceId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Next instance id. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a8a73172da09df6aac839afe7c86df768">splitStack()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ad87fac42c2013c42530f919fc7ed65e2">transferSlot()</a>, and <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a367c87a09740c8942f6d2096348d5971">unequipToBag()</a>.</p>
+
+</div>
+</div>
+<a id="ae08871c391cdba3e87697ef8b6651d84" name="ae08871c391cdba3e87697ef8b6651d84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae08871c391cdba3e87697ef8b6651d84">&#9670;&#160;</a></span>pollEvents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::inventory::InventorySystem::pollEvents </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html">InventoryChangeEvent</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>out</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Polls events. </p>
+
+<p class="reference">References <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>.</p>
+
+</div>
+</div>
+<a id="a8463ec80a7aeaf32d6fa270082b74c3f" name="a8463ec80a7aeaf32d6fa270082b74c3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8463ec80a7aeaf32d6fa270082b74c3f">&#9670;&#160;</a></span>prepareAddBatch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1inventory_1_1PreparedInventoryAdd.html">PreparedInventoryAdd</a> &gt; eve::inventory::InventorySystem::prepareAddBatch </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1inventory_1_1InventoryItemGrant.html">InventoryItemGrant</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>grants</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Validate a multi-item addition against a private candidate <a class="el" href="classeve_1_1inventory_1_1Bag.html" title="格子型物品容器（脚本可直接操作）。">Bag</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bag</td><td>Borrowed <a class="el" href="classeve_1_1inventory_1_1Bag.html" title="格子型物品容器（脚本可直接操作）。">Bag</a> that must remain alive and unmodified until commit. </td></tr>
+    <tr><td class="paramname">grants</td><td>Exact positive quantities; duplicate item ids are allowed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A move-only prepared mutation, or a structured failure without mutation/events. @thread Call on the <a class="el" href="classeve_1_1inventory_1_1Bag.html" title="格子型物品容器（脚本可直接操作）。">Bag</a> owning simulation thread. @reentrancy No change hooks are invoked during preparation. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a3276393251dc3bad99679a9c9d9ae516">eve::inventory::InventoryChangeEvent::action</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1inventory_1_1ItemRegistry.html#ac833b618fa502b30a9c90ede74d4ae43">eve::inventory::ItemRegistry::find()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a16764ffaa36f4c184648ef7f3fdfb52b">eve::inventory::Bag::getId()</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa2d13df6f8b5e4c5af9f87e0dc39df69d">eve::Pending</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1ShopTransaction.html#aeb51a7fc30bcaeabfb8be00b17b2f37c">eve::rpg::ShopTransaction::buy()</a>, <a class="el" href="classeve_1_1rpg_1_1QuestReward.html#a2c740b5d0c0396cded336f56e313d733">eve::rpg::QuestReward::claim()</a>, and <a class="el" href="classeve_1_1rpg_1_1WorldInteraction.html#ac97c3c4f13e20bd1f548b6bcf69ad868">eve::rpg::WorldInteraction::collectLoot()</a>.</p>
+
+</div>
+</div>
+<a id="aed377ce51ef3a3dc3d1c948560877ebf" name="aed377ce51ef3a3dc3d1c948560877ebf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed377ce51ef3a3dc3d1c948560877ebf">&#9670;&#160;</a></span>prepareRemove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1inventory_1_1PreparedInventoryRemove.html">PreparedInventoryRemove</a> &gt; eve::inventory::InventorySystem::prepareRemove </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>itemId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>quantity</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare removal of one exact item quantity without mutation or events. </p>
+<dl class="section return"><dt>Returns</dt><dd>Pending mutation, or structured failure when the quantity is unavailable. @thread Call on the <a class="el" href="classeve_1_1inventory_1_1Bag.html" title="格子型物品容器（脚本可直接操作）。">Bag</a> owning simulation thread. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a9e1ef39619ea7178739d638df8def8fb">countItem()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1inventory_1_1ItemRegistry.html#ac833b618fa502b30a9c90ede74d4ae43">eve::inventory::ItemRegistry::find()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a16764ffaa36f4c184648ef7f3fdfb52b">eve::inventory::Bag::getId()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa2d13df6f8b5e4c5af9f87e0dc39df69d">eve::Pending</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1ShopTransaction.html#a127fa127b95182e868677f245b90644a">eve::rpg::ShopTransaction::sell()</a>.</p>
+
+</div>
+</div>
+<a id="a82e9b2c8e3705d17f6697468681141f6" name="a82e9b2c8e3705d17f6697468681141f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82e9b2c8e3705d17f6697468681141f6">&#9670;&#160;</a></span>pushEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::inventory::InventorySystem::pushEvent </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html">InventoryChangeEvent</a>&#160;</td>
+          <td class="paramname"><em>ev</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pushes event. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html#a88d57da2b6a4ac68fca6349c6875738a">eve::inventory::EquipmentSet::clearSlot()</a>.</p>
+
+</div>
+</div>
+<a id="a8f497c7bc6a095bf798ad7242b7b6bfd" name="a8f497c7bc6a095bf798ad7242b7b6bfd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f497c7bc6a095bf798ad7242b7b6bfd">&#9670;&#160;</a></span>registerAcceptRule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::inventory::InventorySystem::registerAcceptRule </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a8d7eadcfc5492411ced8dd78c55581b6">AcceptFn</a>&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Registers accept rule. </p>
+
+<p class="reference">References <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a25ac9a746a8b064df1cfdc8df5711f23">ensureBuiltins()</a>.</p>
+
+</div>
+</div>
+<a id="a5fd35b9ef8ae097c2965889631c4b5aa" name="a5fd35b9ef8ae097c2965889631c4b5aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fd35b9ef8ae097c2965889631c4b5aa">&#9670;&#160;</a></span>registerCapacityPolicy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::inventory::InventorySystem::registerCapacityPolicy </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a73f55fc4ff05f6c0b02912886b5d2abe">CapacityFn</a>&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Registers capacity policy. </p>
+
+<p class="reference">References <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a25ac9a746a8b064df1cfdc8df5711f23">ensureBuiltins()</a>.</p>
+
+</div>
+</div>
+<a id="aa2795195d01f8e47d3cd9febfb7c39cc" name="aa2795195d01f8e47d3cd9febfb7c39cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2795195d01f8e47d3cd9febfb7c39cc">&#9670;&#160;</a></span>registerChangeHook()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::inventory::InventorySystem::registerChangeHook </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a4d80e1fcfe55095047d243314b69a7ee">ChangeHook</a>&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Registers change hook. </p>
+
+<p class="reference">References <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a19b374f8f8b5ea696a4c65f16f802ebb" name="a19b374f8f8b5ea696a4c65f16f802ebb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19b374f8f8b5ea696a4c65f16f802ebb">&#9670;&#160;</a></span>registerStackRule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::inventory::InventorySystem::registerStackRule </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ab96855112d060449449bf064c439e73e">StackFn</a>&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Registers stack rule. </p>
+
+<p class="reference">References <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a25ac9a746a8b064df1cfdc8df5711f23">ensureBuiltins()</a>.</p>
+
+</div>
+</div>
+<a id="ac64613ff5617f8d6eadd9a817270212e" name="ac64613ff5617f8d6eadd9a817270212e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac64613ff5617f8d6eadd9a817270212e">&#9670;&#160;</a></span>removeAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::inventory::InventorySystem::removeAt </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>slot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>quantity</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Removes at. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a3276393251dc3bad99679a9c9d9ae516">eve::inventory::InventoryChangeEvent::action</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a4a7cb1c314add5353d9d3728de995dce">eve::inventory::InventoryChangeEvent::bagId</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a16764ffaa36f4c184648ef7f3fdfb52b">eve::inventory::Bag::getId()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a89dc3323528bb20fdcb386d2b5914eff">eve::inventory::Bag::getSlotCount()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a1f659e0aa93f90fcac43e1e9b3921e53">eve::inventory::InventoryChangeEvent::itemId</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a556cc95a3418c4839f8500daa7c6fe7f">eve::inventory::InventoryChangeEvent::quantity</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a9736152a5b38099e54b2bbc851480f41">eve::inventory::InventoryChangeEvent::slot</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, and <a class="el" href="classeve_1_1inventory_1_1Bag.html#a254d8fd01d8dd20b874f919cb9f73315">eve::inventory::Bag::slots()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Bag.html#aa9466a299a3ef0e4dee194e6ed282900">eve::inventory::Bag::removeAt()</a>.</p>
+
+</div>
+</div>
+<a id="ac81d7731393193e2a4905d240da6befb" name="ac81d7731393193e2a4905d240da6befb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac81d7731393193e2a4905d240da6befb">&#9670;&#160;</a></span>removeItem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::inventory::InventorySystem::removeItem </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>itemId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>quantity</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a3276393251dc3bad99679a9c9d9ae516">eve::inventory::InventoryChangeEvent::action</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a4a7cb1c314add5353d9d3728de995dce">eve::inventory::InventoryChangeEvent::bagId</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a16764ffaa36f4c184648ef7f3fdfb52b">eve::inventory::Bag::getId()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a89dc3323528bb20fdcb386d2b5914eff">eve::inventory::Bag::getSlotCount()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a1f659e0aa93f90fcac43e1e9b3921e53">eve::inventory::InventoryChangeEvent::itemId</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a556cc95a3418c4839f8500daa7c6fe7f">eve::inventory::InventoryChangeEvent::quantity</a>, <a class="el" href="SceneCapabilities_8cpp.html#aa72a7853b4a4529a809c8ecd8b06ce9b">removed</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, and <a class="el" href="classeve_1_1inventory_1_1Bag.html#a254d8fd01d8dd20b874f919cb9f73315">eve::inventory::Bag::slots()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Bag.html#a5b335190fc0a3451262e02870f09c148">eve::inventory::Bag::removeItem()</a>.</p>
+
+</div>
+</div>
+<a id="a8a73172da09df6aac839afe7c86df768" name="a8a73172da09df6aac839afe7c86df768"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a73172da09df6aac839afe7c86df768">&#9670;&#160;</a></span>splitStack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::inventory::InventorySystem::splitStack </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>slot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>quantity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>toSlot</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Split stack. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a3276393251dc3bad99679a9c9d9ae516">eve::inventory::InventoryChangeEvent::action</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a4a7cb1c314add5353d9d3728de995dce">eve::inventory::InventoryChangeEvent::bagId</a>, <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a16764ffaa36f4c184648ef7f3fdfb52b">eve::inventory::Bag::getId()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a89dc3323528bb20fdcb386d2b5914eff">eve::inventory::Bag::getSlotCount()</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a1f659e0aa93f90fcac43e1e9b3921e53">eve::inventory::InventoryChangeEvent::itemId</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a7f3e5eeb6128d34ea451f0d7678f7785">nextInstanceId()</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a857069d47ba96bc5d72fc31b6c916a40">eve::inventory::InventoryChangeEvent::otherSlot</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a556cc95a3418c4839f8500daa7c6fe7f">eve::inventory::InventoryChangeEvent::quantity</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a9736152a5b38099e54b2bbc851480f41">eve::inventory::InventoryChangeEvent::slot</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a254d8fd01d8dd20b874f919cb9f73315">eve::inventory::Bag::slots()</a>, and <a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Bag.html#a54e22f195fbab5adebd42ca7ff73d5d1">eve::inventory::Bag::splitStack()</a>.</p>
+
+</div>
+</div>
+<a id="a3902b808ec2508f04300dd910d487a27" name="a3902b808ec2508f04300dd910d487a27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3902b808ec2508f04300dd910d487a27">&#9670;&#160;</a></span>swapSlots()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::inventory::InventorySystem::swapSlots </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>slotA</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>slotB</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Swap slots. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a3276393251dc3bad99679a9c9d9ae516">eve::inventory::InventoryChangeEvent::action</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a4a7cb1c314add5353d9d3728de995dce">eve::inventory::InventoryChangeEvent::bagId</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a16764ffaa36f4c184648ef7f3fdfb52b">eve::inventory::Bag::getId()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a89dc3323528bb20fdcb386d2b5914eff">eve::inventory::Bag::getSlotCount()</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a857069d47ba96bc5d72fc31b6c916a40">eve::inventory::InventoryChangeEvent::otherSlot</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a9736152a5b38099e54b2bbc851480f41">eve::inventory::InventoryChangeEvent::slot</a>, and <a class="el" href="classeve_1_1inventory_1_1Bag.html#a254d8fd01d8dd20b874f919cb9f73315">eve::inventory::Bag::slots()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#acbf8247863f8c3243a442fbd4981218f">moveSlot()</a>, and <a class="el" href="classeve_1_1inventory_1_1Bag.html#a9579dd0c8553329d961026ee82492b3c">eve::inventory::Bag::swapSlots()</a>.</p>
+
+</div>
+</div>
+<a id="ab31aba04c73d2938346e6d5cdac6cce5" name="ab31aba04c73d2938346e6d5cdac6cce5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab31aba04c73d2938346e6d5cdac6cce5">&#9670;&#160;</a></span>transfer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::inventory::InventorySystem::transfer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>itemId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>quantity</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a3276393251dc3bad99679a9c9d9ae516">eve::inventory::InventoryChangeEvent::action</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a08a0c84c03938cb44a547ca7e15137dd">addItem()</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a4a7cb1c314add5353d9d3728de995dce">eve::inventory::InventoryChangeEvent::bagId</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a37f939627eec09067c1fb7401dc8daa0">canAdd()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a9e1ef39619ea7178739d638df8def8fb">countItem()</a>, <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a1f659e0aa93f90fcac43e1e9b3921e53">eve::inventory::InventoryChangeEvent::itemId</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#ab9e0eb5d6fb8557515222505ed0cf982">eve::inventory::InventoryChangeEvent::otherBagId</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a556cc95a3418c4839f8500daa7c6fe7f">eve::inventory::InventoryChangeEvent::quantity</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, and <a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a12b0e96e68036102e6827cb7f98a48de">eve::inventory::Inventory::transferItem()</a>.</p>
+
+</div>
+</div>
+<a id="ad87fac42c2013c42530f919fc7ed65e2" name="ad87fac42c2013c42530f919fc7ed65e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad87fac42c2013c42530f919fc7ed65e2">&#9670;&#160;</a></span>transferSlot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::inventory::InventorySystem::transferSlot </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>fromSlot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>quantity</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer slot. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a3276393251dc3bad99679a9c9d9ae516">eve::inventory::InventoryChangeEvent::action</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a08a0c84c03938cb44a547ca7e15137dd">addItem()</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a4a7cb1c314add5353d9d3728de995dce">eve::inventory::InventoryChangeEvent::bagId</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a37f939627eec09067c1fb7401dc8daa0">canAdd()</a>, <a class="el" href="classeve_1_1inventory_1_1ItemRegistry.html#ac833b618fa502b30a9c90ede74d4ae43">eve::inventory::ItemRegistry::find()</a>, <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, <a class="el" href="Confetti_8cpp.html#ac0c69854be0f25918d8cfaaa932feda9">fs</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a1f659e0aa93f90fcac43e1e9b3921e53">eve::inventory::InventoryChangeEvent::itemId</a>, <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#a8a6ad8ef90cdd638f200bc9116ae117b">eve::inventory::ItemDefinition::maxStack</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a7f3e5eeb6128d34ea451f0d7678f7785">nextInstanceId()</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#ab9e0eb5d6fb8557515222505ed0cf982">eve::inventory::InventoryChangeEvent::otherBagId</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a857069d47ba96bc5d72fc31b6c916a40">eve::inventory::InventoryChangeEvent::otherSlot</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a556cc95a3418c4839f8500daa7c6fe7f">eve::inventory::InventoryChangeEvent::quantity</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a9736152a5b38099e54b2bbc851480f41">eve::inventory::InventoryChangeEvent::slot</a>, <a class="el" href="AnimPose_8cpp.html#ad79b24850c2567c9ce2f14f608fb5669">space</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>, and <a class="el" href="WarpIn_8cpp.html#af3ced383b74c2aea501e1279392f1ea4">ts</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a754c99f40fd66eb48e2371a55bb6a2a5">eve::inventory::Inventory::transferSlot()</a>.</p>
+
+</div>
+</div>
+<a id="a367c87a09740c8942f6d2096348d5971" name="a367c87a09740c8942f6d2096348d5971"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a367c87a09740c8942f6d2096348d5971">&#9670;&#160;</a></span>unequipToBag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::inventory::InventorySystem::unequipToBag </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html">EquipmentSet</a> *&#160;</td>
+          <td class="paramname"><em>eq</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>equipSlot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Unequip to bag. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a3276393251dc3bad99679a9c9d9ae516">eve::inventory::InventoryChangeEvent::action</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a08a0c84c03938cb44a547ca7e15137dd">addItem()</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a4a7cb1c314add5353d9d3728de995dce">eve::inventory::InventoryChangeEvent::bagId</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a37f939627eec09067c1fb7401dc8daa0">canAdd()</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a48f154722bebb56af34fc6056839b27c">eve::inventory::InventoryChangeEvent::equipSlot</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a16764ffaa36f4c184648ef7f3fdfb52b">eve::inventory::Bag::getId()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a89dc3323528bb20fdcb386d2b5914eff">eve::inventory::Bag::getSlotCount()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ac5758f9b5a368e496aaa5da3aa74dfd6">itemId</a>, <a class="el" href="structeve_1_1inventory_1_1ItemStack.html#a79bb05e5cc8ede686984a269337b069a">eve::inventory::ItemStack::itemId</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a1f659e0aa93f90fcac43e1e9b3921e53">eve::inventory::InventoryChangeEvent::itemId</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a7f3e5eeb6128d34ea451f0d7678f7785">nextInstanceId()</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a556cc95a3418c4839f8500daa7c6fe7f">eve::inventory::InventoryChangeEvent::quantity</a>, <a class="el" href="structeve_1_1inventory_1_1InventoryChangeEvent.html#a9736152a5b38099e54b2bbc851480f41">eve::inventory::InventoryChangeEvent::slot</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a254d8fd01d8dd20b874f919cb9f73315">eve::inventory::Bag::slots()</a>, and <a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html#ab9dd0a22561e8e34d822c129e4832657">eve::inventory::EquipmentSet::stackAt()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html#ae7351282c71d1957c28ffb3ecab6af88">eve::inventory::EquipmentSet::unequipToBag()</a>.</p>
+
+</div>
+</div>
+<a id="ab4d20948756bfac1ac59b96953d5d51a" name="ab4d20948756bfac1ac59b96953d5d51a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4d20948756bfac1ac59b96953d5d51a">&#9670;&#160;</a></span>unregisterAcceptRule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::inventory::InventorySystem::unregisterAcceptRule </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Unregisters accept rule. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a7e7e59d27fc3e6d1381efa51039b6710" name="a7e7e59d27fc3e6d1381efa51039b6710"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e7e59d27fc3e6d1381efa51039b6710">&#9670;&#160;</a></span>unregisterCapacityPolicy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::inventory::InventorySystem::unregisterCapacityPolicy </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Unregisters capacity policy. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="ac0f4ccbaeb4a6396a3ac8490e6f73731" name="ac0f4ccbaeb4a6396a3ac8490e6f73731"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0f4ccbaeb4a6396a3ac8490e6f73731">&#9670;&#160;</a></span>unregisterChangeHook()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::inventory::InventorySystem::unregisterChangeHook </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Unregisters change hook. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a0135c62835d01ef8d5768c283836f27d" name="a0135c62835d01ef8d5768c283836f27d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0135c62835d01ef8d5768c283836f27d">&#9670;&#160;</a></span>unregisterStackRule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::inventory::InventorySystem::unregisterStackRule </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Unregisters stack rule. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="aa675f464b280690e89214c2fc5734153" name="aa675f464b280690e89214c2fc5734153"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa675f464b280690e89214c2fc5734153">&#9670;&#160;</a></span>usedSlotCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::inventory::InventorySystem::usedSlotCount </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Used slot count. </p>
+
+<p class="reference">References <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, and <a class="el" href="classeve_1_1inventory_1_1Bag.html#a254d8fd01d8dd20b874f919cb9f73315">eve::inventory::Bag::slots()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1Bag.html#af1bcb459a8dcb51915d9fa79d251c2a1">eve::inventory::Bag::getUsedSlotCount()</a>.</p>
+
+</div>
+</div>
+<a id="a6177bfb465091a11c2f576d0c25f683b" name="a6177bfb465091a11c2f576d0c25f683b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6177bfb465091a11c2f576d0c25f683b">&#9670;&#160;</a></span>usedVolume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::inventory::InventorySystem::usedVolume </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Used volume. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1inventory_1_1ItemRegistry.html#ac833b618fa502b30a9c90ede74d4ae43">eve::inventory::ItemRegistry::find()</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a254d8fd01d8dd20b874f919cb9f73315">eve::inventory::Bag::slots()</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, and <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#a3a6d82d31c7e0e6fc97903dadfaff536">eve::inventory::ItemDefinition::volume</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a25ac9a746a8b064df1cfdc8df5711f23">ensureBuiltins()</a>, and <a class="el" href="classeve_1_1inventory_1_1Bag.html#a8c5632ac64746c17610ea72354fb5f65">eve::inventory::Bag::getUsedVolume()</a>.</p>
+
+</div>
+</div>
+<a id="a3e6a9a0f06b0bd0fea450f27ace2f603" name="a3e6a9a0f06b0bd0fea450f27ace2f603"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e6a9a0f06b0bd0fea450f27ace2f603">&#9670;&#160;</a></span>usedWeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::inventory::InventorySystem::usedWeight </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1inventory_1_1Bag.html">Bag</a> *&#160;</td>
+          <td class="paramname"><em>bag</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Used weight. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1inventory_1_1ItemRegistry.html#ac833b618fa502b30a9c90ede74d4ae43">eve::inventory::ItemRegistry::find()</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a254d8fd01d8dd20b874f919cb9f73315">eve::inventory::Bag::slots()</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, and <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#a53e4b85c5c8691d4e87864c478a3f728">eve::inventory::ItemDefinition::weight</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a25ac9a746a8b064df1cfdc8df5711f23">ensureBuiltins()</a>, and <a class="el" href="classeve_1_1inventory_1_1Bag.html#a1deb5133e17591b8aba6cbcef5cde546">eve::inventory::Bag::getUsedWeight()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a453abe91d1912146dd6198663d6e0aeb" name="a453abe91d1912146dd6198663d6e0aeb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a453abe91d1912146dd6198663d6e0aeb">&#9670;&#160;</a></span>InventoryResourceAccount</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1inventory_1_1InventoryResourceAccount.html">InventoryResourceAccount</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8d48776c5fde609b79c171d7be5f93df" name="a8d48776c5fde609b79c171d7be5f93df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d48776c5fde609b79c171d7be5f93df">&#9670;&#160;</a></span>InventorySaveSession</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1inventory_1_1InventorySaveSession.html">InventorySaveSession</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/inventory/<a class="el" href="InventorySystem_8h.html">InventorySystem.h</a></li>
+<li>src/modules/inventory/<a class="el" href="InventorySystem_8cpp.html">InventorySystem.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/PixelFx.h File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle"><div class="title">PixelFx.h File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="Export_8h.html">common/Export.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Result_8h.html">common/Result.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Value_8h.html">common/Value.h</a>&quot;</code><br />
+<code>#include &lt;array&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;span&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">eve::stylize::PixelFxInfo</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable metadata snapshot; id borrows a static literal; dimensions/origin are logical pixels.  <a href="structeve_1_1stylize_1_1PixelFxInfo.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html">eve::stylize::PixelFxCanvas</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synchronously borrowed target planes; the caller retains ownership and valid storage.  <a href="structeve_1_1stylize_1_1PixelFxCanvas.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxPlacement.html">eve::stylize::PixelFxPlacement</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Local-space placement applied at draw time, without modifying simulation inputs or time.  <a href="structeve_1_1stylize_1_1PixelFxPlacement.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxFireSettings.html">eve::stylize::PixelFxFireSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Strongly typed material ramps, flame height, projectile radius and physical speed, cone spread and stream reach.  <a href="structeve_1_1stylize_1_1PixelFxFireSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html">eve::stylize::PixelFxProjectileSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning projectile material ramps and wind tint, resolved during configuration preparation.  <a href="structeve_1_1stylize_1_1PixelFxProjectileSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxExplosionSettings.html">eve::stylize::PixelFxExplosionSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning explosion scale, ground, barrel and secondary fire materials, validated at cold configuration boundaries.  <a href="structeve_1_1stylize_1_1PixelFxExplosionSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxLightningSettings.html">eve::stylize::PixelFxLightningSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning lightning materials, copied and validated during cold preparation.  <a href="structeve_1_1stylize_1_1PixelFxLightningSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxWeatherSettings.html">eve::stylize::PixelFxWeatherSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning weather material ramps, normalized only by their active effect descriptor.  <a href="structeve_1_1stylize_1_1PixelFxWeatherSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxWaterSettings.html">eve::stylize::PixelFxWaterSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning water parameters, copied during cold preparation; caller-thread affine with no callbacks.  <a href="structeve_1_1stylize_1_1PixelFxWaterSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxActor.html">eve::stylize::PixelFxActor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning local-space actor snapshot; no engine object, image or VM references are retained.  <a href="structeve_1_1stylize_1_1PixelFxActor.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxIceSettings.html">eve::stylize::PixelFxIceSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ice-family configuration owned by its instance; caller-thread affine.  <a href="structeve_1_1stylize_1_1PixelFxIceSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxPickupSettings.html">eve::stylize::PixelFxPickupSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning pickup materials/counts; caller-thread affine, normalized during preparation.  <a href="structeve_1_1stylize_1_1PixelFxPickupSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxCritterSettings.html">eve::stylize::PixelFxCritterSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning critter material ramps; caller-thread affine and normalized during preparation.  <a href="structeve_1_1stylize_1_1PixelFxCritterSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxHolySettings.html">eve::stylize::PixelFxHolySettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Holy-family parameters owned by each configuration; caller-thread affine.  <a href="structeve_1_1stylize_1_1PixelFxHolySettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxImpactSettings.html">eve::stylize::PixelFxImpactSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Impact-family options owned by each configuration; caller-thread affine.  <a href="structeve_1_1stylize_1_1PixelFxImpactSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxScifiSettings.html">eve::stylize::PixelFxScifiSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning science-fiction materials/options, affine to the configuration caller thread.  <a href="structeve_1_1stylize_1_1PixelFxScifiSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxArcaneSettings.html">eve::stylize::PixelFxArcaneSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning arcane geometry parameters; validate through <a class="el" href="classeve_1_1stylize_1_1PixelFx.html" title="Instance-owned procedural pixel buffers with explicit absolute-time playback.">PixelFx</a> configuration preparation.  <a href="structeve_1_1stylize_1_1PixelFxArcaneSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxShadowSettings.html">eve::stylize::PixelFxShadowSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning shadow materials; prepare/commit validates only the active source options.  <a href="structeve_1_1stylize_1_1PixelFxShadowSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxNatureSettings.html">eve::stylize::PixelFxNatureSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning nature options copied into prepared instances.  <a href="structeve_1_1stylize_1_1PixelFxNatureSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxSpawnSettings.html">eve::stylize::PixelFxSpawnSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning spawn/death options copied into prepared instances.  <a href="structeve_1_1stylize_1_1PixelFxSpawnSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxStatusSettings.html">eve::stylize::PixelFxStatusSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Status-effect materials; active compiled descriptors declare bounds and source option names.  <a href="structeve_1_1stylize_1_1PixelFxStatusSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxMeleeSettings.html">eve::stylize::PixelFxMeleeSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning near-combat materials and lengths, validated by active source descriptors.  <a href="structeve_1_1stylize_1_1PixelFxMeleeSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxUiSettings.html">eve::stylize::PixelFxUiSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning UI content, validated only by active source descriptors during preparation.  <a href="structeve_1_1stylize_1_1PixelFxUiSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxTransitionSettings.html">eve::stylize::PixelFxTransitionSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning screen-transition settings, validated only by active transition descriptors.  <a href="structeve_1_1stylize_1_1PixelFxTransitionSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">eve::stylize::PixelFxSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Active parameters copied into an instance; unused legacy slots are ignored. Packed colors are 0xAABBGGRR, dark to light.  <a href="structeve_1_1stylize_1_1PixelFxSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFxPreparedConfig.html">eve::stylize::PixelFxPreparedConfig</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning, validated configuration candidate; destruction cancels without publication.  <a href="classeve_1_1stylize_1_1PixelFxPreparedConfig.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFxPreparedSeek.html">eve::stylize::PixelFxPreparedSeek</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move-only prepared timeline state; destruction cancels without publication.  <a href="classeve_1_1stylize_1_1PixelFxPreparedSeek.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1PixelFx.html">eve::stylize::PixelFx</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Instance-owned procedural pixel buffers with explicit absolute-time playback.  <a href="classeve_1_1stylize_1_1PixelFx.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize" id="r_namespaceeve_1_1stylize"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html">eve::stylize</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize_1_1pixelfx" id="r_namespaceeve_1_1stylize_1_1pixelfx"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">eve::stylize::pixelfx</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:ac69c4c964a1a2903ef69cad35bd19587" id="r_ac69c4c964a1a2903ef69cad35bd19587"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587">eve::stylize::PixelFxKind</a> { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aaa6df57fb6fe377d80b4a257b4a92cba">eve::stylize::Halo</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a4ed9af94e984eaee7ecce63850795887">eve::stylize::Sunburst</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a9bd24a56e429b8b98b243502ca7943ad">eve::stylize::LaserBolt</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a85e39c4931df9e4594539e47b1fa20a8">eve::stylize::ImpactFrame</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aa8b6ce53a1cdf2ee4d3f16b939029b2b">eve::stylize::Torch</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ae966b2e6caa2b8a2f49802e3baf6fbf2">eve::stylize::Candle</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a0a9f0b40e26071c87179f62817469199">eve::stylize::Brazier</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a00b2d5290d466fb407533ae5c3d348c8">eve::stylize::SpiritFlame</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aa8155b0ea02bae01cd41369018837d6b">eve::stylize::Fireball</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aee284ff51c8bb910753d342b28de7b3e">eve::stylize::FireTornado</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a8fbf336a93eb5bb09670bfe2c5676834">eve::stylize::FireBreath</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a56ee8091960de08931131487f55709b0">eve::stylize::Flamethrower</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a2750a59174c8ec41924ba46d23c744c7">eve::stylize::FlamePillar</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aa73d89f7c1eda031f0f76c0217ac8330">eve::stylize::Campfire</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ab6b05733d68e62e10b0d302aced59409">eve::stylize::FireRing</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a0f4e1aaabd074689b7d3ead824d1ee8e">eve::stylize::Arrow</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a661b774933cd60453eb1b5be371d9818">eve::stylize::EnergyDisc</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a422a3f2c371d4ff519e65a5143817dca">eve::stylize::BulletTracer</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a18578bf4326f5f02be0eb8a0ee5b9ea0">eve::stylize::MuzzlePistol</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a2afb059165a429d165dd36256627c810">eve::stylize::MuzzleShotgun</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a206c6f25d88f472d311d85d6959e0309">eve::stylize::MuzzleSmg</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587acddb991c4844ca7ff2fd45abac1e3d32">eve::stylize::PlasmaShot</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a3ef1667a64203036f3fc6896f1797118">eve::stylize::MagicMissile</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ae7496932841f4e0ea34e4abe30a3d9b3">eve::stylize::Cannonball</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a15e8bfff2c10ca22da244d85b2bf7d94">eve::stylize::Rocket</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587abf8cf868f66b5c3e1f595690a62343cd">eve::stylize::HomingMissile</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587abca7a7de5a8b67851ade7e041e3de4d0">eve::stylize::SignalFlare</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a6601eaae52d220ee8be256c77e38a5b5">eve::stylize::SmallExplosion</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a784a7e172b0b917e0cb55a834f86747a">eve::stylize::BigExplosion</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a1c944314c95cb736c7ab5df7903b4484">eve::stylize::BarrelExplosion</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587affa517d8a9c5ae45553a69d56083322a">eve::stylize::DirtExplosion</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ae0c15dd961bc4ab2f419870c86fe0d13">eve::stylize::Implosion</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a54d75d6334b8e7c63a68b688998970f5">eve::stylize::FireworkBurst</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a22f2a4a02a56c7d45eb041831dd841e4">eve::stylize::FireworkRocket</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a483de2502e2c5d7509fdbf6b27e0d133">eve::stylize::PlasmaExplosion</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a13124a35926a0fce4b13da1984f02fd1">eve::stylize::CartoonPow</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587adbe10ed96576927f264b5575e8e5b846">eve::stylize::Grenade</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a48e3690b149582dc4ef2ea52e54e266e">eve::stylize::SmokeBomb</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a3de95e239def5d190d48e38c3867c9fe">eve::stylize::Nuke</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a7c6ec1497f37de80514d1c11eab3d353">eve::stylize::Ripples</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a12c9a5b4e4968a740fe9f42e5861e671">eve::stylize::RainSplash</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a4d202dcbbdbc7e1b923964184e04a14e">eve::stylize::Drip</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587abaa62349a24a7796116785784f54b149">eve::stylize::Bubbles</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a270af6c1544beebacb8c16c0fbcef2f1">eve::stylize::WaterSplash</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a7941ce00c308ef62cd69af52664e9788">eve::stylize::Fountain</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ad621085712cd9c64f4446dba3c0215a8">eve::stylize::WaterOrb</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587afc6a7ca252c98d7b3f29c76295222b57">eve::stylize::Whirlpool</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ac97bfd1e5d72678f8bf11f65d4570773">eve::stylize::WaterJet</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a09c9ea004b0c0822b75bdec322b90ff4">eve::stylize::Waterfall</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a30c2e5e939e52f70f08cc515020020e0">eve::stylize::WaveCrash</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a53f5278fa0a0ec30eb20185f268f0560">eve::stylize::Geyser</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a26cf32679ec486e40032e24fa39d15c8">eve::stylize::Meteor</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ab46d3c8ee8032551c011745d587705cc">eve::stylize::Snow</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587acd56a9c68c3b6503ccfb283c81775b07">eve::stylize::Fog</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a4a8f72b777dc9735afaebac72822c77e">eve::stylize::Clouds</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587afbe0fad639026827c9b26e84d170dd41">eve::stylize::GodRays</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a509e0895bd82e3315e79018a6ce02181">eve::stylize::Aurora</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ade4eda51f409f7799a728d8725b340cd">eve::stylize::Rain</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587accf3819e0ec3939cb23aa5988bf033b2">eve::stylize::Blizzard</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ae6ed5572307dee9f10537bccd9df9357">eve::stylize::ShootingStars</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a3805a9d08c16e61efb36ebe5e9c5c666">eve::stylize::FallingLeaves</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a659a4a2398359df0b2aa584ff12c3e4f">eve::stylize::CherryBlossoms</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a3180e05dc4dedd39b4c267cbedd65075">eve::stylize::Fireflies</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587afdcf3cdc04f367257c92382e032b6293">eve::stylize::Storm</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a1a931f46a52ef34c1a2d167240cc9286">eve::stylize::SparkArc</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a627e573fb10d32ddfaf7c345c2247786">eve::stylize::BallLightning</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a6f5b897cd9d1603879928b226bf0d404">eve::stylize::PlasmaBall</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aca28d8b2e195b04a08eee47c232c5055">eve::stylize::Thunderclap</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a9e49ae5443efe1f9580158be445f32f9">eve::stylize::ZapHit</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a736beb7acc9d7e5c5799d72eeef2f60d">eve::stylize::LightningStrike</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ad4774b28e6d8097ed11f2bb9db7c8a5e">eve::stylize::TeslaCoil</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a6d3f1c3ee1a3754a060398665f2f7a63">eve::stylize::StormCloud</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a43d6219f3a37d57da5cfe3c66663f9d1">eve::stylize::Electrified</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a09cfca145eb3d65ae8fe03bf5a607fdb">eve::stylize::ChargeUp</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ad64eb041de32c0ca714095d69654720e">eve::stylize::ChainLightning</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ad75a391f2f00148272f375cb6f33ad05">eve::stylize::IceCrystal</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aef0694d892b6e56e6fcb80920d58c593">eve::stylize::SnowflakeBurst</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a75159d191375a2d60b4658418d33f969">eve::stylize::IceLance</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aaffaf57fe6e8beaca21e27889838eed3">eve::stylize::IceSpikes</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aacd93aa49e97c4111d03276a9a6f1427">eve::stylize::IcicleFall</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587afbe9087c273623cf8f01e77db15371a6">eve::stylize::IceShatter</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a65467087a19145f43129bba42781aea0">eve::stylize::Freeze</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a119b84ba6c9e7d34414ca94a0b942dba">eve::stylize::FrostNova</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a457fc8ee8fd3c27ea886bd7e4a22dbb4">eve::stylize::FrostBreath</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a038add8c6c11f74506e3f7f7ddbba0e3">eve::stylize::BlizzardVortex</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a674a5e8f5ba0e615210fb0d1d5790417">eve::stylize::CoinSpin</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a2ac2a66f88a5562ba703911358dbd834">eve::stylize::GemSpin</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ada15a5cffaa4097ec8390a1bc5093d28">eve::stylize::CrystalShard</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587afad528b934ed94251a3dadd41183e529">eve::stylize::XpOrb</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a835a9142124ea8c596c6fb25b07a34ad">eve::stylize::LootBeam</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a04da7b1fdbcfeb5c4a0b6b3acdb4cdb9">eve::stylize::PowerStar</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a54c8c351acafc8e1e8d7fd8aee69d74f">eve::stylize::KeyGlint</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a986b65c057d6ed9bd1fe343779ca303b">eve::stylize::HeartPickup</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587af7f5d540f521d6d642502a9d459e7b16">eve::stylize::Potion</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a36b964d2e0116f7f4e232eb0dd696c98">eve::stylize::CollectBurst</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a282ebeefb84553bd111df70c5c93a229">eve::stylize::ChestOpen</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a29ecfc45c7bd93061222062f86d4161d">eve::stylize::Butterfly</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aebe418ae757b121b0d636041981fc1d1">eve::stylize::Bird</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a2d5b3d62e7bd3a1d79494bd85e69b5ba">eve::stylize::Bat</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a9d74a1e01e9921765e2c836ab4069875">eve::stylize::Eyeball</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aa018c13f41318388d9b9b3ec49ddd56b">eve::stylize::FishSchool</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a72c1ae0f8876ac70c8aee7ececc7670e">eve::stylize::FlyingSkull</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a239243b6cfcaef84a6d7004f21b7af6f">eve::stylize::Frog</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a401357e57c765967393ba391a338e89b">eve::stylize::Ghost</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a52b85d36372112e13ae7be4d00734b29">eve::stylize::Wisp</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587adfa90f1b4eb3affbd3b46af34ed2477c">eve::stylize::Snake</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a28f4e638fbcacc4dcf40a55c12a218d0">eve::stylize::Jellyfish</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aa537a3d7d5ede5718f2b597568233925">eve::stylize::Slime</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587af1347562011016753e18334ffe7a5c99">eve::stylize::Blessing</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ad1a28698bfeb9d4c34f54c2e8ec7899f">eve::stylize::FeatherBurst</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a0c95e53a8c3e3b3d6213572ca22ccc4a">eve::stylize::DivineShield</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587af357105e6becc3076a3da9b43465051a">eve::stylize::Heal</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aebdf70773dcab9b59875510c8d019c39">eve::stylize::HealAoe</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ad711548a3eb1f004a94202a4241d12b2">eve::stylize::HolyPillar</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a1197acb57391ef6134be8514f44885e6">eve::stylize::Smite</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a1efe39dd4665159ead559a8c6d206eb0">eve::stylize::Resurrection</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a16eb0c3432cded0d2147d78c95c7fdf2">eve::stylize::BluntHit</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aab47786201930d33c0fb26ef7bf0a030">eve::stylize::BulletImpact</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a22ddda45a44219cdc8555f54efb3a0f4">eve::stylize::CritHit</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587af8f535a813e455bf21ff299e85685775">eve::stylize::HitSpark</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a23e731c07c4c62f759850260c820d627">eve::stylize::HitFlash</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aae6aad00b2c68dbc984fbe8411d4caba">eve::stylize::Parry</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ae38f161f104780d651e487674b3130ac">eve::stylize::Ricochet</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a24ca08d03e7eb94aee8d185271635c8f">eve::stylize::ShieldBlock</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a217a243a8a18dcbae7956ce776008b4f">eve::stylize::HeavyLanding</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587afad8ad6a0358b41269c992b93a2db02a">eve::stylize::GroundSlam</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a9970fc9dea4614117c4de1040aca60d9">eve::stylize::Jetpack</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aa4288e694b216f599d056066e1b214fe">eve::stylize::TeleporterPad</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a0884137821d8e69ad2ebb4dbd2747d24">eve::stylize::Hologram</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ae5cf969d9da9f5cc3d409d67072b8f08">eve::stylize::LaserGrid</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a3950722db3479ac054619c161ba3a570">eve::stylize::EnergyCore</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a948505fb20417757f22a4d1143346dd8">eve::stylize::Scanner</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a30d59a47a276fe2dea4bdf6bbb7c8d9a">eve::stylize::ForceField</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a84c45cea0c7f3ecc274403b0ea3bd7f4">eve::stylize::TractorBeam</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a98ea21c5c1cd8c3242f2a17581d614c9">eve::stylize::WarpOut</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a73fcfc5ec32a360ffa5ba28f2b524d7d">eve::stylize::WarpIn</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ad94e2808b9914e676422599f3d9e0054">eve::stylize::EmpBlast</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ac9ccd45f64e9753ad7b1cdf7bc207e73">eve::stylize::Glitch</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aefca03a294f2404a8ae6c97af3ba90e6">eve::stylize::RuneCircle</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aee468737f5aac208e03c14f34eb5adea">eve::stylize::StarFall</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a85430982deb841aa44f350a42eb3e1a1">eve::stylize::ManaBurst</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a0b5e202fc232bd68a798624bc2bc603c">eve::stylize::SpellCharge</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587adb3f1da064f38ee60606736e70b65eba">eve::stylize::ArcaneOrb</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aaa40b367b42f1559932023b439b5743b">eve::stylize::ArcaneBeam</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a96f9b49e6951160e8d87f5714656e4a2">eve::stylize::ArcaneMissiles</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587add52b1d270d5ebfd7267421e90dc83e5">eve::stylize::BlinkIn</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ac1f7cde7bcb20a8e3e7fd6dc54687be3">eve::stylize::BlinkOut</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a4e6add8ed3f567dd50fabd730f68c980">eve::stylize::MagicCircleCast</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a3e9b3ac6f082ec46a2d1d3f1f1647456">eve::stylize::Portal</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a1989f1225185564302f80e9e95112035">eve::stylize::TimeStop</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a304b1ab59a7025e65af5f994a3e1cde0">eve::stylize::BlackHole</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a738ca3cb200c27b4996ed320eee15705">eve::stylize::Curse</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a611082a7e71847600f6f9730234bed4b">eve::stylize::DarkExplosion</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a32f7222026696f30787889194dee83e5">eve::stylize::Eclipse</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ada8d979a1ed4ba117e69e839f0f9ccac">eve::stylize::GraspingHands</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a240b5570b3622247ed90c2ffbf757158">eve::stylize::HexSigil</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a3c13e25d48ccbe37262abc5659ac7dbd">eve::stylize::LifeSteal</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a2cc30c548ea095eeea0481373ffbdb1b">eve::stylize::NecroSkulls</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587af0ab6eaa3134332040a9b4614c1d1d8c">eve::stylize::ShadowFlames</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a1af71057eaa53979b0329bca8f9fb4ff">eve::stylize::ShadowTendrils</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a24e2b01aaf33fcb1f058a8040633b1a5">eve::stylize::SoulDrain</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ade39ba82fc5490b461f1d71bcaa8c66f">eve::stylize::VoidOrb</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a47189ac7754ba3268d127a94bc01dcd3">eve::stylize::AcidSplash</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a3c62c506e7a82bd42cc78d678b8afe7c">eve::stylize::Boulder</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aaeef67756eca9cbc260af29ad5cd54ba">eve::stylize::EarthSpike</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aa8dbbd9ff75b7d162a6fb84b1fd1c788">eve::stylize::HealingBloom</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587abbf1d6772652a2e27b377d406673fe20">eve::stylize::LeafStorm</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a3c3b0d38e44c2b86bac38e696cbba850">eve::stylize::PoisonCloud</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ac64c84c88b991458b38eeaaa0bbd44cb">eve::stylize::Quake</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a1e90d8e06c8c0a69c64a1bc07c450a7c">eve::stylize::RootSnare</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ac170f2cf13e012b368982e9f48b8b6ae">eve::stylize::SporeBurst</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a4f410ab6846f0a2b75321e364d38fe41">eve::stylize::Thorns</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a36cbc41c1c121f2c68f5776a118ea027">eve::stylize::Tornado</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a9bfd105ea8860201f80000893701e28e">eve::stylize::ToxicPuddle</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ab9bfb4f3a79bc54e02fecec3fd45ef9d">eve::stylize::VineWhip</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a0795da41d3780aceefba445c3b6a3251">eve::stylize::CoinDrop</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ab1867805fc9663d6216d11b500ce3a58">eve::stylize::Disintegrate</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ad1a0b803153cad02fb128733c6648b96">eve::stylize::DissolveBurn</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a5b46e1689ec42c4354b35c739f5c74eb">eve::stylize::EggHatch</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a717432d2c7f17c9926134fa048614759">eve::stylize::Poof</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587af8db3b2c49ba647b95966e646698c858">eve::stylize::RespawnBeam</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a5d154e9670430ecc28022658f3dd5398">eve::stylize::ShatterDeath</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ac0ab58d7430413aa1aafc8ed0156ceec">eve::stylize::SoulRise</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ae7236186bd9bdb0c964118513594b930">eve::stylize::SpawnPortal</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a1177bb24690072c476c5241844fefe35">eve::stylize::SummonRise</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587af4f7253661dc3bf12544fc82fdcf4efb">eve::stylize::Haste</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a981559160bad7133014695d17cd6de67">eve::stylize::Slowed</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a6eaa38c9aaccad211263217660c15972">eve::stylize::Bleeding</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aeb8ab7d98634514cc61c2b0a0c8d93a2">eve::stylize::Stunned</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a243924bfd56a682be235638b53961e09">eve::stylize::Sleep</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a823705dd3e6c08cf2c477d2ee1d364ae">eve::stylize::Confused</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a773a0ccd6095a42883da0d491c97dafb">eve::stylize::Charmed</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a2a31072f729cf6c21db67a11c9e8f433">eve::stylize::Cursed</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ab7f1a08540158e34b3724df48ca7c5b7">eve::stylize::Burning</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aa3bdbf2434870a6548df06309bb536b1">eve::stylize::Poisoned</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587af467834a619fdbc994d37e84f5fef567">eve::stylize::Rage</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ad2040899620064c4a4e0ae965d9d3105">eve::stylize::Petrified</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a68abcc3d0869f8a52c2b286b3c511dd3">eve::stylize::Frozen</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a0180c4fa2f8d6de8e6228e5fa2a71af3">eve::stylize::ClawSwipe</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a43a80acc8fc3be5ce89a74e73c7f219e">eve::stylize::SpearSweep</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a85c47f9b7df324d1db2794e0e2b8a810">eve::stylize::Thrust</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a90b6cb59eae89a7fd77271caec9b33bc">eve::stylize::SwordSlash</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a166e18af53cd0949e12fccc65d2efbd1">eve::stylize::DoubleSlash</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ad22a27b6cebca56bab769f481c2aa3a5">eve::stylize::DaggerFlurry</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a34549e640bf31d9cf28dff593fbe1743">eve::stylize::Uppercut</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a7cb3350184b6c4141b982ffbeda73c9f">eve::stylize::SpinSlash</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ab1d490f85364e00cd1c74129355c2372">eve::stylize::WhipCrack</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aadc013f26c16ae1b27f9f8a53a2d72ee">eve::stylize::ScytheReap</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a97cda0ab1ac3aa91058755f390e62e3a">eve::stylize::HeavyCleave</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a72102ccc997bfe4373a00c3da2ac67e3">eve::stylize::HammerSmash</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ae01a987c35e93ee22ab3cbf76ad8a15a">eve::stylize::DamageNumber</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a6e2e39ad89453947167c6c8afd2bd455">eve::stylize::ComboCounter</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a2cacce52cca35cbc2d8e590fce9afbd4">eve::stylize::Exclamation</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a6013deaa43796a288cb56c2ed5d46f20">eve::stylize::CritNumber</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ab577767ba224f9b5fe2406aa0e8409a4">eve::stylize::HealthBarHit</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ad8f3658e1be8bbf0ae20fdbd26574569">eve::stylize::HeartLost</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ae64465da4a42d65847b321045b155602">eve::stylize::Countdown</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a446de79a9436bc9ba0f7faef2b818d46">eve::stylize::CoinCollect</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ad72ba3a9ee7c62f6e0f629563baa4774">eve::stylize::Confetti</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ae29be78e8cf65f9f1a934917f9e0903e">eve::stylize::Achievement</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a9f9687d50617b47eced030ac0521cf64">eve::stylize::QuestComplete</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ae7c8e9e1f90eadea8b03762d9e9215c7">eve::stylize::LevelUp</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ad6dfc5d7be77e6b7547136ed138c9045">eve::stylize::Blinds</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a902fa414f24dc4ea7d7e0320733d9349">eve::stylize::CrtOff</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a7b337ab99339a564a66ca07ca0a7dfc3">eve::stylize::PixelDissolve</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ad25c7286a46dbb6eeecc5cfddacd5818">eve::stylize::Iris</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a5b4b76d2bab60f0508a70b47453f7423">eve::stylize::StarIris</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ad7b69abed1c6de04b25fe9d8236d8aa9">eve::stylize::DiamondWipe</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a3eb6b44f585ba24274c2f35a8d0e088a">eve::stylize::GlitchWipe</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aea5f9f6629ae2ec174ebeb9b9ed50ec7">eve::stylize::SlashWipe</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aa683da30817ed83402b7fb317be71f18">eve::stylize::BurnAway</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a0835bffcf72a06f1dbe9dc19372c3316">eve::stylize::ShatterWipe</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ace312250fb5beba5b4266bfb05225d1d">eve::stylize::ArrowShot</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a25822f5b9eefbf3aa6c3d602ab6317a1">eve::stylize::PistolShots</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a8e508cbd9ed0d2b8e75d01fbdf7005ab">eve::stylize::FireballThrow</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587af9b9b225648ccd097cea33e67d9a1394">eve::stylize::IceLanceThrow</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587af350d3a5afcd5ecf323bff0317a2318b">eve::stylize::RocketLauncher</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587ad1085519be1c291b18cb9e79cd219275">eve::stylize::LightningCall</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a12c2ae4dfbeeca13365293c02e375471">eve::stylize::MeteorCall</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a9ce2c2113fbe6050d7c1e4121b13648f">eve::stylize::HolySmite</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587aeeffb4c17b195af2eb7cb3f2a36386d7">eve::stylize::DashStrike</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a285a58a9d93c797dfd27a6c94622a579">eve::stylize::EarthStomp</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a301bd4f3a6f8c99a3f3dc92c1aac36e8">eve::stylize::GroundPound</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587a4597bee1add7d992eee35adabfb2ccd8">eve::stylize::SwordCombo</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ac69c4c964a1a2903ef69cad35bd19587"><td class="mdescLeft">&#160;</td><td class="mdescRight">Native algorithms ported from patch-gg/pixelfx; other upstream ids are not supported.  <a href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587">More...</a><br /></td></tr>
+<tr class="separator:ac69c4c964a1a2903ef69cad35bd19587"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aab8830bdc98064e91d5cfaf595268384" id="r_aab8830bdc98064e91d5cfaf595268384"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384">eve::stylize::PixelFxLayer</a> { <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384a0557fa923dcee4d0f86b1409f5c2167f">eve::stylize::Back</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384a5835bab1ade0060909e31a06af2e2cde">eve::stylize::Front</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384a130c5b3473c57faa76e2a1c54e26f88e">eve::stylize::Both</a>
+ }</td></tr>
+<tr class="memdesc:aab8830bdc98064e91d5cfaf595268384"><td class="mdescLeft">&#160;</td><td class="mdescRight">Effect passes used by explicit body/effect compositors.  <a href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384">More...</a><br /></td></tr>
+<tr class="separator:aab8830bdc98064e91d5cfaf595268384"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b6cfc10e4341460422e934f1f9d099c" id="r_a4b6cfc10e4341460422e934f1f9d099c"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html#a4b6cfc10e4341460422e934f1f9d099c">eve::stylize::PixelFxActorVisibility</a> { <a class="el" href="namespaceeve_1_1stylize.html#a4b6cfc10e4341460422e934f1f9d099caec24d78ce33048dc73a2b6b1a0690192">eve::stylize::Visible</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#a4b6cfc10e4341460422e934f1f9d099ca7acdf85c69cc3c5305456a293524386e">eve::stylize::Hidden</a>
+ }</td></tr>
+<tr class="memdesc:a4b6cfc10e4341460422e934f1f9d099c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source policy for the external actor layer; effect-owned actor pixels remain in effect planes.  <a href="namespaceeve_1_1stylize.html#a4b6cfc10e4341460422e934f1f9d099c">More...</a><br /></td></tr>
+<tr class="separator:a4b6cfc10e4341460422e934f1f9d099c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff727a52552f0bfb84cb7a5ad3f54f23" id="r_aff727a52552f0bfb84cb7a5ad3f54f23"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html#aff727a52552f0bfb84cb7a5ad3f54f23">eve::stylize::PixelFxActorSource</a> { <a class="el" href="namespaceeve_1_1stylize.html#aff727a52552f0bfb84cb7a5ad3f54f23a6adf97f83acf6453d4a6a4b1070f3754">eve::stylize::None</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#aff727a52552f0bfb84cb7a5ad3f54f23ae0a67c8c63f8f7362917abef6ca24c6b">eve::stylize::Hero</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#aff727a52552f0bfb84cb7a5ad3f54f23abcf036b6f33e182d4705f4f5b1af13ac">eve::stylize::Dummy</a>
+, <a class="el" href="namespaceeve_1_1stylize.html#aff727a52552f0bfb84cb7a5ad3f54f23a90589c47f06eb971d548591f23c285af">eve::stylize::Custom</a>
+ }</td></tr>
+<tr class="memdesc:aff727a52552f0bfb84cb7a5ad3f54f23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source of an owning actor input; stock geometry is derived during cold preparation.  <a href="namespaceeve_1_1stylize.html#aff727a52552f0bfb84cb7a5ad3f54f23">More...</a><br /></td></tr>
+<tr class="separator:aff727a52552f0bfb84cb7a5ad3f54f23"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

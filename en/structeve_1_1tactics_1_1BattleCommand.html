@@ -1,0 +1,420 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::tactics::BattleCommand Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1tactics.html">tactics</a></li><li class="navelem"><a class="el" href="structeve_1_1tactics_1_1BattleCommand.html">BattleCommand</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1tactics_1_1BattleCommand-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::tactics::BattleCommand Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>One accepted replay command using only persistent identities and values.  
+ <a href="structeve_1_1tactics_1_1BattleCommand.html#details">More...</a></p>
+
+<p><code>#include &lt;TacticsTypes.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a2d2e83bcc3b62c9f9571b009540a0316" id="r_a2d2e83bcc3b62c9f9571b009540a0316"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1tactics_1_1BattleCommand.html#a2d2e83bcc3b62c9f9571b009540a0316">sequence</a> = 0</td></tr>
+<tr class="separator:a2d2e83bcc3b62c9f9571b009540a0316"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8280eecd7f9a5e4683bc8bc3b6beeedb" id="r_a8280eecd7f9a5e4683bc8bc3b6beeedb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1tactics.html#a68a416c4caa9901c69f15df7de0e3a9e">BattleCommandKind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1tactics_1_1BattleCommand.html#a8280eecd7f9a5e4683bc8bc3b6beeedb">kind</a> = <a class="el" href="namespaceeve_1_1tactics.html#a68a416c4caa9901c69f15df7de0e3a9ea0a86dddc699c7e6fe7f1e43153a5cbee">BattleCommandKind::Advance</a></td></tr>
+<tr class="separator:a8280eecd7f9a5e4683bc8bc3b6beeedb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7bfa334d2d17fe5c2938a2b9edc7ecc" id="r_ae7bfa334d2d17fe5c2938a2b9edc7ecc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1tactics_1_1BattleCommand.html#ae7bfa334d2d17fe5c2938a2b9edc7ecc">expectedRevision</a></td></tr>
+<tr class="separator:ae7bfa334d2d17fe5c2938a2b9edc7ecc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa350a9be4db20ecdaa62dec9fb874815" id="r_aa350a9be4db20ecdaa62dec9fb874815"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1tactics_1_1BattleCommand.html#aa350a9be4db20ecdaa62dec9fb874815">resultingRevision</a></td></tr>
+<tr class="separator:aa350a9be4db20ecdaa62dec9fb874815"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa3fc91bae4285e5d1cd2851495245cd6" id="r_aa3fc91bae4285e5d1cd2851495245cd6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1tactics_1_1BattleCommand.html#aa3fc91bae4285e5d1cd2851495245cd6">step</a></td></tr>
+<tr class="separator:aa3fc91bae4285e5d1cd2851495245cd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a932fcaaa14f4c63d3ce290b4690b6bc3" id="r_a932fcaaa14f4c63d3ce290b4690b6bc3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1tactics_1_1BattleCommand.html#a932fcaaa14f4c63d3ce290b4690b6bc3">actor</a></td></tr>
+<tr class="separator:a932fcaaa14f4c63d3ce290b4690b6bc3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8eb6106b0474a926101fd3d933663155" id="r_a8eb6106b0474a926101fd3d933663155"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1tactics_1_1Cell.html">Cell</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1tactics_1_1BattleCommand.html#a8eb6106b0474a926101fd3d933663155">cell</a></td></tr>
+<tr class="separator:a8eb6106b0474a926101fd3d933663155"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2339086c7dd4f4130b4d13f7255e8cf0" id="r_a2339086c7dd4f4130b4d13f7255e8cf0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1tactics_1_1BattleCommand.html#a2339086c7dd4f4130b4d13f7255e8cf0">targetUnit</a></td></tr>
+<tr class="memdesc:a2339086c7dd4f4130b4d13f7255e8cf0"><td class="mdescLeft">&#160;</td><td class="mdescRight">The unit this command targeted, when the command targets one.  <br /></td></tr>
+<tr class="separator:a2339086c7dd4f4130b4d13f7255e8cf0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a480b09781a7d35b95de5ee2c71a16a38" id="r_a480b09781a7d35b95de5ee2c71a16a38"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1tactics_1_1BattleCommand.html#a480b09781a7d35b95de5ee2c71a16a38">payload</a></td></tr>
+<tr class="memdesc:a480b09781a7d35b95de5ee2c71a16a38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opaque caller-owned effect parameters, as declared by the caller.  <br /></td></tr>
+<tr class="separator:a480b09781a7d35b95de5ee2c71a16a38"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3c6cf7b6198bc52b511761cbf785baf9" id="r_a3c6cf7b6198bc52b511761cbf785baf9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1tactics_1_1BattleCommand.html#a3c6cf7b6198bc52b511761cbf785baf9">facing</a> = 0</td></tr>
+<tr class="separator:a3c6cf7b6198bc52b511761cbf785baf9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a41b4ca538538b25a93ed06cb48dc4d" id="r_a2a41b4ca538538b25a93ed06cb48dc4d"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1tactics_1_1BattleCommand.html#a2a41b4ca538538b25a93ed06cb48dc4d">policyId</a> {<a class="el" href="namespaceeve_1_1tactics.html#a223143b354c709cc14759f0e070ba9df">kSideAlternatingPolicyId</a>}</td></tr>
+<tr class="separator:a2a41b4ca538538b25a93ed06cb48dc4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aab6a68ec17dc9c4c14de777f0083738d" id="r_aab6a68ec17dc9c4c14de777f0083738d"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1tactics_1_1BattleCommand.html#aab6a68ec17dc9c4c14de777f0083738d">triggerSequence</a> = 0</td></tr>
+<tr class="separator:aab6a68ec17dc9c4c14de777f0083738d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24968c78f82ad7a4d5d3c0e1358db1e3" id="r_a24968c78f82ad7a4d5d3c0e1358db1e3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1LogicalId.html">LogicalId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1tactics_1_1BattleCommand.html#a24968c78f82ad7a4d5d3c0e1358db1e3">action</a></td></tr>
+<tr class="separator:a24968c78f82ad7a4d5d3c0e1358db1e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a981f045dbd0acb741d45b4468b8eb0ef" id="r_a981f045dbd0acb741d45b4468b8eb0ef"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1tactics_1_1ReactionCandidate.html">ReactionCandidate</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1tactics_1_1BattleCommand.html#a981f045dbd0acb741d45b4468b8eb0ef">candidates</a></td></tr>
+<tr class="separator:a981f045dbd0acb741d45b4468b8eb0ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>One accepted replay command using only persistent identities and values. </p>
+<p>Setup construction is represented by the starting snapshot. <a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> ECS handles and pointers are intentionally excluded. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a24968c78f82ad7a4d5d3c0e1358db1e3" name="a24968c78f82ad7a4d5d3c0e1358db1e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24968c78f82ad7a4d5d3c0e1358db1e3">&#9670;&#160;</a></span>action</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> eve::tactics::BattleCommand::action</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#aa0ec3478423d2bfc00dd06a89029b13c">eve::tactics::BattleSystem::acceptReaction()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a2ec10450e74b449cc7a1a03a6ec037c0">eve::tactics::BattleSystem::roll()</a>, and <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a286088a1b8a327e1b8a58ad7098d4bb0">eve::tactics::BattleSystem::useAbility()</a>.</p>
+
+</div>
+</div>
+<a id="a932fcaaa14f4c63d3ce290b4690b6bc3" name="a932fcaaa14f4c63d3ce290b4690b6bc3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a932fcaaa14f4c63d3ce290b4690b6bc3">&#9670;&#160;</a></span>actor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> eve::tactics::BattleCommand::actor</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#aa0ec3478423d2bfc00dd06a89029b13c">eve::tactics::BattleSystem::acceptReaction()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a1ce089705a27483c4eff4fc59506fe20">eve::tactics::BattleSystem::defeatUnit()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a17160829bed5d0d51f8cf9a3359e230c">eve::tactics::BattleSystem::endTurn()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a6829ab6b02ba65f6ab654e1dfcb0b84e">eve::tactics::BattleSystem::faceUnit()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a7b88a79c34e1f71caa0e74166af75b66">eve::tactics::BattleSystem::moveUnit()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a286088a1b8a327e1b8a58ad7098d4bb0">eve::tactics::BattleSystem::useAbility()</a>, and <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a04e30c7521b578eb612f3ccf8751ba03">eve::tactics::BattleSystem::waitUnit()</a>.</p>
+
+</div>
+</div>
+<a id="a981f045dbd0acb741d45b4468b8eb0ef" name="a981f045dbd0acb741d45b4468b8eb0ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a981f045dbd0acb741d45b4468b8eb0ef">&#9670;&#160;</a></span>candidates</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1tactics_1_1ReactionCandidate.html">ReactionCandidate</a>&gt; eve::tactics::BattleCommand::candidates</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a1f121d1c82525e475e814e1a44e9e313">eve::tactics::BattleSystem::openReaction()</a>.</p>
+
+</div>
+</div>
+<a id="a8eb6106b0474a926101fd3d933663155" name="a8eb6106b0474a926101fd3d933663155"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8eb6106b0474a926101fd3d933663155">&#9670;&#160;</a></span>cell</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1tactics_1_1Cell.html">Cell</a> eve::tactics::BattleCommand::cell</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a7b88a79c34e1f71caa0e74166af75b66">eve::tactics::BattleSystem::moveUnit()</a>, <a class="el" href="classeve_1_1tactics_1_1PresentationProjector.html#af8a188d894db8ad9c739cd6bf8ce2be6">eve::tactics::PresentationProjector::project()</a>, and <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a286088a1b8a327e1b8a58ad7098d4bb0">eve::tactics::BattleSystem::useAbility()</a>.</p>
+
+</div>
+</div>
+<a id="ae7bfa334d2d17fe5c2938a2b9edc7ecc" name="ae7bfa334d2d17fe5c2938a2b9edc7ecc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7bfa334d2d17fe5c2938a2b9edc7ecc">&#9670;&#160;</a></span>expectedRevision</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a> eve::tactics::BattleCommand::expectedRevision</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#aa0ec3478423d2bfc00dd06a89029b13c">eve::tactics::BattleSystem::acceptReaction()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#acb9e1011cac71a2b7d3613f4e74814ba">eve::tactics::BattleSystem::advance()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a368ce32fd9a58580dd11b59a4f1457d8">eve::tactics::BattleSystem::declineReaction()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a1ce089705a27483c4eff4fc59506fe20">eve::tactics::BattleSystem::defeatUnit()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a17160829bed5d0d51f8cf9a3359e230c">eve::tactics::BattleSystem::endTurn()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a6829ab6b02ba65f6ab654e1dfcb0b84e">eve::tactics::BattleSystem::faceUnit()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a3c57bf0a7bb3e8a6797a86785b61b843">eve::tactics::BattleSystem::finish()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a7b88a79c34e1f71caa0e74166af75b66">eve::tactics::BattleSystem::moveUnit()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a1f121d1c82525e475e814e1a44e9e313">eve::tactics::BattleSystem::openReaction()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleReplay.html#a5f7034ac6ea26c1a01358a29eaac1e1b">eve::tactics::BattleReplay::replay()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a2ec10450e74b449cc7a1a03a6ec037c0">eve::tactics::BattleSystem::roll()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#aec3aa8de9f2e0604d765cd6a8bb54795">eve::tactics::BattleSystem::start()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a286088a1b8a327e1b8a58ad7098d4bb0">eve::tactics::BattleSystem::useAbility()</a>, and <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a04e30c7521b578eb612f3ccf8751ba03">eve::tactics::BattleSystem::waitUnit()</a>.</p>
+
+</div>
+</div>
+<a id="a3c6cf7b6198bc52b511761cbf785baf9" name="a3c6cf7b6198bc52b511761cbf785baf9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c6cf7b6198bc52b511761cbf785baf9">&#9670;&#160;</a></span>facing</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::tactics::BattleCommand::facing = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a6829ab6b02ba65f6ab654e1dfcb0b84e">eve::tactics::BattleSystem::faceUnit()</a>.</p>
+
+</div>
+</div>
+<a id="a8280eecd7f9a5e4683bc8bc3b6beeedb" name="a8280eecd7f9a5e4683bc8bc3b6beeedb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8280eecd7f9a5e4683bc8bc3b6beeedb">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1tactics.html#a68a416c4caa9901c69f15df7de0e3a9e">BattleCommandKind</a> eve::tactics::BattleCommand::kind = <a class="el" href="namespaceeve_1_1tactics.html#a68a416c4caa9901c69f15df7de0e3a9ea0a86dddc699c7e6fe7f1e43153a5cbee">BattleCommandKind::Advance</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#aa0ec3478423d2bfc00dd06a89029b13c">eve::tactics::BattleSystem::acceptReaction()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#acb9e1011cac71a2b7d3613f4e74814ba">eve::tactics::BattleSystem::advance()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a368ce32fd9a58580dd11b59a4f1457d8">eve::tactics::BattleSystem::declineReaction()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a1ce089705a27483c4eff4fc59506fe20">eve::tactics::BattleSystem::defeatUnit()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a17160829bed5d0d51f8cf9a3359e230c">eve::tactics::BattleSystem::endTurn()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a6829ab6b02ba65f6ab654e1dfcb0b84e">eve::tactics::BattleSystem::faceUnit()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a3c57bf0a7bb3e8a6797a86785b61b843">eve::tactics::BattleSystem::finish()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a7b88a79c34e1f71caa0e74166af75b66">eve::tactics::BattleSystem::moveUnit()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a1f121d1c82525e475e814e1a44e9e313">eve::tactics::BattleSystem::openReaction()</a>, <a class="el" href="classeve_1_1tactics_1_1PresentationProjector.html#af8a188d894db8ad9c739cd6bf8ce2be6">eve::tactics::PresentationProjector::project()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleReplay.html#a5f7034ac6ea26c1a01358a29eaac1e1b">eve::tactics::BattleReplay::replay()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a2ec10450e74b449cc7a1a03a6ec037c0">eve::tactics::BattleSystem::roll()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#aec3aa8de9f2e0604d765cd6a8bb54795">eve::tactics::BattleSystem::start()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a286088a1b8a327e1b8a58ad7098d4bb0">eve::tactics::BattleSystem::useAbility()</a>, and <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a04e30c7521b578eb612f3ccf8751ba03">eve::tactics::BattleSystem::waitUnit()</a>.</p>
+
+</div>
+</div>
+<a id="a480b09781a7d35b95de5ee2c71a16a38" name="a480b09781a7d35b95de5ee2c71a16a38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a480b09781a7d35b95de5ee2c71a16a38">&#9670;&#160;</a></span>payload</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::tactics::BattleCommand::payload</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opaque caller-owned effect parameters, as declared by the caller. </p>
+<p><a class="el" href="classeve_1_1tactics_1_1Tactics.html" title="Owns tactics short-root entities and coordinates checked battle setup.">Tactics</a> stores and replays this verbatim and never interprets it: the ability's parameters belong to whoever owns the effect (<code>rpg</code>/<code>combat</code> or the game), and a second interpretation here would be a second source of truth. The schema and version of this blob are the caller's contract; tactics only enforces a size bound so a persisted payload stays bounded. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a286088a1b8a327e1b8a58ad7098d4bb0">eve::tactics::BattleSystem::useAbility()</a>.</p>
+
+</div>
+</div>
+<a id="a2a41b4ca538538b25a93ed06cb48dc4d" name="a2a41b4ca538538b25a93ed06cb48dc4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a41b4ca538538b25a93ed06cb48dc4d">&#9670;&#160;</a></span>policyId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::tactics::BattleCommand::policyId {<a class="el" href="namespaceeve_1_1tactics.html#a223143b354c709cc14759f0e070ba9df">kSideAlternatingPolicyId</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#aec3aa8de9f2e0604d765cd6a8bb54795">eve::tactics::BattleSystem::start()</a>.</p>
+
+</div>
+</div>
+<a id="aa350a9be4db20ecdaa62dec9fb874815" name="aa350a9be4db20ecdaa62dec9fb874815"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa350a9be4db20ecdaa62dec9fb874815">&#9670;&#160;</a></span>resultingRevision</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a> eve::tactics::BattleCommand::resultingRevision</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tactics_1_1BattleReplay.html#a5f7034ac6ea26c1a01358a29eaac1e1b">eve::tactics::BattleReplay::replay()</a>.</p>
+
+</div>
+</div>
+<a id="a2d2e83bcc3b62c9f9571b009540a0316" name="a2d2e83bcc3b62c9f9571b009540a0316"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d2e83bcc3b62c9f9571b009540a0316">&#9670;&#160;</a></span>sequence</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::tactics::BattleCommand::sequence = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tactics_1_1BattleReplay.html#a5f7034ac6ea26c1a01358a29eaac1e1b">eve::tactics::BattleReplay::replay()</a>.</p>
+
+</div>
+</div>
+<a id="aa3fc91bae4285e5d1cd2851495245cd6" name="aa3fc91bae4285e5d1cd2851495245cd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3fc91bae4285e5d1cd2851495245cd6">&#9670;&#160;</a></span>step</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> eve::tactics::BattleCommand::step</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#acb9e1011cac71a2b7d3613f4e74814ba">eve::tactics::BattleSystem::advance()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a6829ab6b02ba65f6ab654e1dfcb0b84e">eve::tactics::BattleSystem::faceUnit()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a7b88a79c34e1f71caa0e74166af75b66">eve::tactics::BattleSystem::moveUnit()</a>, and <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a04e30c7521b578eb612f3ccf8751ba03">eve::tactics::BattleSystem::waitUnit()</a>.</p>
+
+</div>
+</div>
+<a id="a2339086c7dd4f4130b4d13f7255e8cf0" name="a2339086c7dd4f4130b4d13f7255e8cf0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2339086c7dd4f4130b4d13f7255e8cf0">&#9670;&#160;</a></span>targetUnit</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> eve::tactics::BattleCommand::targetUnit</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The unit this command targeted, when the command targets one. </p>
+<p>Independent of <a class="el" href="structeve_1_1tactics_1_1BattleCommand.html#a8eb6106b0474a926101fd3d933663155">cell</a> on purpose: an ability may name a primary unit <em>and</em> a centre cell (a single-target effect inside an area), and the framework must not silently pick one of the two for the effect owner. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tactics_1_1PresentationProjector.html#af8a188d894db8ad9c739cd6bf8ce2be6">eve::tactics::PresentationProjector::project()</a>, and <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a286088a1b8a327e1b8a58ad7098d4bb0">eve::tactics::BattleSystem::useAbility()</a>.</p>
+
+</div>
+</div>
+<a id="aab6a68ec17dc9c4c14de777f0083738d" name="aab6a68ec17dc9c4c14de777f0083738d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab6a68ec17dc9c4c14de777f0083738d">&#9670;&#160;</a></span>triggerSequence</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::tactics::BattleCommand::triggerSequence = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#aa0ec3478423d2bfc00dd06a89029b13c">eve::tactics::BattleSystem::acceptReaction()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a368ce32fd9a58580dd11b59a4f1457d8">eve::tactics::BattleSystem::declineReaction()</a>, and <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a1f121d1c82525e475e814e1a44e9e313">eve::tactics::BattleSystem::openReaction()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/tactics/<a class="el" href="TacticsTypes_8h.html">TacticsTypes.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

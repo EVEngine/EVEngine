@@ -1,0 +1,339 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/procgen/algorithms/HexTerrain.cpp 文件参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_b9cecc0e175b6763f5f5f897464db2c3.html">procgen</a></li><li class="navelem"><a class="el" href="dir_4303500d72443b0a50b666855101537d.html">algorithms</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">HexTerrain.cpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="HexTerrain_8h.html">procgen/algorithms/HexTerrain.h</a>&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;array&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;random&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1procgen" id="r_namespaceeve_1_1procgen"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html">eve::procgen</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a3f63f4cf82973fd2f2d95d6db756b3b2" id="r_a3f63f4cf82973fd2f2d95d6db756b3b2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a3f63f4cf82973fd2f2d95d6db756b3b2">eve::procgen::generateHexTerrainMesh</a> (const <a class="el" href="classeve_1_1procgen_1_1Params.html">Params</a> &amp;<a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, std::string &amp;<a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>)</td></tr>
+<tr class="memdesc:a3f63f4cf82973fd2f2d95d6db756b3b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build a deterministic, flat-top hexagonal continent mesh.  <br /></td></tr>
+<tr class="separator:a3f63f4cf82973fd2f2d95d6db756b3b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">变量说明</h2>
+<a id="aa08768b2c91ddd85f3b32022a001c8f7" name="aa08768b2c91ddd85f3b32022a001c8f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa08768b2c91ddd85f3b32022a001c8f7">&#9670;&#160;</a></span>biome</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int biome = Ocean</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1biome__editor_1_1BiomeEditorModule_1_1TargetFactory.html#a37d2a7694308f0c6724aa37df917816d">eve::biome_editor::BiomeEditorModule::TargetFactory::create()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a96365ceb98a542f1a1150f1e4c5ba0fc">eve::procgen::exposeBiomeRules()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3f63f4cf82973fd2f2d95d6db756b3b2">eve::procgen::generateHexTerrainMesh()</a>, <a class="el" href="namespaceeve_1_1pixelworld.html#a2bb8bb380033f3730b86719e8dbeb628">eve::pixelworld::generatePixelWorld()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a4a687664e7dbf3fb21bcf51d1447dbd8">eve::procgen::Procgen::generateTerrainAlbedoMap()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainLayers.html#ac4e22956757a64939aa2aa3f383eb5bc">eve::procgen::TerrainLayers::getBiomeName()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a47b5cd19ba9049c27dd581ad603ed399">eve::procgen::TerrainAsset::loadChunk()</a>, <a class="el" href="namespaceeve_1_1biome__editing.html#ad23a062c7d2e0d0d8e715b149b08b35e">eve::biome_editing::registerEditingCommands()</a> , 以及 <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentRuntime.html#a99887ea7abe46ca723be8263de1cad67">eve::biome_editing::BiomeDocumentRuntime::restoreRegion()</a>.</p>
+
+</div>
+</div>
+<a id="a9ac2274b5c433a584adfb0f337eab980" name="a9ac2274b5c433a584adfb0f337eab980"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ac2274b5c433a584adfb0f337eab980">&#9670;&#160;</a></span>blend</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float blend = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a3e19c1a5d0a6742eaa5b688854a1073d">eve::climbing::ClimbingRuntime::advance()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a33dfa102b82d72de2031e1cb993b7650">eve::procgen::applyCaveSurfaceNormals()</a>, <a class="el" href="classeve_1_1procgen_1_1PbrComposition.html#a53d0a1b4fbda6379b34d1fe305793559">eve::procgen::PbrComposition::bake()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a01fcdb5111f7362374dba1e68fd1c7e7">eve::procgen::bakeGtsColorMapAlbedo()</a>, <a class="el" href="classeve_1_1stylize_1_1MeshEffectRenderer.html#af2e50ebea760cf6492f07080036935fc">eve::stylize::MeshEffectRenderer::beginBatch()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationStateGraphRuntimeBuilder.html#ac3caee7759cb2594af54cecebed920f1">eve::animation_editing::AnimationStateGraphRuntimeBuilder::build()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1PipelineBuilder.html#ab5f5d7626a99f6f6aca7e87f713ca412">eve::graphics::webgpu::PipelineBuilder::build()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationStateGraphDomain.html#a8763c1c4cfbd0b1238b0fdd6ccfff694">eve::animation_editing::AnimationStateGraphDomain::compile()</a>, <a class="el" href="namespaceeve_1_1audio.html#a5ac1789ff04b8dc9dbb6783d36c3a54c">eve::audio::configureAmbientBed()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#ac68ad2c935321dfe78cd300b07f7f5c0">eve::graphics::vulkan::Graphics::configureMeshShaderSurface()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a83d7529310719689b1e8441b011160c2">eve::graphics::webgpu::Graphics::configureMeshShaderSurface()</a>, <a class="el" href="classeve_1_1fluids_1_1FluidSurfaceRenderer.html#aa82deab45792c234e2d6907b57eaee68">eve::fluids::FluidSurfaceRenderer::configureRendererSettings()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html#abde2d3daec26f669a31aa29e30368baf">eve::stylize::pixelfx::Paint::disc()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#afe285af455065e3a09d62542bb145aa8">eve::graphics::vulkan::Graphics::drawSolidRect()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#adb5d8f203ad1a452c6f83e07e2e0cba3">eve::graphics::webgpu::Graphics::drawSolidRect()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#ac84af91f8d813c39da967855ca7aaab1">eve::graphics::vulkan::Graphics::drawSolidRectRotated()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a579b7c62c9168bf51e84d244a07c4a0a">eve::graphics::webgpu::Graphics::drawSolidRectRotated()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a20c514094a809d16b93fefca510b8908">eve::graphics::vulkan::Graphics::drawTexturedRectLitUV()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a2cc5391405052f6778900162bd35ce3a">eve::graphics::webgpu::Graphics::drawTexturedRectLitUV()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a929b7f274ac6e4ce0ba6c0090c47e026">eve::graphics::vulkan::Graphics::drawTexturedRectLitUVRotated()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a0bbbd8ddc926e482dfba97a3279dfd17">eve::graphics::webgpu::Graphics::drawTexturedRectLitUVRotated()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a65e64618440894b4450963a6c63fd863">eve::graphics::vulkan::Graphics::drawTexturedRectShaderUV()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#ad3cab881c34b24096d0faa85256e0bb6">eve::graphics::webgpu::Graphics::drawTexturedRectShaderUV()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#aa12675a173a83f9c24a39a20ed14119e">eve::graphics::vulkan::Graphics::drawTexturedRectShaderUVRotated()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a960cfe3ba6205ede94b490cb85384884">eve::graphics::webgpu::Graphics::drawTexturedRectShaderUVRotated()</a>, <a class="el" href="namespaceeve_1_1editor.html#a86252321182991debc011aaa825d34b3">eve::editor::exposeActionTimelineScriptBindings()</a>, <a class="el" href="namespaceeve_1_1camera.html#a41656095be97581f816af15e5adcd139">eve::camera::exposeCinemaDirectorBindings()</a>, <a class="el" href="namespaceeve_1_1graphics.html#aa1508a4d7b736b2c4b31103a1f88bf61">eve::graphics::exposeShaderScriptBindings()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable2D.html#a970f7867a4f1f04a033d67b16e8a17d0">eve::graphics::Renderable2D::getBlend()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#a5a256a563bee3d2c1b745040ee3a0d28">eve::particles::ParticleEmitter::getBlendMode()</a>, <a class="el" href="namespaceeve_1_1graphics_1_1webgpu_1_1detail.html#af774e8bb4dd6e08141ef20e5b56d488a">eve::graphics::webgpu::detail::meshPipelineIndex()</a>, <a class="el" href="namespaceeve_1_1asset__graphics_1_1detail.html#ab6994d0d6d4a7ffe962519a255772090">eve::asset_graphics::detail::readCookedMaterial()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#afd26db8e127b18c7e2cddf642f254deb">eve::procgen::MeshDeformationSession::recoverSurfaceResult()</a>, <a class="el" href="classeve_1_1physics_1_1ParticleTrack.html#a41226ad6ff11456d134a1bb973c5582c">eve::physics::ParticleTrack::sample()</a>, <a class="el" href="classeve_1_1physics_1_1DeformTrack.html#abfeca02e4cd58c0c72489ec5e3f179b2">eve::physics::DeformTrack::sample()</a>, <a class="el" href="classeve_1_1fluids_1_1OceanWake.html#abf881c4505014bb9ebfb92afab3397e3">eve::fluids::OceanWake::sample()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#addcfcddd1fa9a7157eb204e4ddd0c2c3">eve::editor::ActionTimelineEditor::scaleSelection()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable2D.html#a21ed07101bd0eea59844834b4e2a1f20">eve::graphics::Renderable2D::setBlend()</a>, <a class="el" href="classeve_1_1decal_1_1DecalManager.html#acf0ad0c60a1cc1a36c43bb53895eef49">eve::decal::DecalManager::setBlend()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a79d1cd048bbac4759f9eb6469439224c">eve::graphics::vulkan::Graphics::setMesh3DSurface()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#af0195d729589bc874c7c7083bb20d3d5">eve::graphics::webgpu::Graphics::setMesh3DSurface()</a>, <a class="el" href="classeve_1_1audio_1_1Source.html#ab05252aa31595d6fa4029b7dba485ebf">eve::audio::Source::setSpatialBlend()</a>, <a class="el" href="classeve_1_1procgen_1_1SplinePath.html#afb4555668ee33b4f3bc5838d0614324c">eve::procgen::SplinePath::travelFrameResult()</a>, <a class="el" href="classeve_1_1camera_1_1PcgCarCameraSetup.html#aa03e36679541d10b65a90a93c68bf329">eve::camera::PcgCarCameraSetup::update()</a>, <a class="el" href="classeve_1_1decal__editing_1_1DecalDocumentTarget.html#af802287097037bc50c0135b49639c69e">eve::decal_editing::DecalDocumentTarget::validate()</a> , 以及 <a class="el" href="classeve_1_1physics_1_1ForceModels.html#aafa34f4c73058694af70dfc8ebf06998">eve::physics::ForceModels::wing()</a>.</p>
+
+</div>
+</div>
+<a id="a1c921d7f2f6a29b15d709c49d2df1797" name="a1c921d7f2f6a29b15d709c49d2df1797"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c921d7f2f6a29b15d709c49d2df1797">&#9670;&#160;</a></span>elevation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float elevation = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#add00c58a5ab282857da5e8ac0cd5be9a">eve::hexmap::HexMap::addRoad()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexSphereMap.html#a1782ab1de8c8bc7fb698c99273288024">eve::hexmap::HexSphereMap::addRoad()</a>, <a class="el" href="namespaceeve_1_1archspace.html#a855152c6fcf0fc69023760f6e739f240">eve::archspace::appendWallWithOpenings()</a>, <a class="el" href="classeve_1_1buildingfx_1_1BuildingFx.html#a104bccbaef83649f335db51a6937899d">eve::buildingfx::BuildingFx::buildEdgeCurveMesh()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a34ddf4b16b1832e9b65e98464f8ffad0">eve::procgen::TerrainPipeline::buildHydrology()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ad316dc75f907536d8d36417a81fc4e66">eve::building::PlacementSystem::canPlaceElev()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#a67fb89ce641f766297ee5d650e4742b7">eve::hexmap::HexMap::cellPosition()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#af95ba56fe7098f4de48658dcdc62133f">eve::building::PlacementWorld::cellToWorld3D()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#a59bf48a9365b48713fd0c96aa51efeb8">eve::building::PlacementWorld::cellToWorld3DX()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#ad8bc253c9745f925a18a7bb7a4b21db4">eve::building::PlacementWorld::cellToWorld3DY()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#af43e0aba8ccb89fb0949d75521f43fe3">eve::building::PlacementWorld::cellToWorld3DZ()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#af961816ef6e4014808e1c32de41b3d31">eve::building_editing::BuildingPlacementTarget::edgeCubicBezierGizmo()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#acad64bd082df67ede9ce31c91eaa536b">eve::hexmap::HexMap::edgeTypeTo()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexSphereMap.html#abcceb50811424c4df7f7ae57b6db8596">eve::hexmap::HexSphereMap::edgeTypeTo()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#afb973e76c38740af4187cd4757abe665">eve::hexmap::HexMap::editElevation()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexSphereMap.html#a53d145024d0a6c2b4f4152dfb999c5d1">eve::hexmap::HexSphereMap::editElevation()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMetrics.html#ac011220afbfc31c0e174e6e6762a5189">eve::hexmap::HexMetrics::elevationY()</a>, <a class="el" href="classeve_1_1graphics_1_1SkyWispsAsset.html#a26fe16d01bd9185f3e092576aea8e057">eve::graphics::SkyWispsAsset::generate()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3f63f4cf82973fd2f2d95d6db756b3b2">eve::procgen::generateHexTerrainMesh()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#a2993f98a68619aa2234166c4db73d21d">eve::hexmap::generateSphereMap()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#a11b52b72d64a0c24330cd49332ec5aa2">eve::building_editing::BuildingPlacementTarget::makeMoveFree()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#aa90e8f71d31c509ae320a9c8d1f851cb">eve::building::PlacementSystem::moveFreeResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a4c5c6dd6d086f3aa0a378dc5811b2a64">eve::building::PlacementSystem::moveFreeSurfaceResult()</a>, <a class="el" href="namespaceeve_1_1building_1_1codec.html#a4f7ccf089847883b8607758e3e734243">eve::building::codec::parseInstance()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#a117aa2e3fe3d3c26ab6eeddb2ee987b8">eve::building::PlacementWorld::placeFree()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a36a215d447c046bed6d1c96cc6f28490">eve::building::PlacementSystem::placeFree()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#aab59af31ee79cabcf7f368dfb7720049">eve::building::PlacementSystem::placeFreeResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a44b5ba538a86c730c2998f8a3fc00541">eve::building::PlacementSystem::placeFreeSurfaceResult()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#ac5df69eafa2cdad25cf18af8a962769c">eve::building_editing::BuildingPlacementTarget::preview()</a>, <a class="el" href="classeve_1_1building_1_1Ghost.html#a3bfe63654609aa30da926d2cbd71c4f2">eve::building::Ghost::setElevation()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#ab9be2ee3fb894efb91eef7fc6e2fce57">eve::hexmap::HexMap::setElevation()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexSphereMap.html#a6edf7ac5d34b685dfcff4cca5fa0ff88">eve::hexmap::HexSphereMap::setElevation()</a>, <a class="el" href="classeve_1_1building_1_1Ghost.html#a2b695339ba20a72752af43b0029336e9">eve::building::Ghost::setFree()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#a9ce0dd309ad696a8d571684aba9e16e7">eve::hexmap::HexMap::setOutgoingRiver()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexSphereMap.html#a8ecd455b357d725973b145389afa5656">eve::hexmap::HexSphereMap::setOutgoingRiver()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a705490d1103ab626d5480d2c5623ce1b">eve::rts::RTS::setScriptTerrainElevation()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMetrics.html#ac6b7e0119a2315c5c9f5bcd9d06c8db2">eve::hexmap::HexMetrics::streamBedY()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexSphereMap.html#aa8885eb4bf9307b520ad5dc76a4785b1">eve::hexmap::HexSphereMap::surfaceRadius()</a>, <a class="el" href="classeve_1_1buildingfx_1_1BuildingFx.html#a9ed2119d6fdab2bae13c46755eeb1c89">eve::buildingfx::BuildingFx::updateEdgeCurvePreview()</a> , 以及 <a class="el" href="classeve_1_1building_1_1PlacementSession.html#a46bd8f9cf2df4878a1853120a2681393">eve::building::PlacementSession::updateFree()</a>.</p>
+
+</div>
+</div>
+<a id="ab28b55ad58cd09258fe6a4a10f5ff82e" name="ab28b55ad58cd09258fe6a4a10f5ff82e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab28b55ad58cd09258fe6a4a10f5ff82e">&#9670;&#160;</a></span>lake</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool lake = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a82a5d0d3398f29d5fba36983ce945264">eve::procgen::TerrainPipeline::buildClimate()</a> , 以及 <a class="el" href="classeve_1_1procgen_1_1Procgen.html#adcc398f6c0ab283cbbc8a47bb0f8b561">eve::procgen::Procgen::generateTerrainLakeMesh()</a>.</p>
+
+</div>
+</div>
+<a id="a910fab66e07cdf0c63d6e58b11738a17" name="a910fab66e07cdf0c63d6e58b11738a17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a910fab66e07cdf0c63d6e58b11738a17">&#9670;&#160;</a></span>moisture</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float moisture = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a91fab79569c1773a6a8b182efd213f8c" name="a91fab79569c1773a6a8b182efd213f8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91fab79569c1773a6a8b182efd213f8c">&#9670;&#160;</a></span>river</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float river = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a82a5d0d3398f29d5fba36983ce945264">eve::procgen::TerrainPipeline::buildClimate()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3f63f4cf82973fd2f2d95d6db756b3b2">eve::procgen::generateHexTerrainMesh()</a> , 以及 <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a4466f30b55d9a094496dc2840f3ea1de">eve::procgen::Procgen::generateTerrainRiverMeshAdvanced()</a>.</p>
+
+</div>
+</div>
+<a id="a3b1f5e5592a5d4a7050da627ac945e2b" name="a3b1f5e5592a5d4a7050da627ac945e2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b1f5e5592a5d4a7050da627ac945e2b">&#9670;&#160;</a></span>riverEdges</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t riverEdges = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a79f57348b1438a168edfda4b1336f0ec" name="a79f57348b1438a168edfda4b1336f0ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79f57348b1438a168edfda4b1336f0ec">&#9670;&#160;</a></span>secondary</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int secondary = Ocean</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ac1558185d3602994fd114a960fcf0ec7">eve::graphics::Renderable3D::getMeshLodSecondaryLevelAtDistance()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a7d4d25208f97ba09f8ff3f9fecea8a7c">eve::graphics::Renderable3D::getMeshLodSecondaryWeightAtDistance()</a>, <a class="el" href="structeve_1_1graphics_1_1Renderable3D_1_1MeshRenderer.html#a1fc50ec0bdf94882dc35f6a75b05f155">eve::graphics::Renderable3D::MeshRenderer::lodBlendForDistance()</a>, <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aa013d51c66825c9ded728bdb912a1fab">eve::graphics::RenderSystem3D::render()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad5724b30ac66c4b89461c9c79a3d167d">eve::procgen::sampleCaveFloodPlucking()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae0e8a17f23c2da22f1191adffc4d1e81">eve::procgen::sampleCavePotholeErosion()</a> , 以及 <a class="el" href="namespaceeve_1_1procgen.html#aca4f0cee88176460b88c468611377157">eve::procgen::sampleCaveStreamKarren()</a>.</p>
+
+</div>
+</div>
+<a id="afc1d28cfbce795d6ea954ebe725241f5" name="afc1d28cfbce795d6ea954ebe725241f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc1d28cfbce795d6ea954ebe725241f5">&#9670;&#160;</a></span>temperature</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float temperature = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#ac8aec52d1fca0df2350fe6f473c10d6c">pixelworld::PixelWorld::Impl::normalizeCell()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

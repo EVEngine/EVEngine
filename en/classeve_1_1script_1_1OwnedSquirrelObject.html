@@ -1,0 +1,460 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::script::OwnedSquirrelObject Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1script.html">script</a></li><li class="navelem"><a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html">OwnedSquirrelObject</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1script_1_1OwnedSquirrelObject-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::script::OwnedSquirrelObject Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>A rooted Squirrel reference owned by the C++ holder.  
+ <a href="classeve_1_1script_1_1OwnedSquirrelObject.html#details">More...</a></p>
+
+<p><code>#include &lt;SquirrelOwnership.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab6b8907fac758c5672307e3e32741a64" id="r_ab6b8907fac758c5672307e3e32741a64"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html#ab6b8907fac758c5672307e3e32741a64">OwnedSquirrelObject</a> ()=default</td></tr>
+<tr class="memdesc:ab6b8907fac758c5672307e3e32741a64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owned squirrel object.  <br /></td></tr>
+<tr class="separator:ab6b8907fac758c5672307e3e32741a64"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf8f526e09bb2ac2bc85a6475803510e" id="r_acf8f526e09bb2ac2bc85a6475803510e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html#acf8f526e09bb2ac2bc85a6475803510e">OwnedSquirrelObject</a> (ssq::Object <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>) noexcept</td></tr>
+<tr class="memdesc:acf8f526e09bb2ac2bc85a6475803510e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owned squirrel object.  <br /></td></tr>
+<tr class="separator:acf8f526e09bb2ac2bc85a6475803510e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a607a060e1243b8b54ad67b9c14683690" id="r_a607a060e1243b8b54ad67b9c14683690"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html#a607a060e1243b8b54ad67b9c14683690">OwnedSquirrelObject</a> (const <a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html">OwnedSquirrelObject</a> &amp;)=delete</td></tr>
+<tr class="separator:a607a060e1243b8b54ad67b9c14683690"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a876b6933c9a61596badaa5fb34612793" id="r_a876b6933c9a61596badaa5fb34612793"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html">OwnedSquirrelObject</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html#a876b6933c9a61596badaa5fb34612793">operator=</a> (const <a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html">OwnedSquirrelObject</a> &amp;)=delete</td></tr>
+<tr class="separator:a876b6933c9a61596badaa5fb34612793"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afb944a837f996fce2ad0143a32b56f5b" id="r_afb944a837f996fce2ad0143a32b56f5b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html#afb944a837f996fce2ad0143a32b56f5b">OwnedSquirrelObject</a> (<a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html">OwnedSquirrelObject</a> &amp;&amp;) noexcept=default</td></tr>
+<tr class="memdesc:afb944a837f996fce2ad0143a32b56f5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owned squirrel object.  <br /></td></tr>
+<tr class="separator:afb944a837f996fce2ad0143a32b56f5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79d338a4d188c8ce2abd19d4015fefc5" id="r_a79d338a4d188c8ce2abd19d4015fefc5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html">OwnedSquirrelObject</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html#a79d338a4d188c8ce2abd19d4015fefc5">operator=</a> (<a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html">OwnedSquirrelObject</a> &amp;&amp;) noexcept=default</td></tr>
+<tr class="memdesc:a79d338a4d188c8ce2abd19d4015fefc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator =.  <br /></td></tr>
+<tr class="separator:a79d338a4d188c8ce2abd19d4015fefc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a064dd6220ae9cf1550bb712d17bc5371" id="r_a064dd6220ae9cf1550bb712d17bc5371"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html#a064dd6220ae9cf1550bb712d17bc5371">~OwnedSquirrelObject</a> ()=default</td></tr>
+<tr class="memdesc:a064dd6220ae9cf1550bb712d17bc5371"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owned squirrel object.  <br /></td></tr>
+<tr class="separator:a064dd6220ae9cf1550bb712d17bc5371"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a229f1aa4f4ed3b292fd2a462815a5eea" id="r_a229f1aa4f4ed3b292fd2a462815a5eea"><td class="memItemLeft" align="right" valign="top">const ssq::Object &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html#a229f1aa4f4ed3b292fd2a462815a5eea">get</a> () const noexcept</td></tr>
+<tr class="memdesc:a229f1aa4f4ed3b292fd2a462815a5eea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the rooted object without transferring ownership.  <br /></td></tr>
+<tr class="separator:a229f1aa4f4ed3b292fd2a462815a5eea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a295a56d85ef1bef5ae84df4af27842c2" id="r_a295a56d85ef1bef5ae84df4af27842c2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html#a295a56d85ef1bef5ae84df4af27842c2">isBound</a> () const noexcept</td></tr>
+<tr class="memdesc:a295a56d85ef1bef5ae84df4af27842c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether this owner contains a rooted non-empty object.  <br /></td></tr>
+<tr class="separator:a295a56d85ef1bef5ae84df4af27842c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a19ebddc54011f56637bdb2267ec7bd54" id="r_a19ebddc54011f56637bdb2267ec7bd54"><td class="memItemLeft" align="right" valign="top">ssq::Object&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html#a19ebddc54011f56637bdb2267ec7bd54">release</a> () &amp;&amp;noexcept</td></tr>
+<tr class="memdesc:a19ebddc54011f56637bdb2267ec7bd54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfers the rooted reference to the caller.  <br /></td></tr>
+<tr class="separator:a19ebddc54011f56637bdb2267ec7bd54"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>A rooted Squirrel reference owned by the C++ holder. </p>
+<p>This wrapper is move-only to make ownership transfer visible in C++ code. The underlying <code>ssq::Object</code> releases its VM reference in its destructor; it must be destroyed before the VM is destroyed. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ab6b8907fac758c5672307e3e32741a64" name="ab6b8907fac758c5672307e3e32741a64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6b8907fac758c5672307e3e32741a64">&#9670;&#160;</a></span>OwnedSquirrelObject() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::script::OwnedSquirrelObject::OwnedSquirrelObject </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Owned squirrel object. </p>
+
+</div>
+</div>
+<a id="acf8f526e09bb2ac2bc85a6475803510e" name="acf8f526e09bb2ac2bc85a6475803510e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf8f526e09bb2ac2bc85a6475803510e">&#9670;&#160;</a></span>OwnedSquirrelObject() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::script::OwnedSquirrelObject::OwnedSquirrelObject </td>
+          <td>(</td>
+          <td class="paramtype">ssq::Object&#160;</td>
+          <td class="paramname"><em>object</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Owned squirrel object. </p>
+
+</div>
+</div>
+<a id="a607a060e1243b8b54ad67b9c14683690" name="a607a060e1243b8b54ad67b9c14683690"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a607a060e1243b8b54ad67b9c14683690">&#9670;&#160;</a></span>OwnedSquirrelObject() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::script::OwnedSquirrelObject::OwnedSquirrelObject </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html">OwnedSquirrelObject</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afb944a837f996fce2ad0143a32b56f5b" name="afb944a837f996fce2ad0143a32b56f5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb944a837f996fce2ad0143a32b56f5b">&#9670;&#160;</a></span>OwnedSquirrelObject() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::script::OwnedSquirrelObject::OwnedSquirrelObject </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html">OwnedSquirrelObject</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Owned squirrel object. </p>
+
+</div>
+</div>
+<a id="a064dd6220ae9cf1550bb712d17bc5371" name="a064dd6220ae9cf1550bb712d17bc5371"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a064dd6220ae9cf1550bb712d17bc5371">&#9670;&#160;</a></span>~OwnedSquirrelObject()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::script::OwnedSquirrelObject::~OwnedSquirrelObject </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Owned squirrel object. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a229f1aa4f4ed3b292fd2a462815a5eea" name="a229f1aa4f4ed3b292fd2a462815a5eea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a229f1aa4f4ed3b292fd2a462815a5eea">&#9670;&#160;</a></span>get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const ssq::Object &amp; eve::script::OwnedSquirrelObject::get </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the rooted object without transferring ownership. </p>
+
+</div>
+</div>
+<a id="a295a56d85ef1bef5ae84df4af27842c2" name="a295a56d85ef1bef5ae84df4af27842c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a295a56d85ef1bef5ae84df4af27842c2">&#9670;&#160;</a></span>isBound()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::script::OwnedSquirrelObject::isBound </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns whether this owner contains a rooted non-empty object. </p>
+
+</div>
+</div>
+<a id="a876b6933c9a61596badaa5fb34612793" name="a876b6933c9a61596badaa5fb34612793"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a876b6933c9a61596badaa5fb34612793">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html">OwnedSquirrelObject</a> &amp; eve::script::OwnedSquirrelObject::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html">OwnedSquirrelObject</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a79d338a4d188c8ce2abd19d4015fefc5" name="a79d338a4d188c8ce2abd19d4015fefc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79d338a4d188c8ce2abd19d4015fefc5">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html">OwnedSquirrelObject</a> &amp; eve::script::OwnedSquirrelObject::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1script_1_1OwnedSquirrelObject.html">OwnedSquirrelObject</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator =. </p>
+
+</div>
+</div>
+<a id="a19ebddc54011f56637bdb2267ec7bd54" name="a19ebddc54011f56637bdb2267ec7bd54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19ebddc54011f56637bdb2267ec7bd54">&#9670;&#160;</a></span>release()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ssq::Object eve::script::OwnedSquirrelObject::release </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> &amp;&amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfers the rooted reference to the caller. </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/engine/common/<a class="el" href="SquirrelOwnership_8h.html">SquirrelOwnership.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

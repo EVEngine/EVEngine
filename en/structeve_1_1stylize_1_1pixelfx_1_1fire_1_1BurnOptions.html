@@ -1,0 +1,432 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::fire::BurnOptions Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1fire.html">fire</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions.html">BurnOptions</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::fire::BurnOptions Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;Fire.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a4cb7d8490e85d5aace8e5212c5358520" id="r_a4cb7d8490e85d5aace8e5212c5358520"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions.html#a4cb7d8490e85d5aace8e5212c5358520">duration</a> = 2</td></tr>
+<tr class="separator:a4cb7d8490e85d5aace8e5212c5358520"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad245ff9e15f719b700a726bd8906df0b" id="r_ad245ff9e15f719b700a726bd8906df0b"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions.html#ad245ff9e15f719b700a726bd8906df0b">x</a> = 0</td></tr>
+<tr class="separator:ad245ff9e15f719b700a726bd8906df0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae166163142f653764c0b57aafa4a78cb" id="r_ae166163142f653764c0b57aafa4a78cb"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions.html#ae166163142f653764c0b57aafa4a78cb">y</a> = 0</td></tr>
+<tr class="separator:ae166163142f653764c0b57aafa4a78cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a12177a02aa0c97c5d0cc1a0b3537bb45" id="r_a12177a02aa0c97c5d0cc1a0b3537bb45"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions.html#a12177a02aa0c97c5d0cc1a0b3537bb45">height</a> = 20</td></tr>
+<tr class="separator:a12177a02aa0c97c5d0cc1a0b3537bb45"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7994ba600fba1292425303997676485" id="r_ae7994ba600fba1292425303997676485"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions.html#ae7994ba600fba1292425303997676485">lean</a> = 0.1</td></tr>
+<tr class="separator:ae7994ba600fba1292425303997676485"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6b96e2256df99f904a9352ad48211bfc" id="r_a6b96e2256df99f904a9352ad48211bfc"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions.html#a6b96e2256df99f904a9352ad48211bfc">spread</a> = 6</td></tr>
+<tr class="separator:a6b96e2256df99f904a9352ad48211bfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a50ca5cf733e4ce05dad2b9ce80102df4" id="r_a50ca5cf733e4ce05dad2b9ce80102df4"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions.html#a50ca5cf733e4ce05dad2b9ce80102df4">glow</a> = 1</td></tr>
+<tr class="separator:a50ca5cf733e4ce05dad2b9ce80102df4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa9b6c42c8ed146f5fb9be2fa7568952f" id="r_aa9b6c42c8ed146f5fb9be2fa7568952f"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions.html#aa9b6c42c8ed146f5fb9be2fa7568952f">glowRadius</a> = 46</td></tr>
+<tr class="separator:aa9b6c42c8ed146f5fb9be2fa7568952f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1465c026a1b16c7991ce64cea8ee976" id="r_af1465c026a1b16c7991ce64cea8ee976"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions.html#af1465c026a1b16c7991ce64cea8ee976">smoke</a> = 12</td></tr>
+<tr class="separator:af1465c026a1b16c7991ce64cea8ee976"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac260662d98fac2e3863de514b4c6d66c" id="r_ac260662d98fac2e3863de514b4c6d66c"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions.html#ac260662d98fac2e3863de514b4c6d66c">puffs</a> = 8</td></tr>
+<tr class="separator:ac260662d98fac2e3863de514b4c6d66c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8429775b52ca39f32829beadc80a2533" id="r_a8429775b52ca39f32829beadc80a2533"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions.html#a8429775b52ca39f32829beadc80a2533">licks</a> = 4</td></tr>
+<tr class="separator:a8429775b52ca39f32829beadc80a2533"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f4f1dd6d1199c6a5811a7b8954fe2d6" id="r_a5f4f1dd6d1199c6a5811a7b8954fe2d6"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions.html#a5f4f1dd6d1199c6a5811a7b8954fe2d6">embers</a> = 8</td></tr>
+<tr class="separator:a5f4f1dd6d1199c6a5811a7b8954fe2d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa56d633f5d82e3e43a3cbc5fc6fedbe" id="r_aaa56d633f5d82e3e43a3cbc5fc6fedbe"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions.html#aaa56d633f5d82e3e43a3cbc5fc6fedbe">smokeSize</a> = 3</td></tr>
+<tr class="separator:aaa56d633f5d82e3e43a3cbc5fc6fedbe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7cda1aaaa82343579609d3d7acaead36" id="r_a7cda1aaaa82343579609d3d7acaead36"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions.html#a7cda1aaaa82343579609d3d7acaead36">wind</a> = 3</td></tr>
+<tr class="separator:a7cda1aaaa82343579609d3d7acaead36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a776980f83fa2f2ceb6c21894801f0226" id="r_a776980f83fa2f2ceb6c21894801f0226"><td class="memItemLeft" align="right" valign="top">std::array&lt; double, 2 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions.html#a776980f83fa2f2ceb6c21894801f0226">smokeLife</a> {1.6, 2.6}</td></tr>
+<tr class="separator:a776980f83fa2f2ceb6c21894801f0226"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a17d4202d7aa8fe14868ec77fe7a8101a" id="r_a17d4202d7aa8fe14868ec77fe7a8101a"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1fire_1_1BurnOptions.html#a17d4202d7aa8fe14868ec77fe7a8101a">seed</a> = 1</td></tr>
+<tr class="separator:a17d4202d7aa8fe14868ec77fe7a8101a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a4cb7d8490e85d5aace8e5212c5358520" name="a4cb7d8490e85d5aace8e5212c5358520"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cb7d8490e85d5aace8e5212c5358520">&#9670;&#160;</a></span>duration</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::fire::BurnOptions::duration = 2</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#af744c01c316e54cfbbad001ff17fb5d8">eve::stylize::pixelfx::brazier()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1fire.html#a83131cb653c71f9fca4b048e5f1090ee">eve::stylize::pixelfx::fire::burn()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ad822bcfe1446510f909312c8eb6e9183">eve::stylize::pixelfx::torch()</a>.</p>
+
+</div>
+</div>
+<a id="a5f4f1dd6d1199c6a5811a7b8954fe2d6" name="a5f4f1dd6d1199c6a5811a7b8954fe2d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f4f1dd6d1199c6a5811a7b8954fe2d6">&#9670;&#160;</a></span>embers</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::fire::BurnOptions::embers = 8</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a50ca5cf733e4ce05dad2b9ce80102df4" name="a50ca5cf733e4ce05dad2b9ce80102df4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50ca5cf733e4ce05dad2b9ce80102df4">&#9670;&#160;</a></span>glow</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::fire::BurnOptions::glow = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1fire.html#a83131cb653c71f9fca4b048e5f1090ee">eve::stylize::pixelfx::fire::burn()</a>.</p>
+
+</div>
+</div>
+<a id="aa9b6c42c8ed146f5fb9be2fa7568952f" name="aa9b6c42c8ed146f5fb9be2fa7568952f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9b6c42c8ed146f5fb9be2fa7568952f">&#9670;&#160;</a></span>glowRadius</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::fire::BurnOptions::glowRadius = 46</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a12177a02aa0c97c5d0cc1a0b3537bb45" name="a12177a02aa0c97c5d0cc1a0b3537bb45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12177a02aa0c97c5d0cc1a0b3537bb45">&#9670;&#160;</a></span>height</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::fire::BurnOptions::height = 20</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1fire.html#a83131cb653c71f9fca4b048e5f1090ee">eve::stylize::pixelfx::fire::burn()</a>.</p>
+
+</div>
+</div>
+<a id="ae7994ba600fba1292425303997676485" name="ae7994ba600fba1292425303997676485"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7994ba600fba1292425303997676485">&#9670;&#160;</a></span>lean</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::fire::BurnOptions::lean = 0.1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1fire.html#a83131cb653c71f9fca4b048e5f1090ee">eve::stylize::pixelfx::fire::burn()</a>.</p>
+
+</div>
+</div>
+<a id="a8429775b52ca39f32829beadc80a2533" name="a8429775b52ca39f32829beadc80a2533"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8429775b52ca39f32829beadc80a2533">&#9670;&#160;</a></span>licks</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::fire::BurnOptions::licks = 4</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac260662d98fac2e3863de514b4c6d66c" name="ac260662d98fac2e3863de514b4c6d66c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac260662d98fac2e3863de514b4c6d66c">&#9670;&#160;</a></span>puffs</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::fire::BurnOptions::puffs = 8</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1fire.html#a83131cb653c71f9fca4b048e5f1090ee">eve::stylize::pixelfx::fire::burn()</a>.</p>
+
+</div>
+</div>
+<a id="a17d4202d7aa8fe14868ec77fe7a8101a" name="a17d4202d7aa8fe14868ec77fe7a8101a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17d4202d7aa8fe14868ec77fe7a8101a">&#9670;&#160;</a></span>seed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::stylize::pixelfx::fire::BurnOptions::seed = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1fire.html#a83131cb653c71f9fca4b048e5f1090ee">eve::stylize::pixelfx::fire::burn()</a>.</p>
+
+</div>
+</div>
+<a id="af1465c026a1b16c7991ce64cea8ee976" name="af1465c026a1b16c7991ce64cea8ee976"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1465c026a1b16c7991ce64cea8ee976">&#9670;&#160;</a></span>smoke</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::fire::BurnOptions::smoke = 12</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1fire.html#a83131cb653c71f9fca4b048e5f1090ee">eve::stylize::pixelfx::fire::burn()</a>.</p>
+
+</div>
+</div>
+<a id="a776980f83fa2f2ceb6c21894801f0226" name="a776980f83fa2f2ceb6c21894801f0226"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a776980f83fa2f2ceb6c21894801f0226">&#9670;&#160;</a></span>smokeLife</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;double, 2&gt; eve::stylize::pixelfx::fire::BurnOptions::smokeLife {1.6, 2.6}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaa56d633f5d82e3e43a3cbc5fc6fedbe" name="aaa56d633f5d82e3e43a3cbc5fc6fedbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa56d633f5d82e3e43a3cbc5fc6fedbe">&#9670;&#160;</a></span>smokeSize</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::fire::BurnOptions::smokeSize = 3</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6b96e2256df99f904a9352ad48211bfc" name="a6b96e2256df99f904a9352ad48211bfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b96e2256df99f904a9352ad48211bfc">&#9670;&#160;</a></span>spread</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::fire::BurnOptions::spread = 6</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1fire.html#a83131cb653c71f9fca4b048e5f1090ee">eve::stylize::pixelfx::fire::burn()</a>.</p>
+
+</div>
+</div>
+<a id="a7cda1aaaa82343579609d3d7acaead36" name="a7cda1aaaa82343579609d3d7acaead36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7cda1aaaa82343579609d3d7acaead36">&#9670;&#160;</a></span>wind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::fire::BurnOptions::wind = 3</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1fire.html#a83131cb653c71f9fca4b048e5f1090ee">eve::stylize::pixelfx::fire::burn()</a>.</p>
+
+</div>
+</div>
+<a id="ad245ff9e15f719b700a726bd8906df0b" name="ad245ff9e15f719b700a726bd8906df0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad245ff9e15f719b700a726bd8906df0b">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::fire::BurnOptions::x = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1fire.html#a83131cb653c71f9fca4b048e5f1090ee">eve::stylize::pixelfx::fire::burn()</a>.</p>
+
+</div>
+</div>
+<a id="ae166163142f653764c0b57aafa4a78cb" name="ae166163142f653764c0b57aafa4a78cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae166163142f653764c0b57aafa4a78cb">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::fire::BurnOptions::y = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1fire.html#a83131cb653c71f9fca4b048e5f1090ee">eve::stylize::pixelfx::fire::burn()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/stylize/pixelfx/<a class="el" href="Fire_8h.html">Fire.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

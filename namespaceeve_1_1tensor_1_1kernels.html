@@ -1,0 +1,1492 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::tensor::kernels 命名空间参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1tensor.html">tensor</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html">kernels</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">eve::tensor::kernels 命名空间参考</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a6ef888a8996cfd0da6d3424806726589" id="r_a6ef888a8996cfd0da6d3424806726589"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#a6ef888a8996cfd0da6d3424806726589">applyUnary</a> (<a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67">OpType</a> <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="Aurora_8cpp.html#aa857ed5c081381af534715a410da6fa3">s0</a>, float <a class="el" href="Aurora_8cpp.html#a2871a1979bfda417aeb0da473e54ce00">s1</a>)</td></tr>
+<tr class="memdesc:a6ef888a8996cfd0da6d3424806726589"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies unary.  <br /></td></tr>
+<tr class="separator:a6ef888a8996cfd0da6d3424806726589"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c444b6e3774fbb0494d2905abc628f4" id="r_a7c444b6e3774fbb0494d2905abc628f4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#a7c444b6e3774fbb0494d2905abc628f4">isElementwiseOp</a> (<a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67">OpType</a> <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>)</td></tr>
+<tr class="memdesc:a7c444b6e3774fbb0494d2905abc628f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when elementwise op.  <br /></td></tr>
+<tr class="separator:a7c444b6e3774fbb0494d2905abc628f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a72a35402951c833f9a9acdbabdc20c85" id="r_a72a35402951c833f9a9acdbabdc20c85"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#a72a35402951c833f9a9acdbabdc20c85">broadcastShape</a> (const int *aDims, int aRank, const int *bDims, int bRank, int *outDims, int &amp;outRank)</td></tr>
+<tr class="memdesc:a72a35402951c833f9a9acdbabdc20c85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcast shape.  <br /></td></tr>
+<tr class="separator:a72a35402951c833f9a9acdbabdc20c85"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a448f3ddad4d6ff434f089454803f8d" id="r_a4a448f3ddad4d6ff434f089454803f8d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#a4a448f3ddad4d6ff434f089454803f8d">binaryOp</a> (<a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67">OpType</a> <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, const float *<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const int *aDims, int aRank, const float *<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, const int *bDims, int bRank, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, const int *outDims, int outRank)</td></tr>
+<tr class="memdesc:a4a448f3ddad4d6ff434f089454803f8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Binary op.  <br /></td></tr>
+<tr class="separator:a4a448f3ddad4d6ff434f089454803f8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae2ec6f349a0c3b8e21b2555f7a5dda1c" id="r_ae2ec6f349a0c3b8e21b2555f7a5dda1c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#ae2ec6f349a0c3b8e21b2555f7a5dda1c">unaryOp</a> (<a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67">OpType</a> <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, const float *in, int <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, float <a class="el" href="Aurora_8cpp.html#aa857ed5c081381af534715a410da6fa3">s0</a>, float <a class="el" href="Aurora_8cpp.html#a2871a1979bfda417aeb0da473e54ce00">s1</a>)</td></tr>
+<tr class="memdesc:ae2ec6f349a0c3b8e21b2555f7a5dda1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unary op.  <br /></td></tr>
+<tr class="separator:ae2ec6f349a0c3b8e21b2555f7a5dda1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acaeb5a2000787785125e2dac5914267b" id="r_acaeb5a2000787785125e2dac5914267b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#acaeb5a2000787785125e2dac5914267b">softmax</a> (const float *in, const int *dims, int rank, int <a class="el" href="Joint2DBindings_8cpp.html#ae10a8406c828c4e67a5a81a81280531f">axis</a>, bool logMode, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:acaeb5a2000787785125e2dac5914267b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Softmax.  <br /></td></tr>
+<tr class="separator:acaeb5a2000787785125e2dac5914267b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abeb50c2bd358197135224c1a55846fe5" id="r_abeb50c2bd358197135224c1a55846fe5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#abeb50c2bd358197135224c1a55846fe5">layernorm</a> (const float *in, int <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a>, int <a class="el" href="FloorTextures_8cpp.html#a4407a60bc4387adae24cee658711f2d9">cols</a>, const float *<a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, const float *<a class="el" href="Shadow_8cpp.html#ab881305da614121cd59b58172248c151">bias</a>, float eps, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:abeb50c2bd358197135224c1a55846fe5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Layernorm.  <br /></td></tr>
+<tr class="separator:abeb50c2bd358197135224c1a55846fe5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac056fb980e30dcc53e70afaa6e8718b0" id="r_ac056fb980e30dcc53e70afaa6e8718b0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#ac056fb980e30dcc53e70afaa6e8718b0">rmsnorm</a> (const float *in, int <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a>, int <a class="el" href="FloorTextures_8cpp.html#a4407a60bc4387adae24cee658711f2d9">cols</a>, const float *<a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, float eps, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:ac056fb980e30dcc53e70afaa6e8718b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rmsnorm.  <br /></td></tr>
+<tr class="separator:ac056fb980e30dcc53e70afaa6e8718b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae03a6e7d8cc2a9022c6fbdad52c6114c" id="r_ae03a6e7d8cc2a9022c6fbdad52c6114c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#ae03a6e7d8cc2a9022c6fbdad52c6114c">conv1d</a> (const float *<a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, const int *xDims, const float *<a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, const int *wDims, const float *<a class="el" href="Shadow_8cpp.html#ab881305da614121cd59b58172248c151">bias</a>, int stride, int <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#ade6a86bbd7890b84c673b94136b8b473">pad</a>, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:ae03a6e7d8cc2a9022c6fbdad52c6114c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Conv 1 d.  <br /></td></tr>
+<tr class="separator:ae03a6e7d8cc2a9022c6fbdad52c6114c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a133f58ddd6d5f6c2de14b44d8720a86b" id="r_a133f58ddd6d5f6c2de14b44d8720a86b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#a133f58ddd6d5f6c2de14b44d8720a86b">conv2d</a> (const float *<a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, const int *xDims, const float *<a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, const int *wDims, const float *<a class="el" href="Shadow_8cpp.html#ab881305da614121cd59b58172248c151">bias</a>, int stride, int <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#ade6a86bbd7890b84c673b94136b8b473">pad</a>, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:a133f58ddd6d5f6c2de14b44d8720a86b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Conv 2 d.  <br /></td></tr>
+<tr class="separator:a133f58ddd6d5f6c2de14b44d8720a86b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0b095274261d0be42d348427f255b4ec" id="r_a0b095274261d0be42d348427f255b4ec"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#a0b095274261d0be42d348427f255b4ec">maxpool2d</a> (const float *in, const int *dims, int ksize, int stride, int <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#ade6a86bbd7890b84c673b94136b8b473">pad</a>, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:a0b095274261d0be42d348427f255b4ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maxpool 2 d.  <br /></td></tr>
+<tr class="separator:a0b095274261d0be42d348427f255b4ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a425f70ffda63c11e311fbd653cdc3a90" id="r_a425f70ffda63c11e311fbd653cdc3a90"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#a425f70ffda63c11e311fbd653cdc3a90">avgpool2d</a> (const float *in, const int *dims, int ksize, int stride, int <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#ade6a86bbd7890b84c673b94136b8b473">pad</a>, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:a425f70ffda63c11e311fbd653cdc3a90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Avgpool 2 d.  <br /></td></tr>
+<tr class="separator:a425f70ffda63c11e311fbd653cdc3a90"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a541aa401f24ea91c9a8695684ce5f2" id="r_a2a541aa401f24ea91c9a8695684ce5f2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#a2a541aa401f24ea91c9a8695684ce5f2">embedding</a> (const float *<a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, int vocab, int <a class="el" href="PoisonCloud_8cpp.html#a70b5e28b5bc3d1b63a7435c5fe50b837">dim</a>, const float *<a class="el" href="HeightmapMesh_8cpp.html#a1c05ae841a0f4a10fbccd8a5438951a8">indices</a>, int <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:a2a541aa401f24ea91c9a8695684ce5f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Embedding.  <br /></td></tr>
+<tr class="separator:a2a541aa401f24ea91c9a8695684ce5f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd4557d9ae4a78542e57153b99d2c416" id="r_acd4557d9ae4a78542e57153b99d2c416"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#acd4557d9ae4a78542e57153b99d2c416">concat</a> (const float *const *ins, const int *const *inDims, const int *inRanks, int <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, int <a class="el" href="Joint2DBindings_8cpp.html#ae10a8406c828c4e67a5a81a81280531f">axis</a>, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, const int *outDims, int outRank)</td></tr>
+<tr class="memdesc:acd4557d9ae4a78542e57153b99d2c416"><td class="mdescLeft">&#160;</td><td class="mdescRight">Concat.  <br /></td></tr>
+<tr class="separator:acd4557d9ae4a78542e57153b99d2c416"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a266752949f81dacd4200bda04ad372e4" id="r_a266752949f81dacd4200bda04ad372e4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#a266752949f81dacd4200bda04ad372e4">sliceOp</a> (const float *in, const int *inDims, int inRank, int <a class="el" href="Joint2DBindings_8cpp.html#ae10a8406c828c4e67a5a81a81280531f">axis</a>, int <a class="el" href="ScriptStructure_8cpp.html#aac83a4c2da46afd4932602be91f84961">begin</a>, int <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, const int *outDims, int outRank)</td></tr>
+<tr class="memdesc:a266752949f81dacd4200bda04ad372e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Slice op.  <br /></td></tr>
+<tr class="separator:a266752949f81dacd4200bda04ad372e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b9b8877f4fd44c16a448c487c7f63f8" id="r_a5b9b8877f4fd44c16a448c487c7f63f8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#a5b9b8877f4fd44c16a448c487c7f63f8">permute</a> (const float *in, const int *inDims, int rank, const int *<a class="el" href="MeshContactBlend_8cpp.html#a60a7fb4d9322c3ce2c36a55154a398bd">order</a>, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, const int *outDims)</td></tr>
+<tr class="memdesc:a5b9b8877f4fd44c16a448c487c7f63f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Permute.  <br /></td></tr>
+<tr class="separator:a5b9b8877f4fd44c16a448c487c7f63f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6ef1a9b5b9b0b3f4650c72c8781d1731" id="r_a6ef1a9b5b9b0b3f4650c72c8781d1731"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#a6ef1a9b5b9b0b3f4650c72c8781d1731">reduceAxis</a> (<a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67">OpType</a> <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, const float *in, const int *dims, int rank, int <a class="el" href="Joint2DBindings_8cpp.html#ae10a8406c828c4e67a5a81a81280531f">axis</a>, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, const int *outDims, int outRank)</td></tr>
+<tr class="memdesc:a6ef1a9b5b9b0b3f4650c72c8781d1731"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reduce axis.  <br /></td></tr>
+<tr class="separator:a6ef1a9b5b9b0b3f4650c72c8781d1731"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae1073be5386adf185bcef7ea6053ebe" id="r_aae1073be5386adf185bcef7ea6053ebe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#aae1073be5386adf185bcef7ea6053ebe">argmax</a> (const float *in, const int *dims, int rank, int <a class="el" href="Joint2DBindings_8cpp.html#ae10a8406c828c4e67a5a81a81280531f">axis</a>, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, const int *outDims, int outRank)</td></tr>
+<tr class="memdesc:aae1073be5386adf185bcef7ea6053ebe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Argmax.  <br /></td></tr>
+<tr class="separator:aae1073be5386adf185bcef7ea6053ebe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ba5e33713009552b0930ad4e7b831c9" id="r_a1ba5e33713009552b0930ad4e7b831c9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#a1ba5e33713009552b0930ad4e7b831c9">sdpa</a> (const float *q, const float *<a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, const float *<a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, const float *<a class="el" href="BuildingFx_8cpp.html#ab77cc972f3ee899689ba053015472ccd">mask</a>, int <a class="el" href="Achievement_8cpp.html#ac9130d1aee637c5335caeca697cb9b19">B</a>, int <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>, int <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>, int <a class="el" href="Boulder_8cpp.html#a98d18a4a54d1290a3f277a1fb514e8d9">S</a>, int D, float <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:a1ba5e33713009552b0930ad4e7b831c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sdpa.  <br /></td></tr>
+<tr class="separator:a1ba5e33713009552b0930ad4e7b831c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb35be6607192c3a5c484e68059cd535" id="r_aeb35be6607192c3a5c484e68059cd535"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#aeb35be6607192c3a5c484e68059cd535">resize2d</a> (const float *in, const int *inDims, int outW, int outH, int <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:aeb35be6607192c3a5c484e68059cd535"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resize 2 d.  <br /></td></tr>
+<tr class="separator:aeb35be6607192c3a5c484e68059cd535"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>CPU reference kernels shared by the eager path and the graph interpreter.</p>
+<p>All shapes are static, row-major, rank &lt;= <a class="el" href="classeve_1_1tensor_1_1Tensor.html#a3b5bcc40b612cd0923fe9f5853eb2295">Tensor::kMaxRank</a>. Every entry point is a plain loop implementation: correctness / portability first, throughput is provided by the generated GPU kernels when a Vulkan device is available. </p>
+</div><h2 class="groupheader">函数说明</h2>
+<a id="a6ef888a8996cfd0da6d3424806726589" name="a6ef888a8996cfd0da6d3424806726589"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ef888a8996cfd0da6d3424806726589">&#9670;&#160;</a></span>applyUnary()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::tensor::kernels::applyUnary </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67">OpType</a>&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>s0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>s1</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Applies unary. </p>
+<p>Apply a scalar unary op (elementwise) to one value. </p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a1e34af023adeb7d5f484f8eb4b9826b6">eve::tensor::Abs</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67ace6129b1e2d848abb4e45baf22a998c9">eve::tensor::AddScalar</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a08825280e3f8137556325061ba67ff8c">eve::tensor::Clamp</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67affca562be079b9e4e41ea9d6a86c582b">eve::tensor::Cos</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67abc3d852af704778d37f0b9e116ec138b">eve::tensor::DivScalar</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67acad39a154bffb61175f674d6eefaf6d0">eve::tensor::Exp</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67af48cca1c6deaa6a1c34e4ee46954cf0b">eve::tensor::Gelu</a>, <a class="el" href="Poof_8cpp.html#a9f80f83035c8874fd5277d4cbaf76552">hi</a>, <a class="el" href="Poof_8cpp.html#a38679ec7be54767d8559b4bdac308746">lo</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67ace0be71e33226e4c1db2bcea5959f16b">eve::tensor::Log</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67aadb57a2676130aaa1f163dfc1cf28b03">eve::tensor::MaximumScalar</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a283d54c1e359e3b4bfb24276d43e56a5">eve::tensor::MinimumScalar</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a6883db414539f56dbc1407b2228e6059">eve::tensor::MulScalar</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67afb278fa5defd7e699fcbc930c3e76ccd">eve::tensor::Neg</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a4bd340e52e2630d3645e89d045b5bc9e">eve::tensor::PowScalar</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a7bfde445daa113a9903d4eaa43b41e2b">eve::tensor::Relu</a>, <a class="el" href="Aurora_8cpp.html#aa857ed5c081381af534715a410da6fa3">s0</a>, <a class="el" href="Aurora_8cpp.html#a2871a1979bfda417aeb0da473e54ce00">s1</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a21eebb164e4b8b9bcf64fdb4d8d5dff4">eve::tensor::Sigmoid</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a17aeea3715b4cdfdf861f237f4011edf">eve::tensor::Silu</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a0986d137604183312e6d3599578bc6cd">eve::tensor::Sin</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67aae77f3ad25595e35b327334d89410054">eve::tensor::Sqrt</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67aa6aa7f5bc2dc2a8b501e416226911756">eve::tensor::SubScalar</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67acc132a41cab5676334f353a22a0aa5c5">eve::tensor::Tanh</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#ae2ec6f349a0c3b8e21b2555f7a5dda1c">unaryOp()</a>.</p>
+
+</div>
+</div>
+<a id="aae1073be5386adf185bcef7ea6053ebe" name="aae1073be5386adf185bcef7ea6053ebe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae1073be5386adf185bcef7ea6053ebe">&#9670;&#160;</a></span>argmax()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::kernels::argmax </td>
+          <td>(</td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>in</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>dims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>rank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>axis</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>outDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>outRank</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Argmax. </p>
+
+<p class="reference">引用了 <a class="el" href="Joint2DBindings_8cpp.html#ae10a8406c828c4e67a5a81a81280531f">axis</a>, <a class="el" href="TacticsPath_8cpp.html#afb5c888046070dcfd5008e34354b90d6">best</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ImpactFrame_8cpp.html#a0243bba2167b2e826597d060f34f3f2e">inner</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="Freeze_8cpp.html#aa24205aa801c3be2aa601d73ce9906dc">outer</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="tensor_2GpuBackend_8cpp.html#a0bd59f5f032fd2910a7639a86db636c0">reduce</a>, <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a> , 以及 <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1tensor_1_1TF.html#a179316ce174ff0ba6d7eca04bcf1df35">eve::tensor::TF::argmax()</a>.</p>
+
+</div>
+</div>
+<a id="a425f70ffda63c11e311fbd653cdc3a90" name="a425f70ffda63c11e311fbd653cdc3a90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a425f70ffda63c11e311fbd653cdc3a90">&#9670;&#160;</a></span>avgpool2d()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::kernels::avgpool2d </td>
+          <td>(</td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>in</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>dims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ksize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>stride</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>pad</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Avgpool 2 d. </p>
+
+<p class="reference">引用了 <a class="el" href="ArcaneMissiles_8cpp.html#a3f5829fb406b1eb98443802e65c97fc5">acc</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#ade6a86bbd7890b84c673b94136b8b473">pad</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a> , 以及 <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1tensor_1_1TF.html#a30200512a4f517abc93eb1e209132407">eve::tensor::TF::avgpool2d()</a>.</p>
+
+</div>
+</div>
+<a id="a4a448f3ddad4d6ff434f089454803f8d" name="a4a448f3ddad4d6ff434f089454803f8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a448f3ddad4d6ff434f089454803f8d">&#9670;&#160;</a></span>binaryOp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::kernels::binaryOp </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67">OpType</a>&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>aDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>aRank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>b</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>bDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>bRank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>outDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>outRank</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Binary op. </p>
+<p>Elementwise binary op with broadcasting. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="classeve_1_1tensor_1_1Tensor.html#a3b5bcc40b612cd0923fe9f5853eb2295">eve::tensor::Tensor::kMaxRank</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="Boulder_8cpp.html#a98d18a4a54d1290a3f277a1fb514e8d9">S</a> , 以及 <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+</div>
+</div>
+<a id="a72a35402951c833f9a9acdbabdc20c85" name="a72a35402951c833f9a9acdbabdc20c85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72a35402951c833f9a9acdbabdc20c85">&#9670;&#160;</a></span>broadcastShape()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::tensor::kernels::broadcastShape </td>
+          <td>(</td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>aDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>aRank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>bDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>bRank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *&#160;</td>
+          <td class="paramname"><em>outDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;&#160;</td>
+          <td class="paramname"><em>outRank</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Broadcast shape. </p>
+<p>Broadcast two shapes to a common shape. Returns false when incompatible. </p>
+
+<p class="reference">引用了 <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="classeve_1_1tensor_1_1Tensor.html#a3b5bcc40b612cd0923fe9f5853eb2295">eve::tensor::Tensor::kMaxRank</a> , 以及 <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1tensor_1_1Func.html#a5b8f6c0b90683fab316da1b7eac245e9">eve::tensor::Func::emitBinary()</a>.</p>
+
+</div>
+</div>
+<a id="acd4557d9ae4a78542e57153b99d2c416" name="acd4557d9ae4a78542e57153b99d2c416"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd4557d9ae4a78542e57153b99d2c416">&#9670;&#160;</a></span>concat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::kernels::concat </td>
+          <td>(</td>
+          <td class="paramtype">const float *const *&#160;</td>
+          <td class="paramname"><em>ins</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *const *&#160;</td>
+          <td class="paramname"><em>inDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>inRanks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>n</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>axis</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>outDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>outRank</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Concat. </p>
+<p>concat n (2..4) tensors along axis; all other dims must match out dims. </p>
+
+<p class="reference">引用了 <a class="el" href="Joint2DBindings_8cpp.html#ae10a8406c828c4e67a5a81a81280531f">axis</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="ImpactFrame_8cpp.html#a0243bba2167b2e826597d060f34f3f2e">inner</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="Freeze_8cpp.html#aa24205aa801c3be2aa601d73ce9906dc">outer</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#ac6d32aabb85617974e6e5ac197bca39a">sz</a> , 以及 <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+</div>
+</div>
+<a id="ae03a6e7d8cc2a9022c6fbdad52c6114c" name="ae03a6e7d8cc2a9022c6fbdad52c6114c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae03a6e7d8cc2a9022c6fbdad52c6114c">&#9670;&#160;</a></span>conv1d()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::kernels::conv1d </td>
+          <td>(</td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>xDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>wDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>bias</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>stride</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>pad</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Conv 1 d. </p>
+
+<p class="reference">引用了 <a class="el" href="ArcaneMissiles_8cpp.html#a3f5829fb406b1eb98443802e65c97fc5">acc</a>, <a class="el" href="Shadow_8cpp.html#ab881305da614121cd59b58172248c151">bias</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="Curse_8cpp.html#ae3a191f1d52abc30b857f46c4ab6f48f">K</a>, <a class="el" href="Freeze_8cpp.html#a61b43f3326e96036caf1c76875b794cc">L</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#ade6a86bbd7890b84c673b94136b8b473">pad</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1tensor_1_1TF.html#a7b27404982c8c9b4e7edb629aac71d75">eve::tensor::TF::conv1dBias()</a>.</p>
+
+</div>
+</div>
+<a id="a133f58ddd6d5f6c2de14b44d8720a86b" name="a133f58ddd6d5f6c2de14b44d8720a86b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a133f58ddd6d5f6c2de14b44d8720a86b">&#9670;&#160;</a></span>conv2d()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::kernels::conv2d </td>
+          <td>(</td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>xDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>wDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>bias</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>stride</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>pad</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Conv 2 d. </p>
+
+<p class="reference">引用了 <a class="el" href="ArcaneMissiles_8cpp.html#a3f5829fb406b1eb98443802e65c97fc5">acc</a>, <a class="el" href="Shadow_8cpp.html#ab881305da614121cd59b58172248c151">bias</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#ade6a86bbd7890b84c673b94136b8b473">pad</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1tensor_1_1TF.html#adef81ced0f9ac2b2e6bdaeaec2fd74f4">eve::tensor::TF::conv2dBias()</a>.</p>
+
+</div>
+</div>
+<a id="a2a541aa401f24ea91c9a8695684ce5f2" name="a2a541aa401f24ea91c9a8695684ce5f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a541aa401f24ea91c9a8695684ce5f2">&#9670;&#160;</a></span>embedding()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::kernels::embedding </td>
+          <td>(</td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>table</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>vocab</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>dim</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>indices</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Embedding. </p>
+<p>table [vocab x dim], indices [count] -&gt; out [count x dim]. Indices are clamped. </p>
+
+<p class="reference">引用了 <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="PoisonCloud_8cpp.html#a70b5e28b5bc3d1b63a7435c5fe50b837">dim</a>, <a class="el" href="Pathfinder_8cpp.html#ae40354a1051342eb5a9db005715dcfa9">idx</a>, <a class="el" href="HeightmapMesh_8cpp.html#a1c05ae841a0f4a10fbccd8a5438951a8">indices</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a> , 以及 <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1tensor_1_1TF.html#a2e37eedb3b85ee53f1e5cef68656b6fe">eve::tensor::TF::embedding()</a>.</p>
+
+</div>
+</div>
+<a id="a7c444b6e3774fbb0494d2905abc628f4" name="a7c444b6e3774fbb0494d2905abc628f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c444b6e3774fbb0494d2905abc628f4">&#9670;&#160;</a></span>isElementwiseOp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::tensor::kernels::isElementwiseOp </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67">OpType</a>&#160;</td>
+          <td class="paramname"><em>type</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True when elementwise op. </p>
+<p>Whether the op is a fusible elementwise op (also used by the optimizer). </p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a1e34af023adeb7d5f484f8eb4b9826b6">eve::tensor::Abs</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67aec211f7c20af43e742bf2570c3cb84f9">eve::tensor::Add</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67ace6129b1e2d848abb4e45baf22a998c9">eve::tensor::AddScalar</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a08825280e3f8137556325061ba67ff8c">eve::tensor::Clamp</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67affca562be079b9e4e41ea9d6a86c582b">eve::tensor::Cos</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a0b914e196182d02615487e9793ecff3d">eve::tensor::Divide</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67abc3d852af704778d37f0b9e116ec138b">eve::tensor::DivScalar</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67acad39a154bffb61175f674d6eefaf6d0">eve::tensor::Exp</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67af48cca1c6deaa6a1c34e4ee46954cf0b">eve::tensor::Gelu</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67ace0be71e33226e4c1db2bcea5959f16b">eve::tensor::Log</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67aadb57a2676130aaa1f163dfc1cf28b03">eve::tensor::MaximumScalar</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a283d54c1e359e3b4bfb24276d43e56a5">eve::tensor::MinimumScalar</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a6883db414539f56dbc1407b2228e6059">eve::tensor::MulScalar</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67ae257376d913f3b53cbb4a9b19d770648">eve::tensor::Multiply</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67afb278fa5defd7e699fcbc930c3e76ccd">eve::tensor::Neg</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a4bd340e52e2630d3645e89d045b5bc9e">eve::tensor::PowScalar</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a7bfde445daa113a9903d4eaa43b41e2b">eve::tensor::Relu</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a21eebb164e4b8b9bcf64fdb4d8d5dff4">eve::tensor::Sigmoid</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a17aeea3715b4cdfdf861f237f4011edf">eve::tensor::Silu</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a0986d137604183312e6d3599578bc6cd">eve::tensor::Sin</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67aae77f3ad25595e35b327334d89410054">eve::tensor::Sqrt</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67ae80155eceb940c89e2de63ad05868db2">eve::tensor::Sub</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67aa6aa7f5bc2dc2a8b501e416226911756">eve::tensor::SubScalar</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67acc132a41cab5676334f353a22a0aa5c5">eve::tensor::Tanh</a> , 以及 <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67ab3c5b21d2cb47cc950fd4667edaf404c">eve::tensor::Where</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1tensor.html#a9aea6f5abfc3aca76186a97060effcee">eve::tensor::optimizeGraph()</a>.</p>
+
+</div>
+</div>
+<a id="abeb50c2bd358197135224c1a55846fe5" name="abeb50c2bd358197135224c1a55846fe5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abeb50c2bd358197135224c1a55846fe5">&#9670;&#160;</a></span>layernorm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::kernels::layernorm </td>
+          <td>(</td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>in</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>rows</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>cols</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>scale</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>bias</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>eps</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Layernorm. </p>
+
+<p class="reference">引用了 <a class="el" href="Shadow_8cpp.html#ab881305da614121cd59b58172248c151">bias</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="FloorTextures_8cpp.html#a4407a60bc4387adae24cee658711f2d9">cols</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a>, <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1tensor_1_1TF.html#a0d991f2ba77f00671f95e69dbea49397">eve::tensor::TF::layernorm()</a> , 以及 <a class="el" href="classeve_1_1tensor_1_1TF.html#a07bf1a338b471d0e9ae397baef6abafa">eve::tensor::TF::layernormWB()</a>.</p>
+
+</div>
+</div>
+<a id="a0b095274261d0be42d348427f255b4ec" name="a0b095274261d0be42d348427f255b4ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b095274261d0be42d348427f255b4ec">&#9670;&#160;</a></span>maxpool2d()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::kernels::maxpool2d </td>
+          <td>(</td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>in</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>dims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ksize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>stride</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>pad</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Maxpool 2 d. </p>
+
+<p class="reference">引用了 <a class="el" href="TacticsPath_8cpp.html#afb5c888046070dcfd5008e34354b90d6">best</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#ade6a86bbd7890b84c673b94136b8b473">pad</a> , 以及 <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1tensor_1_1TF.html#a109d7afcd46f973fbbdc57227f1ca92b">eve::tensor::TF::maxpool2d()</a>.</p>
+
+</div>
+</div>
+<a id="a5b9b8877f4fd44c16a448c487c7f63f8" name="a5b9b8877f4fd44c16a448c487c7f63f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b9b8877f4fd44c16a448c487c7f63f8">&#9670;&#160;</a></span>permute()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::kernels::permute </td>
+          <td>(</td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>in</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>inDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>rank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>order</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>outDims</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Permute. </p>
+
+<p class="reference">引用了 <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="Pathfinder_8cpp.html#ae40354a1051342eb5a9db005715dcfa9">idx</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="classeve_1_1tensor_1_1Tensor.html#a3b5bcc40b612cd0923fe9f5853eb2295">eve::tensor::Tensor::kMaxRank</a>, <a class="el" href="MeshContactBlend_8cpp.html#a60a7fb4d9322c3ce2c36a55154a398bd">order</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a> , 以及 <a class="el" href="Boulder_8cpp.html#a98d18a4a54d1290a3f277a1fb514e8d9">S</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1tensor_1_1Tensor.html#af60a5be3237e5672790a16e1093d8039">eve::tensor::Tensor::permute()</a>.</p>
+
+</div>
+</div>
+<a id="a6ef1a9b5b9b0b3f4650c72c8781d1731" name="a6ef1a9b5b9b0b3f4650c72c8781d1731"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ef1a9b5b9b0b3f4650c72c8781d1731">&#9670;&#160;</a></span>reduceAxis()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::kernels::reduceAxis </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67">OpType</a>&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>in</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>dims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>rank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>axis</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>outDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>outRank</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reduce axis. </p>
+<p>sum/mean/min/max along axis (out dims must already be computed by caller). </p>
+
+<p class="reference">引用了 <a class="el" href="ArcaneMissiles_8cpp.html#a3f5829fb406b1eb98443802e65c97fc5">acc</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae10a8406c828c4e67a5a81a81280531f">axis</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ImpactFrame_8cpp.html#a0243bba2167b2e826597d060f34f3f2e">inner</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="Freeze_8cpp.html#aa24205aa801c3be2aa601d73ce9906dc">outer</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="tensor_2GpuBackend_8cpp.html#a0bd59f5f032fd2910a7639a86db636c0">reduce</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a2f4f9fb3a3e5a318cf6125b3fe8ddfdd">eve::tensor::ReduceMax</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a37d94f45ecc4c2e1cde5522b0cbe7206">eve::tensor::ReduceMean</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a03caa9192d391006927f9de0dded537e">eve::tensor::ReduceMin</a>, <a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67a5e47e6e2afb2e1368df09735cc13205a">eve::tensor::ReduceSum</a>, <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a> , 以及 <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+</div>
+</div>
+<a id="aeb35be6607192c3a5c484e68059cd535" name="aeb35be6607192c3a5c484e68059cd535"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb35be6607192c3a5c484e68059cd535">&#9670;&#160;</a></span>resize2d()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::kernels::resize2d </td>
+          <td>(</td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>in</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>inDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>outW</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>outH</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>mode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resize 2 d. </p>
+<p>resize2d NCHW; mode: 0 = nearest, 1 = bilinear. </p>
+
+<p class="reference">引用了 <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>, <a class="el" href="CoinCollect_8cpp.html#aa7e88347476ef454086e7c3cd9865460">fx</a>, <a class="el" href="CoinCollect_8cpp.html#a03c4ce20c7e4b8c6d60a20b833be69fe">fy</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>, <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="CoinCollect_8cpp.html#ab2b6b0c222cd1ce70d6a831f57241e59">N</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, <a class="el" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="el" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a> , 以及 <a class="el" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1tensor_1_1TF.html#a1da66b73f2dc1d3054552ccffe9f7e55">eve::tensor::TF::resize2d()</a>.</p>
+
+</div>
+</div>
+<a id="ac056fb980e30dcc53e70afaa6e8718b0" name="ac056fb980e30dcc53e70afaa6e8718b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac056fb980e30dcc53e70afaa6e8718b0">&#9670;&#160;</a></span>rmsnorm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::kernels::rmsnorm </td>
+          <td>(</td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>in</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>rows</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>cols</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>scale</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>eps</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rmsnorm. </p>
+
+<p class="reference">引用了 <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="FloorTextures_8cpp.html#a4407a60bc4387adae24cee658711f2d9">cols</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a> , 以及 <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1tensor_1_1TF.html#aabd15d1ba91e8e0587d2a19c110fabc9">eve::tensor::TF::rmsnorm()</a> , 以及 <a class="el" href="classeve_1_1tensor_1_1TF.html#adb3e2add1dd33ece04d1beb42c94abb8">eve::tensor::TF::rmsnormW()</a>.</p>
+
+</div>
+</div>
+<a id="a1ba5e33713009552b0930ad4e7b831c9" name="a1ba5e33713009552b0930ad4e7b831c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ba5e33713009552b0930ad4e7b831c9">&#9670;&#160;</a></span>sdpa()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::kernels::sdpa </td>
+          <td>(</td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>q</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>k</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>v</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>mask</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>B</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>H</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>T</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>S</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>D</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>scale</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sdpa. </p>
+<p>Scaled dot-product attention over the last two dims: q [B,H,T,D], k [B,H,S,D], v [B,H,S,D], mask [B,H,T,S] (optional, may be null). </p>
+
+<p class="reference">引用了 <a class="el" href="ArcaneMissiles_8cpp.html#a3f5829fb406b1eb98443802e65c97fc5">acc</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="Achievement_8cpp.html#ac9130d1aee637c5335caeca697cb9b19">B</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="BuildingFx_8cpp.html#ab77cc972f3ee899689ba053015472ccd">mask</a>, <a class="el" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="Boulder_8cpp.html#a98d18a4a54d1290a3f277a1fb514e8d9">S</a>, <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, <a class="el" href="Agent_8cpp.html#a40a24ec85daa9ac70aa74e4ca744f838">score</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> , 以及 <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1tensor_1_1TF.html#abd6a5b645da19ffe214f9e7cafc275ea">eve::tensor::TF::sdpaMasked()</a>.</p>
+
+</div>
+</div>
+<a id="a266752949f81dacd4200bda04ad372e4" name="a266752949f81dacd4200bda04ad372e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a266752949f81dacd4200bda04ad372e4">&#9670;&#160;</a></span>sliceOp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::kernels::sliceOp </td>
+          <td>(</td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>in</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>inDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>inRank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>axis</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>begin</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>end</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>outDims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>outRank</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Slice op. </p>
+
+<p class="reference">引用了 <a class="el" href="Joint2DBindings_8cpp.html#ae10a8406c828c4e67a5a81a81280531f">axis</a>, <a class="el" href="ScriptStructure_8cpp.html#aac83a4c2da46afd4932602be91f84961">begin</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="ImpactFrame_8cpp.html#a0243bba2167b2e826597d060f34f3f2e">inner</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a> , 以及 <a class="el" href="Freeze_8cpp.html#aa24205aa801c3be2aa601d73ce9906dc">outer</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1tensor_1_1TF.html#aa03ab541cc22521b0f2757ace1ac0bd5">eve::tensor::TF::slice()</a>.</p>
+
+</div>
+</div>
+<a id="acaeb5a2000787785125e2dac5914267b" name="acaeb5a2000787785125e2dac5914267b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acaeb5a2000787785125e2dac5914267b">&#9670;&#160;</a></span>softmax()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> void eve::tensor::kernels::softmax </td>
+          <td>(</td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>in</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int *&#160;</td>
+          <td class="paramname"><em>dims</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>rank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>axis</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>logMode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Softmax. </p>
+
+<p class="reference">引用了 <a class="el" href="Joint2DBindings_8cpp.html#ae10a8406c828c4e67a5a81a81280531f">axis</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ImpactFrame_8cpp.html#a0243bba2167b2e826597d060f34f3f2e">inner</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="Bleeding_8cpp.html#abf52ae79935a94d7d84708dec73c0013">mx</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="Freeze_8cpp.html#aa24205aa801c3be2aa601d73ce9906dc">outer</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="tensor_2GpuBackend_8cpp.html#a0bd59f5f032fd2910a7639a86db636c0">reduce</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a> , 以及 <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#af9cad7f4ddadb884e9619e15dacd3385">eve::tensor::onnx_detail::execute()</a>, <a class="el" href="classeve_1_1tensor_1_1TF.html#acc18b4d073407c96f06df449b7f77b73">eve::tensor::TF::logSoftmax()</a> , 以及 <a class="el" href="classeve_1_1tensor_1_1TF.html#a1a3ce957200ea3cbc1590c679c93b9cc">eve::tensor::TF::softmax()</a>.</p>
+
+</div>
+</div>
+<a id="ae2ec6f349a0c3b8e21b2555f7a5dda1c" name="ae2ec6f349a0c3b8e21b2555f7a5dda1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2ec6f349a0c3b8e21b2555f7a5dda1c">&#9670;&#160;</a></span>unaryOp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::kernels::unaryOp </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1tensor.html#a574a0393a2b1101ee0a32257300c0f67">OpType</a>&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>in</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>s0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>s1</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Unary op. </p>
+<p>Elementwise unary / scalar op. </p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1tensor_1_1kernels.html#a6ef888a8996cfd0da6d3424806726589">applyUnary()</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="Aurora_8cpp.html#aa857ed5c081381af534715a410da6fa3">s0</a>, <a class="el" href="Aurora_8cpp.html#a2871a1979bfda417aeb0da473e54ce00">s1</a> , 以及 <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1tensor_1_1Tensor.html#af0a8669fb1743fc7e0100f0980873a5d">eve::tensor::Tensor::addScalar()</a>, <a class="el" href="classeve_1_1tensor_1_1Tensor.html#a71bdf18657f4b2c8ff090c55bf968346">eve::tensor::Tensor::clamp()</a>, <a class="el" href="classeve_1_1tensor_1_1Tensor.html#a8b71753d940b1f727a7c26834a81e203">eve::tensor::Tensor::divScalar()</a>, <a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#af9cad7f4ddadb884e9619e15dacd3385">eve::tensor::onnx_detail::execute()</a>, <a class="el" href="classeve_1_1tensor_1_1Tensor.html#abec287f4ad9ea6d8ae457ac149604ade">eve::tensor::Tensor::maximumScalar()</a>, <a class="el" href="classeve_1_1tensor_1_1Tensor.html#aee5de2d076312b44341a198a760377d0">eve::tensor::Tensor::minimumScalar()</a>, <a class="el" href="classeve_1_1tensor_1_1Tensor.html#a0665aa0e34adebf1ae34877e9a4d2b9a">eve::tensor::Tensor::mulScalar()</a>, <a class="el" href="classeve_1_1tensor_1_1Tensor.html#aa5cb05876df18825a7baed97fe3c6d09">eve::tensor::Tensor::powScalar()</a> , 以及 <a class="el" href="classeve_1_1tensor_1_1Tensor.html#aac0ea602247d4c02a36b9f789ea18c02">eve::tensor::Tensor::subScalar()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

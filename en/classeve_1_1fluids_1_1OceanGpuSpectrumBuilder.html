@@ -1,0 +1,270 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::fluids::OceanGpuSpectrumBuilder Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1fluids.html">fluids</a></li><li class="navelem"><a class="el" href="classeve_1_1fluids_1_1OceanGpuSpectrumBuilder.html">OceanGpuSpectrumBuilder</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1fluids_1_1OceanGpuSpectrumBuilder-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::fluids::OceanGpuSpectrumBuilder Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Prepare GPU allocation from an owning immutable spectrum lease; providers borrowed through <a class="el" href="RPGBalance_8cpp.html#a0f20070157861960141245e3d7018d1d">build()</a>.  
+ <a href="classeve_1_1fluids_1_1OceanGpuSpectrumBuilder.html#details">More...</a></p>
+
+<p><code>#include &lt;OceanGpuSpectrum.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a1485bae940a22a0ab77d8b1f723351bf" id="r_a1485bae940a22a0ab77d8b1f723351bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1fluids_1_1OceanGpuSpectrumBuilder.html#a1485bae940a22a0ab77d8b1f723351bf">OceanGpuSpectrumBuilder</a> (<a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="classeve_1_1fluids_1_1OceanSpectrum.html">OceanSpectrum</a> &amp;<a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">spectrum</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> &amp;graphics, <a class="el" href="classeve_1_1gpgpu_1_1Gpgpu.html">gpgpu::Gpgpu</a> &amp;<a class="el" href="OnnxQuant_8cpp.html#a1929a447701caf6c637dbe4ec60e8a57">compute</a>)</td></tr>
+<tr class="memdesc:a1485bae940a22a0ab77d8b1f723351bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Graphics must be the active same-device provider used by the injected Gpgpu service.  <br /></td></tr>
+<tr class="separator:a1485bae940a22a0ab77d8b1f723351bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d81d83588a255a8a1943d7e41458cdf" id="r_a5d81d83588a255a8a1943d7e41458cdf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1fluids_1_1OceanGpuSpectrumBuilder.html#a5d81d83588a255a8a1943d7e41458cdf">OceanGpuSpectrumBuilder</a> (<a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="classeve_1_1fluids_1_1OceanSeaTransition.html">OceanSeaTransition</a> &amp;transition, <a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> &amp;graphics, <a class="el" href="classeve_1_1gpgpu_1_1Gpgpu.html">gpgpu::Gpgpu</a> &amp;<a class="el" href="OnnxQuant_8cpp.html#a1929a447701caf6c637dbe4ec60e8a57">compute</a>)</td></tr>
+<tr class="memdesc:a5d81d83588a255a8a1943d7e41458cdf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Own both immutable transition endpoints; providers borrowed through <a class="el" href="RPGBalance_8cpp.html#a0f20070157861960141245e3d7018d1d">build()</a>.  <br /></td></tr>
+<tr class="separator:a5d81d83588a255a8a1943d7e41458cdf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a038c2e9ee98f30e382d9b946e957aa31" id="r_a038c2e9ee98f30e382d9b946e957aa31"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1fluids_1_1OceanGpuSpectrum.html">OceanGpuSpectrum</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1fluids_1_1OceanGpuSpectrumBuilder.html#a038c2e9ee98f30e382d9b946e957aa31">build</a> () <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a></td></tr>
+<tr class="memdesc:a038c2e9ee98f30e382d9b946e957aa31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate compiled pipelines and band buffers; Unsupported explicitly selects a caller-chosen CPU path. @cost Pipeline creation plus O(sum N*N) allocation; amortize over sea-state lifetime.  <br /></td></tr>
+<tr class="separator:a038c2e9ee98f30e382d9b946e957aa31"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Prepare GPU allocation from an owning immutable spectrum lease; providers borrowed through <a class="el" href="RPGBalance_8cpp.html#a0f20070157861960141245e3d7018d1d">build()</a>. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a1485bae940a22a0ab77d8b1f723351bf" name="a1485bae940a22a0ab77d8b1f723351bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1485bae940a22a0ab77d8b1f723351bf">&#9670;&#160;</a></span>OceanGpuSpectrumBuilder() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::fluids::OceanGpuSpectrumBuilder::OceanGpuSpectrumBuilder </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="classeve_1_1fluids_1_1OceanSpectrum.html">OceanSpectrum</a> &amp;&#160;</td>
+          <td class="paramname"><em>spectrum</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> &amp;&#160;</td>
+          <td class="paramname"><em>graphics</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1gpgpu_1_1Gpgpu.html">gpgpu::Gpgpu</a> &amp;&#160;</td>
+          <td class="paramname"><em>compute</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Graphics must be the active same-device provider used by the injected Gpgpu service. </p>
+
+<p class="reference">References <a class="el" href="SceneVisibilityProvider_8cpp.html#a7b4888a79ec6bf11e4dab85b0657ac78">graphics</a>.</p>
+
+</div>
+</div>
+<a id="a5d81d83588a255a8a1943d7e41458cdf" name="a5d81d83588a255a8a1943d7e41458cdf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d81d83588a255a8a1943d7e41458cdf">&#9670;&#160;</a></span>OceanGpuSpectrumBuilder() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::fluids::OceanGpuSpectrumBuilder::OceanGpuSpectrumBuilder </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="classeve_1_1fluids_1_1OceanSeaTransition.html">OceanSeaTransition</a> &amp;&#160;</td>
+          <td class="paramname"><em>transition</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> &amp;&#160;</td>
+          <td class="paramname"><em>graphics</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1gpgpu_1_1Gpgpu.html">gpgpu::Gpgpu</a> &amp;&#160;</td>
+          <td class="paramname"><em>compute</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Own both immutable transition endpoints; providers borrowed through <a class="el" href="RPGBalance_8cpp.html#a0f20070157861960141245e3d7018d1d">build()</a>. </p>
+
+<p class="reference">References <a class="el" href="SceneVisibilityProvider_8cpp.html#a7b4888a79ec6bf11e4dab85b0657ac78">graphics</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a038c2e9ee98f30e382d9b946e957aa31" name="a038c2e9ee98f30e382d9b946e957aa31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a038c2e9ee98f30e382d9b946e957aa31">&#9670;&#160;</a></span>build()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1fluids_1_1OceanGpuSpectrum.html">OceanGpuSpectrum</a> &gt; &gt; eve::fluids::OceanGpuSpectrumBuilder::build </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Allocate compiled pipelines and band buffers; Unsupported explicitly selects a caller-chosen CPU path. @cost Pipeline creation plus O(sum N*N) allocation; amortize over sea-state lifetime. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning projection or diagnostic; render-thread-only, no partial publication or retained provider owners. </dd></dl>
+
+<p class="reference">References <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#a43e49f55ddd3825dac2aa431d4bb23ce">eve::gpgpu::createComputeShader()</a>, <a class="el" href="PluginProject_8cpp.html#a626fbf21737ffee7b3c1dbc7af729378">diagnostic</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a11112fd49bc952f7c50a710e5abad6c7">eve::graphics::Graphics::getBackendName()</a>, <a class="el" href="classeve_1_1gpgpu_1_1Gpgpu.html#a63c72a268fc63b1c82e252f7b2dfe221">eve::gpgpu::Gpgpu::isAvailable()</a>, <a class="el" href="FloorTextures_8cpp.html#accc3e5dba688a899c37c57e53edddb7f">layout</a>, <a class="el" href="classeve_1_1gpgpu_1_1Gpgpu.html#ad14faff9d28bde7cb185c94ab336a9fd">eve::gpgpu::Gpgpu::newBuffer()</a>, <a class="el" href="classeve_1_1gpgpu_1_1Gpgpu.html#aec593117117565a3ae8526651d9d3e3a">eve::gpgpu::Gpgpu::newSequence()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#af7dd7f1c2da79b7fc2e1da09588d39ae">eve::graphics::Graphics::onResourcesRetiring()</a>, <a class="el" href="McpActionGuideTools_8cpp.html#a9b170749a1321641073f4bd33c29b458">pack</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a25b842df90aabbfb88f99c68146599af">eve::graphics::Graphics::resourceLifetime()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="GraphicsFoliage_8cpp.html#aa542233122a95f6a5649012a86c7e130">retiring</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, and <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">eve::fluids::ocean_script::vector()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1fluids.html#a7052e3cab650ba645595c97fa64ae898">eve::fluids::exposeOceanRenderTypes()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/fluids/<a class="el" href="OceanGpuSpectrum_8h.html">OceanGpuSpectrum.h</a></li>
+<li>src/modules/fluids/<a class="el" href="OceanGpuSpectrum_8cpp.html">OceanGpuSpectrum.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

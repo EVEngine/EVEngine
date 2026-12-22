@@ -1,0 +1,303 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/engine/devtools/McpRecipeTools.cpp 文件参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_2052808828190f934b76e979ee65af8a.html">engine</a></li><li class="navelem"><a class="el" href="dir_3a7b6b76fa35de02dad03b6cb9ae0de0.html">devtools</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">McpRecipeTools.cpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="McpRecipeTools_8hpp.html">devtools/McpRecipeTools.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="McpToolFamilies_8hpp.html">devtools/McpToolFamilies.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Debugger_8hpp.html">devtools/Debugger.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="McpArgs_8hpp.html">devtools/McpArgs.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="McpJson_8hpp.html">devtools/McpJson.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="McpSceneDirector_8hpp.html">devtools/McpSceneDirector.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="McpSceneLiteral_8hpp.html">devtools/McpSceneLiteral.hpp</a>&quot;</code><br />
+<code>#include &lt;Poco/Dynamic/Var.h&gt;</code><br />
+<code>#include &lt;Poco/JSON/Array.h&gt;</code><br />
+<code>#include &lt;Poco/JSON/Object.h&gt;</code><br />
+<code>#include &lt;Poco/JSON/Parser.h&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1dev" id="r_namespaceeve_1_1dev"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dev.html">eve::dev</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a4ec14048ded68db00de8bd49a00dddf6" id="r_a4ec14048ded68db00de8bd49a00dddf6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dev.html#a4ec14048ded68db00de8bd49a00dddf6">eve::dev::isMcpRecipeTool</a> (std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a4ec14048ded68db00de8bd49a00dddf6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <code>name</code> is <code>eve_recipe_list</code> or <code>eve_recipe_apply</code>.  <br /></td></tr>
+<tr class="separator:a4ec14048ded68db00de8bd49a00dddf6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ade8127e1d15807e32c6f8fe0e94d55ec" id="r_ade8127e1d15807e32c6f8fe0e94d55ec"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dev.html#ade8127e1d15807e32c6f8fe0e94d55ec">eve::dev::callMcpRecipeTool</a> (std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, Poco::JSON::Object::Ptr args)</td></tr>
+<tr class="memdesc:ade8127e1d15807e32c6f8fe0e94d55ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute one recipe tool.  <br /></td></tr>
+<tr class="separator:ade8127e1d15807e32c6f8fe0e94d55ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab800e787c990cfae7e666d0f189f08ed" id="r_ab800e787c990cfae7e666d0f189f08ed"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dev.html#ab800e787c990cfae7e666d0f189f08ed">eve::dev::mcpRecipeToolSchemas</a> ()</td></tr>
+<tr class="memdesc:ab800e787c990cfae7e666d0f189f08ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comma-free MCP tool schema fragments for the recipe family.  <br /></td></tr>
+<tr class="separator:ab800e787c990cfae7e666d0f189f08ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">变量说明</h2>
+<a id="a0010408a6eef5dc04b7e0b93571d7314" name="a0010408a6eef5dc04b7e0b93571d7314"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0010408a6eef5dc04b7e0b93571d7314">&#9670;&#160;</a></span>defaultValue</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double defaultValue</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1procgen_1_1road.html#aba9920711c6303db500b1ac9677bd1a5">eve::procgen::road::bridgeParametersFromParams()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae90fd8253a775e0e1e78bee405cd8754">eve::procgen::comparePointFloatAttribute()</a>, <a class="el" href="classeve_1_1avatar_1_1AvatarInstance.html#a8bb3c10636878a19a42a19f9b11f0026">eve::avatar::AvatarInstance::defineParameter()</a>, <a class="el" href="classeve_1_1procgen_1_1Params.html#a2ad81b79f2651eb8cf2c78f51d0d534e">eve::procgen::Params::getBool()</a>, <a class="el" href="classeve_1_1procgen_1_1Params.html#aaaad0b9bad38ea7378e1b3c41825f101">eve::procgen::Params::getFloat()</a>, <a class="el" href="classeve_1_1stylize_1_1StyleInstance.html#a2baa1f640a54b37b1bad4e7d61704710">eve::stylize::StyleInstance::getFloat()</a>, <a class="el" href="classeve_1_1procgen_1_1Params.html#adcc55d46d8177b000dccba61345441c7">eve::procgen::Params::getInt()</a>, <a class="el" href="classeve_1_1procgen_1_1Grid2D.html#af3aef4604c7eba458e78b0ac85a8051a">eve::procgen::Grid2D::getMeta()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a1264f4b0553b4d58f55854b2eb665236">eve::procgen::MeshBuild::getMeta()</a>, <a class="el" href="classeve_1_1map_1_1Map.html#a923104d7769f3f905fb2d513a6c03d02">eve::map::Map::getObjectProperty()</a>, <a class="el" href="classeve_1_1procgen_1_1Params.html#ace9a1ff0c60ec1111140e72cd40d5e21">eve::procgen::Params::getString()</a>, <a class="el" href="classeve_1_1dialogue_1_1Dialogue.html#a3739226dc9bea8b435bc985f6c8a785d">eve::dialogue::Dialogue::getVarBool()</a>, <a class="el" href="classeve_1_1dialogue_1_1Dialogue.html#a6a500f855fb008bbe9dad994a8d0269e">eve::dialogue::Dialogue::getVarFloat()</a>, <a class="el" href="classeve_1_1dialogue_1_1Dialogue.html#ad575ab0800bde7c4b5b3ed921bec7f24">eve::dialogue::Dialogue::getVarInt()</a>, <a class="el" href="classeve_1_1dialogue_1_1Dialogue.html#aaf2209db6af450463bea8ebcd7892fe8">eve::dialogue::Dialogue::getVarString()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1MeshModifierGraphDomain.html#a7240c12d6dc07ab434802f22b589cca4">eve::procgen_editing::MeshModifierGraphDomain::makeNode()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1PcgPointGraphDomain.html#a5ad431f50a3bee027bffe6ca025d0a83">eve::procgen_editing::PcgPointGraphDomain::makeNode()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#ad894fd48feabe3b44bc840a4876d69dd">eve::procgen::Procgen::mathFloatAttributeHandle()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6d9e05e62e6ef2afa88769c420268f2e">eve::procgen::mathPointFloatAttribute()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a2a982a7da965d8c5e243b5a01efb74bc">eve::procgen::mathPointIntAttribute()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshModifierGraph.html#a3e558c7c5866e63292ae0d98ba14de0b">eve::procgen::MeshModifierGraph::operationParamDefault()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a30ac711ed452eae4489699cffea3c0f4">eve::procgen::readPointFloatChannel()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a78fbcb634f2d91175f6bb52000da8330">eve::procgen_editing::ProcgenScriptDocumentTarget::schema()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1TextureRecipeTarget.html#a0c0b4cacc713cdeafbf7c49641669ce5">eve::procgen_editing::TextureRecipeTarget::schema()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionSchemaFormTarget.html#ae5253927005da04bb10b17b188b3c947">eve::definitions_editing::DefinitionSchemaFormTarget::schema()</a> , 以及 <a class="el" href="classeve_1_1scene__editing_1_1ScenePropertyProvider.html#a564cff2b33d463629947079f10a6f44d">eve::scene_editing::ScenePropertyProvider::schema()</a>.</p>
+
+</div>
+</div>
+<a id="a68344fa88cf4e86b5079fd69a5c22d57" name="a68344fa88cf4e86b5079fd69a5c22d57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68344fa88cf4e86b5079fd69a5c22d57">&#9670;&#160;</a></span>description</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* description</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1fluids.html#aa05f4d875060baa846c35a50243ea92a">eve::fluids::decodeVolumeFluidEmission()</a>, <a class="el" href="namespaceeve_1_1detail.html#aa69518bb33e70075f5cc790cd891082c">eve::detail::failResultExpectation()</a>, <a class="el" href="classeve_1_1tags_1_1GameplayTagRegistry.html#aef13f209b645da1a0d8e9fcfcd4165a6">eve::tags::GameplayTagRegistry::fromValue()</a>, <a class="el" href="classeve_1_1dev_1_1DebugAdapter.html#adfd784500b06ecd743dcc8a606f59955">eve::dev::DebugAdapter::notifyStopped()</a>, <a class="el" href="classeve_1_1graphics_1_1raytracing_1_1VulkanRayTracing.html#a024735bab333c3b3fd2b0063f9282270">eve::graphics::raytracing::VulkanRayTracing::preparePathScene()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a296fc5e50bacf88a6379a23d95b42bee">eve::procgen::registerCastleMeshRecipe()</a>, <a class="el" href="classeve_1_1tags_1_1GameplayTagRegistry.html#a7130c86f49c7f33a4e95f70f59a0483a">eve::tags::GameplayTagRegistry::registerTag()</a>, <a class="el" href="classeve_1_1rpg_1_1ShopCatalogue.html#a08fe13942c9bf85e30896fc5c1e9d7d3">eve::rpg::ShopCatalogue::replaceFromJsonStrict()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#adca807b6d4e1322e75410f824b1e0900">eve::physics::SoftBody3DDefinition::schemaDefinition()</a> , 以及 <a class="el" href="classeve_1_1ui_1_1UI.html#a4dac40dbfb3ce8cf1c5f93fb73270a78">eve::ui::UI::setItemAccessibility()</a>.</p>
+
+</div>
+</div>
+<a id="aeffa2f0815ce90fecbda9aac199143db" name="aeffa2f0815ce90fecbda9aac199143db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeffa2f0815ce90fecbda9aac199143db">&#9670;&#160;</a></span>id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac0d4aa6848a16b5b44f0006e523f3368" name="ac0d4aa6848a16b5b44f0006e523f3368"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0d4aa6848a16b5b44f0006e523f3368">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* kind</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8f8f80d37794cde9472343e4487ba3eb" name="a8f8f80d37794cde9472343e4487ba3eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f8f80d37794cde9472343e4487ba3eb">&#9670;&#160;</a></span>name</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* name</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adebd01bfaa3c95a7128a5a0abb545c0d" name="adebd01bfaa3c95a7128a5a0abb545c0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adebd01bfaa3c95a7128a5a0abb545c0d">&#9670;&#160;</a></span>params</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;RecipeParam&gt; params</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1VolumeDensityGraph.html#aa38ac75ee20b159488ce853abd43c414">eve::graphics::VolumeDensityGraph::addNode()</a>, <a class="el" href="classeve_1_1procgen_1_1EverydayMaterials.html#a699f078e0b772a8fed9bf4c63d0c7c2f">eve::procgen::EverydayMaterials::aluminum()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1FluidSimulationRuntimeApplier.html#a8e3709ec107d2f8a48493a5b95e2ddb1">eve::fluids_editing::FluidSimulationRuntimeApplier::apply()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a6586c509e236a49c3f63efe63e3f630f">eve::procgen::Procgen::applyAlgorithmDefaults()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a76581dd472fd0748339cdceba1eb825b">eve::procgen::road::applyBridgeRecipeDefaults()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html#a66e42c5598e24012f5ad0fdbc195f7b7">eve::procgen::MeshRecipeRegistry::applyDefaults()</a>, <a class="el" href="classeve_1_1procgen_1_1GeneratorRegistry.html#addc93bc6b323feb23488f11e91a3fecb">eve::procgen::GeneratorRegistry::applyDefaults()</a>, <a class="el" href="classeve_1_1procgen_1_1PbrRecipeRegistry.html#a908c7c054eaac5e4ca8550a92bed3254">eve::procgen::PbrRecipeRegistry::applyDefaults()</a>, <a class="el" href="classeve_1_1procgen_1_1TextureRecipeRegistry.html#a2f6f528b013971342cafb48baf05aa0d">eve::procgen::TextureRecipeRegistry::applyDefaults()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a4f8be91bb73fbd9604d38c9a3a01bbe1">eve::procgen::Procgen::applyMeshRecipeDefaults()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#aed4f6ad0e7abf05ee29027cd74215d17">eve::procgen::Procgen::applyPbrRecipeDefaults()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a50eeb2ead8b5dd9479d927d9179b39a2">eve::procgen::Procgen::applyTextureRecipeDefaults()</a>, <a class="el" href="classeve_1_1graphics_1_1GrassField.html#a9f549df39fdefb6c7539fec70990a5f7">eve::graphics::GrassField::bake()</a>, <a class="el" href="classeve_1_1graphics_1_1GrassField.html#a6f864fbda97dc2e116bf6795efad2135">eve::graphics::GrassField::bakePlane()</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1GroomInstance.html#a205e34c90cab6cc7dc3f74a67dd08934">eve::graphics::hair::GroomInstance::bakeProceduralMesh()</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1GroomInstance.html#a1cf173eb1cb6d6ea630806285d66e589">eve::graphics::hair::GroomInstance::bakeProceduralPlane()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#ad9fb14050c5c3f0e267566d5621e9b09">eve::procgen::road::bakeRoadNetworkRecipe()</a>, <a class="el" href="namespaceeve_1_1script_1_1detail.html#ad8306d57c017fdbc1145593852ab5810">eve::script::detail::bindPointer()</a>, <a class="el" href="namespaceeve_1_1script.html#a0a67bb56d9a35bfcb89f01b157ee680b">eve::script::bindPointerMethod()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#aba9920711c6303db500b1ac9677bd1a5">eve::procgen::road::bridgeParametersFromParams()</a>, <a class="el" href="structeve_1_1procgen_1_1ProcgenArtifactOps.html#a9d38bc3fced4c7150df84fcfe03f6ea5">eve::procgen::ProcgenArtifactOps::buildArtifact()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a03bf187fb9e8ec900b7b002ee8d53a08">eve::procgen::Procgen::buildMeshHandle()</a>, <a class="el" href="namespaceeve_1_1graphics_1_1hair.html#a5d9e5b38335d956f250249d811193356">eve::graphics::hair::buildRibbons()</a>, <a class="el" href="namespaceeve_1_1script.html#a071a8dc9106b5e32deb0d1fe48c1d84c">eve::script::callFunction()</a>, <a class="el" href="namespaceeve_1_1script.html#a765b8125b74970ba9d56b00f738cdde0">eve::script::callFunctionResult()</a>, <a class="el" href="classeve_1_1procgen_1_1EverydayMaterials.html#a17270e58f7cd75e7f739b383da83bd79">eve::procgen::EverydayMaterials::castIron()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3263377e4f02b20a2f287069cdbe9b48">eve::procgen::caveMeshGenerator()</a>, <a class="el" href="classeve_1_1procgen_1_1EverydayMaterials.html#ae2d7183acb1bb838964af52e618e66a8">eve::procgen::EverydayMaterials::cement()</a>, <a class="el" href="classeve_1_1procgen_1_1EverydayMaterials.html#ae52cdf1c7dbd02b5537b239cf2cd7e1b">eve::procgen::EverydayMaterials::cloth()</a>, <a class="el" href="classeve_1_1procgen_1_1CloudField.html#ac64f88868c6df3242b59e9358fcb2513">eve::procgen::CloudField::CloudField()</a>, <a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a53c4ae27342a3c68ad30787cc62db3bb">eve::procgen::CloudShadow::CloudShadow()</a>, <a class="el" href="classeve_1_1procgen_1_1CaveGeneration.html#abdc7e748dcb490a464d92b57ccc4219e">eve::procgen::CaveGeneration::configure()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#afc10ead6537b53d9ff34220962369069">eve::graphics::vulkan::Graphics::drawDecal()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a0487cc12a54ed53f62c14d000ad022df">eve::graphics::webgpu::Graphics::drawDecal()</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1GroomInstance.html#aefa372cdfb1fa2be1ec8fcd4411c1809">eve::graphics::hair::GroomInstance::enableGuideSimulation()</a>, <a class="el" href="classeve_1_1fluids_1_1SurfaceFluidRenderData.html#ac2e703d2d58d07277f8f582c28ed8114">eve::fluids::SurfaceFluidRenderData::evaluateMaterial()</a>, <a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#a61d2a219a1a84bb45b09d4d4c86f962e">eve::tensor::onnx_detail::executeQuant()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a7b8f03267782bc584cb7c2b5a3bbb0cd">eve::procgen::exposeGenerationStages()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6197f447d5beb1275ee96a48606e3883">eve::procgen::exposeHexTerrain()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a35761615d265e320c450373da9b036f8">eve::procgen::exposeScriptGeneratorHost()</a>, <a class="el" href="namespaceeve_1_1procgen.html#af5a65225fd2cf2fc43a34e71d7e93f76">eve::procgen::fillDensityField()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#abcaf4fc799057a9b0f6d993e63c315da">eve::graphics::webgpu::Graphics::filterHDRReflectionCubemap()</a>, <a class="el" href="classeve_1_1procgen_1_1BuildKey.html#a3fafdd90e663503ec4572375133b22eb">eve::procgen::BuildKey::forRecipe()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainSampler.html#ac3aa44708d686fd95b89d8a07b38ef6f">eve::procgen::TerrainSampler::fromParams()</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainBands.html#a83d65cf5918a3ecd1d05049a7cc73575">eve::procgen::TerrainBands::fromParams()</a>, <a class="el" href="structeve_1_1procgen_1_1TextureGenContext.html#aba439dc80f745073ce51ebaaaca77bcf">eve::procgen::TextureGenContext::fromParams()</a>, <a class="el" href="structeve_1_1procgen_1_1PbrParams.html#aac5c4217a3cd762f59c07427439a96ec">eve::procgen::PbrParams::fromParams()</a>, <a class="el" href="classeve_1_1procgen_1_1GeneratorRegistry.html#a12d67bddcd1ff5c1486240cb8f26eee2">eve::procgen::GeneratorRegistry::generate()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html#ab0feaafc07add84d87714cdf58107fb4">eve::procgen::MeshRecipeRegistry::generate()</a>, <a class="el" href="classeve_1_1procgen_1_1PbrRecipeRegistry.html#abeab043a9ab2da8a1fe5b00ae6c9bb40">eve::procgen::PbrRecipeRegistry::generate()</a>, <a class="el" href="classeve_1_1procgen_1_1TextureRecipeRegistry.html#a71b1804a9d83ca71e7f5d34f3093c072">eve::procgen::TextureRecipeRegistry::generate()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1TextureRecipePreviewRuntime.html#a4dd11d95baa03a88665bedd84fedf5f8">eve::procgen_editing::TextureRecipePreviewRuntime::generate()</a>, <a class="el" href="classeve_1_1procgen_1_1EverydayMaterials.html#a3b687113490b094c430affa78753f525">eve::procgen::EverydayMaterials::generate()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3bd0fbd84da754dd6c8b77de9c3bf48f">eve::procgen::generateBushMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae06225ab30e725a9f6f3361705dfe5f4">eve::procgen::generateCableChainRope()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a5b5dcb23e9aa08431fcd465ed990413c">eve::procgen::generateCastleArtifact()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa72c756a9a92a8940bb85e548344c93b">eve::procgen::generateFlowerMesh()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#afed668210aa6ae9a6d40eebb88cd1f05">eve::procgen::Procgen::generateHandle()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#aa38b39a38a435570fac17d7dc7495a34">eve::procgen::Procgen::generateHeightmapHandle()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a8fa7ef14284483889dc87024a2a76633">eve::procgen::generateHempRopePbr()</a>, <a class="el" href="namespaceeve_1_1procgen.html#af6965bad9e2d47b361c7659a29cc6a26">eve::procgen::generateHempRopeTexture()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a28f6cb029e6125a4a3144d26abf23c0f">eve::procgen::generateHexPlanetMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a5690d9af28d5224a7f2d30ccf3900118">eve::procgen::generateHexSphere()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a295ce8f5f3c520d9feef8617090c6a5e">eve::procgen::generateHexTerrain()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ac40466dfc2bcb9126431c44f0e7b55f4">eve::procgen::generateHexTerrainArtifact()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3f63f4cf82973fd2f2d95d6db756b3b2">eve::procgen::generateHexTerrainMesh()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a0814ac2fdf14be9b9366fe746d3f9de7">eve::procgen::Procgen::generateImageHandle()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a9e3c264600f5762707b54c471933d5ef">eve::procgen::generateIronChainPbr()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3007a60357a13dbbb86785f7d63b359f">eve::procgen::generateIronChainTexture()</a>, <a class="el" href="namespaceeve_1_1procgen.html#af2fb16fd97c8b7a128fbb793e4c6fa84">eve::procgen::generateLinearStructure()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a85e20f1b8979ca2922830327067c8927">eve::procgen::generateLSystemMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ac353fc2e27d38bd2053a48f306bf0887">eve::procgen::generateMarchingCubesMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ac52ebf3daf91e068bfac1969e5fbe74a">eve::procgen::generateMeshArtifact()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#ae0288a200ade9ceabcdfef8eba7c9823">eve::procgen::Procgen::generateMeshBorrowed()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a66d2039121c6fa10a4956dafa4c9dd4b">eve::procgen::Procgen::generateNormalImageHandle()</a>, <a class="el" href="namespaceeve_1_1graphics_1_1hair.html#a866914b7fdc265df799536421d2950e1">eve::graphics::hair::generateOnMesh()</a>, <a class="el" href="namespaceeve_1_1graphics_1_1hair.html#a619c7f68a296b33b31a55dc39177a033">eve::graphics::hair::generateOnPlane()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a8f921f4a3bf229ba44a83fa5e0b06277">eve::procgen::Procgen::generatePbrMaterialHandle()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aaeaf153a8c2c1669efbac890e48970f5">eve::procgen::generatePbrSet()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a98658123c2897c8baa01ee2c517587e3">eve::procgen::generatePrototypePiece()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad3cf1e5032370d77c327044783056dc1">eve::procgen::generatePrototypeTexture()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a5cb40ceaf807d137268530cc4fe4450c">eve::procgen::road::generateRoadMarkingsTexture()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a25dc1c90caf75da7d87ec338b6b09320">eve::procgen::generateRoadNetworkArtifact()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#ad934b4cd81c62294c59d3d19863ec9f2">eve::procgen::road::generateRoadNetworkMesh()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a596fbf7ff9c112d2fea818202f3ca330">eve::procgen::road::generateRoadNetworkOverlay()</a>, <a class="el" href="namespaceeve_1_1procgen.html#afbd105fa7617076ac1c39c5fd366474c">eve::procgen::generateRockMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#afd215c835b5f8da38095dd2ce93e9e39">eve::procgen::generateSkyscraperMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab8fbad437ea31d0d17cdfb280ea2c073">eve::procgen::generateSteelCablePbr()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a8c49ec80a61a61e4d942018d1a266880">eve::procgen::generateSteelCableTexture()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#aaca740af115bb74d3593e2848b507502">eve::procgen::Procgen::generateTextureBorrowed()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a2c665c9aabec608675ee604dcadd9f90">eve::procgen::generateTileFloorPbr()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ac75e9944dbe1b419793afd916b92b72f">eve::procgen::generateTileFloorTexture()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#aca67006ff74b0345f13907d2b83a3325">eve::procgen::Procgen::generateTo()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa328908cdb7dcd5d553cad7241cfd933">eve::procgen::generateTreeMesh()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a9eb510f21ad772a88e2ccf98c2679ab9">eve::procgen::urban::generateUrbanGrid()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a75d26eb5719d118e963c5d5d644334d1">eve::procgen::urban::generateUrbanMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab8037d016194565b103b642504cc59a5">eve::procgen::generateWaterSplashMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#af5b56922f1623033e65d5b460e6ac82b">eve::procgen::generateWoodFloorPbr()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae270d63b78cc6b43d3254ca6818f3dcc">eve::procgen::generateWoodFloorTexture()</a>, <a class="el" href="structeve_1_1procgen_1_1RecipeDescriptor.html#a81cb3a6ffea1f8bf390cea1fabbc43be">eve::procgen::RecipeDescriptor::getParamCount()</a>, <a class="el" href="classeve_1_1i18n_1_1I18n.html#a24196d3de1fd7c2cbed562b1aa95798f">eve::i18n::I18n::getPluralWithParams()</a>, <a class="el" href="classeve_1_1i18n_1_1I18n.html#a56ac8845624a6508db83ded19f193bb9">eve::i18n::I18n::getWithParams()</a>, <a class="el" href="classeve_1_1procgen_1_1EverydayMaterials.html#a804c6a3141769a14d2e28026c85d7225">eve::procgen::EverydayMaterials::glass()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a10e2d37e159fcd4c564e23de1ec81672">eve::graphics::webgpu::Graphics::gpuDrivenCullEmit()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#aeec502c692719057d9bfe6196709ff82">eve::graphics::webgpu::Graphics::gpuDrivenVgUpload()</a>, <a class="el" href="classeve_1_1dev_1_1LanguageServer.html#ada45a08cbbf3c1ff2db2bff744f96012">eve::dev::LanguageServer::handleMessage()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a1b4e7d2d276bae2740c21310c8d25749">eve::procgen::Procgen::heightmapToGrid()</a>, <a class="el" href="structeve_1_1script_1_1ScriptModuleResolver_1_1Impl.html#ad9806e5883c7eeb7f8b6720b50623343">eve::script::ScriptModuleResolver::Impl::instantiateModule()</a>, <a class="el" href="classeve_1_1procgen_1_1EverydayMaterials.html#afbe3f7c177a7e0f4209b331439be7ec3">eve::procgen::EverydayMaterials::marble()</a>, <a class="el" href="classeve_1_1rpg_1_1balance_1_1RPGBalanceSuite.html#a0f28bb172ed83b72669aed786e256ca4">eve::rpg::balance::RPGBalanceSuite::measure()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab5760f31df2d9921a80f3d85ec4cedf5">eve::procgen::meshAdhereResult()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a9f4d5c18c7725d7d34526bea562c26f5">eve::procgen::meshContactBlendAgainstSurfaceResult()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a381fec699432017bfd0d0da5b31156d2">eve::procgen::meshContactBlendResult()</a>, <a class="el" href="classeve_1_1procgen_1_1EverydayMaterials.html#aa36ef4693afd06645dc7e39cc2e2dc0a">eve::procgen::EverydayMaterials::metal()</a>, <a class="el" href="classeve_1_1fluids_1_1Fluids.html#a8fc77132445849a4198f0874fac5dc38">eve::fluids::Fluids::newSurfaceRenderer()</a>, <a class="el" href="classeve_1_1procgen_1_1EverydayMaterials.html#af30410354c1ec470212e605c237b3283">eve::procgen::EverydayMaterials::paint()</a>, <a class="el" href="classeve_1_1procgen_1_1EverydayMaterials.html#af6913dfdc78e01272c241d3d17c31a81">eve::procgen::EverydayMaterials::paper()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a6752f44e45d06df3d6b22ff8a4394ade">eve::procgen::urban::parseUrbanOptions()</a>, <a class="el" href="classeve_1_1dialogue_1_1Dialogue.html#a9567138ad18c260c34b3932c21e37d81">eve::dialogue::Dialogue::pickLine()</a>, <a class="el" href="classeve_1_1dialogue_1_1Dialogue.html#a0517529e52a608522c53bf84fc089250">eve::dialogue::Dialogue::pickLineWithParams()</a>, <a class="el" href="classeve_1_1procgen_1_1EverydayMaterials.html#a1f0eb11ea4be1d990b5703de231d7b74">eve::procgen::EverydayMaterials::plastic()</a>, <a class="el" href="classeve_1_1dialogue_1_1Dialogue.html#a3e726ea05d998b304c2843097a0d9c20">eve::dialogue::Dialogue::playLine()</a>, <a class="el" href="classeve_1_1dialogue_1_1Dialogue.html#a1e23d9ff1ca000e5556d062072c56706">eve::dialogue::Dialogue::playLineWithParams()</a>, <a class="el" href="classeve_1_1dialogue_1_1Dialogue.html#a3ac01aed90a103440de71abda5546697">eve::dialogue::Dialogue::playPool()</a>, <a class="el" href="classeve_1_1dialogue_1_1Dialogue.html#a82c03574543cc91a1b216b9fec33b6dc">eve::dialogue::Dialogue::playPoolWithParams()</a>, <a class="el" href="classeve_1_1decal__editing_1_1DecalRuntimeBinding.html#a30227be78736959ea255d2cad8ec98b7">eve::decal_editing::DecalRuntimeBinding::publish()</a>, <a class="el" href="structeve_1_1procgen_1_1ProcgenArtifactOps.html#aff55c7cd3a4809df68fbf9419f626338">eve::procgen::ProcgenArtifactOps::publishArtifact()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html#a67ee1c64b5132b3bdfe0112236fe920c">eve::procgen::MeshRecipeRegistry::registerBuiltins()</a>, <a class="el" href="classeve_1_1procgen_1_1TextureRecipeRegistry.html#ae4c5e73786fe368f1890f8d9ab3e83db">eve::procgen::TextureRecipeRegistry::registerBuiltins()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a56499934ca64dd4eae34d465a82295e6">eve::procgen::registerCablePbrRecipes()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a4c6e36ed13467e3866bcc94407c30611">eve::procgen::registerFloorPbrRecipes()</a>, <a class="el" href="classeve_1_1procgen_1_1PbrRecipeRegistry.html#ad9f380a2a81bccbc3711fce133600c51">eve::procgen::PbrRecipeRegistry::registerPbrBuiltins()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ac7adb67499d3776743226f0f5b016c2b">eve::procgen::registerPbrCompositionRecipes()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aae6b7c75edd63d2a83aaa3317e986e0e">eve::procgen::registerPrototypePieceRecipes()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a4ee9e307f6b6f8cf5a2d64476c8c72ba">eve::procgen::registerPrototypeTextureRecipes()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#ae7680459fcedf7ec97bb94d110ba8f24">eve::procgen::road::registerRoadMeshRecipes()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a78633d4ed73d364a3e9b41c7329faf83">eve::procgen::registerVesselRecipes()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#ab5f4b4ef9b7db62a96c434fc627efc3c">eve::procgen::road::resolveRoadRecipeNetwork()</a>, <a class="el" href="classeve_1_1procgen_1_1EverydayMaterials.html#a7274311ca76ad69902f04842b72bc432">eve::procgen::EverydayMaterials::rubber()</a>, <a class="el" href="namespaceeve_1_1graphics_1_1grass.html#ab35a5ead6095b6ac59b25a404bb66605">eve::graphics::grass::samplePoisson()</a>, <a class="el" href="classeve_1_1fluids_1_1ScreenSpaceSurfaceReconstructionAdapter.html#ab1fa9a0d358f08f073e781d784b76c9c">eve::fluids::ScreenSpaceSurfaceReconstructionAdapter::ScreenSpaceSurfaceReconstructionAdapter()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshMergePlan.html#a63c0033bd98b6f3d81bfbd3d30d0dec0">eve::procgen::MeshMergePlan::setContactBlendParams()</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1GroomInstance.html#ac38a423170c303acd9f5e5e5feed7bdc">eve::graphics::hair::GroomInstance::setGuideSimParams()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#aa17a88d45a7266272e969a3f876ad164">eve::procgen::road::setRoadRecipeNetwork()</a>, <a class="el" href="classeve_1_1decal_1_1Decal.html#a742960708e3a35bd65826e9a3a5bd999">eve::decal::Decal::setTextures()</a>, <a class="el" href="classeve_1_1decal_1_1DecalManager.html#a0a10e5f1b034e19afc121d321da22e32">eve::decal::DecalManager::setTextures()</a>, <a class="el" href="classeve_1_1procgen_1_1EverydayMaterials.html#a6b5ca4a1e2a3b786bdc487384db62d16">eve::procgen::EverydayMaterials::steel()</a>, <a class="el" href="classeve_1_1fluids_1_1SurfaceWetnessField.html#a3c06563175ec7a8980db57972dc3bd9d">eve::fluids::SurfaceWetnessField::step()</a>, <a class="el" href="classeve_1_1fluids_1_1SurfaceFluidRenderData.html#a71e274cdc69a430c8c2d3d888f158947">eve::fluids::SurfaceFluidRenderData::update()</a> , 以及 <a class="el" href="classeve_1_1procgen_1_1EverydayMaterials.html#a36aa6d63e6ea7c318768ad7820f967a5">eve::procgen::EverydayMaterials::wood()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

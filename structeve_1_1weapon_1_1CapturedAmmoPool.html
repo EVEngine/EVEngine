@@ -1,0 +1,339 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::weapon::CapturedAmmoPool结构体 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1weapon.html">weapon</a></li><li class="navelem"><a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html">CapturedAmmoPool</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="#pub-attribs">Public 属性</a> &#124;
+<a href="structeve_1_1weapon_1_1CapturedAmmoPool-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::weapon::CapturedAmmoPool结构体 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Detached shared-pool facts. Identity.id is a descriptive scoped name, not the relationship identity.  
+ <a href="structeve_1_1weapon_1_1CapturedAmmoPool.html#details">更多...</a></p>
+
+<p><code>#include &lt;WeaponCapture.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:afe37c4dbecf245c093f78ef399437fc2" id="r_afe37c4dbecf245c093f78ef399437fc2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#afe37c4dbecf245c093f78ef399437fc2">encodeState</a> () const</td></tr>
+<tr class="memdesc:afe37c4dbecf245c093f78ef399437fc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode complete detached pool facts as weapon.ammo-pool v1. @ownership Returns owning values; retains no entity, lifetime record or callback. @thread Caller synchronizes this value; no simulation or provider access.  <br /></td></tr>
+<tr class="separator:afe37c4dbecf245c093f78ef399437fc2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a9da1bed05c3e8f4361da0042bd107528" id="r_a9da1bed05c3e8f4361da0042bd107528"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html">CapturedAmmoPool</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#a9da1bed05c3e8f4361da0042bd107528">prepareState</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#a1b3705f6d903cb95c09c44b49ed511cb">state</a>)</td></tr>
+<tr class="memdesc:a9da1bed05c3e8f4361da0042bd107528"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admit weapon.ammo-pool v1 without creating a pool or binding a weapon.  <br /></td></tr>
+<tr class="separator:a9da1bed05c3e8f4361da0042bd107528"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:a956fa6285c45d99b36916ed0637af84e" id="r_a956fa6285c45d99b36916ed0637af84e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1weapon_1_1AmmoPoolEntity_1_1Identity.html">AmmoPoolEntity::Identity</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#a956fa6285c45d99b36916ed0637af84e">identity</a></td></tr>
+<tr class="separator:a956fa6285c45d99b36916ed0637af84e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b3705f6d903cb95c09c44b49ed511cb" id="r_a1b3705f6d903cb95c09c44b49ed511cb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1weapon_1_1AmmoPoolEntity_1_1State.html">AmmoPoolEntity::State</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#a1b3705f6d903cb95c09c44b49ed511cb">state</a></td></tr>
+<tr class="separator:a1b3705f6d903cb95c09c44b49ed511cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a280669808f876c747d704b2b221147" id="r_a9a280669808f876c747d704b2b221147"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#a9a280669808f876c747d704b2b221147">archiveId</a></td></tr>
+<tr class="memdesc:a9a280669808f876c747d704b2b221147"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checkpoint-local graph reference, independent of the descriptive scoped name.  <br /></td></tr>
+<tr class="separator:a9a280669808f876c747d704b2b221147"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Detached shared-pool facts. Identity.id is a descriptive scoped name, not the relationship identity. </p>
+<dl class="section remark"><dt>备注</dt><dd>archiveId joins aliases within saveEpoch; equal names do not imply equal pools. </dd></dl>
+</div><h2 class="groupheader">成员函数说明</h2>
+<a id="afe37c4dbecf245c093f78ef399437fc2" name="afe37c4dbecf245c093f78ef399437fc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe37c4dbecf245c093f78ef399437fc2">&#9670;&#160;</a></span>encodeState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::weapon::CapturedAmmoPool::encodeState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Encode complete detached pool facts as weapon.ammo-pool v1. @ownership Returns owning values; retains no entity, lifetime record or callback. @thread Caller synchronizes this value; no simulation or provider access. </p>
+<dl class="section return"><dt>返回</dt><dd>Canonical state or nil archive identity; descriptive names need not be unique or nonempty. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>All signed int32 count/max facts are retained, including negative unlimited maxima. Epoch and graph membership belong to the enclosing weapon participant. No restore authority is granted. @cost Copies descriptive strings and allocates a small value tree once per archived pool. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>This value and live worlds remain unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1weapon_1_1AmmoPoolEntity_1_1Identity.html#a07dfd0bbee86d26e6bb300517908f971">eve::weapon::AmmoPoolEntity::Identity::ammoType</a>, <a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#a9a280669808f876c747d704b2b221147">archiveId</a>, <a class="el" href="structeve_1_1weapon_1_1AmmoPoolEntity_1_1State.html#a6eff076c3e527cedc14cdb3456839d86">eve::weapon::AmmoPoolEntity::State::count</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a01bf434ebd585bb785eb5dfa53af33fc">eve::detail::Id128&lt; Tag &gt;::format()</a>, <a class="el" href="structeve_1_1weapon_1_1AmmoPoolEntity_1_1Identity.html#adf9bb935a7544da60034ade781af4ab4">eve::weapon::AmmoPoolEntity::Identity::id</a>, <a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#a956fa6285c45d99b36916ed0637af84e">identity</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a58004ac8af7d8af2511c04500d7b4862">eve::detail::Id128&lt; Tag &gt;::isNil()</a>, <a class="el" href="structeve_1_1weapon_1_1AmmoPoolEntity_1_1State.html#ae773ee43ce2b965db002e3af4f2f4ceb">eve::weapon::AmmoPoolEntity::State::max</a>, <a class="el" href="classeve_1_1Value.html#aec1ab0607c4131a57cf5d0a706aa5d92">eve::Value::object()</a>, <a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#a1b3705f6d903cb95c09c44b49ed511cb">state</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a9da1bed05c3e8f4361da0042bd107528" name="a9da1bed05c3e8f4361da0042bd107528"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9da1bed05c3e8f4361da0042bd107528">&#9670;&#160;</a></span>prepareState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html">CapturedAmmoPool</a> &gt; eve::weapon::CapturedAmmoPool::prepareState </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>state</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Admit weapon.ammo-pool v1 without creating a pool or binding a weapon. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">state</td><td>Synchronous borrowed value; result owns every fact independently afterwards. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Detached facts or unknown version/field, malformed canonical UUID or signed integer overflow. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Strict fields; initial v1 has no implicit migration. Native restore still checks the actual destination and rebuilds lifetime authority. This does not authorize an epoch or graph relationship. @thread No source or target world is accessed; caller synchronizes the borrowed input. @cost Copies descriptive strings once per pool admission, amortized per checkpoint load. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Input and live worlds remain unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a7fcee5707bbd522a569a36747b885fdd">eve::detail::Id128&lt; Tag &gt;::parse()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#a1b3705f6d903cb95c09c44b49ed511cb">state</a> , 以及 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a44766ce89c0a6bd59c7e1860e782fc78">eve::UnknownVersion</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1weapon_1_1WeaponCapture.html#adb835b95465bcdab77dd3e9cfeb37c4b">eve::weapon::WeaponCapture::prepareState()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">类成员变量说明</h2>
+<a id="a9a280669808f876c747d704b2b221147" name="a9a280669808f876c747d704b2b221147"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a280669808f876c747d704b2b221147">&#9670;&#160;</a></span>archiveId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> eve::weapon::CapturedAmmoPool::archiveId</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Checkpoint-local graph reference, independent of the descriptive scoped name. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#afe37c4dbecf245c093f78ef399437fc2">encodeState()</a>.</p>
+
+</div>
+</div>
+<a id="a956fa6285c45d99b36916ed0637af84e" name="a956fa6285c45d99b36916ed0637af84e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a956fa6285c45d99b36916ed0637af84e">&#9670;&#160;</a></span>identity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1weapon_1_1AmmoPoolEntity_1_1Identity.html">AmmoPoolEntity::Identity</a> eve::weapon::CapturedAmmoPool::identity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#afe37c4dbecf245c093f78ef399437fc2">encodeState()</a>.</p>
+
+</div>
+</div>
+<a id="a1b3705f6d903cb95c09c44b49ed511cb" name="a1b3705f6d903cb95c09c44b49ed511cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b3705f6d903cb95c09c44b49ed511cb">&#9670;&#160;</a></span>state</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1weapon_1_1AmmoPoolEntity_1_1State.html">AmmoPoolEntity::State</a> eve::weapon::CapturedAmmoPool::state</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#afe37c4dbecf245c093f78ef399437fc2">encodeState()</a> , 以及 <a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#a9da1bed05c3e8f4361da0042bd107528">prepareState()</a>.</p>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li>src/modules/weapon/<a class="el" href="WeaponCapture_8h.html">WeaponCapture.h</a></li>
+<li>src/modules/weapon/<a class="el" href="WeaponCapture_8cpp.html">WeaponCapture.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

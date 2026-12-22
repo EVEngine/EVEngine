@@ -1,0 +1,411 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::SkyHeightFogParameters Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html">SkyHeightFogParameters</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1graphics_1_1SkyHeightFogParameters-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::SkyHeightFogParameters Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Analytic background height fog in metre units, independent of legacy scene fog.  
+ <a href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#details">More...</a></p>
+
+<p><code>#include &lt;SkyAtmospherePass.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a374112bed6e5fb61128a066dc3715eb2" id="r_a374112bed6e5fb61128a066dc3715eb2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a74b09fdcf18b26aea79409bf319c562c">EVENGINE_API_BACKENDS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a374112bed6e5fb61128a066dc3715eb2">validate</a> () const</td></tr>
+<tr class="memdesc:a374112bed6e5fb61128a066dc3715eb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate finite bounded fog coefficients without mutation.  <br /></td></tr>
+<tr class="separator:a374112bed6e5fb61128a066dc3715eb2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:aba33976d99700c0acfaab1639116d96f" id="r_aba33976d99700c0acfaab1639116d96f"><td class="memItemLeft" align="right" valign="top">std::array&lt; float, 2 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#aba33976d99700c0acfaab1639116d96f">directionalElevationRange</a> {0, 0}</td></tr>
+<tr class="memdesc:aba33976d99700c0acfaab1639116d96f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional directional fog fade over sun direction Y in [-1,1]. Equal endpoints disable fading; otherwise lower/upper endpoints produce zero/full authored color. Only directionalInscattering is scaled; physical atmospheric transmittance remains independent.  <br /></td></tr>
+<tr class="separator:aba33976d99700c0acfaab1639116d96f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9154964726cfa73b8820e4a80055412" id="r_ae9154964726cfa73b8820e4a80055412"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#ae9154964726cfa73b8820e4a80055412">densityPerMetre</a> = 0</td></tr>
+<tr class="separator:ae9154964726cfa73b8820e4a80055412"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9bc76035cc2c806722631a88f6db176" id="r_ac9bc76035cc2c806722631a88f6db176"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#ac9bc76035cc2c806722631a88f6db176">heightFalloffPerMetre</a> = .006<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ac9bc76035cc2c806722631a88f6db176"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa666245aaed213580ca884ebeb1beb5a" id="r_aa666245aaed213580ca884ebeb1beb5a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#aa666245aaed213580ca884ebeb1beb5a">baseHeightMetres</a> = -1.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:aa666245aaed213580ca884ebeb1beb5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23b18765ed5e1ecc7f13adf8814fe01a" id="r_a23b18765ed5e1ecc7f13adf8814fe01a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a23b18765ed5e1ecc7f13adf8814fe01a">startDistanceMetres</a> = 73.4803369<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a23b18765ed5e1ecc7f13adf8814fe01a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a13f09930c17b8a1bb426b8aa837a5c17" id="r_a13f09930c17b8a1bb426b8aa837a5c17"><td class="memItemLeft" align="right" valign="top">std::array&lt; float, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a13f09930c17b8a1bb426b8aa837a5c17">inscattering</a> {0, 0, 0}</td></tr>
+<tr class="separator:a13f09930c17b8a1bb426b8aa837a5c17"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad346bcbe7c7bf13e32ba11b63822b549" id="r_ad346bcbe7c7bf13e32ba11b63822b549"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#ad346bcbe7c7bf13e32ba11b63822b549">maximumOpacity</a> = 1</td></tr>
+<tr class="separator:ad346bcbe7c7bf13e32ba11b63822b549"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e6016392e6599cfbb816d45210689c1" id="r_a0e6016392e6599cfbb816d45210689c1"><td class="memItemLeft" align="right" valign="top">std::array&lt; float, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a0e6016392e6599cfbb816d45210689c1">directionalInscattering</a> {.78809762<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, .64244735<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, .55544519<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:a0e6016392e6599cfbb816d45210689c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d4aa36c86a92eac378d3217191305d3" id="r_a9d4aa36c86a92eac378d3217191305d3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a9d4aa36c86a92eac378d3217191305d3">directionalExponent</a> = 5</td></tr>
+<tr class="separator:a9d4aa36c86a92eac378d3217191305d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab856e303664a3b5bc09c83b61a36ed9e" id="r_ab856e303664a3b5bc09c83b61a36ed9e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#ab856e303664a3b5bc09c83b61a36ed9e">directionalStartDistanceMetres</a> = 100</td></tr>
+<tr class="separator:ab856e303664a3b5bc09c83b61a36ed9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d21600aaf252b96d3d670af6f920a4b" id="r_a3d21600aaf252b96d3d670af6f920a4b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a3d21600aaf252b96d3d670af6f920a4b">atmosphereContribution</a> = 2.3<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a3d21600aaf252b96d3d670af6f920a4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6707bb08ed908cc87310e7bfdaab6fe" id="r_aa6707bb08ed908cc87310e7bfdaab6fe"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#aa6707bb08ed908cc87310e7bfdaab6fe">skyDistanceMetres</a> = 100000</td></tr>
+<tr class="separator:aa6707bb08ed908cc87310e7bfdaab6fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Analytic background height fog in metre units, independent of legacy scene fog. </p>
+<p>Density zero disables the layer. Ambient lighting is derived from the same atmosphere and sun. This value is not a scene-geometry fog pass or a volumetric scattering volume. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a374112bed6e5fb61128a066dc3715eb2" name="a374112bed6e5fb61128a066dc3715eb2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a374112bed6e5fb61128a066dc3715eb2">&#9670;&#160;</a></span>validate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::SkyHeightFogParameters::validate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate finite bounded fog coefficients without mutation. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a3d21600aaf252b96d3d670af6f920a4b">atmosphereContribution</a>, <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#aa666245aaed213580ca884ebeb1beb5a">baseHeightMetres</a>, <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#ae9154964726cfa73b8820e4a80055412">densityPerMetre</a>, <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#aba33976d99700c0acfaab1639116d96f">directionalElevationRange</a>, <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a9d4aa36c86a92eac378d3217191305d3">directionalExponent</a>, <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a0e6016392e6599cfbb816d45210689c1">directionalInscattering</a>, <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#ab856e303664a3b5bc09c83b61a36ed9e">directionalStartDistanceMetres</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#ac9bc76035cc2c806722631a88f6db176">heightFalloffPerMetre</a>, <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a13f09930c17b8a1bb426b8aa837a5c17">inscattering</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#ad346bcbe7c7bf13e32ba11b63822b549">maximumOpacity</a>, <a class="el" href="LanguageIndex_8cpp.html#ad73a08b362d03aef0cbf46e78c9c0631">range</a>, <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#aa6707bb08ed908cc87310e7bfdaab6fe">skyDistanceMetres</a>, <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a23b18765ed5e1ecc7f13adf8814fe01a">startDistanceMetres</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyAtmosphereParameters.html#a9ac9d04fcf30a0c5f98c94882d9359bb">eve::graphics::SkyAtmosphereParameters::validate()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a3d21600aaf252b96d3d670af6f920a4b" name="a3d21600aaf252b96d3d670af6f920a4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d21600aaf252b96d3d670af6f920a4b">&#9670;&#160;</a></span>atmosphereContribution</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::SkyHeightFogParameters::atmosphereContribution = 2.3<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a374112bed6e5fb61128a066dc3715eb2">validate()</a>.</p>
+
+</div>
+</div>
+<a id="aa666245aaed213580ca884ebeb1beb5a" name="aa666245aaed213580ca884ebeb1beb5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa666245aaed213580ca884ebeb1beb5a">&#9670;&#160;</a></span>baseHeightMetres</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::SkyHeightFogParameters::baseHeightMetres = -1.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a374112bed6e5fb61128a066dc3715eb2">validate()</a>.</p>
+
+</div>
+</div>
+<a id="ae9154964726cfa73b8820e4a80055412" name="ae9154964726cfa73b8820e4a80055412"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9154964726cfa73b8820e4a80055412">&#9670;&#160;</a></span>densityPerMetre</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::SkyHeightFogParameters::densityPerMetre = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a374112bed6e5fb61128a066dc3715eb2">validate()</a>, and <a class="el" href="structeve_1_1graphics_1_1SkyAtmosphereParameters.html#a9ac9d04fcf30a0c5f98c94882d9359bb">eve::graphics::SkyAtmosphereParameters::validate()</a>.</p>
+
+</div>
+</div>
+<a id="aba33976d99700c0acfaab1639116d96f" name="aba33976d99700c0acfaab1639116d96f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba33976d99700c0acfaab1639116d96f">&#9670;&#160;</a></span>directionalElevationRange</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;float, 2&gt; eve::graphics::SkyHeightFogParameters::directionalElevationRange {0, 0}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Optional directional fog fade over sun direction Y in [-1,1]. Equal endpoints disable fading; otherwise lower/upper endpoints produce zero/full authored color. Only directionalInscattering is scaled; physical atmospheric transmittance remains independent. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a374112bed6e5fb61128a066dc3715eb2">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a9d4aa36c86a92eac378d3217191305d3" name="a9d4aa36c86a92eac378d3217191305d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d4aa36c86a92eac378d3217191305d3">&#9670;&#160;</a></span>directionalExponent</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::SkyHeightFogParameters::directionalExponent = 5</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a374112bed6e5fb61128a066dc3715eb2">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a0e6016392e6599cfbb816d45210689c1" name="a0e6016392e6599cfbb816d45210689c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e6016392e6599cfbb816d45210689c1">&#9670;&#160;</a></span>directionalInscattering</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;float, 3&gt; eve::graphics::SkyHeightFogParameters::directionalInscattering {.78809762<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, .64244735<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, .55544519<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a374112bed6e5fb61128a066dc3715eb2">validate()</a>.</p>
+
+</div>
+</div>
+<a id="ab856e303664a3b5bc09c83b61a36ed9e" name="ab856e303664a3b5bc09c83b61a36ed9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab856e303664a3b5bc09c83b61a36ed9e">&#9670;&#160;</a></span>directionalStartDistanceMetres</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::SkyHeightFogParameters::directionalStartDistanceMetres = 100</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a374112bed6e5fb61128a066dc3715eb2">validate()</a>.</p>
+
+</div>
+</div>
+<a id="ac9bc76035cc2c806722631a88f6db176" name="ac9bc76035cc2c806722631a88f6db176"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9bc76035cc2c806722631a88f6db176">&#9670;&#160;</a></span>heightFalloffPerMetre</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::SkyHeightFogParameters::heightFalloffPerMetre = .006<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a374112bed6e5fb61128a066dc3715eb2">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a13f09930c17b8a1bb426b8aa837a5c17" name="a13f09930c17b8a1bb426b8aa837a5c17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13f09930c17b8a1bb426b8aa837a5c17">&#9670;&#160;</a></span>inscattering</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;float, 3&gt; eve::graphics::SkyHeightFogParameters::inscattering {0, 0, 0}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a374112bed6e5fb61128a066dc3715eb2">validate()</a>.</p>
+
+</div>
+</div>
+<a id="ad346bcbe7c7bf13e32ba11b63822b549" name="ad346bcbe7c7bf13e32ba11b63822b549"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad346bcbe7c7bf13e32ba11b63822b549">&#9670;&#160;</a></span>maximumOpacity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::SkyHeightFogParameters::maximumOpacity = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a374112bed6e5fb61128a066dc3715eb2">validate()</a>.</p>
+
+</div>
+</div>
+<a id="aa6707bb08ed908cc87310e7bfdaab6fe" name="aa6707bb08ed908cc87310e7bfdaab6fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6707bb08ed908cc87310e7bfdaab6fe">&#9670;&#160;</a></span>skyDistanceMetres</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::SkyHeightFogParameters::skyDistanceMetres = 100000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a374112bed6e5fb61128a066dc3715eb2">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a23b18765ed5e1ecc7f13adf8814fe01a" name="a23b18765ed5e1ecc7f13adf8814fe01a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23b18765ed5e1ecc7f13adf8814fe01a">&#9670;&#160;</a></span>startDistanceMetres</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::SkyHeightFogParameters::startDistanceMetres = 73.4803369<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyHeightFogParameters.html#a374112bed6e5fb61128a066dc3715eb2">validate()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/graphics/sky/<a class="el" href="SkyAtmospherePass_8h.html">SkyAtmospherePass.h</a></li>
+<li>src/modules/graphics/sky/<a class="el" href="SkyAtmosphereLuts_8cpp.html">SkyAtmosphereLuts.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

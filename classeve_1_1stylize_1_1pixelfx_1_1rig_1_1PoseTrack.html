@@ -1,0 +1,490 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::rig::PoseTrack类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html">rig</a></li><li class="navelem"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html">PoseTrack</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::rig::PoseTrack类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Immutable owning compiled pose track; sample time is supplied explicitly.  
+ <a href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html#details">更多...</a></p>
+
+<p><code>#include &lt;Rig.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack_1_1State.html">State</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a585f9e8d43451be691550ac58acc22d4" id="r_a585f9e8d43451be691550ac58acc22d4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html#a585f9e8d43451be691550ac58acc22d4">~PoseTrack</a> ()</td></tr>
+<tr class="memdesc:a585f9e8d43451be691550ac58acc22d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release compiled keys; previously sampled poses are independent.  <br /></td></tr>
+<tr class="separator:a585f9e8d43451be691550ac58acc22d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abea80c728f007e5ccbc3d6a7538a27d0" id="r_abea80c728f007e5ccbc3d6a7538a27d0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html#abea80c728f007e5ccbc3d6a7538a27d0">PoseTrack</a> (<a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html">PoseTrack</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:abea80c728f007e5ccbc3d6a7538a27d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer compiled ownership; source is valid only for destruction/assignment.  <br /></td></tr>
+<tr class="separator:abea80c728f007e5ccbc3d6a7538a27d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a844d0499c2981acd554702a51120194a" id="r_a844d0499c2981acd554702a51120194a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html">PoseTrack</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html#a844d0499c2981acd554702a51120194a">operator=</a> (<a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html">PoseTrack</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a844d0499c2981acd554702a51120194a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release current keys and transfer ownership.  <br /></td></tr>
+<tr class="separator:a844d0499c2981acd554702a51120194a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1628d76c1746fa560337eb84071ae839" id="r_a1628d76c1746fa560337eb84071ae839"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html#a1628d76c1746fa560337eb84071ae839">PoseTrack</a> (const <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html">PoseTrack</a> &amp;)=delete</td></tr>
+<tr class="separator:a1628d76c1746fa560337eb84071ae839"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5ea580737d2d5624be5dc9f442c9635" id="r_ab5ea580737d2d5624be5dc9f442c9635"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html">PoseTrack</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html#ab5ea580737d2d5624be5dc9f442c9635">operator=</a> (const <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html">PoseTrack</a> &amp;)=delete</td></tr>
+<tr class="separator:ab5ea580737d2d5624be5dc9f442c9635"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a816fe4621af143cc3ef2ddb9ee99ae4e" id="r_a816fe4621af143cc3ef2ddb9ee99ae4e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html#a816fe4621af143cc3ef2ddb9ee99ae4e">sample</a> (double seconds) const</td></tr>
+<tr class="memdesc:a816fe4621af143cc3ef2ddb9ee99ae4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample source 12-FPS held limbs with smoothly interpolated floor position.  <br /></td></tr>
+<tr class="separator:a816fe4621af143cc3ef2ddb9ee99ae4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad33cd301889f5a36351f5909b9bd14cb" id="r_ad33cd301889f5a36351f5909b9bd14cb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html">AuthoredPose</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html#ad33cd301889f5a36351f5909b9bd14cb">sampleAuthored</a> (double seconds) const</td></tr>
+<tr class="memdesc:ad33cd301889f5a36351f5909b9bd14cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample the same interpolation with source defined-property presence for Act shadow/carrying composition.  <br /></td></tr>
+<tr class="separator:ad33cd301889f5a36351f5909b9bd14cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe675ebe0882242191731c93273539f8" id="r_abe675ebe0882242191731c93273539f8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html#abe675ebe0882242191731c93273539f8">isHeld</a> (double seconds) const</td></tr>
+<tr class="memdesc:abe675ebe0882242191731c93273539f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query the source held-pose condition at explicit time; no mutable state or callbacks. @cost Linear key search with fixed scalar comparisons; no raster allocation.  <br /></td></tr>
+<tr class="separator:abe675ebe0882242191731c93273539f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a7c81e1918e8f9bff317128ee2e70afc6" id="r_a7c81e1918e8f9bff317128ee2e70afc6"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html">PoseTrack</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html#a7c81e1918e8f9bff317128ee2e70afc6">prepare</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>)</td></tr>
+<tr class="memdesc:a7c81e1918e8f9bff317128ee2e70afc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare an owning eve.pixelfx.pose-track v1 schema/version/keys document.  <br /></td></tr>
+<tr class="separator:a7c81e1918e8f9bff317128ee2e70afc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Immutable owning compiled pose track; sample time is supplied explicitly. </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a585f9e8d43451be691550ac58acc22d4" name="a585f9e8d43451be691550ac58acc22d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a585f9e8d43451be691550ac58acc22d4">&#9670;&#160;</a></span>~PoseTrack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::pixelfx::rig::PoseTrack::~PoseTrack </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release compiled keys; previously sampled poses are independent. </p>
+
+</div>
+</div>
+<a id="abea80c728f007e5ccbc3d6a7538a27d0" name="abea80c728f007e5ccbc3d6a7538a27d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abea80c728f007e5ccbc3d6a7538a27d0">&#9670;&#160;</a></span>PoseTrack() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::pixelfx::rig::PoseTrack::PoseTrack </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html">PoseTrack</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer compiled ownership; source is valid only for destruction/assignment. </p>
+
+</div>
+</div>
+<a id="a1628d76c1746fa560337eb84071ae839" name="a1628d76c1746fa560337eb84071ae839"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1628d76c1746fa560337eb84071ae839">&#9670;&#160;</a></span>PoseTrack() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::pixelfx::rig::PoseTrack::PoseTrack </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html">PoseTrack</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="abe675ebe0882242191731c93273539f8" name="abe675ebe0882242191731c93273539f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe675ebe0882242191731c93273539f8">&#9670;&#160;</a></span>isHeld()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; bool &gt; eve::stylize::pixelfx::rig::PoseTrack::isHeld </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>seconds</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Query the source held-pose condition at explicit time; no mutable state or callbacks. @cost Linear key search with fixed scalar comparisons; no raster allocation. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve.html#a835e96ad5cbfc3e4c4c391a6d039e0c7a902b0d55fddef6f8d651fe1035b7d4bd">eve::Error</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1stylize.html#ae9234a824a58198e750a1b3036042ba5">eve::stylize::exposePixelFx()</a>.</p>
+
+</div>
+</div>
+<a id="ab5ea580737d2d5624be5dc9f442c9635" name="ab5ea580737d2d5624be5dc9f442c9635"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5ea580737d2d5624be5dc9f442c9635">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html">PoseTrack</a> &amp; eve::stylize::pixelfx::rig::PoseTrack::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html">PoseTrack</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a844d0499c2981acd554702a51120194a" name="a844d0499c2981acd554702a51120194a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a844d0499c2981acd554702a51120194a">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html">PoseTrack</a> &amp; eve::stylize::pixelfx::rig::PoseTrack::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html">PoseTrack</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release current keys and transfer ownership. </p>
+
+</div>
+</div>
+<a id="a7c81e1918e8f9bff317128ee2e70afc6" name="a7c81e1918e8f9bff317128ee2e70afc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c81e1918e8f9bff317128ee2e70afc6">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html">PoseTrack</a> &gt; eve::stylize::pixelfx::rig::PoseTrack::prepare </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>document</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare an owning eve.pixelfx.pose-track v1 schema/version/keys document. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">document</td><td>Borrowed only during synchronous validation; no <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a> nodes survive. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Immutable compiled track or field diagnostic; no partial publication. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>Equal-time keys are preserved in source order; decreasing times reject. Allocation failure may throw std::bad_alloc. @cost Copies and compiles up to 4096 authored keys once, amortized over sampling. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a07db64c3fb3bed73ccdefa1a0c831239">eve::stylize::pixelfx::rig::decodePose()</a>, <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, <a class="el" href="BattleControl_8cpp.html#aeab8fb65bf7593cd8b7f00fb67d2dc09">entries</a>, <a class="el" href="namespaceeve.html#a835e96ad5cbfc3e4c4c391a6d039e0c7a902b0d55fddef6f8d651fe1035b7d4bd">eve::Error</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="ECS_8cpp.html#acf26f1505f276ea0dbf631c4bf19727a">fields</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack_1_1State.html#a3e14626da56a31dc1400b333107921b7aefeb369cccbd560588a756610865664c">eve::stylize::pixelfx::rig::PoseTrack::State::In</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack_1_1State.html#a3e14626da56a31dc1400b333107921b7a4803e6b9e63dabf04de980788d6a13c4">eve::stylize::pixelfx::rig::PoseTrack::State::Line</a>, <a class="el" href="classeve_1_1Value.html#aec1ab0607c4131a57cf5d0a706aa5d92">eve::Value::object()</a>, <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack_1_1State.html#a3e14626da56a31dc1400b333107921b7a7c147cda9e49590f6abe83d118b7353b">eve::stylize::pixelfx::rig::PoseTrack::State::Out</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack_1_1State.html#a3e14626da56a31dc1400b333107921b7ae510cdf33cd497134b47b9316314d4b4">eve::stylize::pixelfx::rig::PoseTrack::State::Smooth</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack_1_1State.html#a3e14626da56a31dc1400b333107921b7a9ad09a90c3dbf80bdf18cf666f9d323e">eve::stylize::pixelfx::rig::PoseTrack::State::Snap</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack_1_1State_1_1Key.html#a92b829eb4fe07b482573ed8ae28e49a1">eve::stylize::pixelfx::rig::PoseTrack::State::Key::time</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a44766ce89c0a6bd59c7e1860e782fc78">eve::UnknownVersion</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a> , 以及 <a class="el" href="PluginProject_8cpp.html#a728b969e374aba4020e39aea7e02e64f">version</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1stylize.html#ae9234a824a58198e750a1b3036042ba5">eve::stylize::exposePixelFx()</a>.</p>
+
+</div>
+</div>
+<a id="a816fe4621af143cc3ef2ddb9ee99ae4e" name="a816fe4621af143cc3ef2ddb9ee99ae4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a816fe4621af143cc3ef2ddb9ee99ae4e">&#9670;&#160;</a></span>sample()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pose.html">Pose</a> &gt; eve::stylize::pixelfx::rig::PoseTrack::sample </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>seconds</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sample source 12-FPS held limbs with smoothly interpolated floor position. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">seconds</td><td>Explicit finite track time within -1e12..1e12; no clock or RNG is consulted. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Owning effective rig pose; weapon/boolean metadata holds until the later key. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>Const reads have no mutable cache, retained references, callbacks or allocation. @cost Linear key search and a fixed scalar-field pass per sample; no raster work. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html#ad33cd301889f5a36351f5909b9bd14cb">sampleAuthored()</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1stylize.html#ae9234a824a58198e750a1b3036042ba5">eve::stylize::exposePixelFx()</a>.</p>
+
+</div>
+</div>
+<a id="ad33cd301889f5a36351f5909b9bd14cb" name="ad33cd301889f5a36351f5909b9bd14cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad33cd301889f5a36351f5909b9bd14cb">&#9670;&#160;</a></span>sampleAuthored()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html">AuthoredPose</a> &gt; eve::stylize::pixelfx::rig::PoseTrack::sampleAuthored </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>seconds</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sample the same interpolation with source defined-property presence for Act shadow/carrying composition. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">seconds</td><td>Explicit finite time in -1e12..1e12; invalid time returns a field diagnostic. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Independent owning effective pose and source property mask, valid after track destruction/move. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>Const reads are thread-safe; no retained pointers, callbacks, mutable cache or allocation. @cost Same linear key search and fixed field pass as sample; no raster work. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="namespaceeve.html#a835e96ad5cbfc3e4c4c391a6d039e0c7a902b0d55fddef6f8d651fe1035b7d4bd">eve::Error</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="ECS_8cpp.html#acf26f1505f276ea0dbf631c4bf19727a">fields</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack_1_1State.html#a3e14626da56a31dc1400b333107921b7aefeb369cccbd560588a756610865664c">eve::stylize::pixelfx::rig::PoseTrack::State::In</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack_1_1State.html#a3e14626da56a31dc1400b333107921b7a4803e6b9e63dabf04de980788d6a13c4">eve::stylize::pixelfx::rig::PoseTrack::State::Line</a>, <a class="el" href="Rig_8cpp.html#a570dacd6ea00e9e4e72df92a449c0138">member</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack_1_1State.html#a3e14626da56a31dc1400b333107921b7a7c147cda9e49590f6abe83d118b7353b">eve::stylize::pixelfx::rig::PoseTrack::State::Out</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html#a9942c6e52bf8c20154541c96a3d35ac7">eve::stylize::pixelfx::rig::AuthoredPose::pose</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a6bb124869113d5eac71374620af00932">eve::stylize::pixelfx::smooth()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack_1_1State.html#a3e14626da56a31dc1400b333107921b7a9ad09a90c3dbf80bdf18cf666f9d323e">eve::stylize::pixelfx::rig::PoseTrack::State::Snap</a>, <a class="el" href="Rig_8cpp.html#ad3aa347ea9d917720c9c166eaf866eb4">stand</a>, <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba02129bb861061d1a052c592e2dc6b383">eve::stylize::pixelfx::rig::X</a> , 以及 <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba57cec4137b614c87cb4e24a3d003a3e0">eve::stylize::pixelfx::rig::Y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html#a816fe4621af143cc3ef2ddb9ee99ae4e">sample()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/stylize/pixelfx/<a class="el" href="Rig_8h.html">Rig.h</a></li>
+<li>src/modules/stylize/pixelfx/<a class="el" href="Rig_8cpp.html">Rig.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

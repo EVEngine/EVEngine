@@ -1,0 +1,348 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editing::DomainOperation结构体 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editing.html">editing</a></li><li class="navelem"><a class="el" href="structeve_1_1editing_1_1DomainOperation.html">DomainOperation</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public 属性</a> &#124;
+<a href="structeve_1_1editing_1_1DomainOperation-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::editing::DomainOperation结构体 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="structeve_1_1editing_1_1DomainOperation.html" title="DomainOperation public API.">DomainOperation</a> public API.  
+ <a href="structeve_1_1editing_1_1DomainOperation.html#details">更多...</a></p>
+
+<p><code>#include &lt;EditingProtocol.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:a3494c9a2a799765f02e0dd075a639aa4" id="r_a3494c9a2a799765f02e0dd075a639aa4"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1DomainOperation.html#a3494c9a2a799765f02e0dd075a639aa4">type</a></td></tr>
+<tr class="separator:a3494c9a2a799765f02e0dd075a639aa4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2d482c8d18f88d4b0fae14d56d0c858" id="r_aa2d482c8d18f88d4b0fae14d56d0c858"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1DomainOperation.html#aa2d482c8d18f88d4b0fae14d56d0c858">inverseType</a></td></tr>
+<tr class="separator:aa2d482c8d18f88d4b0fae14d56d0c858"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa62c37b7885f279874c56f7f5d96022" id="r_aaa62c37b7885f279874c56f7f5d96022"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editing.html#a2b0f525a0b733bb08ccf8109b114213b">TargetId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1DomainOperation.html#aaa62c37b7885f279874c56f7f5d96022">target</a></td></tr>
+<tr class="separator:aaa62c37b7885f279874c56f7f5d96022"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c641fa2c3cb89009a96cfd545c3af5d" id="r_a8c641fa2c3cb89009a96cfd545c3af5d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1editing_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1DomainOperation.html#a8c641fa2c3cb89009a96cfd545c3af5d">payload</a></td></tr>
+<tr class="separator:a8c641fa2c3cb89009a96cfd545c3af5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd81d4863040ae382be2fe93f7c222a5" id="r_acd81d4863040ae382be2fe93f7c222a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1editing_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1DomainOperation.html#acd81d4863040ae382be2fe93f7c222a5">inverse</a></td></tr>
+<tr class="separator:acd81d4863040ae382be2fe93f7c222a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b3531ede06009e116bcc9dda7fbb060" id="r_a1b3531ede06009e116bcc9dda7fbb060"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1DomainOperation.html#a1b3531ede06009e116bcc9dda7fbb060">hasInverse</a> = false</td></tr>
+<tr class="separator:a1b3531ede06009e116bcc9dda7fbb060"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2ad69c340f41b97e3c18ea6ab633155" id="r_ab2ad69c340f41b97e3c18ea6ab633155"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1editing_1_1ObjectRefValue.html">ObjectRefValue</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1DomainOperation.html#ab2ad69c340f41b97e3c18ea6ab633155">affectedObjects</a></td></tr>
+<tr class="separator:ab2ad69c340f41b97e3c18ea6ab633155"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a22bd8e8f8a85e2ca298433bdf320aead" id="r_a22bd8e8f8a85e2ca298433bdf320aead"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1DomainOperation.html#a22bd8e8f8a85e2ca298433bdf320aead">affectedProperties</a></td></tr>
+<tr class="separator:a22bd8e8f8a85e2ca298433bdf320aead"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab53ef611c90f3f72dacdbbbe4240a823" id="r_ab53ef611c90f3f72dacdbbbe4240a823"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1DomainOperation.html#ab53ef611c90f3f72dacdbbbe4240a823">mergeKey</a></td></tr>
+<tr class="separator:ab53ef611c90f3f72dacdbbbe4240a823"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p><a class="el" href="structeve_1_1editing_1_1DomainOperation.html" title="DomainOperation public API.">DomainOperation</a> public API. </p>
+</div><h2 class="groupheader">类成员变量说明</h2>
+<a id="ab2ad69c340f41b97e3c18ea6ab633155" name="ab2ad69c340f41b97e3c18ea6ab633155"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2ad69c340f41b97e3c18ea6ab633155">&#9670;&#160;</a></span>affectedObjects</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1editing_1_1ObjectRefValue.html">ObjectRefValue</a>&gt; eve::editing::DomainOperation::affectedObjects</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1editor_1_1ScenePrefabService.html#abfce639975d76400ca1b9a183fbbff7a">eve::editor::ScenePrefabService::instantiate()</a>.</p>
+
+</div>
+</div>
+<a id="a22bd8e8f8a85e2ca298433bdf320aead" name="a22bd8e8f8a85e2ca298433bdf320aead"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22bd8e8f8a85e2ca298433bdf320aead">&#9670;&#160;</a></span>affectedProperties</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::string&gt; eve::editing::DomainOperation::affectedProperties</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1b3531ede06009e116bcc9dda7fbb060" name="a1b3531ede06009e116bcc9dda7fbb060"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b3531ede06009e116bcc9dda7fbb060">&#9670;&#160;</a></span>hasInverse</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::editing::DomainOperation::hasInverse = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1editor_1_1ScenePrefabService.html#abfce639975d76400ca1b9a183fbbff7a">eve::editor::ScenePrefabService::instantiate()</a>.</p>
+
+</div>
+</div>
+<a id="acd81d4863040ae382be2fe93f7c222a5" name="acd81d4863040ae382be2fe93f7c222a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd81d4863040ae382be2fe93f7c222a5">&#9670;&#160;</a></span>inverse</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1editing_1_1Value.html">Value</a> eve::editing::DomainOperation::inverse</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1editor_1_1ScenePrefabService.html#abfce639975d76400ca1b9a183fbbff7a">eve::editor::ScenePrefabService::instantiate()</a>.</p>
+
+</div>
+</div>
+<a id="aa2d482c8d18f88d4b0fae14d56d0c858" name="aa2d482c8d18f88d4b0fae14d56d0c858"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2d482c8d18f88d4b0fae14d56d0c858">&#9670;&#160;</a></span>inverseType</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::editing::DomainOperation::inverseType</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1editor_1_1ScenePrefabService.html#abfce639975d76400ca1b9a183fbbff7a">eve::editor::ScenePrefabService::instantiate()</a>.</p>
+
+</div>
+</div>
+<a id="ab53ef611c90f3f72dacdbbbe4240a823" name="ab53ef611c90f3f72dacdbbbe4240a823"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab53ef611c90f3f72dacdbbbe4240a823">&#9670;&#160;</a></span>mergeKey</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::editing::DomainOperation::mergeKey</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8c641fa2c3cb89009a96cfd545c3af5d" name="a8c641fa2c3cb89009a96cfd545c3af5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c641fa2c3cb89009a96cfd545c3af5d">&#9670;&#160;</a></span>payload</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1editing_1_1Value.html">Value</a> eve::editing::DomainOperation::payload</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1procgen__editing_1_1PcgInstancePublisher.html#ae9d6abea03a75d060e2bd8f2d1fd53fb">eve::procgen_editing::PcgInstancePublisher::apply()</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#aa3ade714805e4cd800867ae5f1ff05e8">eve::editor::EditorCurveDocument::applyDomainOperation()</a>, <a class="el" href="classeve_1_1editor_1_1ProjectSettingsTarget.html#adfd88bbee05a54efe85f20501d645ac7">eve::editor::ProjectSettingsTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1map__editing_1_1MapDocumentTarget.html#ae8000e764510d0365381b05868c77acf">eve::map_editing::MapDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1social__editing_1_1SocialDocumentTarget.html#a6f13f436e261e27189a92b0b4f09d2b3">eve::social_editing::SocialDocumentTarget::applyDomainOperation()</a> , 以及 <a class="el" href="classeve_1_1editor_1_1ScenePrefabService.html#abfce639975d76400ca1b9a183fbbff7a">eve::editor::ScenePrefabService::instantiate()</a>.</p>
+
+</div>
+</div>
+<a id="aaa62c37b7885f279874c56f7f5d96022" name="aaa62c37b7885f279874c56f7f5d96022"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa62c37b7885f279874c56f7f5d96022">&#9670;&#160;</a></span>target</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editing.html#a2b0f525a0b733bb08ccf8109b114213b">TargetId</a> eve::editing::DomainOperation::target</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#aa3ade714805e4cd800867ae5f1ff05e8">eve::editor::EditorCurveDocument::applyDomainOperation()</a>, <a class="el" href="classeve_1_1editor_1_1ProjectSettingsTarget.html#adfd88bbee05a54efe85f20501d645ac7">eve::editor::ProjectSettingsTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1map__editing_1_1MapDocumentTarget.html#ae8000e764510d0365381b05868c77acf">eve::map_editing::MapDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1social__editing_1_1SocialDocumentTarget.html#a6f13f436e261e27189a92b0b4f09d2b3">eve::social_editing::SocialDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1editor_1_1ScenePrefabService.html#abfce639975d76400ca1b9a183fbbff7a">eve::editor::ScenePrefabService::instantiate()</a>, <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#a5f5a452c4f43c787adfc90b6fe956532">eve::avatar_editing::AvatarDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1input__editing_1_1InputMapTarget.html#af852a9ebf046c49f43abff3bbe41816a">eve::input_editing::InputMapTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1hd2d__editing_1_1Hd2dDocumentTarget.html#aa27d8ad75dbb66ae0fd24792c44079e4">eve::hd2d_editing::Hd2dDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#a351cfd4874637f40d4dd30e49b08fe67">eve::biome_editing::BiomeDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a249f97f754490212342aac56cd9e26e1">eve::procgen_editing::ProcgenScriptDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1TextureRecipeTarget.html#ac7cb9f1cd92930ec95297c833202dd5c">eve::procgen_editing::TextureRecipeTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1sceneloader__editing_1_1SceneImportTarget.html#a6c3135c57c96b8466bb6c702fb85cc3d">eve::sceneloader_editing::SceneImportTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html#a383ea2105569e188a07cb33a8bc0aebb">eve::voxel_editing::VoxelCatalogTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelPaletteTarget.html#a9816b2e4c6055a2410b7b2795d47034d">eve::voxel_editing::VoxelPaletteTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a6763829bcc848c00f932ed9b93ca09d8">eve::archspace_editing::ArchSpaceDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#a3f0d96954a4e27af8bd8fca13fa6e23d">eve::camera_editing::CameraDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1decal__editing_1_1DecalDocumentTarget.html#af04516b4374ae5c41126c6c1f2ec76c2">eve::decal_editing::DecalDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1housegen__editing_1_1HouseGenDocumentTarget.html#af902e372b80b47b260f9654a1c1b29bb">eve::housegen_editing::HouseGenDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#ad877ce218897da20fc90efdffa2a1da8">eve::spritestack_editing::SpriteStackDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1MeshVfxAssetTarget.html#aa78be28c875b897156fa3b0035e6dd9c">eve::stylize_editing::MeshVfxAssetTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1StylizeRecipeTarget.html#aeb73927f1aa945c3f09a5d4dfd2cc4c2">eve::stylize_editing::StylizeRecipeTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1virtualgeometry__editing_1_1VirtualGeometryDocumentTarget.html#a7325eff46b3a930c45d5eb0ab22ffd09">eve::virtualgeometry_editing::VirtualGeometryDocumentTarget::loadSnapshot()</a> , 以及 <a class="el" href="classeve_1_1building__editing_1_1BuildingAssemblyTarget.html#a75bbdef1d6eff6e51d26f19f14938b53">eve::building_editing::BuildingAssemblyTarget::makeOperation()</a>.</p>
+
+</div>
+</div>
+<a id="a3494c9a2a799765f02e0dd075a639aa4" name="a3494c9a2a799765f02e0dd075a639aa4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3494c9a2a799765f02e0dd075a639aa4">&#9670;&#160;</a></span>type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::editing::DomainOperation::type</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1procgen__editing_1_1PcgInstancePublisher.html#ae9d6abea03a75d060e2bd8f2d1fd53fb">eve::procgen_editing::PcgInstancePublisher::apply()</a>, <a class="el" href="classeve_1_1editor_1_1EditorCurveDocument.html#aa3ade714805e4cd800867ae5f1ff05e8">eve::editor::EditorCurveDocument::applyDomainOperation()</a>, <a class="el" href="classeve_1_1editor_1_1ProjectSettingsTarget.html#adfd88bbee05a54efe85f20501d645ac7">eve::editor::ProjectSettingsTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1map__editing_1_1MapDocumentTarget.html#ae8000e764510d0365381b05868c77acf">eve::map_editing::MapDocumentTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1social__editing_1_1SocialDocumentTarget.html#a6f13f436e261e27189a92b0b4f09d2b3">eve::social_editing::SocialDocumentTarget::applyDomainOperation()</a>, <a class="el" href="namespaceeve_1_1building__editing_1_1target__detail.html#a6d4c25c73dd5fee248d63a9f2c3d29af">eve::building_editing::target_detail::areaOperation()</a>, <a class="el" href="namespaceeve_1_1building__editing_1_1target__detail.html#a61dd03aca2ec6641964bedeebf25292a">eve::building_editing::target_detail::instanceOperation()</a>, <a class="el" href="classeve_1_1editor_1_1ScenePrefabService.html#abfce639975d76400ca1b9a183fbbff7a">eve::editor::ScenePrefabService::instantiate()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a8acab4b3571b30dc10747b21e9e7e594">eve::procgen_editing::RoadNetworkEditTarget::makeAddEdge()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ad24e7aa4fe0862b7defb0b0fc2444677">eve::procgen_editing::RoadNetworkEditTarget::makeAddLaneLink()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a27ea262db1f46b01caca0f779432daab">eve::procgen_editing::RoadNetworkEditTarget::makeAddNode()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a05154e0d1c9ef9a08d4b3167a781d219">eve::procgen_editing::RoadNetworkEditTarget::makeBlockLaneLink()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a6043b9b577409c440b2f64665379f833">eve::procgen_editing::RoadNetworkEditTarget::makeConnectAllTurns()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ac86c17c0a0374b58fb8ba6c666a5f098">eve::procgen_editing::RoadNetworkEditTarget::makeConnectEdgeIntersection()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#aa04e1b4f16b2b3e30462cc5731552e5a">eve::procgen_editing::RoadNetworkEditTarget::makeConnectNodeAtPosition()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioMixerTarget.html#a9236764667bd8b8797bf2d0ad119b695">eve::audio_editing::AudioMixerTarget::makeCreate()</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneTargetBase.html#a9f4d3462e4ceb21859e027187eee7790">eve::scene_editing::SceneTargetBase::makeCreate()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#a164ce1bdf59e802f681db68dd126860e">eve::ui_editing::UiDocumentTarget::makeCreate()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioMixerTarget.html#ae12a55daa01ca2080b0177cea4fc25e0">eve::audio_editing::AudioMixerTarget::makeDelete()</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneTargetBase.html#a507d9652ba867665c6b1ba201e7d1daa">eve::scene_editing::SceneTargetBase::makeDelete()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#afb0863494874d2652684db0dc05bac42">eve::ui_editing::UiDocumentTarget::makeDelete()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ada0b5bc88cc7d041c2aaa307e2b49b87">eve::procgen_editing::RoadNetworkEditTarget::makeDetachEdgeEndpoint()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a41b1b9fff8274551fba5d9c0858fd7d7">eve::procgen_editing::ProcgenScriptDocumentTarget::makeLoadModule()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ae9c5553c8d67bd4b467f6fb8362438ae">eve::procgen_editing::RoadNetworkEditTarget::makeMoveNode()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a1cf92699e512253a9da4694c0202bb24">eve::procgen_editing::RoadNetworkEditTarget::makeReconnectEdgeEndpoint()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#aaff58dd96a86d7cb4307c2ee28ba3a6b">eve::procgen_editing::RoadNetworkEditTarget::makeRemoveEdge()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a03191ed7bdacf54d07498fa3b9610dc7">eve::procgen_editing::RoadNetworkEditTarget::makeRemoveLaneLink()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ab0408073cdfacc7437bad266f8af4997">eve::procgen_editing::RoadNetworkEditTarget::makeRemoveNode()</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneTargetBase.html#a26cf4fd80356f3774ca6ce06e8e81c66">eve::scene_editing::SceneTargetBase::makeRename()</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneTargetBase.html#aca9922f51185ecd65a8c3cbc70ad07a2">eve::scene_editing::SceneTargetBase::makeReparent()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioMixerTarget.html#afd75833f5e3778e0b4ace908d82ce436">eve::audio_editing::AudioMixerTarget::makeReplace()</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneTargetBase.html#aa591489afec2a194da78d05487709c56">eve::scene_editing::SceneTargetBase::makeRestore()</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneAuthoringDocumentTarget.html#a204f19b9f35d04a2b9883b2164785350">eve::scene_editing::SceneAuthoringDocumentTarget::makeRestore()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a5e7fc46d4bcb58e72e603c117338f2d5">eve::procgen_editing::RoadNetworkEditTarget::makeReverseEdge()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#a3b3228f52734b02d0bd9ed9bf98d22ec">eve::procgen_editing::ProcgenScriptDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1TextureRecipeTarget.html#a09893003fb03d743d4a5431ac1e01bca">eve::procgen_editing::TextureRecipeTarget::makeSet()</a>, <a class="el" href="classeve_1_1sceneloader__editing_1_1SceneImportTarget.html#abd2e2cfc3ddb5d652e8b7802666960d6">eve::sceneloader_editing::SceneImportTarget::makeSet()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html#ac8ee99e08dd4f1cec422ef5bb2ea7a0c">eve::audio_editing::AudioSourceTarget::makeSet()</a>, <a class="el" href="classeve_1_1decal__editing_1_1DecalDocumentTarget.html#aea6957d342da0ddd333a0feb24e5ac4c">eve::decal_editing::DecalDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1FluidSimulationTarget.html#a3f6140508d92c2ff2d07c4875261b03d">eve::fluids_editing::FluidSimulationTarget::makeSet()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1SurfaceFluidTarget.html#a8f971b4535165342b4125f17524919e6">eve::fluids_editing::SurfaceFluidTarget::makeSet()</a>, <a class="el" href="classeve_1_1fluids__editing_1_1VolumeFluidTarget.html#ac4d33e2be5e524b00144c441b53ab1c6">eve::fluids_editing::VolumeFluidTarget::makeSet()</a>, <a class="el" href="classeve_1_1gpuagents__editing_1_1GpuAgentsDocumentTarget.html#a1375c9500a61f527555172f1941b9147">eve::gpuagents_editing::GpuAgentsDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1lighting__editing_1_1LightingPropertyTargetBase.html#acf6fdd371bacf08b02fbaf69df76d2a7">eve::lighting_editing::LightingPropertyTargetBase::makeSet()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialDocumentTarget.html#ae6b171479c19b5acfe4cfa33a68c7515">eve::material_editing::MaterialDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsColliderTarget.html#a9d1e527a29ab7c7bce4e548d1d2f1328">eve::physics_editing::PhysicsColliderTarget::makeSet()</a>, <a class="el" href="classeve_1_1physics__editing_1_1PhysicsJointTarget.html#ad6b61510aebeecad6212ea187f44719e">eve::physics_editing::PhysicsJointTarget::makeSet()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1MeshVfxAssetTarget.html#a795ae3a7b60140e44276472e1444f2f3">eve::stylize_editing::MeshVfxAssetTarget::makeSet()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a8bd368036f476d0dae8dc4fdeefdbee6">eve::procgen_editing::RoadNetworkEditTarget::makeSetEdgeControlPoints()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a16777a68f7549e69663a4cb6f853a273">eve::procgen_editing::RoadNetworkEditTarget::makeSetEdgeLaneCounts()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a6a078de09717d2a8ea7650052f288ebc">eve::procgen_editing::RoadNetworkEditTarget::makeSetEdgeStyle()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionDocument.html#ab907bfd0c80bfef0b225649db565a01b">eve::definitions_editing::DefinitionDocument::makeSetField()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a00cb62408a9e83a78710d22329f367fe">eve::procgen_editing::RoadNetworkEditTarget::makeSetNodeConnection()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a89e148bdc777b16305a701ae6e85796a">eve::procgen_editing::RoadNetworkEditTarget::makeSetNodeJunctionControl()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ae37cb546bd21aca51faec92f870c8cec">eve::procgen_editing::RoadNetworkEditTarget::makeSetNodeJunctionRadius()</a>, <a class="el" href="classeve_1_1scene__editing_1_1SceneTargetBase.html#af557078ffc868a4b75d672b019af8e29">eve::scene_editing::SceneTargetBase::makeSetTransform()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a3cabcd66c1ce6b698ab0e4fe03a3faa4">eve::procgen_editing::RoadNetworkEditTarget::makeSplitEdge()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a88085fe17bc534242c5f1fa53ab086fb">eve::procgen_editing::RoadNetworkEditTarget::makeSplitEdgeAtPosition()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ad7d8dbb898c50cad4449983dc0159975">eve::procgen_editing::RoadNetworkEditTarget::makeUnblockLaneLink()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1PcgInstancePublisher.html#add4bf5fa333457c3132baeb8eb1f1074">eve::procgen_editing::PcgInstancePublisher::planPublish()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1PcgInstancePublisher.html#aed77884247ba90fe78ecc6416f0138ed">eve::procgen_editing::PcgInstancePublisher::planRemove()</a>, <a class="el" href="namespaceeve_1_1spawn__editing_1_1detail.html#af6f6b0d7914a4293f96f917ca228bb08">eve::spawn_editing::detail::planReplace()</a> , 以及 <a class="el" href="classeve_1_1animation__editing_1_1ControlRigDocument.html#ae4e3eb21310754cbf8a2fc9803099ed2">eve::animation_editing::ControlRigDocument::replace()</a>.</p>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li>src/modules/editing/<a class="el" href="EditingProtocol_8h.html">EditingProtocol.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

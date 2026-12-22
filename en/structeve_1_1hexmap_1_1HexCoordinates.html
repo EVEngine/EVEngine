@@ -1,0 +1,773 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::hexmap::HexCoordinates Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1hexmap.html">hexmap</a></li><li class="navelem"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html">HexCoordinates</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1hexmap_1_1HexCoordinates-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::hexmap::HexCoordinates Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Axial coordinates of one hex cell.  
+ <a href="structeve_1_1hexmap_1_1HexCoordinates.html#details">More...</a></p>
+
+<p><code>#include &lt;HexCoordinates.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:af0a455dac578ecba55b5856cabfaecf9" id="r_af0a455dac578ecba55b5856cabfaecf9"><td class="memItemLeft" align="right" valign="top">constexpr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#af0a455dac578ecba55b5856cabfaecf9">HexCoordinates</a> () noexcept=default</td></tr>
+<tr class="memdesc:af0a455dac578ecba55b5856cabfaecf9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hex coordinates.  <br /></td></tr>
+<tr class="separator:af0a455dac578ecba55b5856cabfaecf9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a798a50a8d3a7ec4be8b93da0dbfce245" id="r_a798a50a8d3a7ec4be8b93da0dbfce245"><td class="memItemLeft" align="right" valign="top">constexpr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#a798a50a8d3a7ec4be8b93da0dbfce245">HexCoordinates</a> (std::int32_t xValue, std::int32_t zValue) noexcept</td></tr>
+<tr class="memdesc:a798a50a8d3a7ec4be8b93da0dbfce245"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hex coordinates.  <br /></td></tr>
+<tr class="separator:a798a50a8d3a7ec4be8b93da0dbfce245"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac7b521890b8fe4568df380a5a7dcbf01" id="r_ac7b521890b8fe4568df380a5a7dcbf01"><td class="memItemLeft" align="right" valign="top">constexpr std::int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#ac7b521890b8fe4568df380a5a7dcbf01">y</a> () const noexcept</td></tr>
+<tr class="memdesc:ac7b521890b8fe4568df380a5a7dcbf01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cube Y component (<code>-x - z</code>).  <br /></td></tr>
+<tr class="separator:ac7b521890b8fe4568df380a5a7dcbf01"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac32fd8f2e15ef71f292c9b8f2ac19548" id="r_ac32fd8f2e15ef71f292c9b8f2ac19548"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#ac32fd8f2e15ef71f292c9b8f2ac19548">operator==</a> (const <a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html">HexCoordinates</a> &amp;other) const noexcept</td></tr>
+<tr class="separator:ac32fd8f2e15ef71f292c9b8f2ac19548"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f12c26e072c780cd8220292054de957" id="r_a6f12c26e072c780cd8220292054de957"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#a6f12c26e072c780cd8220292054de957">operator!=</a> (const <a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html">HexCoordinates</a> &amp;other) const noexcept</td></tr>
+<tr class="memdesc:a6f12c26e072c780cd8220292054de957"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator !=.  <br /></td></tr>
+<tr class="separator:a6f12c26e072c780cd8220292054de957"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad07cf5f6921f107b1f4a3fc3a9cc2eac" id="r_ad07cf5f6921f107b1f4a3fc3a9cc2eac"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html">HexCoordinates</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#ad07cf5f6921f107b1f4a3fc3a9cc2eac">step</a> (<a class="el" href="namespaceeve_1_1hexmap.html#ae3f8c41f9d47d3916e557c7304d1ed50">HexDirection</a> <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, std::int32_t <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>=1) const noexcept</td></tr>
+<tr class="memdesc:ad07cf5f6921f107b1f4a3fc3a9cc2eac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the neighbouring coordinates one step in <code>direction</code>.  <br /></td></tr>
+<tr class="separator:ad07cf5f6921f107b1f4a3fc3a9cc2eac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99654e62074a4dbbd8884489e0388d4d" id="r_a99654e62074a4dbbd8884489e0388d4d"><td class="memItemLeft" align="right" valign="top">constexpr std::int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#a99654e62074a4dbbd8884489e0388d4d">distanceTo</a> (const <a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html">HexCoordinates</a> &amp;other) const noexcept</td></tr>
+<tr class="memdesc:a99654e62074a4dbbd8884489e0388d4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cube distance to another cell (wrapping is not supported).  <br /></td></tr>
+<tr class="separator:a99654e62074a4dbbd8884489e0388d4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab48859f816618c6d1805caf0d9c98477" id="r_ab48859f816618c6d1805caf0d9c98477"><td class="memItemLeft" align="right" valign="top">constexpr float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#ab48859f816618c6d1805caf0d9c98477">hexX</a> () const noexcept</td></tr>
+<tr class="memdesc:ab48859f816618c6d1805caf0d9c98477"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hex-space X: east-west neighbour spacing is 1.  <br /></td></tr>
+<tr class="separator:ab48859f816618c6d1805caf0d9c98477"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae43a6134fcc4d4d7af6a41bf7191784d" id="r_ae43a6134fcc4d4d7af6a41bf7191784d"><td class="memItemLeft" align="right" valign="top">constexpr float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#ae43a6134fcc4d4d7af6a41bf7191784d">hexZ</a> () const noexcept</td></tr>
+<tr class="memdesc:ae43a6134fcc4d4d7af6a41bf7191784d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hex-space Z: row spacing is <code>outerToInner</code>.  <br /></td></tr>
+<tr class="separator:ae43a6134fcc4d4d7af6a41bf7191784d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af8cd480bc1445e22971d7909f1316808" id="r_af8cd480bc1445e22971d7909f1316808"><td class="memItemLeft" align="right" valign="top">constexpr std::int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#af8cd480bc1445e22971d7909f1316808">chunkColumn</a> () const noexcept</td></tr>
+<tr class="memdesc:af8cd480bc1445e22971d7909f1316808"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chunk column this cell belongs to.  <br /></td></tr>
+<tr class="separator:af8cd480bc1445e22971d7909f1316808"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60ccc355293cfd410b81533418c1d6ad" id="r_a60ccc355293cfd410b81533418c1d6ad"><td class="memItemLeft" align="right" valign="top">constexpr std::int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#a60ccc355293cfd410b81533418c1d6ad">chunkRow</a> () const noexcept</td></tr>
+<tr class="memdesc:a60ccc355293cfd410b81533418c1d6ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chunk row this cell belongs to.  <br /></td></tr>
+<tr class="separator:a60ccc355293cfd410b81533418c1d6ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abcdff2f87f65a88f3ced761de743025f" id="r_abcdff2f87f65a88f3ced761de743025f"><td class="memItemLeft" align="right" valign="top">constexpr std::int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#abcdff2f87f65a88f3ced761de743025f">offsetX</a> () const noexcept</td></tr>
+<tr class="memdesc:abcdff2f87f65a88f3ced761de743025f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Offset X of this cell inside the rectangular grid.  <br /></td></tr>
+<tr class="separator:abcdff2f87f65a88f3ced761de743025f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8769a0fade8fa69d59efbfb2ba7a800d" id="r_a8769a0fade8fa69d59efbfb2ba7a800d"><td class="memItemLeft" align="right" valign="top">constexpr std::int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#a8769a0fade8fa69d59efbfb2ba7a800d">offsetZ</a> () const noexcept</td></tr>
+<tr class="memdesc:a8769a0fade8fa69d59efbfb2ba7a800d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Offset Z (row) of this cell inside the rectangular grid.  <br /></td></tr>
+<tr class="separator:a8769a0fade8fa69d59efbfb2ba7a800d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a74487d0eb5ca8fec80f00cd6cb5b981f" id="r_a74487d0eb5ca8fec80f00cd6cb5b981f"><td class="memItemLeft" align="right" valign="top">static constexpr <a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html">HexCoordinates</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#a74487d0eb5ca8fec80f00cd6cb5b981f">fromOffset</a> (std::int32_t <a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#abcdff2f87f65a88f3ced761de743025f">offsetX</a>, std::int32_t <a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#a8769a0fade8fa69d59efbfb2ba7a800d">offsetZ</a>) noexcept</td></tr>
+<tr class="memdesc:a74487d0eb5ca8fec80f00cd6cb5b981f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts an odd-row offset pair into axial coordinates.  <br /></td></tr>
+<tr class="separator:a74487d0eb5ca8fec80f00cd6cb5b981f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09d85fef9e6c12eb6942294c5513f246" id="r_a09d85fef9e6c12eb6942294c5513f246"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1hexmap_1_1HexVec3.html">HexVec3</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#a09d85fef9e6c12eb6942294c5513f246">toWorldPosition</a> (<a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html">HexCoordinates</a> coordinates) noexcept</td></tr>
+<tr class="memdesc:a09d85fef9e6c12eb6942294c5513f246"><td class="mdescLeft">&#160;</td><td class="mdescRight">World-space centre of a cell before elevation and perturbation.  <br /></td></tr>
+<tr class="separator:a09d85fef9e6c12eb6942294c5513f246"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae828d79d093c588e5655b657700c97ea" id="r_ae828d79d093c588e5655b657700c97ea"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html">HexCoordinates</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#ae828d79d093c588e5655b657700c97ea">fromWorldPosition</a> (<a class="el" href="structeve_1_1hexmap_1_1HexVec3.html">HexVec3</a> <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>) noexcept</td></tr>
+<tr class="memdesc:ae828d79d093c588e5655b657700c97ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a world-space XZ position back to cell coordinates.  <br /></td></tr>
+<tr class="separator:ae828d79d093c588e5655b657700c97ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a029a88d59e651207477b2fc926e0403a" id="r_a029a88d59e651207477b2fc926e0403a"><td class="memItemLeft" align="right" valign="top">std::int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#a029a88d59e651207477b2fc926e0403a">x</a> = 0</td></tr>
+<tr class="separator:a029a88d59e651207477b2fc926e0403a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6fe1f291e3f5ae0627020dfbcff2a784" id="r_a6fe1f291e3f5ae0627020dfbcff2a784"><td class="memItemLeft" align="right" valign="top">std::int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#a6fe1f291e3f5ae0627020dfbcff2a784">z</a> = 0</td></tr>
+<tr class="separator:a6fe1f291e3f5ae0627020dfbcff2a784"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Axial coordinates of one hex cell. </p>
+<p>The third cube component is derived: <code>y = -x - z</code>. The map uses the odd-row-offset-right layout of the reference hex-map project, so the axial pair is directly the <code>(column, row)</code> pair with even rows starting at column 0 and odd rows shifted half a cell to the right. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="af0a455dac578ecba55b5856cabfaecf9" name="af0a455dac578ecba55b5856cabfaecf9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0a455dac578ecba55b5856cabfaecf9">&#9670;&#160;</a></span>HexCoordinates() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr eve::hexmap::HexCoordinates::HexCoordinates </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Hex coordinates. </p>
+
+</div>
+</div>
+<a id="a798a50a8d3a7ec4be8b93da0dbfce245" name="a798a50a8d3a7ec4be8b93da0dbfce245"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a798a50a8d3a7ec4be8b93da0dbfce245">&#9670;&#160;</a></span>HexCoordinates() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr eve::hexmap::HexCoordinates::HexCoordinates </td>
+          <td>(</td>
+          <td class="paramtype">std::int32_t&#160;</td>
+          <td class="paramname"><em>xValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int32_t&#160;</td>
+          <td class="paramname"><em>zValue</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Hex coordinates. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="af8cd480bc1445e22971d7909f1316808" name="af8cd480bc1445e22971d7909f1316808"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8cd480bc1445e22971d7909f1316808">&#9670;&#160;</a></span>chunkColumn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::int32_t eve::hexmap::HexCoordinates::chunkColumn </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Chunk column this cell belongs to. </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a60ccc355293cfd410b81533418c1d6ad" name="a60ccc355293cfd410b81533418c1d6ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60ccc355293cfd410b81533418c1d6ad">&#9670;&#160;</a></span>chunkRow()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::int32_t eve::hexmap::HexCoordinates::chunkRow </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Chunk row this cell belongs to. </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a99654e62074a4dbbd8884489e0388d4d" name="a99654e62074a4dbbd8884489e0388d4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99654e62074a4dbbd8884489e0388d4d">&#9670;&#160;</a></span>distanceTo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::int32_t eve::hexmap::HexCoordinates::distanceTo </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html">HexCoordinates</a> &amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cube distance to another cell (wrapping is not supported). </p>
+
+<p class="reference">References <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1hexmap_1_1HexUnitRegistry.html#ab798c7f84082777846312e2d6927baee">eve::hexmap::HexUnitRegistry::beginTravel()</a>.</p>
+
+</div>
+</div>
+<a id="a74487d0eb5ca8fec80f00cd6cb5b981f" name="a74487d0eb5ca8fec80f00cd6cb5b981f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74487d0eb5ca8fec80f00cd6cb5b981f">&#9670;&#160;</a></span>fromOffset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static constexpr <a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html">HexCoordinates</a> eve::hexmap::HexCoordinates::fromOffset </td>
+          <td>(</td>
+          <td class="paramtype">std::int32_t&#160;</td>
+          <td class="paramname"><em>offsetX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int32_t&#160;</td>
+          <td class="paramname"><em>offsetZ</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Converts an odd-row offset pair into axial coordinates. </p>
+
+<p class="reference">References <a class="el" href="TileConfig_8cpp.html#a40e27a95878bc0a443bac4815628f3e2">offsetX</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#afc9c2031d235ac4e6ad2f43ae712a1a3">eve::hexmap::HexMap::chunkCell()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#ac919b8b925d729cc924e0eabed32ba66">eve::hexmap::HexMap::collectBrush()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#a21eaab6065857b225fd9feedc2091d31">eve::hexmap::HexMap::coordinatesAt()</a>, and <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#a8af3b1b03729c7632e12377dd3619a26">eve::hexmap::HexMap::pickCell()</a>.</p>
+
+</div>
+</div>
+<a id="ae828d79d093c588e5655b657700c97ea" name="ae828d79d093c588e5655b657700c97ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae828d79d093c588e5655b657700c97ea">&#9670;&#160;</a></span>fromWorldPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html">HexCoordinates</a> eve::hexmap::HexCoordinates::fromWorldPosition </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1hexmap_1_1HexVec3.html">HexVec3</a>&#160;</td>
+          <td class="paramname"><em>position</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Converts a world-space XZ position back to cell coordinates. </p>
+<p>Uses the cube-rounding correction so the result is the hex containing the sample point rather than its nearest centre.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">position</td><td>World position; only X and Z are read. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The containing cell coordinates (may be outside the grid bounds). </dd></dl>
+
+<p class="reference">References <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="CoinCollect_8cpp.html#aa7e88347476ef454086e7c3cd9865460">fx</a>, <a class="el" href="CoinCollect_8cpp.html#a03c4ce20c7e4b8c6d60a20b833be69fe">fy</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMetrics.html#a2f4fcacedacbb23a38884251bfb107e2">eve::hexmap::HexMetrics::innerDiameter()</a>, <a class="el" href="TimeStop_8cpp.html#a6250b9ea65a63012cee77e4eb1fdb55b">ix</a>, <a class="el" href="TimeStop_8cpp.html#aa3cea7280273797a5beea37a800fbf6a">iy</a>, <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMetrics.html#a13159879f6087226639253ca0d012b04">eve::hexmap::HexMetrics::outerRadius()</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, and <a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#a029a88d59e651207477b2fc926e0403a">x</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#a8af3b1b03729c7632e12377dd3619a26">eve::hexmap::HexMap::pickCell()</a>.</p>
+
+</div>
+</div>
+<a id="ab48859f816618c6d1805caf0d9c98477" name="ab48859f816618c6d1805caf0d9c98477"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab48859f816618c6d1805caf0d9c98477">&#9670;&#160;</a></span>hexX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr float eve::hexmap::HexCoordinates::hexX </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Hex-space X: east-west neighbour spacing is 1. </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="ae43a6134fcc4d4d7af6a41bf7191784d" name="ae43a6134fcc4d4d7af6a41bf7191784d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae43a6134fcc4d4d7af6a41bf7191784d">&#9670;&#160;</a></span>hexZ()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr float eve::hexmap::HexCoordinates::hexZ </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Hex-space Z: row spacing is <code>outerToInner</code>. </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="abcdff2f87f65a88f3ced761de743025f" name="abcdff2f87f65a88f3ced761de743025f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abcdff2f87f65a88f3ced761de743025f">&#9670;&#160;</a></span>offsetX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::int32_t eve::hexmap::HexCoordinates::offsetX </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Offset X of this cell inside the rectangular grid. </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a8769a0fade8fa69d59efbfb2ba7a800d" name="a8769a0fade8fa69d59efbfb2ba7a800d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8769a0fade8fa69d59efbfb2ba7a800d">&#9670;&#160;</a></span>offsetZ()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::int32_t eve::hexmap::HexCoordinates::offsetZ </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Offset Z (row) of this cell inside the rectangular grid. </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a6f12c26e072c780cd8220292054de957" name="a6f12c26e072c780cd8220292054de957"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f12c26e072c780cd8220292054de957">&#9670;&#160;</a></span>operator!=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr bool eve::hexmap::HexCoordinates::operator!= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html">HexCoordinates</a> &amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator !=. </p>
+
+</div>
+</div>
+<a id="ac32fd8f2e15ef71f292c9b8f2ac19548" name="ac32fd8f2e15ef71f292c9b8f2ac19548"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac32fd8f2e15ef71f292c9b8f2ac19548">&#9670;&#160;</a></span>operator==()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr bool eve::hexmap::HexCoordinates::operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html">HexCoordinates</a> &amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="ad07cf5f6921f107b1f4a3fc3a9cc2eac" name="ad07cf5f6921f107b1f4a3fc3a9cc2eac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad07cf5f6921f107b1f4a3fc3a9cc2eac">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr <a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html">HexCoordinates</a> eve::hexmap::HexCoordinates::step </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1hexmap.html#ae3f8c41f9d47d3916e557c7304d1ed50">HexDirection</a>&#160;</td>
+          <td class="paramname"><em>direction</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int32_t&#160;</td>
+          <td class="paramname"><em>distance</em> = <code>1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the neighbouring coordinates one step in <code>direction</code>. </p>
+<dl class="section note"><dt>Note</dt><dd>The row offset is implicit in the axial pair, so stepping is a pure integer offset and never needs the odd-row correction. </dd></dl>
+
+<p class="reference">References <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#a8b598859450a2d185249f9f6828c0ebe">eve::hexmap::HexMap::getNeighbor()</a>.</p>
+
+</div>
+</div>
+<a id="a09d85fef9e6c12eb6942294c5513f246" name="a09d85fef9e6c12eb6942294c5513f246"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09d85fef9e6c12eb6942294c5513f246">&#9670;&#160;</a></span>toWorldPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="structeve_1_1hexmap_1_1HexVec3.html">HexVec3</a> eve::hexmap::HexCoordinates::toWorldPosition </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html">HexCoordinates</a>&#160;</td>
+          <td class="paramname"><em>coordinates</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>World-space centre of a cell before elevation and perturbation. </p>
+<p>The odd-row offset of an axial pair is <code>x + z/2</code>, so the reference layout <code>(offsetX + (z odd ? 0.5 : 0)) * innerDiameter</code> collapses to <code>(x + 0.5 * z) * innerDiameter</code> and the result is the exact inverse of <code>fromWorldPosition</code>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">coordinates</td><td>Cell coordinates. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Centre position on the XZ plane; Y is always 0. </dd></dl>
+
+<p class="reference">References <a class="el" href="CoinCollect_8cpp.html#aa7e88347476ef454086e7c3cd9865460">fx</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#a67fb89ce641f766297ee5d650e4742b7">eve::hexmap::HexMap::cellPosition()</a>.</p>
+
+</div>
+</div>
+<a id="ac7b521890b8fe4568df380a5a7dcbf01" name="ac7b521890b8fe4568df380a5a7dcbf01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7b521890b8fe4568df380a5a7dcbf01">&#9670;&#160;</a></span>y()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::int32_t eve::hexmap::HexCoordinates::y </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cube Y component (<code>-x - z</code>). </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a029a88d59e651207477b2fc926e0403a" name="a029a88d59e651207477b2fc926e0403a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a029a88d59e651207477b2fc926e0403a">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::int32_t eve::hexmap::HexCoordinates::x = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1hexmap_1_1HexCoordinates.html#ae828d79d093c588e5655b657700c97ea">fromWorldPosition()</a>.</p>
+
+</div>
+</div>
+<a id="a6fe1f291e3f5ae0627020dfbcff2a784" name="a6fe1f291e3f5ae0627020dfbcff2a784"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fe1f291e3f5ae0627020dfbcff2a784">&#9670;&#160;</a></span>z</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::int32_t eve::hexmap::HexCoordinates::z = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/hexmap/<a class="el" href="HexCoordinates_8h.html">HexCoordinates.h</a></li>
+<li>src/modules/hexmap/<a class="el" href="HexCoordinates_8cpp.html">HexCoordinates.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

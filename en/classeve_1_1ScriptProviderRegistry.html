@@ -1,0 +1,999 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::ScriptProviderRegistry Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="classeve_1_1ScriptProviderRegistry.html">ScriptProviderRegistry</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1ScriptProviderRegistry-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::ScriptProviderRegistry Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Named script objects that native systems drive through named methods.  
+ <a href="classeve_1_1ScriptProviderRegistry.html#details">More...</a></p>
+
+<p><code>#include &lt;ScriptProvider.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ScriptProviderRegistry_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aae3fa2b5e1ab875d40f00920bf8006fc" id="r_aae3fa2b5e1ab875d40f00920bf8006fc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#aae3fa2b5e1ab875d40f00920bf8006fc">publish</a> (std::string <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, const ssq::Object &amp;<a class="el" href="classeve_1_1ScriptProviderRegistry.html#a2cf2b18b18bc95a50cc1ed4db1330c46">instance</a>)</td></tr>
+<tr class="memdesc:aae3fa2b5e1ab875d40f00920bf8006fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publish one live script instance under a stable name.  <br /></td></tr>
+<tr class="separator:aae3fa2b5e1ab875d40f00920bf8006fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a56d95f1e00347cf91fc35d8e62d33a97" id="r_a56d95f1e00347cf91fc35d8e62d33a97"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#a56d95f1e00347cf91fc35d8e62d33a97">unload</a> (const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;<a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>)</td></tr>
+<tr class="memdesc:a56d95f1e00347cf91fc35d8e62d33a97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retire exactly one published generation.  <br /></td></tr>
+<tr class="separator:a56d95f1e00347cf91fc35d8e62d33a97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7f4faa4d09444268d65455b52f72fbf" id="r_aa7f4faa4d09444268d65455b52f72fbf"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#aa7f4faa4d09444268d65455b52f72fbf">generationOf</a> (std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="memdesc:aa7f4faa4d09444268d65455b52f72fbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current published generation for <code>name</code>, or 0 when absent.  <br /></td></tr>
+<tr class="separator:aa7f4faa4d09444268d65455b52f72fbf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a69cdbb44200b81775acb91e0de67eb96" id="r_a69cdbb44200b81775acb91e0de67eb96"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#a69cdbb44200b81775acb91e0de67eb96">contains</a> (std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="memdesc:a69cdbb44200b81775acb91e0de67eb96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <code>name</code> currently has a published provider.  <br /></td></tr>
+<tr class="separator:a69cdbb44200b81775acb91e0de67eb96"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1838f0f557540ec37a3e6154c90bc1f" id="r_aa1838f0f557540ec37a3e6154c90bc1f"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#aa1838f0f557540ec37a3e6154c90bc1f">size</a> () const</td></tr>
+<tr class="memdesc:aa1838f0f557540ec37a3e6154c90bc1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of published providers.  <br /></td></tr>
+<tr class="separator:aa1838f0f557540ec37a3e6154c90bc1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70225fa674be754833abc93e5862ae06" id="r_a70225fa674be754833abc93e5862ae06"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#a70225fa674be754833abc93e5862ae06">capabilities</a> () const</td></tr>
+<tr class="memdesc:a70225fa674be754833abc93e5862ae06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Names of every capability that has a declared script binding seam.  <br /></td></tr>
+<tr class="separator:a70225fa674be754833abc93e5862ae06"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a614d06a400f8ca8003d58eb815b1265b" id="r_a614d06a400f8ca8003d58eb815b1265b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1ScriptProviderInfo.html">ScriptProviderInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#a614d06a400f8ca8003d58eb815b1265b">published</a> () const</td></tr>
+<tr class="memdesc:a614d06a400f8ca8003d58eb815b1265b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every currently published provider.  <br /></td></tr>
+<tr class="separator:a614d06a400f8ca8003d58eb815b1265b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad416db4c1bc4035185af529e9db6a450" id="r_ad416db4c1bc4035185af529e9db6a450"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#ad416db4c1bc4035185af529e9db6a450">clearAll</a> ()</td></tr>
+<tr class="memdesc:ad416db4c1bc4035185af529e9db6a450"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop every published provider and release its VM reference.  <br /></td></tr>
+<tr class="separator:ad416db4c1bc4035185af529e9db6a450"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac5fdb90d2f521bd035c832fdde70787d" id="r_ac5fdb90d2f521bd035c832fdde70787d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#ac5fdb90d2f521bd035c832fdde70787d">call</a> (const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;<a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, std::string_view <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>) const</td></tr>
+<tr class="memdesc:ac5fdb90d2f521bd035c832fdde70787d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call <code><a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method()</a></code> on a published provider.  <br /></td></tr>
+<tr class="separator:ac5fdb90d2f521bd035c832fdde70787d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab073dbabfe3890d647408f462f9acd6a" id="r_ab073dbabfe3890d647408f462f9acd6a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#ab073dbabfe3890d647408f462f9acd6a">call</a> (const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;<a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, std::string_view <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>, double <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>) const</td></tr>
+<tr class="memdesc:ab073dbabfe3890d647408f462f9acd6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call <code><a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method(dt)</a></code> on a published provider.  <br /></td></tr>
+<tr class="separator:ab073dbabfe3890d647408f462f9acd6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7bd09ca5e5ab024ad4f1eb8e990284b4" id="r_a7bd09ca5e5ab024ad4f1eb8e990284b4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#a7bd09ca5e5ab024ad4f1eb8e990284b4">call</a> (const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;<a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, std::string_view <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>, std::span&lt; const <a class="el" href="structeve_1_1ScriptArg.html">ScriptArg</a> &gt; args) const</td></tr>
+<tr class="memdesc:a7bd09ca5e5ab024ad4f1eb8e990284b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call <code><a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method(...)</a></code> with explicit arguments.  <br /></td></tr>
+<tr class="separator:a7bd09ca5e5ab024ad4f1eb8e990284b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3606d9c31d367681af2b7ea56266b8ed" id="r_a3606d9c31d367681af2b7ea56266b8ed"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#a3606d9c31d367681af2b7ea56266b8ed">callNumber</a> (const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;<a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, std::string_view <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>, double <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>) const</td></tr>
+<tr class="memdesc:a3606d9c31d367681af2b7ea56266b8ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call <code><a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method(dt)</a></code> and read a numeric result.  <br /></td></tr>
+<tr class="separator:a3606d9c31d367681af2b7ea56266b8ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa38ff73f4745651f545ccdbad78d71c7" id="r_aa38ff73f4745651f545ccdbad78d71c7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#aa38ff73f4745651f545ccdbad78d71c7">callNumber</a> (const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;<a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, std::string_view <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>, std::span&lt; const <a class="el" href="structeve_1_1ScriptArg.html">ScriptArg</a> &gt; args) const</td></tr>
+<tr class="memdesc:aa38ff73f4745651f545ccdbad78d71c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call <code><a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method(...)</a></code> with explicit scalar arguments and read a numeric result.  <br /></td></tr>
+<tr class="separator:aa38ff73f4745651f545ccdbad78d71c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e4331e8d464d2cf62b25908520e0242" id="r_a2e4331e8d464d2cf62b25908520e0242"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; double &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#a2e4331e8d464d2cf62b25908520e0242">callNumbers</a> (const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;<a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, std::string_view <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>) const</td></tr>
+<tr class="memdesc:a2e4331e8d464d2cf62b25908520e0242"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call <code><a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method()</a></code> and read an array of numbers.  <br /></td></tr>
+<tr class="separator:a2e4331e8d464d2cf62b25908520e0242"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a545ec174ef631b9bb52f4ee9e1f4e2f6" id="r_a545ec174ef631b9bb52f4ee9e1f4e2f6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; double &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#a545ec174ef631b9bb52f4ee9e1f4e2f6">callNumbers</a> (const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;<a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, std::string_view <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>, std::span&lt; const <a class="el" href="structeve_1_1ScriptArg.html">ScriptArg</a> &gt; args) const</td></tr>
+<tr class="memdesc:a545ec174ef631b9bb52f4ee9e1f4e2f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call <code><a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method(...)</a></code> with explicit scalar arguments and read an array of numbers.  <br /></td></tr>
+<tr class="separator:a545ec174ef631b9bb52f4ee9e1f4e2f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba1aab8a888e476b4e163452843fd25b" id="r_aba1aab8a888e476b4e163452843fd25b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#aba1aab8a888e476b4e163452843fd25b">callValue</a> (const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;<a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, std::string_view <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>, std::span&lt; const <a class="el" href="structeve_1_1ScriptArg.html">ScriptArg</a> &gt; args) const</td></tr>
+<tr class="memdesc:aba1aab8a888e476b4e163452843fd25b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call <code><a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method(...)</a></code> and read the script result as an owning <code><a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">eve::Value</a></code>.  <br /></td></tr>
+<tr class="separator:aba1aab8a888e476b4e163452843fd25b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a00221c5276fb274cbbe4e28c5ba9cc" id="r_a9a00221c5276fb274cbbe4e28c5ba9cc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#a9a00221c5276fb274cbbe4e28c5ba9cc">callValue</a> (const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;<a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, std::string_view <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>) const</td></tr>
+<tr class="memdesc:a9a00221c5276fb274cbbe4e28c5ba9cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">No-argument overload of the structured call.  <br /></td></tr>
+<tr class="separator:a9a00221c5276fb274cbbe4e28c5ba9cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9390eb56135704478af6881dc81f2270" id="r_a9390eb56135704478af6881dc81f2270"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#a9390eb56135704478af6881dc81f2270">declareCapability</a> (std::string capability, <a class="el" href="namespaceeve.html#aea83e3b5182d3d1dbe8b3a7f4939c110">ScriptCapabilityBinder</a> binder, <a class="el" href="namespaceeve.html#abd6249bc32409da8e58af21dbcb7f5c0">ScriptCapabilityUnbinder</a> unbinder)</td></tr>
+<tr class="memdesc:a9390eb56135704478af6881dc81f2270"><td class="mdescLeft">&#160;</td><td class="mdescRight">Declare that one native capability may be served by a script provider.  <br /></td></tr>
+<tr class="separator:a9390eb56135704478af6881dc81f2270"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e4590fc25ff0938fd04e7bdddf0e6a1" id="r_a5e4590fc25ff0938fd04e7bdddf0e6a1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#a5e4590fc25ff0938fd04e7bdddf0e6a1">hasCapabilitySeam</a> (std::string_view capability) const</td></tr>
+<tr class="memdesc:a5e4590fc25ff0938fd04e7bdddf0e6a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocation-free observation of a declared script binding seam.  <br /></td></tr>
+<tr class="separator:a5e4590fc25ff0938fd04e7bdddf0e6a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a271acadc6e294b154d2d94fb5f150d0b" id="r_a271acadc6e294b154d2d94fb5f150d0b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#a271acadc6e294b154d2d94fb5f150d0b">removeCapability</a> (std::string_view capability)</td></tr>
+<tr class="memdesc:a271acadc6e294b154d2d94fb5f150d0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Withdraw a declared seam when its owning module goes away.  <br /></td></tr>
+<tr class="separator:a271acadc6e294b154d2d94fb5f150d0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac83fad856fc92739abbb19fe6aa41b2a" id="r_ac83fad856fc92739abbb19fe6aa41b2a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#ac83fad856fc92739abbb19fe6aa41b2a">publishForCapability</a> (std::string_view capability, std::string <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, const ssq::Object &amp;<a class="el" href="classeve_1_1ScriptProviderRegistry.html#a2cf2b18b18bc95a50cc1ed4db1330c46">instance</a>)</td></tr>
+<tr class="memdesc:ac83fad856fc92739abbb19fe6aa41b2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publish one script instance as the provider of a declared capability.  <br /></td></tr>
+<tr class="separator:ac83fad856fc92739abbb19fe6aa41b2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a2cf2b18b18bc95a50cc1ed4db1330c46" id="r_a2cf2b18b18bc95a50cc1ed4db1330c46"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1ScriptProviderRegistry.html">ScriptProviderRegistry</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ScriptProviderRegistry.html#a2cf2b18b18bc95a50cc1ed4db1330c46">instance</a> ()</td></tr>
+<tr class="memdesc:a2cf2b18b18bc95a50cc1ed4db1330c46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process-lifetime registry; <code>clearAll</code> is the only reset.  <br /></td></tr>
+<tr class="separator:a2cf2b18b18bc95a50cc1ed4db1330c46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Named script objects that native systems drive through named methods. </p>
+<p>A native system needs to call into user script without knowing the script class. This registry is that seam: a script object is published under a stable name, the registry roots it for as long as it is published, and callers invoke a method by name. A method the object does not implement is <code>Unsupported</code>, not a crash and not a silent no-op.</p>
+<p>Deliberately minimal: it resolves nothing by itself. A caller that wants to serve a <code>cap::</code> capability from script publishes the instance here and adapts it; the registry only owns the identity, the rooting and the call.</p>
+<p>@ownership The registry owns one VM reference per published provider. Callers hold borrowed handles, never the object. @lifetime A published provider stays valid until <code>unload</code> or <code>clearAll</code>. Handles outlive retirement on purpose and then report <code>StaleHandle</code>. @thread Main/script thread only, like every other Squirrel entry point. There is no internal lock: a lookup and a call both touch the VM. @reentrancy A published method is user script and may re-enter the registry (<code>publish</code>, <code>unload</code>) while it runs. <code>call</code> therefore re-resolves after the call only for its own bookkeeping and never holds a reference to the provider across an invocation it does not own. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="ac5fdb90d2f521bd035c832fdde70787d" name="ac5fdb90d2f521bd035c832fdde70787d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5fdb90d2f521bd035c832fdde70787d">&#9670;&#160;</a></span>call() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::ScriptProviderRegistry::call </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>method</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Call <code><a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method()</a></code> on a published provider. </p>
+<dl class="section return"><dt>Returns</dt><dd>Success; <code>Unsupported</code> when the instance has no such method; <code>StaleHandle</code> when the generation is no longer published; <code>Failed</code> when the script call raised. @cost One name lookup in the script object's delegate chain plus one script call. Callers on a per-entity path must resolve the handle once and keep it, not re-derive it per entity. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a2cf2b18b18bc95a50cc1ed4db1330c46">instance()</a>, <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ab073dbabfe3890d647408f462f9acd6a" name="ab073dbabfe3890d647408f462f9acd6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab073dbabfe3890d647408f462f9acd6a">&#9670;&#160;</a></span>call() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::ScriptProviderRegistry::call </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>method</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>dt</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Call <code><a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method(dt)</a></code> on a published provider. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dt</td><td>Seconds; the caller owns the simulation step, never a wall clock. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>As the zero-argument overload. </dd></dl>
+
+<p class="reference">References <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1ScriptArg.html#a79207adee24944789ef668a2091fe379">eve::ScriptArg::fromNumber()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a2cf2b18b18bc95a50cc1ed4db1330c46">instance()</a>, <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a7bd09ca5e5ab024ad4f1eb8e990284b4" name="a7bd09ca5e5ab024ad4f1eb8e990284b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7bd09ca5e5ab024ad4f1eb8e990284b4">&#9670;&#160;</a></span>call() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::ScriptProviderRegistry::call </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>method</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1ScriptArg.html">ScriptArg</a> &gt;&#160;</td>
+          <td class="paramname"><em>args</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Call <code><a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method(...)</a></code> with explicit arguments. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">args</td><td>Positional arguments in call order; may be empty. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>As the zero-argument overload, plus <code>InvalidArgument</code> when the script method rejects an argument (wrong arity or type). @cost One script call, plus one VM push per argument: a scalar argument is one push, a <code>Table</code> argument is one <code><a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">eve::Value</a></code> tree projection (depth and element-count bounded by <code><a class="el" href="SquirrelBinding_8h.html" title="The single Squirrel projection for common Result, Status and Value.">common/SquirrelBinding.h</a></code>). Marshalling is the caller's: this is for capability seams that genuinely need several values or one record, not a general-purpose reflection bridge. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Overload resolution is unambiguous in practice because a braced argument list of one or more elements cannot initialize the <code>double</code> overload. Spell an intentionally empty list as the zero-argument overload instead of <code>{}</code>. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a2cf2b18b18bc95a50cc1ed4db1330c46">instance()</a>, <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a3606d9c31d367681af2b7ea56266b8ed" name="a3606d9c31d367681af2b7ea56266b8ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3606d9c31d367681af2b7ea56266b8ed">&#9670;&#160;</a></span>callNumber() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; double &gt; eve::ScriptProviderRegistry::callNumber </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>method</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>dt</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Call <code><a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method(dt)</a></code> and read a numeric result. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dt</td><td>Seconds. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The script result as a double, or the same failures as <code>call</code>, plus <code>InvalidArgument</code> when the method returned a non-numeric value. </dd></dl>
+
+<p class="reference">References <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1ScriptArg.html#a79207adee24944789ef668a2091fe379">eve::ScriptArg::fromNumber()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a2cf2b18b18bc95a50cc1ed4db1330c46">instance()</a>, and <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>.</p>
+
+</div>
+</div>
+<a id="aa38ff73f4745651f545ccdbad78d71c7" name="aa38ff73f4745651f545ccdbad78d71c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa38ff73f4745651f545ccdbad78d71c7">&#9670;&#160;</a></span>callNumber() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; double &gt; eve::ScriptProviderRegistry::callNumber </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>method</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1ScriptArg.html">ScriptArg</a> &gt;&#160;</td>
+          <td class="paramname"><em>args</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Call <code><a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method(...)</a></code> with explicit scalar arguments and read a numeric result. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">args</td><td>Positional arguments in call order; may be empty. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>As the <code>double</code> overload of <code>callNumber</code>. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a2cf2b18b18bc95a50cc1ed4db1330c46">instance()</a>, and <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>.</p>
+
+</div>
+</div>
+<a id="a2e4331e8d464d2cf62b25908520e0242" name="a2e4331e8d464d2cf62b25908520e0242"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e4331e8d464d2cf62b25908520e0242">&#9670;&#160;</a></span>callNumbers() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; double &gt; &gt; eve::ScriptProviderRegistry::callNumbers </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>method</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Call <code><a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method()</a></code> and read an array of numbers. </p>
+<dl class="section return"><dt>Returns</dt><dd>The script result as doubles, or the same failures as <code>call</code>, plus <code>InvalidArgument</code> when the method returned a non-array, a non-numeric element, or more than 64 elements. @cost One script call plus one copy per element. For a target that reports a whole transform back, not for streaming data: the result is copied, not viewed. </dd></dl>
+
+<p class="reference">References <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a2cf2b18b18bc95a50cc1ed4db1330c46">instance()</a>, and <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>.</p>
+
+</div>
+</div>
+<a id="a545ec174ef631b9bb52f4ee9e1f4e2f6" name="a545ec174ef631b9bb52f4ee9e1f4e2f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a545ec174ef631b9bb52f4ee9e1f4e2f6">&#9670;&#160;</a></span>callNumbers() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; double &gt; &gt; eve::ScriptProviderRegistry::callNumbers </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>method</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1ScriptArg.html">ScriptArg</a> &gt;&#160;</td>
+          <td class="paramname"><em>args</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Call <code><a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method(...)</a></code> with explicit scalar arguments and read an array of numbers. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">args</td><td>Positional arguments in call order; may be empty. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>As the zero-argument overload of <code>callNumbers</code>. </dd></dl>
+
+<p class="reference">References <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a2cf2b18b18bc95a50cc1ed4db1330c46">instance()</a>, and <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>.</p>
+
+</div>
+</div>
+<a id="a9a00221c5276fb274cbbe4e28c5ba9cc" name="a9a00221c5276fb274cbbe4e28c5ba9cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a00221c5276fb274cbbe4e28c5ba9cc">&#9670;&#160;</a></span>callValue() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::ScriptProviderRegistry::callValue </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>method</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>No-argument overload of the structured call. </p>
+<dl class="section return"><dt>Returns</dt><dd>As <code>callValue</code>. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1ScriptProviderRegistry.html#aba1aab8a888e476b4e163452843fd25b">callValue()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, and <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>.</p>
+
+</div>
+</div>
+<a id="aba1aab8a888e476b4e163452843fd25b" name="aba1aab8a888e476b4e163452843fd25b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba1aab8a888e476b4e163452843fd25b">&#9670;&#160;</a></span>callValue() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::ScriptProviderRegistry::callValue </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>method</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1ScriptArg.html">ScriptArg</a> &gt;&#160;</td>
+          <td class="paramname"><em>args</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Call <code><a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method(...)</a></code> and read the script result as an owning <code><a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">eve::Value</a></code>. </p>
+<p>决定③（2026-09-20）的"结构化返回"这一半：插座可以拿到一个**对象/数组**而不是一个数。 典型用途是 <code>ISensingCandidateProvider</code> / <code>IStateQuery</code> 这类"问一次、答一组"的接口。</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handle</td><td>Published provider handle. </td></tr>
+    <tr><td class="paramname">method</td><td>Method name on the provider object. </td></tr>
+    <tr><td class="paramname">args</td><td>Positional arguments in call order; may be empty. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The result as an owning <code><a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a></code> tree: <code>Null</code>/<code>Bool</code>/<code>Int64</code>/<code>Double</code>/<code>String</code>/ <code>Array</code>/<code>Object</code>，或与 <code>call</code> 相同的失败（<code>Unsupported</code>/<code>StaleHandle</code>/<code>Failed</code>）， 外加转换失败时的 <code>InvalidArgument</code>。 @cost One script call plus one whole-tree projection. The result is <b>copied</b>, not viewed: per-frame callers should keep asking for scalars (<code>callNumber</code>) and only reach for a structured return when the payload genuinely is a record. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>载荷边界由 <code><a class="el" href="SquirrelBinding_8h.html" title="The single Squirrel projection for common Result, Status and Value.">common/SquirrelBinding.h</a></code> 的权威转换负责（默认深度 64、元素 100000， 拒绝环与非有限数）。需要更紧的上限就用 <code>callNumbers</code>（64 个元素）那条路。 @lifetime 返回值拥有自己的存储，脚本 VM 销毁后依然可用。 </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a2cf2b18b18bc95a50cc1ed4db1330c46">instance()</a>, and <a class="el" href="EvaArchive_8cpp.html#a479a2ee6f46f3e24484628e37ee7460b">method</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a9a00221c5276fb274cbbe4e28c5ba9cc">callValue()</a>.</p>
+
+</div>
+</div>
+<a id="a70225fa674be754833abc93e5862ae06" name="a70225fa674be754833abc93e5862ae06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70225fa674be754833abc93e5862ae06">&#9670;&#160;</a></span>capabilities()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; eve::ScriptProviderRegistry::capabilities </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Names of every capability that has a declared script binding seam. </p>
+<dl class="section return"><dt>Returns</dt><dd>Names sorted lexicographically, so script-visible output is stable across runs and hash orders. @cost O(capabilities) with one string copy each. Discovery only. </dd></dl>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, and <a class="el" href="GtsMeshSimplifier_8cpp.html#ab174b7ebb03f583e675e3f94f7e2b71d">seam</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1script.html#acc6561e76e56e361fad9c662ec0669e1">eve::script::exposeProviderBindings()</a>.</p>
+
+</div>
+</div>
+<a id="ad416db4c1bc4035185af529e9db6a450" name="ad416db4c1bc4035185af529e9db6a450"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad416db4c1bc4035185af529e9db6a450">&#9670;&#160;</a></span>clearAll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::ScriptProviderRegistry::clearAll </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Drop every published provider and release its VM reference. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Test-only reset, and the hook the runtime uses at shutdown: a rooted <code>ssq::Object</code> must not outlive its VM. </dd></dl>
+
+<p class="reference">References <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="SceneCapabilities_8cpp.html#aa72a7853b4a4529a809c8ecd8b06ce9b">removed</a>, and <a class="el" href="ClimbingServices_8cpp.html#a7a610afa9ba24ee93c89fb822536d7de">retired</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1Runtime.html#a01901ddb4bff5da146a118cf2ac53d27">eve::Runtime::shutdown()</a>.</p>
+
+</div>
+</div>
+<a id="a69cdbb44200b81775acb91e0de67eb96" name="a69cdbb44200b81775acb91e0de67eb96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69cdbb44200b81775acb91e0de67eb96">&#9670;&#160;</a></span>contains()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::ScriptProviderRegistry::contains </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether <code>name</code> currently has a published provider. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1ScriptProviderRegistry.html#aa7f4faa4d09444268d65455b52f72fbf">generationOf()</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1script.html#acc6561e76e56e361fad9c662ec0669e1">eve::script::exposeProviderBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a9390eb56135704478af6881dc81f2270" name="a9390eb56135704478af6881dc81f2270"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9390eb56135704478af6881dc81f2270">&#9670;&#160;</a></span>declareCapability()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::ScriptProviderRegistry::declareCapability </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>capability</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#aea83e3b5182d3d1dbe8b3a7f4939c110">ScriptCapabilityBinder</a>&#160;</td>
+          <td class="paramname"><em>binder</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abd6249bc32409da8e58af21dbcb7f5c0">ScriptCapabilityUnbinder</a>&#160;</td>
+          <td class="paramname"><em>unbinder</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Declare that one native capability may be served by a script provider. </p>
+<p>Called once per capability by the module that owns the interface, at composition time. The module supplies the marshalling because it is the only party that knows its own interface; the registry just routes the binding, so no central table has to enumerate every capability.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">capability</td><td>Native <code>capabilityName</code> string, e.g. <code>"IVehicleDamageModifier"</code>. </td></tr>
+    <tr><td class="paramname">binder</td><td>Installs the native adapter for one published provider. Called synchronously during <code>publishForCapability</code>. </td></tr>
+    <tr><td class="paramname">unbinder</td><td>Removes the adapter again. Called by <code>unload</code>, <code>clearAll</code> and a failed <code>publishForCapability</code>. @cost One map insert. Declare at composition time, never per frame. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Redeclaring the same capability replaces the previous pair. Both callbacks must be callable: a capability with no unbinder would leak its adapter across a hot reload. </dd></dl>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#aea3f8f4629b6e05814f9228e022d10fd">EV_PARAM_CHECK</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1climbing.html#a09db614bd1410c05ae7ae7dc2f9931eb">eve::climbing::declareScriptClimbingEventSeam()</a>, <a class="el" href="namespaceeve_1_1ui.html#a09d111114cb6eec7341de5160bc93b16">eve::ui::declareScriptPhotoModeApplySeam()</a>, <a class="el" href="namespaceeve_1_1weapon.html#a74e164ea610f245c881d6f3f22cf612e">eve::weapon::declareScriptProjectileSeam()</a>, <a class="el" href="namespaceeve_1_1sensing.html#a1ff716e6fdfe1b876fc0b0dc49e4b717">eve::sensing::declareScriptSensingCandidateSeam()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#ae6ceeb79f4e2317c35bea9efa5adb7f8">eve::dialogue::declareScriptStateMutationSeam()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#aa93cac3578c81c097d8647df0e70dfe4">eve::dialogue::declareScriptStateQuerySeam()</a>, and <a class="el" href="namespaceeve_1_1map.html#a5076a811ee345d368a6edbb29bdba141">eve::map::declareScriptTileCollisionSinkSeam()</a>.</p>
+
+</div>
+</div>
+<a id="aa7f4faa4d09444268d65455b52f72fbf" name="aa7f4faa4d09444268d65455b52f72fbf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7f4faa4d09444268d65455b52f72fbf">&#9670;&#160;</a></span>generationOf()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::ScriptProviderRegistry::generationOf </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Current published generation for <code>name</code>, or 0 when absent. </p>
+
+<p class="reference">References <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a69cdbb44200b81775acb91e0de67eb96">contains()</a>, and <a class="el" href="namespaceeve_1_1script.html#acc6561e76e56e361fad9c662ec0669e1">eve::script::exposeProviderBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a5e4590fc25ff0938fd04e7bdddf0e6a1" name="a5e4590fc25ff0938fd04e7bdddf0e6a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e4590fc25ff0938fd04e7bdddf0e6a1">&#9670;&#160;</a></span>hasCapabilitySeam()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::ScriptProviderRegistry::hasCapabilitySeam </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>capability</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Allocation-free observation of a declared script binding seam. </p>
+
+</div>
+</div>
+<a id="a2cf2b18b18bc95a50cc1ed4db1330c46" name="a2cf2b18b18bc95a50cc1ed4db1330c46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cf2b18b18bc95a50cc1ed4db1330c46">&#9670;&#160;</a></span>instance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1ScriptProviderRegistry.html">ScriptProviderRegistry</a> &amp; eve::ScriptProviderRegistry::instance </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Process-lifetime registry; <code>clearAll</code> is the only reset. </p>
+
+<p class="reference">References <a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ScriptProviderRegistry.html#ac5fdb90d2f521bd035c832fdde70787d">call()</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#ab073dbabfe3890d647408f462f9acd6a">call()</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a7bd09ca5e5ab024ad4f1eb8e990284b4">call()</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a3606d9c31d367681af2b7ea56266b8ed">callNumber()</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#aa38ff73f4745651f545ccdbad78d71c7">callNumber()</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a2e4331e8d464d2cf62b25908520e0242">callNumbers()</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a545ec174ef631b9bb52f4ee9e1f4e2f6">callNumbers()</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#aba1aab8a888e476b4e163452843fd25b">callValue()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a09db614bd1410c05ae7ae7dc2f9931eb">eve::climbing::declareScriptClimbingEventSeam()</a>, <a class="el" href="namespaceeve_1_1ui.html#a09d111114cb6eec7341de5160bc93b16">eve::ui::declareScriptPhotoModeApplySeam()</a>, <a class="el" href="namespaceeve_1_1weapon.html#a74e164ea610f245c881d6f3f22cf612e">eve::weapon::declareScriptProjectileSeam()</a>, <a class="el" href="namespaceeve_1_1sensing.html#a1ff716e6fdfe1b876fc0b0dc49e4b717">eve::sensing::declareScriptSensingCandidateSeam()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#ae6ceeb79f4e2317c35bea9efa5adb7f8">eve::dialogue::declareScriptStateMutationSeam()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#aa93cac3578c81c097d8647df0e70dfe4">eve::dialogue::declareScriptStateQuerySeam()</a>, <a class="el" href="namespaceeve_1_1map.html#a5076a811ee345d368a6edbb29bdba141">eve::map::declareScriptTileCollisionSinkSeam()</a>, <a class="el" href="namespaceeve_1_1script.html#acc6561e76e56e361fad9c662ec0669e1">eve::script::exposeProviderBindings()</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#aae3fa2b5e1ab875d40f00920bf8006fc">publish()</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#ac83fad856fc92739abbb19fe6aa41b2a">publishForCapability()</a>, <a class="el" href="classeve_1_1Runtime.html#a01901ddb4bff5da146a118cf2ac53d27">eve::Runtime::shutdown()</a>, <a class="el" href="namespaceeve_1_1climbing.html#ae4162790dcfe92ca874d131e0d77efab">eve::climbing::withdrawScriptClimbingEventSeam()</a>, <a class="el" href="namespaceeve_1_1ui.html#a9e04c238d499ea0813d617c21161d187">eve::ui::withdrawScriptPhotoModeApplySeam()</a>, <a class="el" href="namespaceeve_1_1weapon.html#a8c05e8c1b9a95af8d0605197dbc036c6">eve::weapon::withdrawScriptProjectileSeam()</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0d7e64fec453fad1eec7d046fcdbdf80">eve::sensing::withdrawScriptSensingCandidateSeam()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#ac145ea4fd3426160da82afbb5d19ac3d">eve::dialogue::withdrawScriptStateMutationSeam()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#aa124b8a7e601c8f67aefae9b44948e85">eve::dialogue::withdrawScriptStateQuerySeam()</a>, and <a class="el" href="namespaceeve_1_1map.html#a31ec59dab390d2d86bd3a7cee62776b5">eve::map::withdrawScriptTileCollisionSinkSeam()</a>.</p>
+
+</div>
+</div>
+<a id="aae3fa2b5e1ab875d40f00920bf8006fc" name="aae3fa2b5e1ab875d40f00920bf8006fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae3fa2b5e1ab875d40f00920bf8006fc">&#9670;&#160;</a></span>publish()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &gt; eve::ScriptProviderRegistry::publish </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ssq::Object &amp;&#160;</td>
+          <td class="paramname"><em>instance</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Publish one live script instance under a stable name. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>Non-empty stable provider name; republishing supersedes it. </td></tr>
+    <tr><td class="paramname">instance</td><td>Live script instance; the registry takes its own VM reference. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The new generation-qualified handle, or a structured failure. @cost One VM reference plus a map insert. Call at load/publish time, never per frame. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Republishing the same name retires the previous generation without destroying it: outstanding handles report <code>StaleHandle</code> afterwards. When the superseded generation was capability-bound, its unbinder runs first and a failure there fails this call &ndash; the superseded generation stays retired either way, so the name has no live provider afterwards. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ECS_8cpp.html#a53722de7c6c943c26ef6cd0e41ec958c">generation</a>, <a class="el" href="structeve_1_1ScriptProviderHandle.html#ac2ff982ca4cf7dfc6cf13713b8d2a6ed">eve::ScriptProviderHandle::generation</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a2cf2b18b18bc95a50cc1ed4db1330c46">instance()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="ClimbingServices_8cpp.html#a7a610afa9ba24ee93c89fb822536d7de">retired</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ScriptProviderRegistry.html#ac83fad856fc92739abbb19fe6aa41b2a">publishForCapability()</a>.</p>
+
+</div>
+</div>
+<a id="a614d06a400f8ca8003d58eb815b1265b" name="a614d06a400f8ca8003d58eb815b1265b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a614d06a400f8ca8003d58eb815b1265b">&#9670;&#160;</a></span>published()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1ScriptProviderInfo.html">ScriptProviderInfo</a> &gt; eve::ScriptProviderRegistry::published </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Every currently published provider. </p>
+<dl class="section return"><dt>Returns</dt><dd>Entries sorted by name for deterministic script-visible output. @cost O(published) with string copies. Discovery/diagnostics only. </dd></dl>
+
+<p class="reference">References <a class="el" href="BattleControl_8cpp.html#aeab8fb65bf7593cd8b7f00fb67d2dc09">entries</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1script.html#acc6561e76e56e361fad9c662ec0669e1">eve::script::exposeProviderBindings()</a>, and <a class="el" href="classeve_1_1ScriptProviderRegistry.html#ac83fad856fc92739abbb19fe6aa41b2a">publishForCapability()</a>.</p>
+
+</div>
+</div>
+<a id="ac83fad856fc92739abbb19fe6aa41b2a" name="ac83fad856fc92739abbb19fe6aa41b2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac83fad856fc92739abbb19fe6aa41b2a">&#9670;&#160;</a></span>publishForCapability()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &gt; eve::ScriptProviderRegistry::publishForCapability </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>capability</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ssq::Object &amp;&#160;</td>
+          <td class="paramname"><em>instance</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Publish one script instance as the provider of a declared capability. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">capability</td><td>Capability declared through <code>declareCapability</code>. </td></tr>
+    <tr><td class="paramname">name</td><td>Stable provider name; republishing supersedes it. </td></tr>
+    <tr><td class="paramname">instance</td><td>Live script instance; the registry takes its own VM reference. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The new handle, <code>NotFound</code> when nothing declared <code>capability</code>, or whatever the binder reported. @cost One publish plus one binder invocation. Call at load/publish time. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Atomic: a binder failure unloads the fresh generation again, so a caller never observes a published provider that serves nothing. A throwing binder retires its still-current generation before the exception propagates. A replacement published by a reentrant binder owns its own lifetime and is not removed by that rollback. </dd></dl>
+
+<p class="reference">References <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1ScriptProviderHandle.html#ac2ff982ca4cf7dfc6cf13713b8d2a6ed">eve::ScriptProviderHandle::generation</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a2cf2b18b18bc95a50cc1ed4db1330c46">instance()</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a1dc9a436abd54baca15824359de55d16">pending</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#aae3fa2b5e1ab875d40f00920bf8006fc">publish()</a>, <a class="el" href="classeve_1_1ScriptProviderRegistry.html#a614d06a400f8ca8003d58eb815b1265b">published()</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#ab174b7ebb03f583e675e3f94f7e2b71d">seam</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a271acadc6e294b154d2d94fb5f150d0b" name="a271acadc6e294b154d2d94fb5f150d0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a271acadc6e294b154d2d94fb5f150d0b">&#9670;&#160;</a></span>removeCapability()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::ScriptProviderRegistry::removeCapability </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>capability</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Withdraw a declared seam when its owning module goes away. </p>
+<dl class="section return"><dt>Returns</dt><dd>Success, or <code>NotFound</code> when <code>capability</code> was never declared. @cost One map erase. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Only the ability to bind again is withdrawn. A provider that is already published keeps its generation and its installed adapter, so unloading it still runs the unbinder it was published with. A seam that outlived its owner would otherwise advertise a binding that can only fail later, at publish time. Successful registry lookup/erase allocates no new storage; reporting a missing seam may allocate its diagnostic. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#ab174b7ebb03f583e675e3f94f7e2b71d">seam</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1climbing.html#ae4162790dcfe92ca874d131e0d77efab">eve::climbing::withdrawScriptClimbingEventSeam()</a>, <a class="el" href="namespaceeve_1_1ui.html#a9e04c238d499ea0813d617c21161d187">eve::ui::withdrawScriptPhotoModeApplySeam()</a>, <a class="el" href="namespaceeve_1_1weapon.html#a8c05e8c1b9a95af8d0605197dbc036c6">eve::weapon::withdrawScriptProjectileSeam()</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0d7e64fec453fad1eec7d046fcdbdf80">eve::sensing::withdrawScriptSensingCandidateSeam()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#ac145ea4fd3426160da82afbb5d19ac3d">eve::dialogue::withdrawScriptStateMutationSeam()</a>, and <a class="el" href="namespaceeve_1_1dialogue.html#aa124b8a7e601c8f67aefae9b44948e85">eve::dialogue::withdrawScriptStateQuerySeam()</a>.</p>
+
+</div>
+</div>
+<a id="aa1838f0f557540ec37a3e6154c90bc1f" name="aa1838f0f557540ec37a3e6154c90bc1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1838f0f557540ec37a3e6154c90bc1f">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::ScriptProviderRegistry::size </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Number of published providers. </p>
+
+<p class="reference">References <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, and <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1script.html#acc6561e76e56e361fad9c662ec0669e1">eve::script::exposeProviderBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a56d95f1e00347cf91fc35d8e62d33a97" name="a56d95f1e00347cf91fc35d8e62d33a97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56d95f1e00347cf91fc35d8e62d33a97">&#9670;&#160;</a></span>unload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::ScriptProviderRegistry::unload </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1ScriptProviderHandle.html">ScriptProviderHandle</a> &amp;&#160;</td>
+          <td class="paramname"><em>handle</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retire exactly one published generation. </p>
+<dl class="section return"><dt>Returns</dt><dd>Success; <code>StaleHandle</code> when it was already retired or superseded; or whatever a capability unbinder reported, after the generation is already retired. @cost One map erase plus a VM release, plus one unbinder invocation when the provider was published through <code>publishForCapability</code>. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="structeve_1_1ScriptProviderHandle.html#abf3fbd00ab455f7297299d7a24cedb24">eve::ScriptProviderHandle::name</a>, <a class="el" href="ClimbingServices_8cpp.html#a7a610afa9ba24ee93c89fb822536d7de">retired</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/engine/common/<a class="el" href="ScriptProvider_8h.html">ScriptProvider.h</a></li>
+<li>src/engine/common/<a class="el" href="ScriptProvider_8cpp.html">ScriptProvider.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

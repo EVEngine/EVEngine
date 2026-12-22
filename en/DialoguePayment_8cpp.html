@@ -1,0 +1,191 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/dialogue/DialoguePayment.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9d7eb5392a4fb7dccc4284e89fdc9c92.html">dialogue</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a>  </div>
+  <div class="headertitle"><div class="title">DialoguePayment.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="DialoguePayment_8h.html">dialogue/DialoguePayment.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ResourceAccountParticipant_8h.html">transaction/ResourceAccountParticipant.h</a>&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;array&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1dialogue" id="r_namespaceeve_1_1dialogue"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1dialogue.html">eve::dialogue</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="ae8ae5102f9ee2a73efc07b521079dfc9" name="ae8ae5102f9ee2a73efc07b521079dfc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8ae5102f9ee2a73efc07b521079dfc9">&#9670;&#160;</a></span>account</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1resource_1_1IResourceAccount.html">eve::resource::IResourceAccount</a>* account = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1transaction_1_1AtomicBatch.html#ace9926916f9a999a8a74b04cacd89111">eve::transaction::AtomicBatch::bindAccount()</a>, <a class="el" href="classeve_1_1transaction_1_1AtomicBatch.html#aeaaa16ef1c9797cfd1b505ea150b8665">eve::transaction::AtomicBatch::bindAccount()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#aad347125ef545866b6b3e09926fbb6a2">eve::rts::RTS::build()</a>, <a class="el" href="classeve_1_1rts_1_1RTSProductionActionAdapter.html#a30ad93aa0f228ce84749db4e323887ce">eve::rts::RTSProductionActionAdapter::build()</a>, <a class="el" href="classeve_1_1rts_1_1RTSProductionActionAdapter.html#abf8c80627cecc217023d3020d8140521">eve::rts::RTSProductionActionAdapter::build()</a>, <a class="el" href="classeve_1_1rts_1_1RTSProductionActionAdapter.html#acc75fc03a09f9fe20d16ad5827bec09b">eve::rts::RTSProductionActionAdapter::cancel()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#aeb91cae92a6f2267f2cc060c1cc2db70">eve::rts::RTS::cancelProduction()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a0ede2cb0077495716a689e3e728881a1">eve::rts::RTS::configureScriptWorld()</a>, <a class="el" href="classeve_1_1rpg_1_1ForgeBench.html#abef17a95854eec46b6eb6523c6effdac">eve::rpg::ForgeBench::craft()</a>, <a class="el" href="classeve_1_1transaction_1_1AtomicResourcePayment.html#a2fc59668b14e424ba737a9edfa90e2ed">eve::transaction::AtomicResourcePayment::execute()</a>, <a class="el" href="classeve_1_1transaction_1_1AtomicResourcePayment.html#adcb2ae2216dbfe9aeb5de80e5e2f6eb7">eve::transaction::AtomicResourcePayment::execute()</a>, <a class="el" href="classeve_1_1dialogue_1_1DialoguePaymentAdapter.html#ab86d447f2beeef90e95640f164e28856">eve::dialogue::DialoguePaymentAdapter::execute()</a>, <a class="el" href="classeve_1_1transaction_1_1AtomicResourcePayment.html#a34b12680dc655d7b07b15f591025f8a3">eve::transaction::AtomicResourcePayment::execute()</a>, <a class="el" href="classeve_1_1weapon_1_1WeaponActionAdapter.html#aaee83b8b1b9c0003123da9b2aa77a6a4">eve::weapon::WeaponActionAdapter::fire()</a>, <a class="el" href="classeve_1_1weapon_1_1WeaponActionAdapter.html#a3f5ef45dedefdb605c51335e460e0e28">eve::weapon::WeaponActionAdapter::fire()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#abf02f2f50fca8aa0f76b28e4f9cdcf12">eve::rts::RTS::inspectScriptEconomy()</a>, <a class="el" href="classeve_1_1card_1_1CardControl.html#a0c15bb01cc28c320c8cb4e720e7208a2">eve::card::CardControl::publish()</a>, <a class="el" href="classeve_1_1card_1_1Card.html#a89acbbd0c959f97b3888f2e91ecf0aab">eve::card::Card::publishGameplay()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a2b754e7048046bf40570d9086bb7c626">eve::rts::RTS::queueScriptUnit()</a>, <a class="el" href="classeve_1_1economy_1_1EconomySystem.html#acf2f8c42298ff214671c01d56bcbf41b">eve::economy::EconomySystem::resourceAccount()</a>, <a class="el" href="classeve_1_1card_1_1CardControl.html#afe2629de1826f9b7044124abb7ed13ab">eve::card::CardControl::submitGameplay()</a>, and <a class="el" href="classeve_1_1rpg_1_1ForgeBench.html#ad861bf96efe511b36e9cce79d9c518a2">eve::rpg::ForgeBench::upgrade()</a>.</p>
+
+</div>
+</div>
+<a id="a83ad5ebb4500167c45453f141add02ad" name="a83ad5ebb4500167c45453f141add02ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83ad5ebb4500167c45453f141add02ad">&#9670;&#160;</a></span>cost</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1resource_1_1CostSpec.html">eve::resource::CostSpec</a> cost</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1transaction_1_1AtomicBatch.html#a4f0ae9b6512e3211d84b1271433c6cb0">eve::transaction::AtomicBatch::add()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#afb75e5971fcdf5f8cd2eb1ec34d4cd12">eve::rts::RTS::addScriptResource()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#aad347125ef545866b6b3e09926fbb6a2">eve::rts::RTS::build()</a>, <a class="el" href="classeve_1_1rts_1_1RTSProductionActionAdapter.html#a30ad93aa0f228ce84749db4e323887ce">eve::rts::RTSProductionActionAdapter::build()</a>, <a class="el" href="classeve_1_1rts_1_1RTSProductionActionAdapter.html#abf8c80627cecc217023d3020d8140521">eve::rts::RTSProductionActionAdapter::build()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeResourceAccountAdapter.html#a0bb0d974a2429ed8d2f2449b33a6556b">eve::attributes::AttributeResourceAccountAdapter::canAfford()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeSetResourceAccount.html#a2984339081ba9463ced1972088c129e8">eve::attributes::AttributeSetResourceAccount::canAfford()</a>, <a class="el" href="classeve_1_1economy_1_1EconomyLedgerResourceAccount.html#ac649718a2e90c0e7533b92a54b3c5ec9">eve::economy::EconomyLedgerResourceAccount::canAfford()</a>, <a class="el" href="classeve_1_1inventory_1_1InventoryResourceAccount.html#ade488650b56015c140394794d32ac1fc">eve::inventory::InventoryResourceAccount::canAfford()</a>, <a class="el" href="classeve_1_1map_1_1Pathfinder.html#ae2e2682a572e5a9580a9b50ebfe583d7">eve::map::Pathfinder::captureNavigationGrid()</a>, <a class="el" href="classeve_1_1rts_1_1AbilitySystem.html#a40009a7a9954683bafe00970f400944b">eve::rts::AbilitySystem::cast()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a6a83a152ceb01e997e0f939a00a67e7f">eve::rts::RTS::castScriptAbility()</a>, <a class="el" href="classeve_1_1transaction_1_1AtomicBatch.html#a0699944436a527e2ea4e67e80174a0b0">eve::transaction::AtomicBatch::commit()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a0ede2cb0077495716a689e3e728881a1">eve::rts::RTS::configureScriptWorld()</a>, <a class="el" href="classeve_1_1rts_1_1RTSEconomyAdapter.html#a1d0de2c54a541aff3e1bb1b9dfae7193">eve::rts::RTSEconomyAdapter::credit()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeResourceAccountAdapter.html#a926011223b56e460de57fb222eab6884">eve::attributes::AttributeResourceAccountAdapter::credit()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeSetResourceAccount.html#a7942110444fe9f81d97d0ab1dc859c2b">eve::attributes::AttributeSetResourceAccount::credit()</a>, <a class="el" href="classeve_1_1economy_1_1EconomyLedgerResourceAccount.html#acb27a78e27b3a105e5b62f12a8b3c183">eve::economy::EconomyLedgerResourceAccount::credit()</a>, <a class="el" href="classeve_1_1inventory_1_1InventoryResourceAccount.html#a5df5dfa128a150b2c81afe3bc691b3cb">eve::inventory::InventoryResourceAccount::credit()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeResourceAccountAdapter.html#aa2a65b9b18ea558aa3531d4ab843856d">eve::attributes::AttributeResourceAccountAdapter::debit()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeSetResourceAccount.html#ada2f03a85813a73da2100a22022c2919">eve::attributes::AttributeSetResourceAccount::debit()</a>, <a class="el" href="classeve_1_1economy_1_1EconomyLedgerResourceAccount.html#a2767d526932c3a943fbef5e84ef707ab">eve::economy::EconomyLedgerResourceAccount::debit()</a>, <a class="el" href="classeve_1_1inventory_1_1InventoryResourceAccount.html#a21a6e8927abd76f366ff235e22dc48b6">eve::inventory::InventoryResourceAccount::debit()</a>, <a class="el" href="classeve_1_1transaction_1_1AtomicResourcePayment.html#a2fc59668b14e424ba737a9edfa90e2ed">eve::transaction::AtomicResourcePayment::execute()</a>, <a class="el" href="classeve_1_1transaction_1_1AtomicResourcePayment.html#adcb2ae2216dbfe9aeb5de80e5e2f6eb7">eve::transaction::AtomicResourcePayment::execute()</a>, <a class="el" href="classeve_1_1dialogue_1_1DialoguePaymentAdapter.html#ab86d447f2beeef90e95640f164e28856">eve::dialogue::DialoguePaymentAdapter::execute()</a>, <a class="el" href="classeve_1_1transaction_1_1AtomicResourcePayment.html#a34b12680dc655d7b07b15f591025f8a3">eve::transaction::AtomicResourcePayment::execute()</a>, <a class="el" href="namespaceeve_1_1rts_1_1script__internal.html#a7332ec6c000f2221a7769f3666516fb7">eve::rts::script_internal::exposeStageBindings()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a521ecf1bd89a4d5b1e880e316767e047">eve::procgen::generateTerrainTraversalCosts()</a>, <a class="el" href="classeve_1_1weapon_1_1WeaponActionAdapter.html#a35d9a2529caab591ddd95e9eed2320d2">eve::weapon::WeaponActionAdapter::makeDefinition()</a>, <a class="el" href="classeve_1_1card_1_1CardPlayPaymentAdapter.html#a6233d761e4c6d8d51dbd5d2a4147812e">eve::card::CardPlayPaymentAdapter::manaCost()</a>, <a class="el" href="classeve_1_1weapon_1_1WeaponControl.html#ac8600211afa77e8946b68dea0a5074a4">eve::weapon::WeaponControl::observeGameplay()</a>, <a class="el" href="classeve_1_1rts_1_1RTSEconomyAdapter.html#ad1a8c04fc83e8783f1fe9c9bbedcec44">eve::rts::RTSEconomyAdapter::pay()</a>, <a class="el" href="classeve_1_1rts_1_1RTSEconomyAdapter.html#aaa40e20ca1b8f8ce838b9e4ae651957a">eve::rts::RTSEconomyAdapter::pay()</a>, <a class="el" href="classeve_1_1card_1_1CardPlayPaymentAdapter.html#a8d222b10b3606f37820e1a74c7dd24e1">eve::card::CardPlayPaymentAdapter::play()</a>, <a class="el" href="classeve_1_1card_1_1Card.html#acf9e7645eb682481c643f58e396c2c0d">eve::card::Card::prepareHandConsumption()</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#ac25a9fbc9270eca6f9919a518480eaf9">eve::crowd::Crowd::Impl::preparePreferredVelocities()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a1367238f788db76586fce844e5adfd8a">eve::rts::RTS::prepareScriptAbility()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#acb8f7725bb65385b927cae0025ac1bcd">eve::rts::RTS::prepareScriptUnit()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a562f9232cfa03e06c5e2f73cdeba57ad">eve::tactics::BattleSystem::previewMove()</a>, <a class="el" href="namespaceeve_1_1rts.html#a5c4d0d09bc93e3b5ed0a400b97329f44">eve::rts::projectCrowdSurface()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a220eb3e379baa9883ab9aa8af3360c12">eve::rts::RTS::queueScriptResearch()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a2b754e7048046bf40570d9086bb7c626">eve::rts::RTS::queueScriptUnit()</a>, <a class="el" href="classeve_1_1tactics_1_1PathQuery.html#adefb631762c56999c507f3caeb9ae7ae">eve::tactics::PathQuery::reachable()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeResourceAccountAdapter.html#aff8fdbb4486fd90d8600704580038310">eve::attributes::AttributeResourceAccountAdapter::reserve()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeSetResourceAccount.html#ab90ea5c712ec792a57c4d1cd46c9cbd2">eve::attributes::AttributeSetResourceAccount::reserve()</a>, <a class="el" href="classeve_1_1economy_1_1EconomyLedgerResourceAccount.html#ae51386d98ee1a86e6c137d98d4918d9e">eve::economy::EconomyLedgerResourceAccount::reserve()</a>, <a class="el" href="classeve_1_1inventory_1_1InventoryResourceAccount.html#a0c9ade406adfb29dad7a5676a47cc3df">eve::inventory::InventoryResourceAccount::reserve()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#aac25c7eb2bae4253c97c7ff12135d13b">eve::rts::RTS::restoreScriptCheckpoint()</a>, <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a02924aa1d6fc0be68d1e400cdc64fe38">eve::animation::MotionMatcher::search()</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#ad99225aa4b24c8e31454cc379cf7be54">eve::crowd::Crowd::Impl::selectAvoidanceVelocity()</a>, <a class="el" href="classeve_1_1crowd_1_1CrowdField.html#ab7621144462ba883456e91a9a6365987">eve::crowd::CrowdField::setAllCellCost()</a>, <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a5a22ef876d349a8af90e19061242eb83">eve::animation::MotionMatcher::setCandidateRanges()</a>, <a class="el" href="classeve_1_1card_1_1Card.html#abca417ccf9371e7b4df6d8e1576080e9">eve::card::Card::setCardDefinition()</a>, <a class="el" href="classeve_1_1crowd_1_1Crowd.html#ada7a6edf07e68ad5e742fa7493e2ae13">eve::crowd::Crowd::setCellCost()</a>, <a class="el" href="classeve_1_1crowd_1_1CrowdField.html#a454321ec19b5a7fc66b253ceac0ae8cc">eve::crowd::CrowdField::setCellCost()</a>, <a class="el" href="classeve_1_1map_1_1Pathfinder.html#a822690cf761cba66f791912abe8dbbc9">eve::map::Pathfinder::setCellCost()</a>, <a class="el" href="classeve_1_1map_1_1FlowField.html#af6b9d3de547a2ca870560db0f80f3391">eve::map::FlowField::setCost()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a70a522064caf0f9cf63a050ee82722c6">eve::rts::RTS::setScriptNavigationCost()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#aa93e0ab5f533062653d12d0feb822e2b">eve::map::TileLayer::setTileMetadata()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a64de2fdc96e4e2384a4bdafc7b220636">eve::map::TileLayer::setTileNavigationProfile()</a>, <a class="el" href="classeve_1_1map_1_1Path.html#a1db72a59c4829f19287a68cc859ef4de">eve::map::Path::setTotalCost()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a35d70dd8be0c82ae3e85da39bea258c9">eve::procgen::simplifyGtsMesh()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a4eeb9573532c91aea1054cdfeff2854f">eve::stylize::pixelfx::rig::solve()</a>, <a class="el" href="namespaceeve_1_1animation.html#ab0407d0d8aa7f3ef2a0529127d8b6332">eve::animation::solveFullBodyIK()</a>, <a class="el" href="classeve_1_1card_1_1Card.html#ab89f3186f178a396894798fa2acb7756">eve::card::Card::stagePlay()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#aec9f5044422b31d2738256b75c6b8c1b">eve::rts::RTS::startScriptConstruction()</a>, <a class="el" href="classeve_1_1rts_1_1RepairSystem.html#ad5c26c326a30e8a29b002f842dce4bbb">eve::rts::RepairSystem::step()</a>, <a class="el" href="classeve_1_1rts_1_1InfrastructureSystem.html#ae545fd62e9a9913fd18fd8fdeb6ac57d">eve::rts::InfrastructureSystem::step()</a>, and <a class="el" href="classeve_1_1rts_1_1MiningSystem.html#a4357a6eaab61e7186d92f4e5893fca38">eve::rts::MiningSystem::step()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::spawn::detail::Reader Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1spawn.html">spawn</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1spawn_1_1detail.html">detail</a></li><li class="navelem"><a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html">Reader</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1spawn_1_1detail_1_1Reader-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::spawn::detail::Reader Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a7e7aa812c94636d4a4c11dc5386ad543" id="r_a7e7aa812c94636d4a4c11dc5386ad543"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a7e7aa812c94636d4a4c11dc5386ad543">fields</a> (std::initializer_list&lt; std::string_view &gt; names) const</td></tr>
+<tr class="separator:a7e7aa812c94636d4a4c11dc5386ad543"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab20816993afef09ad5e172acae5cf298" id="r_ab20816993afef09ad5e172acae5cf298"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html">Reader</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#ab20816993afef09ad5e172acae5cf298">at</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="separator:ab20816993afef09ad5e172acae5cf298"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3eac670d7511e0b9f43f5ba748cb464e" id="r_a3eac670d7511e0b9f43f5ba748cb464e"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a3eac670d7511e0b9f43f5ba748cb464e">text</a> () const</td></tr>
+<tr class="separator:a3eac670d7511e0b9f43f5ba748cb464e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3835cfcce0841caf628808baabe47740" id="r_a3835cfcce0841caf628808baabe47740"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a3835cfcce0841caf628808baabe47740">literal</a> (std::string_view expected) const</td></tr>
+<tr class="separator:a3835cfcce0841caf628808baabe47740"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64592dff6abd8664081e9260b72c92bd" id="r_a64592dff6abd8664081e9260b72c92bd"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a64592dff6abd8664081e9260b72c92bd">integer64</a> () const</td></tr>
+<tr class="separator:a64592dff6abd8664081e9260b72c92bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa50670b43708b292e2a1b075969e9df8" id="r_aa50670b43708b292e2a1b075969e9df8"><td class="memItemLeft" align="right" valign="top">std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#aa50670b43708b292e2a1b075969e9df8">integer</a> (bool allowZero=false) const</td></tr>
+<tr class="separator:aa50670b43708b292e2a1b075969e9df8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac17629822762ea164173f41e76f963e9" id="r_ac17629822762ea164173f41e76f963e9"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#ac17629822762ea164173f41e76f963e9">number</a> () const</td></tr>
+<tr class="separator:ac17629822762ea164173f41e76f963e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adad946612e8a47120e1cc57638236885" id="r_adad946612e8a47120e1cc57638236885"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#adad946612e8a47120e1cc57638236885">duration</a> (bool positive=false) const</td></tr>
+<tr class="separator:adad946612e8a47120e1cc57638236885"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f4487a0363aa820d617e2dc49736d03" id="r_a1f4487a0363aa820d617e2dc49736d03"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1Value.html#ab1d85b7f682f864577d9030a3e7ea6c5">Value::Array</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a1f4487a0363aa820d617e2dc49736d03">arrayValues</a> () const</td></tr>
+<tr class="separator:a1f4487a0363aa820d617e2dc49736d03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae716568400353e4a503c46ab50d7e5e6" id="r_ae716568400353e4a503c46ab50d7e5e6"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1Value.html#ab1d85b7f682f864577d9030a3e7ea6c5">Value::Array</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#ae716568400353e4a503c46ab50d7e5e6">array</a> () const</td></tr>
+<tr class="separator:ae716568400353e4a503c46ab50d7e5e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a328143fe2c05a00a2c408824e90bda82" id="r_a328143fe2c05a00a2c408824e90bda82"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a328143fe2c05a00a2c408824e90bda82">value</a></td></tr>
+<tr class="separator:a328143fe2c05a00a2c408824e90bda82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a306c281b783e7be7eeba281aa2569c70" id="r_a306c281b783e7be7eeba281aa2569c70"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a306c281b783e7be7eeba281aa2569c70">path</a></td></tr>
+<tr class="separator:a306c281b783e7be7eeba281aa2569c70"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ae716568400353e4a503c46ab50d7e5e6" name="ae716568400353e4a503c46ab50d7e5e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae716568400353e4a503c46ab50d7e5e6">&#9670;&#160;</a></span>array()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1Value.html#ab1d85b7f682f864577d9030a3e7ea6c5">Value::Array</a> &amp; eve::spawn::detail::Reader::array </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#ad40218aab1f03170b5739b0bc7b1bd3a">eve::Value::getIf()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a306c281b783e7be7eeba281aa2569c70">path</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a689f729d849adb39f91167170def3b75">eve::spawn::detail::reject()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a328143fe2c05a00a2c408824e90bda82">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a131c06a1f2ac949e77cd0fe231f04dc7">eve::spawn::detail::point()</a>.</p>
+
+</div>
+</div>
+<a id="a1f4487a0363aa820d617e2dc49736d03" name="a1f4487a0363aa820d617e2dc49736d03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f4487a0363aa820d617e2dc49736d03">&#9670;&#160;</a></span>arrayValues()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1Value.html#ab1d85b7f682f864577d9030a3e7ea6c5">Value::Array</a> &amp; eve::spawn::detail::Reader::arrayValues </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#ad40218aab1f03170b5739b0bc7b1bd3a">eve::Value::getIf()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a306c281b783e7be7eeba281aa2569c70">path</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a689f729d849adb39f91167170def3b75">eve::spawn::detail::reject()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a328143fe2c05a00a2c408824e90bda82">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1spawn.html#a059d5a171a7c95b813d241bfa83b7d0f">eve::spawn::decodePlayerFrame()</a>.</p>
+
+</div>
+</div>
+<a id="ab20816993afef09ad5e172acae5cf298" name="ab20816993afef09ad5e172acae5cf298"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab20816993afef09ad5e172acae5cf298">&#9670;&#160;</a></span>at()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html">Reader</a> eve::spawn::detail::Reader::at </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#afd64facea7492338bd76d36768d7c788">eve::Value::find()</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a306c281b783e7be7eeba281aa2569c70">path</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a689f729d849adb39f91167170def3b75">eve::spawn::detail::reject()</a>, and <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a328143fe2c05a00a2c408824e90bda82">value</a>.</p>
+
+</div>
+</div>
+<a id="adad946612e8a47120e1cc57638236885" name="adad946612e8a47120e1cc57638236885"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adad946612e8a47120e1cc57638236885">&#9670;&#160;</a></span>duration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Duration.html">Duration</a> eve::spawn::detail::Reader::duration </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>positive</em> = <code>false</code></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1Duration.html#a2c92226d339c430b6a3310a7f72a9c2b">eve::Duration::fromSeconds()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#ac17629822762ea164173f41e76f963e9">number()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a306c281b783e7be7eeba281aa2569c70">path</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a689f729d849adb39f91167170def3b75">eve::spawn::detail::reject()</a>, and <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<a id="a7e7aa812c94636d4a4c11dc5386ad543" name="a7e7aa812c94636d4a4c11dc5386ad543"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e7aa812c94636d4a4c11dc5386ad543">&#9670;&#160;</a></span>fields()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::spawn::detail::Reader::fields </td>
+          <td>(</td>
+          <td class="paramtype">std::initializer_list&lt; std::string_view &gt;&#160;</td>
+          <td class="paramname"><em>names</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#ada425d4505031bff67bc1ff521e964ff">eve::Value::isObject()</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="classeve_1_1Value.html#a342f35c2d09d7787e2e00f88fb0b08f8">eve::Value::keys()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a306c281b783e7be7eeba281aa2569c70">path</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a689f729d849adb39f91167170def3b75">eve::spawn::detail::reject()</a>, and <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a328143fe2c05a00a2c408824e90bda82">value</a>.</p>
+
+</div>
+</div>
+<a id="aa50670b43708b292e2a1b075969e9df8" name="aa50670b43708b292e2a1b075969e9df8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa50670b43708b292e2a1b075969e9df8">&#9670;&#160;</a></span>integer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint32_t eve::spawn::detail::Reader::integer </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>allowZero</em> = <code>false</code></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#a85b14bca711dd856ddbb4097c79b91ee">eve::Value::asInt()</a>, <a class="el" href="classeve_1_1Value.html#a17bebc17412f4a0a118e952fa9723af3">eve::Value::isInt64()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a306c281b783e7be7eeba281aa2569c70">path</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a689f729d849adb39f91167170def3b75">eve::spawn::detail::reject()</a>, and <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a328143fe2c05a00a2c408824e90bda82">value</a>.</p>
+
+</div>
+</div>
+<a id="a64592dff6abd8664081e9260b72c92bd" name="a64592dff6abd8664081e9260b72c92bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64592dff6abd8664081e9260b72c92bd">&#9670;&#160;</a></span>integer64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::spawn::detail::Reader::integer64 </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#a85b14bca711dd856ddbb4097c79b91ee">eve::Value::asInt()</a>, <a class="el" href="classeve_1_1Value.html#a17bebc17412f4a0a118e952fa9723af3">eve::Value::isInt64()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a306c281b783e7be7eeba281aa2569c70">path</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a689f729d849adb39f91167170def3b75">eve::spawn::detail::reject()</a>, and <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a328143fe2c05a00a2c408824e90bda82">value</a>.</p>
+
+</div>
+</div>
+<a id="a3835cfcce0841caf628808baabe47740" name="a3835cfcce0841caf628808baabe47740"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3835cfcce0841caf628808baabe47740">&#9670;&#160;</a></span>literal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::spawn::detail::Reader::literal </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>expected</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a306c281b783e7be7eeba281aa2569c70">path</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a689f729d849adb39f91167170def3b75">eve::spawn::detail::reject()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a3eac670d7511e0b9f43f5ba748cb464e">text()</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>.</p>
+
+</div>
+</div>
+<a id="ac17629822762ea164173f41e76f963e9" name="ac17629822762ea164173f41e76f963e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac17629822762ea164173f41e76f963e9">&#9670;&#160;</a></span>number()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::spawn::detail::Reader::number </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#a6730c964483eb68ba1f12a1d00a50569">eve::Value::asDouble()</a>, <a class="el" href="classeve_1_1Value.html#a85b14bca711dd856ddbb4097c79b91ee">eve::Value::asInt()</a>, <a class="el" href="classeve_1_1Value.html#a17bebc17412f4a0a118e952fa9723af3">eve::Value::isInt64()</a>, <a class="el" href="classeve_1_1Value.html#a2e084c8120767fa62a4c2b46bb9d5d2d">eve::Value::isNumeric()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a306c281b783e7be7eeba281aa2569c70">path</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a689f729d849adb39f91167170def3b75">eve::spawn::detail::reject()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a328143fe2c05a00a2c408824e90bda82">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#adad946612e8a47120e1cc57638236885">duration()</a>.</p>
+
+</div>
+</div>
+<a id="a3eac670d7511e0b9f43f5ba748cb464e" name="a3eac670d7511e0b9f43f5ba748cb464e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3eac670d7511e0b9f43f5ba748cb464e">&#9670;&#160;</a></span>text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::spawn::detail::Reader::text </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#a1663c1302f82e823987ce46415e156ae">eve::Value::asString()</a>, <a class="el" href="classeve_1_1Value.html#a704fd440c6dd096b0dc8f52405154c3e">eve::Value::isString()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a306c281b783e7be7eeba281aa2569c70">path</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a689f729d849adb39f91167170def3b75">eve::spawn::detail::reject()</a>, and <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a328143fe2c05a00a2c408824e90bda82">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a530927487dd0b64439c96c92ee98434a">eve::spawn::detail::identifier()</a>, and <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a3835cfcce0841caf628808baabe47740">literal()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a306c281b783e7be7eeba281aa2569c70" name="a306c281b783e7be7eeba281aa2569c70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a306c281b783e7be7eeba281aa2569c70">&#9670;&#160;</a></span>path</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::spawn::detail::Reader::path</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#ae716568400353e4a503c46ab50d7e5e6">array()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a1f4487a0363aa820d617e2dc49736d03">arrayValues()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#ab20816993afef09ad5e172acae5cf298">at()</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a4529c03202c01e609c3e1cca80897e83">eve::spawn::detail::coordinate()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#adad946612e8a47120e1cc57638236885">duration()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a7e7aa812c94636d4a4c11dc5386ad543">fields()</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a530927487dd0b64439c96c92ee98434a">eve::spawn::detail::identifier()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#aa50670b43708b292e2a1b075969e9df8">integer()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a64592dff6abd8664081e9260b72c92bd">integer64()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a3835cfcce0841caf628808baabe47740">literal()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#ac17629822762ea164173f41e76f963e9">number()</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a131c06a1f2ac949e77cd0fe231f04dc7">eve::spawn::detail::point()</a>, and <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a3eac670d7511e0b9f43f5ba748cb464e">text()</a>.</p>
+
+</div>
+</div>
+<a id="a328143fe2c05a00a2c408824e90bda82" name="a328143fe2c05a00a2c408824e90bda82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a328143fe2c05a00a2c408824e90bda82">&#9670;&#160;</a></span>value</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1Value.html">Value</a>&amp; eve::spawn::detail::Reader::value</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#ae716568400353e4a503c46ab50d7e5e6">array()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a1f4487a0363aa820d617e2dc49736d03">arrayValues()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#ab20816993afef09ad5e172acae5cf298">at()</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a4529c03202c01e609c3e1cca80897e83">eve::spawn::detail::coordinate()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a7e7aa812c94636d4a4c11dc5386ad543">fields()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#aa50670b43708b292e2a1b075969e9df8">integer()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a64592dff6abd8664081e9260b72c92bd">integer64()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#ac17629822762ea164173f41e76f963e9">number()</a>, and <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a3eac670d7511e0b9f43f5ba748cb464e">text()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/spawn/<a class="el" href="SpawnDecode_8inl.html">SpawnDecode.inl</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

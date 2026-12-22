@@ -1,0 +1,333 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::HydrologyMap Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html">HydrologyMap</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1procgen_1_1HydrologyMap-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::HydrologyMap Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html" title="HydrologyMap public API.">HydrologyMap</a> public API.  
+ <a href="structeve_1_1procgen_1_1HydrologyMap.html#details">More...</a></p>
+
+<p><code>#include &lt;TerrainPipeline.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:abc2df82583eaa558691ff2439b704847" id="r_abc2df82583eaa558691ff2439b704847"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#abc2df82583eaa558691ff2439b704847">width</a> = 0</td></tr>
+<tr class="separator:abc2df82583eaa558691ff2439b704847"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b553aa090d10a4707570f98ce26a76b" id="r_a9b553aa090d10a4707570f98ce26a76b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a9b553aa090d10a4707570f98ce26a76b">height</a> = 0</td></tr>
+<tr class="separator:a9b553aa090d10a4707570f98ce26a76b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d67c93ccb2373ebdf8af60f3cdd14fa" id="r_a6d67c93ccb2373ebdf8af60f3cdd14fa"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a6d67c93ccb2373ebdf8af60f3cdd14fa">flowDirection</a></td></tr>
+<tr class="memdesc:a6d67c93ccb2373ebdf8af60f3cdd14fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">D8 neighbour index, or -1 for a sink.  <br /></td></tr>
+<tr class="separator:a6d67c93ccb2373ebdf8af60f3cdd14fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a285359e87e38fe4cfc5810ec3b93d12c" id="r_a285359e87e38fe4cfc5810ec3b93d12c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a285359e87e38fe4cfc5810ec3b93d12c">flowVectorX</a></td></tr>
+<tr class="separator:a285359e87e38fe4cfc5810ec3b93d12c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a444996607a7a0fa23ff2e8af4447ed3d" id="r_a444996607a7a0fa23ff2e8af4447ed3d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a444996607a7a0fa23ff2e8af4447ed3d">flowVectorY</a></td></tr>
+<tr class="memdesc:a444996607a7a0fa23ff2e8af4447ed3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Normalized continuous downslope direction.  <br /></td></tr>
+<tr class="separator:a444996607a7a0fa23ff2e8af4447ed3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34989108671c77a77a9971eed6f01719" id="r_a34989108671c77a77a9971eed6f01719"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a34989108671c77a77a9971eed6f01719">flowAccumulation</a></td></tr>
+<tr class="separator:a34989108671c77a77a9971eed6f01719"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aab876c554e82673418459af6bef38db8" id="r_aab876c554e82673418459af6bef38db8"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#aab876c554e82673418459af6bef38db8">lakeDepth</a></td></tr>
+<tr class="memdesc:aab876c554e82673418459af6bef38db8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Priority-Flood water depth; zero on drained terrain.  <br /></td></tr>
+<tr class="separator:aab876c554e82673418459af6bef38db8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2954fff4daf4ee3e1646ed0022f016f5" id="r_a2954fff4daf4ee3e1646ed0022f016f5"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a2954fff4daf4ee3e1646ed0022f016f5">rivers</a></td></tr>
+<tr class="separator:a2954fff4daf4ee3e1646ed0022f016f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab6f6678575c6264af50ce7fdd44aed7f" id="r_ab6f6678575c6264af50ce7fdd44aed7f"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#ab6f6678575c6264af50ce7fdd44aed7f">streamOrder</a></td></tr>
+<tr class="memdesc:ab6f6678575c6264af50ce7fdd44aed7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Strahler order; zero outside the resolved river network.  <br /></td></tr>
+<tr class="separator:ab6f6678575c6264af50ce7fdd44aed7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html" title="HydrologyMap public API.">HydrologyMap</a> public API. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a34989108671c77a77a9971eed6f01719" name="a34989108671c77a77a9971eed6f01719"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34989108671c77a77a9971eed6f01719">&#9670;&#160;</a></span>flowAccumulation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; eve::procgen::HydrologyMap::flowAccumulation</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a2ac5c69267f56cd65eb2879a04a947ee">eve::procgen::TerrainAsset::bake()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a82a5d0d3398f29d5fba36983ce945264">eve::procgen::TerrainPipeline::buildClimate()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a2d9ffee678870c9d606cd92f65a2eb1e">eve::procgen::TerrainPipeline::erodeFluvialDetailed()</a>, and <a class="el" href="classeve_1_1procgen_1_1TerrainLayers.html#a86a358b695c74dd6df3b84838f8a3385">eve::procgen::TerrainLayers::getFlowAccumulation()</a>.</p>
+
+</div>
+</div>
+<a id="a6d67c93ccb2373ebdf8af60f3cdd14fa" name="a6d67c93ccb2373ebdf8af60f3cdd14fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d67c93ccb2373ebdf8af60f3cdd14fa">&#9670;&#160;</a></span>flowDirection</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;int8_t&gt; eve::procgen::HydrologyMap::flowDirection</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>D8 neighbour index, or -1 for a sink. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a2ac5c69267f56cd65eb2879a04a947ee">eve::procgen::TerrainAsset::bake()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a2d9ffee678870c9d606cd92f65a2eb1e">eve::procgen::TerrainPipeline::erodeFluvialDetailed()</a>, and <a class="el" href="classeve_1_1procgen_1_1TerrainLayers.html#a8539774f4adac88ff8696c30b3db0229">eve::procgen::TerrainLayers::getFlowDirection()</a>.</p>
+
+</div>
+</div>
+<a id="a285359e87e38fe4cfc5810ec3b93d12c" name="a285359e87e38fe4cfc5810ec3b93d12c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a285359e87e38fe4cfc5810ec3b93d12c">&#9670;&#160;</a></span>flowVectorX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; eve::procgen::HydrologyMap::flowVectorX</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a2ac5c69267f56cd65eb2879a04a947ee">eve::procgen::TerrainAsset::bake()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a2d9ffee678870c9d606cd92f65a2eb1e">eve::procgen::TerrainPipeline::erodeFluvialDetailed()</a>, and <a class="el" href="classeve_1_1procgen_1_1TerrainLayers.html#aeed8db8c0b935353fd22bfd9b9abbdd1">eve::procgen::TerrainLayers::getFlowVectorX()</a>.</p>
+
+</div>
+</div>
+<a id="a444996607a7a0fa23ff2e8af4447ed3d" name="a444996607a7a0fa23ff2e8af4447ed3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a444996607a7a0fa23ff2e8af4447ed3d">&#9670;&#160;</a></span>flowVectorY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; eve::procgen::HydrologyMap::flowVectorY</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Normalized continuous downslope direction. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a2ac5c69267f56cd65eb2879a04a947ee">eve::procgen::TerrainAsset::bake()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a2d9ffee678870c9d606cd92f65a2eb1e">eve::procgen::TerrainPipeline::erodeFluvialDetailed()</a>, and <a class="el" href="classeve_1_1procgen_1_1TerrainLayers.html#aa1dd0532347fb5f126f79f75ade73596">eve::procgen::TerrainLayers::getFlowVectorY()</a>.</p>
+
+</div>
+</div>
+<a id="a9b553aa090d10a4707570f98ce26a76b" name="a9b553aa090d10a4707570f98ce26a76b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b553aa090d10a4707570f98ce26a76b">&#9670;&#160;</a></span>height</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::HydrologyMap::height = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a2ac5c69267f56cd65eb2879a04a947ee">eve::procgen::TerrainAsset::bake()</a>, and <a class="el" href="classeve_1_1procgen_1_1TerrainLayers.html#a29934e710c52932c22e802fea13ad772">eve::procgen::TerrainLayers::getHeight()</a>.</p>
+
+</div>
+</div>
+<a id="aab876c554e82673418459af6bef38db8" name="aab876c554e82673418459af6bef38db8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab876c554e82673418459af6bef38db8">&#9670;&#160;</a></span>lakeDepth</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; eve::procgen::HydrologyMap::lakeDepth</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Priority-Flood water depth; zero on drained terrain. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a2ac5c69267f56cd65eb2879a04a947ee">eve::procgen::TerrainAsset::bake()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a82a5d0d3398f29d5fba36983ce945264">eve::procgen::TerrainPipeline::buildClimate()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a2d9ffee678870c9d606cd92f65a2eb1e">eve::procgen::TerrainPipeline::erodeFluvialDetailed()</a>, and <a class="el" href="classeve_1_1procgen_1_1TerrainLayers.html#ae0af6e2462a2c34fbdb92350658aeef7">eve::procgen::TerrainLayers::getLakeDepth()</a>.</p>
+
+</div>
+</div>
+<a id="a2954fff4daf4ee3e1646ed0022f016f5" name="a2954fff4daf4ee3e1646ed0022f016f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2954fff4daf4ee3e1646ed0022f016f5">&#9670;&#160;</a></span>rivers</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint8_t&gt; eve::procgen::HydrologyMap::rivers</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a2ac5c69267f56cd65eb2879a04a947ee">eve::procgen::TerrainAsset::bake()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a82a5d0d3398f29d5fba36983ce945264">eve::procgen::TerrainPipeline::buildClimate()</a>, and <a class="el" href="classeve_1_1procgen_1_1TerrainLayers.html#a6961f0923c98ae054332a7f7128c330f">eve::procgen::TerrainLayers::isRiver()</a>.</p>
+
+</div>
+</div>
+<a id="ab6f6678575c6264af50ce7fdd44aed7f" name="ab6f6678575c6264af50ce7fdd44aed7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6f6678575c6264af50ce7fdd44aed7f">&#9670;&#160;</a></span>streamOrder</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint8_t&gt; eve::procgen::HydrologyMap::streamOrder</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Strahler order; zero outside the resolved river network. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a2ac5c69267f56cd65eb2879a04a947ee">eve::procgen::TerrainAsset::bake()</a>, and <a class="el" href="classeve_1_1procgen_1_1TerrainLayers.html#a0e0c2752e85aec817b805b3ecef4bce9">eve::procgen::TerrainLayers::getStreamOrder()</a>.</p>
+
+</div>
+</div>
+<a id="abc2df82583eaa558691ff2439b704847" name="abc2df82583eaa558691ff2439b704847"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc2df82583eaa558691ff2439b704847">&#9670;&#160;</a></span>width</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::HydrologyMap::width = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a2ac5c69267f56cd65eb2879a04a947ee">eve::procgen::TerrainAsset::bake()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a34ddf4b16b1832e9b65e98464f8ffad0">eve::procgen::TerrainPipeline::buildHydrology()</a>, and <a class="el" href="classeve_1_1procgen_1_1TerrainLayers.html#a17c38bd4dd74ec5b4fe49a979827c180">eve::procgen::TerrainLayers::getWidth()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/procgen/heightmap/<a class="el" href="TerrainPipeline_8h.html">TerrainPipeline.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

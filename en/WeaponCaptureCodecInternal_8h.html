@@ -1,0 +1,205 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/weapon/WeaponCaptureCodecInternal.h File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_3549d6d40925778ea7fe373869498ee4.html">weapon</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">WeaponCaptureCodecInternal.h File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;charconv&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;tuple&gt;</code><br />
+<code>#include &lt;type_traits&gt;</code><br />
+<code>#include &quot;<a class="el" href="WeaponCapture_8h.html">weapon/WeaponCapture.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1capture__codec_1_1Invalid.html">eve::weapon::capture_codec::Invalid</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1capture__codec_1_1Vector.html">eve::weapon::capture_codec::Vector&lt; T &gt;</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1capture__codec_1_1Vector_3_01std_1_1vector_3_01T_00_01A_01_4_01_4.html">eve::weapon::capture_codec::Vector&lt; std::vector&lt; T, A &gt; &gt;</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1weapon" id="r_namespaceeve_1_1weapon"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1weapon.html">eve::weapon</a></td></tr>
+<tr class="memdesc:namespaceeve_1_1weapon"><td class="mdescLeft">&#160;</td><td class="mdescRight">载具模块入口（eve.Vehicle）：定义注册 / 实体工厂 / RTS 命令 / 帧调度。 设计文档：docs/dev/通用载具系统设计.md <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1weapon_1_1capture__codec" id="r_namespaceeve_1_1weapon_1_1capture__codec"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1weapon_1_1capture__codec.html">eve::weapon::capture_codec</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a62115a9308121698be9be74f93d443fc" id="r_a62115a9308121698be9be74f93d443fc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1weapon_1_1capture__codec.html#a62115a9308121698be9be74f93d443fc">eve::weapon::capture_codec::invalid</a> (const char *<a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>)</td></tr>
+<tr class="memdesc:a62115a9308121698be9be74f93d443fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy a synchronous diagnostic message into a structured codec failure. @ownership Message is borrowed only for this call; the thrown status owns its diagnostic.  <br /></td></tr>
+<tr class="separator:a62115a9308121698be9be74f93d443fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d7740597fbbb0bb3bd50de24a3dc444" id="r_a7d7740597fbbb0bb3bd50de24a3dc444"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </td></tr>
+<tr class="memitem:a7d7740597fbbb0bb3bd50de24a3dc444"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1weapon_1_1capture__codec.html#a7d7740597fbbb0bb3bd50de24a3dc444">eve::weapon::capture_codec::take</a> (<a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>)</td></tr>
+<tr class="separator:a7d7740597fbbb0bb3bd50de24a3dc444"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a899ab49101802450bb8ed9529f587026" id="r_a899ab49101802450bb8ed9529f587026"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1weapon_1_1capture__codec.html#a899ab49101802450bb8ed9529f587026">eve::weapon::capture_codec::text</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="memdesc:a899ab49101802450bb8ed9529f587026"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read strict text without copying. @ownership Borrows the input's string until the input is changed or destroyed; never retained.  <br /></td></tr>
+<tr class="separator:a899ab49101802450bb8ed9529f587026"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0b82bffa47e56e6fd0044a8da0787426" id="r_a0b82bffa47e56e6fd0044a8da0787426"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1weapon_1_1capture__codec.html#a0b82bffa47e56e6fd0044a8da0787426">eve::weapon::capture_codec::id</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, bool nullable=false)</td></tr>
+<tr class="separator:a0b82bffa47e56e6fd0044a8da0787426"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a063e58fa78ba6de812708cb8d61cd1bf" id="r_a063e58fa78ba6de812708cb8d61cd1bf"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1weapon_1_1capture__codec.html#a063e58fa78ba6de812708cb8d61cd1bf">eve::weapon::capture_codec::counter</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="separator:a063e58fa78ba6de812708cb8d61cd1bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8b1f83c00870996d0ca93b44632db77" id="r_ae8b1f83c00870996d0ca93b44632db77"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </td></tr>
+<tr class="memitem:ae8b1f83c00870996d0ca93b44632db77"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1weapon_1_1capture__codec.html#ae8b1f83c00870996d0ca93b44632db77">eve::weapon::capture_codec::fields</a> (<a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &amp;<a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="separator:ae8b1f83c00870996d0ca93b44632db77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9844c678957dd559a651836353e317ea" id="r_a9844c678957dd559a651836353e317ea"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </td></tr>
+<tr class="memitem:a9844c678957dd559a651836353e317ea"><td class="memTemplItemLeft" align="right" valign="top">constexpr int&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1weapon_1_1capture__codec.html#a9844c678957dd559a651836353e317ea">eve::weapon::capture_codec::enumMax</a> ()</td></tr>
+<tr class="separator:a9844c678957dd559a651836353e317ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1855811c1265acaf3f350200d177faf1" id="r_a1855811c1265acaf3f350200d177faf1"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </td></tr>
+<tr class="memitem:a1855811c1265acaf3f350200d177faf1"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1weapon_1_1capture__codec.html#a1855811c1265acaf3f350200d177faf1">eve::weapon::capture_codec::encode</a> (const <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &amp;<a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="separator:a1855811c1265acaf3f350200d177faf1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac1459f49db40aa612e25a2fa1e05c28a" id="r_ac1459f49db40aa612e25a2fa1e05c28a"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </td></tr>
+<tr class="memitem:ac1459f49db40aa612e25a2fa1e05c28a"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1weapon_1_1capture__codec.html#ac1459f49db40aa612e25a2fa1e05c28a">eve::weapon::capture_codec::decode</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>)</td></tr>
+<tr class="memdesc:ac1459f49db40aa612e25a2fa1e05c28a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy strict wire fields into detached typed storage. @ownership Input and its child views are borrowed synchronously; output owns copied strings and arrays.  <br /></td></tr>
+<tr class="separator:ac1459f49db40aa612e25a2fa1e05c28a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a742c306ef7a3f86da65faab3e13ff2ef" id="r_a742c306ef7a3f86da65faab3e13ff2ef"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1weapon_1_1capture__codec.html#a742c306ef7a3f86da65faab3e13ff2ef">eve::weapon::capture_codec::encodeRuntime</a> (const <a class="el" href="structeve_1_1weapon_1_1WeaponRuntimeState.html">WeaponRuntimeState</a> &amp;state)</td></tr>
+<tr class="separator:a742c306ef7a3f86da65faab3e13ff2ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9ea126b877d12dd91cdc7fecfe7e1ffd" id="r_a9ea126b877d12dd91cdc7fecfe7e1ffd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1weapon_1_1WeaponRuntimeState.html">WeaponRuntimeState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1weapon_1_1capture__codec.html#a9ea126b877d12dd91cdc7fecfe7e1ffd">eve::weapon::capture_codec::decodeRuntime</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;state)</td></tr>
+<tr class="separator:a9ea126b877d12dd91cdc7fecfe7e1ffd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

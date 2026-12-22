@@ -1,0 +1,418 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::GpuParticleSpawn Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics_1_1GpuParticleSpawn.html">GpuParticleSpawn</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1graphics_1_1GpuParticleSpawn-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::GpuParticleSpawn Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>GPU particle state uploaded only for newly spawned particles.  
+ <a href="structeve_1_1graphics_1_1GpuParticleSpawn.html#details">More...</a></p>
+
+<p><code>#include &lt;GpuParticles.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:abc09fccff8c801f549b37576f1296977" id="r_abc09fccff8c801f549b37576f1296977"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GpuParticleSpawn.html#abc09fccff8c801f549b37576f1296977">x</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:abc09fccff8c801f549b37576f1296977"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2ce3a2ecd77da1c571d42eaeedbc5a45" id="r_a2ce3a2ecd77da1c571d42eaeedbc5a45"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GpuParticleSpawn.html#a2ce3a2ecd77da1c571d42eaeedbc5a45">y</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a2ce3a2ecd77da1c571d42eaeedbc5a45"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c9b45ff69b9e0d36698689cdfa4e3c2" id="r_a7c9b45ff69b9e0d36698689cdfa4e3c2"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GpuParticleSpawn.html#a7c9b45ff69b9e0d36698689cdfa4e3c2">vx</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a7c9b45ff69b9e0d36698689cdfa4e3c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5344932f1bc58c5d0621a11c548af65c" id="r_a5344932f1bc58c5d0621a11c548af65c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GpuParticleSpawn.html#a5344932f1bc58c5d0621a11c548af65c">vy</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a5344932f1bc58c5d0621a11c548af65c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af37b2e44179dffbec8e8fc0de7ce52d6" id="r_af37b2e44179dffbec8e8fc0de7ce52d6"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GpuParticleSpawn.html#af37b2e44179dffbec8e8fc0de7ce52d6">life</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:af37b2e44179dffbec8e8fc0de7ce52d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac176eaf7a6dcc8546058d825d410bcb8" id="r_ac176eaf7a6dcc8546058d825d410bcb8"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GpuParticleSpawn.html#ac176eaf7a6dcc8546058d825d410bcb8">lifetime</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ac176eaf7a6dcc8546058d825d410bcb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a200734ccff4bfa6091497b94f5e06fe0" id="r_a200734ccff4bfa6091497b94f5e06fe0"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GpuParticleSpawn.html#a200734ccff4bfa6091497b94f5e06fe0">size</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a200734ccff4bfa6091497b94f5e06fe0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1797cee552a59cf792d81497da8e698" id="r_ab1797cee552a59cf792d81497da8e698"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GpuParticleSpawn.html#ab1797cee552a59cf792d81497da8e698">rotation</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ab1797cee552a59cf792d81497da8e698"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a452b7b5d0ac5e37db3abc1e5fe8d75f1" id="r_a452b7b5d0ac5e37db3abc1e5fe8d75f1"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GpuParticleSpawn.html#a452b7b5d0ac5e37db3abc1e5fe8d75f1">spin</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a452b7b5d0ac5e37db3abc1e5fe8d75f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf43c724b4e57c5310c990107debe90b" id="r_adf43c724b4e57c5310c990107debe90b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GpuParticleSpawn.html#adf43c724b4e57c5310c990107debe90b">frame</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:adf43c724b4e57c5310c990107debe90b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adaab61e3411572c216c62484f030b669" id="r_adaab61e3411572c216c62484f030b669"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GpuParticleSpawn.html#adaab61e3411572c216c62484f030b669">radial</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:adaab61e3411572c216c62484f030b669"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a26b305e45c2037adb0123881fdaac6a4" id="r_a26b305e45c2037adb0123881fdaac6a4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GpuParticleSpawn.html#a26b305e45c2037adb0123881fdaac6a4">tangential</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a26b305e45c2037adb0123881fdaac6a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a081a0218ae82620177cb7d40734855b4" id="r_a081a0218ae82620177cb7d40734855b4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GpuParticleSpawn.html#a081a0218ae82620177cb7d40734855b4">ax</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a081a0218ae82620177cb7d40734855b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b5beadb770cca7082cefe9540355c96" id="r_a2b5beadb770cca7082cefe9540355c96"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GpuParticleSpawn.html#a2b5beadb770cca7082cefe9540355c96">ay</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a2b5beadb770cca7082cefe9540355c96"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0b4e2caa629b53a1c47175b80f08b43" id="r_aa0b4e2caa629b53a1c47175b80f08b43"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GpuParticleSpawn.html#aa0b4e2caa629b53a1c47175b80f08b43">noisePhase</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:aa0b4e2caa629b53a1c47175b80f08b43"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1013561aaec058b6655f4ea2b680caa7" id="r_a1013561aaec058b6655f4ea2b680caa7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GpuParticleSpawn.html#a1013561aaec058b6655f4ea2b680caa7">birthSerial</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:a1013561aaec058b6655f4ea2b680caa7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Monotonic birth serial (uintBitsToFloat) for future ribbon ordering.  <br /></td></tr>
+<tr class="separator:a1013561aaec058b6655f4ea2b680caa7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>GPU particle state uploaded only for newly spawned particles. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a081a0218ae82620177cb7d40734855b4" name="a081a0218ae82620177cb7d40734855b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a081a0218ae82620177cb7d40734855b4">&#9670;&#160;</a></span>ax</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::GpuParticleSpawn::ax = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2b5beadb770cca7082cefe9540355c96" name="a2b5beadb770cca7082cefe9540355c96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b5beadb770cca7082cefe9540355c96">&#9670;&#160;</a></span>ay</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::GpuParticleSpawn::ay = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1013561aaec058b6655f4ea2b680caa7" name="a1013561aaec058b6655f4ea2b680caa7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1013561aaec058b6655f4ea2b680caa7">&#9670;&#160;</a></span>birthSerial</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::GpuParticleSpawn::birthSerial = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Monotonic birth serial (uintBitsToFloat) for future ribbon ordering. </p>
+
+</div>
+</div>
+<a id="adf43c724b4e57c5310c990107debe90b" name="adf43c724b4e57c5310c990107debe90b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf43c724b4e57c5310c990107debe90b">&#9670;&#160;</a></span>frame</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::GpuParticleSpawn::frame = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af37b2e44179dffbec8e8fc0de7ce52d6" name="af37b2e44179dffbec8e8fc0de7ce52d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af37b2e44179dffbec8e8fc0de7ce52d6">&#9670;&#160;</a></span>life</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::GpuParticleSpawn::life = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac176eaf7a6dcc8546058d825d410bcb8" name="ac176eaf7a6dcc8546058d825d410bcb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac176eaf7a6dcc8546058d825d410bcb8">&#9670;&#160;</a></span>lifetime</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::GpuParticleSpawn::lifetime = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa0b4e2caa629b53a1c47175b80f08b43" name="aa0b4e2caa629b53a1c47175b80f08b43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0b4e2caa629b53a1c47175b80f08b43">&#9670;&#160;</a></span>noisePhase</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::GpuParticleSpawn::noisePhase = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adaab61e3411572c216c62484f030b669" name="adaab61e3411572c216c62484f030b669"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adaab61e3411572c216c62484f030b669">&#9670;&#160;</a></span>radial</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::GpuParticleSpawn::radial = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab1797cee552a59cf792d81497da8e698" name="ab1797cee552a59cf792d81497da8e698"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1797cee552a59cf792d81497da8e698">&#9670;&#160;</a></span>rotation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::GpuParticleSpawn::rotation = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a200734ccff4bfa6091497b94f5e06fe0" name="a200734ccff4bfa6091497b94f5e06fe0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a200734ccff4bfa6091497b94f5e06fe0">&#9670;&#160;</a></span>size</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::GpuParticleSpawn::size = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a452b7b5d0ac5e37db3abc1e5fe8d75f1" name="a452b7b5d0ac5e37db3abc1e5fe8d75f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a452b7b5d0ac5e37db3abc1e5fe8d75f1">&#9670;&#160;</a></span>spin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::GpuParticleSpawn::spin = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a26b305e45c2037adb0123881fdaac6a4" name="a26b305e45c2037adb0123881fdaac6a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26b305e45c2037adb0123881fdaac6a4">&#9670;&#160;</a></span>tangential</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::GpuParticleSpawn::tangential = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7c9b45ff69b9e0d36698689cdfa4e3c2" name="a7c9b45ff69b9e0d36698689cdfa4e3c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c9b45ff69b9e0d36698689cdfa4e3c2">&#9670;&#160;</a></span>vx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::GpuParticleSpawn::vx = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5344932f1bc58c5d0621a11c548af65c" name="a5344932f1bc58c5d0621a11c548af65c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5344932f1bc58c5d0621a11c548af65c">&#9670;&#160;</a></span>vy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::GpuParticleSpawn::vy = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abc09fccff8c801f549b37576f1296977" name="abc09fccff8c801f549b37576f1296977"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc09fccff8c801f549b37576f1296977">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::GpuParticleSpawn::x = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2ce3a2ecd77da1c571d42eaeedbc5a45" name="a2ce3a2ecd77da1c571d42eaeedbc5a45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ce3a2ecd77da1c571d42eaeedbc5a45">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::GpuParticleSpawn::y = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/graphics/<a class="el" href="GpuParticles_8h.html">GpuParticles.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

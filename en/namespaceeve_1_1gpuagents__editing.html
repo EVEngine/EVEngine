@@ -1,0 +1,507 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::gpuagents_editing Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1gpuagents__editing.html">gpuagents_editing</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::gpuagents_editing Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1gpuagents__editing_1_1GpuAgentsDocumentTarget.html">GpuAgentsDocumentTarget</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reversible document for GPU Agents effect authoring.  <a href="classeve_1_1gpuagents__editing_1_1GpuAgentsDocumentTarget.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1gpuagents__editing_1_1GpuAgentsRuntimeApplier.html">GpuAgentsRuntimeApplier</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional bridge projecting a validated document into live World/Backend. @ownership Borrowed world/backend; does not take ownership.  <a href="classeve_1_1gpuagents__editing_1_1GpuAgentsRuntimeApplier.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpuagents__editing_1_1GpuAgentsSettings.html">GpuAgentsSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Authoring values for one GPU Agents effect document.  <a href="structeve_1_1gpuagents__editing_1_1GpuAgentsSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:a27db9e7eb9f9c784d1ea67f98f55d705" id="r_a27db9e7eb9f9c784d1ea67f98f55d705"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#a27db9e7eb9f9c784d1ea67f98f55d705">CapabilityId</a> = <a class="el" href="namespaceeve_1_1editing.html#a80e450b5eb4cf0da7c013972cc572568">editing::CapabilityId</a></td></tr>
+<tr class="separator:a27db9e7eb9f9c784d1ea67f98f55d705"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab922fae00d25f17a4bd4c5c11badc4be" id="r_ab922fae00d25f17a4bd4c5c11badc4be"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#ab922fae00d25f17a4bd4c5c11badc4be">DiagnosticSeverity</a> = <a class="el" href="namespaceeve.html#a835e96ad5cbfc3e4c4c391a6d039e0c7">editing::DiagnosticSeverity</a></td></tr>
+<tr class="separator:ab922fae00d25f17a4bd4c5c11badc4be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9757829b9b4172998bb9e168f5f47967" id="r_a9757829b9b4172998bb9e168f5f47967"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#a9757829b9b4172998bb9e168f5f47967">DomainOperation</a> = <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">editing::DomainOperation</a></td></tr>
+<tr class="separator:a9757829b9b4172998bb9e168f5f47967"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41bee1533ac5040f5c68d7798b6d9ca9" id="r_a41bee1533ac5040f5c68d7798b6d9ca9"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#a41bee1533ac5040f5c68d7798b6d9ca9">EditorDiagnostic</a> = <a class="el" href="namespaceeve_1_1editing.html#a2bc4edda3fe2aa99250094310f05eae9">editing::Diagnostic</a></td></tr>
+<tr class="separator:a41bee1533ac5040f5c68d7798b6d9ca9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0701b584161e7edb92485b4c704707fc" id="r_a0701b584161e7edb92485b4c704707fc"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#a0701b584161e7edb92485b4c704707fc">EditorStatus</a> = <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597f">editing::Status</a></td></tr>
+<tr class="separator:a0701b584161e7edb92485b4c704707fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3544d9afe8ea0cc6f7639b81bf98695c" id="r_a3544d9afe8ea0cc6f7639b81bf98695c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#a3544d9afe8ea0cc6f7639b81bf98695c">EditorValue</a> = <a class="el" href="classeve_1_1editing_1_1Value.html">editing::Value</a></td></tr>
+<tr class="separator:a3544d9afe8ea0cc6f7639b81bf98695c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a883c12bd95dd8c35c6f43089730068c4" id="r_a883c12bd95dd8c35c6f43089730068c4"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#a883c12bd95dd8c35c6f43089730068c4">IDomainOperationTarget</a> = <a class="el" href="classeve_1_1editing_1_1IDomainOperationTarget.html">editing::IDomainOperationTarget</a></td></tr>
+<tr class="separator:a883c12bd95dd8c35c6f43089730068c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef9194a5ed0a3c2ea4ce40755f199b4f" id="r_aef9194a5ed0a3c2ea4ce40755f199b4f"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#aef9194a5ed0a3c2ea4ce40755f199b4f">IEditableTarget</a> = <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html">editing::IEditableTarget</a></td></tr>
+<tr class="separator:aef9194a5ed0a3c2ea4ce40755f199b4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a413e76d4b1812873907311aacc6c8b67" id="r_a413e76d4b1812873907311aacc6c8b67"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#a413e76d4b1812873907311aacc6c8b67">IPropertyProvider</a> = <a class="el" href="classeve_1_1editing_1_1IPropertyProvider.html">editing::IPropertyProvider</a></td></tr>
+<tr class="separator:a413e76d4b1812873907311aacc6c8b67"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3aeed6362350e8b0cb2b48b0692b581" id="r_ac3aeed6362350e8b0cb2b48b0692b581"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#ac3aeed6362350e8b0cb2b48b0692b581">PropertyPath</a> = <a class="el" href="classeve_1_1editing_1_1PropertyPath.html">editing::PropertyPath</a></td></tr>
+<tr class="separator:ac3aeed6362350e8b0cb2b48b0692b581"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6ffb9ff5f242ee0cdb94afae505b897b" id="r_a6ffb9ff5f242ee0cdb94afae505b897b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#a6ffb9ff5f242ee0cdb94afae505b897b">PropertyReadResult</a> = <a class="el" href="structeve_1_1editing_1_1PropertyReadResult.html">editing::PropertyReadResult</a></td></tr>
+<tr class="separator:a6ffb9ff5f242ee0cdb94afae505b897b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef422333a4e2e707d64130efcf56bd60" id="r_aef422333a4e2e707d64130efcf56bd60"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#aef422333a4e2e707d64130efcf56bd60">PropertySchema</a> = <a class="el" href="structeve_1_1editing_1_1PropertySchema.html">editing::PropertySchema</a></td></tr>
+<tr class="separator:aef422333a4e2e707d64130efcf56bd60"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af9ed02c6c8409f82ce15ca364f705e3b" id="r_af9ed02c6c8409f82ce15ca364f705e3b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#af9ed02c6c8409f82ce15ca364f705e3b">PropertySetMode</a> = <a class="el" href="namespaceeve_1_1editing.html#a642f65bf61b271dc4b599f4069b93060">editing::PropertySetMode</a></td></tr>
+<tr class="separator:af9ed02c6c8409f82ce15ca364f705e3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a80665ae1d79d69cb35fa51dee1226b7c" id="r_a80665ae1d79d69cb35fa51dee1226b7c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#a80665ae1d79d69cb35fa51dee1226b7c">Revision</a> = <a class="el" href="namespaceeve_1_1editing.html#a016bb7e827fad22a647b2c269348f3e8">editing::Revision</a></td></tr>
+<tr class="separator:a80665ae1d79d69cb35fa51dee1226b7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a12de88551150ec7523e3e7937a8b5bf8" id="r_a12de88551150ec7523e3e7937a8b5bf8"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#a12de88551150ec7523e3e7937a8b5bf8">RuleId</a> = <a class="el" href="namespaceeve_1_1editing.html#a637962b2b7ca12ca9c3416d6fd5f2b1b">editing::RuleId</a></td></tr>
+<tr class="separator:a12de88551150ec7523e3e7937a8b5bf8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec7d7662b2291d0802e8b560c029f336" id="r_aec7d7662b2291d0802e8b560c029f336"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#aec7d7662b2291d0802e8b560c029f336">SelectionSnapshot</a> = <a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html">editing::SelectionSnapshot</a></td></tr>
+<tr class="separator:aec7d7662b2291d0802e8b560c029f336"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a455a947ae47c04afa032d55ae5eb236b" id="r_a455a947ae47c04afa032d55ae5eb236b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#a455a947ae47c04afa032d55ae5eb236b">TargetDescriptor</a> = <a class="el" href="structeve_1_1editing_1_1TargetDescriptor.html">editing::TargetDescriptor</a></td></tr>
+<tr class="separator:a455a947ae47c04afa032d55ae5eb236b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5fed7fdc0db186d6fa092a1045552a2b" id="r_a5fed7fdc0db186d6fa092a1045552a2b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#a5fed7fdc0db186d6fa092a1045552a2b">TargetId</a> = <a class="el" href="namespaceeve_1_1editing.html#a2b0f525a0b733bb08ccf8109b114213b">editing::TargetId</a></td></tr>
+<tr class="separator:a5fed7fdc0db186d6fa092a1045552a2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a0d45149ff41679b034682e1c44a7a1e2" id="r_a0d45149ff41679b034682e1c44a7a1e2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#aef422333a4e2e707d64130efcf56bd60">PropertySchema</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#a0d45149ff41679b034682e1c44a7a1e2">gpuAgentsEffectSchema</a> ()</td></tr>
+<tr class="memdesc:a0d45149ff41679b034682e1c44a7a1e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the UI-independent PropertySchema for gpuagents:effect-document v1.  <br /></td></tr>
+<tr class="separator:a0d45149ff41679b034682e1c44a7a1e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7dd1efe7e25b522ee44a5a64a418c85f" id="r_a7dd1efe7e25b522ee44a5a64a418c85f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1gpuagents_1_1EffectProfile.html">gpuagents::EffectProfile</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents__editing.html#a7dd1efe7e25b522ee44a5a64a418c85f">toEffectProfile</a> (const <a class="el" href="structeve_1_1gpuagents__editing_1_1GpuAgentsSettings.html">GpuAgentsSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>)</td></tr>
+<tr class="memdesc:a7dd1efe7e25b522ee44a5a64a418c85f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert authoring settings into a runtime EffectProfile.  <br /></td></tr>
+<tr class="separator:a7dd1efe7e25b522ee44a5a64a418c85f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="a27db9e7eb9f9c784d1ea67f98f55d705" name="a27db9e7eb9f9c784d1ea67f98f55d705"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27db9e7eb9f9c784d1ea67f98f55d705">&#9670;&#160;</a></span>CapabilityId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1gpuagents__editing.html#a27db9e7eb9f9c784d1ea67f98f55d705">eve::gpuagents_editing::CapabilityId</a> = typedef <a class="el" href="namespaceeve_1_1editing.html#a80e450b5eb4cf0da7c013972cc572568">editing::CapabilityId</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab922fae00d25f17a4bd4c5c11badc4be" name="ab922fae00d25f17a4bd4c5c11badc4be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab922fae00d25f17a4bd4c5c11badc4be">&#9670;&#160;</a></span>DiagnosticSeverity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve.html#a835e96ad5cbfc3e4c4c391a6d039e0c7">eve::gpuagents_editing::DiagnosticSeverity</a> = typedef <a class="el" href="namespaceeve.html#a835e96ad5cbfc3e4c4c391a6d039e0c7">editing::DiagnosticSeverity</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9757829b9b4172998bb9e168f5f47967" name="a9757829b9b4172998bb9e168f5f47967"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9757829b9b4172998bb9e168f5f47967">&#9670;&#160;</a></span>DomainOperation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1gpuagents__editing.html#a9757829b9b4172998bb9e168f5f47967">eve::gpuagents_editing::DomainOperation</a> = typedef <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">editing::DomainOperation</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a41bee1533ac5040f5c68d7798b6d9ca9" name="a41bee1533ac5040f5c68d7798b6d9ca9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41bee1533ac5040f5c68d7798b6d9ca9">&#9670;&#160;</a></span>EditorDiagnostic</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1gpuagents__editing.html#a41bee1533ac5040f5c68d7798b6d9ca9">eve::gpuagents_editing::EditorDiagnostic</a> = typedef <a class="el" href="namespaceeve_1_1editing.html#a2bc4edda3fe2aa99250094310f05eae9">editing::Diagnostic</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0701b584161e7edb92485b4c704707fc" name="a0701b584161e7edb92485b4c704707fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0701b584161e7edb92485b4c704707fc">&#9670;&#160;</a></span>EditorStatus</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597f">eve::gpuagents_editing::EditorStatus</a> = typedef <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597f">editing::Status</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3544d9afe8ea0cc6f7639b81bf98695c" name="a3544d9afe8ea0cc6f7639b81bf98695c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3544d9afe8ea0cc6f7639b81bf98695c">&#9670;&#160;</a></span>EditorValue</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1gpuagents__editing.html#a3544d9afe8ea0cc6f7639b81bf98695c">eve::gpuagents_editing::EditorValue</a> = typedef <a class="el" href="classeve_1_1editing_1_1Value.html">editing::Value</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a883c12bd95dd8c35c6f43089730068c4" name="a883c12bd95dd8c35c6f43089730068c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a883c12bd95dd8c35c6f43089730068c4">&#9670;&#160;</a></span>IDomainOperationTarget</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1gpuagents__editing.html#a883c12bd95dd8c35c6f43089730068c4">eve::gpuagents_editing::IDomainOperationTarget</a> = typedef <a class="el" href="classeve_1_1editing_1_1IDomainOperationTarget.html">editing::IDomainOperationTarget</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aef9194a5ed0a3c2ea4ce40755f199b4f" name="aef9194a5ed0a3c2ea4ce40755f199b4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef9194a5ed0a3c2ea4ce40755f199b4f">&#9670;&#160;</a></span>IEditableTarget</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1gpuagents__editing.html#aef9194a5ed0a3c2ea4ce40755f199b4f">eve::gpuagents_editing::IEditableTarget</a> = typedef <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html">editing::IEditableTarget</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a413e76d4b1812873907311aacc6c8b67" name="a413e76d4b1812873907311aacc6c8b67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a413e76d4b1812873907311aacc6c8b67">&#9670;&#160;</a></span>IPropertyProvider</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1gpuagents__editing.html#a413e76d4b1812873907311aacc6c8b67">eve::gpuagents_editing::IPropertyProvider</a> = typedef <a class="el" href="classeve_1_1editing_1_1IPropertyProvider.html">editing::IPropertyProvider</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac3aeed6362350e8b0cb2b48b0692b581" name="ac3aeed6362350e8b0cb2b48b0692b581"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3aeed6362350e8b0cb2b48b0692b581">&#9670;&#160;</a></span>PropertyPath</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1gpuagents__editing.html#ac3aeed6362350e8b0cb2b48b0692b581">eve::gpuagents_editing::PropertyPath</a> = typedef <a class="el" href="classeve_1_1editing_1_1PropertyPath.html">editing::PropertyPath</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6ffb9ff5f242ee0cdb94afae505b897b" name="a6ffb9ff5f242ee0cdb94afae505b897b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ffb9ff5f242ee0cdb94afae505b897b">&#9670;&#160;</a></span>PropertyReadResult</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1gpuagents__editing.html#a6ffb9ff5f242ee0cdb94afae505b897b">eve::gpuagents_editing::PropertyReadResult</a> = typedef <a class="el" href="structeve_1_1editing_1_1PropertyReadResult.html">editing::PropertyReadResult</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aef422333a4e2e707d64130efcf56bd60" name="aef422333a4e2e707d64130efcf56bd60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef422333a4e2e707d64130efcf56bd60">&#9670;&#160;</a></span>PropertySchema</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1gpuagents__editing.html#aef422333a4e2e707d64130efcf56bd60">eve::gpuagents_editing::PropertySchema</a> = typedef <a class="el" href="structeve_1_1editing_1_1PropertySchema.html">editing::PropertySchema</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af9ed02c6c8409f82ce15ca364f705e3b" name="af9ed02c6c8409f82ce15ca364f705e3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9ed02c6c8409f82ce15ca364f705e3b">&#9670;&#160;</a></span>PropertySetMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1editing.html#a642f65bf61b271dc4b599f4069b93060">eve::gpuagents_editing::PropertySetMode</a> = typedef <a class="el" href="namespaceeve_1_1editing.html#a642f65bf61b271dc4b599f4069b93060">editing::PropertySetMode</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a80665ae1d79d69cb35fa51dee1226b7c" name="a80665ae1d79d69cb35fa51dee1226b7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80665ae1d79d69cb35fa51dee1226b7c">&#9670;&#160;</a></span>Revision</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1gpuagents__editing.html#a80665ae1d79d69cb35fa51dee1226b7c">eve::gpuagents_editing::Revision</a> = typedef <a class="el" href="namespaceeve_1_1editing.html#a016bb7e827fad22a647b2c269348f3e8">editing::Revision</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a12de88551150ec7523e3e7937a8b5bf8" name="a12de88551150ec7523e3e7937a8b5bf8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12de88551150ec7523e3e7937a8b5bf8">&#9670;&#160;</a></span>RuleId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1gpuagents__editing.html#a12de88551150ec7523e3e7937a8b5bf8">eve::gpuagents_editing::RuleId</a> = typedef <a class="el" href="namespaceeve_1_1editing.html#a637962b2b7ca12ca9c3416d6fd5f2b1b">editing::RuleId</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aec7d7662b2291d0802e8b560c029f336" name="aec7d7662b2291d0802e8b560c029f336"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec7d7662b2291d0802e8b560c029f336">&#9670;&#160;</a></span>SelectionSnapshot</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1gpuagents__editing.html#aec7d7662b2291d0802e8b560c029f336">eve::gpuagents_editing::SelectionSnapshot</a> = typedef <a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html">editing::SelectionSnapshot</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a455a947ae47c04afa032d55ae5eb236b" name="a455a947ae47c04afa032d55ae5eb236b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a455a947ae47c04afa032d55ae5eb236b">&#9670;&#160;</a></span>TargetDescriptor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1gpuagents__editing.html#a455a947ae47c04afa032d55ae5eb236b">eve::gpuagents_editing::TargetDescriptor</a> = typedef <a class="el" href="structeve_1_1editing_1_1TargetDescriptor.html">editing::TargetDescriptor</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5fed7fdc0db186d6fa092a1045552a2b" name="a5fed7fdc0db186d6fa092a1045552a2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fed7fdc0db186d6fa092a1045552a2b">&#9670;&#160;</a></span>TargetId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1gpuagents__editing.html#a5fed7fdc0db186d6fa092a1045552a2b">eve::gpuagents_editing::TargetId</a> = typedef <a class="el" href="namespaceeve_1_1editing.html#a2b0f525a0b733bb08ccf8109b114213b">editing::TargetId</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="a0d45149ff41679b034682e1c44a7a1e2" name="a0d45149ff41679b034682e1c44a7a1e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d45149ff41679b034682e1c44a7a1e2">&#9670;&#160;</a></span>gpuAgentsEffectSchema()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#af85ff84ca379cb803d64a467fc5faf5a">EVENGINE_API_ORCHESTRATION</a> <a class="el" href="namespaceeve_1_1gpuagents__editing.html#aef422333a4e2e707d64130efcf56bd60">PropertySchema</a> eve::gpuagents_editing::gpuAgentsEffectSchema </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Build the UI-independent PropertySchema for gpuagents:effect-document v1. </p>
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="AssetCommand_8cpp.html#a834ec2851d25006c87763cec4bedd900">descriptor</a>, <a class="el" href="namespaceeve_1_1editing.html#a5e6cdd7dff35e738999feb5c8a4df311a22ae0e2b89e5e3d477f988cc36d3272b">eve::editing::Float</a>, <a class="el" href="namespaceeve_1_1editing.html#a5e6cdd7dff35e738999feb5c8a4df311a1686a6c336b71b36d77354cea19a8b52">eve::editing::Int</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="namespaceeve_1_1editing.html#a5e6cdd7dff35e738999feb5c8a4df311a27118326006d3829667a400ad23d5d98">eve::editing::String</a>, <a class="el" href="structeve_1_1editing_1_1PropertySchema.html#a90f289676e4f9869039bc1f0c2126457">eve::editing::PropertySchema::typeId</a>, and <a class="el" href="namespaceeve_1_1editing.html#a5e6cdd7dff35e738999feb5c8a4df311a01b2dc1a2922d9be9e12ef0709600977">eve::editing::Vec3</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1gpuagents__editing_1_1GpuAgentsDocumentTarget.html#a6cfe940b1998b9af309dd4cf116d52b5">eve::gpuagents_editing::GpuAgentsDocumentTarget::schema()</a>.</p>
+
+</div>
+</div>
+<a id="a7dd1efe7e25b522ee44a5a64a418c85f" name="a7dd1efe7e25b522ee44a5a64a418c85f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7dd1efe7e25b522ee44a5a64a418c85f">&#9670;&#160;</a></span>toEffectProfile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#af85ff84ca379cb803d64a467fc5faf5a">EVENGINE_API_ORCHESTRATION</a> <a class="el" href="structeve_1_1gpuagents_1_1EffectProfile.html">gpuagents::EffectProfile</a> eve::gpuagents_editing::toEffectProfile </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1gpuagents__editing_1_1GpuAgentsSettings.html">GpuAgentsSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>settings</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Convert authoring settings into a runtime EffectProfile. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="structeve_1_1gpuagents_1_1EffectProfile.html#a65e5a84ca9869c153b042ec7584d141e">eve::gpuagents::EffectProfile::makeBird()</a>, <a class="el" href="structeve_1_1gpuagents_1_1EffectProfile.html#a78604a7b96d738bad7acd332c03c1e0d">eve::gpuagents::EffectProfile::makeFish()</a>, <a class="el" href="structeve_1_1gpuagents_1_1EffectProfile.html#af7fa1b2909bfbfa984a5f20a9edc189f">eve::gpuagents::EffectProfile::makeLife()</a>, <a class="el" href="structeve_1_1gpuagents_1_1EffectProfile.html#a3b06a842a5b29ab39db3ace4e41047a5">eve::gpuagents::EffectProfile::makePetal()</a>, <a class="el" href="Aurora_8cpp.html#afb74dd2d0b85359d8fa2dbb480067fea">profile</a>, and <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1gpuagents__editing_1_1GpuAgentsRuntimeApplier.html#ac16571f4921d8d103bbfd4e6fda8da59">eve::gpuagents_editing::GpuAgentsRuntimeApplier::apply()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

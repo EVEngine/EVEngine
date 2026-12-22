@@ -1,0 +1,289 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/procgen/heightmap/TerrainImageAdapter.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_b9cecc0e175b6763f5f5f897464db2c3.html">procgen</a></li><li class="navelem"><a class="el" href="dir_b9c657a246498501ab092b57bd39800c.html">heightmap</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">TerrainImageAdapter.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="TerrainImageAdapter_8h.html">procgen/heightmap/TerrainImageAdapter.h</a>&quot;</code><br />
+<code>#include &lt;simplesquirrel/simplesquirrel.hpp&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &quot;<a class="el" href="SquirrelBinding_8h.html">common/SquirrelBinding.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ImageData_8h.html">image/ImageData.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TerrainImageMask_8h.html">procgen/heightmap/TerrainImageMask.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TerrainSplatmap_8h.html">procgen/heightmap/TerrainSplatmap.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TerrainRasterInternal_8h.html">procgen/heightmap/TerrainRasterInternal.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TerrainStamp_8h.html">procgen/heightmap/TerrainStamp.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1GtsPackedLayerSet_1_1Impl.html">eve::procgen::GtsPackedLayerSet::Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1GtsPackedLayerSet_1_1Impl_1_1Layer.html">eve::procgen::GtsPackedLayerSet::Impl::Layer</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1procgen" id="r_namespaceeve_1_1procgen"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html">eve::procgen</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a9fc7d2ef0b439a91276ad1313e769b91" id="r_a9fc7d2ef0b439a91276ad1313e769b91"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a9fc7d2ef0b439a91276ad1313e769b91">eve::procgen::bakeGtsPackedLayerDisplacement</a> (<a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;<a class="el" href="OceanSpectrumFrame_8cpp.html#a7403873a1be9e930f21dc1ca1d121254">displacement</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;tessellation, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heights, const <a class="el" href="classeve_1_1procgen_1_1TerrainSplatmap.html">TerrainSplatmap</a> &amp;splatmap, const <a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp;<a class="el" href="TiledSpawnImport_8cpp.html#a039d4914cfa1d70de86f059c98767071">layers</a>, double cameraX, double cameraY, double cameraZ, double tessellationMultiplier=1, double <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>=0, double <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>=0, double originZ=0, double <a class="el" href="TerrainMultiTile_8cpp.html#a8e300545fd138aff61cd8aa6447fa5f9">spacingX</a>=1, double <a class="el" href="TerrainMultiTile_8cpp.html#a67605dabf645f45d01548c32f19a8d52">spacingZ</a>=1)</td></tr>
+<tr class="memdesc:a9fc7d2ef0b439a91276ad1313e769b91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bake GTS planar top-four layer displacement and tessellation with its camera cutoff.  <br /></td></tr>
+<tr class="separator:a9fc7d2ef0b439a91276ad1313e769b91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafa84cf47533baff920aa50bdcb352ac" id="r_aafa84cf47533baff920aa50bdcb352ac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#aafa84cf47533baff920aa50bdcb352ac">eve::procgen::bakeGtsPackedLayers</a> (<a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;<a class="el" href="DecalAttackVfx_8cpp.html#a899871882586e1cb83f5b303c42f2b98">albedo</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;packedNormal, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;geoStrength, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;detailStrength, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heights, const <a class="el" href="classeve_1_1procgen_1_1TerrainSplatmap.html">TerrainSplatmap</a> &amp;splatmap, const <a class="el" href="classeve_1_1procgen_1_1GtsPackedLayerSet.html">GtsPackedLayerSet</a> &amp;<a class="el" href="TiledSpawnImport_8cpp.html#a039d4914cfa1d70de86f059c98767071">layers</a>, double <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>=0, double <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>=0, double originZ=0, double <a class="el" href="TerrainMultiTile_8cpp.html#a8e300545fd138aff61cd8aa6447fa5f9">spacingX</a>=1, double <a class="el" href="TerrainMultiTile_8cpp.html#a67605dabf645f45d01548c32f19a8d52">spacingZ</a>=1)</td></tr>
+<tr class="memdesc:aafa84cf47533baff920aa50bdcb352ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bake planar, stochastic or triplanar GTS packed layers using one normalized splatmap.  <br /></td></tr>
+<tr class="separator:aafa84cf47533baff920aa50bdcb352ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0ed73f60b2a23ceee9a7fb0766c7bb4" id="r_ac0ed73f60b2a23ceee9a7fb0766c7bb4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#ac0ed73f60b2a23ceee9a7fb0766c7bb4">eve::procgen::bakeTerrainSplatAlbedo</a> (<a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, const <a class="el" href="classeve_1_1procgen_1_1TerrainSplatmap.html">TerrainSplatmap</a> &amp;splatmap, const <a class="el" href="classeve_1_1procgen_1_1TerrainSplatPalette.html">TerrainSplatPalette</a> &amp;<a class="el" href="FloorTextures_8cpp.html#ac92a942e4a459af30d01ef0fc9c7f2ec">palette</a>)</td></tr>
+<tr class="memdesc:ac0ed73f60b2a23ceee9a7fb0766c7bb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blend every splat layer color into a borrowed <a class="el" href="structeve_1_1procgen_1_1ImageData.html" title="Small owning image product; raw pixels stay out of JSON metadata.">ImageData</a> atomically.  <br /></td></tr>
+<tr class="separator:ac0ed73f60b2a23ceee9a7fb0766c7bb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a08c7de459072d07d5b34df0fc8be2833" id="r_a08c7de459072d07d5b34df0fc8be2833"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a08c7de459072d07d5b34df0fc8be2833">eve::procgen::generateGtsGlobalBlendDistance</a> (<a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heights, double cameraX, double cameraY, double cameraZ, double blendDistance, double blendRange, double <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>=0, double <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>=0, double originZ=0, double <a class="el" href="TerrainMultiTile_8cpp.html#a8e300545fd138aff61cd8aa6447fa5f9">spacingX</a>=1, double <a class="el" href="TerrainMultiTile_8cpp.html#a67605dabf645f45d01548c32f19a8d52">spacingZ</a>=1)</td></tr>
+<tr class="memdesc:a08c7de459072d07d5b34df0fc8be2833"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate GTS camera-distance near/far blend values for a terrain raster.  <br /></td></tr>
+<tr class="separator:a08c7de459072d07d5b34df0fc8be2833"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a01fcdb5111f7362374dba1e68fd1c7e7" id="r_a01fcdb5111f7362374dba1e68fd1c7e7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a01fcdb5111f7362374dba1e68fd1c7e7">eve::procgen::bakeGtsColorMapAlbedo</a> (<a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;colorMap, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;globalBlendDistance, const <a class="el" href="structeve_1_1procgen_1_1GtsColorMapSettings.html">GtsColorMapSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>)</td></tr>
+<tr class="memdesc:a01fcdb5111f7362374dba1e68fd1c7e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blend the GTS terrain colormap into an existing albedo before weather layers.  <br /></td></tr>
+<tr class="separator:a01fcdb5111f7362374dba1e68fd1c7e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb3d65fa01aa4004a672853d1525e374" id="r_aeb3d65fa01aa4004a672853d1525e374"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#aeb3d65fa01aa4004a672853d1525e374">eve::procgen::bakeGtsMacroVariationAlbedo</a> (<a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;variationMap, const <a class="el" href="structeve_1_1procgen_1_1GtsMacroVariationSettings.html">GtsMacroVariationSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, double <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>=0, double originZ=0, double <a class="el" href="TerrainMultiTile_8cpp.html#a8e300545fd138aff61cd8aa6447fa5f9">spacingX</a>=1, double <a class="el" href="TerrainMultiTile_8cpp.html#a67605dabf645f45d01548c32f19a8d52">spacingZ</a>=1)</td></tr>
+<tr class="memdesc:aeb3d65fa01aa4004a672853d1525e374"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply GTS three-scale repeating macro variation after weather layers.  <br /></td></tr>
+<tr class="separator:aeb3d65fa01aa4004a672853d1525e374"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66838f3e56aca534908ff6c2c648e6ba" id="r_a66838f3e56aca534908ff6c2c648e6ba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a66838f3e56aca534908ff6c2c648e6ba">eve::procgen::bakeGtsGeologicalSurface</a> (<a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;<a class="el" href="DecalAttackVfx_8cpp.html#a899871882586e1cb83f5b303c42f2b98">albedo</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;packedNormal, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heights, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;layerStrength, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;globalBlendDistance, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;geoAlbedo, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;geoNormal, const <a class="el" href="structeve_1_1procgen_1_1GtsGeologicalSettings.html">GtsGeologicalSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, double <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>=0)</td></tr>
+<tr class="memdesc:a66838f3e56aca534908ff6c2c648e6ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bake the GTS near/far height-axis geological color and tangent normal overlay atomically.  <br /></td></tr>
+<tr class="separator:a66838f3e56aca534908ff6c2c648e6ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae23b77edf3e94a82952510e2dcc0f5bd" id="r_ae23b77edf3e94a82952510e2dcc0f5bd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#ae23b77edf3e94a82952510e2dcc0f5bd">eve::procgen::bakeGtsDetailSurface</a> (<a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;<a class="el" href="DecalAttackVfx_8cpp.html#a899871882586e1cb83f5b303c42f2b98">albedo</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;packedNormal, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;detailGreyscale, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;layerStrength, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;globalBlendDistance, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;detailNormal, const <a class="el" href="structeve_1_1procgen_1_1GtsDetailNormalSettings.html">GtsDetailNormalSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, double <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>=0, double originZ=0, double <a class="el" href="TerrainMultiTile_8cpp.html#a8e300545fd138aff61cd8aa6447fa5f9">spacingX</a>=1, double <a class="el" href="TerrainMultiTile_8cpp.html#a67605dabf645f45d01548c32f19a8d52">spacingZ</a>=1)</td></tr>
+<tr class="memdesc:ae23b77edf3e94a82952510e2dcc0f5bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bake GTS near/far detail normals, albedo micro-shadowing and snow-detail influence atomically.  <br /></td></tr>
+<tr class="separator:ae23b77edf3e94a82952510e2dcc0f5bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a81ab554183ca0623cf0c31f0cca315c1" id="r_a81ab554183ca0623cf0c31f0cca315c1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a81ab554183ca0623cf0c31f0cca315c1">eve::procgen::bakeGtsWeatherAlbedo</a> (<a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heights, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;snowAlbedo, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;snowMask, const <a class="el" href="structeve_1_1procgen_1_1GtsSnowSurfaceSettings.html">GtsSnowSurfaceSettings</a> &amp;<a class="el" href="Frozen_8cpp.html#a9d53b768190f47777332e29c57bff96d">snow</a>, const <a class="el" href="structeve_1_1procgen_1_1GtsRainSurfaceSettings.html">GtsRainSurfaceSettings</a> &amp;rain, double <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>=0, double originZ=0, double <a class="el" href="TerrainMultiTile_8cpp.html#a8e300545fd138aff61cd8aa6447fa5f9">spacingX</a>=1, double <a class="el" href="TerrainMultiTile_8cpp.html#a67605dabf645f45d01548c32f19a8d52">spacingZ</a>=1, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> *detailGreyscale=nullptr)</td></tr>
+<tr class="memdesc:a81ab554183ca0623cf0c31f0cca315c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bake the GTS snow and rain albedo branches over an existing terrain image.  <br /></td></tr>
+<tr class="separator:a81ab554183ca0623cf0c31f0cca315c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0db7a1b123034a3885014f4e3415afb" id="r_ac0db7a1b123034a3885014f4e3415afb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#ac0db7a1b123034a3885014f4e3415afb">eve::procgen::bakeGtsWeatherPbr</a> (<a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;normalOutput, <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;maskOutput, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;<a class="el" href="OceanSpectrumFrame_8cpp.html#a7403873a1be9e930f21dc1ca1d121254">displacement</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;tessellation, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heights, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;snowNormal, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;snowMask, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;rainData, const <a class="el" href="structeve_1_1procgen_1_1GtsSnowSurfaceSettings.html">GtsSnowSurfaceSettings</a> &amp;<a class="el" href="Frozen_8cpp.html#a9d53b768190f47777332e29c57bff96d">snow</a>, const <a class="el" href="structeve_1_1procgen_1_1GtsRainSurfaceSettings.html">GtsRainSurfaceSettings</a> &amp;rain, double timeSeconds, double <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>=0, double originZ=0, double <a class="el" href="TerrainMultiTile_8cpp.html#a8e300545fd138aff61cd8aa6447fa5f9">spacingX</a>=1, double <a class="el" href="TerrainMultiTile_8cpp.html#a67605dabf645f45d01548c32f19a8d52">spacingZ</a>=1)</td></tr>
+<tr class="memdesc:ac0db7a1b123034a3885014f4e3415afb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bake GTS snow/rain world normals, packed mask, displacement and tessellation atomically.  <br /></td></tr>
+<tr class="separator:ac0db7a1b123034a3885014f4e3415afb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a88ca469b2784ba7aa3f4f9b70c2bff9d" id="r_a88ca469b2784ba7aa3f4f9b70c2bff9d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a88ca469b2784ba7aa3f4f9b70c2bff9d">eve::procgen::generateTerrainImageMaskFromImage</a> (<a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;<a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;image, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;<a class="el" href="TerrainGenerationSession_8cpp.html#a278e616fc7e696932a959a2290b83515">curve</a>, const <a class="el" href="structeve_1_1procgen_1_1TerrainImageMaskSettings.html">TerrainImageMaskSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, <a class="el" href="namespaceeve_1_1procgen.html#a63cd0bc370f3b434c921cbc6bdb0d1a4">TerrainMaskBlend</a> <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>)</td></tr>
+<tr class="memdesc:a88ca469b2784ba7aa3f4f9b70c2bff9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read a borrowed <a class="el" href="structeve_1_1procgen_1_1ImageData.html" title="Small owning image product; raw pixels stay out of JSON metadata.">ImageData</a> into scalar RGBA planes and apply the image-mask kernel atomically.  <br /></td></tr>
+<tr class="separator:a88ca469b2784ba7aa3f4f9b70c2bff9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a1eacd7a6b67b254ea2e73c5a7f8dfe" id="r_a1a1eacd7a6b67b254ea2e73c5a7f8dfe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a1a1eacd7a6b67b254ea2e73c5a7f8dfe">eve::procgen::combinePcgMaskMapChannels</a> (<a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;red, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;green, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;blue, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;<a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>, std::uint32_t activeChannels=15)</td></tr>
+<tr class="memdesc:a1a1eacd7a6b67b254ea2e73c5a7f8dfe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Combine Pcg Mask Map Export channel rasters into one RGBA image.  <br /></td></tr>
+<tr class="separator:a1a1eacd7a6b67b254ea2e73c5a7f8dfe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0622a7286317609952d2a9f974c8cefc" id="r_a0622a7286317609952d2a9f974c8cefc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a0622a7286317609952d2a9f974c8cefc">eve::procgen::placePcgMaskMapTileInto</a> (<a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;tile, int destinationX, int destinationY, int destinationWidth, int destinationHeight)</td></tr>
+<tr class="memdesc:a0622a7286317609952d2a9f974c8cefc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scale and copy one Pcg local mask-map result into a combined atlas rectangle.  <br /></td></tr>
+<tr class="separator:a0622a7286317609952d2a9f974c8cefc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab639852e24629de56c3790325a200f48" id="r_ab639852e24629de56c3790325a200f48"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#ab639852e24629de56c3790325a200f48">eve::procgen::exposeTerrainImageAdapter</a> (ssq::Table &amp;<a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>)</td></tr>
+<tr class="memdesc:ab639852e24629de56c3790325a200f48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register the full-host <a class="el" href="structeve_1_1procgen_1_1ImageData.html" title="Small owning image product; raw pixels stay out of JSON metadata.">ImageData</a> adapter; VM-thread only, no retained table reference.  <br /></td></tr>
+<tr class="separator:ab639852e24629de56c3790325a200f48"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="af8c7bdaa05bbdddb5978b43f213555ef" name="af8c7bdaa05bbdddb5978b43f213555ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8c7bdaa05bbdddb5978b43f213555ef">&#9670;&#160;</a></span>vertices</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;double, 2&gt; vertices[3]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a633d91a1601098fad1287d3764b947f4" name="a633d91a1601098fad1287d3764b947f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a633d91a1601098fad1287d3764b947f4">&#9670;&#160;</a></span>weights</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float weights[3]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1LSystem.html#a8f7f85044ffe8f45ebb6888921d0d206">eve::procgen::LSystem::addRules()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a7b7912d3cf773f305c8e1ce139b549e5">eve::procgen::applyTerrainSmooth()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a5dccde154166edd5f8e91f6a9fdd262d">eve::procgen::assignWeightedMeshAttribute()</a>, <a class="el" href="classeve_1_1animation_1_1AnimSkin.html#ab2803a59555d2551a772e67280638953">eve::animation::AnimSkin::bindGpuMesh()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainMeshBuilder.html#a0992ecb955b7a593e95b853b5754a535">eve::procgen::TerrainMeshBuilder::build()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a34ddf4b16b1832e9b65e98464f8ffad0">eve::procgen::TerrainPipeline::buildHydrology()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#ae145e69eecc78fa903ebf53cc33d9133">eve::procgen::road::conformHeightmapToRoadWithReceipt()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a46c239b1784c080059c57fa6c9b16952">eve::climbing::decodeClimbingProfileDefinition()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#ae6b193c2874679bef3e915b946f882b1">eve::graphics::vulkan::Graphics::drawMeshResidentVertices()</a>, <a class="el" href="namespaceeve_1_1agent.html#a14bb108af00060d577ff1889e49d7a26">eve::agent::encodePolicy()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ae832b2a400139d48edcab45cd7be4a0b">eve::graphics::vulkan::Graphics::InspectionService::freeze()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1GuideCaptureService.html#aeb04c02d0499f0bdb9406023c9e6fc56">eve::graphics::vulkan::Graphics::GuideCaptureService::freeze()</a>, <a class="el" href="namespaceeve_1_1graphics_1_1hair.html#a83db56941741443e17e27f52b14ddf0c">eve::graphics::hair::interpolateStrands()</a>, <a class="el" href="namespaceeve_1_1agent_1_1detail.html#ad5bbded1ae5260618c65bfe746152cfa">eve::agent::detail::makePolicyGraph()</a>, <a class="el" href="classeve_1_1avatar_1_1VrmRuntime.html#a8f427315bd793573dd9e110259eb9bdb">eve::avatar::VrmRuntime::morphs()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a8e03bfa6405dbb37e32e2a9b87595614">eve::procgen::removeTerrainTerraces()</a>, <a class="el" href="classeve_1_1physics_1_1CollapseDust.html#aced44e2c9e8adda9b120d8ce03b63a2b">eve::physics::CollapseDust::requestFog()</a>, <a class="el" href="classeve_1_1animation_1_1MontageCoordinator.html#a495be3628baa01dbfd0bf5cfade0403a">eve::animation::MontageCoordinator::setLayerBoneMask()</a>, <a class="el" href="classeve_1_1animation_1_1MontageCoordinator.html#a489ed501001a8b0e8a8d1f51a5890167">eve::animation::MontageCoordinator::setLayerBoneMask()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#aa313fac3ccbfa7c46e1b0c3e77f2f5e3">eve::graphics::vulkan::Graphics::setMeshSkinningData()</a>, and <a class="el" href="namespaceeve_1_1climbing.html#ac0e42c017be64ed71504545c07571b32">eve::climbing::validateClimbingProfileDefinition()</a>.</p>
+
+</div>
+</div>
+<a id="ad0da36b2558901e21e7a30f6c227a45e" name="ad0da36b2558901e21e7a30f6c227a45e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0da36b2558901e21e7a30f6c227a45e">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float x</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa4f0d3eebc3c443f9be81bf48561a217" name="aa4f0d3eebc3c443f9be81bf48561a217"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4f0d3eebc3c443f9be81bf48561a217">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float y</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af73583b1e980b0aa03f9884812e9fd4d" name="af73583b1e980b0aa03f9884812e9fd4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af73583b1e980b0aa03f9884812e9fd4d">&#9670;&#160;</a></span>z</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float z</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

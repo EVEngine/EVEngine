@@ -1,0 +1,468 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::attributes::AttributeOperationRegistry Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1attributes.html">attributes</a></li><li class="navelem"><a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html">AttributeOperationRegistry</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1attributes_1_1AttributeOperationRegistry-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::attributes::AttributeOperationRegistry Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Registry owning explicitly named custom attribute policies and their optional implementation revision. @thread Owner thread only; callbacks must not mutate this registry during apply. No locks are held.  
+ <a href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#details">More...</a></p>
+
+<p><code>#include &lt;AttributeSet.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a7be54d770836a9d9b3c085c8daee7cdd" id="r_a7be54d770836a9d9b3c085c8daee7cdd"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#a7be54d770836a9d9b3c085c8daee7cdd">Function</a> = std::function&lt; double(double <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, double <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)&gt;</td></tr>
+<tr class="separator:a7be54d770836a9d9b3c085c8daee7cdd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab287b67b1a72ad9f486a3e1963dfad2d" id="r_ab287b67b1a72ad9f486a3e1963dfad2d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#ab287b67b1a72ad9f486a3e1963dfad2d">registerOperation</a> (const std::string &amp;<a class="el" href="TacticsPersistence_8cpp.html#ac7a76a552902ea55b003f1b8e74da429">policyId</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#a7be54d770836a9d9b3c085c8daee7cdd">Function</a> <a class="el" href="SchemaRegistry_8cpp.html#a2048e73eae4842e77700dd84f3aef92c">function</a>)</td></tr>
+<tr class="memdesc:ab287b67b1a72ad9f486a3e1963dfad2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register or replace a named policy; calls execute on the caller thread.  <br /></td></tr>
+<tr class="separator:ab287b67b1a72ad9f486a3e1963dfad2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a211789d5ec557888a0690be14f7793eb" id="r_a211789d5ec557888a0690be14f7793eb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#a211789d5ec557888a0690be14f7793eb">registerVersionedOperation</a> (const std::string &amp;<a class="el" href="TacticsPersistence_8cpp.html#ac7a76a552902ea55b003f1b8e74da429">policyId</a>, std::string <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#a7be54d770836a9d9b3c085c8daee7cdd">Function</a> <a class="el" href="SchemaRegistry_8cpp.html#a2048e73eae4842e77700dd84f3aef92c">function</a>)</td></tr>
+<tr class="memdesc:a211789d5ec557888a0690be14f7793eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically install an owning callback together with its publisher-declared immutable revision.  <br /></td></tr>
+<tr class="separator:a211789d5ec557888a0690be14f7793eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a4976831ff86537a46aeed6f76fabcc" id="r_a1a4976831ff86537a46aeed6f76fabcc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#a1a4976831ff86537a46aeed6f76fabcc">implementationRevision</a> (const std::string &amp;<a class="el" href="TacticsPersistence_8cpp.html#ac7a76a552902ea55b003f1b8e74da429">policyId</a>) const</td></tr>
+<tr class="memdesc:a1a4976831ff86537a46aeed6f76fabcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the actual installed callback's declared revision without executing it.  <br /></td></tr>
+<tr class="separator:a1a4976831ff86537a46aeed6f76fabcc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6cc34df770412356805363fc64295b1f" id="r_a6cc34df770412356805363fc64295b1f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#a6cc34df770412356805363fc64295b1f">unregisterOperation</a> (const std::string &amp;<a class="el" href="TacticsPersistence_8cpp.html#ac7a76a552902ea55b003f1b8e74da429">policyId</a>)</td></tr>
+<tr class="memdesc:a6cc34df770412356805363fc64295b1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a named policy and its revision.  <br /></td></tr>
+<tr class="separator:a6cc34df770412356805363fc64295b1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c493d14b255d2c1f4824707bf5ad19b" id="r_a0c493d14b255d2c1f4824707bf5ad19b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#a0c493d14b255d2c1f4824707bf5ad19b">has</a> (const std::string &amp;<a class="el" href="TacticsPersistence_8cpp.html#ac7a76a552902ea55b003f1b8e74da429">policyId</a>) const</td></tr>
+<tr class="memdesc:a0c493d14b255d2c1f4824707bf5ad19b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return whether a policy is registered.  <br /></td></tr>
+<tr class="separator:a0c493d14b255d2c1f4824707bf5ad19b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e1b291a8f0e7b0e2ae06da9c4f48ceb" id="r_a4e1b291a8f0e7b0e2ae06da9c4f48ceb"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#a4e1b291a8f0e7b0e2ae06da9c4f48ceb">apply</a> (const std::string &amp;<a class="el" href="TacticsPersistence_8cpp.html#ac7a76a552902ea55b003f1b8e74da429">policyId</a>, double <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, double <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>) const</td></tr>
+<tr class="memdesc:a4e1b291a8f0e7b0e2ae06da9c4f48ceb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply a policy, returning current unchanged when it is absent.  <br /></td></tr>
+<tr class="separator:a4e1b291a8f0e7b0e2ae06da9c4f48ceb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24b2f44a92839c4967eb64fb63d13f94" id="r_a24b2f44a92839c4967eb64fb63d13f94"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#a24b2f44a92839c4967eb64fb63d13f94">registerOp</a> (const std::string &amp;<a class="el" href="TacticsPersistence_8cpp.html#ac7a76a552902ea55b003f1b8e74da429">policyId</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#a7be54d770836a9d9b3c085c8daee7cdd">Function</a> <a class="el" href="SchemaRegistry_8cpp.html#a2048e73eae4842e77700dd84f3aef92c">function</a>)</td></tr>
+<tr class="memdesc:a24b2f44a92839c4967eb64fb63d13f94"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility spelling for RPG's former custom-op facade.  <br /></td></tr>
+<tr class="separator:a24b2f44a92839c4967eb64fb63d13f94"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa77f4d2ca2719babb91df62961250b4b" id="r_aa77f4d2ca2719babb91df62961250b4b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#aa77f4d2ca2719babb91df62961250b4b">unregisterOp</a> (const std::string &amp;<a class="el" href="TacticsPersistence_8cpp.html#ac7a76a552902ea55b003f1b8e74da429">policyId</a>)</td></tr>
+<tr class="memdesc:aa77f4d2ca2719babb91df62961250b4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility spelling for RPG's former custom-op facade.  <br /></td></tr>
+<tr class="separator:aa77f4d2ca2719babb91df62961250b4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Registry owning explicitly named custom attribute policies and their optional implementation revision. @thread Owner thread only; callbacks must not mutate this registry during apply. No locks are held. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Revisions are publisher assertions about the actual callback, not hashes inferred from std::function. Persistent callers must compare the expected revision and reject absent/unversioned implementations. </dd></dl>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
+<a id="a7be54d770836a9d9b3c085c8daee7cdd" name="a7be54d770836a9d9b3c085c8daee7cdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7be54d770836a9d9b3c085c8daee7cdd">&#9670;&#160;</a></span>Function</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#a7be54d770836a9d9b3c085c8daee7cdd">eve::attributes::AttributeOperationRegistry::Function</a> =  std::function&lt;double(double <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, double <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a4e1b291a8f0e7b0e2ae06da9c4f48ceb" name="a4e1b291a8f0e7b0e2ae06da9c4f48ceb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e1b291a8f0e7b0e2ae06da9c4f48ceb">&#9670;&#160;</a></span>apply()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::attributes::AttributeOperationRegistry::apply </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>policyId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>current</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply a policy, returning current unchanged when it is absent. </p>
+
+<p class="reference">References <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="TacticsPersistence_8cpp.html#ac7a76a552902ea55b003f1b8e74da429">policyId</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1attributes.html#ad2f4c621e5b7f0af0ea2a12c28e229c3">eve::attributes::computeAttributeValue()</a>.</p>
+
+</div>
+</div>
+<a id="a0c493d14b255d2c1f4824707bf5ad19b" name="a0c493d14b255d2c1f4824707bf5ad19b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c493d14b255d2c1f4824707bf5ad19b">&#9670;&#160;</a></span>has()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::attributes::AttributeOperationRegistry::has </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>policyId</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return whether a policy is registered. </p>
+
+<p class="reference">References <a class="el" href="TacticsPersistence_8cpp.html#ac7a76a552902ea55b003f1b8e74da429">policyId</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1attributes.html#ad2f4c621e5b7f0af0ea2a12c28e229c3">eve::attributes::computeAttributeValue()</a>, and <a class="el" href="classeve_1_1rpg_1_1AttributeSystem.html#a52254caa070789bd7a126b253434ce09">eve::rpg::AttributeSystem::hasAttribute()</a>.</p>
+
+</div>
+</div>
+<a id="a1a4976831ff86537a46aeed6f76fabcc" name="a1a4976831ff86537a46aeed6f76fabcc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a4976831ff86537a46aeed6f76fabcc">&#9670;&#160;</a></span>implementationRevision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::attributes::AttributeOperationRegistry::implementationRevision </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>policyId</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy the actual installed callback's declared revision without executing it. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning revision, NotFound for absent operations, or Unsupported for legacy/unversioned registrations. @ownership Returned text is independent of registry replacement/destruction. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Output allocation failed; registry is unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="TacticsPersistence_8cpp.html#ac7a76a552902ea55b003f1b8e74da429">policyId</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1rpg.html#ae0cbf428afe6890641a8b266fc179836">eve::rpg::currentImplementationRevision()</a>.</p>
+
+</div>
+</div>
+<a id="a24b2f44a92839c4967eb64fb63d13f94" name="a24b2f44a92839c4967eb64fb63d13f94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24b2f44a92839c4967eb64fb63d13f94">&#9670;&#160;</a></span>registerOp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::attributes::AttributeOperationRegistry::registerOp </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>policyId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#a7be54d770836a9d9b3c085c8daee7cdd">Function</a>&#160;</td>
+          <td class="paramname"><em>function</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compatibility spelling for RPG's former custom-op facade. </p>
+
+<p class="reference">References <a class="el" href="SchemaRegistry_8cpp.html#a2048e73eae4842e77700dd84f3aef92c">function</a>, <a class="el" href="TacticsPersistence_8cpp.html#ac7a76a552902ea55b003f1b8e74da429">policyId</a>, and <a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#ab287b67b1a72ad9f486a3e1963dfad2d">registerOperation()</a>.</p>
+
+</div>
+</div>
+<a id="ab287b67b1a72ad9f486a3e1963dfad2d" name="ab287b67b1a72ad9f486a3e1963dfad2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab287b67b1a72ad9f486a3e1963dfad2d">&#9670;&#160;</a></span>registerOperation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::attributes::AttributeOperationRegistry::registerOperation </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>policyId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#a7be54d770836a9d9b3c085c8daee7cdd">Function</a>&#160;</td>
+          <td class="paramname"><em>function</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Register or replace a named policy; calls execute on the caller thread. </p>
+
+<p class="reference">References <a class="el" href="SchemaRegistry_8cpp.html#a2048e73eae4842e77700dd84f3aef92c">function</a>, and <a class="el" href="TacticsPersistence_8cpp.html#ac7a76a552902ea55b003f1b8e74da429">policyId</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#a24b2f44a92839c4967eb64fb63d13f94">registerOp()</a>.</p>
+
+</div>
+</div>
+<a id="a211789d5ec557888a0690be14f7793eb" name="a211789d5ec557888a0690be14f7793eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a211789d5ec557888a0690be14f7793eb">&#9670;&#160;</a></span>registerVersionedOperation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::attributes::AttributeOperationRegistry::registerVersionedOperation </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>policyId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>revision</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#a7be54d770836a9d9b3c085c8daee7cdd">Function</a>&#160;</td>
+          <td class="paramname"><em>function</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically install an owning callback together with its publisher-declared immutable revision. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">policyId</td><td>Logical operation name; must be nonempty. </td></tr>
+    <tr><td class="paramname">revision</td><td>Stable implementation revision (for example a build/source digest), not a runtime generation. </td></tr>
+    <tr><td class="paramname">function</td><td>Owned executable implementation; must be nonempty. Never invoked during registration. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Success, or InvalidArgument without replacing the previous callback/revision. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>The publisher must change revision when behavior changes. Legacy registration deliberately removes revision identity. Independent registry copies own independent records. Querying does not execute callbacks. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Allocation failed; the previous record remains intact. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="SchemaRegistry_8cpp.html#a2048e73eae4842e77700dd84f3aef92c">function</a>, <a class="el" href="TacticsPersistence_8cpp.html#ac7a76a552902ea55b003f1b8e74da429">policyId</a>, <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="aa77f4d2ca2719babb91df62961250b4b" name="aa77f4d2ca2719babb91df62961250b4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa77f4d2ca2719babb91df62961250b4b">&#9670;&#160;</a></span>unregisterOp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::attributes::AttributeOperationRegistry::unregisterOp </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>policyId</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compatibility spelling for RPG's former custom-op facade. </p>
+
+<p class="reference">References <a class="el" href="TacticsPersistence_8cpp.html#ac7a76a552902ea55b003f1b8e74da429">policyId</a>, and <a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#a6cc34df770412356805363fc64295b1f">unregisterOperation()</a>.</p>
+
+</div>
+</div>
+<a id="a6cc34df770412356805363fc64295b1f" name="a6cc34df770412356805363fc64295b1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cc34df770412356805363fc64295b1f">&#9670;&#160;</a></span>unregisterOperation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::attributes::AttributeOperationRegistry::unregisterOperation </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>policyId</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove a named policy and its revision. </p>
+
+<p class="reference">References <a class="el" href="TacticsPersistence_8cpp.html#ac7a76a552902ea55b003f1b8e74da429">policyId</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html#aa77f4d2ca2719babb91df62961250b4b">unregisterOp()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/attributes/<a class="el" href="AttributeSet_8h.html">AttributeSet.h</a></li>
+<li>src/modules/attributes/<a class="el" href="AttributeSet_8cpp.html">AttributeSet.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

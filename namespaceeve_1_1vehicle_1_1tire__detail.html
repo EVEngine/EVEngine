@@ -1,0 +1,537 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::vehicle::tire_detail 命名空间参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1vehicle.html">vehicle</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html">tire_detail</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">eve::vehicle::tire_detail 命名空间参考</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a07603335b5a1e82c707d88f67026fc51" id="r_a07603335b5a1e82c707d88f67026fc51"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261">VehiclePhysicsStatus</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#a07603335b5a1e82c707d88f67026fc51">synchronize</a> (<a class="el" href="classeve_1_1vehicle_1_1VehicleEntity.html">VehicleEntity</a> &amp;vehicle, std::shared_ptr&lt; <a class="el" href="classeve_1_1vehicle_1_1VehicleWheelRuntime.html">VehicleWheelRuntime</a> &gt; &amp;runtime)</td></tr>
+<tr class="separator:a07603335b5a1e82c707d88f67026fc51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a46a1b012d9d7508375ad92eafb63717f" id="r_a46a1b012d9d7508375ad92eafb63717f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261">VehiclePhysicsStatus</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#a46a1b012d9d7508375ad92eafb63717f">submissionState</a> (const std::shared_ptr&lt; <a class="el" href="classeve_1_1vehicle_1_1VehicleWheelRuntime.html">VehicleWheelRuntime</a> &gt; &amp;runtime, const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;<a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>)</td></tr>
+<tr class="separator:a46a1b012d9d7508375ad92eafb63717f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5432237c0671f0aa84da9fecae055060" id="r_a5432237c0671f0aa84da9fecae055060"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1physics_1_1TireModel.html">physics::TireModel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#a5432237c0671f0aa84da9fecae055060">model</a> (const <a class="el" href="structeve_1_1vehicle_1_1SuspensionConfig.html">SuspensionConfig</a> &amp;config, double <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>)</td></tr>
+<tr class="separator:a5432237c0671f0aa84da9fecae055060"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0563acf1aeb73ee77e98ae4c68fdc81" id="r_ac0563acf1aeb73ee77e98ae4c68fdc81"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#ac0563acf1aeb73ee77e98ae4c68fdc81">driveInputs</a> (<a class="el" href="structeve_1_1physics_1_1TireInput.html">physics::TireInput</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, const <a class="el" href="structeve_1_1vehicle_1_1SuspensionConfig.html">SuspensionConfig</a> &amp;config, const <a class="el" href="structeve_1_1vehicle_1_1VehicleEntity_1_1Input.html">VehicleEntity::Input</a> &amp;<a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, const <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html">SuspensionWheel</a> &amp;wheel, std::size_t driven, double maximumSpeed, double traction)</td></tr>
+<tr class="separator:ac0563acf1aeb73ee77e98ae4c68fdc81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5bf1fe8e69b32d0a2a039becf53e5766" id="r_a5bf1fe8e69b32d0a2a039becf53e5766"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261">VehiclePhysicsStatus</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#a5bf1fe8e69b32d0a2a039becf53e5766">commit</a> (<a class="el" href="classeve_1_1physics_1_1World.html">physics::World</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, <a class="el" href="classeve_1_1physics_1_1ForceBatch.html">physics::ForceBatch</a> &amp;batch, std::shared_ptr&lt; <a class="el" href="classeve_1_1vehicle_1_1VehicleWheelRuntime.html">VehicleWheelRuntime</a> &gt; &amp;runtime, std::vector&lt; <a class="el" href="structeve_1_1vehicle_1_1VehicleEntity_1_1SuspensionState_1_1WheelState.html">VehicleEntity::SuspensionState::WheelState</a> &gt; candidate, const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;<a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>)</td></tr>
+<tr class="separator:a5bf1fe8e69b32d0a2a039becf53e5766"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a01b3ba4f16b94ac19a474c7786903e4c" id="r_a01b3ba4f16b94ac19a474c7786903e4c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261">VehiclePhysicsStatus</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#a01b3ba4f16b94ac19a474c7786903e4c">commit</a> (<a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, <a class="el" href="classeve_1_1physics_1_1ForceBatch.html">physics::ForceBatch</a> &amp;batch, std::shared_ptr&lt; <a class="el" href="classeve_1_1vehicle_1_1VehicleWheelRuntime.html">VehicleWheelRuntime</a> &gt; &amp;runtime, std::vector&lt; <a class="el" href="structeve_1_1vehicle_1_1VehicleEntity_1_1SuspensionState_1_1WheelState.html">VehicleEntity::SuspensionState::WheelState</a> &gt; candidate, const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;<a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>)</td></tr>
+<tr class="separator:a01b3ba4f16b94ac19a474c7786903e4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b62292aec3a23077ae99d07eb1d7c32" id="r_a9b62292aec3a23077ae99d07eb1d7c32"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261">VehiclePhysicsStatus</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#a9b62292aec3a23077ae99d07eb1d7c32">submit3D</a> (<a class="el" href="classeve_1_1vehicle_1_1VehicleEntity.html">VehicleEntity</a> &amp;vehicle, <a class="el" href="classeve_1_1physics_1_1Body3D.html">physics::Body3D</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, std::shared_ptr&lt; <a class="el" href="classeve_1_1vehicle_1_1VehicleWheelRuntime.html">VehicleWheelRuntime</a> &gt; &amp;runtime, const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;<a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>)</td></tr>
+<tr class="separator:a9b62292aec3a23077ae99d07eb1d7c32"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af0651d4346fff57ceb1dacbd6bc77b1d" id="r_af0651d4346fff57ceb1dacbd6bc77b1d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261">VehiclePhysicsStatus</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#af0651d4346fff57ceb1dacbd6bc77b1d">submit2D</a> (<a class="el" href="classeve_1_1vehicle_1_1VehicleEntity.html">VehicleEntity</a> &amp;vehicle, <a class="el" href="classeve_1_1physics_1_1Body.html">physics::Body</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, std::shared_ptr&lt; <a class="el" href="classeve_1_1vehicle_1_1VehicleWheelRuntime.html">VehicleWheelRuntime</a> &gt; &amp;runtime, const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;<a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>)</td></tr>
+<tr class="separator:af0651d4346fff57ceb1dacbd6bc77b1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">函数说明</h2>
+<a id="a5bf1fe8e69b32d0a2a039becf53e5766" name="a5bf1fe8e69b32d0a2a039becf53e5766"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bf1fe8e69b32d0a2a039becf53e5766">&#9670;&#160;</a></span>commit() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261">VehiclePhysicsStatus</a> &gt; eve::vehicle::tire_detail::commit </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World.html">physics::World</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1ForceBatch.html">physics::ForceBatch</a> &amp;&#160;</td>
+          <td class="paramname"><em>batch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1vehicle_1_1VehicleWheelRuntime.html">VehicleWheelRuntime</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>runtime</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1vehicle_1_1VehicleEntity_1_1SuspensionState_1_1WheelState.html">VehicleEntity::SuspensionState::WheelState</a> &gt;&#160;</td>
+          <td class="paramname"><em>candidate</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;&#160;</td>
+          <td class="paramname"><em>step</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#af0651d4346fff57ceb1dacbd6bc77b1d">submit2D()</a> , 以及 <a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#a9b62292aec3a23077ae99d07eb1d7c32">submit3D()</a>.</p>
+
+</div>
+</div>
+<a id="a01b3ba4f16b94ac19a474c7786903e4c" name="a01b3ba4f16b94ac19a474c7786903e4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01b3ba4f16b94ac19a474c7786903e4c">&#9670;&#160;</a></span>commit() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261">VehiclePhysicsStatus</a> &gt; eve::vehicle::tire_detail::commit </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1ForceBatch.html">physics::ForceBatch</a> &amp;&#160;</td>
+          <td class="paramname"><em>batch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1vehicle_1_1VehicleWheelRuntime.html">VehicleWheelRuntime</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>runtime</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1vehicle_1_1VehicleEntity_1_1SuspensionState_1_1WheelState.html">VehicleEntity::SuspensionState::WheelState</a> &gt;&#160;</td>
+          <td class="paramname"><em>candidate</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;&#160;</td>
+          <td class="paramname"><em>step</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="ac0563acf1aeb73ee77e98ae4c68fdc81" name="ac0563acf1aeb73ee77e98ae4c68fdc81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0563acf1aeb73ee77e98ae4c68fdc81">&#9670;&#160;</a></span>driveInputs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::vehicle::tire_detail::driveInputs </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1physics_1_1TireInput.html">physics::TireInput</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1vehicle_1_1SuspensionConfig.html">SuspensionConfig</a> &amp;&#160;</td>
+          <td class="paramname"><em>config</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1vehicle_1_1VehicleEntity_1_1Input.html">VehicleEntity::Input</a> &amp;&#160;</td>
+          <td class="paramname"><em>input</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html">SuspensionWheel</a> &amp;&#160;</td>
+          <td class="paramname"><em>wheel</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>driven</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>maximumSpeed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>traction</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1vehicle_1_1SuspensionConfig.html#a7ec18acf059789d4ef98a906d49f2a4b">eve::vehicle::SuspensionConfig::brakeTorque</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#a77b85dbef14751f7e208bc5ebe2b8b3a">eve::vehicle::SuspensionWheel::drive</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#af4cf6b10266a865b0eb1c7d0d6ff9bac">eve::vehicle::SuspensionWheel::radius</a> , 以及 <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#af0651d4346fff57ceb1dacbd6bc77b1d">submit2D()</a> , 以及 <a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#a9b62292aec3a23077ae99d07eb1d7c32">submit3D()</a>.</p>
+
+</div>
+</div>
+<a id="a5432237c0671f0aa84da9fecae055060" name="a5432237c0671f0aa84da9fecae055060"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5432237c0671f0aa84da9fecae055060">&#9670;&#160;</a></span>model()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1physics_1_1TireModel.html">physics::TireModel</a> eve::vehicle::tire_detail::model </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1vehicle_1_1SuspensionConfig.html">SuspensionConfig</a> &amp;&#160;</td>
+          <td class="paramname"><em>config</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>radius</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1vehicle_1_1SuspensionConfig.html#af1a1a4994bfeb63d071621e50cfac1f1">eve::vehicle::SuspensionConfig::corneringStiffness</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionConfig.html#a3afe87a0e764a10f9081984a8a3338cb">eve::vehicle::SuspensionConfig::longitudinalStiffness</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="structeve_1_1physics_1_1TireModel.html#adca57597e172bafbf625603d425ae512">eve::physics::TireModel::radius</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionConfig.html#a8f5edcf6d57a5d0eb592352650cad39c">eve::vehicle::SuspensionConfig::rollingResistance</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionConfig.html#a07f6c01a5d6ec928516bc172350d0b44">eve::vehicle::SuspensionConfig::tireFriction</a> , 以及 <a class="el" href="structeve_1_1vehicle_1_1SuspensionConfig.html#acb50660a7aab7334e3c49d943eea0d4c">eve::vehicle::SuspensionConfig::wheelInertia</a>.</p>
+
+</div>
+</div>
+<a id="a46a1b012d9d7508375ad92eafb63717f" name="a46a1b012d9d7508375ad92eafb63717f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46a1b012d9d7508375ad92eafb63717f">&#9670;&#160;</a></span>submissionState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261">VehiclePhysicsStatus</a> &gt; eve::vehicle::tire_detail::submissionState </td>
+          <td>(</td>
+          <td class="paramtype">const std::shared_ptr&lt; <a class="el" href="classeve_1_1vehicle_1_1VehicleWheelRuntime.html">VehicleWheelRuntime</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>runtime</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;&#160;</td>
+          <td class="paramname"><em>step</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261a733d43480c8589b1368e5def6b480415">eve::vehicle::Applied</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261a2d13df6f8b5e4c5af9f87e0dc39df69d">eve::vehicle::Pending</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261a453e6aa38d87b28ccae545967c53004f">eve::vehicle::Unavailable</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#af0651d4346fff57ceb1dacbd6bc77b1d">submit2D()</a> , 以及 <a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#a9b62292aec3a23077ae99d07eb1d7c32">submit3D()</a>.</p>
+
+</div>
+</div>
+<a id="af0651d4346fff57ceb1dacbd6bc77b1d" name="af0651d4346fff57ceb1dacbd6bc77b1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0651d4346fff57ceb1dacbd6bc77b1d">&#9670;&#160;</a></span>submit2D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261">VehiclePhysicsStatus</a> &gt; eve::vehicle::tire_detail::submit2D </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1vehicle_1_1VehicleEntity.html">VehicleEntity</a> &amp;&#160;</td>
+          <td class="paramname"><em>vehicle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1Body.html">physics::Body</a> &amp;&#160;</td>
+          <td class="paramname"><em>body</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1vehicle_1_1VehicleWheelRuntime.html">VehicleWheelRuntime</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>runtime</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;&#160;</td>
+          <td class="paramname"><em>step</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="OceanRenderBindings_8cpp.html#af66d3611fb0f892ae16c305d1c161642">center</a>, <a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#a5bf1fe8e69b32d0a2a039becf53e5766">commit()</a>, <a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#ac0563acf1aeb73ee77e98ae4c68fdc81">driveInputs()</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ForceBatch_8cpp.html#ac121c3cb2e28c57adccb25d2f8f5bff7">force</a>, <a class="el" href="VehicleTires3D_8cpp.html#a41694d5f784f19074af5a03f8c929abd">forward</a>, <a class="el" href="FlyingSkull_8cpp.html#a163881df13d825e76b41029d27b7a412">front</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ForceBindings_8cpp.html#a17ca74f051befb55deca87ccc0e5cbdd">inertia</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="Coupling3DStep_8cpp.html#a393dd4894a837b23226fef09994f4675">inverseInertia</a>, <a class="el" href="ArrowGenerator_8cpp.html#afc5ccde6408c786d0970383f966e8d29">lateral</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>, <a class="el" href="RenderSystem3D_8cpp.html#ade56622421c713a8290c025626759118">model</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a1dc9a436abd54baca15824359de55d16">pending</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#af4cf6b10266a865b0eb1c7d0d6ff9bac">eve::vehicle::SuspensionWheel::radius</a>, <a class="el" href="EnvironmentQuery_8cpp.html#a357262a1c3be2dc5a1f83fb283022f3d">raw</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#a18716e9ad22d016543ba109d9ec64340">eve::vehicle::SuspensionWheel::steer</a>, <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>, <a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#a46a1b012d9d7508375ad92eafb63717f">submissionState()</a>, <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261a453e6aa38d87b28ccae545967c53004f">eve::vehicle::Unavailable</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#acdae2484d6ee7eafc48f1fb62fbea1cc">velocity</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a> , 以及 <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#ae8464dbc512283c67bdd19b5a7213cba">eve::vehicle::SuspensionWheel::x</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1vehicle_1_1VehiclePhysics.html#a39ffc78c3f250455267ff87e3f4a6463">eve::vehicle::VehiclePhysics::submitWheelStep()</a>.</p>
+
+</div>
+</div>
+<a id="a9b62292aec3a23077ae99d07eb1d7c32" name="a9b62292aec3a23077ae99d07eb1d7c32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b62292aec3a23077ae99d07eb1d7c32">&#9670;&#160;</a></span>submit3D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261">VehiclePhysicsStatus</a> &gt; eve::vehicle::tire_detail::submit3D </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1vehicle_1_1VehicleEntity.html">VehicleEntity</a> &amp;&#160;</td>
+          <td class="paramname"><em>vehicle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1Body3D.html">physics::Body3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>body</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1vehicle_1_1VehicleWheelRuntime.html">VehicleWheelRuntime</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>runtime</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;&#160;</td>
+          <td class="paramname"><em>step</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>, <a class="el" href="Coupling3DStep_8cpp.html#a83b518b6e26e316f8a35eb923db25820">angular</a>, <a class="el" href="SceneSearch_8cpp.html#a765113472d084393a071a106c40fefa3">axes</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="structeve_1_1physics_1_1box3d_1_1Access.html#a6292740abad1e0b738e3b3d0379127be">eve::physics::box3d::Access::bodyId()</a>, <a class="el" href="namespaceeve_1_1physics.html#a36d3775ef6b05dc0323b8acf4b6f6ed8a171f0a41200dfd456bfe2c1f4818c74d">eve::physics::Box3D</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="OceanRenderBindings_8cpp.html#af66d3611fb0f892ae16c305d1c161642">center</a>, <a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#a5bf1fe8e69b32d0a2a039becf53e5766">commit()</a>, <a class="el" href="VehicleTires3D_8cpp.html#a3459849ab29ad684658dbcd0cf8c5d5a">contact</a>, <a class="el" href="VehicleTires3D_8cpp.html#a303deb726d0ac9e59cf93a4ca1244aff">conveyor</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="Pathfinder_8cpp.html#a55e5ce6021b39ef7be09fd918ed3531f">diagonal</a>, <a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#ac0563acf1aeb73ee77e98ae4c68fdc81">driveInputs()</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="Coupling3DStep_8cpp.html#a8fcad9320dc8957d766ebf5a5293450e">dynamic</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OnnxQuant_8cpp.html#a17baa4f903ac9966a0197d7067d9b425">finite</a>, <a class="el" href="ForceBatch_8cpp.html#ac121c3cb2e28c57adccb25d2f8f5bff7">force</a>, <a class="el" href="VehicleTires3D_8cpp.html#a41694d5f784f19074af5a03f8c929abd">forward</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="VehicleTires3D_8cpp.html#a73d729fb1d070232d4ee7674fde92ee6">impulse</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="ArrowGenerator_8cpp.html#afc5ccde6408c786d0970383f966e8d29">lateral</a>, <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, <a class="el" href="ForceBindings_8cpp.html#aa7d568a84fe0f3179836f663743d6be2">linear</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>, <a class="el" href="SceneAuthoring_8cpp.html#ac3db921d23125e124ca75a6f8a203b12">matrix</a>, <a class="el" href="RenderSystem3D_8cpp.html#ade56622421c713a8290c025626759118">model</a>, <a class="el" href="ModelRenderer_8cpp.html#a7fc298ed6f70a0822720769c13216978">normal</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a1dc9a436abd54baca15824359de55d16">pending</a>, <a class="el" href="AcidSplash_8cpp.html#a1c9de474c0c47316b53ae755957f90e2">phase</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="EnvironmentQuery_8cpp.html#a357262a1c3be2dc5a1f83fb283022f3d">raw</a>, <a class="el" href="AnimSmr_8cpp.html#a7078437dd00bf5eac56c91fdcd3a50e9">relative</a>, <a class="el" href="McpFrameCapture_8cpp.html#ae27b4f22721ba0592f8aacd5d2bbc8c3">response</a>, <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#a18716e9ad22d016543ba109d9ec64340">eve::vehicle::SuspensionWheel::steer</a>, <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>, <a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html#a46a1b012d9d7508375ad92eafb63717f">submissionState()</a>, <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261a453e6aa38d87b28ccae545967c53004f">eve::vehicle::Unavailable</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, <a class="el" href="HexSphereMesh_8cpp.html#a3ac73cb3882ce4d27f939ed60e19fdae">up</a>, <a class="el" href="PlasmaExplosion_8cpp.html#ae00f39e75bb5d7c03d723aae5b0a9dbb">V</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, <a class="el" href="structeve_1_1physics_1_1box3d_1_1Access.html#a8fa7cc6ebee6b1549cfae6898bdddb21">eve::physics::box3d::Access::worldId()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#ae8464dbc512283c67bdd19b5a7213cba">eve::vehicle::SuspensionWheel::x</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#aa953a4ec3d2e3f0a8bb45f30fe1d120f">eve::vehicle::SuspensionWheel::y</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a> , 以及 <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#a8ee494f2f37aa1c81f225b8d9c115d22">eve::vehicle::SuspensionWheel::z</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1vehicle_1_1VehiclePhysics.html#a39ffc78c3f250455267ff87e3f4a6463">eve::vehicle::VehiclePhysics::submitWheelStep()</a>.</p>
+
+</div>
+</div>
+<a id="a07603335b5a1e82c707d88f67026fc51" name="a07603335b5a1e82c707d88f67026fc51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07603335b5a1e82c707d88f67026fc51">&#9670;&#160;</a></span>synchronize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261">VehiclePhysicsStatus</a> &gt; eve::vehicle::tire_detail::synchronize </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1vehicle_1_1VehicleEntity.html">VehicleEntity</a> &amp;&#160;</td>
+          <td class="paramname"><em>vehicle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1vehicle_1_1VehicleWheelRuntime.html">VehicleWheelRuntime</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>runtime</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261a733d43480c8589b1368e5def6b480415">eve::vehicle::Applied</a>, <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261aa149e85a44aeec9140e92733d9ed694e">eve::vehicle::Cancelled</a>, <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261a2d13df6f8b5e4c5af9f87e0dc39df69d">eve::vehicle::Pending</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261a453e6aa38d87b28ccae545967c53004f">eve::vehicle::Unavailable</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1vehicle_1_1VehiclePhysics.html#a25666cd80e67b98bddca0f2b5903ed68">eve::vehicle::VehiclePhysics::synchronizeWheelState()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

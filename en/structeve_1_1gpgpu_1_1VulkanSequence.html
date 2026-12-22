@@ -1,0 +1,486 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::gpgpu::VulkanSequence Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1gpgpu.html">gpgpu</a></li><li class="navelem"><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html">VulkanSequence</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1gpgpu_1_1VulkanSequence-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::gpgpu::VulkanSequence Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html" title="VulkanSequence public API.">VulkanSequence</a> public API.  
+ <a href="structeve_1_1gpgpu_1_1VulkanSequence.html#details">More...</a></p>
+
+<p><code>#include &lt;VulkanSequence.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:af9904fe69f536f9b4b4dc889d7d74667" id="r_af9904fe69f536f9b4b4dc889d7d74667"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#af9904fe69f536f9b4b4dc889d7d74667">ready</a> () const</td></tr>
+<tr class="memdesc:af9904fe69f536f9b4b4dc889d7d74667"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ready.  <br /></td></tr>
+<tr class="separator:af9904fe69f536f9b4b4dc889d7d74667"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58daeeac908bfc3d0b23e4937b8769bf" id="r_a58daeeac908bfc3d0b23e4937b8769bf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a58daeeac908bfc3d0b23e4937b8769bf">ensureReady</a> ()</td></tr>
+<tr class="memdesc:a58daeeac908bfc3d0b23e4937b8769bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ensure ready.  <br /></td></tr>
+<tr class="separator:a58daeeac908bfc3d0b23e4937b8769bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98af0e53930c8efd32b52f168779d7bc" id="r_a98af0e53930c8efd32b52f168779d7bc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a98af0e53930c8efd32b52f168779d7bc">ensureCommandBuffer</a> ()</td></tr>
+<tr class="memdesc:a98af0e53930c8efd32b52f168779d7bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ensure command buffer.  <br /></td></tr>
+<tr class="separator:a98af0e53930c8efd32b52f168779d7bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a72e940fcbc5f785ebc827b281f28d720" id="r_a72e940fcbc5f785ebc827b281f28d720"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a72e940fcbc5f785ebc827b281f28d720">destroy</a> ()</td></tr>
+<tr class="memdesc:a72e940fcbc5f785ebc827b281f28d720"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys destroy.  <br /></td></tr>
+<tr class="separator:a72e940fcbc5f785ebc827b281f28d720"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a61d33b7c9a1ca49bdac302d10343255d" id="r_a61d33b7c9a1ca49bdac302d10343255d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html">graphics::vulkan::Graphics</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a61d33b7c9a1ca49bdac302d10343255d">vkg</a> = nullptr</td></tr>
+<tr class="separator:a61d33b7c9a1ca49bdac302d10343255d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59691af086418bd8c17e10f5e5f583c5" id="r_a59691af086418bd8c17e10f5e5f583c5"><td class="memItemLeft" align="right" valign="top">vk::Queue&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a59691af086418bd8c17e10f5e5f583c5">queue</a> {}</td></tr>
+<tr class="separator:a59691af086418bd8c17e10f5e5f583c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa815a3f2315231f149584f2314f3e2e5" id="r_aa815a3f2315231f149584f2314f3e2e5"><td class="memItemLeft" align="right" valign="top">vk::CommandPool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#aa815a3f2315231f149584f2314f3e2e5">pool</a> {}</td></tr>
+<tr class="separator:aa815a3f2315231f149584f2314f3e2e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d63418a300278b3f1e3168795b7647b" id="r_a4d63418a300278b3f1e3168795b7647b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; vkb::GenericBuffer &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a4d63418a300278b3f1e3168795b7647b">stagingPool</a></td></tr>
+<tr class="separator:a4d63418a300278b3f1e3168795b7647b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0576c9a0014ecf91931d6018ccc5240a" id="r_a0576c9a0014ecf91931d6018ccc5240a"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a0576c9a0014ecf91931d6018ccc5240a">stagingUsed</a> = 0</td></tr>
+<tr class="separator:a0576c9a0014ecf91931d6018ccc5240a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b575904520534177bfd42f0601263eb" id="r_a4b575904520534177bfd42f0601263eb"><td class="memItemLeft" align="right" valign="top">vk::Fence&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a4b575904520534177bfd42f0601263eb">fence</a> = nullptr</td></tr>
+<tr class="separator:a4b575904520534177bfd42f0601263eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae43b651d70ffc3654dcf8a58a500abf8" id="r_ae43b651d70ffc3654dcf8a58a500abf8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#ae43b651d70ffc3654dcf8a58a500abf8">fenceReady</a> = false</td></tr>
+<tr class="separator:ae43b651d70ffc3654dcf8a58a500abf8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7affc3b001697a30f53c6ef0759400e8" id="r_a7affc3b001697a30f53c6ef0759400e8"><td class="memItemLeft" align="right" valign="top">vk::CommandBuffer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a7affc3b001697a30f53c6ef0759400e8">commandBuffer</a> {}</td></tr>
+<tr class="separator:a7affc3b001697a30f53c6ef0759400e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35a06fdb554ee72d76882e6ccfe5e250" id="r_a35a06fdb554ee72d76882e6ccfe5e250"><td class="memItemLeft" align="right" valign="top">vk::CommandBuffer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a35a06fdb554ee72d76882e6ccfe5e250">submittedCommandBuffer</a> {}</td></tr>
+<tr class="separator:a35a06fdb554ee72d76882e6ccfe5e250"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35d4430c2f114d64fe8f2f86302b6043" id="r_a35d4430c2f114d64fe8f2f86302b6043"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a35d4430c2f114d64fe8f2f86302b6043">recording</a> = false</td></tr>
+<tr class="separator:a35d4430c2f114d64fe8f2f86302b6043"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8296a94eaef6a5039422e9d903153c4c" id="r_a8296a94eaef6a5039422e9d903153c4c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1gpgpu.html#a14323ec876f9dbd5d7ae994b39c25637">SequenceStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a8296a94eaef6a5039422e9d903153c4c">status</a> = <a class="el" href="namespaceeve_1_1gpgpu.html#a14323ec876f9dbd5d7ae994b39c25637ae599161956d626eda4cb0a5ffb85271c">SequenceStatus::Idle</a></td></tr>
+<tr class="separator:a8296a94eaef6a5039422e9d903153c4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ef8c9dfb2de26bef20f8f3ba8221b45" id="r_a0ef8c9dfb2de26bef20f8f3ba8221b45"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classeve_1_1gpgpu_1_1ComputeShader.html">ComputeShader</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a0ef8c9dfb2de26bef20f8f3ba8221b45">usedShaders</a></td></tr>
+<tr class="separator:a0ef8c9dfb2de26bef20f8f3ba8221b45"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html" title="VulkanSequence public API.">VulkanSequence</a> public API. </p>
+<p>@ownership Backend pointers are borrowed from the active Graphics device. @lifetime The active Graphics device, recorded shaders and buffers outlive pending work. @thread All methods except backend completion signaling run on the submitting thread. Vulkan implementation of <a class="el" href="classeve_1_1gpgpu_1_1Sequence.html" title="EVENGINE_API_WORLD public API.">Sequence</a>: one command buffer per <a class="el" href="ScriptStructure_8cpp.html#aac83a4c2da46afd4932602be91f84961">begin()</a>/submit() cycle (allocated from the compute/upload pool, matching executeImmediately), with a persistent pool of host-visible staging buffers for recordUpload(). submit() ends the command buffer, submits once with a fence and waits; submitAsync() exposes the same fence through poll()/wait(). </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a72e940fcbc5f785ebc827b281f28d720" name="a72e940fcbc5f785ebc827b281f28d720"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72e940fcbc5f785ebc827b281f28d720">&#9670;&#160;</a></span>destroy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::gpgpu::VulkanSequence::destroy </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Destroys destroy. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a7affc3b001697a30f53c6ef0759400e8">commandBuffer</a>, <a class="el" href="classeve_1_1gpgpu_1_1VulkanComputeShader.html#afc38d97e9571e165a1b00d17a6e40113">eve::gpgpu::VulkanComputeShader::endSequence()</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a4b575904520534177bfd42f0601263eb">fence</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#ae43b651d70ffc3654dcf8a58a500abf8">fenceReady</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#ae06598719f1a8e19914526842fb236f0">eve::graphics::vulkan::Graphics::getDevice()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#a14323ec876f9dbd5d7ae994b39c25637ae599161956d626eda4cb0a5ffb85271c">eve::gpgpu::Idle</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#aa815a3f2315231f149584f2314f3e2e5">pool</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a59691af086418bd8c17e10f5e5f583c5">queue</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a35d4430c2f114d64fe8f2f86302b6043">recording</a>, <a class="el" href="RenderSystem3D_8cpp.html#ac7373354f9cc35f76804c73d4c98781c">shader</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a4d63418a300278b3f1e3168795b7647b">stagingPool</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a8296a94eaef6a5039422e9d903153c4c">status</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#a14323ec876f9dbd5d7ae994b39c25637a5c835c22429f25992b4371691ecde1a4">eve::gpgpu::Submitted</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a35a06fdb554ee72d76882e6ccfe5e250">submittedCommandBuffer</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a0ef8c9dfb2de26bef20f8f3ba8221b45">usedShaders</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a61d33b7c9a1ca49bdac302d10343255d">vkg</a>, and <a class="el" href="namespaceeve_1_1gpgpu.html#a361642593e3d126c64dbc6c977b7e788">eve::gpgpu::vulkanSequenceWait()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1gpgpu.html#a7031383759867893ef3c74d0b8eaee8d">eve::gpgpu::vulkanSequenceDestroy()</a>.</p>
+
+</div>
+</div>
+<a id="a98af0e53930c8efd32b52f168779d7bc" name="a98af0e53930c8efd32b52f168779d7bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98af0e53930c8efd32b52f168779d7bc">&#9670;&#160;</a></span>ensureCommandBuffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::gpgpu::VulkanSequence::ensureCommandBuffer </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ensure command buffer. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a7affc3b001697a30f53c6ef0759400e8">commandBuffer</a>, <a class="el" href="GraphicsInternal_8h.html#a06dd41ecb2d0928d25f7c8180156197f">device</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a58daeeac908bfc3d0b23e4937b8769bf">ensureReady()</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a4b575904520534177bfd42f0601263eb">fence</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#ae43b651d70ffc3654dcf8a58a500abf8">fenceReady</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#ae06598719f1a8e19914526842fb236f0">eve::graphics::vulkan::Graphics::getDevice()</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#aa815a3f2315231f149584f2314f3e2e5">pool</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#a14323ec876f9dbd5d7ae994b39c25637ac5564d2e8b8e0ae08bf4363f2b947166">eve::gpgpu::Recording</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a35d4430c2f114d64fe8f2f86302b6043">recording</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a0576c9a0014ecf91931d6018ccc5240a">stagingUsed</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a8296a94eaef6a5039422e9d903153c4c">status</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#a14323ec876f9dbd5d7ae994b39c25637a5c835c22429f25992b4371691ecde1a4">eve::gpgpu::Submitted</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a0ef8c9dfb2de26bef20f8f3ba8221b45">usedShaders</a>, and <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a61d33b7c9a1ca49bdac302d10343255d">vkg</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1gpgpu.html#a2e68eb8434e6e201b2386ec306a39d30">eve::gpgpu::vulkanSequenceBegin()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#a8f847277e599588bdab05b0b7ea4c6c6">eve::gpgpu::vulkanSequenceRecordDispatch()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#a8e9c2f1d73f70c756b8d5ac451fdb843">eve::gpgpu::vulkanSequenceRecordDownload()</a>, and <a class="el" href="namespaceeve_1_1gpgpu.html#ae1af3d5fd979919b0ed8c283ff77d911">eve::gpgpu::vulkanSequenceRecordUpload()</a>.</p>
+
+</div>
+</div>
+<a id="a58daeeac908bfc3d0b23e4937b8769bf" name="a58daeeac908bfc3d0b23e4937b8769bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58daeeac908bfc3d0b23e4937b8769bf">&#9670;&#160;</a></span>ensureReady()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::gpgpu::VulkanSequence::ensureReady </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ensure ready. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1gpgpu.html#aa0b2bb04dfd39596a383bb94cb5dfe35">eve::gpgpu::computeCommandPool()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#a7e204ad344cf6aee66723d0c72316040">eve::gpgpu::computeQueue()</a>, <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#aa815a3f2315231f149584f2314f3e2e5">pool</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a59691af086418bd8c17e10f5e5f583c5">queue</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#af9904fe69f536f9b4b4dc889d7d74667">ready()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#a9b0634665ee2535d28d278ce5b3e5f81">eve::gpgpu::requireVulkanGraphics()</a>, and <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a61d33b7c9a1ca49bdac302d10343255d">vkg</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a98af0e53930c8efd32b52f168779d7bc">ensureCommandBuffer()</a>, <a class="el" href="classeve_1_1gpgpu_1_1Sequence.html#ad6a38b8cead117ed856f2890665ebd8b">eve::gpgpu::Sequence::isAvailable()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#a2e68eb8434e6e201b2386ec306a39d30">eve::gpgpu::vulkanSequenceBegin()</a>, and <a class="el" href="namespaceeve_1_1gpgpu.html#affa8bce02cfda699f097942492103208">eve::gpgpu::vulkanSequenceSubmitAsync()</a>.</p>
+
+</div>
+</div>
+<a id="af9904fe69f536f9b4b4dc889d7d74667" name="af9904fe69f536f9b4b4dc889d7d74667"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9904fe69f536f9b4b4dc889d7d74667">&#9670;&#160;</a></span>ready()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::gpgpu::VulkanSequence::ready </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ready. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#ae06598719f1a8e19914526842fb236f0">eve::graphics::vulkan::Graphics::getDevice()</a>, and <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a61d33b7c9a1ca49bdac302d10343255d">vkg</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a58daeeac908bfc3d0b23e4937b8769bf">ensureReady()</a>, and <a class="el" href="classeve_1_1gpgpu_1_1Sequence.html#ad6a38b8cead117ed856f2890665ebd8b">eve::gpgpu::Sequence::isAvailable()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a7affc3b001697a30f53c6ef0759400e8" name="a7affc3b001697a30f53c6ef0759400e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7affc3b001697a30f53c6ef0759400e8">&#9670;&#160;</a></span>commandBuffer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vk::CommandBuffer eve::gpgpu::VulkanSequence::commandBuffer {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a72e940fcbc5f785ebc827b281f28d720">destroy()</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a98af0e53930c8efd32b52f168779d7bc">ensureCommandBuffer()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#a8f847277e599588bdab05b0b7ea4c6c6">eve::gpgpu::vulkanSequenceRecordDispatch()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#a8e9c2f1d73f70c756b8d5ac451fdb843">eve::gpgpu::vulkanSequenceRecordDownload()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#ae1af3d5fd979919b0ed8c283ff77d911">eve::gpgpu::vulkanSequenceRecordUpload()</a>, and <a class="el" href="namespaceeve_1_1gpgpu.html#affa8bce02cfda699f097942492103208">eve::gpgpu::vulkanSequenceSubmitAsync()</a>.</p>
+
+</div>
+</div>
+<a id="a4b575904520534177bfd42f0601263eb" name="a4b575904520534177bfd42f0601263eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b575904520534177bfd42f0601263eb">&#9670;&#160;</a></span>fence</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vk::Fence eve::gpgpu::VulkanSequence::fence = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a72e940fcbc5f785ebc827b281f28d720">destroy()</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a98af0e53930c8efd32b52f168779d7bc">ensureCommandBuffer()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#ad90bd57c526d7604b405500b341a5894">eve::gpgpu::vulkanSequencePoll()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#affa8bce02cfda699f097942492103208">eve::gpgpu::vulkanSequenceSubmitAsync()</a>, and <a class="el" href="namespaceeve_1_1gpgpu.html#a361642593e3d126c64dbc6c977b7e788">eve::gpgpu::vulkanSequenceWait()</a>.</p>
+
+</div>
+</div>
+<a id="ae43b651d70ffc3654dcf8a58a500abf8" name="ae43b651d70ffc3654dcf8a58a500abf8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae43b651d70ffc3654dcf8a58a500abf8">&#9670;&#160;</a></span>fenceReady</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::gpgpu::VulkanSequence::fenceReady = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a72e940fcbc5f785ebc827b281f28d720">destroy()</a>, and <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a98af0e53930c8efd32b52f168779d7bc">ensureCommandBuffer()</a>.</p>
+
+</div>
+</div>
+<a id="aa815a3f2315231f149584f2314f3e2e5" name="aa815a3f2315231f149584f2314f3e2e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa815a3f2315231f149584f2314f3e2e5">&#9670;&#160;</a></span>pool</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vk::CommandPool eve::gpgpu::VulkanSequence::pool {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a72e940fcbc5f785ebc827b281f28d720">destroy()</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a98af0e53930c8efd32b52f168779d7bc">ensureCommandBuffer()</a>, and <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a58daeeac908bfc3d0b23e4937b8769bf">ensureReady()</a>.</p>
+
+</div>
+</div>
+<a id="a59691af086418bd8c17e10f5e5f583c5" name="a59691af086418bd8c17e10f5e5f583c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59691af086418bd8c17e10f5e5f583c5">&#9670;&#160;</a></span>queue</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vk::Queue eve::gpgpu::VulkanSequence::queue {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a72e940fcbc5f785ebc827b281f28d720">destroy()</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a58daeeac908bfc3d0b23e4937b8769bf">ensureReady()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#a8f847277e599588bdab05b0b7ea4c6c6">eve::gpgpu::vulkanSequenceRecordDispatch()</a>, and <a class="el" href="namespaceeve_1_1gpgpu.html#affa8bce02cfda699f097942492103208">eve::gpgpu::vulkanSequenceSubmitAsync()</a>.</p>
+
+</div>
+</div>
+<a id="a35d4430c2f114d64fe8f2f86302b6043" name="a35d4430c2f114d64fe8f2f86302b6043"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35d4430c2f114d64fe8f2f86302b6043">&#9670;&#160;</a></span>recording</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::gpgpu::VulkanSequence::recording = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a72e940fcbc5f785ebc827b281f28d720">destroy()</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a98af0e53930c8efd32b52f168779d7bc">ensureCommandBuffer()</a>, and <a class="el" href="namespaceeve_1_1gpgpu.html#affa8bce02cfda699f097942492103208">eve::gpgpu::vulkanSequenceSubmitAsync()</a>.</p>
+
+</div>
+</div>
+<a id="a4d63418a300278b3f1e3168795b7647b" name="a4d63418a300278b3f1e3168795b7647b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d63418a300278b3f1e3168795b7647b">&#9670;&#160;</a></span>stagingPool</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;vkb::GenericBuffer&gt; eve::gpgpu::VulkanSequence::stagingPool</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a72e940fcbc5f785ebc827b281f28d720">destroy()</a>, and <a class="el" href="namespaceeve_1_1gpgpu.html#ae1af3d5fd979919b0ed8c283ff77d911">eve::gpgpu::vulkanSequenceRecordUpload()</a>.</p>
+
+</div>
+</div>
+<a id="a0576c9a0014ecf91931d6018ccc5240a" name="a0576c9a0014ecf91931d6018ccc5240a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0576c9a0014ecf91931d6018ccc5240a">&#9670;&#160;</a></span>stagingUsed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t eve::gpgpu::VulkanSequence::stagingUsed = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a98af0e53930c8efd32b52f168779d7bc">ensureCommandBuffer()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#a2e68eb8434e6e201b2386ec306a39d30">eve::gpgpu::vulkanSequenceBegin()</a>, and <a class="el" href="namespaceeve_1_1gpgpu.html#ae1af3d5fd979919b0ed8c283ff77d911">eve::gpgpu::vulkanSequenceRecordUpload()</a>.</p>
+
+</div>
+</div>
+<a id="a8296a94eaef6a5039422e9d903153c4c" name="a8296a94eaef6a5039422e9d903153c4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8296a94eaef6a5039422e9d903153c4c">&#9670;&#160;</a></span>status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1gpgpu.html#a14323ec876f9dbd5d7ae994b39c25637">SequenceStatus</a> eve::gpgpu::VulkanSequence::status = <a class="el" href="namespaceeve_1_1gpgpu.html#a14323ec876f9dbd5d7ae994b39c25637ae599161956d626eda4cb0a5ffb85271c">SequenceStatus::Idle</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a72e940fcbc5f785ebc827b281f28d720">destroy()</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a98af0e53930c8efd32b52f168779d7bc">ensureCommandBuffer()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#ad90bd57c526d7604b405500b341a5894">eve::gpgpu::vulkanSequencePoll()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#a8ceceebf9c803b80e8a12b57cf969051">eve::gpgpu::vulkanSequenceStatus()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#affa8bce02cfda699f097942492103208">eve::gpgpu::vulkanSequenceSubmitAsync()</a>, and <a class="el" href="namespaceeve_1_1gpgpu.html#a361642593e3d126c64dbc6c977b7e788">eve::gpgpu::vulkanSequenceWait()</a>.</p>
+
+</div>
+</div>
+<a id="a35a06fdb554ee72d76882e6ccfe5e250" name="a35a06fdb554ee72d76882e6ccfe5e250"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35a06fdb554ee72d76882e6ccfe5e250">&#9670;&#160;</a></span>submittedCommandBuffer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vk::CommandBuffer eve::gpgpu::VulkanSequence::submittedCommandBuffer {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a72e940fcbc5f785ebc827b281f28d720">destroy()</a>, and <a class="el" href="namespaceeve_1_1gpgpu.html#affa8bce02cfda699f097942492103208">eve::gpgpu::vulkanSequenceSubmitAsync()</a>.</p>
+
+</div>
+</div>
+<a id="a0ef8c9dfb2de26bef20f8f3ba8221b45" name="a0ef8c9dfb2de26bef20f8f3ba8221b45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ef8c9dfb2de26bef20f8f3ba8221b45">&#9670;&#160;</a></span>usedShaders</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="classeve_1_1gpgpu_1_1ComputeShader.html">ComputeShader</a> *&gt; eve::gpgpu::VulkanSequence::usedShaders</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a72e940fcbc5f785ebc827b281f28d720">destroy()</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a98af0e53930c8efd32b52f168779d7bc">ensureCommandBuffer()</a>, and <a class="el" href="namespaceeve_1_1gpgpu.html#a8f847277e599588bdab05b0b7ea4c6c6">eve::gpgpu::vulkanSequenceRecordDispatch()</a>.</p>
+
+</div>
+</div>
+<a id="a61d33b7c9a1ca49bdac302d10343255d" name="a61d33b7c9a1ca49bdac302d10343255d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61d33b7c9a1ca49bdac302d10343255d">&#9670;&#160;</a></span>vkg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html">graphics::vulkan::Graphics</a>* eve::gpgpu::VulkanSequence::vkg = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a72e940fcbc5f785ebc827b281f28d720">destroy()</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a98af0e53930c8efd32b52f168779d7bc">ensureCommandBuffer()</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#a58daeeac908bfc3d0b23e4937b8769bf">ensureReady()</a>, <a class="el" href="structeve_1_1gpgpu_1_1VulkanSequence.html#af9904fe69f536f9b4b4dc889d7d74667">ready()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#ad90bd57c526d7604b405500b341a5894">eve::gpgpu::vulkanSequencePoll()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#a8f847277e599588bdab05b0b7ea4c6c6">eve::gpgpu::vulkanSequenceRecordDispatch()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#ae1af3d5fd979919b0ed8c283ff77d911">eve::gpgpu::vulkanSequenceRecordUpload()</a>, <a class="el" href="namespaceeve_1_1gpgpu.html#affa8bce02cfda699f097942492103208">eve::gpgpu::vulkanSequenceSubmitAsync()</a>, and <a class="el" href="namespaceeve_1_1gpgpu.html#a361642593e3d126c64dbc6c977b7e788">eve::gpgpu::vulkanSequenceWait()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/gpgpu/vulkan/<a class="el" href="VulkanSequence_8h.html">VulkanSequence.h</a></li>
+<li>src/modules/gpgpu/vulkan/<a class="el" href="VulkanSequence_8cpp.html">VulkanSequence.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

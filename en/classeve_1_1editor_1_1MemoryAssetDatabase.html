@@ -1,0 +1,397 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editor::MemoryAssetDatabase Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editor.html">editor</a></li><li class="navelem"><a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html">MemoryAssetDatabase</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1editor_1_1MemoryAssetDatabase-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editor::MemoryAssetDatabase Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Thread-neutral in-memory asset index used by editor hosts and tests.  
+ <a href="classeve_1_1editor_1_1MemoryAssetDatabase.html#details">More...</a></p>
+
+<p><code>#include &lt;EditorAssetDatabase.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:af3662d533a984a0b3c8c156af2bd8811" id="r_af3662d533a984a0b3c8c156af2bd8811"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1AssetRecord.html">AssetRecord</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#af3662d533a984a0b3c8c156af2bd8811">publish</a> (<a class="el" href="structeve_1_1editor_1_1AssetRecord.html">AssetRecord</a> <a class="el" href="ECS_8cpp.html#a91ff65d2f46d256d56ba9b7f09e93e0b">record</a>, std::vector&lt; <a class="el" href="structeve_1_1editor_1_1AssetDependency.html">AssetDependency</a> &gt; <a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#aeaea4f29c8e7fd9df9f67f767efc3546">dependencies</a>={})</td></tr>
+<tr class="memdesc:af3662d533a984a0b3c8c156af2bd8811"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically publish one validated record and its dependencies.  <br /></td></tr>
+<tr class="separator:af3662d533a984a0b3c8c156af2bd8811"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa4e61a284bbada8438c7a7afcb41de7f" id="r_aa4e61a284bbada8438c7a7afcb41de7f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1editor_1_1AssetRecord.html">AssetRecord</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#aa4e61a284bbada8438c7a7afcb41de7f">publishBatch</a> (std::vector&lt; <a class="el" href="structeve_1_1editor_1_1AssetPublication.html">AssetPublication</a> &gt; publications)</td></tr>
+<tr class="memdesc:aa4e61a284bbada8438c7a7afcb41de7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate and atomically publish an entire package projection as one index generation.  <br /></td></tr>
+<tr class="separator:aa4e61a284bbada8438c7a7afcb41de7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2c2c696d4c75a8e6c1817127777e0ed9" id="r_a2c2c696d4c75a8e6c1817127777e0ed9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1AssetRecord.html">AssetRecord</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#a2c2c696d4c75a8e6c1817127777e0ed9">find</a> (const <a class="el" href="namespaceeve_1_1editor.html#acc02156a7f46022e25968c48ad92852b">AssetGuid</a> &amp;guid) const</td></tr>
+<tr class="memdesc:a2c2c696d4c75a8e6c1817127777e0ed9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find one asset by stable GUID.  <br /></td></tr>
+<tr class="separator:a2c2c696d4c75a8e6c1817127777e0ed9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a844f3146b42bc05a7c9fe8d1b0e007" id="r_a3a844f3146b42bc05a7c9fe8d1b0e007"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1AssetRecord.html">AssetRecord</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#a3a844f3146b42bc05a7c9fe8d1b0e007">findByUri</a> (const std::string &amp;logicalUri) const</td></tr>
+<tr class="memdesc:a3a844f3146b42bc05a7c9fe8d1b0e007"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find one asset by logical content URI.  <br /></td></tr>
+<tr class="separator:a3a844f3146b42bc05a7c9fe8d1b0e007"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8894479eab5c557f6edca75bc7364dbe" id="r_a8894479eab5c557f6edca75bc7364dbe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1AssetPage.html">AssetPage</a>&lt; <a class="el" href="structeve_1_1editor_1_1AssetRecord.html">AssetRecord</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#a8894479eab5c557f6edca75bc7364dbe">query</a> (const <a class="el" href="structeve_1_1editor_1_1AssetQuery.html">AssetQuery</a> &amp;query, std::size_t <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, std::size_t <a class="el" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>, std::optional&lt; std::uint64_t &gt; <a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#ac4ab7509ff6a0942e69d8018e0550b9f">generation</a>=std::nullopt) const</td></tr>
+<tr class="memdesc:a8894479eab5c557f6edca75bc7364dbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query a deterministic page; stale generations return Conflict.  <br /></td></tr>
+<tr class="separator:a8894479eab5c557f6edca75bc7364dbe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeaea4f29c8e7fd9df9f67f767efc3546" id="r_aeaea4f29c8e7fd9df9f67f767efc3546"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1editor_1_1AssetDependency.html">AssetDependency</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#aeaea4f29c8e7fd9df9f67f767efc3546">dependencies</a> (const <a class="el" href="namespaceeve_1_1editor.html#acc02156a7f46022e25968c48ad92852b">AssetGuid</a> &amp;guid, bool incoming=false) const</td></tr>
+<tr class="memdesc:aeaea4f29c8e7fd9df9f67f767efc3546"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query outgoing or incoming dependencies for one asset.  <br /></td></tr>
+<tr class="separator:aeaea4f29c8e7fd9df9f67f767efc3546"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac4ab7509ff6a0942e69d8018e0550b9f" id="r_ac4ab7509ff6a0942e69d8018e0550b9f"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#ac4ab7509ff6a0942e69d8018e0550b9f">generation</a> () const</td></tr>
+<tr class="memdesc:ac4ab7509ff6a0942e69d8018e0550b9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the monotonic index generation.  <br /></td></tr>
+<tr class="separator:ac4ab7509ff6a0942e69d8018e0550b9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Thread-neutral in-memory asset index used by editor hosts and tests. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="aeaea4f29c8e7fd9df9f67f767efc3546" name="aeaea4f29c8e7fd9df9f67f767efc3546"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeaea4f29c8e7fd9df9f67f767efc3546">&#9670;&#160;</a></span>dependencies()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1editor_1_1AssetDependency.html">AssetDependency</a> &gt; eve::editor::MemoryAssetDatabase::dependencies </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editor.html#acc02156a7f46022e25968c48ad92852b">AssetGuid</a> &amp;&#160;</td>
+          <td class="paramname"><em>guid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>incoming</em> = <code>false</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Query outgoing or incoming dependencies for one asset. </p>
+
+<p class="reference">References <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#af3662d533a984a0b3c8c156af2bd8811">publish()</a>, and <a class="el" href="classeve_1_1editor_1_1RuntimeEditorPublisher.html#a60ebd9627055c77e06a23d5cc3306051">eve::editor::RuntimeEditorPublisher::publish()</a>.</p>
+
+</div>
+</div>
+<a id="a2c2c696d4c75a8e6c1817127777e0ed9" name="a2c2c696d4c75a8e6c1817127777e0ed9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c2c696d4c75a8e6c1817127777e0ed9">&#9670;&#160;</a></span>find()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1AssetRecord.html">AssetRecord</a> &gt; eve::editor::MemoryAssetDatabase::find </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editor.html#acc02156a7f46022e25968c48ad92852b">AssetGuid</a> &amp;&#160;</td>
+          <td class="paramname"><em>guid</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Find one asset by stable GUID. </p>
+
+<p class="reference">References <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, and <a class="el" href="classeve_1_1UuidIdAdapter.html#a454c688b892e6145fcad80d0a26a9018">eve::UuidIdAdapter&lt; Tag &gt;::value()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#a3a844f3146b42bc05a7c9fe8d1b0e007">findByUri()</a>, <a class="el" href="classeve_1_1editor_1_1RuntimeEditorPublisher.html#a60ebd9627055c77e06a23d5cc3306051">eve::editor::RuntimeEditorPublisher::publish()</a>, <a class="el" href="classeve_1_1editor_1_1AssetDatabasePhysicsColliderResolver.html#a966b6ce1e854d83e86dd2c863fde9f6b">eve::editor::AssetDatabasePhysicsColliderResolver::resolve()</a>, and <a class="el" href="classeve_1_1editor_1_1EnvironmentAssetBrowser.html#ae1ec6d81da15b8fa143e12544aa76963">eve::editor::EnvironmentAssetBrowser::select()</a>.</p>
+
+</div>
+</div>
+<a id="a3a844f3146b42bc05a7c9fe8d1b0e007" name="a3a844f3146b42bc05a7c9fe8d1b0e007"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a844f3146b42bc05a7c9fe8d1b0e007">&#9670;&#160;</a></span>findByUri()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1AssetRecord.html">AssetRecord</a> &gt; eve::editor::MemoryAssetDatabase::findByUri </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>logicalUri</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Find one asset by logical content URI. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#a2c2c696d4c75a8e6c1817127777e0ed9">find()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1AssetDatabasePhysicsColliderResolver.html#a966b6ce1e854d83e86dd2c863fde9f6b">eve::editor::AssetDatabasePhysicsColliderResolver::resolve()</a>.</p>
+
+</div>
+</div>
+<a id="ac4ab7509ff6a0942e69d8018e0550b9f" name="ac4ab7509ff6a0942e69d8018e0550b9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4ab7509ff6a0942e69d8018e0550b9f">&#9670;&#160;</a></span>generation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::editor::MemoryAssetDatabase::generation </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the monotonic index generation. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#a8894479eab5c557f6edca75bc7364dbe">query()</a>.</p>
+
+</div>
+</div>
+<a id="af3662d533a984a0b3c8c156af2bd8811" name="af3662d533a984a0b3c8c156af2bd8811"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3662d533a984a0b3c8c156af2bd8811">&#9670;&#160;</a></span>publish()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1AssetRecord.html">AssetRecord</a> &gt; eve::editor::MemoryAssetDatabase::publish </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1editor_1_1AssetRecord.html">AssetRecord</a>&#160;</td>
+          <td class="paramname"><em>record</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1editor_1_1AssetDependency.html">AssetDependency</a> &gt;&#160;</td>
+          <td class="paramname"><em>dependencies</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically publish one validated record and its dependencies. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#aeaea4f29c8e7fd9df9f67f767efc3546">dependencies()</a>, <a class="el" href="TiledSpawnImport_8cpp.html#a121f5baa8b18e4788f879d4eb687e731">existing</a>, <a class="el" href="structeve_1_1editor_1_1AssetDependency.html#abaac2c07e20d08c3b7906b35cd0a3c10">eve::editor::AssetDependency::from</a>, <a class="el" href="namespaceeve_1_1editor.html#a99eea4b40241276976f599f4d2c959deae7d31fc0602fb2ede144d18cdffd816b">eve::editor::Ready</a>, and <a class="el" href="ECS_8cpp.html#a91ff65d2f46d256d56ba9b7f09e93e0b">record</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1ImportCoordinator.html#a60e490cadfc60235a5c4e8e47c61cafc">eve::editor::ImportCoordinator::publish()</a>, <a class="el" href="classeve_1_1editor_1_1ImportCoordinator.html#a6987d1892c224962c6b0896ef8d878d0">eve::editor::ImportCoordinator::publish()</a>, and <a class="el" href="classeve_1_1editor_1_1DiskAssetCatalog.html#a1060c7543093085ed36672a611999e2b">eve::editor::DiskAssetCatalog::scan()</a>.</p>
+
+</div>
+</div>
+<a id="aa4e61a284bbada8438c7a7afcb41de7f" name="aa4e61a284bbada8438c7a7afcb41de7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4e61a284bbada8438c7a7afcb41de7f">&#9670;&#160;</a></span>publishBatch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1editor_1_1AssetRecord.html">AssetRecord</a> &gt; &gt; eve::editor::MemoryAssetDatabase::publishBatch </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1editor_1_1AssetPublication.html">AssetPublication</a> &gt;&#160;</td>
+          <td class="paramname"><em>publications</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate and atomically publish an entire package projection as one index generation. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning published records; rejection leaves records, URIs, dependencies and generation unchanged. </dd></dl>
+
+<p class="reference">References <a class="el" href="TiledSpawnImport_8cpp.html#a121f5baa8b18e4788f879d4eb687e731">existing</a>, <a class="el" href="namespaceeve_1_1editing.html#ac5cfb90bd959b068928636f823b33aa2">eve::editing::failed()</a>, <a class="el" href="structeve_1_1editor_1_1AssetDependency.html#abaac2c07e20d08c3b7906b35cd0a3c10">eve::editor::AssetDependency::from</a>, <a class="el" href="namespaceeve_1_1editor.html#a99eea4b40241276976f599f4d2c959deae7d31fc0602fb2ede144d18cdffd816b">eve::editor::Ready</a>, <a class="el" href="ECS_8cpp.html#a91ff65d2f46d256d56ba9b7f09e93e0b">record</a>, and <a class="el" href="structeve_1_1editor_1_1AssetRecord.html#a355e58406b79fc733db5f49c0925c830">eve::editor::AssetRecord::status</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1editor.html#a7fa19f6dd7a403522fcfcf9c716dde13">eve::editor::publishEvaAssetProjection()</a>.</p>
+
+</div>
+</div>
+<a id="a8894479eab5c557f6edca75bc7364dbe" name="a8894479eab5c557f6edca75bc7364dbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8894479eab5c557f6edca75bc7364dbe">&#9670;&#160;</a></span>query()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1AssetPage.html">AssetPage</a>&lt; <a class="el" href="structeve_1_1editor_1_1AssetRecord.html">AssetRecord</a> &gt; &gt; eve::editor::MemoryAssetDatabase::query </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1AssetQuery.html">AssetQuery</a> &amp;&#160;</td>
+          <td class="paramname"><em>query</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>offset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>limit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; std::uint64_t &gt;&#160;</td>
+          <td class="paramname"><em>generation</em> = <code>std::nullopt</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Query a deterministic page; stale generations return Conflict. </p>
+
+<p class="reference">References <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="structeve_1_1editor_1_1AssetPage.html#af85ff449d0323b74423b95e7ba053d0a">eve::editor::AssetPage&lt; T &gt;::generation</a>, <a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#ac4ab7509ff6a0942e69d8018e0550b9f">generation()</a>, <a class="el" href="structeve_1_1editor_1_1AssetPage.html#ac85a8199d6b2ec93a718ec1f65c87f54">eve::editor::AssetPage&lt; T &gt;::hasMore</a>, <a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, <a class="el" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>, <a class="el" href="structeve_1_1editor_1_1AssetPage.html#a751da1aa1967bd8428201d94b14ea839">eve::editor::AssetPage&lt; T &gt;::nextOffset</a>, <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, <a class="el" href="TiledSpawnImport_8cpp.html#a78fb15511f687fe7fdb8e3ba9613648b">prefix</a>, <a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#a8894479eab5c557f6edca75bc7364dbe">query()</a>, <a class="el" href="ECS_8cpp.html#a91ff65d2f46d256d56ba9b7f09e93e0b">record</a>, <a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, <a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>, <a class="el" href="McpToolFilter_8cpp.html#abaf8e417bbc492a0a0f19a6fa07565b6">tags</a>, and <a class="el" href="structeve_1_1editor_1_1AssetPage.html#a6fe50653ffe7e709dcdf3bb926280e25">eve::editor::AssetPage&lt; T &gt;::values</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#a8894479eab5c557f6edca75bc7364dbe">query()</a>, and <a class="el" href="classeve_1_1editor_1_1EnvironmentAssetBrowser.html#adb93ad86e0a86684e2d83f60ec7b321f">eve::editor::EnvironmentAssetBrowser::query()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/editor/<a class="el" href="EditorAssetDatabase_8h.html">EditorAssetDatabase.h</a></li>
+<li>src/modules/editor/<a class="el" href="EditorAssetDatabase_8cpp.html">EditorAssetDatabase.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

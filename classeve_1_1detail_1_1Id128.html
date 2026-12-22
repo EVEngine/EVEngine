@@ -1,0 +1,749 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::detail::Id128&lt; Tag &gt; 模板类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1detail.html">detail</a></li><li class="navelem"><a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public 类型</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="#friends">友元</a> &#124;
+<a href="classeve_1_1detail_1_1Id128-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::detail::Id128&lt; Tag &gt; 模板类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="classeve_1_1detail_1_1Id128.html" title="Id128 public API.">Id128</a> public API.  
+ <a href="classeve_1_1detail_1_1Id128.html#details">更多...</a></p>
+
+<p><code>#include &lt;Identity.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a4987257919acf80171eb902a15105c5b" id="r_a4987257919acf80171eb902a15105c5b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1Id128.html#a4987257919acf80171eb902a15105c5b">Bytes</a> = std::array&lt; std::uint8_t, 16 &gt;</td></tr>
+<tr class="separator:a4987257919acf80171eb902a15105c5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:aac872c4b5babc6262ba2386b5026bba0" id="r_aac872c4b5babc6262ba2386b5026bba0"><td class="memItemLeft" align="right" valign="top">constexpr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1Id128.html#aac872c4b5babc6262ba2386b5026bba0">Id128</a> () noexcept=default</td></tr>
+<tr class="memdesc:aac872c4b5babc6262ba2386b5026bba0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the nil value.  <br /></td></tr>
+<tr class="separator:aac872c4b5babc6262ba2386b5026bba0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef393814ff4e605d1fb73a9686cebb7c" id="r_aef393814ff4e605d1fb73a9686cebb7c"><td class="memItemLeft" align="right" valign="top">constexpr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1Id128.html#aef393814ff4e605d1fb73a9686cebb7c">Id128</a> (<a class="el" href="classeve_1_1detail_1_1Id128.html#a4987257919acf80171eb902a15105c5b">Bytes</a> <a class="el" href="classeve_1_1detail_1_1Id128.html#ae3140cac08296b9fb4794097d553e2d1">bytes</a>) noexcept</td></tr>
+<tr class="memdesc:aef393814ff4e605d1fb73a9686cebb7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an ID from its exact 128-bit representation.  <br /></td></tr>
+<tr class="separator:aef393814ff4e605d1fb73a9686cebb7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a01bf434ebd585bb785eb5dfa53af33fc" id="r_a01bf434ebd585bb785eb5dfa53af33fc"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1Id128.html#a01bf434ebd585bb785eb5dfa53af33fc">format</a> () const</td></tr>
+<tr class="memdesc:a01bf434ebd585bb785eb5dfa53af33fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formats the ID in lower-case canonical UUID text.  <br /></td></tr>
+<tr class="separator:a01bf434ebd585bb785eb5dfa53af33fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58004ac8af7d8af2511c04500d7b4862" id="r_a58004ac8af7d8af2511c04500d7b4862"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1Id128.html#a58004ac8af7d8af2511c04500d7b4862">isNil</a> () const noexcept</td></tr>
+<tr class="memdesc:a58004ac8af7d8af2511c04500d7b4862"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether this value is the all-zero nil ID.  <br /></td></tr>
+<tr class="separator:a58004ac8af7d8af2511c04500d7b4862"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac96480ecca3f11aca66a1e92456c01ad" id="r_ac96480ecca3f11aca66a1e92456c01ad"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1Id128.html#ac96480ecca3f11aca66a1e92456c01ad">child</a> (std::string_view role) const noexcept</td></tr>
+<tr class="memdesc:ac96480ecca3f11aca66a1e92456c01ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Derives a deterministic child UUID for a hierarchical identity.  <br /></td></tr>
+<tr class="separator:ac96480ecca3f11aca66a1e92456c01ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae3140cac08296b9fb4794097d553e2d1" id="r_ae3140cac08296b9fb4794097d553e2d1"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="classeve_1_1detail_1_1Id128.html#a4987257919acf80171eb902a15105c5b">Bytes</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1Id128.html#ae3140cac08296b9fb4794097d553e2d1">bytes</a> () const noexcept</td></tr>
+<tr class="memdesc:ae3140cac08296b9fb4794097d553e2d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the UUID bytes in network order.  <br /></td></tr>
+<tr class="separator:ae3140cac08296b9fb4794097d553e2d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada3d5377a5a613013a40755384818030" id="r_ada3d5377a5a613013a40755384818030"><td class="memItemLeft" align="right" valign="top">constexpr std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1Id128.html#ada3d5377a5a613013a40755384818030">hash</a> () const noexcept</td></tr>
+<tr class="memdesc:ada3d5377a5a613013a40755384818030"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a stable non-cryptographic hash for hash tables.  <br /></td></tr>
+<tr class="separator:ada3d5377a5a613013a40755384818030"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:acb73dfed5f8d70dcfcc4e5ec9d91c7d4" id="r_acb73dfed5f8d70dcfcc4e5ec9d91c7d4"><td class="memTemplParams" colspan="2">template&lt;typename OtherTag &gt; </td></tr>
+<tr class="memitem:acb73dfed5f8d70dcfcc4e5ec9d91c7d4"><td class="memTemplItemLeft" align="right" valign="top">static constexpr <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1Id128.html#acb73dfed5f8d70dcfcc4e5ec9d91c7d4">fromUuid</a> (const <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a>&lt; OtherTag &gt; &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>) noexcept</td></tr>
+<tr class="memdesc:acb73dfed5f8d70dcfcc4e5ec9d91c7d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-tags an existing UUID at an explicit domain boundary.  <br /></td></tr>
+<tr class="separator:acb73dfed5f8d70dcfcc4e5ec9d91c7d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a513a3e5d8650a85641eec67ddf887a82" id="r_a513a3e5d8650a85641eec67ddf887a82"><td class="memItemLeft" align="right" valign="top">static constexpr <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1Id128.html#a513a3e5d8650a85641eec67ddf887a82">nil</a> () noexcept</td></tr>
+<tr class="memdesc:a513a3e5d8650a85641eec67ddf887a82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the all-zero nil value.  <br /></td></tr>
+<tr class="separator:a513a3e5d8650a85641eec67ddf887a82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7fcee5707bbd522a569a36747b885fdd" id="r_a7fcee5707bbd522a569a36747b885fdd"><td class="memItemLeft" align="right" valign="top">static std::optional&lt; <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1Id128.html#a7fcee5707bbd522a569a36747b885fdd">parse</a> (std::string_view <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>) noexcept</td></tr>
+<tr class="memdesc:a7fcee5707bbd522a569a36747b885fdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses canonical UUID text.  <br /></td></tr>
+<tr class="separator:a7fcee5707bbd522a569a36747b885fdd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a44c8fee0489d0d3cdca1bdb427a4a06d" id="r_a44c8fee0489d0d3cdca1bdb427a4a06d"><td class="memItemLeft" align="right" valign="top">static std::optional&lt; <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1Id128.html#a44c8fee0489d0d3cdca1bdb427a4a06d">fromBytes</a> (std::span&lt; const std::uint8_t &gt; <a class="el" href="classeve_1_1detail_1_1Id128.html#ae3140cac08296b9fb4794097d553e2d1">bytes</a>) noexcept</td></tr>
+<tr class="memdesc:a44c8fee0489d0d3cdca1bdb427a4a06d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an ID from exactly 16 bytes.  <br /></td></tr>
+<tr class="separator:a44c8fee0489d0d3cdca1bdb427a4a06d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+友元</h2></td></tr>
+<tr class="memitem:a210b6b416d6fcca82ae3f4836c5922a6" id="r_a210b6b416d6fcca82ae3f4836c5922a6"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1Id128.html#a210b6b416d6fcca82ae3f4836c5922a6">operator==</a> (const <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a> &amp;, const <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a> &amp;) noexcept=default</td></tr>
+<tr class="memdesc:a210b6b416d6fcca82ae3f4836c5922a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator ==.  <br /></td></tr>
+<tr class="separator:a210b6b416d6fcca82ae3f4836c5922a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a5797b5db599a6a50d16137aea4cc75" id="r_a9a5797b5db599a6a50d16137aea4cc75"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1Id128.html#a9a5797b5db599a6a50d16137aea4cc75">operator&lt;=&gt;</a> (const <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a> &amp;lhs, const <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a> &amp;rhs) noexcept</td></tr>
+<tr class="memdesc:a9a5797b5db599a6a50d16137aea4cc75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Orders UUID bytes in network order for ordered containers.  <br /></td></tr>
+<tr class="separator:a9a5797b5db599a6a50d16137aea4cc75"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename Tag&gt;<br />
+class eve::detail::Id128&lt; Tag &gt;</div><p><a class="el" href="classeve_1_1detail_1_1Id128.html" title="Id128 public API.">Id128</a> public API. </p>
+</div><h2 class="groupheader">成员类型定义说明</h2>
+<a id="a4987257919acf80171eb902a15105c5b" name="a4987257919acf80171eb902a15105c5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4987257919acf80171eb902a15105c5b">&#9670;&#160;</a></span>Bytes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1detail_1_1Id128.html">eve::detail::Id128</a>&lt; Tag &gt;::Bytes =  std::array&lt;std::uint8_t, 16&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">构造及析构函数说明</h2>
+<a id="aac872c4b5babc6262ba2386b5026bba0" name="aac872c4b5babc6262ba2386b5026bba0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac872c4b5babc6262ba2386b5026bba0">&#9670;&#160;</a></span>Id128() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr <a class="el" href="classeve_1_1detail_1_1Id128.html">eve::detail::Id128</a>&lt; Tag &gt;::Id128 </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs the nil value. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1detail_1_1Id128.html#ac96480ecca3f11aca66a1e92456c01ad">eve::detail::Id128&lt; Tag &gt;::child()</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a44c8fee0489d0d3cdca1bdb427a4a06d">eve::detail::Id128&lt; Tag &gt;::fromBytes()</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#acb73dfed5f8d70dcfcc4e5ec9d91c7d4">eve::detail::Id128&lt; Tag &gt;::fromUuid()</a> , 以及 <a class="el" href="classeve_1_1detail_1_1Id128.html#a7fcee5707bbd522a569a36747b885fdd">eve::detail::Id128&lt; Tag &gt;::parse()</a>.</p>
+
+</div>
+</div>
+<a id="aef393814ff4e605d1fb73a9686cebb7c" name="aef393814ff4e605d1fb73a9686cebb7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef393814ff4e605d1fb73a9686cebb7c">&#9670;&#160;</a></span>Id128() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr <a class="el" href="classeve_1_1detail_1_1Id128.html">eve::detail::Id128</a>&lt; Tag &gt;::Id128 </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1detail_1_1Id128.html#a4987257919acf80171eb902a15105c5b">Bytes</a>&#160;</td>
+          <td class="paramname"><em>bytes</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs an ID from its exact 128-bit representation. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bytes</td><td>The bytes in UUID network order (most significant byte first). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="ae3140cac08296b9fb4794097d553e2d1" name="ae3140cac08296b9fb4794097d553e2d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3140cac08296b9fb4794097d553e2d1">&#9670;&#160;</a></span>bytes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr <a class="el" href="classeve_1_1detail_1_1Id128.html#a4987257919acf80171eb902a15105c5b">Bytes</a> <a class="el" href="classeve_1_1detail_1_1Id128.html">eve::detail::Id128</a>&lt; Tag &gt;::bytes </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the UUID bytes in network order. </p>
+<dl class="section return"><dt>返回</dt><dd>A copy of the owned 128-bit representation. </dd></dl>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1detail_1_1Id128.html#a44c8fee0489d0d3cdca1bdb427a4a06d">eve::detail::Id128&lt; Tag &gt;::fromBytes()</a> , 以及 <a class="el" href="classeve_1_1detail_1_1Id128.html#a7fcee5707bbd522a569a36747b885fdd">eve::detail::Id128&lt; Tag &gt;::parse()</a>.</p>
+
+</div>
+</div>
+<a id="ac96480ecca3f11aca66a1e92456c01ad" name="ac96480ecca3f11aca66a1e92456c01ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac96480ecca3f11aca66a1e92456c01ad">&#9670;&#160;</a></span>child()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a> <a class="el" href="classeve_1_1detail_1_1Id128.html">eve::detail::Id128</a>&lt; Tag &gt;::child </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>role</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Derives a deterministic child UUID for a hierarchical identity. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">role</td><td>Non-empty, caller-canonicalized role or child key. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>A stable child identity, or nil for a nil parent or empty role. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>This is a namespace derivation operation. It is not a source of new instance entropy; use UUIDv7 generation for top-level identities. The operation is kept in the common UUID type so compatibility aliases cannot grow a second identity algorithm. </dd></dl>
+<p>Constructs a <a class="el" href="classeve_1_1detail_1_1Id128.html" title="Id128 public API.">Id128</a>.</p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1detail.html#a9aaa85857e9cc4f21c70240f3972fe3f">eve::detail::childUuidBytes()</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#aac872c4b5babc6262ba2386b5026bba0">eve::detail::Id128&lt; Tag &gt;::Id128()</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a58004ac8af7d8af2511c04500d7b4862">eve::detail::Id128&lt; Tag &gt;::isNil()</a> , 以及 <a class="el" href="classeve_1_1detail_1_1Id128.html#a513a3e5d8650a85641eec67ddf887a82">eve::detail::Id128&lt; Tag &gt;::nil()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1asset__import.html#adc1b3252f5953bcc52cd63ffb6483592">eve::asset_import::bindUnityRenderers()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnWorld.html#a3591b4118ea45b51451158cffb6537c8">eve::spawn::SpawnWorld::detach()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a060f62191e8cc80146c4abb3012d378d">eve::asset_import::prepareCanonicalTerrainImport()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#aec8cb4ae4eddbd7ea13dadc73c2073be">eve::asset_import::prepareGltfImport()</a>, <a class="el" href="namespaceeve_1_1asset__procgen.html#a22c08421e506f3c255c6c072caffb377">eve::asset_procgen::prepareGtsTerrainLodPackage()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#adce1b9dcc49c61d13207726c9a864ce0">eve::asset_import::prepareImageImport()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a15aaeaab7a8df646cf251fba1feaaf45">eve::asset_import::prepareLegacyAnimationImport()</a>, <a class="el" href="namespaceeve_1_1asset__stylize.html#a1b4b1f4e1be316609939ce47ae58eecf">eve::asset_stylize::prepareMeshVfxPackage()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a708ba1dcd62baed17ce4f16a02edd8b7">eve::asset_import::prepareShaderImport()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#adea4896421a2f30ab23ce3448a57c351">eve::asset_import::prepareUnityNativeMesh()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a9f946f61eea28f59163958b07acfb9b3">eve::asset_import::prepareUnityNativeTexture()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a6b918e52edb90035e63c9348b2d1a297">eve::asset_import::prepareUnityNativeVolumeTexture()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#abe589a2b04b5134a02cee8ca1f665647">eve::asset_import::prepareUnitySpriteAnimation()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a81df5ee8aaf006c2f939ad10d13730d0">eve::asset_import::prepareUnityVegetationMaterial()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a7c5abb0b03747110415cbce823b67ad9">eve::asset_import::prepareUnityVegetationPreset()</a> , 以及 <a class="el" href="namespaceeve_1_1asset__import.html#a692fb5ef1d52852d6320ec0244976a6c">eve::asset_import::prepareUnityVegetationScene()</a>.</p>
+
+</div>
+</div>
+<a id="a01bf434ebd585bb785eb5dfa53af33fc" name="a01bf434ebd585bb785eb5dfa53af33fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01bf434ebd585bb785eb5dfa53af33fc">&#9670;&#160;</a></span>format()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string <a class="el" href="classeve_1_1detail_1_1Id128.html">eve::detail::Id128</a>&lt; Tag &gt;::format </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Formats the ID in lower-case canonical UUID text. </p>
+<dl class="section return"><dt>返回</dt><dd>A stable 8-4-4-4-12 textual representation. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1detail.html#a882d73e559acf2f06e3ab0420627d4bd">eve::detail::formatUuidBytes()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1effects_1_1EffectDefinitionRuntime.html#aa6a57dd14e5247402662806dc63e2ff8">eve::effects::EffectDefinitionRuntime::applyTo()</a>, <a class="el" href="classeve_1_1vehicle_1_1VehicleDefinitionRuntime.html#ab113742a41fa4eb136d98ac18cbe9591">eve::vehicle::VehicleDefinitionRuntime::applyTo()</a>, <a class="el" href="namespaceeve_1_1settlement.html#ad8772022f30684bcdb53e6af57bb5284">eve::settlement::createSettlementReplayRecord()</a>, <a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#afe37c4dbecf245c093f78ef399437fc2">eve::weapon::CapturedAmmoPool::encodeState()</a>, <a class="el" href="classeve_1_1AssetRef.html#aaf6bde7f56b7fcec19cc18995d0d0b5f">eve::AssetRef::format()</a>, <a class="el" href="classeve_1_1SubjectRef.html#ae1721b1ec7ee428cee7928b4f7c9b3cb">eve::SubjectRef::format()</a>, <a class="el" href="classeve_1_1game__event_1_1CorrelationId.html#aaeb54af284aee06e19866bc32182185d">eve::game_event::CorrelationId::format()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a060f62191e8cc80146c4abb3012d378d">eve::asset_import::prepareCanonicalTerrainImport()</a>, <a class="el" href="namespaceeve_1_1asset__stylize.html#a1b4b1f4e1be316609939ce47ae58eecf">eve::asset_stylize::prepareMeshVfxPackage()</a>, <a class="el" href="classeve_1_1asset_1_1EvpackRegistry.html#a33266363fb06d05157071c2057d36f8c">eve::asset::EvpackRegistry::resolveChunk()</a> , 以及 <a class="el" href="classeve_1_1transaction_1_1Plan.html#ae7e6f6395de2be7098c9bca7966dbc94">eve::transaction::Plan::stage()</a>.</p>
+
+</div>
+</div>
+<a id="a44c8fee0489d0d3cdca1bdb427a4a06d" name="a44c8fee0489d0d3cdca1bdb427a4a06d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44c8fee0489d0d3cdca1bdb427a4a06d">&#9670;&#160;</a></span>fromBytes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::optional&lt; <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a> &gt; <a class="el" href="classeve_1_1detail_1_1Id128.html">eve::detail::Id128</a>&lt; Tag &gt;::fromBytes </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const std::uint8_t &gt;&#160;</td>
+          <td class="paramname"><em>bytes</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs an ID from exactly 16 bytes. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bytes</td><td>The bytes in UUID network order. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>The ID, or empty when the span is not exactly 16 bytes. </dd></dl>
+<p>Constructs a <a class="el" href="classeve_1_1detail_1_1Id128.html" title="Id128 public API.">Id128</a>.</p>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1detail_1_1Id128.html#ae3140cac08296b9fb4794097d553e2d1">eve::detail::Id128&lt; Tag &gt;::bytes()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#aac872c4b5babc6262ba2386b5026bba0">eve::detail::Id128&lt; Tag &gt;::Id128()</a> , 以及 <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<a id="acb73dfed5f8d70dcfcc4e5ec9d91c7d4" name="acb73dfed5f8d70dcfcc4e5ec9d91c7d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb73dfed5f8d70dcfcc4e5ec9d91c7d4">&#9670;&#160;</a></span>fromUuid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<div class="memtemplate">
+template&lt;typename OtherTag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static constexpr <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a> <a class="el" href="classeve_1_1detail_1_1Id128.html">eve::detail::Id128</a>&lt; Tag &gt;::fromUuid </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a>&lt; OtherTag &gt; &amp;&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Re-tags an existing UUID at an explicit domain boundary. </p>
+<dl class="tparams"><dt>模板参数</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">OtherTag</td><td>The source UUID domain. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>The source UUID; its bytes are copied without reinterpretation. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>A UUID with the target domain tag. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>This is intentionally explicit. Callers must document why a UUID changes semantic domain; ordinary assignment cannot mix identities such as an asset and a scene object.</dd></dl>
+<p>From uuid. </p>
+<p>Constructs a <a class="el" href="classeve_1_1detail_1_1Id128.html" title="Id128 public API.">Id128</a>.</p>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1detail_1_1Id128.html#aac872c4b5babc6262ba2386b5026bba0">eve::detail::Id128&lt; Tag &gt;::Id128()</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1game__event_1_1GameEventLog.html#a69b438fb6fd349d328d294158f167d60">eve::game_event::GameEventLog::append()</a>, <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#abfe6d483e27c6e02ede1d0f74277cfbb">eve::effects::EffectContainer::apply()</a>, <a class="el" href="classeve_1_1card_1_1CardEffectExecutor.html#a5b7debd8bc8654cb30c583b8369bb3af">eve::card::CardEffectExecutor::applyImmediate()</a>, <a class="el" href="classeve_1_1effects_1_1EffectDefinitionRuntime.html#aa6a57dd14e5247402662806dc63e2ff8">eve::effects::EffectDefinitionRuntime::applyTo()</a>, <a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl_1_1Prepared.html#a39aa44edfeb4a6746df2696a3104a116">eve::rpg_spawn::RPGSpawnFactory::Impl::Prepared::commit()</a>, <a class="el" href="classeve_1_1transaction_1_1Ledger.html#a155644e4908ef8997e05ec02624cd190">eve::transaction::Ledger::create()</a>, <a class="el" href="classeve_1_1procgen_1_1ArtifactPublisher.html#a6b2b16a255667bf89575ca1a8b163f38">eve::procgen::ArtifactPublisher::publish()</a>, <a class="el" href="classeve_1_1card_1_1CardEffectExecutor.html#a3f00f5e483817284c17a03255680284f">eve::card::CardEffectExecutor::settle()</a> , 以及 <a class="el" href="classeve_1_1transaction_1_1Plan.html#ae7e6f6395de2be7098c9bca7966dbc94">eve::transaction::Plan::stage()</a>.</p>
+
+</div>
+</div>
+<a id="ada3d5377a5a613013a40755384818030" name="ada3d5377a5a613013a40755384818030"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada3d5377a5a613013a40755384818030">&#9670;&#160;</a></span>hash()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::uint64_t <a class="el" href="classeve_1_1detail_1_1Id128.html">eve::detail::Id128</a>&lt; Tag &gt;::hash </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a stable non-cryptographic hash for hash tables. </p>
+<dl class="section return"><dt>返回</dt><dd>A deterministic 64-bit hash of all 16 bytes. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>This is not a content digest and must not be used as a security primitive or as a replacement for ContentId. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<a id="a58004ac8af7d8af2511c04500d7b4862" name="a58004ac8af7d8af2511c04500d7b4862"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58004ac8af7d8af2511c04500d7b4862">&#9670;&#160;</a></span>isNil()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr bool <a class="el" href="classeve_1_1detail_1_1Id128.html">eve::detail::Id128</a>&lt; Tag &gt;::isNil </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns whether this value is the all-zero nil ID. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1game__event_1_1GameEventLog.html#a69b438fb6fd349d328d294158f167d60">eve::game_event::GameEventLog::append()</a>, <a class="el" href="namespaceeve_1_1asset__import_1_1detail.html#abd13cb28f9a5f3555a5db9f2497206a5">eve::asset_import::detail::baseManifest()</a>, <a class="el" href="namespaceeve_1_1asset.html#a27b5a30023e699c4aa19341a4f59abb0">eve::asset::buildEvpack()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeHandoff.html#a1ae27ddae6a1c83637447478b997aee5">eve::map_rts_spawn::RTSRuntimeHandoff::capture()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapSession.html#ab670881fa0655dc066939db571bddd32">eve::map_rts_spawn::RTSMapSession::capture()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnWorld.html#a6ebf4950dcc2c586e0d6812e2c7ff5b1">eve::spawn::SpawnWorld::capture()</a>, <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#a981066e367bc893ce1dbccad8d606fe3">eve::rts_spawn::RTSSpawnFactory::capture()</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#aaf00ddef4bf394a9e5824e9994bda8e5">eve::rpg_spawn::RPGSpawnFactory::capture()</a>, <a class="el" href="classeve_1_1weapon_1_1WeaponCapture.html#ad22110d85558e922bcf3b790ddfd2a70">eve::weapon::WeaponCapture::capture()</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#ac96480ecca3f11aca66a1e92456c01ad">eve::detail::Id128&lt; Tag &gt;::child()</a>, <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#ad009c1ee9989e5491b4d6a8a91e2f250">eve::definition::InstanceIdentity::create()</a>, <a class="el" href="namespaceeve_1_1settlement.html#ad8772022f30684bcdb53e6af57bb5284">eve::settlement::createSettlementReplayRecord()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnRestoreState.html#a94b9b15b25182fe578451490b247bb5a">eve::spawn::SpawnRestoreState::decode()</a>, <a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#afe37c4dbecf245c093f78ef399437fc2">eve::weapon::CapturedAmmoPool::encodeState()</a>, <a class="el" href="classeve_1_1transaction_1_1Ledger.html#a8fd7abfa233680fe8902489c0f3c2ef5">eve::transaction::Ledger::find()</a>, <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#a72b9c0a8379a914016cff613fb16c5ae">eve::definition::InstanceIdentity::isValid()</a>, <a class="el" href="classeve_1_1SubjectRef.html#aeb1cb6a613d35e0c38fdf44fe89a284c">eve::SubjectRef::isValid()</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#a7e1d49d414b58c1489c76aaf709fc53d">eve::rpg_spawn::RPGSpawnFactory::materializeSavedActors()</a>, <a class="el" href="classeve_1_1graphics_1_1GraphicsArtifactProvider.html#a9b5a53c2eb17eb62ebf312f743fb099e">eve::graphics::GraphicsArtifactProvider::prepare()</a>, <a class="el" href="classeve_1_1map_1_1MapArtifactProvider.html#a61c762418285bf1eb69b329f2b3e9317">eve::map::MapArtifactProvider::prepare()</a>, <a class="el" href="classeve_1_1physics_1_1PhysicsArtifactProvider.html#a5731e67d7203f3fdae1e8d5c40b8e62c">eve::physics::PhysicsArtifactProvider::prepare()</a>, <a class="el" href="classeve_1_1scene_1_1SceneArtifactProvider.html#a0d2e8910db6d0300a03a613ecc027530">eve::scene::SceneArtifactProvider::prepare()</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnRestoreState.html#ab44cc78fc95bc04862773a988ba4e568">eve::rpg_spawn::RPGSpawnRestoreState::prepare()</a>, <a class="el" href="classeve_1_1rts_1_1PreparedRTSUnitAttributeRestore.html#ab124780071d892779fd94198d4128224">eve::rts::PreparedRTSUnitAttributeRestore::prepare()</a>, <a class="el" href="namespaceeve_1_1asset__stylize.html#a1b4b1f4e1be316609939ce47ae58eecf">eve::asset_stylize::prepareMeshVfxPackage()</a>, <a class="el" href="classeve_1_1physics_1_1World.html#a8e2101588809df071df0929a441e02c7">eve::physics::World::restore()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>, <a class="el" href="classeve_1_1game__event_1_1GameEventLog.html#abe4b747cdf3a202f1daf75e72d7207d7">eve::game_event::GameEventLog::restore()</a>, <a class="el" href="classeve_1_1authority_1_1Store.html#a4b122926c5885d7f909fcdeb2cb9317b">eve::authority::Store::restoreSnapshot()</a>, <a class="el" href="classeve_1_1game__event_1_1GameEventLog.html#aa02bcfccd13a69df83f965a28a8532b1">eve::game_event::GameEventLog::restoreSnapshot()</a>, <a class="el" href="classeve_1_1policyregistry_1_1PolicyRegistry.html#abd50d70005ac8e7521b6906768ec932f">eve::policyregistry::PolicyRegistry::restoreSnapshot()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#a279759c5eb6a4cb062741a9a21898cfc">eve::production::WorkQueue::restoreSnapshot()</a>, <a class="el" href="classeve_1_1transaction_1_1Plan.html#ae7e6f6395de2be7098c9bca7966dbc94">eve::transaction::Plan::stage()</a>, <a class="el" href="structeve_1_1rts_1_1RTSNavigationCapture_1_1Impl.html#a3c0524bb10169f55e72ba303243844b2">eve::rts::RTSNavigationCapture::Impl::validate()</a>, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl.html#aafcbfda60fc95390d45d823eea7cef5e">eve::rts_spawn::RTSSpawnFactory::Impl::validate()</a> , 以及 <a class="el" href="classeve_1_1physics_1_1World.html#ac91f9baea83453e6330795edda85d36a">eve::physics::World::World()</a>.</p>
+
+</div>
+</div>
+<a id="a513a3e5d8650a85641eec67ddf887a82" name="a513a3e5d8650a85641eec67ddf887a82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a513a3e5d8650a85641eec67ddf887a82">&#9670;&#160;</a></span>nil()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static constexpr <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a> <a class="el" href="classeve_1_1detail_1_1Id128.html">eve::detail::Id128</a>&lt; Tag &gt;::nil </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the all-zero nil value. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1detail_1_1Id128.html#ac96480ecca3f11aca66a1e92456c01ad">eve::detail::Id128&lt; Tag &gt;::child()</a>, <a class="el" href="namespaceeve.html#ac76179e8dadfe597a5c1a225b67e551b">eve::makeSnapshotEnvelope()</a>, <a class="el" href="structeve_1_1procgen_1_1ProcgenArtifactOps.html#a27d734c09eb71ebfc1e450ec5fcb4be9">eve::procgen::ProcgenArtifactOps::nextCompatibilityArtifactId()</a>, <a class="el" href="classeve_1_1scene_1_1SceneNodeRef.html#a95420acd899a5ea1493d309a5d4b9757">eve::scene::SceneNodeRef::persistentId()</a>, <a class="el" href="classeve_1_1game__event_1_1GameEventLog.html#abe4b747cdf3a202f1daf75e72d7207d7">eve::game_event::GameEventLog::restore()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGSaveSession.html#a25348f62021cf058d5c4edc80d5cb8f2">eve::rpg::RPGSaveSession::snapshotJson()</a> , 以及 <a class="el" href="classeve_1_1GameSaveSession.html#adba5960787024052935c2cd4ce06548a">eve::GameSaveSession::snapshotJson()</a>.</p>
+
+</div>
+</div>
+<a id="a7fcee5707bbd522a569a36747b885fdd" name="a7fcee5707bbd522a569a36747b885fdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7fcee5707bbd522a569a36747b885fdd">&#9670;&#160;</a></span>parse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static std::optional&lt; <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a> &gt; <a class="el" href="classeve_1_1detail_1_1Id128.html">eve::detail::Id128</a>&lt; Tag &gt;::parse </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>text</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Parses canonical UUID text. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>A 36-character UUID with 8-4-4-4-12 hexadecimal groups. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>The parsed value, or empty when the text is malformed. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Parsing accepts upper- and lower-case hexadecimal digits but does not accept braces or non-canonical separators. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1detail_1_1Id128.html#ae3140cac08296b9fb4794097d553e2d1">eve::detail::Id128&lt; Tag &gt;::bytes()</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#aac872c4b5babc6262ba2386b5026bba0">eve::detail::Id128&lt; Tag &gt;::Id128()</a>, <a class="el" href="namespaceeve_1_1detail.html#afb7f80093904123f273401d1f3f6ec88">eve::detail::parseUuidText()</a> , 以及 <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#a1c3db773245539dd37c73029875d5ce8">eve::effects::EffectContainer::applyCanonical()</a>, <a class="el" href="classeve_1_1card_1_1CardEffectExecutor.html#a5b7debd8bc8654cb30c583b8369bb3af">eve::card::CardEffectExecutor::applyImmediate()</a>, <a class="el" href="classeve_1_1rpg_1_1ActionEncounter.html#abebe0aaca7f67a92b78d9b24435468e6">eve::rpg::ActionEncounter::bind()</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1MapRPGSpawn_1_1Impl.html#aa3e25e4620914fdedb4b36753340b932">eve::map_rpg_spawn::MapRPGSpawn::Impl::damage()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnRestoreState.html#a94b9b15b25182fe578451490b247bb5a">eve::spawn::SpawnRestoreState::decode()</a>, <a class="el" href="namespaceeve_1_1pixelworld__streaming.html#a83f30ed98bdbc499c76d88e07ff1b025">eve::pixelworld_streaming::decodeChunkBatchArchive()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ae95855ba91aea86b8f564399204730aa">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::defeatPreviewUnit()</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1MapRPGSpawn_1_1Impl.html#a1db6f49eac0c40750adc90c25a780961">eve::map_rpg_spawn::MapRPGSpawn::Impl::freezeRuntime()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#af260278555574718c4ea366afd197d02">eve::map_rts_spawn::MapRTSSpawn::Impl::freezeRuntime()</a>, <a class="el" href="classeve_1_1AssetRef.html#af765ab24a98cc9bf1caa06a5f20fb57e">eve::AssetRef::fromUri()</a>, <a class="el" href="namespaceeve_1_1weapon_1_1capture__codec.html#a0b82bffa47e56e6fd0044a8da0787426">eve::weapon::capture_codec::id()</a>, <a class="el" href="classeve_1_1asset__scene_1_1EvpackSceneTemplateLoader.html#a88a0e89afaa7f96ef37c6f69cf83e3c8">eve::asset_scene::EvpackSceneTemplateLoader::load()</a>, <a class="el" href="structeve_1_1procgen_1_1ProcgenArtifactOps.html#a27d734c09eb71ebfc1e450ec5fcb4be9">eve::procgen::ProcgenArtifactOps::nextCompatibilityArtifactId()</a>, <a class="el" href="classeve_1_1rts_1_1RTSActionCapture.html#a84b80f7c336bad8ef21da00e1423236e">eve::rts::RTSActionCapture::parse()</a>, <a class="el" href="classeve_1_1rts_1_1RTSUnitAttributeCapture.html#ac7b0031ff2a16af8d3ffaef5d0740249">eve::rts::RTSUnitAttributeCapture::parse()</a>, <a class="el" href="classeve_1_1ObjectRef.html#a0729a25c6edeea0847132e22bbf12827">eve::ObjectRef::parse()</a>, <a class="el" href="namespaceeve_1_1asset.html#a98f5c366a27e4cb916cf01ca7e1d5c26">eve::asset::parseEvaManifest()</a>, <a class="el" href="namespaceeve_1_1rts_1_1script__internal.html#a22188e8836eee27cbdc73fff56df79af">eve::rts::script_internal::parseScriptSubject()</a>, <a class="el" href="namespaceeve.html#a8782736919382cb940c9fef6e16d3e8d">eve::parseSnapshotEnvelopeValue()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a513c1a9fa3ee4f11e5fd44ae8bc8f7b1">eve::map_rts_spawn::MapRTSSpawn::Impl::prepare()</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1MapRPGSpawn_1_1Impl.html#ae38c688286996bec3a0464fd832be52e">eve::map_rpg_spawn::MapRPGSpawn::Impl::prepare()</a>, <a class="el" href="namespaceeve_1_1rpg.html#a381e06d6b6d1dcafa3e4394f27a29b8c">eve::rpg::prepareCastingState()</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1MapRPGSpawn_1_1Impl.html#aac0e27e7f54a04b8dfc2186e3b13fe48">eve::map_rpg_spawn::MapRPGSpawn::Impl::prepareRuntime()</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1MapRPGSpawn_1_1Impl.html#ae83b01147c1ed64fc2949a1d151a4be5">eve::map_rpg_spawn::MapRPGSpawn::Impl::prepareRuntimeRestore()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#afd26713a9f1663fb738dce9950e540cc">eve::map_rts_spawn::MapRTSSpawn::Impl::prepareRuntimeRestore()</a>, <a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#a9da1bed05c3e8f4361da0042bd107528">eve::weapon::CapturedAmmoPool::prepareState()</a>, <a class="el" href="structeve_1_1rts_1_1RTSOrderState.html#acf77f8730cd0d654ebbd7725ced340cc">eve::rts::RTSOrderState::prepareState()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#af1ff346fa496c68896bb136c1d2092bd">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::prepareTiledImport()</a>, <a class="el" href="classeve_1_1rpg_1_1RPG.html#adc23849452b9651b779d70a8f265482c">eve::rpg::RPG::publishBattleGameplay()</a>, <a class="el" href="classeve_1_1dialogue_1_1DialogueFlow.html#adcb4d535df2e19b641a37e6b9973f60d">eve::dialogue::DialogueFlow::publishGameplay()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a9eea289d70807c98e1c68907dfb3249d">eve::inventory::Inventory::publishGameplay()</a>, <a class="el" href="classeve_1_1card_1_1Card.html#a89acbbd0c959f97b3888f2e91ecf0aab">eve::card::Card::publishGameplay()</a>, <a class="el" href="classeve_1_1economy_1_1Economy.html#ace82efa330de27bc3a967e695d3ee012">eve::economy::Economy::publishGameplay()</a>, <a class="el" href="classeve_1_1rpg_1_1RPG.html#afd9d253731328f750118209699346285">eve::rpg::RPG::publishProductGameplay()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorldCandidateProvider.html#ab21cf4c3a3a1648672c31a4de5e35285">eve::sensing::SensingWorldCandidateProvider::query()</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1MapRPGSpawn_1_1Impl.html#aadffd4793d0c486076ccefbd030a28a9">eve::map_rpg_spawn::MapRPGSpawn::Impl::readRuntimeEvents()</a>, <a class="el" href="classeve_1_1game__event_1_1GameEventLog.html#abe4b747cdf3a202f1daf75e72d7207d7">eve::game_event::GameEventLog::restore()</a>, <a class="el" href="classeve_1_1transaction_1_1Ledger.html#a9e2a567b4144af290fe0201473290044">eve::transaction::Ledger::restore()</a>, <a class="el" href="namespaceeve_1_1definition.html#a6eb04ddb9be3732134a049443ed364f0">eve::definition::restoreRuntimeInstance()</a>, <a class="el" href="classeve_1_1graphics_1_1GraphicsArtifactProvider.html#a2a76aa309a4b229edfc511166d6b8c05">eve::graphics::GraphicsArtifactProvider::restoreState()</a>, <a class="el" href="classeve_1_1map_1_1MapArtifactProvider.html#abe2610c1b8cb1fb0fae6ccebc11aaa2b">eve::map::MapArtifactProvider::restoreState()</a>, <a class="el" href="classeve_1_1physics_1_1PhysicsArtifactProvider.html#a3f250081dec5ac78fdc755744c903b0a">eve::physics::PhysicsArtifactProvider::restoreState()</a>, <a class="el" href="classeve_1_1scene_1_1SceneArtifactProvider.html#a8f794357b44c3d9523ebd8e5e50dbec8">eve::scene::SceneArtifactProvider::restoreState()</a>, <a class="el" href="classeve_1_1card_1_1CardEffectExecutor.html#a3f00f5e483817284c17a03255680284f">eve::card::CardEffectExecutor::settle()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a73cd8d11ff39536bd374c7c3abfa0712">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::startPreview()</a>, <a class="el" href="classeve_1_1rpg_1_1BattleControl.html#add7fdf2c11227cb205bc772dc8498bd2">eve::rpg::BattleControl::submitGameplay()</a>, <a class="el" href="classeve_1_1rpg_1_1RPG.html#a864f0017009adb5808ab2dac753497fc">eve::rpg::RPG::unpublishBattleGameplay()</a>, <a class="el" href="classeve_1_1card_1_1Card.html#a894edf9dda0ee71fcf0e4ba676e22c4b">eve::card::Card::unpublishGameplay()</a>, <a class="el" href="classeve_1_1dialogue_1_1DialogueFlow.html#af73d59d6a8789137241c1eee2e2c49d4">eve::dialogue::DialogueFlow::unpublishGameplay()</a>, <a class="el" href="classeve_1_1economy_1_1Economy.html#a3d67b4bba023d75f54fbc255ae851663">eve::economy::Economy::unpublishGameplay()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#a36e9860af768419007c3d3dabb13958c">eve::inventory::Inventory::unpublishGameplay()</a>, <a class="el" href="classeve_1_1rpg_1_1RPG.html#a5e99669e6752001f54c0c48541d83b4d">eve::rpg::RPG::unpublishProductGameplay()</a>, <a class="el" href="namespaceeve_1_1rts_1_1combat__state__internal.html#affacfeb3f46df809b1c378aed931efa8">eve::rts::combat_state_internal::validate()</a> , 以及 <a class="el" href="namespaceeve_1_1settlement.html#aebbbbd236c1abbc52e456c0272e712c2">eve::settlement::verifySettlementReplayRecord()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">友元及相关函数文档</h2>
+<a id="a9a5797b5db599a6a50d16137aea4cc75" name="a9a5797b5db599a6a50d16137aea4cc75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a5797b5db599a6a50d16137aea4cc75">&#9670;&#160;</a></span>operator&lt;=&gt;</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr auto operator&lt;=&gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a>&lt; Tag &gt; &amp;&#160;</td>
+          <td class="paramname"><em>lhs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a>&lt; Tag &gt; &amp;&#160;</td>
+          <td class="paramname"><em>rhs</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Orders UUID bytes in network order for ordered containers. </p>
+
+</div>
+</div>
+<a id="a210b6b416d6fcca82ae3f4836c5922a6" name="a210b6b416d6fcca82ae3f4836c5922a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a210b6b416d6fcca82ae3f4836c5922a6">&#9670;&#160;</a></span>operator==</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr bool operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a>&lt; Tag &gt; &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1detail_1_1Id128.html">Id128</a>&lt; Tag &gt; &amp;&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator ==. </p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/engine/common/<a class="el" href="Identity_8h.html">Identity.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

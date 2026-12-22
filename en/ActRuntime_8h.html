@@ -1,0 +1,243 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/pixelfx/ActRuntime.h File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li><li class="navelem"><a class="el" href="dir_cbebcd77d9716f882f0771f4906a603e.html">pixelfx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
+  <div class="headertitle"><div class="title">ActRuntime.h File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;array&gt;</code><br />
+<code>#include &lt;functional&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;optional&gt;</code><br />
+<code>#include &lt;span&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &quot;<a class="el" href="PixelFx_8h.html">stylize/PixelFx.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Rig_8h.html">stylize/pixelfx/Rig.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActHitEvent.html">eve::stylize::pixelfx::ActHitEvent</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning hit notification captured at the source callback phase, before pose/target stepping.  <a href="structeve_1_1stylize_1_1pixelfx_1_1ActHitEvent.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActSnapshot.html">eve::stylize::pixelfx::ActSnapshot</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning source clock/pose observation; snapshots remain valid after runtime destruction.  <a href="structeve_1_1stylize_1_1pixelfx_1_1ActSnapshot.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActStraw.html">eve::stylize::pixelfx::ActStraw</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owned source straw particle, in Act-local floor coordinates.  <a href="structeve_1_1stylize_1_1pixelfx_1_1ActStraw.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActTargetState.html">eve::stylize::pixelfx::ActTargetState</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source target state; exclusively owned by its Act, with no entity/VM links.  <a href="structeve_1_1stylize_1_1pixelfx_1_1ActTargetState.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActTimingHit.html">eve::stylize::pixelfx::ActTimingHit</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Authored source timing hit; absent skin differs from explicit None/null clearing.  <a href="structeve_1_1stylize_1_1pixelfx_1_1ActTimingHit.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActTimingPose.html">eve::stylize::pixelfx::ActTimingPose</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Authored source pose key with effective values and exact defined-property membership.  <a href="structeve_1_1stylize_1_1pixelfx_1_1ActTimingPose.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActTimingView.html">eve::stylize::pixelfx::ActTimingView</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable borrowed source choreography, independent of current simulation time.  <a href="structeve_1_1stylize_1_1pixelfx_1_1ActTimingView.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActBounds.html">eve::stylize::pixelfx::ActBounds</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source default local box; caller placement/custom parameter extents are not included.  <a href="structeve_1_1stylize_1_1pixelfx_1_1ActBounds.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedBounds.html">eve::stylize::pixelfx::ActPreparedBounds</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opaque completed bounds preparation; its value survives Act/session destruction.  <a href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedBounds.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderCacheStats.html">eve::stylize::pixelfx::ActRenderCacheStats</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process-local counters for explicit render-session cache work, with no simulation meaning.  <a href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderCacheStats.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRenderSession.html">eve::stylize::pixelfx::ActRenderSession</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit shared owner of source posed-cache history for one caller-thread render session.  <a href="classeve_1_1stylize_1_1pixelfx_1_1ActRenderSession.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedFrame.html">eve::stylize::pixelfx::ActPreparedFrame</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opaque owning raster snapshot, independent of the Act and input canvas lifetimes.  <a href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedFrame.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedRuntime.html">eve::stylize::pixelfx::ActPreparedRuntime</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opaque exclusively owned cold Act preparation; no execution is possible before publication.  <a href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedRuntime.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActReplayCommand.html">eve::stylize::pixelfx::ActReplayCommand</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ephemeral replay input; Stop requires zero delta, Step uses the original raw update delta.  <a href="structeve_1_1stylize_1_1pixelfx_1_1ActReplayCommand.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html">eve::stylize::pixelfx::ActRuntime</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Internal caller-thread-affine source Act owner; typed preparation shares canonical native effect programs.  <a href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize" id="r_namespaceeve_1_1stylize"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html">eve::stylize</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize_1_1pixelfx" id="r_namespaceeve_1_1stylize_1_1pixelfx"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">eve::stylize::pixelfx</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:aeca958872cfd19db69a6cc0765e9ebd6" id="r_aeca958872cfd19db69a6cc0765e9ebd6"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeca958872cfd19db69a6cc0765e9ebd6">eve::stylize::pixelfx::ActTargetSkin</a> { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeca958872cfd19db69a6cc0765e9ebd6a6adf97f83acf6453d4a6a4b1070f3754">eve::stylize::pixelfx::None</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeca958872cfd19db69a6cc0765e9ebd6abf2c44e6fc09515648b91b1bb4ec3f5f">eve::stylize::pixelfx::Flash</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeca958872cfd19db69a6cc0765e9ebd6a8e95e84813830072b7516cfaa7dbc1a9">eve::stylize::pixelfx::Char</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeca958872cfd19db69a6cc0765e9ebd6a583d6a9fe10d672474e2cdca476113b7">eve::stylize::pixelfx::Ice</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeca958872cfd19db69a6cc0765e9ebd6a3f39588bb19e28051d9aedfbb170025c">eve::stylize::pixelfx::Shadow</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeca958872cfd19db69a6cc0765e9ebd6a4a52699cfc95fa722ba4d48bd5c9598c">eve::stylize::pixelfx::Holy</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeca958872cfd19db69a6cc0765e9ebd6aee38e4d5dd68c4e440825018d549cb47">eve::stylize::pixelfx::Red</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeca958872cfd19db69a6cc0765e9ebd6a6d94cc3f12ed48367e35cd9f9e2dc781">eve::stylize::pixelfx::Shock</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeca958872cfd19db69a6cc0765e9ebd6a3a9d1818d0d7f5646e63465baf7d366f">eve::stylize::pixelfx::Poison</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:aeca958872cfd19db69a6cc0765e9ebd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process-local target tint identity; source hit data is resolved during cold preparation.  <a href="namespaceeve_1_1stylize_1_1pixelfx.html#aeca958872cfd19db69a6cc0765e9ebd6">More...</a><br /></td></tr>
+<tr class="separator:aeca958872cfd19db69a6cc0765e9ebd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab88ced485550c0bb969af4bf875bc2d0" id="r_ab88ced485550c0bb969af4bf875bc2d0"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab88ced485550c0bb969af4bf875bc2d0">eve::stylize::pixelfx::ActBodyPresentation</a> { <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab88ced485550c0bb969af4bf875bc2d0a537eea3f0ff152174875452af6ed7ba7">eve::stylize::pixelfx::SourceRig</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab88ced485550c0bb969af4bf875bc2d0a1a2ad007b06ec9657d5a392782159b42">eve::stylize::pixelfx::InputActor</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab88ced485550c0bb969af4bf875bc2d0a292bf83cc35a4abfab2f9c847767580f">eve::stylize::pixelfx::EffectsOnly</a>
+ }</td></tr>
+<tr class="memdesc:ab88ced485550c0bb969af4bf875bc2d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit presentation: pristine posed stand-in, owned input pixels, or source body:false.  <a href="namespaceeve_1_1stylize_1_1pixelfx.html#ab88ced485550c0bb969af4bf875bc2d0">More...</a><br /></td></tr>
+<tr class="separator:ab88ced485550c0bb969af4bf875bc2d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a148df50bf443108fcf295dace5de37c8" id="r_a148df50bf443108fcf295dace5de37c8"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a148df50bf443108fcf295dace5de37c8">eve::stylize::pixelfx::ActReplayOperation</a> { <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a148df50bf443108fcf295dace5de37c8a48c7c41b72e1d678923ce3571aa65b2d">eve::stylize::pixelfx::Step</a>
+, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a148df50bf443108fcf295dace5de37c8a11a755d598c0c417f9a36758c3da7481">eve::stylize::pixelfx::Stop</a>
+ }</td></tr>
+<tr class="memdesc:a148df50bf443108fcf295dace5de37c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">One call-local replay operation; commands are applied in authored caller order.  <a href="namespaceeve_1_1stylize_1_1pixelfx.html#a148df50bf443108fcf295dace5de37c8">More...</a><br /></td></tr>
+<tr class="separator:a148df50bf443108fcf295dace5de37c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

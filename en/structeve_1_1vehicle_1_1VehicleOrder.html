@@ -1,0 +1,249 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::vehicle::VehicleOrder Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1vehicle.html">vehicle</a></li><li class="navelem"><a class="el" href="structeve_1_1vehicle_1_1VehicleOrder.html">VehicleOrder</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1vehicle_1_1VehicleOrder-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::vehicle::VehicleOrder Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>一条 <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html" title="载具模块（eve.Vehicle）。">Vehicle</a> 领域命令（生命周期由 <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html" title="载具模块（eve.Vehicle）。">Vehicle</a> order adapter 执行）。  
+ <a href="structeve_1_1vehicle_1_1VehicleOrder.html#details">More...</a></p>
+
+<p><code>#include &lt;VehicleTypes.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a9c1418aaa3a196ccb528912291ca2093" id="r_a9c1418aaa3a196ccb528912291ca2093"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07">VehicleOrderType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1VehicleOrder.html#a9c1418aaa3a196ccb528912291ca2093">type</a> = <a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07a6bc362dbf494c61ea117fe3c71ca48a5">VehicleOrderType::Move</a></td></tr>
+<tr class="separator:a9c1418aaa3a196ccb528912291ca2093"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1d6baaf2e82143a1d8b162820f43bed" id="r_af1d6baaf2e82143a1d8b162820f43bed"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1VehicleOrder.html#af1d6baaf2e82143a1d8b162820f43bed">x</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:af1d6baaf2e82143a1d8b162820f43bed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af8378d9e77b1fdce64acb19622f7ff01" id="r_af8378d9e77b1fdce64acb19622f7ff01"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1VehicleOrder.html#af8378d9e77b1fdce64acb19622f7ff01">y</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:af8378d9e77b1fdce64acb19622f7ff01"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a55f3d423bb1a4550ccc5bc5b304d355c" id="r_a55f3d423bb1a4550ccc5bc5b304d355c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1VehicleOrder.html#a55f3d423bb1a4550ccc5bc5b304d355c">targetId</a> = 0</td></tr>
+<tr class="separator:a55f3d423bb1a4550ccc5bc5b304d355c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad8558886ce73dd0e571646ae4134c6a2" id="r_ad8558886ce73dd0e571646ae4134c6a2"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1VehicleOrder.html#ad8558886ce73dd0e571646ae4134c6a2">arriveRadius</a> = 12.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ad8558886ce73dd0e571646ae4134c6a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>一条 <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html" title="载具模块（eve.Vehicle）。">Vehicle</a> 领域命令（生命周期由 <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html" title="载具模块（eve.Vehicle）。">Vehicle</a> order adapter 执行）。 </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="ad8558886ce73dd0e571646ae4134c6a2" name="ad8558886ce73dd0e571646ae4134c6a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8558886ce73dd0e571646ae4134c6a2">&#9670;&#160;</a></span>arriveRadius</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::vehicle::VehicleOrder::arriveRadius = 12.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1vehicle_1_1VehicleSystem.html#af2c33313282a364ec7bc8135f75ad65a">eve::vehicle::VehicleSystem::processOrders()</a>.</p>
+
+</div>
+</div>
+<a id="a55f3d423bb1a4550ccc5bc5b304d355c" name="a55f3d423bb1a4550ccc5bc5b304d355c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55f3d423bb1a4550ccc5bc5b304d355c">&#9670;&#160;</a></span>targetId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::vehicle::VehicleOrder::targetId = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#a242d2d57010627a2299671ec98843212">eve::vehicle::Vehicle::attack()</a>.</p>
+
+</div>
+</div>
+<a id="a9c1418aaa3a196ccb528912291ca2093" name="a9c1418aaa3a196ccb528912291ca2093"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c1418aaa3a196ccb528912291ca2093">&#9670;&#160;</a></span>type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07">VehicleOrderType</a> eve::vehicle::VehicleOrder::type = <a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07a6bc362dbf494c61ea117fe3c71ca48a5">VehicleOrderType::Move</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#a242d2d57010627a2299671ec98843212">eve::vehicle::Vehicle::attack()</a>, <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#a46b1b0a2f2911fbd2b98612700183948">eve::vehicle::Vehicle::attackMove()</a>, <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#ac1ac63f0283e60abc9e92ca34ca435cd">eve::vehicle::Vehicle::getCurrentOrderType()</a>, <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#acfd5963bc960df89c1765eb8fa3d8c72">eve::vehicle::Vehicle::hold()</a>, <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#a42af37378a007c09c801db52c32511d9">eve::vehicle::Vehicle::moveTo()</a>, <a class="el" href="classeve_1_1vehicle_1_1VehicleSystem.html#af2c33313282a364ec7bc8135f75ad65a">eve::vehicle::VehicleSystem::processOrders()</a>, and <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#adb329900f2d96179f68a9160fbfb0c8c">eve::vehicle::Vehicle::stop()</a>.</p>
+
+</div>
+</div>
+<a id="af1d6baaf2e82143a1d8b162820f43bed" name="af1d6baaf2e82143a1d8b162820f43bed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1d6baaf2e82143a1d8b162820f43bed">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::vehicle::VehicleOrder::x = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#a242d2d57010627a2299671ec98843212">eve::vehicle::Vehicle::attack()</a>, <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#a46b1b0a2f2911fbd2b98612700183948">eve::vehicle::Vehicle::attackMove()</a>, <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#a42af37378a007c09c801db52c32511d9">eve::vehicle::Vehicle::moveTo()</a>, and <a class="el" href="classeve_1_1vehicle_1_1VehicleSystem.html#af2c33313282a364ec7bc8135f75ad65a">eve::vehicle::VehicleSystem::processOrders()</a>.</p>
+
+</div>
+</div>
+<a id="af8378d9e77b1fdce64acb19622f7ff01" name="af8378d9e77b1fdce64acb19622f7ff01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8378d9e77b1fdce64acb19622f7ff01">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::vehicle::VehicleOrder::y = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#a242d2d57010627a2299671ec98843212">eve::vehicle::Vehicle::attack()</a>, <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#a46b1b0a2f2911fbd2b98612700183948">eve::vehicle::Vehicle::attackMove()</a>, <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#a42af37378a007c09c801db52c32511d9">eve::vehicle::Vehicle::moveTo()</a>, and <a class="el" href="classeve_1_1vehicle_1_1VehicleSystem.html#af2c33313282a364ec7bc8135f75ad65a">eve::vehicle::VehicleSystem::processOrders()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/vehicle/<a class="el" href="VehicleTypes_8h.html">VehicleTypes.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

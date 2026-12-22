@@ -1,0 +1,305 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::decal_editing::DecalRuntimeBinding Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1decal__editing.html">decal_editing</a></li><li class="navelem"><a class="el" href="classeve_1_1decal__editing_1_1DecalRuntimeBinding.html">DecalRuntimeBinding</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1decal__editing_1_1DecalRuntimeBinding-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::decal_editing::DecalRuntimeBinding Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Candidate-first binding from one stable decal document to DecalManager.  
+ <a href="classeve_1_1decal__editing_1_1DecalRuntimeBinding.html#details">More...</a></p>
+
+<p><code>#include &lt;DecalTarget.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::decal_editing::DecalRuntimeBinding:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1decal__editing_1_1DecalRuntimeBinding.png" usemap="#eve::decal_5Fediting::DecalRuntimeBinding_map" alt=""/>
+  <map id="eve::decal_5Fediting::DecalRuntimeBinding_map" name="eve::decal_5Fediting::DecalRuntimeBinding_map">
+<area href="classeve_1_1decal__editing_1_1IDecalRuntimeSink.html" title="Atomic publication boundary for a complete decal candidate." alt="eve::decal_editing::IDecalRuntimeSink" shape="rect" coords="0,0,239,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ae208224b2c5590e5d913ef10c95162c8" id="r_ae208224b2c5590e5d913ef10c95162c8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1decal__editing_1_1DecalRuntimeBinding.html#ae208224b2c5590e5d913ef10c95162c8">DecalRuntimeBinding</a> (<a class="el" href="classeve_1_1decal_1_1DecalManager.html">decal::DecalManager</a> *manager, const <a class="el" href="classeve_1_1decal__editing_1_1IDecalRuntimeAssetResolver.html">IDecalRuntimeAssetResolver</a> *assets)</td></tr>
+<tr class="memdesc:ae208224b2c5590e5d913ef10c95162c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decal runtime binding.  <br /></td></tr>
+<tr class="separator:ae208224b2c5590e5d913ef10c95162c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30227be78736959ea255d2cad8ec98b7" id="r_a30227be78736959ea255d2cad8ec98b7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1decal__editing_1_1DecalRuntimeBinding.html#a30227be78736959ea255d2cad8ec98b7">publish</a> (const <a class="el" href="classeve_1_1decal__editing_1_1DecalDocumentTarget.html">DecalDocumentTarget</a> &amp;<a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>) override</td></tr>
+<tr class="memdesc:a30227be78736959ea255d2cad8ec98b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publish a complete replacement; failure preserves the previous generation.  <br /></td></tr>
+<tr class="separator:a30227be78736959ea255d2cad8ec98b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52d49b6d5e9a9b1d0ac2adcaf1e2c0cd" id="r_a52d49b6d5e9a9b1d0ac2adcaf1e2c0cd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1decal__editing_1_1DecalRuntimeBinding.html#a52d49b6d5e9a9b1d0ac2adcaf1e2c0cd">clear</a> ()</td></tr>
+<tr class="memdesc:a52d49b6d5e9a9b1d0ac2adcaf1e2c0cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove the currently published generation, if any.  <br /></td></tr>
+<tr class="separator:a52d49b6d5e9a9b1d0ac2adcaf1e2c0cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3525c70c19123798d6a6eb9a397f232" id="r_ab3525c70c19123798d6a6eb9a397f232"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1decal__editing_1_1DecalRuntimeBinding.html#ab3525c70c19123798d6a6eb9a397f232">runtimeId</a> () const</td></tr>
+<tr class="memdesc:ab3525c70c19123798d6a6eb9a397f232"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> integer ID for diagnostics only.  <br /></td></tr>
+<tr class="separator:ab3525c70c19123798d6a6eb9a397f232"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1decal__editing_1_1IDecalRuntimeSink"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1decal__editing_1_1IDecalRuntimeSink')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1decal__editing_1_1IDecalRuntimeSink.html">eve::decal_editing::IDecalRuntimeSink</a></td></tr>
+<tr class="memitem:aa48abe51f1aa7ad1d9eceece2996ab75 inherit pub_methods_classeve_1_1decal__editing_1_1IDecalRuntimeSink" id="r_aa48abe51f1aa7ad1d9eceece2996ab75"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1decal__editing_1_1IDecalRuntimeSink.html#aa48abe51f1aa7ad1d9eceece2996ab75">~IDecalRuntimeSink</a> ()=default</td></tr>
+<tr class="memdesc:aa48abe51f1aa7ad1d9eceece2996ab75 inherit pub_methods_classeve_1_1decal__editing_1_1IDecalRuntimeSink"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1decal__editing_1_1IDecalRuntimeSink.html" title="Atomic publication boundary for a complete decal candidate.">IDecalRuntimeSink</a> resources.  <br /></td></tr>
+<tr class="separator:aa48abe51f1aa7ad1d9eceece2996ab75 inherit pub_methods_classeve_1_1decal__editing_1_1IDecalRuntimeSink"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Candidate-first binding from one stable decal document to DecalManager. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ae208224b2c5590e5d913ef10c95162c8" name="ae208224b2c5590e5d913ef10c95162c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae208224b2c5590e5d913ef10c95162c8">&#9670;&#160;</a></span>DecalRuntimeBinding()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::decal_editing::DecalRuntimeBinding::DecalRuntimeBinding </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1decal_1_1DecalManager.html">decal::DecalManager</a> *&#160;</td>
+          <td class="paramname"><em>manager</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1decal__editing_1_1IDecalRuntimeAssetResolver.html">IDecalRuntimeAssetResolver</a> *&#160;</td>
+          <td class="paramname"><em>assets</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Decal runtime binding. </p>
+<p>Manager. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a52d49b6d5e9a9b1d0ac2adcaf1e2c0cd" name="a52d49b6d5e9a9b1d0ac2adcaf1e2c0cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52d49b6d5e9a9b1d0ac2adcaf1e2c0cd">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::decal_editing::DecalRuntimeBinding::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove the currently published generation, if any. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1editing.html#ac47a05926d5cb9b5531d89b68505abde">eve::editing::noOp()</a>, and <a class="el" href="classeve_1_1decal_1_1DecalManager.html#adb26fc5a7cb47bb62c08b355903b2a28">eve::decal::DecalManager::remove()</a>.</p>
+
+</div>
+</div>
+<a id="a30227be78736959ea255d2cad8ec98b7" name="a30227be78736959ea255d2cad8ec98b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30227be78736959ea255d2cad8ec98b7">&#9670;&#160;</a></span>publish()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::decal_editing::DecalRuntimeBinding::publish </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1decal__editing_1_1DecalDocumentTarget.html">DecalDocumentTarget</a> &amp;&#160;</td>
+          <td class="paramname"><em>document</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Publish a complete replacement; failure preserves the previous generation. </p>
+
+<p>Implements <a class="el" href="classeve_1_1decal__editing_1_1IDecalRuntimeSink.html#a0cce810675a8dfd415280f80708592d7">eve::decal_editing::IDecalRuntimeSink</a>.</p>
+
+<p class="reference">References <a class="el" href="DecalAttackVfx_8cpp.html#a899871882586e1cb83f5b303c42f2b98">albedo</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a9d583750bc048439c25ba7fdaa362e1e">eve::decal::DecalInstance::albedo</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a055244ca16507e348325877b24e47912">eve::decal::DecalInstance::blendMode</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a7f202023ceee5b2931a2223f6f29499d">eve::decal::DecalInstance::blendSharpness</a>, <a class="el" href="classeve_1_1decal_1_1DecalManager.html#a15769c47b32d5c5d70703170603bcb57">eve::decal::DecalManager::configureMeshLod()</a>, <a class="el" href="classeve_1_1decal_1_1DecalManager.html#a53f3c372f3d2c1ce0d2f57fb32a3d0b5">eve::decal::DecalManager::configureModelAnchor()</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a9c41d43e69c1f7eaf2a1f8e32e8f2d9b">eve::decal::DecalInstance::depth</a>, <a class="el" href="PluginProject_8cpp.html#a626fbf21737ffee7b3c1dbc7af729378">diagnostic</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a9e751d738de44e9cfbf4693e6a08cbda">diagnostics</a>, <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a60ccdc3ad0314c62cd5b78b427e3cad5">eve::decal::DecalInstance::edgeFadeWidth</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a6e773fe4f82b49ff7122b7fa3584a2ea">eve::decal::DecalInstance::emissiveStrength</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a0a13aa94a4ea252cd79b217d233bc598">eve::decal::DecalInstance::fadeIn</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#acbb2f4efc5056f37af7b8b0eba97e6ac">eve::decal::DecalInstance::fadeOut</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a6b63ff3294c4ce6a2238caf0d3174df8">eve::decal::DecalInstance::kind</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a4207df255bac421be691575f1bb4ff59">eve::decal::DecalInstance::kMeshLodCount</a>, <a class="el" href="namespaceeve_1_1decal__editing.html#a0543762f3c81657e99f6aaaf5ce2c8a4">eve::decal_editing::kMeshLodProperties</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#af815307cbb8ce3c5135b66c042e79fec">eve::decal::DecalInstance::lifetime</a>, <a class="el" href="RoadArtifact_8cpp.html#aeeb22885352df48057a1ed79059f2d8e">lod</a>, <a class="el" href="classeve_1_1decal__editing_1_1IDecalRuntimeAssetResolver.html#a0ff58af3a2a60065d674d44bbd3d8550">eve::decal_editing::IDecalRuntimeAssetResolver::mesh()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a55139a87ffac9b4f63e8c424b9d090b1">mesh</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#aad8154f099df3cff95c313082584b7ca">eve::decal::DecalInstance::metalStrength</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a9cee22c79e002f7b007787ec023d6c09">eve::decal::DecalInstance::normal</a>, <a class="el" href="ModelRenderer_8cpp.html#a7fc298ed6f70a0822720769c13216978">normal</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a54e5ee93cdb4cf84c341da9809deeefb">eve::decal::DecalInstance::normalStrength</a>, <a class="el" href="RpgDialect_8cpp.html#a01b4671c6b7cc8f831c951c000a37735">number</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a22c23d429a14872cf3e2e3503139463f">eve::decal::DecalInstance::nx</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a0522ddd687703d0931dddef257ab39e8">eve::decal::DecalInstance::ny</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a4016b72f94dbfc69e52586d591dc61ac">eve::decal::DecalInstance::nz</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a02bf6ef261608fba237b97b582da81f6">eve::decal::DecalInstance::parallaxMaxLayers</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#afb7475dde2c45792b7a571cc226ee484">eve::decal::DecalInstance::parallaxMinLayers</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#aab38fd5bdf08af2586e55c5343a66895">eve::decal::DecalInstance::parallaxScale</a>, <a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#ab0986b0db5e08f6039db4604bda17316">eve::decal::DecalInstance::params</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a5bc5eedce612468ebfe95f35d1dea5ea">eve::decal::DecalInstance::projectionMode</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#aaabee6cc917fa9f9a0a4ab86b66e93e3">eve::decal::DecalInstance::receiverMask</a>, <a class="el" href="classeve_1_1decal__editing_1_1IDecalRuntimeAssetResolver.html#a7d992ecdebf1689881cd80223605aa78">eve::decal_editing::IDecalRuntimeAssetResolver::renderable()</a>, <a class="el" href="classeve_1_1decal_1_1DecalManager.html#a307d721799ac56420287c2d310b8791a">eve::decal::DecalManager::replace()</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a837737e4d047b09ec1b4497fd08d749f">eve::decal::DecalInstance::roughnessStrength</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a8a008fcc6df142f55c034b8ab5ea1ae0">eve::decal::DecalInstance::size</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#aea65601db473f7570a9129a657d1e364">eve::decal::DecalInstance::sortOrder</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="CastleMesh_8cpp.html#a9272fcc3fe7f225339248d1fae889f26">uv</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a0784dcbcf2b4938f889b3da05c7d172f">eve::decal::DecalInstance::uvRect</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a3a757e986e819ea094dc3580cdc4fa43">eve::decal::DecalInstance::x</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a1547b246de6f05ec32fa7a8eaaa59ee7">eve::decal::DecalInstance::y</a>, <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#ab06eb635d5302ae0873a2ad1e443cdf0">eve::decal::DecalInstance::yaw</a>, and <a class="el" href="structeve_1_1decal_1_1DecalInstance.html#a8d4552d2104a197034881452b54d7dbe">eve::decal::DecalInstance::z</a>.</p>
+
+</div>
+</div>
+<a id="ab3525c70c19123798d6a6eb9a397f232" name="ab3525c70c19123798d6a6eb9a397f232"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3525c70c19123798d6a6eb9a397f232">&#9670;&#160;</a></span>runtimeId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::decal_editing::DecalRuntimeBinding::runtimeId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> integer ID for diagnostics only. </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/decal/editing/<a class="el" href="DecalTarget_8h.html">DecalTarget.h</a></li>
+<li>src/modules/decal/editing/<a class="el" href="DecalRuntime_8cpp.html">DecalRuntime.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

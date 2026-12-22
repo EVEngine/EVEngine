@@ -1,0 +1,334 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::crowd::Crowd::Impl::AdvanceGuard Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1crowd.html">crowd</a></li><li class="navelem"><a class="el" href="classeve_1_1crowd_1_1Crowd.html">Crowd</a></li><li class="navelem"><a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html">Impl</a></li><li class="navelem"><a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html">AdvanceGuard</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::crowd::Crowd::Impl::AdvanceGuard Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a6c3ded53ad0c20fac1a764d432da475a" id="r_a6c3ded53ad0c20fac1a764d432da475a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#a6c3ded53ad0c20fac1a764d432da475a">AdvanceGuard</a> (<a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html">Impl</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, const <a class="el" href="structeve_1_1crowd_1_1AdvanceBudget.html">AdvanceBudget</a> &amp;budget)</td></tr>
+<tr class="separator:a6c3ded53ad0c20fac1a764d432da475a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3bd6d6ee365ae14edbe9d98981bcec2c" id="r_a3bd6d6ee365ae14edbe9d98981bcec2c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#a3bd6d6ee365ae14edbe9d98981bcec2c">~AdvanceGuard</a> ()</td></tr>
+<tr class="separator:a3bd6d6ee365ae14edbe9d98981bcec2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a96d6c8b79a8a27254d8358d24e1be056" id="r_a96d6c8b79a8a27254d8358d24e1be056"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html">Impl</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#a96d6c8b79a8a27254d8358d24e1be056">data</a></td></tr>
+<tr class="separator:a96d6c8b79a8a27254d8358d24e1be056"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a56d47c4a0188310fd197e1b0bb497f85" id="r_a56d47c4a0188310fd197e1b0bb497f85"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#a56d47c4a0188310fd197e1b0bb497f85">oldTime</a></td></tr>
+<tr class="separator:a56d47c4a0188310fd197e1b0bb497f85"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6bd632006ddab9bdf6630c000651f43d" id="r_a6bd632006ddab9bdf6630c000651f43d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1crowd_1_1StepReport.html">StepReport</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#a6bd632006ddab9bdf6630c000651f43d">oldWork</a></td></tr>
+<tr class="separator:a6bd632006ddab9bdf6630c000651f43d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab078738e46da5b137521e7b71cad70f7" id="r_ab078738e46da5b137521e7b71cad70f7"><td class="memItemLeft" align="right" valign="top">std::int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#ab078738e46da5b137521e7b71cad70f7">oldPredictions</a></td></tr>
+<tr class="separator:ab078738e46da5b137521e7b71cad70f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf8b4f3d3a254f4c0a99b24315bea10f" id="r_acf8b4f3d3a254f4c0a99b24315bea10f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#acf8b4f3d3a254f4c0a99b24315bea10f">oldTruncations</a></td></tr>
+<tr class="separator:acf8b4f3d3a254f4c0a99b24315bea10f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa5fe326b125656e1ea8a069217183cee" id="r_aa5fe326b125656e1ea8a069217183cee"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#aa5fe326b125656e1ea8a069217183cee">committed</a> = false</td></tr>
+<tr class="separator:aa5fe326b125656e1ea8a069217183cee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a6c3ded53ad0c20fac1a764d432da475a" name="a6c3ded53ad0c20fac1a764d432da475a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c3ded53ad0c20fac1a764d432da475a">&#9670;&#160;</a></span>AdvanceGuard()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::crowd::Crowd::Impl::AdvanceGuard::AdvanceGuard </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html">Impl</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1crowd_1_1AdvanceBudget.html">AdvanceBudget</a> &amp;&#160;</td>
+          <td class="paramname"><em>budget</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a46ed099965c80b58d2da8adb9faca1a0">eve::crowd::Crowd::Impl::activeBudget</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a92a84de1682baf809dadfd0e6a128d93">eve::crowd::Crowd::Impl::budgetActive</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#a96d6c8b79a8a27254d8358d24e1be056">data</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a39e849c97b1b417543adfa9125d9e903">eve::crowd::Crowd::Impl::headings</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a518bd03f80b606e5d458f356f7890435">eve::crowd::Crowd::Impl::rollback</a>, <a class="el" href="RTSRuntimePersistence_8cpp.html#ab63eba71edf4278df6c1f8de3daa796f">saved</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#afdbb49273b19577105376754291f1031">eve::crowd::Crowd::Impl::speeds</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#ad1eacf79e8f91ebd7da1b9aed1e56ebc">eve::crowd::Crowd::Impl::vxs</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a5bd807a86cc9327890dc0a2bf7c3937a">eve::crowd::Crowd::Impl::vys</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#abf3f217819f412c6b3b2ed7f299b00b0">eve::crowd::Crowd::Impl::wanderPhases</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1MotionBackup.html#a5554701ac494f6ff7b7819de6d1215d9">eve::crowd::Crowd::Impl::MotionBackup::xs</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a09e8f2bb918a9f7f739e249953679389">eve::crowd::Crowd::Impl::xs</a>, and <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a5c866caa66b7329ef940d71a862db6e8">eve::crowd::Crowd::Impl::ys</a>.</p>
+
+</div>
+</div>
+<a id="a3bd6d6ee365ae14edbe9d98981bcec2c" name="a3bd6d6ee365ae14edbe9d98981bcec2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3bd6d6ee365ae14edbe9d98981bcec2c">&#9670;&#160;</a></span>~AdvanceGuard()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::crowd::Crowd::Impl::AdvanceGuard::~AdvanceGuard </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a547927468f3e5f625530f15f3f3c579e">eve::crowd::Crowd::Impl::avoidanceChecks</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#aad21bdbf4081dc9b4b73aafd77e8a5fd">eve::crowd::Crowd::Impl::avoidanceTruncations</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a92a84de1682baf809dadfd0e6a128d93">eve::crowd::Crowd::Impl::budgetActive</a>, <a class="el" href="classeve_1_1crowd_1_1CrowdSpatialIndex.html#a28a1e1b8600ed7fe9aa9e1b58a7d2ef3">eve::crowd::CrowdSpatialIndex::clear()</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#aa5fe326b125656e1ea8a069217183cee">committed</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#ad0310d9d52515f004c062deee4e90b49">eve::crowd::Crowd::Impl::contactDeltas</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a8f5cb55aa1713d2978f1fb28afe5b3c3">eve::crowd::Crowd::Impl::contactPairs</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#a96d6c8b79a8a27254d8358d24e1be056">data</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a39e849c97b1b417543adfa9125d9e903">eve::crowd::Crowd::Impl::headings</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a62531ab258cdf10076df0ef115d3e28e">eve::crowd::Crowd::Impl::incidentPairs</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a4aa959df3cfc686540575e4f2ca23a40">eve::crowd::Crowd::Impl::incidentStarts</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#ab078738e46da5b137521e7b71cad70f7">oldPredictions</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#a56d47c4a0188310fd197e1b0bb497f85">oldTime</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#acf8b4f3d3a254f4c0a99b24315bea10f">oldTruncations</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#a6bd632006ddab9bdf6630c000651f43d">oldWork</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#ad4584ea5d21f44c790d9a4e6e41070c7">eve::crowd::Crowd::Impl::predictionNeighbors</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a0709ec6ad115d2f9f6e41dc9702cc5c5">eve::crowd::Crowd::Impl::preferredCounts</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#ac53de5d2eeeafee62d2fdf112d5ca527">eve::crowd::Crowd::Impl::preferredFlows</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a82df46fe431b09533b9e1b7e8c420472">eve::crowd::Crowd::Impl::preferredNeighbors</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a05b4b40e63fccaacf3bc848b0d8e875e">eve::crowd::Crowd::Impl::preferredStarts</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a518bd03f80b606e5d458f356f7890435">eve::crowd::Crowd::Impl::rollback</a>, <a class="el" href="RTSRuntimePersistence_8cpp.html#ab63eba71edf4278df6c1f8de3daa796f">saved</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a55630481a395e97c908bd3a9ba4c618e">eve::crowd::Crowd::Impl::simTime</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#ad30c34b4b194bcd5d9dfc059fa9988b6">eve::crowd::Crowd::Impl::spatialIndex</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#afdbb49273b19577105376754291f1031">eve::crowd::Crowd::Impl::speeds</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#ad1eacf79e8f91ebd7da1b9aed1e56ebc">eve::crowd::Crowd::Impl::vxs</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a5bd807a86cc9327890dc0a2bf7c3937a">eve::crowd::Crowd::Impl::vys</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#abf3f217819f412c6b3b2ed7f299b00b0">eve::crowd::Crowd::Impl::wanderPhases</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a4ec0a2627f449a54e562beffbb01f2e5">eve::crowd::Crowd::Impl::workReport</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a09e8f2bb918a9f7f739e249953679389">eve::crowd::Crowd::Impl::xs</a>, and <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#a5c866caa66b7329ef940d71a862db6e8">eve::crowd::Crowd::Impl::ys</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="aa5fe326b125656e1ea8a069217183cee" name="aa5fe326b125656e1ea8a069217183cee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5fe326b125656e1ea8a069217183cee">&#9670;&#160;</a></span>committed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::crowd::Crowd::Impl::AdvanceGuard::committed = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#a3bd6d6ee365ae14edbe9d98981bcec2c">~AdvanceGuard()</a>.</p>
+
+</div>
+</div>
+<a id="a96d6c8b79a8a27254d8358d24e1be056" name="a96d6c8b79a8a27254d8358d24e1be056"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96d6c8b79a8a27254d8358d24e1be056">&#9670;&#160;</a></span>data</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html">Impl</a>&amp; eve::crowd::Crowd::Impl::AdvanceGuard::data</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#a6c3ded53ad0c20fac1a764d432da475a">AdvanceGuard()</a>, and <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#a3bd6d6ee365ae14edbe9d98981bcec2c">~AdvanceGuard()</a>.</p>
+
+</div>
+</div>
+<a id="ab078738e46da5b137521e7b71cad70f7" name="ab078738e46da5b137521e7b71cad70f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab078738e46da5b137521e7b71cad70f7">&#9670;&#160;</a></span>oldPredictions</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::int64_t eve::crowd::Crowd::Impl::AdvanceGuard::oldPredictions</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#a3bd6d6ee365ae14edbe9d98981bcec2c">~AdvanceGuard()</a>.</p>
+
+</div>
+</div>
+<a id="a56d47c4a0188310fd197e1b0bb497f85" name="a56d47c4a0188310fd197e1b0bb497f85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56d47c4a0188310fd197e1b0bb497f85">&#9670;&#160;</a></span>oldTime</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::crowd::Crowd::Impl::AdvanceGuard::oldTime</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#a3bd6d6ee365ae14edbe9d98981bcec2c">~AdvanceGuard()</a>.</p>
+
+</div>
+</div>
+<a id="acf8b4f3d3a254f4c0a99b24315bea10f" name="acf8b4f3d3a254f4c0a99b24315bea10f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf8b4f3d3a254f4c0a99b24315bea10f">&#9670;&#160;</a></span>oldTruncations</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::crowd::Crowd::Impl::AdvanceGuard::oldTruncations</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#a3bd6d6ee365ae14edbe9d98981bcec2c">~AdvanceGuard()</a>.</p>
+
+</div>
+</div>
+<a id="a6bd632006ddab9bdf6630c000651f43d" name="a6bd632006ddab9bdf6630c000651f43d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bd632006ddab9bdf6630c000651f43d">&#9670;&#160;</a></span>oldWork</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1crowd_1_1StepReport.html">StepReport</a> eve::crowd::Crowd::Impl::AdvanceGuard::oldWork</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl_1_1AdvanceGuard.html#a3bd6d6ee365ae14edbe9d98981bcec2c">~AdvanceGuard()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/crowd/<a class="el" href="CrowdAdvance_8cpp.html">CrowdAdvance.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

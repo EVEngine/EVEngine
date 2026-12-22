@@ -1,0 +1,242 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::effects::EffectExecutor Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1effects.html">effects</a></li><li class="navelem"><a class="el" href="classeve_1_1effects_1_1EffectExecutor.html">EffectExecutor</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1effects_1_1EffectExecutor-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::effects::EffectExecutor Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Executes lifecycle time progression for an <a class="el" href="classeve_1_1effects_1_1EffectContainer.html" title="Owns active effect instances and their deterministic lifecycle events.">EffectContainer</a>.  
+ <a href="classeve_1_1effects_1_1EffectExecutor.html#details">More...</a></p>
+
+<p><code>#include &lt;EffectContainer.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a9ac77f97b0a9137982001ff3f149232e" id="r_a9ac77f97b0a9137982001ff3f149232e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1effects_1_1EffectUpdateSummary.html">EffectUpdateSummary</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1effects_1_1EffectExecutor.html#a9ac77f97b0a9137982001ff3f149232e">advance</a> (<a class="el" href="classeve_1_1effects_1_1EffectContainer.html">EffectContainer</a> &amp;container, double dtSeconds) const</td></tr>
+<tr class="memdesc:a9ac77f97b0a9137982001ff3f149232e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances one container by a legacy seconds delta.  <br /></td></tr>
+<tr class="separator:a9ac77f97b0a9137982001ff3f149232e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18b26a60e701424f8a96bfdcbd8a5c74" id="r_a18b26a60e701424f8a96bfdcbd8a5c74"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1effects_1_1EffectUpdateSummary.html">EffectUpdateSummary</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1effects_1_1EffectExecutor.html#a18b26a60e701424f8a96bfdcbd8a5c74">advance</a> (<a class="el" href="classeve_1_1effects_1_1EffectContainer.html">EffectContainer</a> &amp;container, const <a class="el" href="structeve_1_1SimulationStep.html">eve::SimulationStep</a> &amp;<a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>) const</td></tr>
+<tr class="memdesc:a18b26a60e701424f8a96bfdcbd8a5c74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances using the scheduler-owned deterministic step contract.  <br /></td></tr>
+<tr class="separator:a18b26a60e701424f8a96bfdcbd8a5c74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Executes lifecycle time progression for an <a class="el" href="classeve_1_1effects_1_1EffectContainer.html" title="Owns active effect instances and their deterministic lifecycle events.">EffectContainer</a>. </p>
+<p>This executor only decrements durations and emits expiry events. It does not interpret magnitude, payload, tags, or perform any domain settlement. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a18b26a60e701424f8a96bfdcbd8a5c74" name="a18b26a60e701424f8a96bfdcbd8a5c74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18b26a60e701424f8a96bfdcbd8a5c74">&#9670;&#160;</a></span>advance() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1effects_1_1EffectUpdateSummary.html">EffectUpdateSummary</a> &gt; eve::effects::EffectExecutor::advance </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1effects_1_1EffectContainer.html">EffectContainer</a> &amp;&#160;</td>
+          <td class="paramname"><em>container</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SimulationStep.html">eve::SimulationStep</a> &amp;&#160;</td>
+          <td class="paramname"><em>step</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advances using the scheduler-owned deterministic step contract. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#aaf9cf4a4d1e008efcf43eaa3dcbc7bba">eve::effects::EffectContainer::advance()</a>, and <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>.</p>
+
+</div>
+</div>
+<a id="a9ac77f97b0a9137982001ff3f149232e" name="a9ac77f97b0a9137982001ff3f149232e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ac77f97b0a9137982001ff3f149232e">&#9670;&#160;</a></span>advance() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1effects_1_1EffectUpdateSummary.html">EffectUpdateSummary</a> &gt; eve::effects::EffectExecutor::advance </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1effects_1_1EffectContainer.html">EffectContainer</a> &amp;&#160;</td>
+          <td class="paramname"><em>container</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>dtSeconds</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advances one container by a legacy seconds delta. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">container</td><td>Container whose instances are advanced; it remains owner. </td></tr>
+    <tr><td class="paramname">dtSeconds</td><td>Positive simulation delta, or zero for a no-op. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Lifecycle update summary or an invalid-argument diagnostic. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>This compatibility overload synthesizes the next local tick; scheduler-owned callers must use the <a class="el" href="structeve_1_1SimulationStep.html" title="One deterministic fixed-step emitted by SimulationClock.">SimulationStep</a> overload. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#a853f45fb7342276c3cc034d6694f5aca">eve::effects::EffectContainer::update()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1card_1_1CardEffectAdapter.html#ade87b44fd385f003f05e2cedede89563">eve::card::CardEffectAdapter::advance()</a>, <a class="el" href="classeve_1_1rts_1_1RTSEffectAdapter.html#aacf1fea17ef181c85f8530ef20b3976b">eve::rts::RTSEffectAdapter::advance()</a>, <a class="el" href="classeve_1_1vehicle_1_1VehicleEffectAdapter.html#aaf39116c7eea8f9b023a870fddd7a063">eve::vehicle::VehicleEffectAdapter::advance()</a>, and <a class="el" href="classeve_1_1weapon_1_1WeaponEffectAdapter.html#ab09207b32e78095ff7e599abb5a1c0a2">eve::weapon::WeaponEffectAdapter::advance()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/effects/<a class="el" href="EffectContainer_8h.html">EffectContainer.h</a></li>
+<li>src/modules/effects/<a class="el" href="EffectContainer_8cpp.html">EffectContainer.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

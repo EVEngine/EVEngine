@@ -1,0 +1,390 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::inventory::ItemDefinition Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1inventory.html">inventory</a></li><li class="navelem"><a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html">ItemDefinition</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1inventory_1_1ItemDefinition-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::inventory::ItemDefinition Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>物品模板（进程级注册表中的定义，不含运行时数量）。  
+ <a href="structeve_1_1inventory_1_1ItemDefinition.html#details">More...</a></p>
+
+<p><code>#include &lt;ItemTypes.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aa1ffa094fa44bb5eb92fdc7de67a9291" id="r_aa1ffa094fa44bb5eb92fdc7de67a9291"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#aa1ffa094fa44bb5eb92fdc7de67a9291">hasTag</a> (const std::string &amp;<a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>) const</td></tr>
+<tr class="memdesc:aa1ffa094fa44bb5eb92fdc7de67a9291"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when tag.  <br /></td></tr>
+<tr class="separator:aa1ffa094fa44bb5eb92fdc7de67a9291"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4723920395b36edeac81b04fc7b0a4d" id="r_af4723920395b36edeac81b04fc7b0a4d"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#af4723920395b36edeac81b04fc7b0a4d">getExtra</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, const std::string &amp;fallback={}) const</td></tr>
+<tr class="memdesc:af4723920395b36edeac81b04fc7b0a4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the extra.  <br /></td></tr>
+<tr class="separator:af4723920395b36edeac81b04fc7b0a4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:af7cc372f11dd952dc044727977bbe108" id="r_af7cc372f11dd952dc044727977bbe108"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#af7cc372f11dd952dc044727977bbe108">id</a></td></tr>
+<tr class="separator:af7cc372f11dd952dc044727977bbe108"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0ef8e051104980f398b1b9d15243a19" id="r_ac0ef8e051104980f398b1b9d15243a19"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#ac0ef8e051104980f398b1b9d15243a19">displayName</a></td></tr>
+<tr class="separator:ac0ef8e051104980f398b1b9d15243a19"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8a6ad8ef90cdd638f200bc9116ae117b" id="r_a8a6ad8ef90cdd638f200bc9116ae117b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#a8a6ad8ef90cdd638f200bc9116ae117b">maxStack</a> = 1</td></tr>
+<tr class="separator:a8a6ad8ef90cdd638f200bc9116ae117b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a53e4b85c5c8691d4e87864c478a3f728" id="r_a53e4b85c5c8691d4e87864c478a3f728"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#a53e4b85c5c8691d4e87864c478a3f728">weight</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a53e4b85c5c8691d4e87864c478a3f728"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a6d82d31c7e0e6fc97903dadfaff536" id="r_a3a6d82d31c7e0e6fc97903dadfaff536"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#a3a6d82d31c7e0e6fc97903dadfaff536">volume</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a3a6d82d31c7e0e6fc97903dadfaff536"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a654ceeb598a706aab6b17ccae909cb52" id="r_a654ceeb598a706aab6b17ccae909cb52"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#a654ceeb598a706aab6b17ccae909cb52">tags</a></td></tr>
+<tr class="separator:a654ceeb598a706aab6b17ccae909cb52"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a17a2eeb6f19a885211f5f94d952174ec" id="r_a17a2eeb6f19a885211f5f94d952174ec"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#a17a2eeb6f19a885211f5f94d952174ec">category</a></td></tr>
+<tr class="separator:a17a2eeb6f19a885211f5f94d952174ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a165e822107ca22c8adf9eee0ad8ae216" id="r_a165e822107ca22c8adf9eee0ad8ae216"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#a165e822107ca22c8adf9eee0ad8ae216">equipSlot</a></td></tr>
+<tr class="memdesc:a165e822107ca22c8adf9eee0ad8ae216"><td class="mdescLeft">&#160;</td><td class="mdescRight">非空表示建议装备槽名；是否可装备由 <a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html" title="EVENGINE_API_FOUNDATION public API.">EquipmentSet</a> 槽位配置最终决定。  <br /></td></tr>
+<tr class="separator:a165e822107ca22c8adf9eee0ad8ae216"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d08a599c95f761e8d1f0d6261fdc8c2" id="r_a3d08a599c95f761e8d1f0d6261fdc8c2"><td class="memItemLeft" align="right" valign="top">std::unordered_map&lt; std::string, std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#a3d08a599c95f761e8d1f0d6261fdc8c2">extra</a></td></tr>
+<tr class="separator:a3d08a599c95f761e8d1f0d6261fdc8c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>物品模板（进程级注册表中的定义，不含运行时数量）。 </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="af4723920395b36edeac81b04fc7b0a4d" name="af4723920395b36edeac81b04fc7b0a4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4723920395b36edeac81b04fc7b0a4d">&#9670;&#160;</a></span>getExtra()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::inventory::ItemDefinition::getExtra </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>fallback</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the extra. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#a3d08a599c95f761e8d1f0d6261fdc8c2">extra</a>, and <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.</p>
+
+</div>
+</div>
+<a id="aa1ffa094fa44bb5eb92fdc7de67a9291" name="aa1ffa094fa44bb5eb92fdc7de67a9291"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1ffa094fa44bb5eb92fdc7de67a9291">&#9670;&#160;</a></span>hasTag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::inventory::ItemDefinition::hasTag </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>tag</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True when tag. </p>
+
+<p class="reference">References <a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>, and <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#a654ceeb598a706aab6b17ccae909cb52">tags</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html#af2811d8cb24b7514c309f1598c281a44">eve::inventory::EquipmentSet::canEquipFromBag()</a>, and <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ada5a833b8d9685be2f754a41e8431b5a">eve::inventory::InventorySystem::findItemByTag()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a17a2eeb6f19a885211f5f94d952174ec" name="a17a2eeb6f19a885211f5f94d952174ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17a2eeb6f19a885211f5f94d952174ec">&#9670;&#160;</a></span>category</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::inventory::ItemDefinition::category</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac0ef8e051104980f398b1b9d15243a19" name="ac0ef8e051104980f398b1b9d15243a19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0ef8e051104980f398b1b9d15243a19">&#9670;&#160;</a></span>displayName</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::inventory::ItemDefinition::displayName</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1ItemRegistry.html#ac359d7454a7373cf9cca37b391cc2279">eve::inventory::ItemRegistry::registerItem()</a>.</p>
+
+</div>
+</div>
+<a id="a165e822107ca22c8adf9eee0ad8ae216" name="a165e822107ca22c8adf9eee0ad8ae216"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a165e822107ca22c8adf9eee0ad8ae216">&#9670;&#160;</a></span>equipSlot</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::inventory::ItemDefinition::equipSlot</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>非空表示建议装备槽名；是否可装备由 <a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html" title="EVENGINE_API_FOUNDATION public API.">EquipmentSet</a> 槽位配置最终决定。 </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html#af2811d8cb24b7514c309f1598c281a44">eve::inventory::EquipmentSet::canEquipFromBag()</a>.</p>
+
+</div>
+</div>
+<a id="a3d08a599c95f761e8d1f0d6261fdc8c2" name="a3d08a599c95f761e8d1f0d6261fdc8c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d08a599c95f761e8d1f0d6261fdc8c2">&#9670;&#160;</a></span>extra</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unordered_map&lt;std::string, std::string&gt; eve::inventory::ItemDefinition::extra</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#af4723920395b36edeac81b04fc7b0a4d">getExtra()</a>.</p>
+
+</div>
+</div>
+<a id="af7cc372f11dd952dc044727977bbe108" name="af7cc372f11dd952dc044727977bbe108"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7cc372f11dd952dc044727977bbe108">&#9670;&#160;</a></span>id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::inventory::ItemDefinition::id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1ItemRegistry.html#a67d2258a744181f1952db4cb849e8aba">eve::inventory::ItemRegistry::loadFromJson()</a>, and <a class="el" href="classeve_1_1inventory_1_1ItemRegistry.html#ac359d7454a7373cf9cca37b391cc2279">eve::inventory::ItemRegistry::registerItem()</a>.</p>
+
+</div>
+</div>
+<a id="a8a6ad8ef90cdd638f200bc9116ae117b" name="a8a6ad8ef90cdd638f200bc9116ae117b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a6ad8ef90cdd638f200bc9116ae117b">&#9670;&#160;</a></span>maxStack</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::inventory::ItemDefinition::maxStack = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#acbf8247863f8c3243a442fbd4981218f">eve::inventory::InventorySystem::moveSlot()</a>, <a class="el" href="classeve_1_1inventory_1_1ItemRegistry.html#ac359d7454a7373cf9cca37b391cc2279">eve::inventory::ItemRegistry::registerItem()</a>, and <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ad87fac42c2013c42530f919fc7ed65e2">eve::inventory::InventorySystem::transferSlot()</a>.</p>
+
+</div>
+</div>
+<a id="a654ceeb598a706aab6b17ccae909cb52" name="a654ceeb598a706aab6b17ccae909cb52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a654ceeb598a706aab6b17ccae909cb52">&#9670;&#160;</a></span>tags</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::string&gt; eve::inventory::ItemDefinition::tags</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a25ac9a746a8b064df1cfdc8df5711f23">eve::inventory::InventorySystem::ensureBuiltins()</a>, and <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#aa1ffa094fa44bb5eb92fdc7de67a9291">hasTag()</a>.</p>
+
+</div>
+</div>
+<a id="a3a6d82d31c7e0e6fc97903dadfaff536" name="a3a6d82d31c7e0e6fc97903dadfaff536"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a6d82d31c7e0e6fc97903dadfaff536">&#9670;&#160;</a></span>volume</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::inventory::ItemDefinition::volume = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a25ac9a746a8b064df1cfdc8df5711f23">eve::inventory::InventorySystem::ensureBuiltins()</a>, and <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a6177bfb465091a11c2f576d0c25f683b">eve::inventory::InventorySystem::usedVolume()</a>.</p>
+
+</div>
+</div>
+<a id="a53e4b85c5c8691d4e87864c478a3f728" name="a53e4b85c5c8691d4e87864c478a3f728"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53e4b85c5c8691d4e87864c478a3f728">&#9670;&#160;</a></span>weight</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::inventory::ItemDefinition::weight = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a25ac9a746a8b064df1cfdc8df5711f23">eve::inventory::InventorySystem::ensureBuiltins()</a>, and <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#a3e6a9a0f06b0bd0fea450f27ace2f603">eve::inventory::InventorySystem::usedWeight()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/inventory/<a class="el" href="ItemTypes_8h.html">ItemTypes.h</a></li>
+<li>src/modules/inventory/<a class="el" href="Item_8cpp.html">Item.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

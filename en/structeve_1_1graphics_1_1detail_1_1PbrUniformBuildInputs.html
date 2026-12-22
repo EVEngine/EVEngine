@@ -1,0 +1,383 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::detail::PbrUniformBuildInputs Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics_1_1detail.html">detail</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html">PbrUniformBuildInputs</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::detail::PbrUniformBuildInputs Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Backend-neutral state needed to build one immutable PBR uniform snapshot.  
+ <a href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html#details">More...</a></p>
+
+<p><code>#include &lt;PbrGpuUniform.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:aac2b63ae148fc3f321cf9c7507f6d6b4" id="r_aac2b63ae148fc3f321cf9c7507f6d6b4"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1graphics_1_1PbrSurface.html">PbrSurface</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html#aac2b63ae148fc3f321cf9c7507f6d6b4">surface</a></td></tr>
+<tr class="separator:aac2b63ae148fc3f321cf9c7507f6d6b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af03cc8330f9be1612ee8e8ac136b286b" id="r_af03cc8330f9be1612ee8e8ac136b286b"><td class="memItemLeft" align="right" valign="top">glm::mat4&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html#af03cc8330f9be1612ee8e8ac136b286b">mvp</a> {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:af03cc8330f9be1612ee8e8ac136b286b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afba9187c67f4c83487f72aa459d0e2d7" id="r_afba9187c67f4c83487f72aa459d0e2d7"><td class="memItemLeft" align="right" valign="top">glm::mat4&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html#afba9187c67f4c83487f72aa459d0e2d7">model</a> {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:afba9187c67f4c83487f72aa459d0e2d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d692587900513b6d01e9efa0ea91b53" id="r_a2d692587900513b6d01e9efa0ea91b53"><td class="memItemLeft" align="right" valign="top">glm::mat4&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html#a2d692587900513b6d01e9efa0ea91b53">view</a> {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:a2d692587900513b6d01e9efa0ea91b53"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3fe249aed66834bc5b088bb05564038e" id="r_a3fe249aed66834bc5b088bb05564038e"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html#a3fe249aed66834bc5b088bb05564038e">camera</a> {}</td></tr>
+<tr class="separator:a3fe249aed66834bc5b088bb05564038e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f73ff0d7dae28f7a061ae00290313b2" id="r_a7f73ff0d7dae28f7a061ae00290313b2"><td class="memItemLeft" align="right" valign="top">glm::vec4&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html#a7f73ff0d7dae28f7a061ae00290313b2">tint</a> {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:a7f73ff0d7dae28f7a061ae00290313b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8daf01dad36f3865c2e0b1f3e271136" id="r_ae8daf01dad36f3865c2e0b1f3e271136"><td class="memItemLeft" align="right" valign="top">glm::vec4&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html#ae8daf01dad36f3865c2e0b1f3e271136">ambient</a> {}</td></tr>
+<tr class="separator:ae8daf01dad36f3865c2e0b1f3e271136"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af04909741ee11eed0d828fa04cdf5891" id="r_af04909741ee11eed0d828fa04cdf5891"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1graphics_1_1Lighting3DPack.html">Lighting3DPack</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html#af04909741ee11eed0d828fa04cdf5891">lighting</a></td></tr>
+<tr class="separator:af04909741ee11eed0d828fa04cdf5891"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a03a8204924d6a4beb0af98959d913fe4" id="r_a03a8204924d6a4beb0af98959d913fe4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html#a03a8204924d6a4beb0af98959d913fe4">metallic</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a03a8204924d6a4beb0af98959d913fe4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6ea6522a2577760129c29bef32164dbc" id="r_a6ea6522a2577760129c29bef32164dbc"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html#a6ea6522a2577760129c29bef32164dbc">roughness</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a6ea6522a2577760129c29bef32164dbc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18669cf0f189632f87e1e8e075a5a6aa" id="r_a18669cf0f189632f87e1e8e075a5a6aa"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html#a18669cf0f189632f87e1e8e075a5a6aa">surfaceCode</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a18669cf0f189632f87e1e8e075a5a6aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6357b0b78c527a9f94efffafd5101d0c" id="r_a6357b0b78c527a9f94efffafd5101d0c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html#a6357b0b78c527a9f94efffafd5101d0c">alphaCutoff</a> = .5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a6357b0b78c527a9f94efffafd5101d0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0dcc0d26fd74a5272483cf798b967d45" id="r_a0dcc0d26fd74a5272483cf798b967d45"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html#a0dcc0d26fd74a5272483cf798b967d45">environmentIntensity</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a0dcc0d26fd74a5272483cf798b967d45"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af61fa6f810cdd7eeee6233e7dbbd2c17" id="r_af61fa6f810cdd7eeee6233e7dbbd2c17"><td class="memItemLeft" align="right" valign="top">std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html#af61fa6f810cdd7eeee6233e7dbbd2c17">skinCount</a> = 0</td></tr>
+<tr class="separator:af61fa6f810cdd7eeee6233e7dbbd2c17"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Backend-neutral state needed to build one immutable PBR uniform snapshot. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a6357b0b78c527a9f94efffafd5101d0c" name="a6357b0b78c527a9f94efffafd5101d0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6357b0b78c527a9f94efffafd5101d0c">&#9670;&#160;</a></span>alphaCutoff</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::detail::PbrUniformBuildInputs::alphaCutoff = .5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae8daf01dad36f3865c2e0b1f3e271136" name="ae8daf01dad36f3865c2e0b1f3e271136"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8daf01dad36f3865c2e0b1f3e271136">&#9670;&#160;</a></span>ambient</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec4 eve::graphics::detail::PbrUniformBuildInputs::ambient {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3fe249aed66834bc5b088bb05564038e" name="a3fe249aed66834bc5b088bb05564038e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fe249aed66834bc5b088bb05564038e">&#9670;&#160;</a></span>camera</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 eve::graphics::detail::PbrUniformBuildInputs::camera {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0dcc0d26fd74a5272483cf798b967d45" name="a0dcc0d26fd74a5272483cf798b967d45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0dcc0d26fd74a5272483cf798b967d45">&#9670;&#160;</a></span>environmentIntensity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::detail::PbrUniformBuildInputs::environmentIntensity = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af04909741ee11eed0d828fa04cdf5891" name="af04909741ee11eed0d828fa04cdf5891"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af04909741ee11eed0d828fa04cdf5891">&#9670;&#160;</a></span>lighting</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1graphics_1_1Lighting3DPack.html">Lighting3DPack</a>&amp; eve::graphics::detail::PbrUniformBuildInputs::lighting</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a03a8204924d6a4beb0af98959d913fe4" name="a03a8204924d6a4beb0af98959d913fe4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03a8204924d6a4beb0af98959d913fe4">&#9670;&#160;</a></span>metallic</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::detail::PbrUniformBuildInputs::metallic = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afba9187c67f4c83487f72aa459d0e2d7" name="afba9187c67f4c83487f72aa459d0e2d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afba9187c67f4c83487f72aa459d0e2d7">&#9670;&#160;</a></span>model</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::mat4 eve::graphics::detail::PbrUniformBuildInputs::model {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af03cc8330f9be1612ee8e8ac136b286b" name="af03cc8330f9be1612ee8e8ac136b286b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af03cc8330f9be1612ee8e8ac136b286b">&#9670;&#160;</a></span>mvp</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::mat4 eve::graphics::detail::PbrUniformBuildInputs::mvp {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6ea6522a2577760129c29bef32164dbc" name="a6ea6522a2577760129c29bef32164dbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ea6522a2577760129c29bef32164dbc">&#9670;&#160;</a></span>roughness</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::detail::PbrUniformBuildInputs::roughness = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af61fa6f810cdd7eeee6233e7dbbd2c17" name="af61fa6f810cdd7eeee6233e7dbbd2c17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af61fa6f810cdd7eeee6233e7dbbd2c17">&#9670;&#160;</a></span>skinCount</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint32_t eve::graphics::detail::PbrUniformBuildInputs::skinCount = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aac2b63ae148fc3f321cf9c7507f6d6b4" name="aac2b63ae148fc3f321cf9c7507f6d6b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac2b63ae148fc3f321cf9c7507f6d6b4">&#9670;&#160;</a></span>surface</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1graphics_1_1PbrSurface.html">PbrSurface</a>&amp; eve::graphics::detail::PbrUniformBuildInputs::surface</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a18669cf0f189632f87e1e8e075a5a6aa" name="a18669cf0f189632f87e1e8e075a5a6aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18669cf0f189632f87e1e8e075a5a6aa">&#9670;&#160;</a></span>surfaceCode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::detail::PbrUniformBuildInputs::surfaceCode = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7f73ff0d7dae28f7a061ae00290313b2" name="a7f73ff0d7dae28f7a061ae00290313b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f73ff0d7dae28f7a061ae00290313b2">&#9670;&#160;</a></span>tint</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec4 eve::graphics::detail::PbrUniformBuildInputs::tint {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2d692587900513b6d01e9efa0ea91b53" name="a2d692587900513b6d01e9efa0ea91b53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d692587900513b6d01e9efa0ea91b53">&#9670;&#160;</a></span>view</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::mat4 eve::graphics::detail::PbrUniformBuildInputs::view {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/graphics/<a class="el" href="PbrGpuUniform_8h.html">PbrGpuUniform.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

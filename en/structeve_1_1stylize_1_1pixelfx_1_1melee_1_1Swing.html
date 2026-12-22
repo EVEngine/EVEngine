@@ -1,0 +1,303 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::melee::Swing Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html">melee</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html">Swing</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::melee::Swing Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owned source swing geometry; fixed per prepared recipe, no retained painter/actor.  
+ <a href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html#details">More...</a></p>
+
+<p><code>#include &lt;MeleeSwing.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a94a1f54a221c9a212269f2721a758ee2" id="r_a94a1f54a221c9a212269f2721a758ee2"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html#a94a1f54a221c9a212269f2721a758ee2">cx</a> = 0</td></tr>
+<tr class="separator:a94a1f54a221c9a212269f2721a758ee2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a54cdb50b79be6a4b142f4a2f95e75f9d" id="r_a54cdb50b79be6a4b142f4a2f95e75f9d"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html#a54cdb50b79be6a4b142f4a2f95e75f9d">cy</a> = 0</td></tr>
+<tr class="separator:a54cdb50b79be6a4b142f4a2f95e75f9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab485f7f1ea93f57708c4331a4845e2e3" id="r_ab485f7f1ea93f57708c4331a4845e2e3"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html#ab485f7f1ea93f57708c4331a4845e2e3">R</a> = 30</td></tr>
+<tr class="separator:ab485f7f1ea93f57708c4331a4845e2e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af806c7c383bbda8197785a7cbc86c05a" id="r_af806c7c383bbda8197785a7cbc86c05a"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html#af806c7c383bbda8197785a7cbc86c05a">sy</a> = 1</td></tr>
+<tr class="separator:af806c7c383bbda8197785a7cbc86c05a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93726c9b1f37883c3ff82d4b3b592b26" id="r_a93726c9b1f37883c3ff82d4b3b592b26"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html#a93726c9b1f37883c3ff82d4b3b592b26">rot</a> = 0</td></tr>
+<tr class="separator:a93726c9b1f37883c3ff82d4b3b592b26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a88c76f18764907d1cba5ba821fcb43a6" id="r_a88c76f18764907d1cba5ba821fcb43a6"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html#a88c76f18764907d1cba5ba821fcb43a6">a0</a> = 0</td></tr>
+<tr class="separator:a88c76f18764907d1cba5ba821fcb43a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc360e8964b96e0c1ff6e4e17f8e3f82" id="r_acc360e8964b96e0c1ff6e4e17f8e3f82"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html#acc360e8964b96e0c1ff6e4e17f8e3f82">dir</a> = 1</td></tr>
+<tr class="separator:acc360e8964b96e0c1ff6e4e17f8e3f82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae04a0726681c99adc02302497ff2b34f" id="r_ae04a0726681c99adc02302497ff2b34f"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html#ae04a0726681c99adc02302497ff2b34f">k</a> = 0</td></tr>
+<tr class="separator:ae04a0726681c99adc02302497ff2b34f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af36e76c14c15023b2047d55a4aca7da0" id="r_af36e76c14c15023b2047d55a4aca7da0"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html#af36e76c14c15023b2047d55a4aca7da0">span</a> = 0</td></tr>
+<tr class="separator:af36e76c14c15023b2047d55a4aca7da0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owned source swing geometry; fixed per prepared recipe, no retained painter/actor. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a88c76f18764907d1cba5ba821fcb43a6" name="a88c76f18764907d1cba5ba821fcb43a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88c76f18764907d1cba5ba821fcb43a6">&#9670;&#160;</a></span>a0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::melee::Swing::a0 = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a94a1f54a221c9a212269f2721a758ee2" name="a94a1f54a221c9a212269f2721a758ee2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94a1f54a221c9a212269f2721a758ee2">&#9670;&#160;</a></span>cx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::melee::Swing::cx = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a54cdb50b79be6a4b142f4a2f95e75f9d" name="a54cdb50b79be6a4b142f4a2f95e75f9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54cdb50b79be6a4b142f4a2f95e75f9d">&#9670;&#160;</a></span>cy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::melee::Swing::cy = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acc360e8964b96e0c1ff6e4e17f8e3f82" name="acc360e8964b96e0c1ff6e4e17f8e3f82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc360e8964b96e0c1ff6e4e17f8e3f82">&#9670;&#160;</a></span>dir</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::melee::Swing::dir = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae04a0726681c99adc02302497ff2b34f" name="ae04a0726681c99adc02302497ff2b34f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae04a0726681c99adc02302497ff2b34f">&#9670;&#160;</a></span>k</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::melee::Swing::k = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab485f7f1ea93f57708c4331a4845e2e3" name="ab485f7f1ea93f57708c4331a4845e2e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab485f7f1ea93f57708c4331a4845e2e3">&#9670;&#160;</a></span>R</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::melee::Swing::R = 30</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a93726c9b1f37883c3ff82d4b3b592b26" name="a93726c9b1f37883c3ff82d4b3b592b26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93726c9b1f37883c3ff82d4b3b592b26">&#9670;&#160;</a></span>rot</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::melee::Swing::rot = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af36e76c14c15023b2047d55a4aca7da0" name="af36e76c14c15023b2047d55a4aca7da0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af36e76c14c15023b2047d55a4aca7da0">&#9670;&#160;</a></span>span</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::melee::Swing::span = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af806c7c383bbda8197785a7cbc86c05a" name="af806c7c383bbda8197785a7cbc86c05a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af806c7c383bbda8197785a7cbc86c05a">&#9670;&#160;</a></span>sy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::melee::Swing::sy = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/stylize/pixelfx/<a class="el" href="MeleeSwing_8h.html">MeleeSwing.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::FrameCaptureBuffer Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="structeve_1_1FrameCaptureBuffer.html">FrameCaptureBuffer</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1FrameCaptureBuffer-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::FrameCaptureBuffer Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Immutable CPU attachment with producer-provided decoding metadata.  
+ <a href="structeve_1_1FrameCaptureBuffer.html#details">More...</a></p>
+
+<p><code>#include &lt;FrameCapture.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:abba6e55f3d190012d360a918f2030786" id="r_abba6e55f3d190012d360a918f2030786"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#ae42b55def310d0f99854cd5882e3d676">FrameAttachment</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1FrameCaptureBuffer.html#abba6e55f3d190012d360a918f2030786">attachment</a> = <a class="el" href="namespaceeve.html#ae42b55def310d0f99854cd5882e3d676abeae421a14a34f831c113f61323d1ab3">FrameAttachment::Final</a></td></tr>
+<tr class="separator:abba6e55f3d190012d360a918f2030786"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9260d45ef787325bec3a2443aa3464d1" id="r_a9260d45ef787325bec3a2443aa3464d1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#ad10a8a0df9b2a9f10c05f9dda3953a8b">FramePixelFormat</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1FrameCaptureBuffer.html#a9260d45ef787325bec3a2443aa3464d1">format</a> = <a class="el" href="namespaceeve.html#ad10a8a0df9b2a9f10c05f9dda3953a8ba22beb074e892828ec2f8d50736fc49c0">FramePixelFormat::Rgba8</a></td></tr>
+<tr class="separator:a9260d45ef787325bec3a2443aa3464d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af8febb7aabab0e2690e68fab2da89af0" id="r_af8febb7aabab0e2690e68fab2da89af0"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1FrameCaptureBuffer.html#af8febb7aabab0e2690e68fab2da89af0">width</a> = 0</td></tr>
+<tr class="separator:af8febb7aabab0e2690e68fab2da89af0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab806efd4ab9a35dd811cc66229dcb64c" id="r_ab806efd4ab9a35dd811cc66229dcb64c"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1FrameCaptureBuffer.html#ab806efd4ab9a35dd811cc66229dcb64c">height</a> = 0</td></tr>
+<tr class="separator:ab806efd4ab9a35dd811cc66229dcb64c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafd3a136823d44c25ee4ea23fe5e8fd1" id="r_aafd3a136823d44c25ee4ea23fe5e8fd1"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1FrameCaptureBuffer.html#aafd3a136823d44c25ee4ea23fe5e8fd1">producerFrameId</a> = 0</td></tr>
+<tr class="separator:aafd3a136823d44c25ee4ea23fe5e8fd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a559f270971278c37691c4b819eed1aab" id="r_a559f270971278c37691c4b819eed1aab"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1FrameCaptureBuffer.html#a559f270971278c37691c4b819eed1aab">unavailableReason</a></td></tr>
+<tr class="separator:a559f270971278c37691c4b819eed1aab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a07dcf5d000adf12a6280cdcdcec90e2d" id="r_a07dcf5d000adf12a6280cdcdcec90e2d"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1FrameCaptureBuffer.html#a07dcf5d000adf12a6280cdcdcec90e2d">encoding</a></td></tr>
+<tr class="separator:a07dcf5d000adf12a6280cdcdcec90e2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab21d0e6768fcf8e600f04b42fd3bf9d1" id="r_ab21d0e6768fcf8e600f04b42fd3bf9d1"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1FrameCaptureBuffer.html#ab21d0e6768fcf8e600f04b42fd3bf9d1">colorSpace</a></td></tr>
+<tr class="separator:ab21d0e6768fcf8e600f04b42fd3bf9d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8901b027c13906cd3a0bddea73811e9d" id="r_a8901b027c13906cd3a0bddea73811e9d"><td class="memItemLeft" align="right" valign="top">std::array&lt; float, 16 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1FrameCaptureBuffer.html#a8901b027c13906cd3a0bddea73811e9d">producerMatrix</a> {}</td></tr>
+<tr class="separator:a8901b027c13906cd3a0bddea73811e9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4acc1c90284c6a43e072a17dcf60b182" id="r_a4acc1c90284c6a43e072a17dcf60b182"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; const std::vector&lt; uint8_t &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1FrameCaptureBuffer.html#a4acc1c90284c6a43e072a17dcf60b182">bytes</a></td></tr>
+<tr class="separator:a4acc1c90284c6a43e072a17dcf60b182"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Immutable CPU attachment with producer-provided decoding metadata. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="abba6e55f3d190012d360a918f2030786" name="abba6e55f3d190012d360a918f2030786"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abba6e55f3d190012d360a918f2030786">&#9670;&#160;</a></span>attachment</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#ae42b55def310d0f99854cd5882e3d676">FrameAttachment</a> eve::FrameCaptureBuffer::attachment = <a class="el" href="namespaceeve.html#ae42b55def310d0f99854cd5882e3d676abeae421a14a34f831c113f61323d1ab3">FrameAttachment::Final</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4acc1c90284c6a43e072a17dcf60b182" name="a4acc1c90284c6a43e072a17dcf60b182"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4acc1c90284c6a43e072a17dcf60b182">&#9670;&#160;</a></span>bytes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;const std::vector&lt;uint8_t&gt; &gt; eve::FrameCaptureBuffer::bytes</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1dev.html#aecf4364ca63937acaf2423b6202db38f">eve::dev::frameContactSheet()</a>.</p>
+
+</div>
+</div>
+<a id="ab21d0e6768fcf8e600f04b42fd3bf9d1" name="ab21d0e6768fcf8e600f04b42fd3bf9d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab21d0e6768fcf8e600f04b42fd3bf9d1">&#9670;&#160;</a></span>colorSpace</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::FrameCaptureBuffer::colorSpace</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a07dcf5d000adf12a6280cdcdcec90e2d" name="a07dcf5d000adf12a6280cdcdcec90e2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07dcf5d000adf12a6280cdcdcec90e2d">&#9670;&#160;</a></span>encoding</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::FrameCaptureBuffer::encoding</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9260d45ef787325bec3a2443aa3464d1" name="a9260d45ef787325bec3a2443aa3464d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9260d45ef787325bec3a2443aa3464d1">&#9670;&#160;</a></span>format</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#ad10a8a0df9b2a9f10c05f9dda3953a8b">FramePixelFormat</a> eve::FrameCaptureBuffer::format = <a class="el" href="namespaceeve.html#ad10a8a0df9b2a9f10c05f9dda3953a8ba22beb074e892828ec2f8d50736fc49c0">FramePixelFormat::Rgba8</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab806efd4ab9a35dd811cc66229dcb64c" name="ab806efd4ab9a35dd811cc66229dcb64c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab806efd4ab9a35dd811cc66229dcb64c">&#9670;&#160;</a></span>height</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::FrameCaptureBuffer::height = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1dev.html#aecf4364ca63937acaf2423b6202db38f">eve::dev::frameContactSheet()</a>.</p>
+
+</div>
+</div>
+<a id="aafd3a136823d44c25ee4ea23fe5e8fd1" name="aafd3a136823d44c25ee4ea23fe5e8fd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafd3a136823d44c25ee4ea23fe5e8fd1">&#9670;&#160;</a></span>producerFrameId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::FrameCaptureBuffer::producerFrameId = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8901b027c13906cd3a0bddea73811e9d" name="a8901b027c13906cd3a0bddea73811e9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8901b027c13906cd3a0bddea73811e9d">&#9670;&#160;</a></span>producerMatrix</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;float, 16&gt; eve::FrameCaptureBuffer::producerMatrix {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a559f270971278c37691c4b819eed1aab" name="a559f270971278c37691c4b819eed1aab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a559f270971278c37691c4b819eed1aab">&#9670;&#160;</a></span>unavailableReason</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::FrameCaptureBuffer::unavailableReason</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af8febb7aabab0e2690e68fab2da89af0" name="af8febb7aabab0e2690e68fab2da89af0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8febb7aabab0e2690e68fab2da89af0">&#9670;&#160;</a></span>width</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::FrameCaptureBuffer::width = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1dev.html#aecf4364ca63937acaf2423b6202db38f">eve::dev::frameContactSheet()</a>, and <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a5e7d218077ae5e08b14a4206e982ed0f">eve::graphics::vulkan::Graphics::InspectionService::poll()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/engine/common/<a class="el" href="FrameCapture_8h.html">FrameCapture.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

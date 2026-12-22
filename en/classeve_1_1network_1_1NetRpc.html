@@ -1,0 +1,402 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::network::NetRpc Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1network.html">network</a></li><li class="navelem"><a class="el" href="classeve_1_1network_1_1NetRpc.html">NetRpc</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1network_1_1NetRpc-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::network::NetRpc Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>EVENGINE_API_PLATFORM public API.  
+ <a href="classeve_1_1network_1_1NetRpc.html#details">More...</a></p>
+
+<p><code>#include &lt;NetRpc.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:ad7b8baecc34a493e41461066c16e3926" id="r_ad7b8baecc34a493e41461066c16e3926"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1NetRpc.html#ad7b8baecc34a493e41461066c16e3926">Handler</a> = std::function&lt; void(<a class="el" href="classeve_1_1network_1_1NetReader.html">NetReader</a> &amp;)&gt;</td></tr>
+<tr class="separator:ad7b8baecc34a493e41461066c16e3926"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ad8f20e59040f99fc72427fd6d8b9d276" id="r_ad8f20e59040f99fc72427fd6d8b9d276"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1NetRpc.html#ad8f20e59040f99fc72427fd6d8b9d276">NetRpc</a> (<a class="el" href="classeve_1_1network_1_1UdpLink.html">UdpLink</a> *<a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>)</td></tr>
+<tr class="memdesc:ad8f20e59040f99fc72427fd6d8b9d276"><td class="mdescLeft">&#160;</td><td class="mdescRight">Net rpc.  <br /></td></tr>
+<tr class="separator:ad8f20e59040f99fc72427fd6d8b9d276"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43d2c9a69da7720d5fa4f1e3aba9bbdc" id="r_a43d2c9a69da7720d5fa4f1e3aba9bbdc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1NetRpc.html#a43d2c9a69da7720d5fa4f1e3aba9bbdc">~NetRpc</a> ()</td></tr>
+<tr class="memdesc:a43d2c9a69da7720d5fa4f1e3aba9bbdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Net rpc.  <br /></td></tr>
+<tr class="separator:a43d2c9a69da7720d5fa4f1e3aba9bbdc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af0da491bd0d112b8ebe009957dde168e" id="r_af0da491bd0d112b8ebe009957dde168e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1NetRpc.html#af0da491bd0d112b8ebe009957dde168e">call</a> (uint16_t msgId, const void *data, size_t <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, bool reliable=true)</td></tr>
+<tr class="memdesc:af0da491bd0d112b8ebe009957dde168e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call.  <br /></td></tr>
+<tr class="separator:af0da491bd0d112b8ebe009957dde168e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c5e23b6e994a609b3444b9b85d96289" id="r_a8c5e23b6e994a609b3444b9b85d96289"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1NetRpc.html#a8c5e23b6e994a609b3444b9b85d96289">callString</a> (uint16_t msgId, const std::string &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>, bool reliable=true)</td></tr>
+<tr class="memdesc:a8c5e23b6e994a609b3444b9b85d96289"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call string.  <br /></td></tr>
+<tr class="separator:a8c5e23b6e994a609b3444b9b85d96289"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5205fe48d557e960d9c6aad1caa63067" id="r_a5205fe48d557e960d9c6aad1caa63067"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1NetRpc.html#a5205fe48d557e960d9c6aad1caa63067">registerHandler</a> (uint16_t msgId, <a class="el" href="classeve_1_1network_1_1NetRpc.html#ad7b8baecc34a493e41461066c16e3926">Handler</a> <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>)</td></tr>
+<tr class="memdesc:a5205fe48d557e960d9c6aad1caa63067"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers handler.  <br /></td></tr>
+<tr class="separator:a5205fe48d557e960d9c6aad1caa63067"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a03e3c94d0f7827a26ac9108bcbd09dcc" id="r_a03e3c94d0f7827a26ac9108bcbd09dcc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1network_1_1NetRpc.html#a03e3c94d0f7827a26ac9108bcbd09dcc">registerScript</a> (uint16_t msgId, ssq::Object <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:a03e3c94d0f7827a26ac9108bcbd09dcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers script.  <br /></td></tr>
+<tr class="separator:a03e3c94d0f7827a26ac9108bcbd09dcc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>EVENGINE_API_PLATFORM public API. </p>
+<p>Lightweight RPC envelope over a <a class="el" href="classeve_1_1network_1_1UdpLink.html" title="EVENGINE_API_PLATFORM public API.">UdpLink</a> (or any link exposing the same message callback). Wire format: u16 msgId + payload bytes, sent on channel 0.</p>
+<p>C++ handlers receive <a class="el" href="classeve_1_1network_1_1NetReader.html" title="EVENGINE_API_PLATFORM public API.">NetReader</a>&amp;; script handlers receive the raw payload as a Squirrel string (build a <a class="el" href="classeve_1_1network_1_1NetReader.html" title="EVENGINE_API_PLATFORM public API.">NetReader</a> with eve.Network().newReader(bytes)). </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
+<a id="ad7b8baecc34a493e41461066c16e3926" name="ad7b8baecc34a493e41461066c16e3926"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7b8baecc34a493e41461066c16e3926">&#9670;&#160;</a></span>Handler</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1network_1_1NetRpc.html#ad7b8baecc34a493e41461066c16e3926">eve::network::NetRpc::Handler</a> =  std::function&lt;void(<a class="el" href="classeve_1_1network_1_1NetReader.html">NetReader</a>&amp;)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ad8f20e59040f99fc72427fd6d8b9d276" name="ad8f20e59040f99fc72427fd6d8b9d276"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8f20e59040f99fc72427fd6d8b9d276">&#9670;&#160;</a></span>NetRpc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::network::NetRpc::NetRpc </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1network_1_1UdpLink.html">UdpLink</a> *&#160;</td>
+          <td class="paramname"><em>link</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Net rpc. </p>
+
+<p class="reference">References <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="classeve_1_1network_1_1UdpLink.html#a9349b703a1467570cf12a62fb1b7c089">eve::network::UdpLink::setMessageHandler()</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+</div>
+</div>
+<a id="a43d2c9a69da7720d5fa4f1e3aba9bbdc" name="a43d2c9a69da7720d5fa4f1e3aba9bbdc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43d2c9a69da7720d5fa4f1e3aba9bbdc">&#9670;&#160;</a></span>~NetRpc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::network::NetRpc::~NetRpc </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Net rpc. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1network_1_1UdpLink.html#a9349b703a1467570cf12a62fb1b7c089">eve::network::UdpLink::setMessageHandler()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="af0da491bd0d112b8ebe009957dde168e" name="af0da491bd0d112b8ebe009957dde168e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0da491bd0d112b8ebe009957dde168e">&#9670;&#160;</a></span>call()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::network::NetRpc::call </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>msgId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>n</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>reliable</em> = <code>true</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Call. </p>
+
+<p class="reference">References <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="classeve_1_1network_1_1UdpLink.html#a8d820e72b9d4521e74ad987817144cf0a84fcf5d37086f2a93953734ce8f385b6">eve::network::UdpLink::Reliable</a>, <a class="el" href="classeve_1_1network_1_1UdpLink.html#a2be94f592eb4f29e9cdab1e5f0cc7507">eve::network::UdpLink::send()</a>, and <a class="el" href="classeve_1_1network_1_1UdpLink.html#a8d820e72b9d4521e74ad987817144cf0a98a19ff88f463baefac152f8641dea36">eve::network::UdpLink::Unreliable</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1network_1_1NetRpc.html#a8c5e23b6e994a609b3444b9b85d96289">callString()</a>.</p>
+
+</div>
+</div>
+<a id="a8c5e23b6e994a609b3444b9b85d96289" name="a8c5e23b6e994a609b3444b9b85d96289"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c5e23b6e994a609b3444b9b85d96289">&#9670;&#160;</a></span>callString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::network::NetRpc::callString </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>msgId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>payload</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>reliable</em> = <code>true</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Call string. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1network_1_1NetRpc.html#af0da491bd0d112b8ebe009957dde168e">call()</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>.</p>
+
+</div>
+</div>
+<a id="a5205fe48d557e960d9c6aad1caa63067" name="a5205fe48d557e960d9c6aad1caa63067"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5205fe48d557e960d9c6aad1caa63067">&#9670;&#160;</a></span>registerHandler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::network::NetRpc::registerHandler </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>msgId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1network_1_1NetRpc.html#ad7b8baecc34a493e41461066c16e3926">Handler</a>&#160;</td>
+          <td class="paramname"><em>h</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registers handler. </p>
+
+<p class="reference">References <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>.</p>
+
+</div>
+</div>
+<a id="a03e3c94d0f7827a26ac9108bcbd09dcc" name="a03e3c94d0f7827a26ac9108bcbd09dcc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03e3c94d0f7827a26ac9108bcbd09dcc">&#9670;&#160;</a></span>registerScript()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::network::NetRpc::registerScript </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>msgId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ssq::Object&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registers script. </p>
+<p>Script-facing: stores a closure invoked with the payload string. </p>
+
+<p class="reference">References <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/network/<a class="el" href="NetRpc_8h.html">NetRpc.h</a></li>
+<li>src/modules/network/<a class="el" href="NetHost_8cpp.html">NetHost.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

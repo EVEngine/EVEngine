@@ -1,0 +1,260 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/ui/UIAutomationCapabilities.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_25338c1645a7f1506f8143527df34a10.html">ui</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">UIAutomationCapabilities.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="UIAutomationCapabilities_8h.html">ui/UIAutomationCapabilities.h</a>&quot;</code><br />
+<code>#include &quot;common/config.h&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &quot;<a class="el" href="Capability_8h.html">common/Capability.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ECS_8h.html">common/ECS.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="UIAutomation_8h.html">common/UIAutomation.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="UIHost_8h.html">ui/UIHost.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="UISystem_8h.html">ui/UISystem.h</a>&quot;</code><br />
+<code>#include &lt;Poco/Dynamic/Var.h&gt;</code><br />
+<code>#include &lt;Poco/JSON/Array.h&gt;</code><br />
+<code>#include &lt;Poco/JSON/Object.h&gt;</code><br />
+<code>#include &lt;Poco/JSON/Stringifier.h&gt;</code><br />
+<code>#include &lt;sstream&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui_1_1UIAutomationWorld_1_1Impl.html">eve::ui::UIAutomationWorld::Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1ui" id="r_namespaceeve_1_1ui"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1ui.html">eve::ui</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:aedf6ea5869c6c2eefb0cc221066f0ef1" id="r_aedf6ea5869c6c2eefb0cc221066f0ef1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1ui.html#aedf6ea5869c6c2eefb0cc221066f0ef1">eve::ui::registerUIAutomationCapabilities</a> ()</td></tr>
+<tr class="memdesc:aedf6ea5869c6c2eefb0cc221066f0ef1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers the canonical <a class="el" href="classeve_1_1ui_1_1UI.html" title="Declarative UI module (eve.UI).">UI</a> automation provider.  <br /></td></tr>
+<tr class="separator:aedf6ea5869c6c2eefb0cc221066f0ef1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="a746317fdab8614a8048746f94bdacdab" name="a746317fdab8614a8048746f94bdacdab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a746317fdab8614a8048746f94bdacdab">&#9670;&#160;</a></span>host</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">UIHostHandle host {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UiTweenDriver.html#ac77c9eac83b2552f0edb21cc545d1753">eve::ui::UiTweenDriver::animateHostOverlayAlpha()</a>, <a class="el" href="classeve_1_1ui_1_1UiTweenDriver.html#ade3282d5c17e67523a23dd7c26dbebe4">eve::ui::UiTweenDriver::animateHostPos()</a>, <a class="el" href="classeve_1_1ui_1_1UiTweenDriver.html#a1600b6b169798d1512af518c0687391b">eve::ui::UiTweenDriver::animateHostSize()</a>, <a class="el" href="classeve_1_1ui_1_1UiTweenDriver.html#a875f3e54e03d7504cccc2d2dfde684a7">eve::ui::UiTweenDriver::animateItemOpacity()</a>, <a class="el" href="classeve_1_1ui_1_1UiTweenDriver.html#a732974151174de553bb09cddb5371fbf">eve::ui::UiTweenDriver::animateItemPos()</a>, <a class="el" href="classeve_1_1ui_1_1UiTweenDriver.html#a8e323274451888f2fd3fb0557d11d6cb">eve::ui::UiTweenDriver::animateItemValue()</a>, <a class="el" href="classeve_1_1scene_1_1Scene.html#a45ca6afca8a773a289cd942e393e48ca">eve::scene::Scene::applyPcgTerrainCullingAt()</a>, <a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#aa0c50443b92cc5e6433ffb1b0a3f1ff6">eve::ui_editor::UiThemeEditor::applyPreviewHost()</a>, <a class="el" href="namespaceeve_1_1scene.html#afc4fc68a3c678c22440821a51c2401a9">eve::scene::applyTree()</a>, <a class="el" href="namespaceeve_1_1ui.html#a3c8fe734fa13349d7d81c73c1ec1d39d">eve::ui::applyTree()</a>, <a class="el" href="classeve_1_1sceneloader_1_1SceneLoader.html#a117d12fa176212cb2501695d3dec5c65">eve::sceneloader::SceneLoader::applyTreeDiff()</a>, <a class="el" href="namespaceeve_1_1scene.html#a0a6da7458d863324d9136b0fc10fa88d">eve::scene::applyTreeReconcile()</a>, <a class="el" href="namespaceeve_1_1ui.html#ac4d03c28e2fb2fea4181788a273ee734">eve::ui::applyTreeReconcile()</a>, <a class="el" href="classeve_1_1editor_1_1EditorAutomationProvider.html#ada8d18bbd101172d98efcc14aa3a15e6">eve::editor::EditorAutomationProvider::attachHost()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a2482aa9bfc40bdf9769b622e1e198f23">eve::ui::UI::bindOwner()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathBinder.html#a0f2489271969ceb29349cb4443218549">eve::procgen_editing::SplinePathBinder::bindResult()</a>, <a class="el" href="classeve_1_1ui_1_1UiTweenDriver.html#a6c3451605a2f85076c00a874e34c83e5">eve::ui::UiTweenDriver::cancelAll()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a2bb87bd43350e6dcef6e95e7675c9d04">eve::ui::UI::clearHostHudCanvas()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#aa09ca8dc8714dfe843ec7ac51de01b76">eve::ui::UI::clearHostWorldAnchor()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#aef6475b212cf0145e7cebb100e541c1a">eve::ui::UI::componentOnChange()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a2c584d26ad5ba0c9ee8ee555a22d6067">eve::ui::UI::componentOnClick()</a>, <a class="el" href="classeve_1_1scene__editor_1_1ScriptComponentPayloadProvider.html#a999ae4c84465b0432c468705e777aec0">eve::scene_editor::ScriptComponentPayloadProvider::components()</a>, <a class="el" href="classeve_1_1network_1_1TcpSocket.html#aecc7353618d181947088f8645d70f0ee">eve::network::TcpSocket::connect()</a>, <a class="el" href="classeve_1_1network_1_1UdpSocket.html#ad0d2ef3c5d1cc5492606be25379d0976">eve::network::UdpSocket::connect()</a>, <a class="el" href="classeve_1_1scene__editor_1_1SceneEditorModule_1_1TargetFactory.html#af9562ef10d1eb1feb3a5bce0bc65ebab">eve::scene_editor::SceneEditorModule::TargetFactory::create()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorHost.html#aee423e5a0131739a391e864dd1d90ad1">eve::spawn_editor::SpawnEditorHost::create()</a>, <a class="el" href="classeve_1_1sceneloader_1_1SceneLoader.html#abea55f236223151fa9d1a1044c5aacb3">eve::sceneloader::SceneLoader::diffTree()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a20de542faf3fc901c9a79bd38d0d141c">eve::ui::UI::dispatchEvents()</a>, <a class="el" href="classeve_1_1ui_1_1UISystem.html#a8b72d22309f6e7dc3c6bd4997d113bd1">eve::ui::UISystem::dispatchEvents()</a>, <a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#afde3cefa77f2fa31069ee97c2d5d5d83">eve::tensor::onnx_detail::enqueueInteger()</a>, <a class="el" href="classeve_1_1ui_1_1EditorHost.html#adede4a229a8db2a33324d3b075d5927f">eve::ui::EditorHost::exposeScriptApi()</a>, <a class="el" href="classeve_1_1sceneloader_1_1SceneLoader.html#abe56d4ba994c2b28c7e0619adfb964c9">eve::sceneloader::SceneLoader::fillSceneBounds()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a57a5ef0da4ed51a869e0ad776afd1b7a">eve::scene::SceneHost::filterFrom()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a4903fef89762f6bd986d8ff41bb0aa50">eve::scene::SceneHost::filterIndicesFrom()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#abae46e419fdd6edd1f666cb33f59936b">eve::scene::SceneHost::findIfFrom()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a704632885f74a650ae8e89d6db1a3aba">eve::ui::UI::getAccessibilitySnapshot()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a89e26d1d140460ce234958b3d1198f08">eve::ui::UI::getChecked()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a3de5539cb2a7f7b05bae286905382fd7">eve::ui::UI::getColorA()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a4cd005eb6091939ed83a9a24715c7c17">eve::ui::UI::getColorB()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a9d4d1f5b8f78d834e45812c675cc4a36">eve::ui::UI::getColorG()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a3e5cf83fe719f104dab3d55f9f3bf13a">eve::ui::UI::getColorR()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a943411f4ca1174506f7203a3d399b980">eve::ui::UI::getFocusedId()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#af707e66eeb853ea9150c7f7b037d8248">eve::ui::UI::getHostWorldScreenX()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#ab2ec629f68fb1fad13eb892b464948f2">eve::ui::UI::getHostWorldScreenY()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a29e01aaca0aa3776f0ac543696a4d937">eve::ui::UI::getHostWorldState()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#afb497b69760117316c75a3d74b02cd74">eve::ui::UI::getLayoutDiagnostics()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a33206ba4964d1066c514eb47e30e1a60">eve::ui::UI::getValue()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#ae387ac94b7486abec9ee25f450cfaffa">eve::ui::UI::getValueText()</a>, <a class="el" href="classeve_1_1scene_1_1Scene.html#a70f1e347189eeae1f34ffba25e0431e5">eve::scene::Scene::linkScriptAt()</a>, <a class="el" href="classeve_1_1sceneloader_1_1SceneLoader.html#a5cb975ba484fd4cc7a9e0712b173e80e">eve::sceneloader::SceneLoader::load()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SplinePathBinder.html#a08dd5e1e419c3c75dbcdacfde40297e5">eve::procgen_editing::SplinePathBinder::loadSnapshot()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#afa6100f1ea28e1c901c74ae11e676d9b">eve::ui::UI::loadTreeJson()</a>, <a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a6f61e1535d02b69bf41122afc5dfed0b">eve::cmd::Cmdline::McpHost()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a12e0ad53cbda74b28fc1c91829cb2c03">eve::ui::UI::mount()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a6b7b65493700073576f39a48bb926e42">eve::ui::UI::mountAs()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a88efd4f0850750e97c878e0a090bc70f">eve::ui::UI::moveFocus()</a>, <a class="el" href="classeve_1_1sceneloader_1_1SceneLoader.html#ac7d1cd366a79b65f250eaa0e77dd8e77">eve::sceneloader::SceneLoader::nodeCount()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#abd6e71ee8161eb12417e902e4335422c">eve::ui::UI::onChange()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a6256fd32bd1e31294edd39a63acbfff2">eve::ui::UI::onClick()</a>, <a class="el" href="classeve_1_1scene_1_1SceneSearch.html#a9c61200c598240d81f54e345d584dcfe">eve::scene::SceneSearch::prepare()</a>, <a class="el" href="classeve_1_1scene__editor_1_1SceneEditorSession.html#a55fc220ba0a5b9bc791cc9cfbf895b1e">eve::scene_editor::SceneEditorSession::prepareRelationVisibility()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentRuntimeBridge.html#ac2e459eb5819bb2e9d5600db676f6983">eve::ui_editing::UiDocumentRuntimeBridge::publish()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a4bfa32fed4dc1c08157ca222e6690aaa">eve::ui::UI::remount()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a50f4ac7891dc4e87806b392adb78732b">eve::ui::UI::remountBuildAs()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a453bf3373b321d5cfd39210628eddd9e">eve::ui::UI::remountReconcile()</a>, <a class="el" href="classeve_1_1scene_1_1Scene.html#ad60858d3f63b20b5c4a11aa9b3c6b1d1">eve::scene::Scene::removeLeafAt()</a>, <a class="el" href="classeve_1_1ui_1_1UISystem.html#ab98285115d2481a48184050e9fc6562a">eve::ui::UISystem::render()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#ab3de2275a300fd8c1086c7af37471774">eve::ui::UI::requestFocus()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1SceneQuerySplineBindingSource.html#a7b57bc398bfc49f39072fd28cac2de42">eve::procgen_editing::SceneQuerySplineBindingSource::resolve()</a>, <a class="el" href="classeve_1_1ui_1_1UIHost.html#adc95e606214c703f5715ae14f10e4d29">eve::ui::UIHost::resolve()</a>, <a class="el" href="classeve_1_1ui_1_1UIHost.html#a78384c6b98210292248817d7def711af">eve::ui::UIHost::resolveNode()</a>, <a class="el" href="classeve_1_1cmd_1_1Cmdline.html#af2375d459a537e9f61de6afa8472327f">eve::cmd::Cmdline::Run()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a1f4bdb5cde58cfa2b5a832a2f06740de">eve::ui::UI::saveTreeJson()</a>, <a class="el" href="classeve_1_1network_1_1UdpSocket.html#a1108a2d45db121dddf8079ff20be544e">eve::network::UdpSocket::sendTo()</a>, <a class="el" href="classeve_1_1network_1_1UdpSocket.html#a566e9ae0975557be5515f72736da237b">eve::network::UdpSocket::sendToString()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#af83226d2e69a21ca7ddaa4fb83ed3018">eve::ui::UI::setChecked()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#ab8bfc2c8276c5c7f764c1c48ac4d7b54">eve::ui::UI::setEnabled()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#ab39de7723018bbf1bad2a8db9250202b">eve::ui::UI::setHostAnchor()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#a2d846a3f40cbb2debd5597be0131bb83">eve::dnut::SequenceRuntime::setHostContext()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#ab4a813258a5f94b0e0a12dddcaf1601d">eve::ui::UI::setHostHudCanvas()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#ae6eba7c1507ea9a6b2edc84bbdf87164">eve::ui::UI::setHostInputTransparent()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a66712addc13d1e6c008e0cada032c7ff">eve::ui::UI::setHostLayer()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a7c62e59bde65e41a2c6cc145d7b56204">eve::ui::UI::setHostModal()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a53535321598583eee617408998cd5ba4">eve::ui::UI::setHostMovable()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#acc26deb8cf2eba428e97f4cc8b5d2f7b">eve::ui::UI::setHostOverlay()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#ac8978892bd21c325c69b529e581d5209">eve::ui::UI::setHostOverlayAlpha()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a146932d83132535d590a8ed926ccbce9">eve::ui::UI::setHostPercent()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a1e92c93c046bda7235f476e6eb00e239">eve::ui::UI::setHostPos()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a670f06c0e9de6f3f68ce98b718091c7c">eve::ui::UI::setHostResizable()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a47d14f3715807c9e9e1b04613b4c2400">eve::ui::UI::setHostSafeArea()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a2a0600c76fbdbd1fb73cff7d5977aad8">eve::ui::UI::setHostSize()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a934486cf1163a0c9289a3afd75fd04db">eve::ui::UI::setHostVisible()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a08d34b8ee79e3f0cfcb913202f3ddf31">eve::ui::UI::setHostWorldAnchor()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a8f978765f0b701457f244a0d6a6ae539">eve::ui::UI::setHostWorldDistanceScale()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#ac9b24a426086e985699e70f6d06b13ab">eve::ui::UI::setHostWorldEdgePolicy()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a3fd1eeaeaaa1cc5ec1c6922e22f8de7c">eve::ui::UI::setHostWorldOverlap()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a298c4fa566b1c2b2f4c232aa2edebce4">eve::ui::UI::setImageCornerRadius()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#ab78e519b641545621c5116a8f3d761a4">eve::ui::UI::setImageNinePatch()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a0ad1c68e72b5d86b26db420a7bd7bd2b">eve::ui::UI::setImageNinePatchFile()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a1c744bc8568335ffdcf67cb23d2f1c7a">eve::ui::UI::setImageTextureId()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#ab93af73f8bbfde3ccfb8159d65bf9bc0">eve::ui::UI::setImageTint()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a9e416b0eb0477327d2fc4f7eff8776ce">eve::ui::UI::setImageUv()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a4468712053d15590963f32b7942a3e2c">eve::ui::UI::setListItems()</a>, <a class="el" href="classeve_1_1sceneloader_1_1SceneLoader.html#aa04b8dd73a301565ff4962a067fdb3ad">eve::sceneloader::SceneLoader::setLod()</a>, <a class="el" href="classeve_1_1network_1_1UdpLink.html#a4c39adc03a887d31e0988dbaaf9cab58">eve::network::UdpLink::setRemote()</a>, <a class="el" href="classeve_1_1network_1_1UdpLink.html#a2f750d8d399f1bcbebc5d03211b7635d">eve::network::UdpLink::setRemoteString()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#aa5b9714652059a9675f3e65bddd62016">eve::ui::UI::setText()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a04ffff2f3c7c55d1d09355a7875cb722">eve::ui::UI::setTextWrap()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#ae619dbbae2455030cc4eea0cda675afe">eve::ui::UI::setValue()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#acd85e0df981997ed5cd17b3bb6633b89">eve::ui::UI::setValueText()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#aecdca4438d2648c49c5b84d6ede06557">eve::ui::UI::setVisible()</a>, <a class="el" href="classeve_1_1ui_1_1DatabasePanel.html#ae366a8c160edd314524779470af6b8fc">eve::ui::DatabasePanel::sync()</a>, <a class="el" href="namespaceeve_1_1ui.html#a7d62f57339731324a8927e961de46784">eve::ui::syncPropertyView()</a>, <a class="el" href="classeve_1_1scene_1_1TransformSystem.html#a38dcce1378e74803100cce7614689873">eve::scene::TransformSystem::updateHost()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a3bc6240624f218a723bdfca3e58907d2">eve::ui::UI::viewportActive()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a9969397bc9115a4179f7a7f9ea65fa17">eve::ui::UI::viewportCanvas()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a3149d1f636e7613954252a12b788755d">eve::ui::UI::viewportDragDX()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#addbce742ae62d186f6b8b89e31c00d7a">eve::ui::UI::viewportDragDY()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a74325bc048a020a9f124c92572003724">eve::ui::UI::viewportHovered()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a0868b79bf4a4193b199567dc19ef8715">eve::ui::UI::viewportMouseX()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#afc732c8648396534577f2d57aee34625">eve::ui::UI::viewportMouseY()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a78f744691acc2bced06a90d73e225bed">eve::ui::UI::viewportWheel()</a>, <a class="el" href="classeve_1_1ui_1_1UiHostPosSink.html#ae571594b44a1475c9b8ca4e19d86ed02">eve::ui::UiHostPosSink::write()</a>, <a class="el" href="classeve_1_1ui_1_1UiHostSizeSink.html#ac36ba532d3c6e97041afbbb2e65f3c58">eve::ui::UiHostSizeSink::write()</a>, <a class="el" href="classeve_1_1ui_1_1UiNodePosSink.html#a90c85b2787c4be9d41e5b4a980d45d60">eve::ui::UiNodePosSink::write()</a>, <a class="el" href="classeve_1_1ui_1_1UiHostOverlayAlphaSink.html#a84cfe1b211f91429c4027e01a0c2d939">eve::ui::UiHostOverlayAlphaSink::write()</a>, <a class="el" href="classeve_1_1ui_1_1UiNodeOpacitySink.html#ac622cf31dfa877233928d6fee865e634">eve::ui::UiNodeOpacitySink::write()</a>, <a class="el" href="classeve_1_1editor_1_1EditorHost.html#ad2fae4db042c4e12fd5634829caa0cdb">eve::editor::EditorHost::~EditorHost()</a>, and <a class="el" href="structeve_1_1spawn__editor_1_1SpawnEditorHost_1_1Impl.html#a2df4aa4c46d34c7e928289ee47ab22a8">eve::spawn_editor::SpawnEditorHost::Impl::~Impl()</a>.</p>
+
+</div>
+</div>
+<a id="a6881b25f38fea427d6767786f9aff8d6" name="a6881b25f38fea427d6767786f9aff8d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6881b25f38fea427d6767786f9aff8d6">&#9670;&#160;</a></span>lease</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::weak_ptr&lt;const void&gt; lease</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UIAutomationWorld.html#aada6c5d029c32cc086bcb65200587b06">eve::ui::UIAutomationWorld::observe()</a>.</p>
+
+</div>
+</div>
+<a id="aff0d62fe47891e971ee7161fb743726a" name="aff0d62fe47891e971ee7161fb743726a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff0d62fe47891e971ee7161fb743726a">&#9670;&#160;</a></span>nodeIndex</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int nodeIndex = -1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a61b9ec2366ec80bcf085cb5c2ca1db2f">eve::scene::SceneHost::collectIdsFrom()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a57a5ef0da4ed51a869e0ad776afd1b7a">eve::scene::SceneHost::filterFrom()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a4903fef89762f6bd986d8ff41bb0aa50">eve::scene::SceneHost::filterIndicesFrom()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#abae46e419fdd6edd1f666cb33f59936b">eve::scene::SceneHost::findIfFrom()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a6914cb5ccd71c29af373623811fa79bd">eve::scene::SceneHost::forEachDepthFirst()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#aefa90d046f8fa7e7aa3946b4e4ff5bf4">eve::scene::SceneHost::getChildCount()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a926ef8001068eb9fe61e4e10ad488d82">eve::scene::SceneHost::getChildIndices()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a0ccf190bcaaf4f4fe631c429dcefb056">eve::scene::SceneHost::getChildren()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#ab08a846a99a3261d5786b1aac7257bbd">eve::scene::SceneHost::getParent()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a88d5245ecfa6bb3a4fd04d9493ae4326">eve::scene::SceneHost::getParentIndex()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#ac331d599d048d0b75a4271da447d3bdc">eve::scene::SceneHost::getPath()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a48853a6778e373f882d7ff2107a96c05">eve::scene::SceneHost::isAncestorOf()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a04dbd38aea05197e238ff75f5f12b84d">eve::scene::SceneHost::isDescendantOf()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a933a1c990e6fe0885ba91ff659be76d1">eve::scene::SceneHost::markSubtreeDirty()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#a1dff0399e928d94fba98bedfec6e6c3a">eve::procgen::road::RoadNetwork::reconnectEdgeEndpoint()</a>, <a class="el" href="classeve_1_1graphics_1_1VolumeDensityGraph.html#a5096de85c2c336434affe5354a623d8c">eve::graphics::VolumeDensityGraph::setOutput()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#aa9ad16e0bb40e30be1afbe15d4964036">eve::scene::SceneHost::walkAncestors()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a0f10bed38535043522f1fcc600aebc54">eve::scene::SceneHost::walkBreadthFirstFrom()</a>, and <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a23ec54697ae6cc70a6c73b7046d7d349">eve::scene::SceneHost::walkDepthFirstFrom()</a>.</p>
+
+</div>
+</div>
+<a id="a41bbd9604941790f76fc23440bc83012" name="a41bbd9604941790f76fc23440bc83012"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41bbd9604941790f76fc23440bc83012">&#9670;&#160;</a></span>owner</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;ecs::Table&gt; owner</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acd7cfde3339871ee357367e6f4fb266f" name="acd7cfde3339871ee357367e6f4fb266f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd7cfde3339871ee357367e6f4fb266f">&#9670;&#160;</a></span>world</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::weak_ptr&lt;ecs::Table&gt; world</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UIAutomationWorld.html#aada6c5d029c32cc086bcb65200587b06">eve::ui::UIAutomationWorld::observe()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

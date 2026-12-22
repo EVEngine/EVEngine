@@ -1,0 +1,210 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Video and audio playback</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">Video and audio playback</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p>The native <code>video</code> module decodes MP4/H.264/AAC, WebM/VP9/Opus and MPEG video through FFmpeg libraries. Audio tracks play through an independently owned SDL device, synchronized to the displayed video. The supported codec set follows the linked FFmpeg build. Runtime playback never launches a codec executable.</p>
+<p>Enable the module explicitly with <code>-DEVENGINE_MODULE_VIDEO=ON</code>. It requires FFmpeg 6 or newer development libraries (avformat, avcodec, avutil, swscale, swresample) and the engine's SDL2. On Linux install the corresponding <code>lib*-dev</code> packages and <code>pkg-config</code>; on macOS use an FFmpeg development installation. On Windows set <code>-DEVENGINE_FFMPEG_ROOT=&lt;prefix&gt;</code> containing <code>include</code>, <code>lib</code> import libraries matching the target architecture, and <code>bin</code> shared libraries. Windows FFmpeg DLLs are staged into the build root and installed with the SDK. Silent clips do not open an audio device; a clip with audio fails explicitly if its audio device cannot be opened. There is no automatic silent downgrade.</p>
+<p>Use <code>config.modules = ["video"]</code>, then open during initialization:</p>
+<div class="fragment"><div class="line">local result = video.openFile(fs, &quot;movie.mp4&quot;);</div>
+<div class="line">if (!result.ok) throw result.status.summary;</div>
+<div class="line">local player = result.value;</div>
+<div class="line">player.play();</div>
+</div><!-- fragment --><p><code>openFile</code> reads VFS data, prepares decoding, and attaches audio when a track exists. The returned Result owns an independent player. The Image binding is activated during composition. A player can outlive the VFS/factory; no foreign pointer is retained. Squirrel garbage collection closes the audio callback and releases all decoder, PCM, and pixel resources. Use every public operation and destruction on the owner thread. No application or script callbacks are invoked.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Method   </th><th class="markdownTableHeadNone">Behavior    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>play()</code> / <code>pause()</code> / <code>stop()</code>   </td><td class="markdownTableBodyNone">Start/resume, pause both streams, or stop and queue rewind    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>seek(seconds)</code>   </td><td class="markdownTableBodyNone">Result; latest finite nonnegative request wins; pauses audio until prepared    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>update(dt)</code>   </td><td class="markdownTableBodyNone">Result containing <code>changed</code>, <code>unchanged</code>, or <code>ended</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>setLooping(enabled)</code> / <code>isLooping()</code>   </td><td class="markdownTableBodyNone">Loop both streams; audio wraps in its device callback    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>getState()</code>   </td><td class="markdownTableBodyNone"><code>stopped</code>, <code>playing</code>, <code>paused</code>, or <code>ended</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>getPosition()</code> / <code>getDuration()</code> / <code>getFrameRate()</code>   </td><td class="markdownTableBodyNone">Presentation time, common timeline length, nominal rate    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>hasAudio()</code> / <code>isAudioEnabled()</code>   </td><td class="markdownTableBodyNone">Track presence and successful device attachment    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>getAudioPosition()</code>   </td><td class="markdownTableBodyNone">Audio sample cursor in clip seconds; zero without output    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>setVolume(gain)</code> / <code>getVolume()</code>   </td><td class="markdownTableBodyNone">Checked finite [0,1] gain; zero mutes while preserving synchronization    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>getRevision()</code>   </td><td class="markdownTableBodyNone">Frame publication counter, to avoid redundant uploads    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>newFrameImage()</code>   </td><td class="markdownTableBodyNone">Result containing an independently owned RGBA8 frame copy    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>copyFrameTo(image)</code>   </td><td class="markdownTableBodyNone">Result; copy into an existing same-size RGBA8 ImageData   </td></tr>
+</table>
+<p>Call <code>update(dt)</code> each frame. For audio-enabled clips the output sample cursor is the master clock; dt cannot run the video ahead of the sound. Decoded video timestamps schedule frames, including variable-rate clips. Without output, C++ CPU playback uses injected dt. The C++ API separates <code>VideoPlayer::open</code> from <code>enableAudio</code>, allowing deterministic decode tests without a device. Script factories always attach a present audio track.</p>
+<p>New players are stopped on the first frame. Pause immediately stops audio; its last sample position is published to video on the next update. Stop/replay and seek prepare on update. Seeking uses a preceding indexed keyframe, or scans from the start when the container has no usable index. A separate decoder prepares the seek before publication; failure retains previous pixels/decoder. Seeking past the end clamps near the last frame. Paused clips still prepare seeks. Invalid dt/seek/volume input preserves the previous request/state. Argument type errors, including null object arguments, throw at the script binding boundary.</p>
+<p>Reuse one ImageData and one graphics-owned texture. When revision changes, call <code>copyFrameTo</code>, then <code>gfx.updateTextureFromImageData(texture, image)</code> (the graphics script method throws on failure and returns no Result). Never open media inside render. Image/player and texture lifetimes are independent.</p>
+<p>Limits: local complete encoded data up to 256 MiB, decoded audio up to 256 MiB of 48 kHz stereo signed-16 PCM, dimensions up to 4096x4096, and timeline up to 24 hours. Audio is prepared fully at open; video remains incremental. Opening long clips can be expensive. Audio/video timing is bounded by device callback latency plus one video-frame interval, not sample-exact physical speaker timing. Hardware decoding, network/live streaming, subtitles, HDR tone mapping and container rotation transforms are not implemented. Embedded PCM bytes are not exposed to script. C++ <code><a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame()</a></code> and <code><a class="el" href="AudioCapabilities_8cpp.html#a3315585853afa81631e65b8f6dc49129">audio()</a></code> borrow player-owned storage.</p>
+<p>See <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/video-playback/README.md">the runnable MP4/audio example</a> and <a href="https://github.com/EVEngine/EVEngine/blob/dev/docs/dev/video-playback.md">architecture/validation</a>. </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

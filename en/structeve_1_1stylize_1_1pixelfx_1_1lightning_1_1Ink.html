@@ -1,0 +1,477 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::lightning::Ink Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1lightning.html">lightning</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html">Ink</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::lightning::Ink Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Own one call's pixel levels and first-hit order; no process-global scratch or target retained. @cost Allocates only the clipped path bounding grid per inking call, released before return.  
+ <a href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#details">More...</a></p>
+
+<p><code>#include &lt;Lightning.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a12fd9623385694f677239be68cdb3c95" id="r_a12fd9623385694f677239be68cdb3c95"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a12fd9623385694f677239be68cdb3c95">Ink</a> (const std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Path.html">Path</a> &gt; &amp;<a class="el" href="McpFrameCapture_8cpp.html#a9bd16292e28e1c15f51c4bd82f74e5ef">paths</a>, double <a class="el" href="TileConfig_8cpp.html#a863a6ce49a581dba9da9e7def06f2e1c">margin</a>)</td></tr>
+<tr class="separator:a12fd9623385694f677239be68cdb3c95"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac022698a3e70ee991623adf976c05ac8" id="r_ac022698a3e70ee991623adf976c05ac8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#ac022698a3e70ee991623adf976c05ac8">mark</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, uint8_t <a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a>)</td></tr>
+<tr class="separator:ac022698a3e70ee991623adf976c05ac8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a439ae91563a0094150d601b2bc1538da" id="r_a439ae91563a0094150d601b2bc1538da"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a439ae91563a0094150d601b2bc1538da">stamp</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, double <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, uint8_t <a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a>)</td></tr>
+<tr class="separator:a439ae91563a0094150d601b2bc1538da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05e66b1ca66f61d4f6285152abe8670b" id="r_a05e66b1ca66f61d4f6285152abe8670b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a05e66b1ca66f61d4f6285152abe8670b">flush</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const std::array&lt; uint32_t, 4 &gt; &amp;<a class="el" href="FloorTextures_8cpp.html#a4407a60bc4387adae24cee658711f2d9">cols</a>, const std::array&lt; double, 4 &gt; &amp;<a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>)</td></tr>
+<tr class="separator:a05e66b1ca66f61d4f6285152abe8670b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a001ff25628b8217313617f81f73578b1" id="r_a001ff25628b8217313617f81f73578b1"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a001ff25628b8217313617f81f73578b1">x0</a> = 512</td></tr>
+<tr class="separator:a001ff25628b8217313617f81f73578b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a723df6c24bbe3997008dfeb0106d464d" id="r_a723df6c24bbe3997008dfeb0106d464d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a723df6c24bbe3997008dfeb0106d464d">y0</a> = 512</td></tr>
+<tr class="separator:a723df6c24bbe3997008dfeb0106d464d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99285490f0951633700266b787ec801b" id="r_a99285490f0951633700266b787ec801b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a99285490f0951633700266b787ec801b">x1</a> = -512</td></tr>
+<tr class="separator:a99285490f0951633700266b787ec801b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af3ae19f9f1166883924b1327c0aeb7ea" id="r_af3ae19f9f1166883924b1327c0aeb7ea"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#af3ae19f9f1166883924b1327c0aeb7ea">y1</a> = -512</td></tr>
+<tr class="separator:af3ae19f9f1166883924b1327c0aeb7ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a00b1fe4540ef8ce1b2efecd2ddc3865e" id="r_a00b1fe4540ef8ce1b2efecd2ddc3865e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a00b1fe4540ef8ce1b2efecd2ddc3865e">w</a> = 0</td></tr>
+<tr class="separator:a00b1fe4540ef8ce1b2efecd2ddc3865e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a692deabfe9d12723713c1ae3df7c20" id="r_a3a692deabfe9d12723713c1ae3df7c20"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a3a692deabfe9d12723713c1ae3df7c20">levels</a></td></tr>
+<tr class="separator:a3a692deabfe9d12723713c1ae3df7c20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04a4c2482a97a3ec25c7adf22c72cdc4" id="r_a04a4c2482a97a3ec25c7adf22c72cdc4"><td class="memItemLeft" align="right" valign="top">std::vector&lt; size_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a04a4c2482a97a3ec25c7adf22c72cdc4">hits</a></td></tr>
+<tr class="separator:a04a4c2482a97a3ec25c7adf22c72cdc4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Own one call's pixel levels and first-hit order; no process-global scratch or target retained. @cost Allocates only the clipped path bounding grid per inking call, released before return. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a12fd9623385694f677239be68cdb3c95" name="a12fd9623385694f677239be68cdb3c95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12fd9623385694f677239be68cdb3c95">&#9670;&#160;</a></span>Ink()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::pixelfx::lightning::Ink::Ink </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Path.html">Path</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>paths</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>margin</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3ee6254f53c311191d113b7f4aa698ad">eve::stylize::pixelfx::clamp()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a3a692deabfe9d12723713c1ae3df7c20">levels</a>, <a class="el" href="TileConfig_8cpp.html#a863a6ce49a581dba9da9e7def06f2e1c">margin</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="McpFrameCapture_8cpp.html#a9bd16292e28e1c15f51c4bd82f74e5ef">paths</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a00b1fe4540ef8ce1b2efecd2ddc3865e">w</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a001ff25628b8217313617f81f73578b1">x0</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a99285490f0951633700266b787ec801b">x1</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a723df6c24bbe3997008dfeb0106d464d">y0</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#af3ae19f9f1166883924b1327c0aeb7ea">y1</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a05e66b1ca66f61d4f6285152abe8670b" name="a05e66b1ca66f61d4f6285152abe8670b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05e66b1ca66f61d4f6285152abe8670b">&#9670;&#160;</a></span>flush()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::lightning::Ink::flush </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::array&lt; uint32_t, 4 &gt; &amp;&#160;</td>
+          <td class="paramname"><em>cols</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::array&lt; double, 4 &gt; &amp;&#160;</td>
+          <td class="paramname"><em>alpha</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>, <a class="el" href="FloorTextures_8cpp.html#a4407a60bc4387adae24cee658711f2d9">cols</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a04a4c2482a97a3ec25c7adf22c72cdc4">hits</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a3a692deabfe9d12723713c1ae3df7c20">levels</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a00b1fe4540ef8ce1b2efecd2ddc3865e">w</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a001ff25628b8217313617f81f73578b1">x0</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a723df6c24bbe3997008dfeb0106d464d">y0</a>.</p>
+
+</div>
+</div>
+<a id="ac022698a3e70ee991623adf976c05ac8" name="ac022698a3e70ee991623adf976c05ac8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac022698a3e70ee991623adf976c05ac8">&#9670;&#160;</a></span>mark()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::lightning::Ink::mark </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>level</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a04a4c2482a97a3ec25c7adf22c72cdc4">hits</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a3a692deabfe9d12723713c1ae3df7c20">levels</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a00b1fe4540ef8ce1b2efecd2ddc3865e">w</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a001ff25628b8217313617f81f73578b1">x0</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a99285490f0951633700266b787ec801b">x1</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="el" href="BluntHit_8cpp.html#a2dfcbcba4702a95f8214ef08153a9707">Y</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a723df6c24bbe3997008dfeb0106d464d">y0</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#af3ae19f9f1166883924b1327c0aeb7ea">y1</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a439ae91563a0094150d601b2bc1538da">stamp()</a>.</p>
+
+</div>
+</div>
+<a id="a439ae91563a0094150d601b2bc1538da" name="a439ae91563a0094150d601b2bc1538da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a439ae91563a0094150d601b2bc1538da">&#9670;&#160;</a></span>stamp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::lightning::Ink::stamp </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>r</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>level</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">eve::stylize::pixelfx::jsRound()</a>, <a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#ac022698a3e70ee991623adf976c05ac8">mark()</a>, <a class="el" href="ImageData_8cpp.html#aecb57814a4eed9c5ec6047d3af2a9488">px</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a709aad4619f93afb87fab238013812b2">py</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a04a4c2482a97a3ec25c7adf22c72cdc4" name="a04a4c2482a97a3ec25c7adf22c72cdc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04a4c2482a97a3ec25c7adf22c72cdc4">&#9670;&#160;</a></span>hits</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;size_t&gt; eve::stylize::pixelfx::lightning::Ink::hits</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a05e66b1ca66f61d4f6285152abe8670b">flush()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#ac022698a3e70ee991623adf976c05ac8">mark()</a>.</p>
+
+</div>
+</div>
+<a id="a3a692deabfe9d12723713c1ae3df7c20" name="a3a692deabfe9d12723713c1ae3df7c20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a692deabfe9d12723713c1ae3df7c20">&#9670;&#160;</a></span>levels</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint8_t&gt; eve::stylize::pixelfx::lightning::Ink::levels</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a05e66b1ca66f61d4f6285152abe8670b">flush()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a12fd9623385694f677239be68cdb3c95">Ink()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#ac022698a3e70ee991623adf976c05ac8">mark()</a>.</p>
+
+</div>
+</div>
+<a id="a00b1fe4540ef8ce1b2efecd2ddc3865e" name="a00b1fe4540ef8ce1b2efecd2ddc3865e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00b1fe4540ef8ce1b2efecd2ddc3865e">&#9670;&#160;</a></span>w</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::stylize::pixelfx::lightning::Ink::w = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a05e66b1ca66f61d4f6285152abe8670b">flush()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a12fd9623385694f677239be68cdb3c95">Ink()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#ac022698a3e70ee991623adf976c05ac8">mark()</a>.</p>
+
+</div>
+</div>
+<a id="a001ff25628b8217313617f81f73578b1" name="a001ff25628b8217313617f81f73578b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a001ff25628b8217313617f81f73578b1">&#9670;&#160;</a></span>x0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::stylize::pixelfx::lightning::Ink::x0 = 512</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a05e66b1ca66f61d4f6285152abe8670b">flush()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a12fd9623385694f677239be68cdb3c95">Ink()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#ac022698a3e70ee991623adf976c05ac8">mark()</a>.</p>
+
+</div>
+</div>
+<a id="a99285490f0951633700266b787ec801b" name="a99285490f0951633700266b787ec801b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99285490f0951633700266b787ec801b">&#9670;&#160;</a></span>x1</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::stylize::pixelfx::lightning::Ink::x1 = -512</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a12fd9623385694f677239be68cdb3c95">Ink()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#ac022698a3e70ee991623adf976c05ac8">mark()</a>.</p>
+
+</div>
+</div>
+<a id="a723df6c24bbe3997008dfeb0106d464d" name="a723df6c24bbe3997008dfeb0106d464d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a723df6c24bbe3997008dfeb0106d464d">&#9670;&#160;</a></span>y0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::stylize::pixelfx::lightning::Ink::y0 = 512</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a05e66b1ca66f61d4f6285152abe8670b">flush()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a12fd9623385694f677239be68cdb3c95">Ink()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#ac022698a3e70ee991623adf976c05ac8">mark()</a>.</p>
+
+</div>
+</div>
+<a id="af3ae19f9f1166883924b1327c0aeb7ea" name="af3ae19f9f1166883924b1327c0aeb7ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3ae19f9f1166883924b1327c0aeb7ea">&#9670;&#160;</a></span>y1</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::stylize::pixelfx::lightning::Ink::y1 = -512</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a12fd9623385694f677239be68cdb3c95">Ink()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#ac022698a3e70ee991623adf976c05ac8">mark()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/stylize/pixelfx/<a class="el" href="stylize_2pixelfx_2Lightning_8h.html">Lightning.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::raytracing::AccelerationStructure Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics_1_1raytracing.html">raytracing</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html">AccelerationStructure</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::raytracing::AccelerationStructure Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Bottom- or top-level acceleration structure handle.  
+ <a href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#details">More...</a></p>
+
+<p><code>#include &lt;VulkanRayTracing.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a3695b7b8fd4d45cc4f72e3db964c718d" id="r_a3695b7b8fd4d45cc4f72e3db964c718d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a3695b7b8fd4d45cc4f72e3db964c718d">AccelerationStructure</a> ()=default</td></tr>
+<tr class="memdesc:a3695b7b8fd4d45cc4f72e3db964c718d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html" title="Bottom- or top-level acceleration structure handle.">AccelerationStructure</a>.  <br /></td></tr>
+<tr class="separator:a3695b7b8fd4d45cc4f72e3db964c718d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a96b9837fb23c8e4304411b367596c216" id="r_a96b9837fb23c8e4304411b367596c216"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a96b9837fb23c8e4304411b367596c216">~AccelerationStructure</a> ()</td></tr>
+<tr class="memdesc:a96b9837fb23c8e4304411b367596c216"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html" title="Bottom- or top-level acceleration structure handle.">AccelerationStructure</a> resources.  <br /></td></tr>
+<tr class="separator:a96b9837fb23c8e4304411b367596c216"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85028a7cb981fdb45598686d2d080add" id="r_a85028a7cb981fdb45598686d2d080add"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a85028a7cb981fdb45598686d2d080add">AccelerationStructure</a> (const <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html">AccelerationStructure</a> &amp;)=delete</td></tr>
+<tr class="separator:a85028a7cb981fdb45598686d2d080add"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a294c2e913c6a7c295406ac90611ecd44" id="r_a294c2e913c6a7c295406ac90611ecd44"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html">AccelerationStructure</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a294c2e913c6a7c295406ac90611ecd44">operator=</a> (const <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html">AccelerationStructure</a> &amp;)=delete</td></tr>
+<tr class="separator:a294c2e913c6a7c295406ac90611ecd44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1a3a8b0dd4276f6280cbcd75b6c0dca" id="r_ad1a3a8b0dd4276f6280cbcd75b6c0dca"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#ad1a3a8b0dd4276f6280cbcd75b6c0dca">AccelerationStructure</a> (<a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html">AccelerationStructure</a> &amp;&amp;o) noexcept</td></tr>
+<tr class="memdesc:ad1a3a8b0dd4276f6280cbcd75b6c0dca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html" title="Bottom- or top-level acceleration structure handle.">AccelerationStructure</a>.  <br /></td></tr>
+<tr class="separator:ad1a3a8b0dd4276f6280cbcd75b6c0dca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1693c6fb9913fd02f3fff7b4f8882ba3" id="r_a1693c6fb9913fd02f3fff7b4f8882ba3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html">AccelerationStructure</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a1693c6fb9913fd02f3fff7b4f8882ba3">operator=</a> (<a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html">AccelerationStructure</a> &amp;&amp;o) noexcept</td></tr>
+<tr class="memdesc:a1693c6fb9913fd02f3fff7b4f8882ba3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator =.  <br /></td></tr>
+<tr class="separator:a1693c6fb9913fd02f3fff7b4f8882ba3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0dc9613beb485d607abe8132afa79b76" id="r_a0dc9613beb485d607abe8132afa79b76"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a0dc9613beb485d607abe8132afa79b76">release</a> ()</td></tr>
+<tr class="memdesc:a0dc9613beb485d607abe8132afa79b76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release.  <br /></td></tr>
+<tr class="separator:a0dc9613beb485d607abe8132afa79b76"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a855551615823fc72d92eee63bb20a0f9" id="r_a855551615823fc72d92eee63bb20a0f9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a855551615823fc72d92eee63bb20a0f9">steal</a> (<a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html">AccelerationStructure</a> &amp;o) noexcept</td></tr>
+<tr class="memdesc:a855551615823fc72d92eee63bb20a0f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Steal.  <br /></td></tr>
+<tr class="separator:a855551615823fc72d92eee63bb20a0f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:aca18a8e38db3b49d9aa74c3d170d8446" id="r_aca18a8e38db3b49d9aa74c3d170d8446"><td class="memItemLeft" align="right" valign="top">vk::AccelerationStructureKHR&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#aca18a8e38db3b49d9aa74c3d170d8446">handle</a> {}</td></tr>
+<tr class="separator:aca18a8e38db3b49d9aa74c3d170d8446"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6328d73caccb1699450c434a398e25b" id="r_aa6328d73caccb1699450c434a398e25b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1DeviceAddressBuffer.html">DeviceAddressBuffer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#aa6328d73caccb1699450c434a398e25b">storage</a></td></tr>
+<tr class="separator:aa6328d73caccb1699450c434a398e25b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4224a595b507a27a92361c90cf5c017b" id="r_a4224a595b507a27a92361c90cf5c017b"><td class="memItemLeft" align="right" valign="top">vk::DeviceAddress&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a4224a595b507a27a92361c90cf5c017b">deviceAddress</a> = 0</td></tr>
+<tr class="separator:a4224a595b507a27a92361c90cf5c017b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a31e63ffcf3d849c6b56f61d7c8433d05" id="r_a31e63ffcf3d849c6b56f61d7c8433d05"><td class="memItemLeft" align="right" valign="top">vkb::Device *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a31e63ffcf3d849c6b56f61d7c8433d05">device</a> = nullptr</td></tr>
+<tr class="separator:a31e63ffcf3d849c6b56f61d7c8433d05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Bottom- or top-level acceleration structure handle. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a3695b7b8fd4d45cc4f72e3db964c718d" name="a3695b7b8fd4d45cc4f72e3db964c718d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3695b7b8fd4d45cc4f72e3db964c718d">&#9670;&#160;</a></span>AccelerationStructure() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::raytracing::AccelerationStructure::AccelerationStructure </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html" title="Bottom- or top-level acceleration structure handle.">AccelerationStructure</a>. </p>
+
+</div>
+</div>
+<a id="a96b9837fb23c8e4304411b367596c216" name="a96b9837fb23c8e4304411b367596c216"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96b9837fb23c8e4304411b367596c216">&#9670;&#160;</a></span>~AccelerationStructure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::raytracing::AccelerationStructure::~AccelerationStructure </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Releases <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html" title="Bottom- or top-level acceleration structure handle.">AccelerationStructure</a> resources. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a0dc9613beb485d607abe8132afa79b76">release()</a>.</p>
+
+</div>
+</div>
+<a id="a85028a7cb981fdb45598686d2d080add" name="a85028a7cb981fdb45598686d2d080add"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85028a7cb981fdb45598686d2d080add">&#9670;&#160;</a></span>AccelerationStructure() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::raytracing::AccelerationStructure::AccelerationStructure </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html">AccelerationStructure</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad1a3a8b0dd4276f6280cbcd75b6c0dca" name="ad1a3a8b0dd4276f6280cbcd75b6c0dca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1a3a8b0dd4276f6280cbcd75b6c0dca">&#9670;&#160;</a></span>AccelerationStructure() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::raytracing::AccelerationStructure::AccelerationStructure </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html">AccelerationStructure</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>o</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html" title="Bottom- or top-level acceleration structure handle.">AccelerationStructure</a>. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a855551615823fc72d92eee63bb20a0f9">steal()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a1693c6fb9913fd02f3fff7b4f8882ba3" name="a1693c6fb9913fd02f3fff7b4f8882ba3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1693c6fb9913fd02f3fff7b4f8882ba3">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html">AccelerationStructure</a> &amp; eve::graphics::raytracing::AccelerationStructure::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html">AccelerationStructure</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>o</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator =. </p>
+<p>Release.</p>
+<p>Steal.</p>
+
+<p class="reference">References <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a0dc9613beb485d607abe8132afa79b76">release()</a>, and <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a855551615823fc72d92eee63bb20a0f9">steal()</a>.</p>
+
+</div>
+</div>
+<a id="a294c2e913c6a7c295406ac90611ecd44" name="a294c2e913c6a7c295406ac90611ecd44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a294c2e913c6a7c295406ac90611ecd44">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html">AccelerationStructure</a> &amp; eve::graphics::raytracing::AccelerationStructure::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html">AccelerationStructure</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0dc9613beb485d607abe8132afa79b76" name="a0dc9613beb485d607abe8132afa79b76"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0dc9613beb485d607abe8132afa79b76">&#9670;&#160;</a></span>release()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::raytracing::AccelerationStructure::release </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Release. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a31e63ffcf3d849c6b56f61d7c8433d05">device</a>, <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a4224a595b507a27a92361c90cf5c017b">deviceAddress</a>, <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#aca18a8e38db3b49d9aa74c3d170d8446">handle</a>, <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1DeviceAddressBuffer.html#afa5437544f93d8a3d1455b0e8e67b71a">eve::graphics::raytracing::DeviceAddressBuffer::release()</a>, and <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#aa6328d73caccb1699450c434a398e25b">storage</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1raytracing_1_1VulkanRayTracing.html#a08643d4325b88099c2cb75ab474b7386">eve::graphics::raytracing::VulkanRayTracing::clearScene()</a>, <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a1693c6fb9913fd02f3fff7b4f8882ba3">operator=()</a>, and <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a96b9837fb23c8e4304411b367596c216">~AccelerationStructure()</a>.</p>
+
+</div>
+</div>
+<a id="a855551615823fc72d92eee63bb20a0f9" name="a855551615823fc72d92eee63bb20a0f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a855551615823fc72d92eee63bb20a0f9">&#9670;&#160;</a></span>steal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::raytracing::AccelerationStructure::steal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html">AccelerationStructure</a> &amp;&#160;</td>
+          <td class="paramname"><em>o</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Steal. </p>
+
+<p class="reference">References <a class="el" href="GraphicsInternal_8h.html#a06dd41ecb2d0928d25f7c8180156197f">device</a>, and <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#ad1a3a8b0dd4276f6280cbcd75b6c0dca">AccelerationStructure()</a>, and <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a1693c6fb9913fd02f3fff7b4f8882ba3">operator=()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a31e63ffcf3d849c6b56f61d7c8433d05" name="a31e63ffcf3d849c6b56f61d7c8433d05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31e63ffcf3d849c6b56f61d7c8433d05">&#9670;&#160;</a></span>device</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vkb::Device* eve::graphics::raytracing::AccelerationStructure::device = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a0dc9613beb485d607abe8132afa79b76">release()</a>.</p>
+
+</div>
+</div>
+<a id="a4224a595b507a27a92361c90cf5c017b" name="a4224a595b507a27a92361c90cf5c017b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4224a595b507a27a92361c90cf5c017b">&#9670;&#160;</a></span>deviceAddress</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vk::DeviceAddress eve::graphics::raytracing::AccelerationStructure::deviceAddress = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a0dc9613beb485d607abe8132afa79b76">release()</a>.</p>
+
+</div>
+</div>
+<a id="aca18a8e38db3b49d9aa74c3d170d8446" name="aca18a8e38db3b49d9aa74c3d170d8446"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca18a8e38db3b49d9aa74c3d170d8446">&#9670;&#160;</a></span>handle</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vk::AccelerationStructureKHR eve::graphics::raytracing::AccelerationStructure::handle {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1raytracing_1_1VulkanRayTracing.html#adbebea2cb99b6a459bab4656892cc2e7">eve::graphics::raytracing::VulkanRayTracing::applyReflections()</a>, <a class="el" href="classeve_1_1graphics_1_1raytracing_1_1VulkanRayTracing.html#a08643d4325b88099c2cb75ab474b7386">eve::graphics::raytracing::VulkanRayTracing::clearScene()</a>, and <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a0dc9613beb485d607abe8132afa79b76">release()</a>.</p>
+
+</div>
+</div>
+<a id="aa6328d73caccb1699450c434a398e25b" name="aa6328d73caccb1699450c434a398e25b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6328d73caccb1699450c434a398e25b">&#9670;&#160;</a></span>storage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1graphics_1_1raytracing_1_1DeviceAddressBuffer.html">DeviceAddressBuffer</a> eve::graphics::raytracing::AccelerationStructure::storage</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1AccelerationStructure.html#a0dc9613beb485d607abe8132afa79b76">release()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/graphics/raytracing/vulkan/<a class="el" href="VulkanRayTracing_8h.html">VulkanRayTracing.h</a></li>
+<li>src/modules/graphics/raytracing/vulkan/<a class="el" href="VulkanRayTracing_8cpp.html">VulkanRayTracing.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

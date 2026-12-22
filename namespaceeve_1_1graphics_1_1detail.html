@@ -1,0 +1,671 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::detail 命名空间参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics_1_1detail.html">detail</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#func-members">函数</a> &#124;
+<a href="#var-members">变量</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::detail 命名空间参考</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html">PbrUniformBuildInputs</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Backend-neutral state needed to build one immutable PBR uniform snapshot.  <a href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformGpu.html">PbrUniformGpu</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Canonical std140 payload consumed by both generated PBR shader stages.  <a href="structeve_1_1graphics_1_1detail_1_1PbrUniformGpu.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUvInfoGpu.html">PbrUvInfoGpu</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">std140 texture-coordinate metadata shared by Vulkan and WebGPU PBR shaders.  <a href="structeve_1_1graphics_1_1detail_1_1PbrUvInfoGpu.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html">SkyAtmosphereLuts</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Internal owning RGBA32F table candidates, never partially published.  <a href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ab0d3c8e3c8b4e592008cbd5c6774d384" id="r_ab0d3c8e3c8b4e592008cbd5c6774d384"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformGpu.html">PbrUniformGpu</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1graphics_1_1detail.html#ab0d3c8e3c8b4e592008cbd5c6774d384">buildPbrUniformGpu</a> (const <a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html">PbrUniformBuildInputs</a> &amp;<a class="el" href="GridGraph_8cpp.html#a0bf444cb227a40151be0b5220b5b92bf">inputs</a>)</td></tr>
+<tr class="memdesc:ab0d3c8e3c8b4e592008cbd5c6774d384"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build all material and scene fields; mesh stream offsets remain disabled for the backend to fill.  <br /></td></tr>
+<tr class="separator:ab0d3c8e3c8b4e592008cbd5c6774d384"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1e774955d8d81a1e29da02faf9e5c1e" id="r_ab1e774955d8d81a1e29da02faf9e5c1e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1graphics_1_1detail.html#ab1e774955d8d81a1e29da02faf9e5c1e">exposeRenderable3DBindings</a> (ssq::Table &amp;<a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>)</td></tr>
+<tr class="memdesc:ab1e774955d8d81a1e29da02faf9e5c1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expose renderable 3 d bindings.  <br /></td></tr>
+<tr class="separator:ab1e774955d8d81a1e29da02faf9e5c1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57685818e214e6b3dc2684b414564b2a" id="r_a57685818e214e6b3dc2684b414564b2a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1graphics_1_1detail.html#a57685818e214e6b3dc2684b414564b2a">validateInstancedRenderable</a> (const <a class="el" href="structeve_1_1graphics_1_1Renderable3D_1_1MeshRenderer.html">Renderable3D::MeshRenderer</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a6765c8dda94e3cd9e7e858c4800d1abe">renderer</a>)</td></tr>
+<tr class="memdesc:a57685818e214e6b3dc2684b414564b2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate instanced renderable.  <br /></td></tr>
+<tr class="separator:a57685818e214e6b3dc2684b414564b2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa3f4fde74d86c48d1926cd89ad296888" id="r_aa3f4fde74d86c48d1926cd89ad296888"><td class="memItemLeft" align="right" valign="top">glm::mat4&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1graphics_1_1detail.html#aa3f4fde74d86c48d1926cd89ad296888">modelFromTransform</a> (const <a class="el" href="structeve_1_1graphics_1_1Renderable3D_1_1Transform3D.html">Renderable3D::Transform3D</a> &amp;<a class="el" href="SpawnEditorWorkspace_8cpp.html#a62d3ec5b37cb8287b054662430aee4c2">transform</a>)</td></tr>
+<tr class="memdesc:aa3f4fde74d86c48d1926cd89ad296888"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve the value-owned scene world matrix or the local TRS on the render thread.  <br /></td></tr>
+<tr class="separator:aa3f4fde74d86c48d1926cd89ad296888"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8fc9da8f19f8992a9d918020b491b09" id="r_ab8fc9da8f19f8992a9d918020b491b09"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1graphics_1_1detail.html#ab8fc9da8f19f8992a9d918020b491b09">sphereStretch</a> (const <a class="el" href="structeve_1_1graphics_1_1Renderable3D_1_1Transform3D.html">Renderable3D::Transform3D</a> &amp;<a class="el" href="SpawnEditorWorkspace_8cpp.html#a62d3ec5b37cb8287b054662430aee4c2">transform</a>)</td></tr>
+<tr class="memdesc:ab8fc9da8f19f8992a9d918020b491b09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Conservative sphere stretch; preserves culling under scene-parent shear.  <br /></td></tr>
+<tr class="separator:ab8fc9da8f19f8992a9d918020b491b09"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49838c666df3abd7bb20374e1021bb7f" id="r_a49838c666df3abd7bb20374e1021bb7f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1graphics_1_1detail.html#a49838c666df3abd7bb20374e1021bb7f">exposeShaderResourceBindings</a> (ssq::Table &amp;<a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, ssq::Class &amp;<a class="el" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>)</td></tr>
+<tr class="memdesc:a49838c666df3abd7bb20374e1021bb7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expose shader resource bindings.  <br /></td></tr>
+<tr class="separator:a49838c666df3abd7bb20374e1021bb7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99931b03c06555c8f818f673a4aa7c66" id="r_a99931b03c06555c8f818f673a4aa7c66"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; std::uint32_t &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1graphics_1_1detail.html#a99931b03c06555c8f818f673a4aa7c66">readShaderStageFile</a> (const std::string &amp;<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>)</td></tr>
+<tr class="memdesc:a99931b03c06555c8f818f673a4aa7c66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads shader stage file.  <br /></td></tr>
+<tr class="separator:a99931b03c06555c8f818f673a4aa7c66"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a53c41d5386c6afee555b2b98a9632536" id="r_a53c41d5386c6afee555b2b98a9632536"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1graphics_1_1detail.html#a53c41d5386c6afee555b2b98a9632536">validateResourceShaderStages</a> (std::span&lt; const uint32_t &gt; vertex, std::span&lt; const uint32_t &gt; fragment, const <a class="el" href="structeve_1_1graphics_1_1ShaderResourceInputs.html">ShaderResourceInputs</a> &amp;<a class="el" href="GridGraph_8cpp.html#a0bf444cb227a40151be0b5220b5b92bf">inputs</a>)</td></tr>
+<tr class="memdesc:a53c41d5386c6afee555b2b98a9632536"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate resource shader stages.  <br /></td></tr>
+<tr class="separator:a53c41d5386c6afee555b2b98a9632536"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5bbbfbb1204b1afa1d0eb21f6cb142f6" id="r_a5bbbfbb1204b1afa1d0eb21f6cb142f6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a74b09fdcf18b26aea79409bf319c562c">EVENGINE_API_BACKENDS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html">SkyAtmosphereLuts</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1graphics_1_1detail.html#a5bbbfbb1204b1afa1d0eb21f6cb142f6">bakeSkyAtmosphereLuts</a> (const <a class="el" href="structeve_1_1graphics_1_1SkyAtmosphereParameters.html">SkyAtmosphereParameters</a> &amp;<a class="el" href="PathSceneCapture_8cpp.html#aa4484673c30efa0d7e8501cb938f84bc">parameters</a>)</td></tr>
+<tr class="memdesc:a5bbbfbb1204b1afa1d0eb21f6cb142f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bake coefficients using UE's default 10/15-sample, two-direction approximation.  <br /></td></tr>
+<tr class="separator:a5bbbfbb1204b1afa1d0eb21f6cb142f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94acef474fae49ec6d5d226935955a5f" id="r_a94acef474fae49ec6d5d226935955a5f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a74b09fdcf18b26aea79409bf319c562c">EVENGINE_API_BACKENDS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::array&lt; float, 3 &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1graphics_1_1detail.html#a94acef474fae49ec6d5d226935955a5f">bakeDistantSkyAmbient</a> (const <a class="el" href="structeve_1_1graphics_1_1SkyAtmosphereParameters.html">SkyAtmosphereParameters</a> &amp;<a class="el" href="PathSceneCapture_8cpp.html#aa4484673c30efa0d7e8501cb938f84bc">parameters</a>, const <a class="el" href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html">SkyAtmosphereLuts</a> &amp;tables, const std::array&lt; float, 3 &gt; &amp;lightDirection)</td></tr>
+<tr class="memdesc:a94acef474fae49ec6d5d226935955a5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integrate distant-sky ambient radiance per unit incident RGB irradiance at six kilometres.  <br /></td></tr>
+<tr class="separator:a94acef474fae49ec6d5d226935955a5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:addcef299a50ca3bd6086aaec4939d19e" id="r_addcef299a50ca3bd6086aaec4939d19e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1graphics_1_1SkyAtmosphereParameters.html">SkyAtmosphereParameters</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1graphics_1_1detail.html#addcef299a50ca3bd6086aaec4939d19e">opticalSample</a> (<a class="el" href="structeve_1_1graphics_1_1SkyAtmosphereParameters.html">SkyAtmosphereParameters</a> <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1graphics_1_1SkyDaylightLayer.html">SkyDaylightLayer</a> &amp;<a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, float sunY)</td></tr>
+<tr class="memdesc:addcef299a50ca3bd6086aaec4939d19e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pure clear/manual optical projection. Inputs are validated authored values and sun Y in [-1,1].  <br /></td></tr>
+<tr class="separator:addcef299a50ca3bd6086aaec4939d19e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0028ea1972e69be8a3480d1991ba0682" id="r_a0028ea1972e69be8a3480d1991ba0682"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a74b09fdcf18b26aea79409bf319c562c">EVENGINE_API_BACKENDS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1graphics_1_1detail.html#a0028ea1972e69be8a3480d1991ba0682">prepareViewResources</a> (<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;graphics, const glm::mat4 &amp;viewProjection, const glm::vec3 &amp;<a class="el" href="RenderSystem3D_8cpp.html#a420d8d8ece65c00c51be184d896cdca9">eye</a>)</td></tr>
+<tr class="memdesc:a0028ea1972e69be8a3480d1991ba0682"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dispatch preparers before opening the destination; no callbacks means success. @thread <a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> thread, non-reentrant. No locks are held while invoking callbacks. @lifetime Borrowed graphics and camera values are valid only through this call.  <br /></td></tr>
+<tr class="separator:a0028ea1972e69be8a3480d1991ba0682"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:ab99275b95548c7bcabc160a93903f399" id="r_ab99275b95548c7bcabc160a93903f399"><td class="memItemLeft" align="right" valign="top">constexpr unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1graphics_1_1detail.html#ab99275b95548c7bcabc160a93903f399">OpticalLayers</a> = 81</td></tr>
+<tr class="separator:ab99275b95548c7bcabc160a93903f399"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98a2490c7fd7df74082a1ca48cf4c256" id="r_a98a2490c7fd7df74082a1ca48cf4c256"><td class="memItemLeft" align="right" valign="top">constexpr float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1graphics_1_1detail.html#a98a2490c7fd7df74082a1ca48cf4c256">OpticalMinimum</a> = -.08<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a98a2490c7fd7df74082a1ca48cf4c256"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af95508716e6d7775c1af8355fc4e6bd9" id="r_af95508716e6d7775c1af8355fc4e6bd9"><td class="memItemLeft" align="right" valign="top">constexpr float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1graphics_1_1detail.html#af95508716e6d7775c1af8355fc4e6bd9">OpticalMaximum</a> = .32<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:af95508716e6d7775c1af8355fc4e6bd9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">函数说明</h2>
+<a id="a94acef474fae49ec6d5d226935955a5f" name="a94acef474fae49ec6d5d226935955a5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94acef474fae49ec6d5d226935955a5f">&#9670;&#160;</a></span>bakeDistantSkyAmbient()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::array&lt; float, 3 &gt; &gt; eve::graphics::detail::bakeDistantSkyAmbient </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1SkyAtmosphereParameters.html">SkyAtmosphereParameters</a> &amp;&#160;</td>
+          <td class="paramname"><em>parameters</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html">SkyAtmosphereLuts</a> &amp;&#160;</td>
+          <td class="paramname"><em>tables</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::array&lt; float, 3 &gt; &amp;&#160;</td>
+          <td class="paramname"><em>lightDirection</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Integrate distant-sky ambient radiance per unit incident RGB irradiance at six kilometres. </p>
+<p>Uses 64 fixed stratified directions, ten samples per ray, isotropic phase and no ground bounce. The caller must supply tables baked from the same immutable parameters. Direction is Y-up towards the light. </p><dl class="section return"><dt>返回</dt><dd>Linear RGB radiance, or a structured invalid-input/numerical failure. @thread CPU-only; no global RNG, provider access or retained references. @cost Hundreds of medium evaluations; run during lighting preparation, never per pixel or draw. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="Joint2DBindings_8cpp.html#ae10a8406c828c4e67a5a81a81280531f">axis</a>, <a class="el" href="WorldAnchorProjection_8cpp.html#a37c03c265e1d827465e655cfcc52976b">bottom</a>, <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="OnnxQuant_8cpp.html#a17baa4f903ac9966a0197d7067d9b425">finite</a>, <a class="el" href="VehicleTires3D_8cpp.html#a27d4b30c99badaef20fd27a74112b5ec">fraction</a>, <a class="el" href="RoadTerrainWorkspace_8cpp.html#aa8eddaa65e7f9f44ec37b1aace29d274">ground</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="Shadow_8cpp.html#a6d1763a0649bb8d1e7bb07e1f9f63a02">light</a>, <a class="el" href="ActionGuidePack_8cpp.html#ac92982379801b37a18b5ef8cccba0e6b">m</a>, <a class="el" href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html#afea0f7d4d4fc9b004b9cae0544ddcf1e">eve::graphics::detail::SkyAtmosphereLuts::MultiHeight</a>, <a class="el" href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html#a410a10fce546de53d4aabdd688ff4c19">eve::graphics::detail::SkyAtmosphereLuts::multiScattering</a>, <a class="el" href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html#a845ca818eace67c397d233b5f9189c52">eve::graphics::detail::SkyAtmosphereLuts::MultiWidth</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a8f53a853d53616e68dce5e5688ea3311">top</a>, <a class="el" href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html#ac9daec675f20e7a4e2b8e6409333c8dd">eve::graphics::detail::SkyAtmosphereLuts::transmittance</a>, <a class="el" href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html#ab6f66367f08e477df82f2abdd8a705c7">eve::graphics::detail::SkyAtmosphereLuts::TransmittanceHeight</a>, <a class="el" href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html#a486fb683ce8788210de4ae19a0aa884d">eve::graphics::detail::SkyAtmosphereLuts::TransmittanceWidth</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a5bbbfbb1204b1afa1d0eb21f6cb142f6" name="a5bbbfbb1204b1afa1d0eb21f6cb142f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bbbfbb1204b1afa1d0eb21f6cb142f6">&#9670;&#160;</a></span>bakeSkyAtmosphereLuts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html">detail::SkyAtmosphereLuts</a> &gt; eve::graphics::detail::bakeSkyAtmosphereLuts </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1SkyAtmosphereParameters.html">SkyAtmosphereParameters</a> &amp;&#160;</td>
+          <td class="paramname"><em>parameters</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bake coefficients using UE's default 10/15-sample, two-direction approximation. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning table data or a structured validation/baking failure. @thread CPU-only, with no global state or callbacks. Input is borrowed only for this call. @cost Hundreds of thousands of medium evaluations, amortized over a configuration lifetime. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="WorldAnchorProjection_8cpp.html#a37c03c265e1d827465e655cfcc52976b">bottom</a>, <a class="el" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a>, <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="Bird_8cpp.html#ac30355235d44e8f7b0a538a510bcbbeb">down</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Shadow_8cpp.html#a6d1763a0649bb8d1e7bb07e1f9f63a02">light</a>, <a class="el" href="SkyAtmosphereLuts_8cpp.html#ac6328751cb5e24fbb3672c8ff59cf2c1">luminance</a>, <a class="el" href="GltfImporter_8cpp.html#a909c88a187a1961fa2765ce3b9cecb24">minimum</a>, <a class="el" href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html#afea0f7d4d4fc9b004b9cae0544ddcf1e">eve::graphics::detail::SkyAtmosphereLuts::MultiHeight</a>, <a class="el" href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html#a410a10fce546de53d4aabdd688ff4c19">eve::graphics::detail::SkyAtmosphereLuts::multiScattering</a>, <a class="el" href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html#a845ca818eace67c397d233b5f9189c52">eve::graphics::detail::SkyAtmosphereLuts::MultiWidth</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="BlackHole_8cpp.html#a3ed57096651b587c2bf716fa78048153">rho</a>, <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a8f53a853d53616e68dce5e5688ea3311">top</a>, <a class="el" href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html#ac9daec675f20e7a4e2b8e6409333c8dd">eve::graphics::detail::SkyAtmosphereLuts::transmittance</a>, <a class="el" href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html#ab6f66367f08e477df82f2abdd8a705c7">eve::graphics::detail::SkyAtmosphereLuts::TransmittanceHeight</a>, <a class="el" href="structeve_1_1graphics_1_1detail_1_1SkyAtmosphereLuts.html#a486fb683ce8788210de4ae19a0aa884d">eve::graphics::detail::SkyAtmosphereLuts::TransmittanceWidth</a>, <a class="el" href="HexSphereMesh_8cpp.html#a3ac73cb3882ce4d27f939ed60e19fdae">up</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1SkyAtmospherePass.html#ab1bfb05b31a022c6fe71c2ab468a0c02">eve::graphics::SkyAtmospherePass::prepare()</a>.</p>
+
+</div>
+</div>
+<a id="ab0d3c8e3c8b4e592008cbd5c6774d384" name="ab0d3c8e3c8b4e592008cbd5c6774d384"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0d3c8e3c8b4e592008cbd5c6774d384">&#9670;&#160;</a></span>buildPbrUniformGpu()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformGpu.html">PbrUniformGpu</a> eve::graphics::detail::buildPbrUniformGpu </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformBuildInputs.html">PbrUniformBuildInputs</a> &amp;&#160;</td>
+          <td class="paramname"><em>inputs</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Build all material and scene fields; mesh stream offsets remain disabled for the backend to fill. </p>
+
+<p class="reference">引用了 <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, <a class="el" href="MotionScriptBindings_8cpp.html#a1a84225f3145cc3b31dc8cb04acb1d35">colors</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="GridGraph_8cpp.html#a0bf444cb227a40151be0b5220b5b92bf">inputs</a>, <a class="el" href="structeve_1_1graphics_1_1detail_1_1PbrUniformGpu.html#a1542c650195894a5358891af5ff11179">eve::graphics::detail::PbrUniformGpu::mvp</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a> , 以及 <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>.</p>
+
+</div>
+</div>
+<a id="ab1e774955d8d81a1e29da02faf9e5c1e" name="ab1e774955d8d81a1e29da02faf9e5c1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1e774955d8d81a1e29da02faf9e5c1e">&#9670;&#160;</a></span>exposeRenderable3DBindings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::detail::exposeRenderable3DBindings </td>
+          <td>(</td>
+          <td class="paramtype">ssq::Table &amp;&#160;</td>
+          <td class="paramname"><em>table</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Expose renderable 3 d bindings. </p>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a29996b6204a852fbc96fb1d6a2ab3115">eve::graphics::Renderable3D::clearInstanceRange()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ab24abe2cdf3f8d3c13db904f55b2ea9d">eve::graphics::Renderable3D::clearMeshLod()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ad14393ff9352bd8b16ea6e42d33025f9">eve::graphics::Renderable3D::clearParts()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#aadd2987faab139b4a01eac8040c612e5">eve::graphics::Renderable3D::clearPartSortPriority()</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="structeve_1_1graphics_1_1MeshInstanceRange.html#a1a31fda2ce0539944bc62f20287680a8">eve::graphics::MeshInstanceRange::first</a>, <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a07ede902ce6c1e1094ad6e93c6b4a694">eve::graphics::Renderable3D::getCastOcclusion()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a9b2a04eefbad279ea02b8dca8154c01d">eve::graphics::Renderable3D::getDecalLayer()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ae833826324b6879dd24d90bf84d6786c">eve::graphics::Renderable3D::getEntityGeneration()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ad4aff6a54f10a456002f941c7447828a">eve::graphics::Renderable3D::getEntityId()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a39dc1d1d1bfcc77abeb670def52e590c">eve::graphics::Renderable3D::getHair()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ad9d0c17a31122323a3fc49b088fe839d">eve::graphics::Renderable3D::getLayer()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ae3582a1ba998fd8a26f64a648cf34a82">eve::graphics::Renderable3D::getMaterial()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a53bbe43c59b0fb949ccd0777a7b74a93">eve::graphics::Renderable3D::getMesh()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a649321c3cc757e94c40bdf5cd36f860c">eve::graphics::Renderable3D::getMeshLodCount()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a0cb42c8f523b42321944a25967e5d44d">eve::graphics::Renderable3D::getMeshLodLevelAtDistance()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ac3d1f56990cce0a4c561d18a6f14edb9">eve::graphics::Renderable3D::getMetallic()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a0a9f27011be6932baf8dc3a8d3c722f4">eve::graphics::Renderable3D::getParallaxMaxLayers()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a21f196e6666da00ed3aa15f96e32746e">eve::graphics::Renderable3D::getParallaxMinLayers()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ad0e33a3529fdbe1fddef192897f107cb">eve::graphics::Renderable3D::getParallaxScale()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ade7b8eef969502e3bafbfb4f57966043">eve::graphics::Renderable3D::getPartCount()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a290150db2c8781b65fb28e09b65c3cc1">eve::graphics::Renderable3D::getPartMaterial()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ac243367eebd4b381255ccd270a6ebc18">eve::graphics::Renderable3D::getPartMesh()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a1a831a070b22b4af99286bacbace0651">eve::graphics::Renderable3D::getPartName()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ac11a4b76c5406626202ddb17fe90d662">eve::graphics::Renderable3D::getPartSortPriority()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a92205604af360882bc9db95bb956a52a">eve::graphics::Renderable3D::getReceivesDecals()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a800b7a0bf59c0ddc86845fa0877b6c9f">eve::graphics::Renderable3D::getReflectionCaptureMask()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a14b6dc38b3e22b81fff8c0f3224c3139">eve::graphics::Renderable3D::getRoughness()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a37ca421bd8892478ee095a44ba454e16">eve::graphics::Renderable3D::getTexCellBombRotation()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a51c860d2fa89c30510e1e376a43dc122">eve::graphics::Renderable3D::getTexCellBombScale()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ab8027c599d6b8da0820ccfd2654c23cd">eve::graphics::Renderable3D::getTexCellBombStrength()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#aafbf03aa41674817c127b7a9368f732c">eve::graphics::Renderable3D::getTintB()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a5c85b92d064049c899fb130a8a5a6570">eve::graphics::Renderable3D::getTintG()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a656a08d5893814f365e6d4b2473aeff5">eve::graphics::Renderable3D::getTintR()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#adcf1d2100d9522d8ed24017511dcea81">eve::graphics::Renderable3D::getVisible()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ac348ff956f591015091a3e911012b249">eve::graphics::Renderable3D::getXRayHighlight()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a6e0f8d89088e59e07476a016b954c526">eve::graphics::Renderable3D::getXRayShader()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a801def818e456cae16358ac1ea9e2507">eve::graphics::Renderable3D::getYaw()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>, <a class="el" href="GltfImporter_8cpp.html#a909c88a187a1961fa2765ce3b9cecb24">minimum</a>, <a class="el" href="namespaceeve_1_1script.html#ac3b6f94120aaac0606b048042b94ec36">eve::script::projectResult()</a>, <a class="el" href="LanguageIndex_8cpp.html#ad73a08b362d03aef0cbf46e78c9c0631">range</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a02a21b3e05562e4c09b8f803b617255c">eve::graphics::Renderable3D::setCamera()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a171ff16fb71bee5eebbefe840d50579d">eve::graphics::Renderable3D::setCastOcclusion()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ac29af85aedb803a1d4846137518e459c">eve::graphics::Renderable3D::setCastShadow()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a0faa53ef71acfd42e67115dfb57a05df">eve::graphics::Renderable3D::setDecalLayer()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a6a7876adfe883c7090f05cdeb1747f44">eve::graphics::Renderable3D::setHair()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a42af9cab4d082e5582bdfa87bf1985b7">eve::graphics::Renderable3D::setHeightTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a326df2ea9b89b0e6f325f54af01ceed7">eve::graphics::Renderable3D::setInstanceRange()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a41655ff3f635d00f30826a0c8eaae33a">eve::graphics::Renderable3D::setLayer()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a90de07aa2615339ee659e419328d20a3">eve::graphics::Renderable3D::setMaterial()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#abc86f6b6f8376704aa3f9c8841db7102">eve::graphics::Renderable3D::setMesh()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ae43577ebc106333d01f267fc9ec78f3b">eve::graphics::Renderable3D::setMeshLod()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a635d0d71859a921f3437761fd3ebeed8">eve::graphics::Renderable3D::setMetallic()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a0227aea87bdf97470286e184966fa23e">eve::graphics::Renderable3D::setNormalTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a9fa9c25b77275ddbf39cb749029c0108">eve::graphics::Renderable3D::setPackedNormalMask()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#aa559ed4d499c72a3f2cedaead4c9f90f">eve::graphics::Renderable3D::setParallax()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a4bfcfca36a487d56f8d60bb061a26ca7">eve::graphics::Renderable3D::setPart()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a12f733575ba21505f265ad63b0c10a06">eve::graphics::Renderable3D::setPartSortPriority()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#aadbf8d0baf588bcbbe039409b04e71c0">eve::graphics::Renderable3D::setPosition()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a76e64ebd083e06c41eeef5222dd461ff">eve::graphics::Renderable3D::setReceiveLight()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ae5562c6a9e6136b6823f19c382d8e1f3">eve::graphics::Renderable3D::setReceivesDecals()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#aee58ee73e388500049ce9f021c9fc15f">eve::graphics::Renderable3D::setReceiveShadow()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a0401f2fbec7c8a630afd7afcf229a911">eve::graphics::Renderable3D::setReflectionCaptureMask()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a2adef4427f9f2570307f69b707e599af">eve::graphics::Renderable3D::setRotation()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#aebe5c72c86d2ab36ddbd96a4a6ec15e1">eve::graphics::Renderable3D::setRoughness()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#aed2524d98e20423f87442da12abf8fef">eve::graphics::Renderable3D::setScale()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a7fde820a0615a68324312e1b07be398f">eve::graphics::Renderable3D::setShader()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a4f9a4f38d806b3131f06c7c59b1ff013">eve::graphics::Renderable3D::setTexCellBomb()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a6a440beae3071df7416b975048137657">eve::graphics::Renderable3D::setTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a598a470b765a59f8aab7849833f6257c">eve::graphics::Renderable3D::setTint()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#af03a073a6efe8f600cc5f5990cda7426">eve::graphics::Renderable3D::setVisible()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#aba195b3f7a75d8b42783eb14568f882b">eve::graphics::Renderable3D::setXRayHighlight()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#ab048d1e2ab1cc7238d11e70a297e8d1c">eve::graphics::Renderable3D::setXRayShader()</a>, <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#acf37013771e53ae3111b152aa00792ba">eve::graphics::Renderable3D::setYaw()</a>, <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a> , 以及 <a class="el" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>.</p>
+
+</div>
+</div>
+<a id="a49838c666df3abd7bb20374e1021bb7f" name="a49838c666df3abd7bb20374e1021bb7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49838c666df3abd7bb20374e1021bb7f">&#9670;&#160;</a></span>exposeShaderResourceBindings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::detail::exposeShaderResourceBindings </td>
+          <td>(</td>
+          <td class="paramtype">ssq::Table &amp;&#160;</td>
+          <td class="paramname"><em>table</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ssq::Class &amp;&#160;</td>
+          <td class="paramname"><em>cls</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Expose shader resource bindings. </p>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a8a63df313532fa1e0e9a9727141f8120adfdc5ea2a7a33aa4bde76e09aecd8d07">eve::graphics::Graphics::Aces</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a671e512d786143edcb6f1e22323f81fba06b9281e396db002010bde1de57262eb">eve::graphics::Graphics::Auto</a>, <a class="el" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a8a63df313532fa1e0e9a9727141f8120a54a029401a59d2e99c39c91c8a645fd7">eve::graphics::Graphics::Filmic</a>, <a class="el" href="namespaceeve_1_1graphics.html#a1e6e43509a54ede476ec9c0422fb0e27a857bd16f4f1b99f98540e6cc46bbf584">eve::graphics::GaussianPyramid</a>, <a class="el" href="namespaceeve_1_1graphics.html#a1e6e43509a54ede476ec9c0422fb0e27aefa1c471a4c8ac492b3c087c4e3ef2dc">eve::graphics::GaussianScatter</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a2cb6059c7904f2d4b921fac4b9735ff3">eve::graphics::Graphics::getDisplayPaperWhiteNits()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a4b7c107ccdf386e4eb2bc598b2c3a86b">eve::graphics::Graphics::getDisplayPeakNits()</a>, <a class="el" href="SceneVisibilityProvider_8cpp.html#a7b4888a79ec6bf11e4dab85b0657ac78">graphics</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a671e512d786143edcb6f1e22323f81fbaddf9c15aeea6aa8388890e87b892cf17">eve::graphics::Graphics::Hdr10</a>, <a class="el" href="BlackHole_8cpp.html#a2118076db8e8f8a25c2376e1d4acfb67">intensity</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a635fe82f6d41d77083e3fddd5fdde99b">eve::graphics::Graphics::isDisplayHdrActive()</a>, <a class="el" href="TreeMesh_8cpp.html#a1d10e252e778731e59f0f71afd7e727e">iterations</a>, <a class="el" href="namespaceeve_1_1graphics.html#a1e6e43509a54ede476ec9c0422fb0e27a4339be88a732fef356b8a85472d7b153">eve::graphics::KarisTent</a>, <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a8a63df313532fa1e0e9a9727141f8120a6adf97f83acf6453d4a6a4b1070f3754">eve::graphics::Graphics::None</a>, <a class="el" href="namespaceeve_1_1script.html#ac3b6f94120aaac0606b048042b94ec36">eve::script::projectResult()</a>, <a class="el" href="CherryBlossoms_8cpp.html#aed6cd72877a3f7734c06e5842740be4b">scatter</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a671e512d786143edcb6f1e22323f81fbadd4c2a8418ab27d7ef3100411899b790">eve::graphics::Graphics::ScRgb</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a671e512d786143edcb6f1e22323f81fba5e8b4e08625f665f0ef915c49bb45162">eve::graphics::Graphics::Sdr</a>, <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="namespaceeve_1_1graphics.html#a8fad31304ce761b9d053ff7e7c8dc0c7">eve::graphics::validateBloomFilterSettings()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a> , 以及 <a class="el" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1graphics.html#aa1508a4d7b736b2c4b31103a1f88bf61">eve::graphics::exposeShaderScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="aa3f4fde74d86c48d1926cd89ad296888" name="aa3f4fde74d86c48d1926cd89ad296888"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3f4fde74d86c48d1926cd89ad296888">&#9670;&#160;</a></span>modelFromTransform()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a74b09fdcf18b26aea79409bf319c562c">EVENGINE_API_BACKENDS</a> glm::mat4 eve::graphics::detail::modelFromTransform </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1Renderable3D_1_1Transform3D.html">Renderable3D::Transform3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolve the value-owned scene world matrix or the local TRS on the render thread. </p>
+
+<p class="reference">引用了 <a class="el" href="ActionGuidePack_8cpp.html#ac92982379801b37a18b5ef8cccba0e6b">m</a>, <a class="el" href="namespaceeve_1_1graphics_1_1detail.html#aa3f4fde74d86c48d1926cd89ad296888">modelFromTransform()</a> , 以及 <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1decal_1_1DecalManager.html#a53f3c372f3d2c1ce0d2f57fb32a3d0b5">eve::decal::DecalManager::configureModelAnchor()</a>, <a class="el" href="classeve_1_1decal_1_1DecalManager.html#ac18c27cd8e8e862155004cf991ec7460">eve::decal::DecalManager::drawAll()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ae832b2a400139d48edcab45cd7be4a0b">eve::graphics::vulkan::Graphics::InspectionService::freeze()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1GuideCaptureService.html#aeb04c02d0499f0bdb9406023c9e6fc56">eve::graphics::vulkan::Graphics::GuideCaptureService::freeze()</a>, <a class="el" href="namespaceeve_1_1graphics_1_1detail.html#aa3f4fde74d86c48d1926cd89ad296888">modelFromTransform()</a> , 以及 <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>.</p>
+
+</div>
+</div>
+<a id="addcef299a50ca3bd6086aaec4939d19e" name="addcef299a50ca3bd6086aaec4939d19e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#addcef299a50ca3bd6086aaec4939d19e">&#9670;&#160;</a></span>opticalSample()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1graphics_1_1SkyAtmosphereParameters.html">SkyAtmosphereParameters</a> eve::graphics::detail::opticalSample </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1graphics_1_1SkyAtmosphereParameters.html">SkyAtmosphereParameters</a>&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1SkyDaylightLayer.html">SkyDaylightLayer</a> &amp;&#160;</td>
+          <td class="paramname"><em>d</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>sunY</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pure clear/manual optical projection. Inputs are validated authored values and sun Y in [-1,1]. </p>
+
+<p class="reference">引用了 <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a> , 以及 <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1SkyAtmospherePass.html#ab1bfb05b31a022c6fe71c2ab468a0c02">eve::graphics::SkyAtmospherePass::prepare()</a>.</p>
+
+</div>
+</div>
+<a id="a0028ea1972e69be8a3480d1991ba0682" name="a0028ea1972e69be8a3480d1991ba0682"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0028ea1972e69be8a3480d1991ba0682">&#9670;&#160;</a></span>prepareViewResources()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::detail::prepareViewResources </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;&#160;</td>
+          <td class="paramname"><em>graphics</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::mat4 &amp;&#160;</td>
+          <td class="paramname"><em>viewProjection</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>eye</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Dispatch preparers before opening the destination; no callbacks means success. @thread <a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> thread, non-reentrant. No locks are held while invoking callbacks. @lifetime Borrowed graphics and camera values are valid only through this call. </p>
+<dl class="section return"><dt>返回</dt><dd>First failure; no remaining preparers or destination draw are executed. @cost Sum of registered preparation costs; unchanged inputs may use provider caches. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="BattleControl_8cpp.html#aeab8fb65bf7593cd8b7f00fb67d2dc09">entries</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="RenderSystem3D_8cpp.html#a420d8d8ece65c00c51be184d896cdca9">eye</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="SceneVisibilityProvider_8cpp.html#a7b4888a79ec6bf11e4dab85b0657ac78">graphics</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aa013d51c66825c9ded728bdb912a1fab">eve::graphics::RenderSystem3D::render()</a>.</p>
+
+</div>
+</div>
+<a id="a99931b03c06555c8f818f673a4aa7c66" name="a99931b03c06555c8f818f673a4aa7c66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99931b03c06555c8f818f673a4aa7c66">&#9670;&#160;</a></span>readShaderStageFile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; std::uint32_t &gt; &gt; eve::graphics::detail::readShaderStageFile </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads shader stage file. </p>
+
+<p class="reference">引用了 <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="Confetti_8cpp.html#ac0c69854be0f25918d8cfaaa932feda9">fs</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a> , 以及 <a class="el" href="CoinCollect_8cpp.html#a2ce3843661c348e624677967d45f882a">words</a>.</p>
+
+</div>
+</div>
+<a id="ab8fc9da8f19f8992a9d918020b491b09" name="ab8fc9da8f19f8992a9d918020b491b09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8fc9da8f19f8992a9d918020b491b09">&#9670;&#160;</a></span>sphereStretch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a74b09fdcf18b26aea79409bf319c562c">EVENGINE_API_BACKENDS</a> float eve::graphics::detail::sphereStretch </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1Renderable3D_1_1Transform3D.html">Renderable3D::Transform3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Conservative sphere stretch; preserves culling under scene-parent shear. </p>
+
+<p class="reference">引用了 <a class="el" href="ScriptStructure_8cpp.html#ac5576b929fdb34318247315900441b69">column</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a> , 以及 <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aa013d51c66825c9ded728bdb912a1fab">eve::graphics::RenderSystem3D::render()</a>.</p>
+
+</div>
+</div>
+<a id="a57685818e214e6b3dc2684b414564b2a" name="a57685818e214e6b3dc2684b414564b2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57685818e214e6b3dc2684b414564b2a">&#9670;&#160;</a></span>validateInstancedRenderable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::detail::validateInstancedRenderable </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1Renderable3D_1_1MeshRenderer.html">Renderable3D::MeshRenderer</a> &amp;&#160;</td>
+          <td class="paramname"><em>mr</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate instanced renderable. </p>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1graphics_1_1Shader.html#a325f44434c2b5e57b6a86354433df519a106d01e1fa7f0585e524e6a0e3baf866">eve::graphics::Shader::eMesh3D</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RenderSystem3D_8cpp.html#a36e5cf87735a845c3dce5817abf63e69">mr</a>, <a class="el" href="RenderSystem3D_8cpp.html#ac7373354f9cc35f76804c73d4c98781c">shader</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aa013d51c66825c9ded728bdb912a1fab">eve::graphics::RenderSystem3D::render()</a> , 以及 <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html#a326df2ea9b89b0e6f325f54af01ceed7">eve::graphics::Renderable3D::setInstanceRange()</a>.</p>
+
+</div>
+</div>
+<a id="a53c41d5386c6afee555b2b98a9632536" name="a53c41d5386c6afee555b2b98a9632536"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53c41d5386c6afee555b2b98a9632536">&#9670;&#160;</a></span>validateResourceShaderStages()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::detail::validateResourceShaderStages </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>vertex</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>fragment</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1ShaderResourceInputs.html">ShaderResourceInputs</a> &amp;&#160;</td>
+          <td class="paramname"><em>inputs</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate resource shader stages. </p>
+
+<p class="reference">引用了 <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GridGraph_8cpp.html#a0bf444cb227a40151be0b5220b5b92bf">inputs</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a> , 以及 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a30ce1abe2a63dcce6b6421c436957652">eve::graphics::vulkan::Graphics::replaceMeshShaderResources()</a> , 以及 <a class="el" href="namespaceeve_1_1graphics_1_1vulkan.html#aa876ae817692efd9c06ec42365b4e2b8">eve::graphics::vulkan::validateMeshResourceShaderReload()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">变量说明</h2>
+<a id="ab99275b95548c7bcabc160a93903f399" name="ab99275b95548c7bcabc160a93903f399"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab99275b95548c7bcabc160a93903f399">&#9670;&#160;</a></span>OpticalLayers</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr unsigned eve::graphics::detail::OpticalLayers = 81</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1SkyAtmospherePass.html#ab1bfb05b31a022c6fe71c2ab468a0c02">eve::graphics::SkyAtmospherePass::prepare()</a>.</p>
+
+</div>
+</div>
+<a id="af95508716e6d7775c1af8355fc4e6bd9" name="af95508716e6d7775c1af8355fc4e6bd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af95508716e6d7775c1af8355fc4e6bd9">&#9670;&#160;</a></span>OpticalMaximum</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr float eve::graphics::detail::OpticalMaximum = .32<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1SkyAtmospherePass.html#ab1bfb05b31a022c6fe71c2ab468a0c02">eve::graphics::SkyAtmospherePass::prepare()</a>.</p>
+
+</div>
+</div>
+<a id="a98a2490c7fd7df74082a1ca48cf4c256" name="a98a2490c7fd7df74082a1ca48cf4c256"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98a2490c7fd7df74082a1ca48cf4c256">&#9670;&#160;</a></span>OpticalMinimum</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr float eve::graphics::detail::OpticalMinimum = -.08<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1SkyAtmospherePass.html#ab1bfb05b31a022c6fe71c2ab468a0c02">eve::graphics::SkyAtmospherePass::prepare()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

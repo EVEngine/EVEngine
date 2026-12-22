@@ -1,0 +1,440 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::physics::trajectory::BoneColliderDefinition Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics.html">physics</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics_1_1trajectory.html">trajectory</a></li><li class="navelem"><a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html">BoneColliderDefinition</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::physics::trajectory::BoneColliderDefinition Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Catalog entry that binds a sphere or capsule to named attachment points.  
+ <a href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#details">More...</a></p>
+
+<p><code>#include &lt;BoneCollider.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a4304c542d47acc76f9c4af49694a7aab" id="r_a4304c542d47acc76f9c4af49694a7aab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a4304c542d47acc76f9c4af49694a7aab">validate</a> () const</td></tr>
+<tr class="memdesc:a4304c542d47acc76f9c4af49694a7aab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reject empty ids, non-finite dimensions, or inconsistent shape fields.  <br /></td></tr>
+<tr class="separator:a4304c542d47acc76f9c4af49694a7aab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a337836c13370b139ce1c65e77e4b1b05" id="r_a337836c13370b139ce1c65e77e4b1b05"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a337836c13370b139ce1c65e77e4b1b05">colliderId</a></td></tr>
+<tr class="memdesc:a337836c13370b139ce1c65e77e4b1b05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable catalog id (e.g. weapon.blade, hand.L).  <br /></td></tr>
+<tr class="separator:a337836c13370b139ce1c65e77e4b1b05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4972568033b761bd9c824c2aabc7446b" id="r_a4972568033b761bd9c824c2aabc7446b"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a4972568033b761bd9c824c2aabc7446b">boneName</a></td></tr>
+<tr class="memdesc:a4972568033b761bd9c824c2aabc7446b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Primary / start attachment name resolved by <a class="el" href="classeve_1_1IAttachmentPointSource.html" title="Read-only cross-module contract for sampling named animated attachment points. @ownership Implementat...">IAttachmentPointSource</a>.  <br /></td></tr>
+<tr class="separator:a4972568033b761bd9c824c2aabc7446b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f416ab45bd9b68cbee5a261276cdc3f" id="r_a0f416ab45bd9b68cbee5a261276cdc3f"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a0f416ab45bd9b68cbee5a261276cdc3f">endBoneName</a></td></tr>
+<tr class="memdesc:a0f416ab45bd9b68cbee5a261276cdc3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional second attachment for dual-socket capsules. Empty means a single-bone capsule axis along local +Y through the center.  <br /></td></tr>
+<tr class="separator:a0f416ab45bd9b68cbee5a261276cdc3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8300a8523c5585d0c127a652b3a2640d" id="r_a8300a8523c5585d0c127a652b3a2640d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1physics_1_1trajectory.html#a8663d3e56a620753d850a83825f7c204">BoneColliderShapeKind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a8300a8523c5585d0c127a652b3a2640d">kind</a> = <a class="el" href="namespaceeve_1_1physics_1_1trajectory.html#a8663d3e56a620753d850a83825f7c204ab7095f057db3fefa7325ad93a04e14fd">BoneColliderShapeKind::Sphere</a></td></tr>
+<tr class="separator:a8300a8523c5585d0c127a652b3a2640d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a931417a8fe4deb36ce21e8e66f1e792e" id="r_a931417a8fe4deb36ce21e8e66f1e792e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a931417a8fe4deb36ce21e8e66f1e792e">radius</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:a931417a8fe4deb36ce21e8e66f1e792e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-negative finite collision radius in meters.  <br /></td></tr>
+<tr class="separator:a931417a8fe4deb36ce21e8e66f1e792e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c0feb4c01185b5261281f1caa3a30cd" id="r_a8c0feb4c01185b5261281f1caa3a30cd"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a8c0feb4c01185b5261281f1caa3a30cd">halfHeight</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:a8c0feb4c01185b5261281f1caa3a30cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Half-length along local +Y for single-bone capsules; ignored otherwise.  <br /></td></tr>
+<tr class="separator:a8c0feb4c01185b5261281f1caa3a30cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a904fb78a7fd04cc04d46d32cc4bef0fd" id="r_a904fb78a7fd04cc04d46d32cc4bef0fd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1AttachmentPoint.html">AttachmentPoint</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a904fb78a7fd04cc04d46d32cc4bef0fd">localOffset</a> {}</td></tr>
+<tr class="memdesc:a904fb78a7fd04cc04d46d32cc4bef0fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Local offset on <code>boneName</code> (sphere center or capsule start/center).  <br /></td></tr>
+<tr class="separator:a904fb78a7fd04cc04d46d32cc4bef0fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af89c3a9cda84bac8ebd5b6bc7baf57ae" id="r_af89c3a9cda84bac8ebd5b6bc7baf57ae"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1AttachmentPoint.html">AttachmentPoint</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#af89c3a9cda84bac8ebd5b6bc7baf57ae">endLocalOffset</a> {}</td></tr>
+<tr class="memdesc:af89c3a9cda84bac8ebd5b6bc7baf57ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Local offset on <code>endBoneName</code> for dual-socket capsules.  <br /></td></tr>
+<tr class="separator:af89c3a9cda84bac8ebd5b6bc7baf57ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95a3143493e0618f6917f0b833e637a7" id="r_a95a3143493e0618f6917f0b833e637a7"><td class="memItemLeft" align="right" valign="top">std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a95a3143493e0618f6917f0b833e637a7">categoryBits</a> = 0xFFFFFFFFu</td></tr>
+<tr class="memdesc:a95a3143493e0618f6917f0b833e637a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query category bits applied during sweeps.  <br /></td></tr>
+<tr class="separator:a95a3143493e0618f6917f0b833e637a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b599673b9bcd692adfe1d130fa4ec0c" id="r_a7b599673b9bcd692adfe1d130fa4ec0c"><td class="memItemLeft" align="right" valign="top">std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a7b599673b9bcd692adfe1d130fa4ec0c">maskBits</a> = 0xFFFFFFFFu</td></tr>
+<tr class="memdesc:a7b599673b9bcd692adfe1d130fa4ec0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query mask bits applied during sweeps.  <br /></td></tr>
+<tr class="separator:a7b599673b9bcd692adfe1d130fa4ec0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af764c45cfd443b0ebb2d02328eac3ad5" id="r_af764c45cfd443b0ebb2d02328eac3ad5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#af764c45cfd443b0ebb2d02328eac3ad5">ignoredBodyId</a> = -1</td></tr>
+<tr class="memdesc:af764c45cfd443b0ebb2d02328eac3ad5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional body id ignored by sweeps (-1 = none).  <br /></td></tr>
+<tr class="separator:af764c45cfd443b0ebb2d02328eac3ad5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c2647331e6646cc88af19dc3981fd15" id="r_a6c2647331e6646cc88af19dc3981fd15"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a6c2647331e6646cc88af19dc3981fd15">maxHits</a> = 8</td></tr>
+<tr class="memdesc:a6c2647331e6646cc88af19dc3981fd15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum <a class="el" href="classeve_1_1physics_1_1World3D.html" title="Box3D rigid-body world. Script coordinates are meters (Box3D native), unlike 2D World which uses pixe...">World3D</a> cast results retained per armed collider per frame.  <br /></td></tr>
+<tr class="separator:a6c2647331e6646cc88af19dc3981fd15"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Catalog entry that binds a sphere or capsule to named attachment points. </p>
+<p>Sphere samples <code>boneName</code> once with <code>localOffset</code>. Capsule either:</p><ul>
+<li>samples the same bone twice with <code>localOffset ± (0, halfHeight, 0)</code> when <code>endBoneName</code> is empty (<a class="el" href="classeve_1_1physics_1_1Physics.html" title="Physics module — Box2D (2D) + Box3D (3D) rigid bodies and SPH fluid. Script: physics &lt;- eve....">Physics</a> Asset style), or</li>
+<li>samples <code>boneName</code>/<code>endBoneName</code> with their local offsets (weapon-blade / dual-socket sweep style, matching UE5 anim-notify traces).</li>
+</ul>
+<p>Filter bits mirror <a class="el" href="classeve_1_1physics_1_1World3D.html" title="Box3D rigid-body world. Script coordinates are meters (Box3D native), unlike 2D World which uses pixe...">World3D</a> query category/mask; they are applied only for the duration of each sweep and do not mutate persistent world defaults. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a4304c542d47acc76f9c4af49694a7aab" name="a4304c542d47acc76f9c4af49694a7aab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4304c542d47acc76f9c4af49694a7aab">&#9670;&#160;</a></span>validate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::physics::trajectory::BoneColliderDefinition::validate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reject empty ids, non-finite dimensions, or inconsistent shape fields. </p>
+<dl class="section return"><dt>Returns</dt><dd>Applied when valid; InvalidArgument otherwise. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a4972568033b761bd9c824c2aabc7446b">boneName</a>, <a class="el" href="namespaceeve_1_1physics_1_1trajectory.html#a8663d3e56a620753d850a83825f7c204a4880c0f12c06dd6d142e7a40b041bf1a">eve::physics::trajectory::Capsule</a>, <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a337836c13370b139ce1c65e77e4b1b05">colliderId</a>, <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a0f416ab45bd9b68cbee5a261276cdc3f">endBoneName</a>, <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#af89c3a9cda84bac8ebd5b6bc7baf57ae">endLocalOffset</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a8c0feb4c01185b5261281f1caa3a30cd">halfHeight</a>, <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#af764c45cfd443b0ebb2d02328eac3ad5">ignoredBodyId</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a8300a8523c5585d0c127a652b3a2640d">kind</a>, <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a904fb78a7fd04cc04d46d32cc4bef0fd">localOffset</a>, <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a6c2647331e6646cc88af19dc3981fd15">maxHits</a>, <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a931417a8fe4deb36ce21e8e66f1e792e">radius</a>, <a class="el" href="namespaceeve_1_1physics_1_1trajectory.html#a8663d3e56a620753d850a83825f7c204ab7095f057db3fefa7325ad93a04e14fd">eve::physics::trajectory::Sphere</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="structeve_1_1AttachmentPoint.html#afb2808892b366717972183e120712dc8">eve::AttachmentPoint::x</a>, <a class="el" href="structeve_1_1AttachmentPoint.html#afc3eaf48ea7281d730acb8ce149e20be">eve::AttachmentPoint::y</a>, and <a class="el" href="structeve_1_1AttachmentPoint.html#a84d8607778b11b95ae6716fb1868f257">eve::AttachmentPoint::z</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a4972568033b761bd9c824c2aabc7446b" name="a4972568033b761bd9c824c2aabc7446b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4972568033b761bd9c824c2aabc7446b">&#9670;&#160;</a></span>boneName</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::physics::trajectory::BoneColliderDefinition::boneName</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Primary / start attachment name resolved by <a class="el" href="classeve_1_1IAttachmentPointSource.html" title="Read-only cross-module contract for sampling named animated attachment points. @ownership Implementat...">IAttachmentPointSource</a>. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a4304c542d47acc76f9c4af49694a7aab">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a95a3143493e0618f6917f0b833e637a7" name="a95a3143493e0618f6917f0b833e637a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95a3143493e0618f6917f0b833e637a7">&#9670;&#160;</a></span>categoryBits</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint32_t eve::physics::trajectory::BoneColliderDefinition::categoryBits = 0xFFFFFFFFu</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Query category bits applied during sweeps. </p>
+
+</div>
+</div>
+<a id="a337836c13370b139ce1c65e77e4b1b05" name="a337836c13370b139ce1c65e77e4b1b05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a337836c13370b139ce1c65e77e4b1b05">&#9670;&#160;</a></span>colliderId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::physics::trajectory::BoneColliderDefinition::colliderId</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Stable catalog id (e.g. weapon.blade, hand.L). </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a4304c542d47acc76f9c4af49694a7aab">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a0f416ab45bd9b68cbee5a261276cdc3f" name="a0f416ab45bd9b68cbee5a261276cdc3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f416ab45bd9b68cbee5a261276cdc3f">&#9670;&#160;</a></span>endBoneName</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::physics::trajectory::BoneColliderDefinition::endBoneName</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Optional second attachment for dual-socket capsules. Empty means a single-bone capsule axis along local +Y through the center. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a4304c542d47acc76f9c4af49694a7aab">validate()</a>.</p>
+
+</div>
+</div>
+<a id="af89c3a9cda84bac8ebd5b6bc7baf57ae" name="af89c3a9cda84bac8ebd5b6bc7baf57ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af89c3a9cda84bac8ebd5b6bc7baf57ae">&#9670;&#160;</a></span>endLocalOffset</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1AttachmentPoint.html">AttachmentPoint</a> eve::physics::trajectory::BoneColliderDefinition::endLocalOffset {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Local offset on <code>endBoneName</code> for dual-socket capsules. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a4304c542d47acc76f9c4af49694a7aab">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a8c0feb4c01185b5261281f1caa3a30cd" name="a8c0feb4c01185b5261281f1caa3a30cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c0feb4c01185b5261281f1caa3a30cd">&#9670;&#160;</a></span>halfHeight</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::trajectory::BoneColliderDefinition::halfHeight = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Half-length along local +Y for single-bone capsules; ignored otherwise. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a4304c542d47acc76f9c4af49694a7aab">validate()</a>.</p>
+
+</div>
+</div>
+<a id="af764c45cfd443b0ebb2d02328eac3ad5" name="af764c45cfd443b0ebb2d02328eac3ad5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af764c45cfd443b0ebb2d02328eac3ad5">&#9670;&#160;</a></span>ignoredBodyId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::physics::trajectory::BoneColliderDefinition::ignoredBodyId = -1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Optional body id ignored by sweeps (-1 = none). </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a4304c542d47acc76f9c4af49694a7aab">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a8300a8523c5585d0c127a652b3a2640d" name="a8300a8523c5585d0c127a652b3a2640d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8300a8523c5585d0c127a652b3a2640d">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1physics_1_1trajectory.html#a8663d3e56a620753d850a83825f7c204">BoneColliderShapeKind</a> eve::physics::trajectory::BoneColliderDefinition::kind = <a class="el" href="namespaceeve_1_1physics_1_1trajectory.html#a8663d3e56a620753d850a83825f7c204ab7095f057db3fefa7325ad93a04e14fd">BoneColliderShapeKind::Sphere</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a4304c542d47acc76f9c4af49694a7aab">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a904fb78a7fd04cc04d46d32cc4bef0fd" name="a904fb78a7fd04cc04d46d32cc4bef0fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a904fb78a7fd04cc04d46d32cc4bef0fd">&#9670;&#160;</a></span>localOffset</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1AttachmentPoint.html">AttachmentPoint</a> eve::physics::trajectory::BoneColliderDefinition::localOffset {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Local offset on <code>boneName</code> (sphere center or capsule start/center). </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a4304c542d47acc76f9c4af49694a7aab">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a7b599673b9bcd692adfe1d130fa4ec0c" name="a7b599673b9bcd692adfe1d130fa4ec0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b599673b9bcd692adfe1d130fa4ec0c">&#9670;&#160;</a></span>maskBits</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint32_t eve::physics::trajectory::BoneColliderDefinition::maskBits = 0xFFFFFFFFu</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Query mask bits applied during sweeps. </p>
+
+</div>
+</div>
+<a id="a6c2647331e6646cc88af19dc3981fd15" name="a6c2647331e6646cc88af19dc3981fd15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c2647331e6646cc88af19dc3981fd15">&#9670;&#160;</a></span>maxHits</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::physics::trajectory::BoneColliderDefinition::maxHits = 8</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Maximum <a class="el" href="classeve_1_1physics_1_1World3D.html" title="Box3D rigid-body world. Script coordinates are meters (Box3D native), unlike 2D World which uses pixe...">World3D</a> cast results retained per armed collider per frame. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a4304c542d47acc76f9c4af49694a7aab">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a931417a8fe4deb36ce21e8e66f1e792e" name="a931417a8fe4deb36ce21e8e66f1e792e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a931417a8fe4deb36ce21e8e66f1e792e">&#9670;&#160;</a></span>radius</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::trajectory::BoneColliderDefinition::radius = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Non-negative finite collision radius in meters. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1trajectory_1_1BoneColliderDefinition.html#a4304c542d47acc76f9c4af49694a7aab">validate()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/physics/trajectory/<a class="el" href="BoneCollider_8h.html">BoneCollider.h</a></li>
+<li>src/modules/physics/trajectory/<a class="el" href="BoneCollider_8cpp.html">BoneCollider.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

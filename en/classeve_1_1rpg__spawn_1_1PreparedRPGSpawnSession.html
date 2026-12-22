@@ -1,0 +1,428 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rpg_spawn::PreparedRPGSpawnSession Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rpg__spawn.html">rpg_spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html">PreparedRPGSpawnSession</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rpg_spawn::PreparedRPGSpawnSession Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>CPU-only isolated session candidate; saved actors materialize during commit, not preparation. @ownership Owns exact admitted facts, fresh Table/core/factory/providers and remapped pending input. Cancellation releases only unpublished local data. No actor capability registration occurs during preparation. @thread Simulation/content owner thread; callbacks must not move/destroy an active operation's owners.  
+ <a href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html#details">More...</a></p>
+
+<p><code>#include &lt;RPGSpawnSession.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab30a3b657c24afec669acd71d4fecc8d" id="r_ab30a3b657c24afec669acd71d4fecc8d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html#ab30a3b657c24afec669acd71d4fecc8d">~PreparedRPGSpawnSession</a> ()</td></tr>
+<tr class="memdesc:ab30a3b657c24afec669acd71d4fecc8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel the unpublished candidate.  <br /></td></tr>
+<tr class="separator:ab30a3b657c24afec669acd71d4fecc8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac85632b4da7f14c89e3ed52f3bfdca28" id="r_ac85632b4da7f14c89e3ed52f3bfdca28"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html#ac85632b4da7f14c89e3ed52f3bfdca28">PreparedRPGSpawnSession</a> (<a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html">PreparedRPGSpawnSession</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:ac85632b4da7f14c89e3ed52f3bfdca28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer candidate ownership.  <br /></td></tr>
+<tr class="separator:ac85632b4da7f14c89e3ed52f3bfdca28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abed877110700e711c15afc9ad24117c1" id="r_abed877110700e711c15afc9ad24117c1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html">PreparedRPGSpawnSession</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html#abed877110700e711c15afc9ad24117c1">operator=</a> (<a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html">PreparedRPGSpawnSession</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:abed877110700e711c15afc9ad24117c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel previous candidate and transfer ownership.  <br /></td></tr>
+<tr class="separator:abed877110700e711c15afc9ad24117c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a32290a685b5e025289b8538342ad5e08" id="r_a32290a685b5e025289b8538342ad5e08"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html#a32290a685b5e025289b8538342ad5e08">PreparedRPGSpawnSession</a> (const <a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html">PreparedRPGSpawnSession</a> &amp;)=delete</td></tr>
+<tr class="separator:a32290a685b5e025289b8538342ad5e08"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6154f8a306dca63d1e58b06c1a82ee3e" id="r_a6154f8a306dca63d1e58b06c1a82ee3e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html">PreparedRPGSpawnSession</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html#a6154f8a306dca63d1e58b06c1a82ee3e">operator=</a> (const <a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html">PreparedRPGSpawnSession</a> &amp;)=delete</td></tr>
+<tr class="separator:a6154f8a306dca63d1e58b06c1a82ee3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a72f1d9213254e52316647ece862c0fa2" id="r_a72f1d9213254e52316647ece862c0fa2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnSession.html">RPGSpawnSession</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html#a72f1d9213254e52316647ece862c0fa2">commit</a> (std::unique_ptr&lt; <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnSession.html">RPGSpawnSession</a> &gt; &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>)</td></tr>
+<tr class="memdesc:a72f1d9213254e52316647ece862c0fa2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Materialize saved actors atomically, revoke the idle old core, then exchange the session owner once.  <br /></td></tr>
+<tr class="separator:a72f1d9213254e52316647ece862c0fa2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a40d98c59a9fd957f287e696b78bad361" id="r_a40d98c59a9fd957f287e696b78bad361"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html">PreparedRPGSpawnSession</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html#a40d98c59a9fd957f287e696b78bad361">prepare</a> (const <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &amp;bundle, <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> saveEpoch, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;hashProvider, std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn_1_1ISpawnPlacement.html">spawn::ISpawnPlacement</a> &gt; <a class="el" href="OceanRenderBindings_8cpp.html#affe8e1c4588001671d53bc2e64d5ccef">placement</a>, std::shared_ptr&lt; const <a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">rpg::SkillConditionBindings</a> &gt; conditions={})</td></tr>
+<tr class="memdesc:a40d98c59a9fd957f287e696b78bad361"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify a complete bundle and bind an isolated session without creating saved actors.  <br /></td></tr>
+<tr class="separator:a40d98c59a9fd957f287e696b78bad361"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>CPU-only isolated session candidate; saved actors materialize during commit, not preparation. @ownership Owns exact admitted facts, fresh Table/core/factory/providers and remapped pending input. Cancellation releases only unpublished local data. No actor capability registration occurs during preparation. @thread Simulation/content owner thread; callbacks must not move/destroy an active operation's owners. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ab30a3b657c24afec669acd71d4fecc8d" name="ab30a3b657c24afec669acd71d4fecc8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab30a3b657c24afec669acd71d4fecc8d">&#9670;&#160;</a></span>~PreparedRPGSpawnSession()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg_spawn::PreparedRPGSpawnSession::~PreparedRPGSpawnSession </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cancel the unpublished candidate. </p>
+
+</div>
+</div>
+<a id="ac85632b4da7f14c89e3ed52f3bfdca28" name="ac85632b4da7f14c89e3ed52f3bfdca28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac85632b4da7f14c89e3ed52f3bfdca28">&#9670;&#160;</a></span>PreparedRPGSpawnSession() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg_spawn::PreparedRPGSpawnSession::PreparedRPGSpawnSession </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html">PreparedRPGSpawnSession</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer candidate ownership. </p>
+
+</div>
+</div>
+<a id="a32290a685b5e025289b8538342ad5e08" name="a32290a685b5e025289b8538342ad5e08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32290a685b5e025289b8538342ad5e08">&#9670;&#160;</a></span>PreparedRPGSpawnSession() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg_spawn::PreparedRPGSpawnSession::PreparedRPGSpawnSession </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html">PreparedRPGSpawnSession</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a72f1d9213254e52316647ece862c0fa2" name="a72f1d9213254e52316647ece862c0fa2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72f1d9213254e52316647ece862c0fa2">&#9670;&#160;</a></span>commit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnSession.html">RPGSpawnSession</a> &gt; &gt; eve::rpg_spawn::PreparedRPGSpawnSession::commit </td>
+          <td>(</td>
+          <td class="paramtype">std::unique_ptr&lt; <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnSession.html">RPGSpawnSession</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>target</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Materialize saved actors atomically, revoke the idle old core, then exchange the session owner once. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">target</td><td>Active session owner to replace, or null for initial publication; never changed on failure. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Retired previous session owner (possibly null), or failure retaining this candidate for retry. @ownership Caller receives old ownership for explicit disposal; its Table may still have external owners. Old leases are revoked before success returns. Observers stay with the retired owner and are never replayed. @thread Owner thread outside Views; target/candidate reentry rejects. No gameplay callbacks/events or locks. @cost Full saved actor materialization per commit attempt; final owner exchange and revocation allocate nothing. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Materialization staging failed, with target and candidate retained for retry. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="SceneCapabilities_8cpp.html#a368c5f76ae2a22edbe18b4d087195a3e">created</a>, <a class="el" href="RPGSpawnSession_8cpp.html#a3c83caf4edb832178a58839197fbe677">flag</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="ClimbingServices_8cpp.html#a7a610afa9ba24ee93c89fb822536d7de">retired</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+</div>
+</div>
+<a id="a6154f8a306dca63d1e58b06c1a82ee3e" name="a6154f8a306dca63d1e58b06c1a82ee3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6154f8a306dca63d1e58b06c1a82ee3e">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html">PreparedRPGSpawnSession</a> &amp; eve::rpg_spawn::PreparedRPGSpawnSession::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html">PreparedRPGSpawnSession</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abed877110700e711c15afc9ad24117c1" name="abed877110700e711c15afc9ad24117c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abed877110700e711c15afc9ad24117c1">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html">PreparedRPGSpawnSession</a> &amp; eve::rpg_spawn::PreparedRPGSpawnSession::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html">PreparedRPGSpawnSession</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cancel previous candidate and transfer ownership. </p>
+
+</div>
+</div>
+<a id="a40d98c59a9fd957f287e696b78bad361" name="a40d98c59a9fd957f287e696b78bad361"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40d98c59a9fd957f287e696b78bad361">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rpg__spawn_1_1PreparedRPGSpawnSession.html">PreparedRPGSpawnSession</a> &gt; eve::rpg_spawn::PreparedRPGSpawnSession::prepare </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &amp;&#160;</td>
+          <td class="paramname"><em>bundle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>saveEpoch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hashProvider</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn_1_1ISpawnPlacement.html">spawn::ISpawnPlacement</a> &gt;&#160;</td>
+          <td class="paramname"><em>placement</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">rpg::SkillConditionBindings</a> &gt;&#160;</td>
+          <td class="paramname"><em>conditions</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verify a complete bundle and bind an isolated session without creating saved actors. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bundle</td><td>Whole artifact copied before the first hash callback; pending cannot be overridden separately. </td></tr>
+    <tr><td class="paramname">placement</td><td>Actual owning spatial provider, validated before source binding; no map fallback is invented. </td></tr>
+    <tr><td class="paramname">conditions</td><td>Actual immutable policy owner, shared into admitted candidates; no policy is executed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Owning prepared session or failure without changing an existing runtime session or input artifact. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Supports the bundle's explicit safe RPG checkpoint scope, not map assets or full active RPG status/casts. @cost Whole bundle admission and source/provider/index preparation per restoration attempt. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Local preparation failed without actor publication. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="PhysicsBakeGraphics_8cpp.html#ac375d0a1084ffbf7c3556ced958281f8">bindings</a>, <a class="el" href="FireworkBurst_8cpp.html#a97ca34e6974f66d594be51b7070d3774">core</a>, <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnProviders.html#af58a95da73c61e5323a43cc0bb2f809b">eve::spawn::SpawnProviders::factory</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="Capability_8cpp.html#ad55031c6556322124ec04be72e3244de">impl</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a1dc9a436abd54baca15824359de55d16">pending</a>, <a class="el" href="OceanRenderBindings_8cpp.html#affe8e1c4588001671d53bc2e64d5ccef">placement</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnJointRestore.html#a0c2651f55a57fe660e7a9019e9cb2ed8">eve::rpg_spawn::RPGSpawnJointRestore::prepareBundle()</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#a39057d264027fe50aebd7d10fa099272">eve::rpg_spawn::RPGSpawnFactory::prepareRestored()</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="PixelFxActBindings_8cpp.html#a3913bdacdb94004a5d2f2f5bc3d64451">session</a>, and <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/rpg/spawn/<a class="el" href="RPGSpawnSession_8h.html">RPGSpawnSession.h</a></li>
+<li>src/modules/rpg/spawn/<a class="el" href="RPGSpawnSession_8cpp.html">RPGSpawnSession.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

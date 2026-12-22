@@ -1,0 +1,444 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::building_editing::BuildingEdgeCurveDragSession Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1building__editing.html">building_editing</a></li><li class="navelem"><a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html">BuildingEdgeCurveDragSession</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::building_editing::BuildingEdgeCurveDragSession Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>UI-neutral ray picking and drag state for one existing cubic building curve. @ownership Borrows the target; the caller must end/cancel before destroying it. @thread Viewport/editor thread only; callbacks are not retained or invoked.  
+ <a href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#details">More...</a></p>
+
+<p><code>#include &lt;BuildingTarget.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a119ffe7b925b2a7205c17baead8f2dff" id="r_a119ffe7b925b2a7205c17baead8f2dff"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#a119ffe7b925b2a7205c17baead8f2dff">BuildingEdgeCurveDragSession</a> (<a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html">BuildingPlacementTarget</a> *<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, std::string buildingId, int memberInstanceId, std::vector&lt; <a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurvePoint.html">BuildingEdgeCurvePoint</a> &gt; controlPoints, int subdivisions, std::string surfaceName={})</td></tr>
+<tr class="memdesc:a119ffe7b925b2a7205c17baead8f2dff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure an idle drag session from authoritative editor selection state.  <br /></td></tr>
+<tr class="separator:a119ffe7b925b2a7205c17baead8f2dff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9bf752fd329509ccf9637fb3a71c1b0" id="r_ac9bf752fd329509ccf9637fb3a71c1b0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurveDragPreview.html">BuildingEdgeCurveDragPreview</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#ac9bf752fd329509ccf9637fb3a71c1b0">beginDrag</a> (double rayOriginX, double rayOriginY, double rayOriginZ, double rayDirectionX, double rayDirectionY, double rayDirectionZ)</td></tr>
+<tr class="memdesc:ac9bf752fd329509ccf9637fb3a71c1b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pick and begin dragging the closest control sphere intersected by a world ray.  <br /></td></tr>
+<tr class="separator:ac9bf752fd329509ccf9637fb3a71c1b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed41edf2de870edb1e7389dc1c09a5e4" id="r_aed41edf2de870edb1e7389dc1c09a5e4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurveDragPreview.html">BuildingEdgeCurveDragPreview</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#aed41edf2de870edb1e7389dc1c09a5e4">updateDrag</a> (double rayOriginX, double rayOriginY, double rayOriginZ, double rayDirectionX, double rayDirectionY, double rayDirectionZ)</td></tr>
+<tr class="memdesc:aed41edf2de870edb1e7389dc1c09a5e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reproject a pointer ray onto the camera-facing drag plane and refresh the draft.  <br /></td></tr>
+<tr class="separator:aed41edf2de870edb1e7389dc1c09a5e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc01a3127ee23f99e3fb5c553f17c27a" id="r_abc01a3127ee23f99e3fb5c553f17c27a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1building__editing.html#a71c91ace00541b1e8bc911270e5562e5">DomainOperation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#abc01a3127ee23f99e3fb5c553f17c27a">finishDrag</a> ()</td></tr>
+<tr class="memdesc:abc01a3127ee23f99e3fb5c553f17c27a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the atomic replacement operation for the last valid draft and become idle.  <br /></td></tr>
+<tr class="separator:abc01a3127ee23f99e3fb5c553f17c27a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd067ec893408a9a1809bbabb17af585" id="r_afd067ec893408a9a1809bbabb17af585"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#afd067ec893408a9a1809bbabb17af585">cancelDrag</a> ()</td></tr>
+<tr class="memdesc:afd067ec893408a9a1809bbabb17af585"><td class="mdescLeft">&#160;</td><td class="mdescRight">Discard transient drag state without producing an operation.  <br /></td></tr>
+<tr class="separator:afd067ec893408a9a1809bbabb17af585"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afad6ece2e049967ad9b299656383204f" id="r_afad6ece2e049967ad9b299656383204f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#afad6ece2e049967ad9b299656383204f">isDragging</a> () const</td></tr>
+<tr class="memdesc:afad6ece2e049967ad9b299656383204f"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when dragging.  <br /></td></tr>
+<tr class="separator:afad6ece2e049967ad9b299656383204f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae3392f05e0d1223c3716b4e48397246c" id="r_ae3392f05e0d1223c3716b4e48397246c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#ae3392f05e0d1223c3716b4e48397246c">activeControlPointIndex</a> () const</td></tr>
+<tr class="memdesc:ae3392f05e0d1223c3716b4e48397246c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Active control point index.  <br /></td></tr>
+<tr class="separator:ae3392f05e0d1223c3716b4e48397246c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>UI-neutral ray picking and drag state for one existing cubic building curve. @ownership Borrows the target; the caller must end/cancel before destroying it. @thread Viewport/editor thread only; callbacks are not retained or invoked. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a119ffe7b925b2a7205c17baead8f2dff" name="a119ffe7b925b2a7205c17baead8f2dff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a119ffe7b925b2a7205c17baead8f2dff">&#9670;&#160;</a></span>BuildingEdgeCurveDragSession()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::building_editing::BuildingEdgeCurveDragSession::BuildingEdgeCurveDragSession </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html">BuildingPlacementTarget</a> *&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>buildingId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>memberInstanceId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurvePoint.html">BuildingEdgeCurvePoint</a> &gt;&#160;</td>
+          <td class="paramname"><em>controlPoints</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>subdivisions</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>surfaceName</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configure an idle drag session from authoritative editor selection state. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ae3392f05e0d1223c3716b4e48397246c" name="ae3392f05e0d1223c3716b4e48397246c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3392f05e0d1223c3716b4e48397246c">&#9670;&#160;</a></span>activeControlPointIndex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::building_editing::BuildingEdgeCurveDragSession::activeControlPointIndex </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Active control point index. </p>
+
+</div>
+</div>
+<a id="ac9bf752fd329509ccf9637fb3a71c1b0" name="ac9bf752fd329509ccf9637fb3a71c1b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9bf752fd329509ccf9637fb3a71c1b0">&#9670;&#160;</a></span>beginDrag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurveDragPreview.html">BuildingEdgeCurveDragPreview</a> &gt; eve::building_editing::BuildingEdgeCurveDragSession::beginDrag </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayOriginX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayOriginY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayOriginZ</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayDirectionX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayDirectionY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayDirectionZ</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pick and begin dragging the closest control sphere intersected by a world ray. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#afd067ec893408a9a1809bbabb17af585">cancelDrag()</a>, <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#af961816ef6e4014808e1c32de41b3d31">eve::building_editing::BuildingPlacementTarget::edgeCubicBezierGizmo()</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a60be6f7b3d0d908fcedf0842fd96c1f4">hit</a>, <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, <a class="el" href="structeve_1_1editing_1_1GizmoSnapshot.html#a8fcef1e64b91d5117e8328248c6769b2">eve::editing::GizmoSnapshot::primitives</a>, <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ac367ba5b7c9c3b66876251c418432c84">eve::editing::EditableTargetState::revision()</a>, and <a class="el" href="structeve_1_1editing_1_1GizmoSnapshot.html#a096db4a305b0a2afdc879c944392b0c1">eve::editing::GizmoSnapshot::status</a>.</p>
+
+</div>
+</div>
+<a id="afd067ec893408a9a1809bbabb17af585" name="afd067ec893408a9a1809bbabb17af585"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd067ec893408a9a1809bbabb17af585">&#9670;&#160;</a></span>cancelDrag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::building_editing::BuildingEdgeCurveDragSession::cancelDrag </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Discard transient drag state without producing an operation. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#ac9bf752fd329509ccf9637fb3a71c1b0">beginDrag()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#abc01a3127ee23f99e3fb5c553f17c27a">finishDrag()</a>, and <a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#aed41edf2de870edb1e7389dc1c09a5e4">updateDrag()</a>.</p>
+
+</div>
+</div>
+<a id="abc01a3127ee23f99e3fb5c553f17c27a" name="abc01a3127ee23f99e3fb5c553f17c27a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc01a3127ee23f99e3fb5c553f17c27a">&#9670;&#160;</a></span>finishDrag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1building__editing.html#a71c91ace00541b1e8bc911270e5562e5">DomainOperation</a> &gt; eve::building_editing::BuildingEdgeCurveDragSession::finishDrag </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Build the atomic replacement operation for the last valid draft and become idle. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#afd067ec893408a9a1809bbabb17af585">cancelDrag()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#a7100cca15f4e5012efc203cee6ca02e0">eve::building_editing::BuildingPlacementTarget::makeUpdateEdgeCubicBezier()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, and <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ac367ba5b7c9c3b66876251c418432c84">eve::editing::EditableTargetState::revision()</a>.</p>
+
+</div>
+</div>
+<a id="afad6ece2e049967ad9b299656383204f" name="afad6ece2e049967ad9b299656383204f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afad6ece2e049967ad9b299656383204f">&#9670;&#160;</a></span>isDragging()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::building_editing::BuildingEdgeCurveDragSession::isDragging </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when dragging. </p>
+
+</div>
+</div>
+<a id="aed41edf2de870edb1e7389dc1c09a5e4" name="aed41edf2de870edb1e7389dc1c09a5e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed41edf2de870edb1e7389dc1c09a5e4">&#9670;&#160;</a></span>updateDrag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1building__editing_1_1BuildingEdgeCurveDragPreview.html">BuildingEdgeCurveDragPreview</a> &gt; eve::building_editing::BuildingEdgeCurveDragSession::updateDrag </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayOriginX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayOriginY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayOriginZ</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayDirectionX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayDirectionY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rayDirectionZ</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reproject a pointer ray onto the camera-facing drag plane and refresh the draft. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1building__editing_1_1BuildingEdgeCurveDragSession.html#afd067ec893408a9a1809bbabb17af585">cancelDrag()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#a47d928cbae21cd06a48bd58c4266718f">eve::building_editing::BuildingPlacementTarget::curveLogicalPointFromWorld()</a>, <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, and <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ac367ba5b7c9c3b66876251c418432c84">eve::editing::EditableTargetState::revision()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/building/editing/<a class="el" href="BuildingTarget_8h.html">BuildingTarget.h</a></li>
+<li>src/modules/building/editing/<a class="el" href="BuildingCurveDrag_8cpp.html">BuildingCurveDrag.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

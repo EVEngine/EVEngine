@@ -1,0 +1,370 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::map_spawn::PreparedMapNavigation Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1map__spawn.html">map_spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html">PreparedMapNavigation</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1map__spawn_1_1PreparedMapNavigation-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::map_spawn::PreparedMapNavigation Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning navigation update captured outside the frame hot path; never retains a Map/entity pointer. @ownership Weak-observes its source session; cancellation only releases the immutable capture. @thread Simulation owner thread, no reentry or callbacks during publication.  
+ <a href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html#details">More...</a></p>
+
+<p><code>#include &lt;MapSpawnLoad.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__spawn_1_1PreparedMapNavigation_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aba00690e82e29cfb2fdd5961f9874d88" id="r_aba00690e82e29cfb2fdd5961f9874d88"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html#aba00690e82e29cfb2fdd5961f9874d88">~PreparedMapNavigation</a> ()</td></tr>
+<tr class="memdesc:aba00690e82e29cfb2fdd5961f9874d88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release an unpublished capture.  <br /></td></tr>
+<tr class="separator:aba00690e82e29cfb2fdd5961f9874d88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ddfa522be32cb19ca74ca1f5f473f1d" id="r_a8ddfa522be32cb19ca74ca1f5f473f1d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html#a8ddfa522be32cb19ca74ca1f5f473f1d">PreparedMapNavigation</a> (<a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html">PreparedMapNavigation</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a8ddfa522be32cb19ca74ca1f5f473f1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer the capture, leaving an empty token.  <br /></td></tr>
+<tr class="separator:a8ddfa522be32cb19ca74ca1f5f473f1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c412e564bcd71c43aa5cd6c1db60740" id="r_a4c412e564bcd71c43aa5cd6c1db60740"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html">PreparedMapNavigation</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html#a4c412e564bcd71c43aa5cd6c1db60740">operator=</a> (<a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html">PreparedMapNavigation</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a4c412e564bcd71c43aa5cd6c1db60740"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer the capture, cancelling the previous one.  <br /></td></tr>
+<tr class="separator:a4c412e564bcd71c43aa5cd6c1db60740"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2df006b6259151559e4855c5c37f930d" id="r_a2df006b6259151559e4855c5c37f930d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html#a2df006b6259151559e4855c5c37f930d">PreparedMapNavigation</a> (const <a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html">PreparedMapNavigation</a> &amp;)=delete</td></tr>
+<tr class="separator:a2df006b6259151559e4855c5c37f930d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8968bbbb152e80d3c751b8e52be6ac6d" id="r_a8968bbbb152e80d3c751b8e52be6ac6d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html">PreparedMapNavigation</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html#a8968bbbb152e80d3c751b8e52be6ac6d">operator=</a> (const <a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html">PreparedMapNavigation</a> &amp;)=delete</td></tr>
+<tr class="separator:a8968bbbb152e80d3c751b8e52be6ac6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2e71328cd6129b273dbc78cc31eb23c" id="r_aa2e71328cd6129b273dbc78cc31eb23c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1spawn.html#aae363104224ee53c1712a57bf5b47a3d">spawn::Change</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html#aa2e71328cd6129b273dbc78cc31eb23c">commit</a> (<a class="el" href="classeve_1_1map_1_1Map.html">map::Map</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>)</td></tr>
+<tr class="memdesc:aa2e71328cd6129b273dbc78cc31eb23c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publish only if Map owner, layer generation and tile revision still match the capture.  <br /></td></tr>
+<tr class="separator:aa2e71328cd6129b273dbc78cc31eb23c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a3938909bae87cbce5e75b8c35ed0a024" id="r_a3938909bae87cbce5e75b8c35ed0a024"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html#a3938909bae87cbce5e75b8c35ed0a024">MapSpawnSession</a></td></tr>
+<tr class="separator:a3938909bae87cbce5e75b8c35ed0a024"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning navigation update captured outside the frame hot path; never retains a Map/entity pointer. @ownership Weak-observes its source session; cancellation only releases the immutable capture. @thread Simulation owner thread, no reentry or callbacks during publication. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aba00690e82e29cfb2fdd5961f9874d88" name="aba00690e82e29cfb2fdd5961f9874d88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba00690e82e29cfb2fdd5961f9874d88">&#9670;&#160;</a></span>~PreparedMapNavigation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_spawn::PreparedMapNavigation::~PreparedMapNavigation </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release an unpublished capture. </p>
+
+</div>
+</div>
+<a id="a8ddfa522be32cb19ca74ca1f5f473f1d" name="a8ddfa522be32cb19ca74ca1f5f473f1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ddfa522be32cb19ca74ca1f5f473f1d">&#9670;&#160;</a></span>PreparedMapNavigation() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_spawn::PreparedMapNavigation::PreparedMapNavigation </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html">PreparedMapNavigation</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer the capture, leaving an empty token. </p>
+
+</div>
+</div>
+<a id="a2df006b6259151559e4855c5c37f930d" name="a2df006b6259151559e4855c5c37f930d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2df006b6259151559e4855c5c37f930d">&#9670;&#160;</a></span>PreparedMapNavigation() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_spawn::PreparedMapNavigation::PreparedMapNavigation </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html">PreparedMapNavigation</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="aa2e71328cd6129b273dbc78cc31eb23c" name="aa2e71328cd6129b273dbc78cc31eb23c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2e71328cd6129b273dbc78cc31eb23c">&#9670;&#160;</a></span>commit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1spawn.html#aae363104224ee53c1712a57bf5b47a3d">spawn::Change</a> &gt; eve::map_spawn::PreparedMapNavigation::commit </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map_1_1Map.html">map::Map</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Publish only if Map owner, layer generation and tile revision still match the capture. </p>
+<dl class="section return"><dt>Returns</dt><dd>Changed/Unchanged, or failure leaving the prior navigation intact. @ownership Borrows the same live Map only during this call. @cost Constant snapshot transfer plus metadata admission; grid copying belongs to preparation. </dd></dl>
+
+<p class="reference">References <a class="el" href="Coupling3DStep_8cpp.html#abcdfbe97af1ae63e815a492500972673">applied</a>, <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="namespaceeve_1_1spawn.html#aae363104224ee53c1712a57bf5b47a3da820dbd2b8f606aff866c0bbfb6b737c1">eve::spawn::Changed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AnimPose_8cpp.html#ad79b24850c2567c9ce2f14f608fb5669">space</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, and <a class="el" href="namespaceeve_1_1spawn.html#aae363104224ee53c1712a57bf5b47a3da5ff3c6978f87d96febfdc8ed3899a97e">eve::spawn::Unchanged</a>.</p>
+
+</div>
+</div>
+<a id="a8968bbbb152e80d3c751b8e52be6ac6d" name="a8968bbbb152e80d3c751b8e52be6ac6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8968bbbb152e80d3c751b8e52be6ac6d">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html">PreparedMapNavigation</a> &amp; eve::map_spawn::PreparedMapNavigation::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html">PreparedMapNavigation</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4c412e564bcd71c43aa5cd6c1db60740" name="a4c412e564bcd71c43aa5cd6c1db60740"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c412e564bcd71c43aa5cd6c1db60740">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html">PreparedMapNavigation</a> &amp; eve::map_spawn::PreparedMapNavigation::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html">PreparedMapNavigation</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer the capture, cancelling the previous one. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a3938909bae87cbce5e75b8c35ed0a024" name="a3938909bae87cbce5e75b8c35ed0a024"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3938909bae87cbce5e75b8c35ed0a024">&#9670;&#160;</a></span>MapSpawnSession</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1map__spawn_1_1MapSpawnSession.html">MapSpawnSession</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/map/spawn/<a class="el" href="MapSpawnLoad_8h.html">MapSpawnLoad.h</a></li>
+<li>src/modules/map/spawn/<a class="el" href="MapSpawnNavigation_8cpp.html">MapSpawnNavigation.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

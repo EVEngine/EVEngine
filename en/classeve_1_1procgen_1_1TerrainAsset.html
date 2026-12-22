@@ -1,0 +1,589 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::TerrainAsset Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html">TerrainAsset</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1procgen_1_1TerrainAsset-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::TerrainAsset Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Versioned, random-access terrain archive.  
+ <a href="classeve_1_1procgen_1_1TerrainAsset.html#details">More...</a></p>
+
+<p><code>#include &lt;TerrainAsset.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a287097fb8d14d01cbb1bcf9f02f2730d" id="r_a287097fb8d14d01cbb1bcf9f02f2730d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a287097fb8d14d01cbb1bcf9f02f2730d">open</a> (const uint8_t *data, size_t <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, std::string *<a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>=nullptr)</td></tr>
+<tr class="memdesc:a287097fb8d14d01cbb1bcf9f02f2730d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility operation that opens only the header and directory.  <br /></td></tr>
+<tr class="separator:a287097fb8d14d01cbb1bcf9f02f2730d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af3ab37082ac831d1cd01fda27221bb59" id="r_af3ab37082ac831d1cd01fda27221bb59"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#af3ab37082ac831d1cd01fda27221bb59">openSource</a> (std::shared_ptr&lt; const <a class="el" href="classeve_1_1procgen_1_1ITerrainArchiveSource.html">ITerrainArchiveSource</a> &gt; <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)</td></tr>
+<tr class="memdesc:af3ab37082ac831d1cd01fda27221bb59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open only EVTR metadata from a shared immutable random-access source.  <br /></td></tr>
+<tr class="separator:af3ab37082ac831d1cd01fda27221bb59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a47b5cd19ba9049c27dd581ad603ed399" id="r_a47b5cd19ba9049c27dd581ad603ed399"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a47b5cd19ba9049c27dd581ad603ed399">loadChunk</a> (int chunkX, int chunkY, <a class="el" href="structeve_1_1procgen_1_1TerrainChunkData.html">TerrainChunkData</a> &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, std::string *<a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>=nullptr) const</td></tr>
+<tr class="memdesc:a47b5cd19ba9049c27dd581ad603ed399"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility operation that loads and verifies one chunk.  <br /></td></tr>
+<tr class="separator:a47b5cd19ba9049c27dd581ad603ed399"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acea01acdbf779cc252e9a95baf35d440" id="r_acea01acdbf779cc252e9a95baf35d440"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#acea01acdbf779cc252e9a95baf35d440">getWidth</a> () const</td></tr>
+<tr class="memdesc:acea01acdbf779cc252e9a95baf35d440"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the width.  <br /></td></tr>
+<tr class="separator:acea01acdbf779cc252e9a95baf35d440"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac6d52917cec96190d32d0299bce32e9b" id="r_ac6d52917cec96190d32d0299bce32e9b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#ac6d52917cec96190d32d0299bce32e9b">getHeight</a> () const</td></tr>
+<tr class="memdesc:ac6d52917cec96190d32d0299bce32e9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the height.  <br /></td></tr>
+<tr class="separator:ac6d52917cec96190d32d0299bce32e9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a591a060bb19f8fd71e54aa13e8f6dcb7" id="r_a591a060bb19f8fd71e54aa13e8f6dcb7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a591a060bb19f8fd71e54aa13e8f6dcb7">getChunkSize</a> () const</td></tr>
+<tr class="memdesc:a591a060bb19f8fd71e54aa13e8f6dcb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the chunk size.  <br /></td></tr>
+<tr class="separator:a591a060bb19f8fd71e54aa13e8f6dcb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5424151e8fa3fa482bf82e095e394e6f" id="r_a5424151e8fa3fa482bf82e095e394e6f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a5424151e8fa3fa482bf82e095e394e6f">getMinHeight</a> () const</td></tr>
+<tr class="memdesc:a5424151e8fa3fa482bf82e095e394e6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the min height.  <br /></td></tr>
+<tr class="separator:a5424151e8fa3fa482bf82e095e394e6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a741ec88454ef785bab41fe83184712" id="r_a0a741ec88454ef785bab41fe83184712"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a0a741ec88454ef785bab41fe83184712">getMaxHeight</a> () const</td></tr>
+<tr class="memdesc:a0a741ec88454ef785bab41fe83184712"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the max height.  <br /></td></tr>
+<tr class="separator:a0a741ec88454ef785bab41fe83184712"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adac522450415eb199a100b293ada78d9" id="r_adac522450415eb199a100b293ada78d9"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1TerrainChunkEntry.html">TerrainChunkEntry</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#adac522450415eb199a100b293ada78d9">chunks</a> () const</td></tr>
+<tr class="memdesc:adac522450415eb199a100b293ada78d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chunks.  <br /></td></tr>
+<tr class="separator:adac522450415eb199a100b293ada78d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a105bbb155103b26e6de971ff7e01969a" id="r_a105bbb155103b26e6de971ff7e01969a"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1procgen_1_1TerrainChunkEntry.html">TerrainChunkEntry</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a105bbb155103b26e6de971ff7e01969a">findChunk</a> (int chunkX, int chunkY) const noexcept</td></tr>
+<tr class="memdesc:a105bbb155103b26e6de971ff7e01969a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find one chunk directory entry without scanning the full directory.  <br /></td></tr>
+<tr class="separator:a105bbb155103b26e6de971ff7e01969a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a2ac5c69267f56cd65eb2879a04a947ee" id="r_a2ac5c69267f56cd65eb2879a04a947ee"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a2ac5c69267f56cd65eb2879a04a947ee">bake</a> (const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heightmap, const <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html">HydrologyMap</a> &amp;hydrology, const <a class="el" href="structeve_1_1procgen_1_1ClimateMap.html">ClimateMap</a> &amp;<a class="el" href="HexMapGenerator_8cpp.html#acfca4fad3c5c4083b226efa83c00d693">climate</a>, int chunkSize, std::vector&lt; uint8_t &gt; &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, std::string *<a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>=nullptr)</td></tr>
+<tr class="memdesc:a2ac5c69267f56cd65eb2879a04a947ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility operation that bakes all terrain layers into EVTR.  <br /></td></tr>
+<tr class="separator:a2ac5c69267f56cd65eb2879a04a947ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Versioned, random-access terrain archive. </p>
+<p>EVTR stores a fixed header and deterministic chunk directory followed by independently PackBits-compressed payloads. Heights use archive-wide UNORM16; temperature, moisture, normalized drainage and normalized lake depth use UNORM8. Continuous flow vectors use two signed-normalized bytes; flow direction, river and biome layers remain exact bytes. A corrupt chunk cannot silently enter the world. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a2ac5c69267f56cd65eb2879a04a947ee" name="a2ac5c69267f56cd65eb2879a04a947ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ac5c69267f56cd65eb2879a04a947ee">&#9670;&#160;</a></span>bake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::TerrainAsset::bake </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;&#160;</td>
+          <td class="paramname"><em>heightmap</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html">HydrologyMap</a> &amp;&#160;</td>
+          <td class="paramname"><em>hydrology</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1ClimateMap.html">ClimateMap</a> &amp;&#160;</td>
+          <td class="paramname"><em>climate</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>chunkSize</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; uint8_t &gt; &amp;&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string *&#160;</td>
+          <td class="paramname"><em>error</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compatibility operation that bakes all terrain layers into EVTR. </p>
+
+<p class="reference">References <a class="el" href="PixelDissolve_8cpp.html#a54b97ff1050cadd7d098531490edc6a1">blocks</a>, <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="PixelWorld_8cpp.html#afd5d8ae03d127bc059a76d4629cf7f6b">cells</a>, <a class="el" href="HexMapGenerator_8cpp.html#acfca4fad3c5c4083b226efa83c00d693">climate</a>, <a class="el" href="BakeRecipe_8cpp.html#abe1c03b69a12641be752dcf349310f1c">cursor</a>, <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#a471826694bbbe6ff5975f5d0a03efc79">eve::procgen::Heightmap::data()</a>, <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a34989108671c77a77a9971eed6f01719">eve::procgen::HydrologyMap::flowAccumulation</a>, <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a6d67c93ccb2373ebdf8af60f3cdd14fa">eve::procgen::HydrologyMap::flowDirection</a>, <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a285359e87e38fe4cfc5810ec3b93d12c">eve::procgen::HydrologyMap::flowVectorX</a>, <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a444996607a7a0fa23ff2e8af4447ed3d">eve::procgen::HydrologyMap::flowVectorY</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#a14a4d05fb5bc0e9f5791ec98449c7856">eve::procgen::Heightmap::getHeight()</a>, <a class="el" href="classeve_1_1procgen_1_1Heightmap.html#aefd7ef06b9f8ebf2c63b8548741dfe27">eve::procgen::Heightmap::getWidth()</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a9b553aa090d10a4707570f98ce26a76b">eve::procgen::HydrologyMap::height</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#aab876c554e82673418459af6bef38db8">eve::procgen::HydrologyMap::lakeDepth</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="EnvironmentQuery_8cpp.html#a357262a1c3be2dc5a1f83fb283022f3d">raw</a>, <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#a2954fff4daf4ee3e1646ed0022f016f5">eve::procgen::HydrologyMap::rivers</a>, <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#ab6f6678575c6264af50ce7fdd44aed7f">eve::procgen::HydrologyMap::streamOrder</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, and <a class="el" href="structeve_1_1procgen_1_1HydrologyMap.html#abc2df82583eaa558691ff2439b704847">eve::procgen::HydrologyMap::width</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a391ec5f4df9fb1c4560435568343a792">eve::procgen::Procgen::bakeTerrainAsset()</a>.</p>
+
+</div>
+</div>
+<a id="adac522450415eb199a100b293ada78d9" name="adac522450415eb199a100b293ada78d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adac522450415eb199a100b293ada78d9">&#9670;&#160;</a></span>chunks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1TerrainChunkEntry.html">TerrainChunkEntry</a> &gt; &amp; eve::procgen::TerrainAsset::chunks </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Chunks. </p>
+
+</div>
+</div>
+<a id="a105bbb155103b26e6de971ff7e01969a" name="a105bbb155103b26e6de971ff7e01969a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a105bbb155103b26e6de971ff7e01969a">&#9670;&#160;</a></span>findChunk()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1procgen_1_1TerrainChunkEntry.html">TerrainChunkEntry</a> * eve::procgen::TerrainAsset::findChunk </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>chunkX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>chunkY</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Find one chunk directory entry without scanning the full directory. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1procgen_1_1TerrainChunkEntry.html#aed1b23fa2a43d0e80e75133d76f8f5ad">eve::procgen::TerrainChunkEntry::chunkX</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainChunkEntry.html#a811e68b09243335710857709200cd506">eve::procgen::TerrainChunkEntry::chunkY</a>, <a class="el" href="TileConfig_8cpp.html#a341d2f00089fffc71eb6dbfd29f56c89">columns</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a47b5cd19ba9049c27dd581ad603ed399">loadChunk()</a>, and <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#adcdf5196ba31172f56c634c04edc1c23">eve::procgen::TerrainStreamingCache::streamAround()</a>.</p>
+
+</div>
+</div>
+<a id="a591a060bb19f8fd71e54aa13e8f6dcb7" name="a591a060bb19f8fd71e54aa13e8f6dcb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a591a060bb19f8fd71e54aa13e8f6dcb7">&#9670;&#160;</a></span>getChunkSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::TerrainAsset::getChunkSize </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the chunk size. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ae7b964de03fe82cbaa30cb47d599b416">eve::procgen::TerrainStreamingCache::sampleCell()</a>, <a class="el" href="classeve_1_1voxel_1_1VoxelWorld.html#accee02e28727c6fb01372826b59b482b">eve::voxel::VoxelWorld::streamAround()</a>, and <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#adcdf5196ba31172f56c634c04edc1c23">eve::procgen::TerrainStreamingCache::streamAround()</a>.</p>
+
+</div>
+</div>
+<a id="ac6d52917cec96190d32d0299bce32e9b" name="ac6d52917cec96190d32d0299bce32e9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6d52917cec96190d32d0299bce32e9b">&#9670;&#160;</a></span>getHeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::TerrainAsset::getHeight </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the height. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#a9ef0cae04e70da907547149e334544f8">eve::procgen::TerrainStreamingCache::buildWindow()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ae7b964de03fe82cbaa30cb47d599b416">eve::procgen::TerrainStreamingCache::sampleCell()</a>, and <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ace8808bb5c46d796fa89b65d17170daf">eve::procgen::TerrainStreamingCache::sampleHeight()</a>.</p>
+
+</div>
+</div>
+<a id="a0a741ec88454ef785bab41fe83184712" name="a0a741ec88454ef785bab41fe83184712"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a741ec88454ef785bab41fe83184712">&#9670;&#160;</a></span>getMaxHeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::TerrainAsset::getMaxHeight </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the max height. </p>
+
+</div>
+</div>
+<a id="a5424151e8fa3fa482bf82e095e394e6f" name="a5424151e8fa3fa482bf82e095e394e6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5424151e8fa3fa482bf82e095e394e6f">&#9670;&#160;</a></span>getMinHeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::TerrainAsset::getMinHeight </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the min height. </p>
+
+</div>
+</div>
+<a id="acea01acdbf779cc252e9a95baf35d440" name="acea01acdbf779cc252e9a95baf35d440"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acea01acdbf779cc252e9a95baf35d440">&#9670;&#160;</a></span>getWidth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::TerrainAsset::getWidth </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the width. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#a9ef0cae04e70da907547149e334544f8">eve::procgen::TerrainStreamingCache::buildWindow()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ae7b964de03fe82cbaa30cb47d599b416">eve::procgen::TerrainStreamingCache::sampleCell()</a>, and <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ace8808bb5c46d796fa89b65d17170daf">eve::procgen::TerrainStreamingCache::sampleHeight()</a>.</p>
+
+</div>
+</div>
+<a id="a47b5cd19ba9049c27dd581ad603ed399" name="a47b5cd19ba9049c27dd581ad603ed399"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47b5cd19ba9049c27dd581ad603ed399">&#9670;&#160;</a></span>loadChunk()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::TerrainAsset::loadChunk </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>chunkX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>chunkY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1TerrainChunkData.html">TerrainChunkData</a> &amp;&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string *&#160;</td>
+          <td class="paramname"><em>error</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compatibility operation that loads and verifies one chunk. </p>
+
+<p class="reference">References <a class="el" href="HexTerrain_8cpp.html#aa08768b2c91ddd85f3b32022a001c8f7">biome</a>, <a class="el" href="PixelWorld_8cpp.html#afd5d8ae03d127bc059a76d4629cf7f6b">cells</a>, <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainAsset.html#a105bbb155103b26e6de971ff7e01969a">findChunk()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="EnvironmentQuery_8cpp.html#a357262a1c3be2dc5a1f83fb283022f3d">raw</a>, <a class="el" href="Evpack_8cpp.html#ac82e15548a89db7219be3ba46ce5fabc">stored</a>, and <a class="el" href="namespaceeve_1_1procgen.html#a81730403b809c329037b9d6859d9b3beaa585e582cd0441f88d3b0aaa10790112">eve::procgen::Wetland</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#adcdf5196ba31172f56c634c04edc1c23">eve::procgen::TerrainStreamingCache::streamAround()</a>.</p>
+
+</div>
+</div>
+<a id="a287097fb8d14d01cbb1bcf9f02f2730d" name="a287097fb8d14d01cbb1bcf9f02f2730d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a287097fb8d14d01cbb1bcf9f02f2730d">&#9670;&#160;</a></span>open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::TerrainAsset::open </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string *&#160;</td>
+          <td class="paramname"><em>error</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compatibility operation that opens only the header and directory. </p>
+
+<p class="reference">References <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, and <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>.</p>
+
+</div>
+</div>
+<a id="af3ab37082ac831d1cd01fda27221bb59" name="af3ab37082ac831d1cd01fda27221bb59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3ab37082ac831d1cd01fda27221bb59">&#9670;&#160;</a></span>openSource()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::TerrainAsset::openSource </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="classeve_1_1procgen_1_1ITerrainArchiveSource.html">ITerrainArchiveSource</a> &gt;&#160;</td>
+          <td class="paramname"><em>source</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Open only EVTR metadata from a shared immutable random-access source. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">source</td><td>Shared owner that remains retained for later chunk reads. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Success after validating the complete header and directory; failure publishes no state. @thread The asset is not safe to mutate concurrently; chunk reads inherit source read safety. </dd></dl>
+
+<p class="reference">References <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainStreamingCache.html#ad8c0a1110b4f4af8cf5867bff10de2f6">eve::procgen::TerrainStreamingCache::openSource()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/procgen/heightmap/<a class="el" href="TerrainAsset_8h.html">TerrainAsset.h</a></li>
+<li>src/modules/procgen/heightmap/<a class="el" href="TerrainAsset_8cpp.html">TerrainAsset.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

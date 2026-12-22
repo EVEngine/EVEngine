@@ -1,0 +1,378 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::agent::balance::BalanceSearch Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1agent.html">agent</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1agent_1_1balance.html">balance</a></li><li class="navelem"><a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html">BalanceSearch</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1agent_1_1balance_1_1BalanceSearch-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::agent::balance::BalanceSearch Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Configure-then-run builder for bounded black-box numerical balancing. @ownership Owns configuration; borrows evaluators synchronously and returns owning reports. @thread Owner thread only. configure/run reentry returns Conflict. No background work or retained callbacks.  
+ <a href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html#details">More...</a></p>
+
+<p><code>#include &lt;Balance.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a7b20a8d93f2263043266b3520b5c9696" id="r_a7b20a8d93f2263043266b3520b5c9696"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html#a7b20a8d93f2263043266b3520b5c9696">BalanceSearch</a> ()=default</td></tr>
+<tr class="memdesc:a7b20a8d93f2263043266b3520b5c9696"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create an unconfigured search builder.  <br /></td></tr>
+<tr class="separator:a7b20a8d93f2263043266b3520b5c9696"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5c201a66a209cf726d0b169a0b76a8b5" id="r_a5c201a66a209cf726d0b169a0b76a8b5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html#a5c201a66a209cf726d0b169a0b76a8b5">BalanceSearch</a> (const <a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html">BalanceSearch</a> &amp;)=delete</td></tr>
+<tr class="separator:a5c201a66a209cf726d0b169a0b76a8b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a175ff5f3e1ff3d2ac6932984634b062a" id="r_a175ff5f3e1ff3d2ac6932984634b062a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html">BalanceSearch</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html#a175ff5f3e1ff3d2ac6932984634b062a">operator=</a> (const <a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html">BalanceSearch</a> &amp;)=delete</td></tr>
+<tr class="separator:a175ff5f3e1ff3d2ac6932984634b062a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9acf5936e50ecd0fb3e0fdde6ab46a07" id="r_a9acf5936e50ecd0fb3e0fdde6ab46a07"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html#a9acf5936e50ecd0fb3e0fdde6ab46a07">configure</a> (const <a class="el" href="structeve_1_1agent_1_1balance_1_1Problem.html">Problem</a> &amp;problem)</td></tr>
+<tr class="memdesc:a9acf5936e50ecd0fb3e0fdde6ab46a07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate and copy a problem atomically; a failed configuration preserves the previous one.  <br /></td></tr>
+<tr class="separator:a9acf5936e50ecd0fb3e0fdde6ab46a07"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af9f8571a9bd589073147d4d75d90e3fb" id="r_af9f8571a9bd589073147d4d75d90e3fb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1agent_1_1balance_1_1Report.html">Report</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html#af9f8571a9bd589073147d4d75d90e3fb">run</a> (<a class="el" href="classeve_1_1agent_1_1balance_1_1IEvaluator.html">IEvaluator</a> &amp;evaluator)</td></tr>
+<tr class="memdesc:af9f8571a9bd589073147d4d75d90e3fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Search on training seeds, then assess initial and best parameters on untouched holdout seeds.  <br /></td></tr>
+<tr class="separator:af9f8571a9bd589073147d4d75d90e3fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a5ca1b470d54cfbbb3b3b5decdb4544b9" id="r_a5ca1b470d54cfbbb3b3b5decdb4544b9"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html#a5ca1b470d54cfbbb3b3b5decdb4544b9">expose</a> (ssq::Table &amp;<a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>)</td></tr>
+<tr class="memdesc:a5ca1b470d54cfbbb3b3b5decdb4544b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register the VM-owned builder in the <a class="el" href="classeve_1_1agent_1_1Agent.html" title="Squirrel entry eve.Agent(): owner-thread synchronous training, inference and replay.">Agent</a> script surface; composition thread only.  <br /></td></tr>
+<tr class="separator:a5ca1b470d54cfbbb3b3b5decdb4544b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adce3f86ae47edf8aa1b318aa16ab4a71" id="r_adce3f86ae47edf8aa1b318aa16ab4a71"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html#adce3f86ae47edf8aa1b318aa16ab4a71">expose</a> (ssq::Class &amp;<a class="el" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>)</td></tr>
+<tr class="memdesc:adce3f86ae47edf8aa1b318aa16ab4a71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind configure/run to a registered builder class; composition thread only.  <br /></td></tr>
+<tr class="separator:adce3f86ae47edf8aa1b318aa16ab4a71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Configure-then-run builder for bounded black-box numerical balancing. @ownership Owns configuration; borrows evaluators synchronously and returns owning reports. @thread Owner thread only. configure/run reentry returns Conflict. No background work or retained callbacks. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>The initial configuration is always candidate zero; selection sees training seeds only. Search evaluates lower and upper parameter corners when budget permits, then uses local feasible coordinate restoration, SplitMix64, global exploration and shrinking mutations of the best proposal. Same build and deterministic evaluator reproduce results; cross-platform floating point uses tolerance. No ECS state, links, persistence, rendering or optional backend is introduced. </dd></dl>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a7b20a8d93f2263043266b3520b5c9696" name="a7b20a8d93f2263043266b3520b5c9696"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b20a8d93f2263043266b3520b5c9696">&#9670;&#160;</a></span>BalanceSearch() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::agent::balance::BalanceSearch::BalanceSearch </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Create an unconfigured search builder. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html#a5ca1b470d54cfbbb3b3b5decdb4544b9">expose()</a>.</p>
+
+</div>
+</div>
+<a id="a5c201a66a209cf726d0b169a0b76a8b5" name="a5c201a66a209cf726d0b169a0b76a8b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c201a66a209cf726d0b169a0b76a8b5">&#9670;&#160;</a></span>BalanceSearch() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::agent::balance::BalanceSearch::BalanceSearch </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html">BalanceSearch</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a9acf5936e50ecd0fb3e0fdde6ab46a07" name="a9acf5936e50ecd0fb3e0fdde6ab46a07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9acf5936e50ecd0fb3e0fdde6ab46a07">&#9670;&#160;</a></span>configure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::agent::balance::BalanceSearch::configure </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1agent_1_1balance_1_1Problem.html">Problem</a> &amp;&#160;</td>
+          <td class="paramname"><em>problem</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate and copy a problem atomically; a failed configuration preserves the previous one. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html#adce3f86ae47edf8aa1b318aa16ab4a71">expose()</a>.</p>
+
+</div>
+</div>
+<a id="adce3f86ae47edf8aa1b318aa16ab4a71" name="adce3f86ae47edf8aa1b318aa16ab4a71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adce3f86ae47edf8aa1b318aa16ab4a71">&#9670;&#160;</a></span>expose() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::agent::balance::BalanceSearch::expose </td>
+          <td>(</td>
+          <td class="paramtype">ssq::Class &amp;&#160;</td>
+          <td class="paramname"><em>cls</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bind configure/run to a registered builder class; composition thread only. </p>
+
+<p class="reference">References <a class="el" href="StandardAbilities_8cpp.html#aca9b4ab23dcb837a01245a33e4768dce">adapter</a>, <a class="el" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>, <a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html#a9acf5936e50ecd0fb3e0fdde6ab46a07">configure()</a>, <a class="el" href="namespaceeve_1_1agent_1_1balance.html#a1be45a4da27ce6293e75eda92b9b5210">eve::agent::balance::decodeProblem()</a>, <a class="el" href="namespaceeve_1_1agent_1_1balance.html#a716142003b11d84b1f55e5654454580f">eve::agent::balance::encodeBalanceReport()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1script.html#ac3b6f94120aaac0606b048042b94ec36">eve::script::projectResult()</a>, <a class="el" href="namespaceeve_1_1script.html#a8048db09566f9e101bdf4c7e0a4445f3">eve::script::pushValue()</a>, <a class="el" href="AnimClip_8cpp.html#a53f27a3f1c01ff9b1949c52d887c92a5">report</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html#af9f8571a9bd589073147d4d75d90e3fb">run()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="namespaceeve_1_1script.html#ae6fb9fc56f0fc9e284edf3dbe1768c04">eve::script::valueFromSquirrel()</a>, and <a class="el" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>.</p>
+
+</div>
+</div>
+<a id="a5ca1b470d54cfbbb3b3b5decdb4544b9" name="a5ca1b470d54cfbbb3b3b5decdb4544b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ca1b470d54cfbbb3b3b5decdb4544b9">&#9670;&#160;</a></span>expose() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::agent::balance::BalanceSearch::expose </td>
+          <td>(</td>
+          <td class="paramtype">ssq::Table &amp;&#160;</td>
+          <td class="paramname"><em>table</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Register the VM-owned builder in the <a class="el" href="classeve_1_1agent_1_1Agent.html" title="Squirrel entry eve.Agent(): owner-thread synchronous training, inference and replay.">Agent</a> script surface; composition thread only. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html#a7b20a8d93f2263043266b3520b5c9696">BalanceSearch()</a>, <a class="el" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>, <a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html#a5ca1b470d54cfbbb3b3b5decdb4544b9">expose()</a>, and <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html#a5ca1b470d54cfbbb3b3b5decdb4544b9">expose()</a>.</p>
+
+</div>
+</div>
+<a id="a175ff5f3e1ff3d2ac6932984634b062a" name="a175ff5f3e1ff3d2ac6932984634b062a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a175ff5f3e1ff3d2ac6932984634b062a">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html">BalanceSearch</a> &amp; eve::agent::balance::BalanceSearch::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html">BalanceSearch</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af9f8571a9bd589073147d4d75d90e3fb" name="af9f8571a9bd589073147d4d75d90e3fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9f8571a9bd589073147d4d75d90e3fb">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1agent_1_1balance_1_1Report.html">Report</a> &gt; eve::agent::balance::BalanceSearch::run </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1agent_1_1balance_1_1IEvaluator.html">IEvaluator</a> &amp;&#160;</td>
+          <td class="paramname"><em>evaluator</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Search on training seeds, then assess initial and best parameters on untouched holdout seeds. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning proposal or a validation/callback failure; no partial report is published. @cost Up to candidates times training seed count plus twice holdout seed count domain rollouts; use offline or at a loading boundary, never once per frame. Maximum 65536 rollouts per run. </dd></dl>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="PlatformPluginRuntime_8cpp.html#a9fec294565128b5012cbe5fd8a566ac8">active</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve_1_1agent_1_1balance.html#ada28640962bfae33051b7b242ff976cea8062dde40d7395a52030874f6480ec29">eve::agent::balance::OutsideTargets</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="structeve_1_1agent_1_1balance_1_1Report.html#a5dd3c8592c96d9c7957938c12a1e27ed">eve::agent::balance::Report::problem</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="TacticsPersistence_8cpp.html#abeba743eb8c6a0bb955d78e10ab27d50">random</a>, <a class="el" href="AnimClip_8cpp.html#a53f27a3f1c01ff9b1949c52d887c92a5">report</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>, <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, <a class="el" href="namespaceeve_1_1agent_1_1balance.html#ada28640962bfae33051b7b242ff976ceacd272ba9051b35fba15b09a2a4e70c2e">eve::agent::balance::WithinTargets</a>, and <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1agent_1_1balance_1_1BalanceSearch.html#adce3f86ae47edf8aa1b318aa16ab4a71">expose()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/agent/<a class="el" href="Balance_8h.html">Balance.h</a></li>
+<li>src/modules/agent/<a class="el" href="Balance_8cpp.html">Balance.cpp</a></li>
+<li>src/modules/agent/<a class="el" href="BalanceBindings_8cpp.html">BalanceBindings.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

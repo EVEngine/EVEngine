@@ -1,0 +1,890 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::ActRuntime Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html">ActRuntime</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::ActRuntime Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Internal caller-thread-affine source Act owner; typed preparation shares canonical native effect programs.  
+ <a href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#details">More...</a></p>
+
+<p><code>#include &lt;ActRuntime.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRuntime_1_1State.html">State</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a03699aa8291a3c41b4200503965c1eae" id="r_a03699aa8291a3c41b4200503965c1eae"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedRuntime.html">ActPreparedRuntime</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a03699aa8291a3c41b4200503965c1eae">prepareReplay</a> (std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActReplayCommand.html">ActReplayCommand</a> &gt; <a class="el" href="VegetationPreset_8cpp.html#a9adc8157fafdeebb0f2a513f628b4f87">commands</a>) const</td></tr>
+<tr class="memdesc:a03699aa8291a3c41b4200503965c1eae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare independent state from this immutable recipe and an explicit update/stop history.  <br /></td></tr>
+<tr class="separator:a03699aa8291a3c41b4200503965c1eae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a056d9e83d59739789b0235227cfda292" id="r_a056d9e83d59739789b0235227cfda292"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a056d9e83d59739789b0235227cfda292">~ActRuntime</a> ()</td></tr>
+<tr class="memdesc:a056d9e83d59739789b0235227cfda292"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release independent clock/kernel ownership; previous snapshots remain valid.  <br /></td></tr>
+<tr class="separator:a056d9e83d59739789b0235227cfda292"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a03a5781b13c913c5161e5de9918538b1" id="r_a03a5781b13c913c5161e5de9918538b1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a03a5781b13c913c5161e5de9918538b1">ActRuntime</a> (const <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html">ActRuntime</a> &amp;)=delete</td></tr>
+<tr class="separator:a03a5781b13c913c5161e5de9918538b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4ccaee188ec40bf6565fa86a529d990" id="r_af4ccaee188ec40bf6565fa86a529d990"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html">ActRuntime</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#af4ccaee188ec40bf6565fa86a529d990">operator=</a> (const <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html">ActRuntime</a> &amp;)=delete</td></tr>
+<tr class="separator:af4ccaee188ec40bf6565fa86a529d990"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab801486f6e1d84699b672822744d4098" id="r_ab801486f6e1d84699b672822744d4098"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#ab801486f6e1d84699b672822744d4098">step</a> (double delta)</td></tr>
+<tr class="memdesc:ab801486f6e1d84699b672822744d4098"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply one explicit source update delta in 0..1 seconds; replay requires the same injected delta sequence.  <br /></td></tr>
+<tr class="separator:ab801486f6e1d84699b672822744d4098"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac96609871880578f944d51c7d28cca6c" id="r_ac96609871880578f944d51c7d28cca6c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#ac96609871880578f944d51c7d28cca6c">step</a> (double delta, const std::function&lt; void(const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;, const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActHitEvent.html">ActHitEvent</a> &amp;)&gt; &amp;<a class="el" href="AnimSmr_8cpp.html#a2fb921d931370e7d4ff58c410a2d6cd4">observer</a>)</td></tr>
+<tr class="memdesc:ac96609871880578f944d51c7d28cca6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply a source update with synchronous hit observation after target hit and before pose/target stepping.  <br /></td></tr>
+<tr class="separator:ac96609871880578f944d51c7d28cca6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6518e33467f8ebfc92b7a8bd020a7bbe" id="r_a6518e33467f8ebfc92b7a8bd020a7bbe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a6518e33467f8ebfc92b7a8bd020a7bbe">stop</a> () noexcept</td></tr>
+<tr class="memdesc:a6518e33467f8ebfc92b7a8bd020a7bbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop the effect at its source clock; windup/freeze/pose updates remain source-driven.  <br /></td></tr>
+<tr class="separator:a6518e33467f8ebfc92b7a8bd020a7bbe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2ccd25e85f4cdc4547935c52a83cd580" id="r_a2ccd25e85f4cdc4547935c52a83cd580"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActSnapshot.html">ActSnapshot</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a2ccd25e85f4cdc4547935c52a83cd580">snapshot</a> () const</td></tr>
+<tr class="memdesc:a2ccd25e85f4cdc4547935c52a83cd580"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the current source clocks, shake and effective pose; no allocation or callbacks.  <br /></td></tr>
+<tr class="separator:a2ccd25e85f4cdc4547935c52a83cd580"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a129403bc35adeed455270157ec07099e" id="r_a129403bc35adeed455270157ec07099e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActHitEvent.html">ActHitEvent</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a129403bc35adeed455270157ec07099e">hitEvents</a> () const noexcept</td></tr>
+<tr class="memdesc:a129403bc35adeed455270157ec07099e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow hit events from the last successful step until the next step or owner destruction.  <br /></td></tr>
+<tr class="separator:a129403bc35adeed455270157ec07099e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd81021edeea75ddb15c817a33301e4d" id="r_abd81021edeea75ddb15c817a33301e4d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActTargetState.html">ActTargetState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#abd81021edeea75ddb15c817a33301e4d">targetStates</a> () const noexcept</td></tr>
+<tr class="memdesc:abd81021edeea75ddb15c817a33301e4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow immutable target and straw state until the next successful step or destruction.  <br /></td></tr>
+<tr class="separator:abd81021edeea75ddb15c817a33301e4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af25cd6229ed2d5544f4d2932b5b8d8f7" id="r_af25cd6229ed2d5544f4d2932b5b8d8f7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> std::optional&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActTimingView.html">ActTimingView</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#af25cd6229ed2d5544f4d2932b5b8d8f7">timing</a> () const noexcept</td></tr>
+<tr class="memdesc:af25cd6229ed2d5544f4d2932b5b8d8f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow authored timing, or explicit absence for an effect with no source Act; no allocations/callbacks.  <br /></td></tr>
+<tr class="separator:af25cd6229ed2d5544f4d2932b5b8d8f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8874fb6b2d987d07f1e0b6a4e91700bf" id="r_a8874fb6b2d987d07f1e0b6a4e91700bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedBounds.html">ActPreparedBounds</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a8874fb6b2d987d07f1e0b6a4e91700bf">prepareBounds</a> ()</td></tr>
+<tr class="memdesc:a8874fb6b2d987d07f1e0b6a4e91700bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare source default bounds by sampling authored poses at12Hz, exact keys and target margins.  <br /></td></tr>
+<tr class="separator:a8874fb6b2d987d07f1e0b6a4e91700bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a970a5f8c30af80faa21cf4c28910511c" id="r_a970a5f8c30af80faa21cf4c28910511c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a970a5f8c30af80faa21cf4c28910511c">info</a> () const</td></tr>
+<tr class="memdesc:a970a5f8c30af80faa21cf4c28910511c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy immutable effect metadata; its ID string has process lifetime.  <br /></td></tr>
+<tr class="separator:a970a5f8c30af80faa21cf4c28910511c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5823e716f03c0b972b2ba1c6e9999c86" id="r_a5823e716f03c0b972b2ba1c6e9999c86"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a5823e716f03c0b972b2ba1c6e9999c86">drawEffectLayers</a> (<a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html">PixelFxCanvas</a> canvas, <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384">PixelFxLayer</a> <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxPlacement.html">PixelFxPlacement</a> <a class="el" href="OceanRenderBindings_8cpp.html#affe8e1c4588001671d53bc2e64d5ccef">placement</a>) const</td></tr>
+<tr class="memdesc:a5823e716f03c0b972b2ba1c6e9999c86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw source effect back/front layers without body/targets, borrowing writable canvas only for this call.  <br /></td></tr>
+<tr class="separator:a5823e716f03c0b972b2ba1c6e9999c86"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae2f765a63903c7a715db6bc12e7c8019" id="r_ae2f765a63903c7a715db6bc12e7c8019"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#ae2f765a63903c7a715db6bc12e7c8019">drawWithoutBody</a> (<a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html">PixelFxCanvas</a> canvas, <a class="el" href="structeve_1_1stylize_1_1PixelFxPlacement.html">PixelFxPlacement</a> <a class="el" href="OceanRenderBindings_8cpp.html#affe8e1c4588001671d53bc2e64d5ccef">placement</a>, bool showTargets) const</td></tr>
+<tr class="memdesc:ae2f765a63903c7a715db6bc12e7c8019"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compose source body:false picture, with optional targets and straw between/after effect layers.  <br /></td></tr>
+<tr class="separator:ae2f765a63903c7a715db6bc12e7c8019"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3d02c18c75f1eb89e75590621fefbbc" id="r_ac3d02c18c75f1eb89e75590621fefbbc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedFrame.html">ActPreparedFrame</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#ac3d02c18c75f1eb89e75590621fefbbc">prepareFrame</a> (<a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html">PixelFxCanvas</a> background, <a class="el" href="structeve_1_1stylize_1_1PixelFxPlacement.html">PixelFxPlacement</a> <a class="el" href="OceanRenderBindings_8cpp.html#affe8e1c4588001671d53bc2e64d5ccef">placement</a>, bool showTargets)</td></tr>
+<tr class="memdesc:ac3d02c18c75f1eb89e75590621fefbbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare an owning source body:true picture over a copied background, without modifying the input.  <br /></td></tr>
+<tr class="separator:ac3d02c18c75f1eb89e75590621fefbbc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64d610b840c95daa58a4078117b30c09" id="r_a64d610b840c95daa58a4078117b30c09"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedFrame.html">ActPreparedFrame</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a64d610b840c95daa58a4078117b30c09">prepareFrame</a> (<a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html">PixelFxCanvas</a> background, <a class="el" href="structeve_1_1stylize_1_1PixelFxPlacement.html">PixelFxPlacement</a> <a class="el" href="OceanRenderBindings_8cpp.html#affe8e1c4588001671d53bc2e64d5ccef">placement</a>, bool showTargets, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab88ced485550c0bb969af4bf875bc2d0">ActBodyPresentation</a> <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>)</td></tr>
+<tr class="memdesc:a64d610b840c95daa58a4078117b30c09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare the same owning frame with an explicit body representation.  <br /></td></tr>
+<tr class="separator:a64d610b840c95daa58a4078117b30c09"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a09a4dd36a739d781d14c69e08e4902b6" id="r_a09a4dd36a739d781d14c69e08e4902b6"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedRuntime.html">ActPreparedRuntime</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a09a4dd36a739d781d14c69e08e4902b6">prepare</a> (<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587">PixelFxKind</a> <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>)</td></tr>
+<tr class="memdesc:a09a4dd36a739d781d14c69e08e4902b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cold-prepare an owning source Act in an isolated render session from copied settings and authored metadata.  <br /></td></tr>
+<tr class="separator:a09a4dd36a739d781d14c69e08e4902b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adbe3090b6f31a6c51d1d0d5641e29f8e" id="r_adbe3090b6f31a6c51d1d0d5641e29f8e"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedRuntime.html">ActPreparedRuntime</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#adbe3090b6f31a6c51d1d0d5641e29f8e">prepareInSession</a> (<a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587">PixelFxKind</a> <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, std::shared_ptr&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRenderSession.html">ActRenderSession</a> &gt; <a class="el" href="PixelFxActBindings_8cpp.html#a3913bdacdb94004a5d2f2f5bc3d64451">session</a>)</td></tr>
+<tr class="memdesc:adbe3090b6f31a6c51d1d0d5641e29f8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cold-prepare in an explicitly shared render session, using the same sole preparation path.  <br /></td></tr>
+<tr class="separator:adbe3090b6f31a6c51d1d0d5641e29f8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abae50c6eb0a2ec263505df57fa87e091" id="r_abae50c6eb0a2ec263505df57fa87e091"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html">ActRuntime</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#abae50c6eb0a2ec263505df57fa87e091">publish</a> (<a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedRuntime.html">ActPreparedRuntime</a> &amp;&amp;<a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>)</td></tr>
+<tr class="memdesc:abae50c6eb0a2ec263505df57fa87e091"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consume a prepared token and transfer the ready runtime without geometry/raster work.  <br /></td></tr>
+<tr class="separator:abae50c6eb0a2ec263505df57fa87e091"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Internal caller-thread-affine source Act owner; typed preparation shares canonical native effect programs. </p>
+<dl class="section note"><dt>Note</dt><dd>No VM/entity pointers, locks or retained caller borrows. Owning frame preparation composes the body; drawEffectLayers intentionally exposes only the complete source effect layers for clock/source verification. </dd></dl>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a056d9e83d59739789b0235227cfda292" name="a056d9e83d59739789b0235227cfda292"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a056d9e83d59739789b0235227cfda292">&#9670;&#160;</a></span>~ActRuntime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::pixelfx::ActRuntime::~ActRuntime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release independent clock/kernel ownership; previous snapshots remain valid. </p>
+
+</div>
+</div>
+<a id="a03a5781b13c913c5161e5de9918538b1" name="a03a5781b13c913c5161e5de9918538b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03a5781b13c913c5161e5de9918538b1">&#9670;&#160;</a></span>ActRuntime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::pixelfx::ActRuntime::ActRuntime </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html">ActRuntime</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a5823e716f03c0b972b2ba1c6e9999c86" name="a5823e716f03c0b972b2ba1c6e9999c86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5823e716f03c0b972b2ba1c6e9999c86">&#9670;&#160;</a></span>drawEffectLayers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::stylize::pixelfx::ActRuntime::drawEffectLayers </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html">PixelFxCanvas</a>&#160;</td>
+          <td class="paramname"><em>canvas</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384">PixelFxLayer</a>&#160;</td>
+          <td class="paramname"><em>layer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1PixelFxPlacement.html">PixelFxPlacement</a>&#160;</td>
+          <td class="paramname"><em>placement</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Draw source effect back/front layers without body/targets, borrowing writable canvas only for this call. </p>
+<dl class="section return"><dt>Returns</dt><dd>Canvas/placement diagnostic before writes, or success; target contents are preserved outside effect writes. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Source fade never suppresses child dispatch; no state, RNG or event mutation. Owner-thread only. @cost Raster work scales with visible effect pixels per draw; all recipes/geometry are reused. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384a0557fa923dcee4d0f86b1409f5c2167f">eve::stylize::Back</a>, <a class="el" href="BluntHit_8cpp.html#aa8bbbd283efb54effa8595a2dcbd37ef">back</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html#a7215155f3bdf76420fab9f204fd40154a0557fa923dcee4d0f86b1409f5c2167f">eve::stylize::pixelfx::Paint::Back</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3ee6254f53c311191d113b7f4aa698ad">eve::stylize::pixelfx::clamp()</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html#a8c8d51b8031d8c9f9ee8c72b5a95b66d">eve::stylize::PixelFxCanvas::color</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a18a2e5866c40d5780bf7ce3792988631">eve::stylize::pixelfx::drawProgramLayer()</a>, <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384a5835bab1ade0060909e31a06af2e2cde">eve::stylize::Front</a>, <a class="el" href="FlyingSkull_8cpp.html#a163881df13d825e76b41029d27b7a412">front</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html#a7215155f3bdf76420fab9f204fd40154a5835bab1ade0060909e31a06af2e2cde">eve::stylize::pixelfx::Paint::Front</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html#ab086ec5c93e1f796cebb3b47beda8b23">eve::stylize::PixelFxInfo::height</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html#ad779ea440fda781bd823c5bb2419eca6">eve::stylize::PixelFxCanvas::height</a>, <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a970a5f8c30af80faa21cf4c28910511c">info()</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html#a72d953aaaac3fc012f97843bf1e2ab89">eve::stylize::PixelFxCanvas::light</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html#a725b7dff3987c39dbefb37d4a14f9912">eve::stylize::PixelFxInfo::originX</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html#a4a6335d6b5f2037d8eaf6e5b175b8910">eve::stylize::PixelFxCanvas::originX</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html#a83fa2271d6a2aebd97f04beed259d41e">eve::stylize::PixelFxInfo::originY</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html#a10032013d939b4765bbc8049273aa9c8">eve::stylize::PixelFxCanvas::originY</a>, <a class="el" href="OceanRenderBindings_8cpp.html#affe8e1c4588001671d53bc2e64d5ccef">placement</a>, <a class="el" href="SettlementRules_8cpp.html#ad09e427ff62de39c7b21cdd71166b69c">program</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ad534d16a8fc1a85d5b1fb850a22e90b0">eve::stylize::pixelfx::validateCanvas()</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html#a0ab4f6dcd19c6e690e4fc5b3c46b17a1">eve::stylize::PixelFxInfo::width</a>, and <a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html#ac798b1f861e52eeaf2e2e601650f081a">eve::stylize::PixelFxCanvas::width</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#ae2f765a63903c7a715db6bc12e7c8019">drawWithoutBody()</a>.</p>
+
+</div>
+</div>
+<a id="ae2f765a63903c7a715db6bc12e7c8019" name="ae2f765a63903c7a715db6bc12e7c8019"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2f765a63903c7a715db6bc12e7c8019">&#9670;&#160;</a></span>drawWithoutBody()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::stylize::pixelfx::ActRuntime::drawWithoutBody </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html">PixelFxCanvas</a>&#160;</td>
+          <td class="paramname"><em>canvas</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1PixelFxPlacement.html">PixelFxPlacement</a>&#160;</td>
+          <td class="paramname"><em>placement</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>showTargets</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compose source body:false picture, with optional targets and straw between/after effect layers. </p>
+<dl class="section return"><dt>Returns</dt><dd>Canvas/placement diagnostic before writes or success; existing pixels outside writes remain intact. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Owner-thread only, synchronous canvas borrow; no state/RNG mutation, allocation or callbacks. Target placement mirrors source direct writes; angle affects effect layers only. @cost Visible effect raster work plus bounded target cells and live straw per draw; prepared art is reused. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384a0557fa923dcee4d0f86b1409f5c2167f">eve::stylize::Back</a>, <a class="el" href="BluntHit_8cpp.html#aa8bbbd283efb54effa8595a2dcbd37ef">back</a>, <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384a130c5b3473c57faa76e2a1c54e26f88e">eve::stylize::Both</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a038bef3d3ef60979b557474ff89ead9b">eve::stylize::pixelfx::drawActTargets()</a>, <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a5823e716f03c0b972b2ba1c6e9999c86">drawEffectLayers()</a>, <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384a5835bab1ade0060909e31a06af2e2cde">eve::stylize::Front</a>, <a class="el" href="FlyingSkull_8cpp.html#a163881df13d825e76b41029d27b7a412">front</a>, <a class="el" href="OceanRenderBindings_8cpp.html#affe8e1c4588001671d53bc2e64d5ccef">placement</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ad534d16a8fc1a85d5b1fb850a22e90b0">eve::stylize::pixelfx::validateCanvas()</a>.</p>
+
+</div>
+</div>
+<a id="a129403bc35adeed455270157ec07099e" name="a129403bc35adeed455270157ec07099e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a129403bc35adeed455270157ec07099e">&#9670;&#160;</a></span>hitEvents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActHitEvent.html">ActHitEvent</a> &gt; eve::stylize::pixelfx::ActRuntime::hitEvents </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow hit events from the last successful step until the next step or owner destruction. </p>
+
+</div>
+</div>
+<a id="a970a5f8c30af80faa21cf4c28910511c" name="a970a5f8c30af80faa21cf4c28910511c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a970a5f8c30af80faa21cf4c28910511c">&#9670;&#160;</a></span>info()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html">PixelFxInfo</a> eve::stylize::pixelfx::ActRuntime::info </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy immutable effect metadata; its ID string has process lifetime. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a5823e716f03c0b972b2ba1c6e9999c86">drawEffectLayers()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRuntime_1_1State.html#abc81a55f43d491480dec5b27baba6dc3">eve::stylize::pixelfx::ActRuntime::State::poseNow()</a>, <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a8874fb6b2d987d07f1e0b6a4e91700bf">prepareBounds()</a>, <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a2ccd25e85f4cdc4547935c52a83cd580">snapshot()</a>, <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#af25cd6229ed2d5544f4d2932b5b8d8f7">timing()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRuntime_1_1State.html#a71f045251f572ca3668f04afd46c4919">eve::stylize::pixelfx::ActRuntime::State::update()</a>.</p>
+
+</div>
+</div>
+<a id="af4ccaee188ec40bf6565fa86a529d990" name="af4ccaee188ec40bf6565fa86a529d990"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4ccaee188ec40bf6565fa86a529d990">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html">ActRuntime</a> &amp; eve::stylize::pixelfx::ActRuntime::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html">ActRuntime</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a09a4dd36a739d781d14c69e08e4902b6" name="a09a4dd36a739d781d14c69e08e4902b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09a4dd36a739d781d14c69e08e4902b6">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedRuntime.html">ActPreparedRuntime</a> &gt; eve::stylize::pixelfx::ActRuntime::prepare </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587">PixelFxKind</a>&#160;</td>
+          <td class="paramname"><em>kind</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>settings</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cold-prepare an owning source Act in an isolated render session from copied settings and authored metadata. </p>
+<dl class="section return"><dt>Returns</dt><dd>Opaque preparation or structured field diagnostic; no state is published on failure. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Allocation failure may throw; caller-thread affine, no scripts or external callbacks. @cost Compiles bounded track/geometry once per instance; reuse across step/draw calls. </dd></dl>
+
+<p class="reference">References <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#adbe3090b6f31a6c51d1d0d5641e29f8e">prepareInSession()</a>, and <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>.</p>
+
+</div>
+</div>
+<a id="a8874fb6b2d987d07f1e0b6a4e91700bf" name="a8874fb6b2d987d07f1e0b6a4e91700bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8874fb6b2d987d07f1e0b6a4e91700bf">&#9670;&#160;</a></span>prepareBounds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedBounds.html">ActPreparedBounds</a> &gt; eve::stylize::pixelfx::ActRuntime::prepareBounds </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Prepare source default bounds by sampling authored poses at12Hz, exact keys and target margins. </p>
+<dl class="section return"><dt>Returns</dt><dd>Opaque complete local box or raster diagnostic, with no partially published bounds token. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Owner-thread only; uses this Act's render session, so first-winner cache history changes as in source. No simulation clock/RNG mutation, callbacks or retained input references. Frame replay includes bounds calls. @cost Up to one pose raster per distinct sampled source cache key; source scratch/cache are reused. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>If pose raster/cache storage cannot be allocated. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html#ab086ec5c93e1f796cebb3b47beda8b23">eve::stylize::PixelFxInfo::height</a>, <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a970a5f8c30af80faa21cf4c28910511c">info()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">eve::stylize::pixelfx::jsRound()</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html#a725b7dff3987c39dbefb37d4a14f9912">eve::stylize::PixelFxInfo::originX</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html#a83fa2271d6a2aebd97f04beed259d41e">eve::stylize::PixelFxInfo::originY</a>, <a class="el" href="PrototypeTextures_8cpp.html#a5e97f2110c1b66c571902dda9b85ab54">pixels</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="ParticleBakeRecording_8cpp.html#ab641a5e13bdc1be37aacbc14c3d4235a">recipe</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a8529e6102f7ab8f61f4aebfbd6b8fba8">eve::stylize::pixelfx::rig::standPose()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html#a0ab4f6dcd19c6e690e4fc5b3c46b17a1">eve::stylize::PixelFxInfo::width</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint_1_1ClipRect.html#aed4942f8bcf8e79018b39b95f4427ead">eve::stylize::pixelfx::Paint::ClipRect::x0</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint_1_1ClipRect.html#ab1dfe4523bde757ab3ca6afbc626c49d">eve::stylize::pixelfx::Paint::ClipRect::x1</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint_1_1ClipRect.html#a00723f37a2b5b1dea8d847b2db327b8c">eve::stylize::pixelfx::Paint::ClipRect::y0</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint_1_1ClipRect.html#aa96d4eb23543e07902c4ec8d6487e92f">eve::stylize::pixelfx::Paint::ClipRect::y1</a>.</p>
+
+</div>
+</div>
+<a id="ac3d02c18c75f1eb89e75590621fefbbc" name="ac3d02c18c75f1eb89e75590621fefbbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3d02c18c75f1eb89e75590621fefbbc">&#9670;&#160;</a></span>prepareFrame() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedFrame.html">ActPreparedFrame</a> &gt; eve::stylize::pixelfx::ActRuntime::prepareFrame </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html">PixelFxCanvas</a>&#160;</td>
+          <td class="paramname"><em>background</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1PixelFxPlacement.html">PixelFxPlacement</a>&#160;</td>
+          <td class="paramname"><em>placement</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>showTargets</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Prepare an owning source body:true picture over a copied background, without modifying the input. </p>
+<dl class="section return"><dt>Returns</dt><dd>Opaque complete raster snapshot or diagnostic; failures publish no partial frame. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Owner-thread only; input borrowed for this call. No callbacks, clock/RNG mutation or retained canvas/Act pointers. Snapshots survive Act updates/destruction and include the background as captured at preparation. @cost Pose/ghost raster evaluations and procedural full-frame composition per changed picture; scratch and a bounded source-compatible pose cache are reused across preparations. Source cache identity retains the first raster for each rounded, defined-property key; replay uses the same update/preparation sequence. Present the result with copyTo. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>If owning frame planes or reusable scratch cannot be allocated. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="OceanRenderBindings_8cpp.html#affe8e1c4588001671d53bc2e64d5ccef">placement</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab88ced485550c0bb969af4bf875bc2d0a537eea3f0ff152174875452af6ed7ba7">eve::stylize::pixelfx::SourceRig</a>.</p>
+
+</div>
+</div>
+<a id="a64d610b840c95daa58a4078117b30c09" name="a64d610b840c95daa58a4078117b30c09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64d610b840c95daa58a4078117b30c09">&#9670;&#160;</a></span>prepareFrame() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedFrame.html">ActPreparedFrame</a> &gt; eve::stylize::pixelfx::ActRuntime::prepareFrame </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html">PixelFxCanvas</a>&#160;</td>
+          <td class="paramname"><em>background</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1PixelFxPlacement.html">PixelFxPlacement</a>&#160;</td>
+          <td class="paramname"><em>placement</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>showTargets</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab88ced485550c0bb969af4bf875bc2d0">ActBodyPresentation</a>&#160;</td>
+          <td class="paramname"><em>body</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Prepare the same owning frame with an explicit body representation. </p>
+<dl class="section note"><dt>Note</dt><dd>InputActor uses copied actor RGBA; mask remains independent effect input. Authored x/y translate the sprite, lean/crouch shear its upper rows; no skeleton or limb binding is inferred for an arbitrary image. Stock source parity belongs to SourceRig. InputActor respects visibility, front/back effects, ghosts and targets. EffectsOnly omits the external body/shadow/ghost/dust, preserving source effect and optional target/straw passes. Owner-thread only, no callbacks or retained caller borrows; completed frames survive all owners. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Owning frame or diagnostic before any background writes. @cost Full-frame composition plus body/ghost pixels; scratch is reused across calls, present via copyTo. </dd></dl>
+
+<p class="reference">References <a class="el" href="BurnAway_8cpp.html#a186da13e70f9f18c313243d23b2308d0">A</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#af542beddcae48a74f1099fff8cd51e31">ac</a>, <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>, <a class="el" href="Achievement_8cpp.html#ac9130d1aee637c5335caeca697cb9b19">B</a>, <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384a0557fa923dcee4d0f86b1409f5c2167f">eve::stylize::Back</a>, <a class="el" href="BluntHit_8cpp.html#aa8bbbd283efb54effa8595a2dcbd37ef">back</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384a130c5b3473c57faa76e2a1c54e26f88e">eve::stylize::Both</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3ee6254f53c311191d113b7f4aa698ad">eve::stylize::pixelfx::clamp()</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="namespaceeve_1_1stylize.html#aff727a52552f0bfb84cb7a5ad3f54f23a90589c47f06eb971d548591f23c285af">eve::stylize::Custom</a>, <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a038bef3d3ef60979b557474ff89ead9b">eve::stylize::pixelfx::drawActTargets()</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab88ced485550c0bb969af4bf875bc2d0a292bf83cc35a4abfab2f9c847767580f">eve::stylize::pixelfx::EffectsOnly</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba34e912e18a9d9f90a0448e84b943af20">eve::stylize::pixelfx::rig::Fbx</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#ad21d67dc63f66671c20f345026709ceba7a481745f12fe402a1f998ca298c98f3">eve::stylize::pixelfx::rig::Ffx</a>, <a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>, <a class="el" href="namespaceeve_1_1stylize.html#aab8830bdc98064e91d5cfaf595268384a5835bab1ade0060909e31a06af2e2cde">eve::stylize::Front</a>, <a class="el" href="FlyingSkull_8cpp.html#a163881df13d825e76b41029d27b7a412">front</a>, <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, <a class="el" href="PixelDissolve_8cpp.html#a1ec39668f933c3372d80623e2779d10f">gx</a>, <a class="el" href="PixelDissolve_8cpp.html#adfb25a27904dcce30a1448ddf10c9d88">gy</a>, <a class="el" href="namespaceeve_1_1stylize.html#aff727a52552f0bfb84cb7a5ad3f54f23ae0a67c8c63f8f7362917abef6ca24c6b">eve::stylize::Hero</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab51c89c943b79aeeb1c64be7f61b1690">eve::stylize::pixelfx::hex()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#ab98e1009b45d02ebdfba0d2ea4e605b5">info</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab88ced485550c0bb969af4bf875bc2d0a1a2ad007b06ec9657d5a392782159b42">eve::stylize::pixelfx::InputActor</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">eve::stylize::pixelfx::jsRound()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#acf40b6c32068818c40d27768eeb9f401">eve::stylize::pixelfx::jsUint()</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="Grass_8cpp.html#ae8b4162664b18c72979e3dcf34858dac">lean</a>, <a class="el" href="Shadow_8cpp.html#a6d1763a0649bb8d1e7bb07e1f9f63a02">light</a>, <a class="el" href="TileConfig_8cpp.html#a6f4dca6b48529c4d3dade0e8d46f4e43">opacity</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="PrototypeTextures_8cpp.html#a5e97f2110c1b66c571902dda9b85ab54">pixels</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html#a51bdab1537fc78d4dca02d16c6c09e16">eve::stylize::pixelfx::Paint::place()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#affe8e1c4588001671d53bc2e64d5ccef">placement</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="PhysicsBakeGraphics_8cpp.html#af961d5542dd3569a72d7e5c436879d9b">presentation</a>, <a class="el" href="SettlementRules_8cpp.html#ad09e427ff62de39c7b21cdd71166b69c">program</a>, <a class="el" href="ImageData_8cpp.html#aecb57814a4eed9c5ec6047d3af2a9488">px</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a709aad4619f93afb87fab238013812b2">py</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="ActRuntime_8cpp.html#ade75598c69a21969db6508e5cdd62083">rest</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="Portal_8cpp.html#a7fcdc676efc52d3bc1359eb1490ebe81">rx</a>, <a class="el" href="Portal_8cpp.html#a03e8e5cd4bdc88ed7aac05700bb3aadd">ry</a>, <a class="el" href="Achievement_8cpp.html#ae653c703f3e4d2fdefb25f4633372fe7">scratch</a>, <a class="el" href="ComboCounter_8cpp.html#a66bc7579993bee263ea06120fe91c614">shadow</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab88ced485550c0bb969af4bf875bc2d0a537eea3f0ff152174875452af6ed7ba7">eve::stylize::pixelfx::SourceRig</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#ae5a7fb9ce69778fd8de7ed7ca3d501ee">sx</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#a45a3b372c24413308bf197591146bde9">sy</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ad534d16a8fc1a85d5b1fb850a22e90b0">eve::stylize::pixelfx::validateCanvas()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="namespaceeve_1_1stylize.html#a4b6cfc10e4341460422e934f1f9d099caec24d78ce33048dc73a2b6b1a0690192">eve::stylize::Visible</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxCanvas.html#ac798b1f861e52eeaf2e2e601650f081a">eve::stylize::PixelFxCanvas::width</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="BluntHit_8cpp.html#a2dfcbcba4702a95f8214ef08153a9707">Y</a>.</p>
+
+</div>
+</div>
+<a id="adbe3090b6f31a6c51d1d0d5641e29f8e" name="adbe3090b6f31a6c51d1d0d5641e29f8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbe3090b6f31a6c51d1d0d5641e29f8e">&#9670;&#160;</a></span>prepareInSession()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedRuntime.html">ActPreparedRuntime</a> &gt; eve::stylize::pixelfx::ActRuntime::prepareInSession </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1stylize.html#ac69c4c964a1a2903ef69cad35bd19587">PixelFxKind</a>&#160;</td>
+          <td class="paramname"><em>kind</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1PixelFxSettings.html">PixelFxSettings</a> &amp;&#160;</td>
+          <td class="paramname"><em>settings</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRenderSession.html">ActRenderSession</a> &gt;&#160;</td>
+          <td class="paramname"><em>session</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cold-prepare in an explicitly shared render session, using the same sole preparation path. </p>
+<dl class="section return"><dt>Returns</dt><dd>Opaque owning preparation, or diagnostic before publication; null sessions are rejected. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Caller-thread affine; session share is retained, inputs are copied, no callbacks or canvas borrows. Cache history is shared; clocks, kernels, targets, dust and RNG remain independently owned by each Act. @cost Same bounded track/geometry compilation per instance as isolated prepare; pose raster work belongs to explicit prepareFrame and may be reused across Acts in this session. </dd></dl>
+
+<p class="reference">References <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="ParticleBakeRecording_8cpp.html#ab641a5e13bdc1be37aacbc14c3d4235a">recipe</a>, <a class="el" href="PixelFxActBindings_8cpp.html#a3913bdacdb94004a5d2f2f5bc3d64451">session</a>, <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, and <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize.html#a3ac72df64c221c429f7ec2094ea4cc73">eve::stylize::exposePixelFxAct()</a>, and <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a09a4dd36a739d781d14c69e08e4902b6">prepare()</a>.</p>
+
+</div>
+</div>
+<a id="a03699aa8291a3c41b4200503965c1eae" name="a03699aa8291a3c41b4200503965c1eae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03699aa8291a3c41b4200503965c1eae">&#9670;&#160;</a></span>prepareReplay()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedRuntime.html">ActPreparedRuntime</a> &gt; eve::stylize::pixelfx::ActRuntime::prepareReplay </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActReplayCommand.html">ActReplayCommand</a> &gt;&#160;</td>
+          <td class="paramname"><em>commands</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Prepare independent state from this immutable recipe and an explicit update/stop history. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">commands</td><td>Synchronous borrowed commands, not retained; at most one million commands and effect substeps. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An owning unpublished replacement or diagnostic; this Act and render-cache history remain unchanged. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Owner-thread only, rejected during this Act's hit observer. Replays from initial state, not current state. Raw deltas, zero updates, windup, hitstop, loops and stop ordering are preserved. No callbacks or rendering occur; external callback consequences must be recorded by the caller. The existing shared render session is retained, not rolled back. The prepared replacement survives destruction of the originating Act and command storage. @cost Recreates one mutable kernel and replays every supplied update; amortize at explicit timeline changes. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>If independent simulation state cannot be allocated. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="VegetationPreset_8cpp.html#a9adc8157fafdeebb0f2a513f628b4f87">commands</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a148df50bf443108fcf295dace5de37c8a48c7c41b72e1d678923ce3571aa65b2d">eve::stylize::pixelfx::Step</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a148df50bf443108fcf295dace5de37c8a11a755d598c0c417f9a36758c3da7481">eve::stylize::pixelfx::Stop</a>.</p>
+
+</div>
+</div>
+<a id="abae50c6eb0a2ec263505df57fa87e091" name="abae50c6eb0a2ec263505df57fa87e091"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abae50c6eb0a2ec263505df57fa87e091">&#9670;&#160;</a></span>publish()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html">ActRuntime</a> &gt; &gt; eve::stylize::pixelfx::ActRuntime::publish </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActPreparedRuntime.html">ActPreparedRuntime</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>prepared</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Consume a prepared token and transfer the ready runtime without geometry/raster work. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning active runtime or consumed-token diagnostic; rejected tokens publish no state. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Owner-thread only; no retained caller borrows or callbacks. </dd></dl>
+
+<p class="reference">References <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, and <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>.</p>
+
+</div>
+</div>
+<a id="a2ccd25e85f4cdc4547935c52a83cd580" name="a2ccd25e85f4cdc4547935c52a83cd580"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ccd25e85f4cdc4547935c52a83cd580">&#9670;&#160;</a></span>snapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActSnapshot.html">ActSnapshot</a> eve::stylize::pixelfx::ActRuntime::snapshot </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy the current source clocks, shake and effective pose; no allocation or callbacks. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html#aecfe63c5b9d220047134c5138c5b5192">eve::stylize::PixelFxInfo::duration</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActSnapshot.html#a640bdc16e6f862bfc2c254c4aab0c23e">eve::stylize::pixelfx::ActSnapshot::effectTime</a>, <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a970a5f8c30af80faa21cf4c28910511c">info()</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html#a141973c04531fba816972b57809a0d76">eve::stylize::PixelFxInfo::loop</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, and <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>.</p>
+
+</div>
+</div>
+<a id="ab801486f6e1d84699b672822744d4098" name="ab801486f6e1d84699b672822744d4098"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab801486f6e1d84699b672822744d4098">&#9670;&#160;</a></span>step() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::stylize::pixelfx::ActRuntime::step </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>delta</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply one explicit source update delta in 0..1 seconds; replay requires the same injected delta sequence. </p>
+<dl class="section return"><dt>Returns</dt><dd>Success or delta diagnostic before any mutation; no simulation time is dropped or quantized. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Effect simulation alone partitions at120Hz or finer, including a partial zero-crossing delta. Owner-thread only; this overload invokes no callbacks. A successful step invalidates the previous event view. @cost Proportional to crossed effect substeps, hit emissions and active target particles per update. </dd></dl>
+
+<p class="reference">References <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>.</p>
+
+</div>
+</div>
+<a id="ac96609871880578f944d51c7d28cca6c" name="ac96609871880578f944d51c7d28cca6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac96609871880578f944d51c7d28cca6c">&#9670;&#160;</a></span>step() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::stylize::pixelfx::ActRuntime::step </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>delta</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::function&lt; void(const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;, const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActHitEvent.html">ActHitEvent</a> &amp;)&gt; &amp;&#160;</td>
+          <td class="paramname"><em>observer</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply a source update with synchronous hit observation after target hit and before pose/target stepping. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">observer</td><td>Call-local callable; receives immutable authored hit data and the callback-phase timestamp. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Success or diagnostic before mutation for invalid delta/reentrant stepping. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Owner-thread only, no locks. Callable and arguments are borrowed only during invocation; copy to retain. Observers may query this Act or stop its effect, but must not destroy it. Nested step calls are rejected. Exceptions propagate with source-compatible partial progress; the throwing hit remains pending for retry. @cost Same simulation work as step, plus one synchronous invocation per crossed hit. </dd></dl>
+
+<p class="reference">References <a class="el" href="PlatformPluginRuntime_8cpp.html#a9fec294565128b5012cbe5fd8a566ac8">active</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="AnimSmr_8cpp.html#a2fb921d931370e7d4ff58c410a2d6cd4">observer</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a6518e33467f8ebfc92b7a8bd020a7bbe" name="a6518e33467f8ebfc92b7a8bd020a7bbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6518e33467f8ebfc92b7a8bd020a7bbe">&#9670;&#160;</a></span>stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::ActRuntime::stop </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stop the effect at its source clock; windup/freeze/pose updates remain source-driven. </p>
+
+</div>
+</div>
+<a id="abd81021edeea75ddb15c817a33301e4d" name="abd81021edeea75ddb15c817a33301e4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd81021edeea75ddb15c817a33301e4d">&#9670;&#160;</a></span>targetStates()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActTargetState.html">ActTargetState</a> &gt; eve::stylize::pixelfx::ActRuntime::targetStates </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow immutable target and straw state until the next successful step or destruction. </p>
+<dl class="section note"><dt>Note</dt><dd>Owner-thread only; no allocations, callbacks or persistent representation. </dd></dl>
+
+</div>
+</div>
+<a id="af25cd6229ed2d5544f4d2932b5b8d8f7" name="af25cd6229ed2d5544f4d2932b5b8d8f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af25cd6229ed2d5544f4d2932b5b8d8f7">&#9670;&#160;</a></span>timing()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActTimingView.html">ActTimingView</a> &gt; eve::stylize::pixelfx::ActRuntime::timing </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow authored timing, or explicit absence for an effect with no source Act; no allocations/callbacks. </p>
+<dl class="section note"><dt>Note</dt><dd>Owner-thread only; view survives all updates but not Act destruction. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html#aecfe63c5b9d220047134c5138c5b5192">eve::stylize::PixelFxInfo::duration</a>, <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a970a5f8c30af80faa21cf4c28910511c">info()</a>, <a class="el" href="structeve_1_1stylize_1_1PixelFxInfo.html#a141973c04531fba816972b57809a0d76">eve::stylize::PixelFxInfo::loop</a>, and <a class="el" href="ParticleBakeRecording_8cpp.html#ab641a5e13bdc1be37aacbc14c3d4235a">recipe</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/stylize/pixelfx/<a class="el" href="ActRuntime_8h.html">ActRuntime.h</a></li>
+<li>src/modules/stylize/pixelfx/<a class="el" href="ActRuntime_8cpp.html">ActRuntime.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

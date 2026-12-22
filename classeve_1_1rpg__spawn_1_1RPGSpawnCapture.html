@@ -1,0 +1,686 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rpg_spawn::RPGSpawnCapture类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rpg__spawn.html">rpg_spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">RPGSpawnCapture</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="#friends">友元</a> &#124;
+<a href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::rpg_spawn::RPGSpawnCapture类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Move-only frozen RPG spawn participant, including retained actors outside factory indexes. @ownership Owns detached facts and exact skill records; never retains the source Table, factory or registry. @thread Simulation owner thread; synchronous capture outside external Views, without callbacks.  
+ <a href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#details">更多...</a></p>
+
+<p><code>#include &lt;RPGSpawnCapture.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnCapture_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a422403c07b5d8265c5ac12d7f0ec99dd" id="r_a422403c07b5d8265c5ac12d7f0ec99dd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a422403c07b5d8265c5ac12d7f0ec99dd">~RPGSpawnCapture</a> ()</td></tr>
+<tr class="memdesc:a422403c07b5d8265c5ac12d7f0ec99dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release frozen facts only.  <br /></td></tr>
+<tr class="separator:a422403c07b5d8265c5ac12d7f0ec99dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a02172f9d1d2445fefaff662243dd0723" id="r_a02172f9d1d2445fefaff662243dd0723"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a02172f9d1d2445fefaff662243dd0723">RPGSpawnCapture</a> (<a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">RPGSpawnCapture</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a02172f9d1d2445fefaff662243dd0723"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer frozen facts.  <br /></td></tr>
+<tr class="separator:a02172f9d1d2445fefaff662243dd0723"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a968dca4bbc58b5a1ea4680907faba909" id="r_a968dca4bbc58b5a1ea4680907faba909"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">RPGSpawnCapture</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a968dca4bbc58b5a1ea4680907faba909">operator=</a> (<a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">RPGSpawnCapture</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a968dca4bbc58b5a1ea4680907faba909"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release old frozen facts and transfer ownership.  <br /></td></tr>
+<tr class="separator:a968dca4bbc58b5a1ea4680907faba909"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f8760d71cc53d761e6b5e0d18acd6e4" id="r_a2f8760d71cc53d761e6b5e0d18acd6e4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a2f8760d71cc53d761e6b5e0d18acd6e4">RPGSpawnCapture</a> (const <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">RPGSpawnCapture</a> &amp;)=delete</td></tr>
+<tr class="separator:a2f8760d71cc53d761e6b5e0d18acd6e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8cc48be6cc190adb2458f4badcd18a5" id="r_ae8cc48be6cc190adb2458f4badcd18a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">RPGSpawnCapture</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#ae8cc48be6cc190adb2458f4badcd18a5">operator=</a> (const <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">RPGSpawnCapture</a> &amp;)=delete</td></tr>
+<tr class="separator:ae8cc48be6cc190adb2458f4badcd18a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c0bb77deaab648cf9c633f739917d74" id="r_a9c0bb77deaab648cf9c633f739917d74"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a9c0bb77deaab648cf9c633f739917d74">seal</a> (<a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a> <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;hashProvider) const</td></tr>
+<tr class="memdesc:a9c0bb77deaab648cf9c633f739917d74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seal actor facts, exact unit/skill records and direct effect fields as <a class="el" href="namespaceeve_1_1rpg.html" title="RPG 模块的基础实体：把属性 / 状态 / 技能三张表挂到一个 ECS 实体上。">eve.rpg</a>-spawn-archive/v4.  <br /></td></tr>
+<tr class="separator:a9c0bb77deaab648cf9c633f739917d74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a909c9b27a86c78def4bd2e8b69d2254c" id="r_a909c9b27a86c78def4bd2e8b69d2254c"><td class="memItemLeft" align="right" valign="top">std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1EffectDefinition.html">rpg::EffectDefinition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a909c9b27a86c78def4bd2e8b69d2254c">effects</a> () const noexcept</td></tr>
+<tr class="memdesc:a909c9b27a86c78def4bd2e8b69d2254c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow sorted granted and active effect facts until this capture is moved or destroyed.  <br /></td></tr>
+<tr class="separator:a909c9b27a86c78def4bd2e8b69d2254c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa59690eb036e9350c84f8d11e3215a72" id="r_aa59690eb036e9350c84f8d11e3215a72"><td class="memItemLeft" align="right" valign="top">std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1ImplementationIdentity.html">rpg::ImplementationIdentity</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#aa59690eb036e9350c84f8d11e3215a72">implementations</a> () const noexcept</td></tr>
+<tr class="memdesc:aa59690eb036e9350c84f8d11e3215a72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow frozen actual execution revisions until move/destruction; no callbacks or live lookup.  <br /></td></tr>
+<tr class="separator:aa59690eb036e9350c84f8d11e3215a72"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afef0d6d2e2db2ed7e71cbecc212208bc" id="r_afef0d6d2e2db2ed7e71cbecc212208bc"><td class="memItemLeft" align="right" valign="top">std::span&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#afef0d6d2e2db2ed7e71cbecc212208bc">futureUnits</a> () const noexcept</td></tr>
+<tr class="memdesc:afef0d6d2e2db2ed7e71cbecc212208bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow sorted exact future unit source records until move/destruction; no live registry retained.  <br /></td></tr>
+<tr class="separator:afef0d6d2e2db2ed7e71cbecc212208bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1f33453b87d8bf60ddcde74aa5878f5" id="r_ae1f33453b87d8bf60ddcde74aa5878f5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#ae1f33453b87d8bf60ddcde74aa5878f5">saveEpoch</a> () const noexcept</td></tr>
+<tr class="memdesc:ae1f33453b87d8bf60ddcde74aa5878f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Joint save identity, or nil after move; no callbacks.  <br /></td></tr>
+<tr class="separator:ae1f33453b87d8bf60ddcde74aa5878f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71ff877df358b5b41a01d6806d526efd" id="r_a71ff877df358b5b41a01d6806d526efd"><td class="memItemLeft" align="right" valign="top">std::span&lt; const <a class="el" href="structeve_1_1rpg__spawn_1_1CapturedSpawnActor.html">CapturedSpawnActor</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a71ff877df358b5b41a01d6806d526efd">actors</a> () const noexcept</td></tr>
+<tr class="memdesc:a71ff877df358b5b41a01d6806d526efd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow sorted frozen actors until this capture is moved or destroyed.  <br /></td></tr>
+<tr class="separator:a71ff877df358b5b41a01d6806d526efd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a767857bee2d735e5b0096b020e29b72d" id="r_a767857bee2d735e5b0096b020e29b72d"><td class="memItemLeft" align="right" valign="top">std::span&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a767857bee2d735e5b0096b020e29b72d">skills</a> () const noexcept</td></tr>
+<tr class="memdesc:a767857bee2d735e5b0096b020e29b72d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow exact sorted canonical skill records until this capture is moved or destroyed.  <br /></td></tr>
+<tr class="separator:a767857bee2d735e5b0096b020e29b72d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a170cbe1cc8d6cac1bd8732fc690249f9" id="r_a170cbe1cc8d6cac1bd8732fc690249f9"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">RPGSpawnCapture</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a170cbe1cc8d6cac1bd8732fc690249f9">capture</a> (ecs::Table &amp;<a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#ae1f33453b87d8bf60ddcde74aa5878f5">saveEpoch</a>)</td></tr>
+<tr class="memdesc:a170cbe1cc8d6cac1bd8732fc690249f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Freeze every RPGActor carrying <a class="el" href="structeve_1_1rpg__spawn_1_1SpawnedActorState.html" title="Authoritative World2D position/content provenance with a derived origin projection.">SpawnedActorState</a> in the given Table, ordered by persistent identity.  <br /></td></tr>
+<tr class="separator:a170cbe1cc8d6cac1bd8732fc690249f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+友元</h2></td></tr>
+<tr class="memitem:a36dd9e0408095c7efb8ab1ffe831e42b" id="r_a36dd9e0408095c7efb8ab1ffe831e42b"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a36dd9e0408095c7efb8ab1ffe831e42b">RPGSpawnFactory</a></td></tr>
+<tr class="separator:a36dd9e0408095c7efb8ab1ffe831e42b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Move-only frozen RPG spawn participant, including retained actors outside factory indexes. @ownership Owns detached facts and exact skill records; never retains the source Table, factory or registry. @thread Simulation owner thread; synchronous capture outside external Views, without callbacks. </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a422403c07b5d8265c5ac12d7f0ec99dd" name="a422403c07b5d8265c5ac12d7f0ec99dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a422403c07b5d8265c5ac12d7f0ec99dd">&#9670;&#160;</a></span>~RPGSpawnCapture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg_spawn::RPGSpawnCapture::~RPGSpawnCapture </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release frozen facts only. </p>
+
+</div>
+</div>
+<a id="a02172f9d1d2445fefaff662243dd0723" name="a02172f9d1d2445fefaff662243dd0723"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02172f9d1d2445fefaff662243dd0723">&#9670;&#160;</a></span>RPGSpawnCapture() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg_spawn::RPGSpawnCapture::RPGSpawnCapture </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">RPGSpawnCapture</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer frozen facts. </p>
+
+</div>
+</div>
+<a id="a2f8760d71cc53d761e6b5e0d18acd6e4" name="a2f8760d71cc53d761e6b5e0d18acd6e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f8760d71cc53d761e6b5e0d18acd6e4">&#9670;&#160;</a></span>RPGSpawnCapture() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg_spawn::RPGSpawnCapture::RPGSpawnCapture </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">RPGSpawnCapture</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a71ff877df358b5b41a01d6806d526efd" name="a71ff877df358b5b41a01d6806d526efd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71ff877df358b5b41a01d6806d526efd">&#9670;&#160;</a></span>actors()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const <a class="el" href="structeve_1_1rpg__spawn_1_1CapturedSpawnActor.html">CapturedSpawnActor</a> &gt; eve::rpg_spawn::RPGSpawnCapture::actors </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow sorted frozen actors until this capture is moved or destroyed. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a9c0bb77deaab648cf9c633f739917d74">seal()</a>.</p>
+
+</div>
+</div>
+<a id="a170cbe1cc8d6cac1bd8732fc690249f9" name="a170cbe1cc8d6cac1bd8732fc690249f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a170cbe1cc8d6cac1bd8732fc690249f9">&#9670;&#160;</a></span>capture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">RPGSpawnCapture</a> &gt; eve::rpg_spawn::RPGSpawnCapture::capture </td>
+          <td>(</td>
+          <td class="paramtype">ecs::Table &amp;&#160;</td>
+          <td class="paramname"><em>table</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>saveEpoch</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Freeze every RPGActor carrying <a class="el" href="structeve_1_1rpg__spawn_1_1SpawnedActorState.html" title="Authoritative World2D position/content provenance with a derived origin projection.">SpawnedActorState</a> in the given Table, ordered by persistent identity. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">table</td><td>Synchronous borrow; all spawned actors, including dead/kept actors, are included. </td></tr>
+    <tr><td class="paramname">saveEpoch</td><td>Non-nil joint save identity assigned by the caller at its quiescent simulation boundary. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Owning facts or failure with no source mutation. Missing provenance/content and unsafe actor checkpoints fail explicitly; no latest unit recipe substitution or implicit lifecycle reconciliation. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Reuses RPGActor v5: complete attributes, active effects, cast clocks and execution order are captured. Spawned actor keys must be present, non-nil and unique; older v1-v4 imports use a declared stable default. Live other-actor targets require participant <a class="el" href="structeve_1_1rpg__spawn_1_1SpawnedActorState.html" title="Authoritative World2D position/content provenance with a derived origin projection.">SpawnedActorState</a> and registered <a class="el" href="classeve_1_1rpg_1_1ActorIdentity.html" title="Orthogonal optional primary identity; actor body prototypes/checkpoints deliberately do not copy it.">rpg::ActorIdentity</a> in the same participant; targets outside it fail explicitly. Native handles are checked at capture and replaced with stable identities; retired targets never rebind. Skill records, directly granted effects and every actually active effect are frozen; actual versioned effect stack/attribute bindings and each actor's actual immutable condition owner revisions are frozen. Missing, unversioned or mismatched per-use contracts fail; same named policy revisions must agree across relevant actors. The coordinator still owns core/domain membership validation and undelivered lifecycle/gameplay events. Actors without <a class="el" href="structeve_1_1rpg__spawn_1_1SpawnedActorState.html" title="Authoritative World2D position/content provenance with a derived origin projection.">SpawnedActorState</a> belong to other domain participants and are not captured here. @cost Full actor checkpoint encoding plus deduplicated skill record parsing/copying per save participant. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Local allocation failed without publication or source mutation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#ae1f33453b87d8bf60ddcde74aa5878f5">saveEpoch()</a> , 以及 <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>.</p>
+
+</div>
+</div>
+<a id="a909c9b27a86c78def4bd2e8b69d2254c" name="a909c9b27a86c78def4bd2e8b69d2254c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a909c9b27a86c78def4bd2e8b69d2254c">&#9670;&#160;</a></span>effects()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1EffectDefinition.html">rpg::EffectDefinition</a> &gt; eve::rpg_spawn::RPGSpawnCapture::effects </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow sorted granted and active effect facts until this capture is moved or destroyed. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a9c0bb77deaab648cf9c633f739917d74">seal()</a>.</p>
+
+</div>
+</div>
+<a id="afef0d6d2e2db2ed7e71cbecc212208bc" name="afef0d6d2e2db2ed7e71cbecc212208bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afef0d6d2e2db2ed7e71cbecc212208bc">&#9670;&#160;</a></span>futureUnits()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &gt; eve::rpg_spawn::RPGSpawnCapture::futureUnits </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow sorted exact future unit source records until move/destruction; no live registry retained. </p>
+
+</div>
+</div>
+<a id="aa59690eb036e9350c84f8d11e3215a72" name="aa59690eb036e9350c84f8d11e3215a72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa59690eb036e9350c84f8d11e3215a72">&#9670;&#160;</a></span>implementations()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1ImplementationIdentity.html">rpg::ImplementationIdentity</a> &gt; eve::rpg_spawn::RPGSpawnCapture::implementations </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow frozen actual execution revisions until move/destruction; no callbacks or live lookup. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a9c0bb77deaab648cf9c633f739917d74">seal()</a>.</p>
+
+</div>
+</div>
+<a id="ae8cc48be6cc190adb2458f4badcd18a5" name="ae8cc48be6cc190adb2458f4badcd18a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8cc48be6cc190adb2458f4badcd18a5">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">RPGSpawnCapture</a> &amp; eve::rpg_spawn::RPGSpawnCapture::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">RPGSpawnCapture</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a968dca4bbc58b5a1ea4680907faba909" name="a968dca4bbc58b5a1ea4680907faba909"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a968dca4bbc58b5a1ea4680907faba909">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">RPGSpawnCapture</a> &amp; eve::rpg_spawn::RPGSpawnCapture::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html">RPGSpawnCapture</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release old frozen facts and transfer ownership. </p>
+
+</div>
+</div>
+<a id="ae1f33453b87d8bf60ddcde74aa5878f5" name="ae1f33453b87d8bf60ddcde74aa5878f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1f33453b87d8bf60ddcde74aa5878f5">&#9670;&#160;</a></span>saveEpoch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> eve::rpg_spawn::RPGSpawnCapture::saveEpoch </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Joint save identity, or nil after move; no callbacks. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a170cbe1cc8d6cac1bd8732fc690249f9">capture()</a> , 以及 <a class="el" href="structeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint_1_1Impl.html#aa555da195c9019f7bb724ce6f6123df5">eve::map_rpg_spawn::RPGMapCheckpoint::Impl::sealRuntime()</a>.</p>
+
+</div>
+</div>
+<a id="a9c0bb77deaab648cf9c633f739917d74" name="a9c0bb77deaab648cf9c633f739917d74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c0bb77deaab648cf9c633f739917d74">&#9670;&#160;</a></span>seal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt; eve::rpg_spawn::RPGSpawnCapture::seal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a>&#160;</td>
+          <td class="paramname"><em>revision</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hashProvider</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Seal actor facts, exact unit/skill records and direct effect fields as <a class="el" href="namespaceeve_1_1rpg.html" title="RPG 模块的基础实体：把属性 / 状态 / 技能三张表挂到一个 ECS 实体上。">eve.rpg</a>-spawn-archive/v4. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">revision</td><td>Nonzero coordinator revision; tick is the shared simulation boundary. </td></tr>
+    <tr><td class="paramname">hashProvider</td><td>Required explicit digest implementation, not retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Owning envelope or failure preserving this capture for retry; no live state is accessed. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> source incarnation and leases are never serialized. Unknown archive fields/versions are rejected on import. Actor v1/v2 migrations and strict v3-v5 state use their canonical policies. Callback reentry is rejected; callbacks must not move or destroy this capture. Provider exceptions become CallbackFailure. @cost Copies and deduplicates all frozen facts, canonical JSON encoding and hashing per save participant. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Local preparation failed without publication or source mutation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a71ff877df358b5b41a01d6806d526efd">actors()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a909c9b27a86c78def4bd2e8b69d2254c">effects()</a>, <a class="el" href="namespaceeve_1_1rpg.html#aa8e13b274b15a81d77f94378dad3ba6a">eve::rpg::encodeEffectDefinition()</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="RPGSpawnSession_8cpp.html#a3c83caf4edb832178a58839197fbe677">flag</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="McpFrameCapture_8cpp.html#aef57e93fe6f38c1f2d1c049103c14459">future</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#aa59690eb036e9350c84f8d11e3215a72">implementations()</a>, <a class="el" href="HeightmapMesh_8cpp.html#a1c05ae841a0f4a10fbccd8a5438951a8">indices</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="classeve_1_1Value.html#aec1ab0607c4131a57cf5d0a706aa5d92">eve::Value::object()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="ParticleBakeRecording_8cpp.html#ab641a5e13bdc1be37aacbc14c3d4235a">recipe</a>, <a class="el" href="ECS_8cpp.html#a91ff65d2f46d256d56ba9b7f09e93e0b">record</a>, <a class="el" href="MapSpawnLoad_8cpp.html#a5954dffea3c0a710a299dbe024d68bf5">records</a>, <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a767857bee2d735e5b0096b020e29b72d">skills()</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#aba36c5007a945a7f9081ad071a7928ec">units</a> , 以及 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint_1_1Impl.html#aa555da195c9019f7bb724ce6f6123df5">eve::map_rpg_spawn::RPGMapCheckpoint::Impl::sealRuntime()</a>.</p>
+
+</div>
+</div>
+<a id="a767857bee2d735e5b0096b020e29b72d" name="a767857bee2d735e5b0096b020e29b72d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a767857bee2d735e5b0096b020e29b72d">&#9670;&#160;</a></span>skills()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &gt; eve::rpg_spawn::RPGSpawnCapture::skills </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow exact sorted canonical skill records until this capture is moved or destroyed. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a9c0bb77deaab648cf9c633f739917d74">seal()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">友元及相关函数文档</h2>
+<a id="a36dd9e0408095c7efb8ab1ffe831e42b" name="a36dd9e0408095c7efb8ab1ffe831e42b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36dd9e0408095c7efb8ab1ffe831e42b">&#9670;&#160;</a></span>RPGSpawnFactory</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html">RPGSpawnFactory</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/rpg/spawn/<a class="el" href="RPGSpawnCapture_8h.html">RPGSpawnCapture.h</a></li>
+<li>src/modules/rpg/spawn/<a class="el" href="RPGSpawnArchiveCodec_8inl.html">RPGSpawnArchiveCodec.inl</a></li>
+<li>src/modules/rpg/spawn/<a class="el" href="RPGSpawnCapture_8cpp.html">RPGSpawnCapture.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

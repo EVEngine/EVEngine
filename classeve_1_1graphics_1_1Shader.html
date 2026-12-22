@@ -1,0 +1,1530 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::Shader类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="classeve_1_1graphics_1_1Shader.html">Shader</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-types">Public 类型</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-attribs">Public 属性</a> &#124;
+<a href="#pub-static-attribs">静态 Public 属性</a> &#124;
+<a href="#friends">友元</a> &#124;
+<a href="classeve_1_1graphics_1_1Shader-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::Shader类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Custom GPU program.  
+ <a href="classeve_1_1graphics_1_1Shader.html#details">更多...</a></p>
+
+<p><code>#include &lt;Shader.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a325f44434c2b5e57b6a86354433df519" id="r_a325f44434c2b5e57b6a86354433df519"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a325f44434c2b5e57b6a86354433df519">Kind</a> { <a class="el" href="classeve_1_1graphics_1_1Shader.html#a325f44434c2b5e57b6a86354433df519a913ffbe98ecc8a64134520957e67c0db">eSprite2D</a>
+, <a class="el" href="classeve_1_1graphics_1_1Shader.html#a325f44434c2b5e57b6a86354433df519a106d01e1fa7f0585e524e6a0e3baf866">eMesh3D</a>
+ }</td></tr>
+<tr class="memdesc:a325f44434c2b5e57b6a86354433df519"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kind public API.  <a href="classeve_1_1graphics_1_1Shader.html#a325f44434c2b5e57b6a86354433df519">更多...</a><br /></td></tr>
+<tr class="separator:a325f44434c2b5e57b6a86354433df519"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac06e7c86b393f0723b5b92e8fb61abca" id="r_ac06e7c86b393f0723b5b92e8fb61abca"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#ac06e7c86b393f0723b5b92e8fb61abca">ShaderType</a> { <br />
+&#160;&#160;<a class="el" href="classeve_1_1graphics_1_1Shader.html#ac06e7c86b393f0723b5b92e8fb61abcaa2b8889ef1472f901012f968e8ed00fe7">eCompute</a>
+, <a class="el" href="classeve_1_1graphics_1_1Shader.html#ac06e7c86b393f0723b5b92e8fb61abcaa3aa3f720a92ff6fed4e67c8780c54002">eVertex</a>
+, <a class="el" href="classeve_1_1graphics_1_1Shader.html#ac06e7c86b393f0723b5b92e8fb61abcaab43d31144ecefe29734b523c79cc3310">eFragment</a>
+, <a class="el" href="classeve_1_1graphics_1_1Shader.html#ac06e7c86b393f0723b5b92e8fb61abcaa7a544ddff06eb4cd0c378171db43adda">eGeometry</a>
+, <br />
+&#160;&#160;<a class="el" href="classeve_1_1graphics_1_1Shader.html#ac06e7c86b393f0723b5b92e8fb61abcaa218bae525fc4842771dff8a958d6f21b">eTessCtrl</a>
+, <a class="el" href="classeve_1_1graphics_1_1Shader.html#ac06e7c86b393f0723b5b92e8fb61abcaab21d76d88fb9b1be27bf793827f0c3eb">eTessEval</a>
+<br />
+ }</td></tr>
+<tr class="separator:ac06e7c86b393f0723b5b92e8fb61abca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a077777ed321488fc88da7f4db2b46266" id="r_a077777ed321488fc88da7f4db2b46266"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a077777ed321488fc88da7f4db2b46266">Shader</a> ()</td></tr>
+<tr class="separator:a077777ed321488fc88da7f4db2b46266"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aecba5985eaffa1ccff4b5bfca532cfb4" id="r_aecba5985eaffa1ccff4b5bfca532cfb4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#aecba5985eaffa1ccff4b5bfca532cfb4">~Shader</a> ()</td></tr>
+<tr class="separator:aecba5985eaffa1ccff4b5bfca532cfb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a77696d412a52a439e2c7d0adfaff70d5" id="r_a77696d412a52a439e2c7d0adfaff70d5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a77696d412a52a439e2c7d0adfaff70d5">Shader</a> (const <a class="el" href="classeve_1_1graphics_1_1Shader.html">Shader</a> &amp;)=delete</td></tr>
+<tr class="separator:a77696d412a52a439e2c7d0adfaff70d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0b1f34205d06c923e980c3f43348bce2" id="r_a0b1f34205d06c923e980c3f43348bce2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1Shader.html">Shader</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a0b1f34205d06c923e980c3f43348bce2">operator=</a> (const <a class="el" href="classeve_1_1graphics_1_1Shader.html">Shader</a> &amp;)=delete</td></tr>
+<tr class="separator:a0b1f34205d06c923e980c3f43348bce2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e548dee74553585589dc5d7b3c78c05" id="r_a0e548dee74553585589dc5d7b3c78c05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a325f44434c2b5e57b6a86354433df519">Kind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a0e548dee74553585589dc5d7b3c78c05">getKind</a> () const</td></tr>
+<tr class="separator:a0e548dee74553585589dc5d7b3c78c05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aab2c3584ee033437bbee370e5934c685" id="r_aab2c3584ee033437bbee370e5934c685"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#aab2c3584ee033437bbee370e5934c685">setKind</a> (<a class="el" href="classeve_1_1graphics_1_1Shader.html#a325f44434c2b5e57b6a86354433df519">Kind</a> <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>)</td></tr>
+<tr class="separator:aab2c3584ee033437bbee370e5934c685"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a383386d57186b367b9372c18a9d650b1" id="r_a383386d57186b367b9372c18a9d650b1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a383386d57186b367b9372c18a9d650b1">setXray</a> (bool <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>)</td></tr>
+<tr class="memdesc:a383386d57186b367b9372c18a9d650b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">X-ray mesh shader. When true, drawMeshShader renders this mesh a second pass over the already-lit scene with depth test/write disabled and alpha blending, letting occluded (behind-building) silhouettes show through. The shader itself samples G-buffer scene depth to discard visible pixels.  <br /></td></tr>
+<tr class="separator:a383386d57186b367b9372c18a9d650b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5842e6510ba06b56ee607c37028fbda5" id="r_a5842e6510ba06b56ee607c37028fbda5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a5842e6510ba06b56ee607c37028fbda5">isXray</a> () const</td></tr>
+<tr class="separator:a5842e6510ba06b56ee607c37028fbda5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51a34905cd443cac025c85cad6123020" id="r_a51a34905cd443cac025c85cad6123020"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1graphics_1_1MeshShaderRasterState.html">MeshShaderRasterState</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a51a34905cd443cac025c85cad6123020">meshRasterState</a> () const noexcept</td></tr>
+<tr class="memdesc:a51a34905cd443cac025c85cad6123020"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the committed raster snapshot; render-thread affinity matches the owning <a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a>.  <br /></td></tr>
+<tr class="separator:a51a34905cd443cac025c85cad6123020"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab15e58eeeaa70277a2d0b90a9a01c3e6" id="r_ab15e58eeeaa70277a2d0b90a9a01c3e6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#ab15e58eeeaa70277a2d0b90a9a01c3e6">declareFloat</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:ab15e58eeeaa70277a2d0b90a9a01c3e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reserve sequential float slots in the push-constant block. Returns start index.  <br /></td></tr>
+<tr class="separator:ab15e58eeeaa70277a2d0b90a9a01c3e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a11627c3b7728e34918bd7ed62a4f6272" id="r_a11627c3b7728e34918bd7ed62a4f6272"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a11627c3b7728e34918bd7ed62a4f6272">declareVec2</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="separator:a11627c3b7728e34918bd7ed62a4f6272"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a640f9925252f962ba3b8a5a6b15d6645" id="r_a640f9925252f962ba3b8a5a6b15d6645"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a640f9925252f962ba3b8a5a6b15d6645">declareVec3</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="separator:a640f9925252f962ba3b8a5a6b15d6645"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e29641db30d6d162e5c415a1691aa51" id="r_a8e29641db30d6d162e5c415a1691aa51"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a8e29641db30d6d162e5c415a1691aa51">declareVec4</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="separator:a8e29641db30d6d162e5c415a1691aa51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41748c44315b28eed51955d3449ea6a8" id="r_a41748c44315b28eed51955d3449ea6a8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a41748c44315b28eed51955d3449ea6a8">declareMatrix</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="separator:a41748c44315b28eed51955d3449ea6a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a12384bb0fb5dffc0b0b12732b732b607" id="r_a12384bb0fb5dffc0b0b12732b732b607"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a12384bb0fb5dffc0b0b12732b732b607">sendFloat</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>)</td></tr>
+<tr class="separator:a12384bb0fb5dffc0b0b12732b732b607"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f1fcfa06328949bc775678be40e703f" id="r_a0f1fcfa06328949bc775678be40e703f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a0f1fcfa06328949bc775678be40e703f">sendVec2</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="separator:a0f1fcfa06328949bc775678be40e703f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30d1a03224c00f2ffd5f7ee5f5e477aa" id="r_a30d1a03224c00f2ffd5f7ee5f5e477aa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a30d1a03224c00f2ffd5f7ee5f5e477aa">sendVec3</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>)</td></tr>
+<tr class="separator:a30d1a03224c00f2ffd5f7ee5f5e477aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab444e2accb68c9e08305b6dc68732928" id="r_ab444e2accb68c9e08305b6dc68732928"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#ab444e2accb68c9e08305b6dc68732928">sendVec4</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, float <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>)</td></tr>
+<tr class="separator:ab444e2accb68c9e08305b6dc68732928"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1653b18d63e8c880d9407eda62649c9c" id="r_a1653b18d63e8c880d9407eda62649c9c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a1653b18d63e8c880d9407eda62649c9c">sendMatrix</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, const glm::mat4 &amp;<a class="el" href="ActionGuidePack_8cpp.html#ac92982379801b37a18b5ef8cccba0e6b">m</a>)</td></tr>
+<tr class="separator:a1653b18d63e8c880d9407eda62649c9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad177ef1656eee526db25909a37b8d949" id="r_ad177ef1656eee526db25909a37b8d949"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#ad177ef1656eee526db25909a37b8d949">sendToVar</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, const void *data, size_t <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>)</td></tr>
+<tr class="memdesc:ad177ef1656eee526db25909a37b8d949"><td class="mdescLeft">&#160;</td><td class="mdescRight">Low-level blob write into a declared uniform (size must match declaration).  <br /></td></tr>
+<tr class="separator:ad177ef1656eee526db25909a37b8d949"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bdd166f7236571fb1e7c3296f32c327" id="r_a1bdd166f7236571fb1e7c3296f32c327"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a1bdd166f7236571fb1e7c3296f32c327">getFromVar</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, void *data, size_t <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>) const</td></tr>
+<tr class="separator:a1bdd166f7236571fb1e7c3296f32c327"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06c0f6f87c1d8b3a845c92ffd70f2b98" id="r_a06c0f6f87c1d8b3a845c92ffd70f2b98"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a06c0f6f87c1d8b3a845c92ffd70f2b98">hasUniform</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="separator:a06c0f6f87c1d8b3a845c92ffd70f2b98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a420b7e5b4366179b369f2b20821fd574" id="r_a420b7e5b4366179b369f2b20821fd574"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a420b7e5b4366179b369f2b20821fd574">getUniformIndex</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="separator:a420b7e5b4366179b369f2b20821fd574"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57bf430a197a8acea7b5e6f8721bbbe5" id="r_a57bf430a197a8acea7b5e6f8721bbbe5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a57bf430a197a8acea7b5e6f8721bbbe5">getUniformFloatCount</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="separator:a57bf430a197a8acea7b5e6f8721bbbe5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af7cf485360ad8f65d67acbc38c10373f" id="r_af7cf485360ad8f65d67acbc38c10373f"><td class="memItemLeft" align="right" valign="top">const float *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#af7cf485360ad8f65d67acbc38c10373f">pushConstantData</a> () const</td></tr>
+<tr class="separator:af7cf485360ad8f65d67acbc38c10373f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4cb13ca2ad207d777ba1e3e519e8f641" id="r_a4cb13ca2ad207d777ba1e3e519e8f641"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a4cb13ca2ad207d777ba1e3e519e8f641">setPushConstantBlock</a> (const std::array&lt; float, <a class="el" href="classeve_1_1graphics_1_1Shader.html#a8ed56a224168d927c70843d9ce2a72bf">kMaxFloats</a> &gt; &amp;<a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>) noexcept</td></tr>
+<tr class="memdesc:a4cb13ca2ad207d777ba1e3e519e8f641"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the entire fixed push-constant ABI without name lookup or allocation.  <br /></td></tr>
+<tr class="separator:a4cb13ca2ad207d777ba1e3e519e8f641"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae4ae578bcb4d74fb0cb2b69513371412" id="r_ae4ae578bcb4d74fb0cb2b69513371412"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#ae4ae578bcb4d74fb0cb2b69513371412">pushConstantSize</a> () const</td></tr>
+<tr class="separator:ae4ae578bcb4d74fb0cb2b69513371412"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3e8dc0d6d92321df9ad5ffaadb286d7" id="r_ab3e8dc0d6d92321df9ad5ffaadb286d7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#ab3e8dc0d6d92321df9ad5ffaadb286d7">sendFloatBlock</a> (std::span&lt; const float &gt; <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>)</td></tr>
+<tr class="memdesc:ab3e8dc0d6d92321df9ad5ffaadb286d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace all declared float slots atomically without name lookup.  <br /></td></tr>
+<tr class="separator:ab3e8dc0d6d92321df9ad5ffaadb286d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e5fba7ea2ebb512970e154582259367" id="r_a0e5fba7ea2ebb512970e154582259367"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a0e5fba7ea2ebb512970e154582259367">usedFloats</a> () const</td></tr>
+<tr class="separator:a0e5fba7ea2ebb512970e154582259367"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab198b773a48ac0cd4382dd9d09279af7" id="r_ab198b773a48ac0cd4382dd9d09279af7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#ab198b773a48ac0cd4382dd9d09279af7">setMeshTexture</a> (std::size_t <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, <a class="el" href="classeve_1_1graphics_1_1Texture.html">Texture</a> *<a class="el" href="PathSceneCapture_8cpp.html#ac077b6d1fa4f51507f0079e18bd9fb19">texture</a>)</td></tr>
+<tr class="memdesc:ab198b773a48ac0cd4382dd9d09279af7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assign a borrowed custom-mesh texture to a portable slot in <code>[0,4)</code>.  <br /></td></tr>
+<tr class="separator:ab198b773a48ac0cd4382dd9d09279af7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aac15f23ccf08f09bb31d0d5cc8b8068d" id="r_aac15f23ccf08f09bb31d0d5cc8b8068d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1Texture.html">Texture</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#aac15f23ccf08f09bb31d0d5cc8b8068d">meshTexture</a> (std::size_t <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>) const</td></tr>
+<tr class="memdesc:aac15f23ccf08f09bb31d0d5cc8b8068d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the borrowed texture assigned to a custom-mesh slot, or null.  <br /></td></tr>
+<tr class="separator:aac15f23ccf08f09bb31d0d5cc8b8068d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a87276f80bb90c0ed78a9dc4e10997bed" id="r_a87276f80bb90c0ed78a9dc4e10997bed"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; uint32_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a87276f80bb90c0ed78a9dc4e10997bed">vertexSpirv</a> () const</td></tr>
+<tr class="separator:a87276f80bb90c0ed78a9dc4e10997bed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10ac4d65b5d37cf448db37b98bd75228" id="r_a10ac4d65b5d37cf448db37b98bd75228"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; uint32_t &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a10ac4d65b5d37cf448db37b98bd75228">fragmentSpirv</a> () const</td></tr>
+<tr class="separator:a10ac4d65b5d37cf448db37b98bd75228"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a056a34502f93efb99ebe42b179564449" id="r_a056a34502f93efb99ebe42b179564449"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a056a34502f93efb99ebe42b179564449">setSpirv</a> (std::vector&lt; uint32_t &gt; <a class="el" href="GraphicsInternal_8h.html#a99414c99dbdc7df738b99938089a3298">vert</a>, std::vector&lt; uint32_t &gt; <a class="el" href="GraphicsInternal_8h.html#ae743cf0e5d1516ca41060ab8de001134">frag</a>)</td></tr>
+<tr class="separator:a056a34502f93efb99ebe42b179564449"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:a18c31f57e3db42a00a498ae3dadd52de" id="r_a18c31f57e3db42a00a498ae3dadd52de"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a94b084122b6234e8c62af43363840980">BlendMode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a18c31f57e3db42a00a498ae3dadd52de">meshBlend</a> = <a class="el" href="namespaceeve.html#a94b084122b6234e8c62af43363840980afaa90538de35640e4b1e31ccf35b6eb5">BlendMode::Opaque</a></td></tr>
+<tr class="memdesc:a18c31f57e3db42a00a498ae3dadd52de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Backend-owned surface state retained across pipeline recreation.  <br /></td></tr>
+<tr class="separator:a18c31f57e3db42a00a498ae3dadd52de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a55d08d42f16de8e231164d343fc7ec90" id="r_a55d08d42f16de8e231164d343fc7ec90"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a55d08d42f16de8e231164d343fc7ec90">meshDepthWrite</a> = true</td></tr>
+<tr class="memdesc:a55d08d42f16de8e231164d343fc7ec90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Backend-owned depth-write state for custom mesh programs.  <br /></td></tr>
+<tr class="separator:a55d08d42f16de8e231164d343fc7ec90"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a08fb8e82704bd46d9b4355b0940b7d30" id="r_a08fb8e82704bd46d9b4355b0940b7d30"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a08fb8e82704bd46d9b4355b0940b7d30">meshDoubleSided</a> = true</td></tr>
+<tr class="memdesc:a08fb8e82704bd46d9b4355b0940b7d30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Backend-owned culling state for custom mesh programs.  <br /></td></tr>
+<tr class="separator:a08fb8e82704bd46d9b4355b0940b7d30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8bdb21d0b57398ec65c6d329e55b1ced" id="r_a8bdb21d0b57398ec65c6d329e55b1ced"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a8bdb21d0b57398ec65c6d329e55b1ced">gpuHandle</a> = nullptr</td></tr>
+<tr class="separator:a8bdb21d0b57398ec65c6d329e55b1ced"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+静态 Public 属性</h2></td></tr>
+<tr class="memitem:a8ed56a224168d927c70843d9ce2a72bf" id="r_a8ed56a224168d927c70843d9ce2a72bf"><td class="memItemLeft" align="right" valign="top">static constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a8ed56a224168d927c70843d9ce2a72bf">kMaxFloats</a> = 32</td></tr>
+<tr class="separator:a8ed56a224168d927c70843d9ce2a72bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa98acd74d7d5bfd5ffe226036ed504c" id="r_afa98acd74d7d5bfd5ffe226036ed504c"><td class="memItemLeft" align="right" valign="top">static constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#afa98acd74d7d5bfd5ffe226036ed504c">kMaxMeshTextures</a> = 4</td></tr>
+<tr class="separator:afa98acd74d7d5bfd5ffe226036ed504c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99fa40aa6bb9b40db6ccc9de4ee6c2bd" id="r_a99fa40aa6bb9b40db6ccc9de4ee6c2bd"><td class="memItemLeft" align="right" valign="top">static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a99fa40aa6bb9b40db6ccc9de4ee6c2bd">kPushConstantBytes</a> = uint32_t(<a class="el" href="classeve_1_1graphics_1_1Shader.html#a8ed56a224168d927c70843d9ce2a72bf">kMaxFloats</a> * sizeof(float))</td></tr>
+<tr class="separator:a99fa40aa6bb9b40db6ccc9de4ee6c2bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+友元</h2></td></tr>
+<tr class="memitem:a8e5d2b61e8a66f14a9f5e1aa22971c73" id="r_a8e5d2b61e8a66f14a9f5e1aa22971c73"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a8e5d2b61e8a66f14a9f5e1aa22971c73">vulkan::Graphics</a></td></tr>
+<tr class="separator:a8e5d2b61e8a66f14a9f5e1aa22971c73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Custom GPU program. </p>
+<p><b>2D sprites</b> (<code>newShader</code> / <code>newShaderFromSpv</code>): Vertex = TexturedVertex; MainTex @ set0 binding0; optional push-constant data[32].</p>
+<p><b>3D meshes</b> (<code>newMeshShader</code> / <code>newMeshShaderFromSpv</code>): Vertex = MeshVertex; Frame UBO @ binding0 + albedo @ binding1 (same as mesh3d); optional push-constant data[32] for style knobs.</p>
+<p><b>Hair/fur cards</b> (<code>newHairShader</code> / <code>newHairShaderFromSpv</code>): Same layout as mesh shaders; pipeline uses alpha blend, no back-face cull, no depth write.</p>
+<p><b>Stylized grass</b> (<code>newGrassShader</code>): Mesh3D layout + CSM shadow bindings. Alpha-tested billboards (depth write on). See <a class="el" href="Grass_8h.html">graphics/Grass.h</a>. </p>
+</div><h2 class="groupheader">成员枚举类型说明</h2>
+<a id="a325f44434c2b5e57b6a86354433df519" name="a325f44434c2b5e57b6a86354433df519"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a325f44434c2b5e57b6a86354433df519">&#9670;&#160;</a></span>Kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="classeve_1_1graphics_1_1Shader.html#a325f44434c2b5e57b6a86354433df519">eve::graphics::Shader::Kind</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Kind public API. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a325f44434c2b5e57b6a86354433df519a913ffbe98ecc8a64134520957e67c0db" name="a325f44434c2b5e57b6a86354433df519a913ffbe98ecc8a64134520957e67c0db"></a>eSprite2D&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a325f44434c2b5e57b6a86354433df519a106d01e1fa7f0585e524e6a0e3baf866" name="a325f44434c2b5e57b6a86354433df519a106d01e1fa7f0585e524e6a0e3baf866"></a>eMesh3D&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="ac06e7c86b393f0723b5b92e8fb61abca" name="ac06e7c86b393f0723b5b92e8fb61abca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac06e7c86b393f0723b5b92e8fb61abca">&#9670;&#160;</a></span>ShaderType</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="classeve_1_1graphics_1_1Shader.html#ac06e7c86b393f0723b5b92e8fb61abca">eve::graphics::Shader::ShaderType</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ac06e7c86b393f0723b5b92e8fb61abcaa2b8889ef1472f901012f968e8ed00fe7" name="ac06e7c86b393f0723b5b92e8fb61abcaa2b8889ef1472f901012f968e8ed00fe7"></a>eCompute&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac06e7c86b393f0723b5b92e8fb61abcaa3aa3f720a92ff6fed4e67c8780c54002" name="ac06e7c86b393f0723b5b92e8fb61abcaa3aa3f720a92ff6fed4e67c8780c54002"></a>eVertex&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac06e7c86b393f0723b5b92e8fb61abcaab43d31144ecefe29734b523c79cc3310" name="ac06e7c86b393f0723b5b92e8fb61abcaab43d31144ecefe29734b523c79cc3310"></a>eFragment&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac06e7c86b393f0723b5b92e8fb61abcaa7a544ddff06eb4cd0c378171db43adda" name="ac06e7c86b393f0723b5b92e8fb61abcaa7a544ddff06eb4cd0c378171db43adda"></a>eGeometry&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac06e7c86b393f0723b5b92e8fb61abcaa218bae525fc4842771dff8a958d6f21b" name="ac06e7c86b393f0723b5b92e8fb61abcaa218bae525fc4842771dff8a958d6f21b"></a>eTessCtrl&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac06e7c86b393f0723b5b92e8fb61abcaab21d76d88fb9b1be27bf793827f0c3eb" name="ac06e7c86b393f0723b5b92e8fb61abcaab21d76d88fb9b1be27bf793827f0c3eb"></a>eTessEval&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a077777ed321488fc88da7f4db2b46266" name="a077777ed321488fc88da7f4db2b46266"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a077777ed321488fc88da7f4db2b46266">&#9670;&#160;</a></span>Shader() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::Shader::Shader </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aecba5985eaffa1ccff4b5bfca532cfb4" name="aecba5985eaffa1ccff4b5bfca532cfb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecba5985eaffa1ccff4b5bfca532cfb4">&#9670;&#160;</a></span>~Shader()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::Shader::~Shader </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a77696d412a52a439e2c7d0adfaff70d5" name="a77696d412a52a439e2c7d0adfaff70d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77696d412a52a439e2c7d0adfaff70d5">&#9670;&#160;</a></span>Shader() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::Shader::Shader </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1graphics_1_1Shader.html">Shader</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="ab15e58eeeaa70277a2d0b90a9a01c3e6" name="ab15e58eeeaa70277a2d0b90a9a01c3e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab15e58eeeaa70277a2d0b90a9a01c3e6">&#9670;&#160;</a></span>declareFloat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::Shader::declareFloat </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reserve sequential float slots in the push-constant block. Returns start index. </p>
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1AlphaMask.html#a7526808677fd0afe1acb8606899b318c">eve::graphics::AlphaMask::AlphaMask()</a>, <a class="el" href="classeve_1_1graphics_1_1Bloom.html#a148c6ff7ce34d4b4b4d04fb19101abfb">eve::graphics::Bloom::Bloom()</a>, <a class="el" href="classeve_1_1graphics_1_1DepthPyramid.html#a1f8de57d4f3f49ed6b5d485c61e2379d">eve::graphics::DepthPyramid::DepthPyramid()</a>, <a class="el" href="classeve_1_1graphics_1_1Exposure.html#a70e98f4eea2da29b21db79816dbe0760">eve::graphics::Exposure::Exposure()</a> , 以及 <a class="el" href="classeve_1_1graphics_1_1MapFog.html#af1374f3fa90008feb081a2388273860d">eve::graphics::MapFog::MapFog()</a>.</p>
+
+</div>
+</div>
+<a id="a41748c44315b28eed51955d3449ea6a8" name="a41748c44315b28eed51955d3449ea6a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41748c44315b28eed51955d3449ea6a8">&#9670;&#160;</a></span>declareMatrix()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::Shader::declareMatrix </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a11627c3b7728e34918bd7ed62a4f6272" name="a11627c3b7728e34918bd7ed62a4f6272"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11627c3b7728e34918bd7ed62a4f6272">&#9670;&#160;</a></span>declareVec2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::Shader::declareVec2 </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a640f9925252f962ba3b8a5a6b15d6645" name="a640f9925252f962ba3b8a5a6b15d6645"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a640f9925252f962ba3b8a5a6b15d6645">&#9670;&#160;</a></span>declareVec3()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::Shader::declareVec3 </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1graphics.html#a1ccb46485aab014aee59f06865e2617f">eve::graphics::newWaterfallShader()</a>.</p>
+
+</div>
+</div>
+<a id="a8e29641db30d6d162e5c415a1691aa51" name="a8e29641db30d6d162e5c415a1691aa51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e29641db30d6d162e5c415a1691aa51">&#9670;&#160;</a></span>declareVec4()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::Shader::declareVec4 </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1procgen_1_1Procgen.html#af858fe9208de3af6a49b256ffc5705cc">eve::procgen::Procgen::createTerrainMaterialShader()</a>.</p>
+
+</div>
+</div>
+<a id="a10ac4d65b5d37cf448db37b98bd75228" name="a10ac4d65b5d37cf448db37b98bd75228"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10ac4d65b5d37cf448db37b98bd75228">&#9670;&#160;</a></span>fragmentSpirv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; uint32_t &gt; &amp; eve::graphics::Shader::fragmentSpirv </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#ac6d618d3689b851814f1a531af55899c">eve::graphics::vulkan::Graphics::replaceShaderFromGlsl()</a>.</p>
+
+</div>
+</div>
+<a id="a1bdd166f7236571fb1e7c3296f32c327" name="a1bdd166f7236571fb1e7c3296f32c327"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bdd166f7236571fb1e7c3296f32c327">&#9670;&#160;</a></span>getFromVar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::Shader::getFromVar </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a> , 以及 <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1AmbientOcclusion.html#ab99595ea03d05067c5b4ee7bb71a10c8">eve::graphics::AmbientOcclusion::getFloat()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#ae7e2a6cec4b596e4580ed60d32543cfe">eve::graphics::GlobalIllumination::getFloat()</a>, <a class="el" href="classeve_1_1graphics_1_1Outline.html#aab795e21b9e6561674d6c58c013dd72e">eve::graphics::Outline::getFloat()</a>, <a class="el" href="classeve_1_1graphics_1_1ScreenSpaceReflection.html#acdba4b5cd8a8a7fec289eb6cc8296c13">eve::graphics::ScreenSpaceReflection::getFloat()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a1adc9532f11dda8ff2a6a18276e983f4">eve::graphics::Volumetric::getFloat()</a> , 以及 <a class="el" href="classeve_1_1stylize_1_1StylePass.html#a259a8204a5ff496d43e904d341ad7551">eve::stylize::StylePass::getFloat()</a>.</p>
+
+</div>
+</div>
+<a id="a0e548dee74553585589dc5d7b3c78c05" name="a0e548dee74553585589dc5d7b3c78c05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e548dee74553585589dc5d7b3c78c05">&#9670;&#160;</a></span>getKind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a325f44434c2b5e57b6a86354433df519">Kind</a> eve::graphics::Shader::getKind </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#ac6d618d3689b851814f1a531af55899c">eve::graphics::vulkan::Graphics::replaceShaderFromGlsl()</a>.</p>
+
+</div>
+</div>
+<a id="a57bf430a197a8acea7b5e6f8721bbbe5" name="a57bf430a197a8acea7b5e6f8721bbbe5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57bf430a197a8acea7b5e6f8721bbbe5">&#9670;&#160;</a></span>getUniformFloatCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::Shader::getUniformFloatCount </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a> , 以及 <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1graphics.html#ad0ed97a3d2b4741208000acd74c307fc">eve::graphics::applyGrassWind()</a> , 以及 <a class="el" href="namespaceeve_1_1graphics.html#a49d590bc4ca3e261a9f9fdf43c27abf3">eve::graphics::applyTreeWind()</a>.</p>
+
+</div>
+</div>
+<a id="a420b7e5b4366179b369f2b20821fd574" name="a420b7e5b4366179b369f2b20821fd574"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a420b7e5b4366179b369f2b20821fd574">&#9670;&#160;</a></span>getUniformIndex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::Shader::getUniformIndex </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a> , 以及 <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1graphics.html#ad0ed97a3d2b4741208000acd74c307fc">eve::graphics::applyGrassWind()</a> , 以及 <a class="el" href="namespaceeve_1_1graphics.html#a49d590bc4ca3e261a9f9fdf43c27abf3">eve::graphics::applyTreeWind()</a>.</p>
+
+</div>
+</div>
+<a id="a06c0f6f87c1d8b3a845c92ffd70f2b98" name="a06c0f6f87c1d8b3a845c92ffd70f2b98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06c0f6f87c1d8b3a845c92ffd70f2b98">&#9670;&#160;</a></span>hasUniform()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::Shader::hasUniform </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1graphics.html#ad0ed97a3d2b4741208000acd74c307fc">eve::graphics::applyGrassWind()</a>, <a class="el" href="classeve_1_1graphics_1_1AmbientOcclusion.html#afe25f4586953bd29316c4dd44a57854c">eve::graphics::AmbientOcclusion::applyOverlay()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a49d590bc4ca3e261a9f9fdf43c27abf3">eve::graphics::applyTreeWind()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#ab709ccce5e563e2f79ca0e66f1541575">eve::graphics::Material::bind()</a>, <a class="el" href="classeve_1_1graphics_1_1AmbientOcclusion.html#ab99595ea03d05067c5b4ee7bb71a10c8">eve::graphics::AmbientOcclusion::getFloat()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#ae7e2a6cec4b596e4580ed60d32543cfe">eve::graphics::GlobalIllumination::getFloat()</a>, <a class="el" href="classeve_1_1graphics_1_1ScreenSpaceReflection.html#acdba4b5cd8a8a7fec289eb6cc8296c13">eve::graphics::ScreenSpaceReflection::getFloat()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a1adc9532f11dda8ff2a6a18276e983f4">eve::graphics::Volumetric::getFloat()</a>, <a class="el" href="classeve_1_1graphics_1_1AmbientOcclusion.html#a910b8b853f9527222ea8310baf2ecaf3">eve::graphics::AmbientOcclusion::hasParam()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#a1b5c0272e94d08ad2e4b440e410f27e0">eve::graphics::GlobalIllumination::hasParam()</a>, <a class="el" href="classeve_1_1graphics_1_1Outline.html#a6ddf6446521a28fdf0019a5c80b0eca5">eve::graphics::Outline::hasParam()</a>, <a class="el" href="classeve_1_1graphics_1_1ScreenSpaceReflection.html#af45b7c584715b9ed8eba09c477506821">eve::graphics::ScreenSpaceReflection::hasParam()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a7a5409674006a54d18b9b9e7e96d8fe6">eve::graphics::Volumetric::hasParam()</a>, <a class="el" href="classeve_1_1stylize_1_1StylePass.html#a25092a5a3ec0c98f8ed0fcb377c1092e">eve::stylize::StylePass::hasParam()</a>, <a class="el" href="classeve_1_1graphics_1_1AmbientOcclusion.html#a32b50bb12ef37d181dac6a8867d2112f">eve::graphics::AmbientOcclusion::setFloat()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#a666d1826bf30db1c824ab286a9925885">eve::graphics::GlobalIllumination::setFloat()</a>, <a class="el" href="classeve_1_1graphics_1_1ScreenSpaceReflection.html#adb3c6fbe44790c1e1d64d5ef4eca1183">eve::graphics::ScreenSpaceReflection::setFloat()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a99c2bc342de8f9551449e1aa50a6b06e">eve::graphics::Volumetric::setFloat()</a> , 以及 <a class="el" href="classeve_1_1graphics_1_1AmbientOcclusion.html#a99b94e4ad8981ce082c2203c41920fc7">eve::graphics::AmbientOcclusion::setThickness()</a>.</p>
+
+</div>
+</div>
+<a id="a5842e6510ba06b56ee607c37028fbda5" name="a5842e6510ba06b56ee607c37028fbda5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5842e6510ba06b56ee607c37028fbda5">&#9670;&#160;</a></span>isXray()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::Shader::isXray </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a51a34905cd443cac025c85cad6123020" name="a51a34905cd443cac025c85cad6123020"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51a34905cd443cac025c85cad6123020">&#9670;&#160;</a></span>meshRasterState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1graphics_1_1MeshShaderRasterState.html">MeshShaderRasterState</a> &amp; eve::graphics::Shader::meshRasterState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Read the committed raster snapshot; render-thread affinity matches the owning <a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a>. </p>
+
+</div>
+</div>
+<a id="aac15f23ccf08f09bb31d0d5cc8b8068d" name="aac15f23ccf08f09bb31d0d5cc8b8068d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac15f23ccf08f09bb31d0d5cc8b8068d">&#9670;&#160;</a></span>meshTexture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1Texture.html">Texture</a> * eve::graphics::Shader::meshTexture </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>slot</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the borrowed texture assigned to a custom-mesh slot, or null. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">slot</td><td>Portable custom-mesh texture slot. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Non-owning pointer valid while the caller-owned texture remains alive and assigned. @thread <a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> thread only. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>.</p>
+
+</div>
+</div>
+<a id="a0b1f34205d06c923e980c3f43348bce2" name="a0b1f34205d06c923e980c3f43348bce2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b1f34205d06c923e980c3f43348bce2">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1Shader.html">Shader</a> &amp; eve::graphics::Shader::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1graphics_1_1Shader.html">Shader</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af7cf485360ad8f65d67acbc38c10373f" name="af7cf485360ad8f65d67acbc38c10373f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7cf485360ad8f65d67acbc38c10373f">&#9670;&#160;</a></span>pushConstantData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const float * eve::graphics::Shader::pushConstantData </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1GrassField.html#a65b5bd579779641dd60b40c8e1774d83">eve::graphics::GrassField::setTerrainDetailOverwrite()</a>.</p>
+
+</div>
+</div>
+<a id="ae4ae578bcb4d74fb0cb2b69513371412" name="ae4ae578bcb4d74fb0cb2b69513371412"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4ae578bcb4d74fb0cb2b69513371412">&#9670;&#160;</a></span>pushConstantSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::graphics::Shader::pushConstantSize </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a12384bb0fb5dffc0b0b12732b732b607" name="a12384bb0fb5dffc0b0b12732b732b607"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12384bb0fb5dffc0b0b12732b732b607">&#9670;&#160;</a></span>sendFloat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::Shader::sendFloat </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="classeve_1_1graphics_1_1Shader.html#ad177ef1656eee526db25909a37b8d949">sendToVar()</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1Exposure.html#a47c6f3646c7de541bf2dd9093ef708b7">eve::graphics::Exposure::apply()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#a030905a192f6b7903e71a69d23025b30">eve::graphics::GlobalIllumination::applyFromDepth()</a>, <a class="el" href="classeve_1_1graphics_1_1AmbientOcclusion.html#a975b1e9f2e26b7d8a63d19a11e6d6df0">eve::graphics::AmbientOcclusion::applyFromGBuffer()</a>, <a class="el" href="classeve_1_1graphics_1_1ContactShadow.html#a78beae580d3a2441f76a71e1f6cde909">eve::graphics::ContactShadow::applyFromGBuffer()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#a17ace29b43e990867c00a035d063994e">eve::graphics::GlobalIllumination::applyFromScene()</a>, <a class="el" href="classeve_1_1graphics_1_1AmbientOcclusion.html#afe25f4586953bd29316c4dd44a57854c">eve::graphics::AmbientOcclusion::applyOverlay()</a>, <a class="el" href="classeve_1_1graphics_1_1GrassField.html#a9f549df39fdefb6c7539fec70990a5f7">eve::graphics::GrassField::bake()</a>, <a class="el" href="classeve_1_1graphics_1_1AntiAliasing.html#a20587aeccc0571d82bf17d8381e54081">eve::graphics::AntiAliasing::beginTemporalFrame()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#ab709ccce5e563e2f79ca0e66f1541575">eve::graphics::Material::bind()</a>, <a class="el" href="classeve_1_1graphics_1_1Water.html#ac6c78aab732d2b6f5464788fe252ccf0">eve::graphics::Water::bindParams()</a>, <a class="el" href="classeve_1_1graphics_1_1Waterfall.html#a757816eb408d884c2fa445963e0eafb0">eve::graphics::Waterfall::bindParams()</a>, <a class="el" href="classeve_1_1graphics_1_1AmbientOcclusion.html#aeb2d76ed8d9716eafc63c960a6ff64a1">eve::graphics::AmbientOcclusion::blur()</a>, <a class="el" href="classeve_1_1graphics_1_1DepthPyramid.html#acd298a774f29bf5e42b8249bf561236f">eve::graphics::DepthPyramid::build()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#ae9c68ec2720139ada9e46c282a8f6b88">eve::graphics::Volumetric::projectDirectionalCookie()</a>, <a class="el" href="classeve_1_1graphics_1_1AmbientOcclusion.html#a52ec05efd84ee2d7064496458527e6f8">eve::graphics::AmbientOcclusion::setCamera()</a>, <a class="el" href="classeve_1_1graphics_1_1ContactShadow.html#ad5ba640743850770be6c097eb6e02bc1">eve::graphics::ContactShadow::setCamera()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#a56da28b82562909246db83a31f0515ea">eve::graphics::GlobalIllumination::setCamera()</a>, <a class="el" href="classeve_1_1graphics_1_1ScreenSpaceReflection.html#a139f52072a5c09ebaa8ed65d8462f9a5">eve::graphics::ScreenSpaceReflection::setCamera()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a6ec4aa4c29209024dc5a9f8ad0ac17da">eve::graphics::Volumetric::setCamera()</a>, <a class="el" href="classeve_1_1graphics_1_1Outline.html#aaf4d6a53b3f9684749e6a9172c1c8758">eve::graphics::Outline::setClip()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a49f7c7a2067c9053748abdea5852174b">eve::graphics::Volumetric::setCloudCoverage()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#adb3c6c86812ec6f4338904d227c7fd07">eve::graphics::Volumetric::setCloudDensity()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a37a6aefffebada31d287513665cf62b8">eve::graphics::Volumetric::setCloudLayer()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a268f53c60524cdfba66ad600765ef578">eve::graphics::Volumetric::setCloudLightColor()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a30248d17e69f1f7871f7809293936919">eve::graphics::Volumetric::setCloudScale()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a91248328a9be9bfaba71b8ab298fcad0">eve::graphics::Volumetric::setCloudWind()</a>, <a class="el" href="classeve_1_1graphics_1_1Outline.html#a5d5ad24aff3e9a38bc440a3c6aa5e56a">eve::graphics::Outline::setColor()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#ac860946aecb0092f33978534c1693afd">eve::graphics::Volumetric::setDensity()</a>, <a class="el" href="classeve_1_1graphics_1_1Outline.html#aa5f841fabd65478fe2a6d5db3e3c0a4e">eve::graphics::Outline::setDepthSensitivity()</a>, <a class="el" href="classeve_1_1graphics_1_1Outline.html#a381bd2bbff0c2c821846351b5d753755">eve::graphics::Outline::setDepthThreshold()</a>, <a class="el" href="classeve_1_1graphics_1_1ScreenSpaceReflection.html#a6b7f7212f650805eddbccbab08f137be">eve::graphics::ScreenSpaceReflection::setEnabled()</a>, <a class="el" href="classeve_1_1graphics_1_1AmbientOcclusion.html#a32b50bb12ef37d181dac6a8867d2112f">eve::graphics::AmbientOcclusion::setFloat()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#a666d1826bf30db1c824ab286a9925885">eve::graphics::GlobalIllumination::setFloat()</a>, <a class="el" href="classeve_1_1graphics_1_1Outline.html#a497d048013a44a5b63e9257c5dbdec69">eve::graphics::Outline::setFloat()</a>, <a class="el" href="classeve_1_1graphics_1_1ScreenSpaceReflection.html#adb3c6fbe44790c1e1d64d5ef4eca1183">eve::graphics::ScreenSpaceReflection::setFloat()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a99c2bc342de8f9551449e1aa50a6b06e">eve::graphics::Volumetric::setFloat()</a>, <a class="el" href="classeve_1_1stylize_1_1StylePass.html#a261396cb6249fcc2f486070e6c2baf90">eve::stylize::StylePass::setFloat()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#afcfe55bfa5b048035c9fbd6bf515f07f">eve::graphics::Volumetric::setFogColor()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a2cfcd1921dafdc4f37207b2792ac7ef0">eve::graphics::Volumetric::setFogEnd()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#aa06eebb581066a1692dfa98f9e7e3f17">eve::graphics::Volumetric::setFogHeight()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a4571e5dbb9f99f2bbd9fd832b7ca955e">eve::graphics::Volumetric::setFogHeightFalloff()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a20da5319c2f7f9e9a9665fac7641ae09">eve::graphics::Volumetric::setFogNoise()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#acb66074b53e24b2059d07e9f083ca7e8">eve::graphics::Volumetric::setFogStart()</a>, <a class="el" href="classeve_1_1graphics_1_1AmbientOcclusion.html#a2995a8fdde894f74b7a5affc628952a4">eve::graphics::AmbientOcclusion::setIntensity()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a79914b318eebbce6a3a3f05b4a71b4b2">eve::graphics::Volumetric::setIntensity()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#ad13d82125fa16333db5aeb093c4bf843">eve::graphics::GlobalIllumination::setLightColor()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#a247f8561c5ac342d0fead743d9890c25">eve::graphics::GlobalIllumination::setLightDirection()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a8727890d6263cfe2eef38851519dd2f0">eve::graphics::Volumetric::setLightDirection()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a5db57744dc53e89eed08327c9a26ae13">eve::graphics::Volumetric::setLightScreenUV()</a>, <a class="el" href="classeve_1_1graphics_1_1Outline.html#a4f2038746ab7349977453d129b896fb5">eve::graphics::Outline::setNormalThreshold()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a9bb53d12f47e4f625ec38721acb3fc25">eve::graphics::Volumetric::setShaftColor()</a>, <a class="el" href="classeve_1_1graphics_1_1Outline.html#a5fbfdfd29b26ce88a3b7aedb855a67c6">eve::graphics::Outline::setSoftness()</a>, <a class="el" href="classeve_1_1graphics_1_1AmbientOcclusion.html#a99b94e4ad8981ce082c2203c41920fc7">eve::graphics::AmbientOcclusion::setThickness()</a>, <a class="el" href="classeve_1_1graphics_1_1Outline.html#a0a2e8aa8d5788174d683fa2abca9f6da">eve::graphics::Outline::setWidth()</a> , 以及 <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a44463acac5dffba0b4f82be8d7b8845b">eve::graphics::Volumetric::uploadFroxel()</a>.</p>
+
+</div>
+</div>
+<a id="ab3e8dc0d6d92321df9ad5ffaadb286d7" name="ab3e8dc0d6d92321df9ad5ffaadb286d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3e8dc0d6d92321df9ad5ffaadb286d7">&#9670;&#160;</a></span>sendFloatBlock()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::Shader::sendFloatBlock </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const float &gt;&#160;</td>
+          <td class="paramname"><em>values</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace all declared float slots atomically without name lookup. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">values</td><td>Finite values matching <a class="el" href="classeve_1_1graphics_1_1Shader.html#a0e5fba7ea2ebb512970e154582259367">usedFloats()</a>; borrowed only until return. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Success or InvalidArgument, preserving old values on failure. @thread Graphics-owner thread only, non-reentrant, no callbacks or retained input. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a> , 以及 <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>.</p>
+
+</div>
+</div>
+<a id="a1653b18d63e8c880d9407eda62649c9c" name="a1653b18d63e8c880d9407eda62649c9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1653b18d63e8c880d9407eda62649c9c">&#9670;&#160;</a></span>sendMatrix()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::Shader::sendMatrix </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::mat4 &amp;&#160;</td>
+          <td class="paramname"><em>m</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="ActionGuidePack_8cpp.html#ac92982379801b37a18b5ef8cccba0e6b">m</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a> , 以及 <a class="el" href="classeve_1_1graphics_1_1Shader.html#ad177ef1656eee526db25909a37b8d949">sendToVar()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#ae9c68ec2720139ada9e46c282a8f6b88">eve::graphics::Volumetric::projectDirectionalCookie()</a>, <a class="el" href="classeve_1_1graphics_1_1AmbientOcclusion.html#a8659555712ed04fee4fe5f8eb3a20188">eve::graphics::AmbientOcclusion::setInvViewProj()</a>, <a class="el" href="classeve_1_1graphics_1_1ContactShadow.html#a0f2c8fcd65ee3c3e0f002c7a3b7ae765">eve::graphics::ContactShadow::setInvViewProj()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#aa596fa0b100acea2d79a5ec009ff9c4c">eve::graphics::GlobalIllumination::setInvViewProj()</a>, <a class="el" href="classeve_1_1graphics_1_1ScreenSpaceReflection.html#ab04c5117e5e038f7b5722625ec31df41">eve::graphics::ScreenSpaceReflection::setInvViewProj()</a> , 以及 <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a76c420d91ff3ab0cdad0b3742a55b841">eve::graphics::Volumetric::setInvViewProj()</a>.</p>
+
+</div>
+</div>
+<a id="ad177ef1656eee526db25909a37b8d949" name="ad177ef1656eee526db25909a37b8d949"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad177ef1656eee526db25909a37b8d949">&#9670;&#160;</a></span>sendToVar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::Shader::sendToVar </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Low-level blob write into a declared uniform (size must match declaration). </p>
+
+<p class="reference">引用了 <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a> , 以及 <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1graphics.html#ad0ed97a3d2b4741208000acd74c307fc">eve::graphics::applyGrassWind()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a49d590bc4ca3e261a9f9fdf43c27abf3">eve::graphics::applyTreeWind()</a>, <a class="el" href="classeve_1_1graphics_1_1Shader.html#a12384bb0fb5dffc0b0b12732b732b607">sendFloat()</a>, <a class="el" href="classeve_1_1graphics_1_1Shader.html#a1653b18d63e8c880d9407eda62649c9c">sendMatrix()</a>, <a class="el" href="classeve_1_1graphics_1_1Shader.html#a0f1fcfa06328949bc775678be40e703f">sendVec2()</a>, <a class="el" href="classeve_1_1graphics_1_1Shader.html#a30d1a03224c00f2ffd5f7ee5f5e477aa">sendVec3()</a> , 以及 <a class="el" href="classeve_1_1graphics_1_1Shader.html#ab444e2accb68c9e08305b6dc68732928">sendVec4()</a>.</p>
+
+</div>
+</div>
+<a id="a0f1fcfa06328949bc775678be40e703f" name="a0f1fcfa06328949bc775678be40e703f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f1fcfa06328949bc775678be40e703f">&#9670;&#160;</a></span>sendVec2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::Shader::sendVec2 </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="classeve_1_1graphics_1_1Shader.html#ad177ef1656eee526db25909a37b8d949">sendToVar()</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a30d1a03224c00f2ffd5f7ee5f5e477aa" name="a30d1a03224c00f2ffd5f7ee5f5e477aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30d1a03224c00f2ffd5f7ee5f5e477aa">&#9670;&#160;</a></span>sendVec3()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::Shader::sendVec3 </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="classeve_1_1graphics_1_1Shader.html#ad177ef1656eee526db25909a37b8d949">sendToVar()</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1Water.html#ac6c78aab732d2b6f5464788fe252ccf0">eve::graphics::Water::bindParams()</a> , 以及 <a class="el" href="classeve_1_1graphics_1_1Waterfall.html#a757816eb408d884c2fa445963e0eafb0">eve::graphics::Waterfall::bindParams()</a>.</p>
+
+</div>
+</div>
+<a id="ab444e2accb68c9e08305b6dc68732928" name="ab444e2accb68c9e08305b6dc68732928"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab444e2accb68c9e08305b6dc68732928">&#9670;&#160;</a></span>sendVec4()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::Shader::sendVec4 </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>w</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="classeve_1_1graphics_1_1Shader.html#ad177ef1656eee526db25909a37b8d949">sendToVar()</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="aab2c3584ee033437bbee370e5934c685" name="aab2c3584ee033437bbee370e5934c685"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab2c3584ee033437bbee370e5934c685">&#9670;&#160;</a></span>setKind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::Shader::setKind </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Shader.html#a325f44434c2b5e57b6a86354433df519">Kind</a>&#160;</td>
+          <td class="paramname"><em>k</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>.</p>
+
+</div>
+</div>
+<a id="ab198b773a48ac0cd4382dd9d09279af7" name="ab198b773a48ac0cd4382dd9d09279af7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab198b773a48ac0cd4382dd9d09279af7">&#9670;&#160;</a></span>setMeshTexture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::Shader::setMeshTexture </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>slot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Texture.html">Texture</a> *&#160;</td>
+          <td class="paramname"><em>texture</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Assign a borrowed custom-mesh texture to a portable slot in <code>[0,4)</code>. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">slot</td><td>Portable custom-mesh texture slot. </td></tr>
+    <tr><td class="paramname">texture</td><td>Borrowed texture; null clears the slot. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Success or InvalidArgument for an out-of-range slot. @lifetime The caller owns the texture and must keep it alive while assigned and used by a draw. @thread <a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> thread only; do not call while the shader is being submitted on another thread. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="PathSceneCapture_8cpp.html#ac077b6d1fa4f51507f0079e18bd9fb19">texture</a>.</p>
+
+</div>
+</div>
+<a id="a4cb13ca2ad207d777ba1e3e519e8f641" name="a4cb13ca2ad207d777ba1e3e519e8f641"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cb13ca2ad207d777ba1e3e519e8f641">&#9670;&#160;</a></span>setPushConstantBlock()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::Shader::setPushConstantBlock </td>
+          <td>(</td>
+          <td class="paramtype">const std::array&lt; float, <a class="el" href="classeve_1_1graphics_1_1Shader.html#a8ed56a224168d927c70843d9ce2a72bf">kMaxFloats</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>values</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replace the entire fixed push-constant ABI without name lookup or allocation. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">values</td><td>Borrowed values copied immediately; no storage is retained. @thread <a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> thread only, before draw submission. Existing named slots retain their offsets; the complete block is reserved and no further named slots can be declared. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>.</p>
+
+</div>
+</div>
+<a id="a056a34502f93efb99ebe42b179564449" name="a056a34502f93efb99ebe42b179564449"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a056a34502f93efb99ebe42b179564449">&#9670;&#160;</a></span>setSpirv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::Shader::setSpirv </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>vert</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>frag</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="GraphicsInternal_8h.html#ae743cf0e5d1516ca41060ab8de001134">frag</a> , 以及 <a class="el" href="GraphicsInternal_8h.html#a99414c99dbdc7df738b99938089a3298">vert</a>.</p>
+
+</div>
+</div>
+<a id="a383386d57186b367b9372c18a9d650b1" name="a383386d57186b367b9372c18a9d650b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a383386d57186b367b9372c18a9d650b1">&#9670;&#160;</a></span>setXray()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::Shader::setXray </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>x</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>X-ray mesh shader. When true, drawMeshShader renders this mesh a second pass over the already-lit scene with depth test/write disabled and alpha blending, letting occluded (behind-building) silhouettes show through. The shader itself samples G-buffer scene depth to discard visible pixels. </p>
+
+<p class="reference">引用了 <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+</div>
+</div>
+<a id="a0e5fba7ea2ebb512970e154582259367" name="a0e5fba7ea2ebb512970e154582259367"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e5fba7ea2ebb512970e154582259367">&#9670;&#160;</a></span>usedFloats()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::Shader::usedFloats </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1graphics.html#ad0ed97a3d2b4741208000acd74c307fc">eve::graphics::applyGrassWind()</a> , 以及 <a class="el" href="namespaceeve_1_1graphics.html#a49d590bc4ca3e261a9f9fdf43c27abf3">eve::graphics::applyTreeWind()</a>.</p>
+
+</div>
+</div>
+<a id="a87276f80bb90c0ed78a9dc4e10997bed" name="a87276f80bb90c0ed78a9dc4e10997bed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87276f80bb90c0ed78a9dc4e10997bed">&#9670;&#160;</a></span>vertexSpirv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; uint32_t &gt; &amp; eve::graphics::Shader::vertexSpirv </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#ac6d618d3689b851814f1a531af55899c">eve::graphics::vulkan::Graphics::replaceShaderFromGlsl()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">友元及相关函数文档</h2>
+<a id="a8e5d2b61e8a66f14a9f5e1aa22971c73" name="a8e5d2b61e8a66f14a9f5e1aa22971c73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e5d2b61e8a66f14a9f5e1aa22971c73">&#9670;&#160;</a></span>vulkan::Graphics</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html">vulkan::Graphics</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">类成员变量说明</h2>
+<a id="a8bdb21d0b57398ec65c6d329e55b1ced" name="a8bdb21d0b57398ec65c6d329e55b1ced"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8bdb21d0b57398ec65c6d329e55b1ced">&#9670;&#160;</a></span>gpuHandle</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void* eve::graphics::Shader::gpuHandle = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Backend-private GPU object (<a class="el" href="structeve_1_1graphics_1_1vulkan_1_1GpuShader.html" title="GpuShader public API.">vulkan::GpuShader</a>*). </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1graphics.html#a0735cef5a8b19bc40a1ea9a91e1f9f2d">eve::graphics::createTreeWindShader()</a> , 以及 <a class="el" href="classeve_1_1graphics_1_1DepthPyramid.html#a1f8de57d4f3f49ed6b5d485c61e2379d">eve::graphics::DepthPyramid::DepthPyramid()</a>.</p>
+
+</div>
+</div>
+<a id="a8ed56a224168d927c70843d9ce2a72bf" name="a8ed56a224168d927c70843d9ce2a72bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ed56a224168d927c70843d9ce2a72bf">&#9670;&#160;</a></span>kMaxFloats</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr int eve::graphics::Shader::kMaxFloats = 32</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html#af0e36883595d8814c4a50f72a23fe24d">eve::asset_graphics::EvpackShader::load()</a>.</p>
+
+</div>
+</div>
+<a id="afa98acd74d7d5bfd5ffe226036ed504c" name="afa98acd74d7d5bfd5ffe226036ed504c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa98acd74d7d5bfd5ffe226036ed504c">&#9670;&#160;</a></span>kMaxMeshTextures</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::size_t eve::graphics::Shader::kMaxMeshTextures = 4</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a99fa40aa6bb9b40db6ccc9de4ee6c2bd" name="a99fa40aa6bb9b40db6ccc9de4ee6c2bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99fa40aa6bb9b40db6ccc9de4ee6c2bd">&#9670;&#160;</a></span>kPushConstantBytes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr uint32_t eve::graphics::Shader::kPushConstantBytes = uint32_t(<a class="el" href="classeve_1_1graphics_1_1Shader.html#a8ed56a224168d927c70843d9ce2a72bf">kMaxFloats</a> * sizeof(float))</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a30ce1abe2a63dcce6b6421c436957652">eve::graphics::vulkan::Graphics::replaceMeshShaderResources()</a>.</p>
+
+</div>
+</div>
+<a id="a18c31f57e3db42a00a498ae3dadd52de" name="a18c31f57e3db42a00a498ae3dadd52de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18c31f57e3db42a00a498ae3dadd52de">&#9670;&#160;</a></span>meshBlend</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a94b084122b6234e8c62af43363840980">BlendMode</a> eve::graphics::Shader::meshBlend = <a class="el" href="namespaceeve.html#a94b084122b6234e8c62af43363840980afaa90538de35640e4b1e31ccf35b6eb5">BlendMode::Opaque</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Backend-owned surface state retained across pipeline recreation. </p>
+
+</div>
+</div>
+<a id="a55d08d42f16de8e231164d343fc7ec90" name="a55d08d42f16de8e231164d343fc7ec90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55d08d42f16de8e231164d343fc7ec90">&#9670;&#160;</a></span>meshDepthWrite</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::Shader::meshDepthWrite = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Backend-owned depth-write state for custom mesh programs. </p>
+
+</div>
+</div>
+<a id="a08fb8e82704bd46d9b4355b0940b7d30" name="a08fb8e82704bd46d9b4355b0940b7d30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08fb8e82704bd46d9b4355b0940b7d30">&#9670;&#160;</a></span>meshDoubleSided</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::Shader::meshDoubleSided = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Backend-owned culling state for custom mesh programs. </p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/graphics/<a class="el" href="Shader_8h.html">Shader.h</a></li>
+<li>src/modules/graphics/<a class="el" href="Shader_8cpp.html">Shader.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

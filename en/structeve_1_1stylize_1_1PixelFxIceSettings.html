@@ -1,0 +1,264 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::PixelFxIceSettings Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1PixelFxIceSettings.html">PixelFxIceSettings</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1stylize_1_1PixelFxIceSettings-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::PixelFxIceSettings Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Ice-family configuration owned by its instance; caller-thread affine.  
+ <a href="structeve_1_1stylize_1_1PixelFxIceSettings.html#details">More...</a></p>
+
+<p><code>#include &lt;PixelFx.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a7f0b206271391a9b9ed6f8f882b0b37f" id="r_a7f0b206271391a9b9ed6f8f882b0b37f"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxIceSettings.html#a7f0b206271391a9b9ed6f8f882b0b37f">spread</a> = .21</td></tr>
+<tr class="memdesc:a7f0b206271391a9b9ed6f8f882b0b37f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frost-breath cone half-angle in radians, validated by the active descriptor.  <br /></td></tr>
+<tr class="separator:a7f0b206271391a9b9ed6f8f882b0b37f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aebb77cb4f29db9a34b6491d1a3f64f26" id="r_aebb77cb4f29db9a34b6491d1a3f64f26"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxIceSettings.html#aebb77cb4f29db9a34b6491d1a3f64f26">power</a> = 1</td></tr>
+<tr class="memdesc:aebb77cb4f29db9a34b6491d1a3f64f26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frost-breath billow velocity multiplier; zero leaves snow/streak motion active as upstream.  <br /></td></tr>
+<tr class="separator:aebb77cb4f29db9a34b6491d1a3f64f26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4382e473cd2c2048b4319d8a68d37915" id="r_a4382e473cd2c2048b4319d8a68d37915"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxIceSettings.html#a4382e473cd2c2048b4319d8a68d37915">height</a> = 34</td></tr>
+<tr class="memdesc:a4382e473cd2c2048b4319d8a68d37915"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crystal floating height in logical pixels, validated at configuration.  <br /></td></tr>
+<tr class="separator:a4382e473cd2c2048b4319d8a68d37915"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23ac49be4fa2e070622d3a15e2a0c277" id="r_a23ac49be4fa2e070622d3a15e2a0c277"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxIceSettings.html#a23ac49be4fa2e070622d3a15e2a0c277">reach</a> = 172</td></tr>
+<tr class="memdesc:a23ac49be4fa2e070622d3a15e2a0c277"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ice-spike wave reach in logical pixels, validated by the active descriptor.  <br /></td></tr>
+<tr class="separator:a23ac49be4fa2e070622d3a15e2a0c277"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af59c9f573bc7d5c20ca879cec99026f9" id="r_af59c9f573bc7d5c20ca879cec99026f9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1PixelFxIceSettings.html#af59c9f573bc7d5c20ca879cec99026f9">count</a> = 9</td></tr>
+<tr class="memdesc:af59c9f573bc7d5c20ca879cec99026f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of authored spinning flakes, validated by the active effect.  <br /></td></tr>
+<tr class="separator:af59c9f573bc7d5c20ca879cec99026f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Ice-family configuration owned by its instance; caller-thread affine. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="af59c9f573bc7d5c20ca879cec99026f9" name="af59c9f573bc7d5c20ca879cec99026f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af59c9f573bc7d5c20ca879cec99026f9">&#9670;&#160;</a></span>count</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::stylize::PixelFxIceSettings::count = 9</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Number of authored spinning flakes, validated by the active effect. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3a04b574a482b2f12da3c22bce1ecc8a">eve::stylize::pixelfx::snowflakeBurstDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a4382e473cd2c2048b4319d8a68d37915" name="a4382e473cd2c2048b4319d8a68d37915"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4382e473cd2c2048b4319d8a68d37915">&#9670;&#160;</a></span>height</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::PixelFxIceSettings::height = 34</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Crystal floating height in logical pixels, validated at configuration. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aabe67bfdeb5a5d8488584a6d9687ba40">eve::stylize::pixelfx::iceSpikesDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="aebb77cb4f29db9a34b6491d1a3f64f26" name="aebb77cb4f29db9a34b6491d1a3f64f26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebb77cb4f29db9a34b6491d1a3f64f26">&#9670;&#160;</a></span>power</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::PixelFxIceSettings::power = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Frost-breath billow velocity multiplier; zero leaves snow/streak motion active as upstream. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a37500e5219db667446cce2d9838b341b">eve::stylize::pixelfx::frostBreathDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a23ac49be4fa2e070622d3a15e2a0c277" name="a23ac49be4fa2e070622d3a15e2a0c277"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23ac49be4fa2e070622d3a15e2a0c277">&#9670;&#160;</a></span>reach</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::PixelFxIceSettings::reach = 172</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ice-spike wave reach in logical pixels, validated by the active descriptor. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ac2c68f5c3458038b876af1cd0f7a8f90">eve::stylize::pixelfx::frostNovaDescriptor()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aabe67bfdeb5a5d8488584a6d9687ba40">eve::stylize::pixelfx::iceSpikesDescriptor()</a>.</p>
+
+</div>
+</div>
+<a id="a7f0b206271391a9b9ed6f8f882b0b37f" name="a7f0b206271391a9b9ed6f8f882b0b37f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f0b206271391a9b9ed6f8f882b0b37f">&#9670;&#160;</a></span>spread</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::PixelFxIceSettings::spread = .21</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Frost-breath cone half-angle in radians, validated by the active descriptor. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a37500e5219db667446cce2d9838b341b">eve::stylize::pixelfx::frostBreathDescriptor()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/stylize/<a class="el" href="PixelFx_8h.html">PixelFx.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::animation::SmrOnnxRunner Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation.html">animation</a></li><li class="navelem"><a class="el" href="classeve_1_1animation_1_1SmrOnnxRunner.html">SmrOnnxRunner</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1animation_1_1SmrOnnxRunner-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::animation::SmrOnnxRunner Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>MeshRet-compatible ONNX runner on CPU via <a class="el" href="classeve_1_1tensor_1_1OnnxModel.html" title="Native ONNX import and CPU/GPU execution using tensor kernels, without ONNX Runtime.">eve::tensor::OnnxModel</a>.  
+ <a href="classeve_1_1animation_1_1SmrOnnxRunner.html#details">More...</a></p>
+
+<p><code>#include &lt;SmrOnnxRunner.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a8143ab7a5edac974b3dc9d3183cd8178" id="r_a8143ab7a5edac974b3dc9d3183cd8178"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SmrOnnxRunner.html#a8143ab7a5edac974b3dc9d3183cd8178">load</a> (std::span&lt; const uint8_t &gt; <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>)</td></tr>
+<tr class="memdesc:a8143ab7a5edac974b3dc9d3183cd8178"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads .  <br /></td></tr>
+<tr class="separator:a8143ab7a5edac974b3dc9d3183cd8178"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5252bfb70a33e44bec9e43eb58c8cc11" id="r_a5252bfb70a33e44bec9e43eb58c8cc11"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SmrOnnxRunner.html#a5252bfb70a33e44bec9e43eb58c8cc11">loadFile</a> (const std::string &amp;<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>)</td></tr>
+<tr class="memdesc:a5252bfb70a33e44bec9e43eb58c8cc11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads file.  <br /></td></tr>
+<tr class="separator:a5252bfb70a33e44bec9e43eb58c8cc11"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:affc05660a856e0f84b5e6e90e6924b50" id="r_affc05660a856e0f84b5e6e90e6924b50"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SmrOnnxRunner.html#affc05660a856e0f84b5e6e90e6924b50">isLoaded</a> () const</td></tr>
+<tr class="memdesc:affc05660a856e0f84b5e6e90e6924b50"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when loaded.  <br /></td></tr>
+<tr class="separator:affc05660a856e0f84b5e6e90e6924b50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34f55a23ba3b082866d0c34663d659ac" id="r_a34f55a23ba3b082866d0c34663d659ac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1tensor_1_1OnnxModelInfo.html">tensor::OnnxModelInfo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SmrOnnxRunner.html#a34f55a23ba3b082866d0c34663d659ac">info</a> () const</td></tr>
+<tr class="memdesc:a34f55a23ba3b082866d0c34663d659ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Info.  <br /></td></tr>
+<tr class="separator:a34f55a23ba3b082866d0c34663d659ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f1acca79acad9bd77205140d4764df9" id="r_a9f1acca79acad9bd77205140d4764df9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; float &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SmrOnnxRunner.html#a9f1acca79acad9bd77205140d4764df9">run</a> (const <a class="el" href="structeve_1_1animation_1_1SmrFeatureBatch.html">SmrFeatureBatch</a> &amp;features) const</td></tr>
+<tr class="memdesc:a9f1acca79acad9bd77205140d4764df9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run.  <br /></td></tr>
+<tr class="separator:a9f1acca79acad9bd77205140d4764df9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>MeshRet-compatible ONNX runner on CPU via <a class="el" href="classeve_1_1tensor_1_1OnnxModel.html" title="Native ONNX import and CPU/GPU execution using tensor kernels, without ONNX Runtime.">eve::tensor::OnnxModel</a>. </p>
+<p>I/O contract from scripts/export_meshret_onnx.py:</p><ul>
+<li>inputs: source_rot6d [1,T,J,6], source_geom [1,S,7], target_geom [1,S,7], source_dmi [1,T,P,10]</li>
+<li>output: target_rot6d [1,T,J,6]</li>
+</ul>
+<p>@ownership Owns the loaded OnnxModel until load/reload or destruction. @lifetime Model bytes are copied at load; feature tensors are borrowed only for <a class="el" href="OnnxGpgpu_8cpp.html#a44260daa4d99c43fcd192f493566a5a3">run()</a>. @thread Owner thread; not re-entrant. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a34f55a23ba3b082866d0c34663d659ac" name="a34f55a23ba3b082866d0c34663d659ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34f55a23ba3b082866d0c34663d659ac">&#9670;&#160;</a></span>info()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1tensor_1_1OnnxModelInfo.html">tensor::OnnxModelInfo</a> eve::animation::SmrOnnxRunner::info </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Info. </p>
+
+</div>
+</div>
+<a id="affc05660a856e0f84b5e6e90e6924b50" name="affc05660a856e0f84b5e6e90e6924b50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affc05660a856e0f84b5e6e90e6924b50">&#9670;&#160;</a></span>isLoaded()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::animation::SmrOnnxRunner::isLoaded </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when loaded. </p>
+
+</div>
+</div>
+<a id="a8143ab7a5edac974b3dc9d3183cd8178" name="a8143ab7a5edac974b3dc9d3183cd8178"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8143ab7a5edac974b3dc9d3183cd8178">&#9670;&#160;</a></span>load()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::animation::SmrOnnxRunner::load </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const uint8_t &gt;&#160;</td>
+          <td class="paramname"><em>bytes</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Loads . </p>
+
+<p class="reference">References <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1tensor_1_1OnnxModel.html#ad7c92c7c2338248d144414991143287e">eve::tensor::OnnxModel::load()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SmrOnnxRunner.html#a5252bfb70a33e44bec9e43eb58c8cc11">loadFile()</a>.</p>
+
+</div>
+</div>
+<a id="a5252bfb70a33e44bec9e43eb58c8cc11" name="a5252bfb70a33e44bec9e43eb58c8cc11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5252bfb70a33e44bec9e43eb58c8cc11">&#9670;&#160;</a></span>loadFile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::animation::SmrOnnxRunner::loadFile </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Loads file. </p>
+
+<p class="reference">References <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#aefc35c7944eed319c89bc1b399f0eb67">file</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1animation_1_1SmrOnnxRunner.html#a8143ab7a5edac974b3dc9d3183cd8178">load()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, and <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>.</p>
+
+</div>
+</div>
+<a id="a9f1acca79acad9bd77205140d4764df9" name="a9f1acca79acad9bd77205140d4764df9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f1acca79acad9bd77205140d4764df9">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; float &gt; &gt; eve::animation::SmrOnnxRunner::run </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1animation_1_1SmrFeatureBatch.html">SmrFeatureBatch</a> &amp;&#160;</td>
+          <td class="paramname"><em>features</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run. </p>
+
+<p class="reference">References <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="structeve_1_1animation_1_1SmrFeatureBatch.html#a520cac7c22e08bccd7d857cbda27d37c">eve::animation::SmrFeatureBatch::frames</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="RainSplash_8cpp.html#a229fe836529a54bc8a7d390148d7a488">J</a>, <a class="el" href="structeve_1_1animation_1_1SmrFeatureBatch.html#a126b6be118ae945aed7e5fb089f1d761">eve::animation::SmrFeatureBatch::joints</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="structeve_1_1animation_1_1SmrFeatureBatch.html#a7805bc7b9f1a85be0c63d5ffb947dca5">eve::animation::SmrFeatureBatch::pairs</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="Boulder_8cpp.html#a98d18a4a54d1290a3f277a1fb514e8d9">S</a>, <a class="el" href="structeve_1_1animation_1_1SmrFeatureBatch.html#a9b4e82d69441959600237e3e9ff9cc7b">eve::animation::SmrFeatureBatch::sensors</a>, <a class="el" href="structeve_1_1animation_1_1SmrFeatureBatch.html#ad44847dbe39a3e00425a7e415815c817">eve::animation::SmrFeatureBatch::sourceDmi</a>, <a class="el" href="structeve_1_1animation_1_1SmrFeatureBatch.html#afca50f7b86db15ee4f3f312aa7c71254">eve::animation::SmrFeatureBatch::sourceGeom</a>, <a class="el" href="structeve_1_1animation_1_1SmrFeatureBatch.html#a9d22acd9ca98a8cb4f4e7670fd632b45">eve::animation::SmrFeatureBatch::sourceRot6d</a>, <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>, and <a class="el" href="structeve_1_1animation_1_1SmrFeatureBatch.html#a70fa7210a5e7c7f645a850b1746dfffe">eve::animation::SmrFeatureBatch::targetGeom</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SmrNeuralProvider.html#ac8cd7dee80a0caa5c81617a9153459d1">eve::animation::SmrNeuralProvider::retarget()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/animation/tensor/<a class="el" href="SmrOnnxRunner_8h.html">SmrOnnxRunner.h</a></li>
+<li>src/modules/animation/tensor/<a class="el" href="SmrFeatures_8cpp.html">SmrFeatures.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,780 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::math::Vec3 Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1math.html">math</a></li><li class="navelem"><a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1math_1_1Vec3-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::math::Vec3 Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>3D float vector (script-facing math module value).  
+ <a href="classeve_1_1math_1_1Vec3.html#details">More...</a></p>
+
+<p><code>#include &lt;Vec3.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a028fbccc4424e7404faa0a05bf4026dc" id="r_a028fbccc4424e7404faa0a05bf4026dc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a028fbccc4424e7404faa0a05bf4026dc">Vec3</a> ()=default</td></tr>
+<tr class="separator:a028fbccc4424e7404faa0a05bf4026dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a11e645da6b510375476ef7f6d74cb3b8" id="r_a11e645da6b510375476ef7f6d74cb3b8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a11e645da6b510375476ef7f6d74cb3b8">Vec3</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>)</td></tr>
+<tr class="memdesc:a11e645da6b510375476ef7f6d74cb3b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a vector from components.  <br /></td></tr>
+<tr class="separator:a11e645da6b510375476ef7f6d74cb3b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac61c2b0f7e3eee227ad4d96db0899622" id="r_ac61c2b0f7e3eee227ad4d96db0899622"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#ac61c2b0f7e3eee227ad4d96db0899622">getX</a> () const</td></tr>
+<tr class="memdesc:ac61c2b0f7e3eee227ad4d96db0899622"><td class="mdescLeft">&#160;</td><td class="mdescRight">Component accessors.  <br /></td></tr>
+<tr class="separator:ac61c2b0f7e3eee227ad4d96db0899622"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a127389545d88d7484c7324aa70d13ffa" id="r_a127389545d88d7484c7324aa70d13ffa"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a127389545d88d7484c7324aa70d13ffa">getY</a> () const</td></tr>
+<tr class="memdesc:a127389545d88d7484c7324aa70d13ffa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Y component.  <br /></td></tr>
+<tr class="separator:a127389545d88d7484c7324aa70d13ffa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36e7636a31e35c305561d03852e0996b" id="r_a36e7636a31e35c305561d03852e0996b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a36e7636a31e35c305561d03852e0996b">getZ</a> () const</td></tr>
+<tr class="memdesc:a36e7636a31e35c305561d03852e0996b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Z component.  <br /></td></tr>
+<tr class="separator:a36e7636a31e35c305561d03852e0996b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37a50bd4bb1500f72ec1af49ce2ab763" id="r_a37a50bd4bb1500f72ec1af49ce2ab763"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a37a50bd4bb1500f72ec1af49ce2ab763">setX</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>)</td></tr>
+<tr class="memdesc:a37a50bd4bb1500f72ec1af49ce2ab763"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the X component.  <br /></td></tr>
+<tr class="separator:a37a50bd4bb1500f72ec1af49ce2ab763"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a542c084c85aec3bb67b66f31dcecb977" id="r_a542c084c85aec3bb67b66f31dcecb977"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a542c084c85aec3bb67b66f31dcecb977">setY</a> (float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="memdesc:a542c084c85aec3bb67b66f31dcecb977"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the Y component.  <br /></td></tr>
+<tr class="separator:a542c084c85aec3bb67b66f31dcecb977"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab9cf223ede600dc1faf62c9363495ca7" id="r_ab9cf223ede600dc1faf62c9363495ca7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#ab9cf223ede600dc1faf62c9363495ca7">setZ</a> (float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>)</td></tr>
+<tr class="memdesc:ab9cf223ede600dc1faf62c9363495ca7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the Z component.  <br /></td></tr>
+<tr class="separator:ab9cf223ede600dc1faf62c9363495ca7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad83fbc5e0dd1d78c3cf1a2a0203dfdc4" id="r_ad83fbc5e0dd1d78c3cf1a2a0203dfdc4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#ad83fbc5e0dd1d78c3cf1a2a0203dfdc4">set</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>)</td></tr>
+<tr class="memdesc:ad83fbc5e0dd1d78c3cf1a2a0203dfdc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets all three components.  <br /></td></tr>
+<tr class="separator:ad83fbc5e0dd1d78c3cf1a2a0203dfdc4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b24affb6a36343fe01271be302fbe91" id="r_a4b24affb6a36343fe01271be302fbe91"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a4b24affb6a36343fe01271be302fbe91">length</a> () const</td></tr>
+<tr class="memdesc:a4b24affb6a36343fe01271be302fbe91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Magnitude (and squared magnitude).  <br /></td></tr>
+<tr class="separator:a4b24affb6a36343fe01271be302fbe91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a96b3542ec1282b87605b79d7bd535935" id="r_a96b3542ec1282b87605b79d7bd535935"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a96b3542ec1282b87605b79d7bd535935">lengthSquared</a> () const</td></tr>
+<tr class="memdesc:a96b3542ec1282b87605b79d7bd535935"><td class="mdescLeft">&#160;</td><td class="mdescRight">Squared Euclidean magnitude.  <br /></td></tr>
+<tr class="separator:a96b3542ec1282b87605b79d7bd535935"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a981f4ed88b5769f73db8b62f379dd923" id="r_a981f4ed88b5769f73db8b62f379dd923"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a981f4ed88b5769f73db8b62f379dd923">normalize</a> ()</td></tr>
+<tr class="memdesc:a981f4ed88b5769f73db8b62f379dd923"><td class="mdescLeft">&#160;</td><td class="mdescRight">Normalizes in place / returns a normalized copy.  <br /></td></tr>
+<tr class="separator:a981f4ed88b5769f73db8b62f379dd923"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04d131918168aafc3946267aca2fc949" id="r_a04d131918168aafc3946267aca2fc949"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a04d131918168aafc3946267aca2fc949">normalized</a> () const</td></tr>
+<tr class="separator:a04d131918168aafc3946267aca2fc949"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6b2db9fadbf6a840189c56b23f4ecc33" id="r_a6b2db9fadbf6a840189c56b23f4ecc33"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a6b2db9fadbf6a840189c56b23f4ecc33">dot</a> (const <a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *other) const</td></tr>
+<tr class="memdesc:a6b2db9fadbf6a840189c56b23f4ecc33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dot/cross product and distance.  <br /></td></tr>
+<tr class="separator:a6b2db9fadbf6a840189c56b23f4ecc33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2c3dea03c204c276c2c31fa0283f7c27" id="r_a2c3dea03c204c276c2c31fa0283f7c27"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a2c3dea03c204c276c2c31fa0283f7c27">cross</a> (const <a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *other) const</td></tr>
+<tr class="separator:a2c3dea03c204c276c2c31fa0283f7c27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a77427246fb3592b5cb4e50cb54e46d7b" id="r_a77427246fb3592b5cb4e50cb54e46d7b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a77427246fb3592b5cb4e50cb54e46d7b">distanceTo</a> (const <a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *other) const</td></tr>
+<tr class="memdesc:a77427246fb3592b5cb4e50cb54e46d7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Euclidean distance to other.  <br /></td></tr>
+<tr class="separator:a77427246fb3592b5cb4e50cb54e46d7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51d46d2065e169613b2b23fc0f13ebfe" id="r_a51d46d2065e169613b2b23fc0f13ebfe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a51d46d2065e169613b2b23fc0f13ebfe">add</a> (const <a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *other) const</td></tr>
+<tr class="memdesc:a51d46d2065e169613b2b23fc0f13ebfe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Arithmetic helpers returning new (caller-owned) vectors.  <br /></td></tr>
+<tr class="separator:a51d46d2065e169613b2b23fc0f13ebfe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35c9b902b340302f9ed7f3719e394dc6" id="r_a35c9b902b340302f9ed7f3719e394dc6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a35c9b902b340302f9ed7f3719e394dc6">sub</a> (const <a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *other) const</td></tr>
+<tr class="separator:a35c9b902b340302f9ed7f3719e394dc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b8d0763ee1ded28740d70b821970068" id="r_a4b8d0763ee1ded28740d70b821970068"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a4b8d0763ee1ded28740d70b821970068">scale</a> (float <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>) const</td></tr>
+<tr class="separator:a4b8d0763ee1ded28740d70b821970068"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49d7371801ef2e0b868da76b0d9356c1" id="r_a49d7371801ef2e0b868da76b0d9356c1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a49d7371801ef2e0b868da76b0d9356c1">lerpTo</a> (const <a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *other, float <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>) const</td></tr>
+<tr class="memdesc:a49d7371801ef2e0b868da76b0d9356c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linear interpolation to <code>other</code> at t in [0,1].  <br /></td></tr>
+<tr class="separator:a49d7371801ef2e0b868da76b0d9356c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d6fe8c2ca596cadd937a51f90a4ff28" id="r_a2d6fe8c2ca596cadd937a51f90a4ff28"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1math_1_1Vec3.html#a2d6fe8c2ca596cadd937a51f90a4ff28">clone</a> () const</td></tr>
+<tr class="memdesc:a2d6fe8c2ca596cadd937a51f90a4ff28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies this vector.  <br /></td></tr>
+<tr class="separator:a2d6fe8c2ca596cadd937a51f90a4ff28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>3D float vector (script-facing math module value). </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a028fbccc4424e7404faa0a05bf4026dc" name="a028fbccc4424e7404faa0a05bf4026dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a028fbccc4424e7404faa0a05bf4026dc">&#9670;&#160;</a></span>Vec3() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::math::Vec3::Vec3 </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1math_1_1Vec3.html#a51d46d2065e169613b2b23fc0f13ebfe">add()</a>, <a class="el" href="classeve_1_1math_1_1Vec3.html#a2d6fe8c2ca596cadd937a51f90a4ff28">clone()</a>, <a class="el" href="classeve_1_1math_1_1Vec3.html#a2c3dea03c204c276c2c31fa0283f7c27">cross()</a>, <a class="el" href="classeve_1_1math_1_1Vec3.html#a49d7371801ef2e0b868da76b0d9356c1">lerpTo()</a>, <a class="el" href="classeve_1_1math_1_1Vec3.html#a04d131918168aafc3946267aca2fc949">normalized()</a>, <a class="el" href="classeve_1_1math_1_1Vec3.html#a4b8d0763ee1ded28740d70b821970068">scale()</a>, and <a class="el" href="classeve_1_1math_1_1Vec3.html#a35c9b902b340302f9ed7f3719e394dc6">sub()</a>.</p>
+
+</div>
+</div>
+<a id="a11e645da6b510375476ef7f6d74cb3b8" name="a11e645da6b510375476ef7f6d74cb3b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11e645da6b510375476ef7f6d74cb3b8">&#9670;&#160;</a></span>Vec3() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::math::Vec3::Vec3 </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Creates a vector from components. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a51d46d2065e169613b2b23fc0f13ebfe" name="a51d46d2065e169613b2b23fc0f13ebfe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51d46d2065e169613b2b23fc0f13ebfe">&#9670;&#160;</a></span>add()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> * eve::math::Vec3::add </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Arithmetic helpers returning new (caller-owned) vectors. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1math_1_1Vec3.html#a028fbccc4424e7404faa0a05bf4026dc">Vec3()</a>.</p>
+
+</div>
+</div>
+<a id="a2d6fe8c2ca596cadd937a51f90a4ff28" name="a2d6fe8c2ca596cadd937a51f90a4ff28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d6fe8c2ca596cadd937a51f90a4ff28">&#9670;&#160;</a></span>clone()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> * eve::math::Vec3::clone </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copies this vector. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1math_1_1Vec3.html#a028fbccc4424e7404faa0a05bf4026dc">Vec3()</a>.</p>
+
+</div>
+</div>
+<a id="a2c3dea03c204c276c2c31fa0283f7c27" name="a2c3dea03c204c276c2c31fa0283f7c27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c3dea03c204c276c2c31fa0283f7c27">&#9670;&#160;</a></span>cross()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> * eve::math::Vec3::cross </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1math_1_1Vec3.html#a028fbccc4424e7404faa0a05bf4026dc">Vec3()</a>.</p>
+
+</div>
+</div>
+<a id="a77427246fb3592b5cb4e50cb54e46d7b" name="a77427246fb3592b5cb4e50cb54e46d7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77427246fb3592b5cb4e50cb54e46d7b">&#9670;&#160;</a></span>distanceTo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::math::Vec3::distanceTo </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Euclidean distance to other. </p>
+
+<p class="reference">References <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, and <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>.</p>
+
+</div>
+</div>
+<a id="a6b2db9fadbf6a840189c56b23f4ecc33" name="a6b2db9fadbf6a840189c56b23f4ecc33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b2db9fadbf6a840189c56b23f4ecc33">&#9670;&#160;</a></span>dot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::math::Vec3::dot </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Dot/cross product and distance. </p>
+
+</div>
+</div>
+<a id="ac61c2b0f7e3eee227ad4d96db0899622" name="ac61c2b0f7e3eee227ad4d96db0899622"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac61c2b0f7e3eee227ad4d96db0899622">&#9670;&#160;</a></span>getX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::math::Vec3::getX </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Component accessors. </p>
+
+</div>
+</div>
+<a id="a127389545d88d7484c7324aa70d13ffa" name="a127389545d88d7484c7324aa70d13ffa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a127389545d88d7484c7324aa70d13ffa">&#9670;&#160;</a></span>getY()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::math::Vec3::getY </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Y component. </p>
+
+</div>
+</div>
+<a id="a36e7636a31e35c305561d03852e0996b" name="a36e7636a31e35c305561d03852e0996b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36e7636a31e35c305561d03852e0996b">&#9670;&#160;</a></span>getZ()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::math::Vec3::getZ </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Z component. </p>
+
+</div>
+</div>
+<a id="a4b24affb6a36343fe01271be302fbe91" name="a4b24affb6a36343fe01271be302fbe91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b24affb6a36343fe01271be302fbe91">&#9670;&#160;</a></span>length()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::math::Vec3::length </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Magnitude (and squared magnitude). </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1math_1_1Vec3.html#a981f4ed88b5769f73db8b62f379dd923">normalize()</a>.</p>
+
+</div>
+</div>
+<a id="a96b3542ec1282b87605b79d7bd535935" name="a96b3542ec1282b87605b79d7bd535935"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96b3542ec1282b87605b79d7bd535935">&#9670;&#160;</a></span>lengthSquared()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::math::Vec3::lengthSquared </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Squared Euclidean magnitude. </p>
+
+</div>
+</div>
+<a id="a49d7371801ef2e0b868da76b0d9356c1" name="a49d7371801ef2e0b868da76b0d9356c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49d7371801ef2e0b868da76b0d9356c1">&#9670;&#160;</a></span>lerpTo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> * eve::math::Vec3::lerpTo </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *&#160;</td>
+          <td class="paramname"><em>other</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>t</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Linear interpolation to <code>other</code> at t in [0,1]. </p>
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, and <a class="el" href="classeve_1_1math_1_1Vec3.html#a028fbccc4424e7404faa0a05bf4026dc">Vec3()</a>.</p>
+
+</div>
+</div>
+<a id="a981f4ed88b5769f73db8b62f379dd923" name="a981f4ed88b5769f73db8b62f379dd923"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a981f4ed88b5769f73db8b62f379dd923">&#9670;&#160;</a></span>normalize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::math::Vec3::normalize </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Normalizes in place / returns a normalized copy. </p>
+
+<p class="reference">References <a class="el" href="Freeze_8cpp.html#ad4bd51cdbe6ba41894905207ed94974f">len</a>, and <a class="el" href="classeve_1_1math_1_1Vec3.html#a4b24affb6a36343fe01271be302fbe91">length()</a>.</p>
+
+</div>
+</div>
+<a id="a04d131918168aafc3946267aca2fc949" name="a04d131918168aafc3946267aca2fc949"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04d131918168aafc3946267aca2fc949">&#9670;&#160;</a></span>normalized()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> * eve::math::Vec3::normalized </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, and <a class="el" href="classeve_1_1math_1_1Vec3.html#a028fbccc4424e7404faa0a05bf4026dc">Vec3()</a>.</p>
+
+</div>
+</div>
+<a id="a4b8d0763ee1ded28740d70b821970068" name="a4b8d0763ee1ded28740d70b821970068"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b8d0763ee1ded28740d70b821970068">&#9670;&#160;</a></span>scale()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> * eve::math::Vec3::scale </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>s</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, and <a class="el" href="classeve_1_1math_1_1Vec3.html#a028fbccc4424e7404faa0a05bf4026dc">Vec3()</a>.</p>
+
+</div>
+</div>
+<a id="ad83fbc5e0dd1d78c3cf1a2a0203dfdc4" name="ad83fbc5e0dd1d78c3cf1a2a0203dfdc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad83fbc5e0dd1d78c3cf1a2a0203dfdc4">&#9670;&#160;</a></span>set()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::math::Vec3::set </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets all three components. </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a37a50bd4bb1500f72ec1af49ce2ab763" name="a37a50bd4bb1500f72ec1af49ce2ab763"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37a50bd4bb1500f72ec1af49ce2ab763">&#9670;&#160;</a></span>setX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::math::Vec3::setX </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the X component. </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+</div>
+</div>
+<a id="a542c084c85aec3bb67b66f31dcecb977" name="a542c084c85aec3bb67b66f31dcecb977"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a542c084c85aec3bb67b66f31dcecb977">&#9670;&#160;</a></span>setY()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::math::Vec3::setY </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the Y component. </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="ab9cf223ede600dc1faf62c9363495ca7" name="ab9cf223ede600dc1faf62c9363495ca7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9cf223ede600dc1faf62c9363495ca7">&#9670;&#160;</a></span>setZ()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::math::Vec3::setZ </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the Z component. </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a35c9b902b340302f9ed7f3719e394dc6" name="a35c9b902b340302f9ed7f3719e394dc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35c9b902b340302f9ed7f3719e394dc6">&#9670;&#160;</a></span>sub()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> * eve::math::Vec3::sub </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1math_1_1Vec3.html">Vec3</a> *&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1math_1_1Vec3.html#a028fbccc4424e7404faa0a05bf4026dc">Vec3()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/math/<a class="el" href="Vec3_8h.html">Vec3.h</a></li>
+<li>src/modules/math/<a class="el" href="Vec2_8cpp.html">Vec2.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

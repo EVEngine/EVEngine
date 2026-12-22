@@ -1,0 +1,1310 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::audio_editor::AudioSourceEditor Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1audio__editor.html">audio_editor</a></li><li class="navelem"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html">AudioSourceEditor</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1audio__editor_1_1AudioSourceEditor-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::audio_editor::AudioSourceEditor Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Timeline-style controller for one authored audio source.  
+ <a href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#details">More...</a></p>
+
+<p><code>#include &lt;AudioSourceEditor.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1audio__editor_1_1AudioSourceEditor_1_1LiveAudition.html">LiveAudition</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1audio__editor_1_1AudioSourceEditor_1_1PreviewSession.html">PreviewSession</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:abf38fed8fa09e6ba07d802049d851bb1" id="r_abf38fed8fa09e6ba07d802049d851bb1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#abf38fed8fa09e6ba07d802049d851bb1">AudioSourceEditor</a> (std::string <a class="el" href="PrefabAttackVfx_8cpp.html#a60525233dee63f097b8685c39c476e06">targetId</a>)</td></tr>
+<tr class="memdesc:abf38fed8fa09e6ba07d802049d851bb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a seeded preview source with a generated tone clip.  <br /></td></tr>
+<tr class="separator:abf38fed8fa09e6ba07d802049d851bb1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae66e30aaf491708a8e8a6992d4ed2fd2" id="r_ae66e30aaf491708a8e8a6992d4ed2fd2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ae66e30aaf491708a8e8a6992d4ed2fd2">AudioSourceEditor</a> (const <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html">AudioSourceEditor</a> &amp;)=delete</td></tr>
+<tr class="separator:ae66e30aaf491708a8e8a6992d4ed2fd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a446abfbe7eee7489b137fc474add01fd" id="r_a446abfbe7eee7489b137fc474add01fd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html">AudioSourceEditor</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a446abfbe7eee7489b137fc474add01fd">operator=</a> (const <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html">AudioSourceEditor</a> &amp;)=delete</td></tr>
+<tr class="separator:a446abfbe7eee7489b137fc474add01fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52b6573d3ec1c6f919190362e1a473eb" id="r_a52b6573d3ec1c6f919190362e1a473eb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a52b6573d3ec1c6f919190362e1a473eb">~AudioSourceEditor</a> ()</td></tr>
+<tr class="memdesc:a52b6573d3ec1c6f919190362e1a473eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Audio source editor.  <br /></td></tr>
+<tr class="separator:a52b6573d3ec1c6f919190362e1a473eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a143505d16ad2d1b39714541b5a4fbd13" id="r_a143505d16ad2d1b39714541b5a4fbd13"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a143505d16ad2d1b39714541b5a4fbd13">setPreviewProvider</a> (std::shared_ptr&lt; const <a class="el" href="classeve_1_1audio__editor_1_1IAudioSourcePreviewProvider.html">IAudioSourcePreviewProvider</a> &gt; <a class="el" href="ScriptLinks_8cpp.html#a5d842a6f5624813bbf240ce6655aa1af">provider</a>)</td></tr>
+<tr class="memdesc:a143505d16ad2d1b39714541b5a4fbd13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the owned immutable preview provider and invalidate all previous work, even for the same instance. @ownership Retains shared ownership; null explicitly disables previews, preserving the last successful payload. @thread Owner thread; providers run on a worker with owning immutable inputs and must cooperate with cancellation. @reentrancy Provider callbacks never run under editor locks or access this editor.  <br /></td></tr>
+<tr class="separator:a143505d16ad2d1b39714541b5a4fbd13"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae6583f49f363a768537c645d99720638" id="r_ae6583f49f363a768537c645d99720638"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ae6583f49f363a768537c645d99720638">requestPreview</a> ()</td></tr>
+<tr class="memdesc:ae6583f49f363a768537c645d99720638"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue a preview of the current domain inputs; accepted work returns Pending. @cost Copies the PCM/clip input once per request; computation runs on the editing task worker, amortized over polls.  <br /></td></tr>
+<tr class="separator:ae6583f49f363a768537c645d99720638"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a17d8e6f321fc6e8269b06c012a97ee09" id="r_a17d8e6f321fc6e8269b06c012a97ee09"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a17d8e6f321fc6e8269b06c012a97ee09">pollPreview</a> ()</td></tr>
+<tr class="memdesc:a17d8e6f321fc6e8269b06c012a97ee09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publish the current completed preview atomically; Pending while work runs, NoOp when idle. Owner thread only.  <br /></td></tr>
+<tr class="separator:a17d8e6f321fc6e8269b06c012a97ee09"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac00fe37e170eb76e57054d001c557afd" id="r_ac00fe37e170eb76e57054d001c557afd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ac00fe37e170eb76e57054d001c557afd">cancelPreview</a> ()</td></tr>
+<tr class="memdesc:ac00fe37e170eb76e57054d001c557afd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel pending publication while keeping the last valid preview; a new explicit request may resume.  <br /></td></tr>
+<tr class="separator:ac00fe37e170eb76e57054d001c557afd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aad3f35a1efa4a37e375dd5d5e339af18" id="r_aad3f35a1efa4a37e375dd5d5e339af18"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#aad3f35a1efa4a37e375dd5d5e339af18">closePreview</a> ()</td></tr>
+<tr class="memdesc:aad3f35a1efa4a37e375dd5d5e339af18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Permanently cancel and close preview publication; idempotent. Destruction joins cooperative work.  <br /></td></tr>
+<tr class="separator:aad3f35a1efa4a37e375dd5d5e339af18"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af01914496da15aa074eaa558f9303fff" id="r_af01914496da15aa074eaa558f9303fff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1editor_1_1PreviewState.html">editor::PreviewState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#af01914496da15aa074eaa558f9303fff">previewState</a> () const noexcept</td></tr>
+<tr class="memdesc:af01914496da15aa074eaa558f9303fff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Observe request sequence, provider generation and phase without copying preview payloads.  <br /></td></tr>
+<tr class="separator:af01914496da15aa074eaa558f9303fff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a28273746316c0f6aef265630e6109514" id="r_a28273746316c0f6aef265630e6109514"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html">audio_editing::AudioSourceTarget</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a28273746316c0f6aef265630e6109514">target</a> () const noexcept</td></tr>
+<tr class="memdesc:a28273746316c0f6aef265630e6109514"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the authoritative source document.  <br /></td></tr>
+<tr class="separator:a28273746316c0f6aef265630e6109514"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a566e2755566ede2f7ff0fb59880411a8" id="r_a566e2755566ede2f7ff0fb59880411a8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a566e2755566ede2f7ff0fb59880411a8">configureWorkspace</a> (<a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html">editor::EditorWorkspace</a> &amp;workspace) const</td></tr>
+<tr class="memdesc:a566e2755566ede2f7ff0fb59880411a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Install Sources / Waveform / Inspector / Transport panels.  <br /></td></tr>
+<tr class="separator:a566e2755566ede2f7ff0fb59880411a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a398f1ec29d9dd68ff9a330ea71008ed0" id="r_a398f1ec29d9dd68ff9a330ea71008ed0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a398f1ec29d9dd68ff9a330ea71008ed0">setViewportWidth</a> (float <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>)</td></tr>
+<tr class="memdesc:a398f1ec29d9dd68ff9a330ea71008ed0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rebuild waveform envelopes for the given pixel width.  <br /></td></tr>
+<tr class="separator:a398f1ec29d9dd68ff9a330ea71008ed0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab7fca32eef9b517c50fdf606dc6dc1f7" id="r_ab7fca32eef9b517c50fdf606dc6dc1f7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ab7fca32eef9b517c50fdf606dc6dc1f7">seekX</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>)</td></tr>
+<tr class="memdesc:ab7fca32eef9b517c50fdf606dc6dc1f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seek from a waveform x coordinate in the current viewport.  <br /></td></tr>
+<tr class="separator:ab7fca32eef9b517c50fdf606dc6dc1f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af5eb672dcefa6b60cfcf80295259ba2e" id="r_af5eb672dcefa6b60cfcf80295259ba2e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#af5eb672dcefa6b60cfcf80295259ba2e">seekSeconds</a> (double seconds)</td></tr>
+<tr class="memdesc:af5eb672dcefa6b60cfcf80295259ba2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seek preview to an exact time in seconds.  <br /></td></tr>
+<tr class="separator:af5eb672dcefa6b60cfcf80295259ba2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a81c358064951c4253d2bb86b308ef90d" id="r_a81c358064951c4253d2bb86b308ef90d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a81c358064951c4253d2bb86b308ef90d">setProperty</a> (const std::string &amp;<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, const <a class="el" href="namespaceeve_1_1audio__editing.html#a1f49b87603552e56a670baca3a325f69">audio_editing::EditorValue</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a81c358064951c4253d2bb86b308ef90d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Commit an absolute property assignment through the document transaction path.  <br /></td></tr>
+<tr class="separator:a81c358064951c4253d2bb86b308ef90d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e5d898cad32421f72f3ee732cdaed0c" id="r_a6e5d898cad32421f72f3ee732cdaed0c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#a8e400d2cbd322a16daa9d448db1cd327">editor::TransactionReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a6e5d898cad32421f72f3ee732cdaed0c">undo</a> ()</td></tr>
+<tr class="memdesc:a6e5d898cad32421f72f3ee732cdaed0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Undo.  <br /></td></tr>
+<tr class="separator:a6e5d898cad32421f72f3ee732cdaed0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2c8a93ced06c5fca0f2fae4d1cd5af23" id="r_a2c8a93ced06c5fca0f2fae4d1cd5af23"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#a8e400d2cbd322a16daa9d448db1cd327">editor::TransactionReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a2c8a93ced06c5fca0f2fae4d1cd5af23">redo</a> ()</td></tr>
+<tr class="memdesc:a2c8a93ced06c5fca0f2fae4d1cd5af23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redo.  <br /></td></tr>
+<tr class="separator:a2c8a93ced06c5fca0f2fae4d1cd5af23"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1149deaef96093994f48671efbdc7a72" id="r_a1149deaef96093994f48671efbdc7a72"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a1149deaef96093994f48671efbdc7a72">play</a> ()</td></tr>
+<tr class="memdesc:a1149deaef96093994f48671efbdc7a72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Play.  <br /></td></tr>
+<tr class="separator:a1149deaef96093994f48671efbdc7a72"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac533f7be8cbf9f7d54e65d15bb80c07b" id="r_ac533f7be8cbf9f7d54e65d15bb80c07b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ac533f7be8cbf9f7d54e65d15bb80c07b">pause</a> ()</td></tr>
+<tr class="memdesc:ac533f7be8cbf9f7d54e65d15bb80c07b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pause.  <br /></td></tr>
+<tr class="separator:ac533f7be8cbf9f7d54e65d15bb80c07b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1cf7a7f68f2a226b175a65adb97997e" id="r_ad1cf7a7f68f2a226b175a65adb97997e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ad1cf7a7f68f2a226b175a65adb97997e">stop</a> ()</td></tr>
+<tr class="memdesc:ad1cf7a7f68f2a226b175a65adb97997e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stops .  <br /></td></tr>
+<tr class="separator:ad1cf7a7f68f2a226b175a65adb97997e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a02052ffdf9c75587d5470bcf45fd47ef" id="r_a02052ffdf9c75587d5470bcf45fd47ef"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; <a class="el" href="structeve_1_1audio__editing_1_1AudioTransportSnapshot.html">audio_editing::AudioTransportSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a02052ffdf9c75587d5470bcf45fd47ef">update</a> (double deltaSeconds)</td></tr>
+<tr class="memdesc:a02052ffdf9c75587d5470bcf45fd47ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Poll audition and advance the clock backend.  <br /></td></tr>
+<tr class="separator:a02052ffdf9c75587d5470bcf45fd47ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49c185a9a2946e3bee15ecb563b06b44" id="r_a49c185a9a2946e3bee15ecb563b06b44"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a49c185a9a2946e3bee15ecb563b06b44">attachLiveAudition</a> ()</td></tr>
+<tr class="memdesc:a49c185a9a2946e3bee15ecb563b06b44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind a live OpenAL Source generated from the preview PCM when Audio/Sound exist.  <br /></td></tr>
+<tr class="separator:a49c185a9a2946e3bee15ecb563b06b44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af657b11f9bc09230009fe13416f608b3" id="r_af657b11f9bc09230009fe13416f608b3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#af657b11f9bc09230009fe13416f608b3">canUndo</a> () const noexcept</td></tr>
+<tr class="separator:af657b11f9bc09230009fe13416f608b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c7c69bfc3f5264ace54257a80fc2184" id="r_a4c7c69bfc3f5264ace54257a80fc2184"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a4c7c69bfc3f5264ace54257a80fc2184">canRedo</a> () const noexcept</td></tr>
+<tr class="memdesc:a4c7c69bfc3f5264ace54257a80fc2184"><td class="mdescLeft">&#160;</td><td class="mdescRight">Can redo.  <br /></td></tr>
+<tr class="separator:a4c7c69bfc3f5264ace54257a80fc2184"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7dd924756e68971fd9a2ed9ccf9c5fb" id="r_aa7dd924756e68971fd9a2ed9ccf9c5fb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#aa7dd924756e68971fd9a2ed9ccf9c5fb">isPlaying</a> () const noexcept</td></tr>
+<tr class="memdesc:aa7dd924756e68971fd9a2ed9ccf9c5fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when playing.  <br /></td></tr>
+<tr class="separator:aa7dd924756e68971fd9a2ed9ccf9c5fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adabdcc27671202291a29b3501fdaaaff" id="r_adabdcc27671202291a29b3501fdaaaff"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#adabdcc27671202291a29b3501fdaaaff">revision</a> () const noexcept</td></tr>
+<tr class="memdesc:adabdcc27671202291a29b3501fdaaaff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Revision.  <br /></td></tr>
+<tr class="separator:adabdcc27671202291a29b3501fdaaaff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad95bba067fa53a4019aeb7d88ca05335" id="r_ad95bba067fa53a4019aeb7d88ca05335"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ad95bba067fa53a4019aeb7d88ca05335">pcmRevision</a> () const noexcept</td></tr>
+<tr class="memdesc:ad95bba067fa53a4019aeb7d88ca05335"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pcm revision.  <br /></td></tr>
+<tr class="separator:ad95bba067fa53a4019aeb7d88ca05335"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad94be497650c76a845c745f7f1ced267" id="r_ad94be497650c76a845c745f7f1ced267"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ad94be497650c76a845c745f7f1ced267">duration</a> () const noexcept</td></tr>
+<tr class="memdesc:ad94be497650c76a845c745f7f1ced267"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Duration.html" title="Signed, fixed-resolution simulation duration in nanoseconds.">Duration</a>.  <br /></td></tr>
+<tr class="separator:ad94be497650c76a845c745f7f1ced267"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41634ec922dc6bc6fb3c624d777bd189" id="r_a41634ec922dc6bc6fb3c624d777bd189"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a41634ec922dc6bc6fb3c624d777bd189">playhead</a> () const noexcept</td></tr>
+<tr class="memdesc:a41634ec922dc6bc6fb3c624d777bd189"><td class="mdescLeft">&#160;</td><td class="mdescRight">Playhead.  <br /></td></tr>
+<tr class="separator:a41634ec922dc6bc6fb3c624d777bd189"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa904916b65c4dc050aa4c6a830276efc" id="r_aa904916b65c4dc050aa4c6a830276efc"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#aa904916b65c4dc050aa4c6a830276efc">layoutWidth</a> () const noexcept</td></tr>
+<tr class="memdesc:aa904916b65c4dc050aa4c6a830276efc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Layout width.  <br /></td></tr>
+<tr class="separator:aa904916b65c4dc050aa4c6a830276efc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf86cc30546be5649b67ae640509959d" id="r_adf86cc30546be5649b67ae640509959d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#adf86cc30546be5649b67ae640509959d">bucketCount</a> () const noexcept</td></tr>
+<tr class="memdesc:adf86cc30546be5649b67ae640509959d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bucket count.  <br /></td></tr>
+<tr class="separator:adf86cc30546be5649b67ae640509959d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afba1d58cbfe337945336b632b4998cf5" id="r_afba1d58cbfe337945336b632b4998cf5"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#afba1d58cbfe337945336b632b4998cf5">playheadX</a> () const noexcept</td></tr>
+<tr class="memdesc:afba1d58cbfe337945336b632b4998cf5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Playhead x.  <br /></td></tr>
+<tr class="separator:afba1d58cbfe337945336b632b4998cf5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5a07b1a9826876a6b5040718d17a62c" id="r_ab5a07b1a9826876a6b5040718d17a62c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ab5a07b1a9826876a6b5040718d17a62c">loopStartX</a> () const noexcept</td></tr>
+<tr class="memdesc:ab5a07b1a9826876a6b5040718d17a62c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loop start x.  <br /></td></tr>
+<tr class="separator:ab5a07b1a9826876a6b5040718d17a62c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a15ededfd2195d164b69b0d41bf26ccab" id="r_a15ededfd2195d164b69b0d41bf26ccab"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a15ededfd2195d164b69b0d41bf26ccab">loopEndX</a> () const noexcept</td></tr>
+<tr class="memdesc:a15ededfd2195d164b69b0d41bf26ccab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loop end x.  <br /></td></tr>
+<tr class="separator:a15ededfd2195d164b69b0d41bf26ccab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a416c3f15db6adc4bc97ba468dcd68e61" id="r_a416c3f15db6adc4bc97ba468dcd68e61"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1editing_1_1PropertyReadResult.html">audio_editing::PropertyReadResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a416c3f15db6adc4bc97ba468dcd68e61">read</a> (const std::string &amp;<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>) const</td></tr>
+<tr class="memdesc:a416c3f15db6adc4bc97ba468dcd68e61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read a property using the source selection.  <br /></td></tr>
+<tr class="separator:a416c3f15db6adc4bc97ba468dcd68e61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae38e393433c22592447ea2184b0c281f" id="r_ae38e393433c22592447ea2184b0c281f"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1audio__editing_1_1AudioWaveformBucket.html">audio_editing::AudioWaveformBucket</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ae38e393433c22592447ea2184b0c281f">bucket</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:ae38e393433c22592447ea2184b0c281f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Envelope bucket for drawing; channel 0. @ownership Borrowed bucket owned by this editor. @lifetime Valid until the next setViewportWidth/rebuild or destruction; null when index is out of range.  <br /></td></tr>
+<tr class="separator:ae38e393433c22592447ea2184b0c281f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7bcf88c3107e4161c0d22dbf441055da" id="r_a7bcf88c3107e4161c0d22dbf441055da"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1audio__editing_1_1AudioTransportSnapshot.html">audio_editing::AudioTransportSnapshot</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a7bcf88c3107e4161c0d22dbf441055da">transport</a> () const noexcept</td></tr>
+<tr class="memdesc:a7bcf88c3107e4161c0d22dbf441055da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Latest transport observation after a successful update/play.  <br /></td></tr>
+<tr class="separator:a7bcf88c3107e4161c0d22dbf441055da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f384e6e293645a26301172930cefb34" id="r_a5f384e6e293645a26301172930cefb34"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1audio__editing.html#a1f49b87603552e56a670baca3a325f69">audio_editing::EditorValue</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a5f384e6e293645a26301172930cefb34">snapshot</a> () const</td></tr>
+<tr class="memdesc:a5f384e6e293645a26301172930cefb34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Canonical snapshot of the source document.  <br /></td></tr>
+<tr class="separator:a5f384e6e293645a26301172930cefb34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Timeline-style controller for one authored audio source. </p>
+<p>Owns the document, local undo, waveform cache and audition transport. PCM identity is separate from document revision so volume/pitch edits do not stale-unbind playback. Clip PCM changes increment <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ad95bba067fa53a4019aeb7d88ca05335">pcmRevision</a>.</p>
+<p>@ownership Editor owns the document and clock backend. Live Source is borrowed from the Audio module when attachLiveAudition succeeds. @threadaffinity Owner thread only. @reentrancy No unknown callbacks. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="abf38fed8fa09e6ba07d802049d851bb1" name="abf38fed8fa09e6ba07d802049d851bb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf38fed8fa09e6ba07d802049d851bb1">&#9670;&#160;</a></span>AudioSourceEditor() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::audio_editor::AudioSourceEditor::AudioSourceEditor </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>targetId</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a seeded preview source with a generated tone clip. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">targetId</td><td>Stable editor target identity. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1audio__editing_1_1EditorAudioPcm.html#a5e9081eef2a777598dd7e96a9bedc61d">eve::audio_editing::EditorAudioPcm::sampleRate</a>, <a class="el" href="structeve_1_1audio__editing_1_1EditorAudioPcm.html#a2de207e8a0ee129c061cc5df26c269f8">eve::audio_editing::EditorAudioPcm::samples</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioClockTransportBackend.html#a78c0f0dbf167b8a10cbb64446238bdf1">eve::audio_editor::AudioClockTransportBackend::setDuration()</a>, <a class="el" href="GraspingHands_8cpp.html#ab327b9812662f73168ffcdb547844810">snap</a>, and <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#a3739a7309ae88ff5d7ba8b5f876499fe">eve::audio_editing::AudioAuditionTransport::snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="ae66e30aaf491708a8e8a6992d4ed2fd2" name="ae66e30aaf491708a8e8a6992d4ed2fd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae66e30aaf491708a8e8a6992d4ed2fd2">&#9670;&#160;</a></span>AudioSourceEditor() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::audio_editor::AudioSourceEditor::AudioSourceEditor </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html">AudioSourceEditor</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a52b6573d3ec1c6f919190362e1a473eb" name="a52b6573d3ec1c6f919190362e1a473eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52b6573d3ec1c6f919190362e1a473eb">&#9670;&#160;</a></span>~AudioSourceEditor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::audio_editor::AudioSourceEditor::~AudioSourceEditor </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Audio source editor. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#aad3f35a1efa4a37e375dd5d5e339af18">closePreview()</a>, and <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#a7c74a05058d6f9064828af30a8031942">eve::audio_editing::AudioAuditionTransport::unbind()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a49c185a9a2946e3bee15ecb563b06b44" name="a49c185a9a2946e3bee15ecb563b06b44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49c185a9a2946e3bee15ecb563b06b44">&#9670;&#160;</a></span>attachLiveAudition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt; eve::audio_editor::AudioSourceEditor::attachLiveAudition </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bind a live OpenAL Source generated from the preview PCM when Audio/Sound exist. </p>
+<dl class="section return"><dt>Returns</dt><dd>Applied when live audition is bound; Unsupported when modules are absent. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#a6be081a0b4cbac665e7de770416ed956">eve::audio_editing::AudioAuditionTransport::bind()</a>, <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="PlasmaBall_8cpp.html#a09e08c9487d874e792e38a303f6e9be5">ex</a>, <a class="el" href="Curse_8cpp.html#af756039ea8fa9eeada13c4db67b5b5c4">head</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#aa7dd924756e68971fd9a2ed9ccf9c5fb">isPlaying()</a>, <a class="el" href="ClimbingServices_8cpp.html#a7a4b77771014f8d8727fe84f51158bca">live</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a1149deaef96093994f48671efbdc7a72">play()</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a41634ec922dc6bc6fb3c624d777bd189">playhead()</a>, <a class="el" href="structeve_1_1audio__editing_1_1EditorAudioPcm.html#a5e9081eef2a777598dd7e96a9bedc61d">eve::audio_editing::EditorAudioPcm::sampleRate</a>, <a class="el" href="structeve_1_1audio__editing_1_1EditorAudioPcm.html#a2de207e8a0ee129c061cc5df26c269f8">eve::audio_editing::EditorAudioPcm::samples</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#ab4603049883ab9b3aa27f311b619e12c">eve::audio_editing::AudioAuditionTransport::seek()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html#aedcaac3c6637e63f93758cc7fbc15d7d">eve::audio_editing::AudioSourceTarget::targetId()</a>, and <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#a7c74a05058d6f9064828af30a8031942">eve::audio_editing::AudioAuditionTransport::unbind()</a>.</p>
+
+</div>
+</div>
+<a id="ae38e393433c22592447ea2184b0c281f" name="ae38e393433c22592447ea2184b0c281f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae38e393433c22592447ea2184b0c281f">&#9670;&#160;</a></span>bucket()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1audio__editing_1_1AudioWaveformBucket.html">audio_editing::AudioWaveformBucket</a> * eve::audio_editor::AudioSourceEditor::bucket </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Envelope bucket for drawing; channel 0. @ownership Borrowed bucket owned by this editor. @lifetime Valid until the next setViewportWidth/rebuild or destruction; null when index is out of range. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1audio__editing_1_1AudioWaveformResult.html#a85ff4915365d05c6c838168e2c6273a7">eve::audio_editing::AudioWaveformResult::envelopes</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, and <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>.</p>
+
+</div>
+</div>
+<a id="adf86cc30546be5649b67ae640509959d" name="adf86cc30546be5649b67ae640509959d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf86cc30546be5649b67ae640509959d">&#9670;&#160;</a></span>bucketCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::audio_editor::AudioSourceEditor::bucketCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bucket count. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1audio__editing_1_1AudioWaveformResult.html#a85ff4915365d05c6c838168e2c6273a7">eve::audio_editing::AudioWaveformResult::envelopes</a>.</p>
+
+</div>
+</div>
+<a id="ac00fe37e170eb76e57054d001c557afd" name="ac00fe37e170eb76e57054d001c557afd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac00fe37e170eb76e57054d001c557afd">&#9670;&#160;</a></span>cancelPreview()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt; eve::audio_editor::AudioSourceEditor::cancelPreview </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cancel pending publication while keeping the last valid preview; a new explicit request may resume. </p>
+
+</div>
+</div>
+<a id="a4c7c69bfc3f5264ace54257a80fc2184" name="a4c7c69bfc3f5264ace54257a80fc2184"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c7c69bfc3f5264ace54257a80fc2184">&#9670;&#160;</a></span>canRedo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::audio_editor::AudioSourceEditor::canRedo </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Can redo. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourcePresentation.html#a745533780792c549205721f650518f52">eve::audio_editor::AudioSourcePresentation::state()</a>.</p>
+
+</div>
+</div>
+<a id="af657b11f9bc09230009fe13416f608b3" name="af657b11f9bc09230009fe13416f608b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af657b11f9bc09230009fe13416f608b3">&#9670;&#160;</a></span>canUndo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::audio_editor::AudioSourceEditor::canUndo </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourcePresentation.html#a745533780792c549205721f650518f52">eve::audio_editor::AudioSourcePresentation::state()</a>.</p>
+
+</div>
+</div>
+<a id="aad3f35a1efa4a37e375dd5d5e339af18" name="aad3f35a1efa4a37e375dd5d5e339af18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad3f35a1efa4a37e375dd5d5e339af18">&#9670;&#160;</a></span>closePreview()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::audio_editor::AudioSourceEditor::closePreview </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Permanently cancel and close preview publication; idempotent. Destruction joins cooperative work. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a52b6573d3ec1c6f919190362e1a473eb">~AudioSourceEditor()</a>.</p>
+
+</div>
+</div>
+<a id="a566e2755566ede2f7ff0fb59880411a8" name="a566e2755566ede2f7ff0fb59880411a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a566e2755566ede2f7ff0fb59880411a8">&#9670;&#160;</a></span>configureWorkspace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt; eve::audio_editor::AudioSourceEditor::configureWorkspace </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html">editor::EditorWorkspace</a> &amp;&#160;</td>
+          <td class="paramname"><em>workspace</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Install Sources / Waveform / Inspector / Transport panels. </p>
+<dl class="section note"><dt>Note</dt><dd>Does not retain <code>workspace</code>. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#a8c81e1ffaf371835c3b9bdc72ba35cd5">eve::editor::EditorWorkspace::activatePanel()</a>, <a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="MeshContactBlend_8cpp.html#a60a7fb4d9322c3ce2c36a55154a398bd">order</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#ade18eb9009fc889d77a70c613765a147">panel</a>, <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>, <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#a683fd37e0e50108da19eced8a264ac57">eve::editor::EditorWorkspace::registerPanel()</a>, <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#ac8fdba22133aea1ee0ec94532656fd21">eve::editor::EditorWorkspace::setPanelCapability()</a>, <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#a47a87ccb618c59e58483c8a40f06c701">eve::editor::EditorWorkspace::setPanelContext()</a>, and <a class="el" href="ConversationImporter_8cpp.html#ac30fed21fe991cc8475ce543929f8b72">title</a>.</p>
+
+</div>
+</div>
+<a id="ad94be497650c76a845c745f7f1ced267" name="ad94be497650c76a845c745f7f1ced267"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad94be497650c76a845c745f7f1ced267">&#9670;&#160;</a></span>duration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::audio_editor::AudioSourceEditor::duration </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1Duration.html" title="Signed, fixed-resolution simulation duration in nanoseconds.">Duration</a>. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1audio__editing_1_1EditorAudioPcm.html#a63c17070e759568ea063f4e82ab60099">eve::audio_editing::EditorAudioPcm::channels</a>, <a class="el" href="structeve_1_1audio__editing_1_1EditorAudioPcm.html#a5e9081eef2a777598dd7e96a9bedc61d">eve::audio_editing::EditorAudioPcm::sampleRate</a>, and <a class="el" href="structeve_1_1audio__editing_1_1EditorAudioPcm.html#a2de207e8a0ee129c061cc5df26c269f8">eve::audio_editing::EditorAudioPcm::samples</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a15ededfd2195d164b69b0d41bf26ccab">loopEndX()</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ab5a07b1a9826876a6b5040718d17a62c">loopStartX()</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#afba1d58cbfe337945336b632b4998cf5">playheadX()</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioSourcePresentation.html#a0cd745d028a16de4439d870a7824a8ef">eve::audio_editor::AudioSourcePresentation::schema()</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ab7fca32eef9b517c50fdf606dc6dc1f7">seekX()</a>, and <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a81c358064951c4253d2bb86b308ef90d">setProperty()</a>.</p>
+
+</div>
+</div>
+<a id="aa7dd924756e68971fd9a2ed9ccf9c5fb" name="aa7dd924756e68971fd9a2ed9ccf9c5fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7dd924756e68971fd9a2ed9ccf9c5fb">&#9670;&#160;</a></span>isPlaying()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::audio_editor::AudioSourceEditor::isPlaying </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when playing. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1audio__editing.html#aac3f5fa45c05313eda129688099f3087ac9dbb2b7c84159b632d71e512eba8428">eve::audio_editing::Playing</a>, and <a class="el" href="structeve_1_1audio__editing_1_1AudioTransportSnapshot.html#a2997e97946ff96149f5a32ac55f254b2">eve::audio_editing::AudioTransportSnapshot::state</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourcePresentation.html#a0d040fc0316b939486b9cd40e3c3875b">eve::audio_editor::AudioSourcePresentation::action()</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a49c185a9a2946e3bee15ecb563b06b44">attachLiveAudition()</a>, and <a class="el" href="classeve_1_1audio__editor_1_1AudioSourcePresentation.html#a745533780792c549205721f650518f52">eve::audio_editor::AudioSourcePresentation::state()</a>.</p>
+
+</div>
+</div>
+<a id="aa904916b65c4dc050aa4c6a830276efc" name="aa904916b65c4dc050aa4c6a830276efc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa904916b65c4dc050aa4c6a830276efc">&#9670;&#160;</a></span>layoutWidth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::audio_editor::AudioSourceEditor::layoutWidth </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Layout width. </p>
+
+</div>
+</div>
+<a id="a15ededfd2195d164b69b0d41bf26ccab" name="a15ededfd2195d164b69b0d41bf26ccab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15ededfd2195d164b69b0d41bf26ccab">&#9670;&#160;</a></span>loopEndX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::audio_editor::AudioSourceEditor::loopEndX </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Loop end x. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ad94be497650c76a845c745f7f1ced267">duration()</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, and <a class="el" href="structeve_1_1audio__editing_1_1AudioTransportSnapshot.html#a43c439fa1a14a861fa08293039d3d8d0">eve::audio_editing::AudioTransportSnapshot::loopEnd</a>.</p>
+
+</div>
+</div>
+<a id="ab5a07b1a9826876a6b5040718d17a62c" name="ab5a07b1a9826876a6b5040718d17a62c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5a07b1a9826876a6b5040718d17a62c">&#9670;&#160;</a></span>loopStartX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::audio_editor::AudioSourceEditor::loopStartX </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Loop start x. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ad94be497650c76a845c745f7f1ced267">duration()</a>, and <a class="el" href="structeve_1_1audio__editing_1_1AudioTransportSnapshot.html#a2374c7eae73f9179c021e2bf0870759c">eve::audio_editing::AudioTransportSnapshot::loopStart</a>.</p>
+
+</div>
+</div>
+<a id="a446abfbe7eee7489b137fc474add01fd" name="a446abfbe7eee7489b137fc474add01fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a446abfbe7eee7489b137fc474add01fd">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html">AudioSourceEditor</a> &amp; eve::audio_editor::AudioSourceEditor::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html">AudioSourceEditor</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac533f7be8cbf9f7d54e65d15bb80c07b" name="ac533f7be8cbf9f7d54e65d15bb80c07b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac533f7be8cbf9f7d54e65d15bb80c07b">&#9670;&#160;</a></span>pause()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt; eve::audio_editor::AudioSourceEditor::pause </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pause. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#a28327e701b2d46c0ae8ae6b687feaf7e">eve::audio_editing::AudioAuditionTransport::pause()</a>, <a class="el" href="GraspingHands_8cpp.html#ab327b9812662f73168ffcdb547844810">snap</a>, and <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#a3739a7309ae88ff5d7ba8b5f876499fe">eve::audio_editing::AudioAuditionTransport::snapshot()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourcePresentation.html#a0d040fc0316b939486b9cd40e3c3875b">eve::audio_editor::AudioSourcePresentation::action()</a>.</p>
+
+</div>
+</div>
+<a id="ad95bba067fa53a4019aeb7d88ca05335" name="ad95bba067fa53a4019aeb7d88ca05335"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad95bba067fa53a4019aeb7d88ca05335">&#9670;&#160;</a></span>pcmRevision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::audio_editor::AudioSourceEditor::pcmRevision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pcm revision. </p>
+
+</div>
+</div>
+<a id="a1149deaef96093994f48671efbdc7a72" name="a1149deaef96093994f48671efbdc7a72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1149deaef96093994f48671efbdc7a72">&#9670;&#160;</a></span>play()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt; eve::audio_editor::AudioSourceEditor::play </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Play. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#ad2e1cce2ab9bc4ed0da9dfb04ddce198">eve::audio_editing::AudioAuditionTransport::play()</a>, <a class="el" href="GraspingHands_8cpp.html#ab327b9812662f73168ffcdb547844810">snap</a>, and <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#a3739a7309ae88ff5d7ba8b5f876499fe">eve::audio_editing::AudioAuditionTransport::snapshot()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourcePresentation.html#a0d040fc0316b939486b9cd40e3c3875b">eve::audio_editor::AudioSourcePresentation::action()</a>, and <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a49c185a9a2946e3bee15ecb563b06b44">attachLiveAudition()</a>.</p>
+
+</div>
+</div>
+<a id="a41634ec922dc6bc6fb3c624d777bd189" name="a41634ec922dc6bc6fb3c624d777bd189"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41634ec922dc6bc6fb3c624d777bd189">&#9670;&#160;</a></span>playhead()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::audio_editor::AudioSourceEditor::playhead </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Playhead. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1audio__editing_1_1AudioTransportSnapshot.html#a0bc703b85fa1e17b2041af2e5c9542ba">eve::audio_editing::AudioTransportSnapshot::position</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a49c185a9a2946e3bee15ecb563b06b44">attachLiveAudition()</a>, and <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#afba1d58cbfe337945336b632b4998cf5">playheadX()</a>.</p>
+
+</div>
+</div>
+<a id="afba1d58cbfe337945336b632b4998cf5" name="afba1d58cbfe337945336b632b4998cf5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afba1d58cbfe337945336b632b4998cf5">&#9670;&#160;</a></span>playheadX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::audio_editor::AudioSourceEditor::playheadX </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Playhead x. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ad94be497650c76a845c745f7f1ced267">duration()</a>, and <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a41634ec922dc6bc6fb3c624d777bd189">playhead()</a>.</p>
+
+</div>
+</div>
+<a id="a17d8e6f321fc6e8269b06c012a97ee09" name="a17d8e6f321fc6e8269b06c012a97ee09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17d8e6f321fc6e8269b06c012a97ee09">&#9670;&#160;</a></span>pollPreview()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt; eve::audio_editor::AudioSourceEditor::pollPreview </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Publish the current completed preview atomically; Pending while work runs, NoOp when idle. Owner thread only. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1editing.html#ac47a05926d5cb9b5531d89b68505abde">eve::editing::noOp()</a>, <a class="el" href="namespaceeve_1_1editing.html#aba1a97acfc4cfc5e2e7feec6b92a3cf3">eve::editing::pending()</a>, <a class="el" href="namespaceeve_1_1editor.html#a827a350a4910e0ed525c17cb68b570d5a2d13df6f8b5e4c5af9f87e0dc39df69d">eve::editor::Pending</a>, <a class="el" href="structeve_1_1editor_1_1PreviewState.html#a31419e28c7a6527135bdfb063dad4302">eve::editor::PreviewState::phase</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#af01914496da15aa074eaa558f9303fff">previewState()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#adabdcc27671202291a29b3501fdaaaff">revision()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a02052ffdf9c75587d5470bcf45fd47ef">update()</a>.</p>
+
+</div>
+</div>
+<a id="af01914496da15aa074eaa558f9303fff" name="af01914496da15aa074eaa558f9303fff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af01914496da15aa074eaa558f9303fff">&#9670;&#160;</a></span>previewState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1editor_1_1PreviewState.html">editor::PreviewState</a> eve::audio_editor::AudioSourceEditor::previewState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Observe request sequence, provider generation and phase without copying preview payloads. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a17d8e6f321fc6e8269b06c012a97ee09">pollPreview()</a>.</p>
+
+</div>
+</div>
+<a id="a416c3f15db6adc4bc97ba468dcd68e61" name="a416c3f15db6adc4bc97ba468dcd68e61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a416c3f15db6adc4bc97ba468dcd68e61">&#9670;&#160;</a></span>read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1editing_1_1PropertyReadResult.html">audio_editing::PropertyReadResult</a> eve::audio_editor::AudioSourceEditor::read </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Read a property using the source selection. </p>
+
+<p class="reference">References <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, and <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html#a12095f08c365062a9df45ce55b7300cf">eve::audio_editing::AudioSourceTarget::read()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourcePresentation.html#ac9ac64e51a043f0f1c4890352d4156a1">eve::audio_editor::AudioSourcePresentation::read()</a>.</p>
+
+</div>
+</div>
+<a id="a2c8a93ced06c5fca0f2fae4d1cd5af23" name="a2c8a93ced06c5fca0f2fae4d1cd5af23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c8a93ced06c5fca0f2fae4d1cd5af23">&#9670;&#160;</a></span>redo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#a8e400d2cbd322a16daa9d448db1cd327">editor::TransactionReceipt</a> &gt; eve::audio_editor::AudioSourceEditor::redo </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Redo. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1editor_1_1LocalTransactionBackend.html#abee9266ef0ffa9e46794c07a54714613">eve::editor::LocalTransactionBackend::redo()</a>, and <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourcePresentation.html#a0d040fc0316b939486b9cd40e3c3875b">eve::audio_editor::AudioSourcePresentation::action()</a>.</p>
+
+</div>
+</div>
+<a id="ae6583f49f363a768537c645d99720638" name="ae6583f49f363a768537c645d99720638"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6583f49f363a768537c645d99720638">&#9670;&#160;</a></span>requestPreview()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt; eve::audio_editor::AudioSourceEditor::requestPreview </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Queue a preview of the current domain inputs; accepted work returns Pending. @cost Copies the PCM/clip input once per request; computation runs on the editing task worker, amortized over polls. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1editing.html#a83865aba834953a9f457b8e13da9ab1c">eve::editing::applied()</a>, <a class="el" href="structeve_1_1audio__editing_1_1AudioWaveformRequest.html#ad5788e7db12a87fd3f0ea67f7b5c9c65">eve::audio_editing::AudioWaveformRequest::asset</a>, <a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="ScriptLinks_8cpp.html#a5d842a6f5624813bbf240ce6655aa1af">provider</a>, <a class="el" href="Joint3DParameters_8cpp.html#ab40c1099e863fc0aad1fbcfefbd24611">read</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#adabdcc27671202291a29b3501fdaaaff">revision()</a>, <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ac367ba5b7c9c3b66876251c418432c84">eve::editing::EditableTargetState::revision()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>.</p>
+
+</div>
+</div>
+<a id="adabdcc27671202291a29b3501fdaaaff" name="adabdcc27671202291a29b3501fdaaaff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adabdcc27671202291a29b3501fdaaaff">&#9670;&#160;</a></span>revision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::audio_editor::AudioSourceEditor::revision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Revision. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a17d8e6f321fc6e8269b06c012a97ee09">pollPreview()</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ae6583f49f363a768537c645d99720638">requestPreview()</a>, and <a class="el" href="classeve_1_1audio__editor_1_1AudioSourcePresentation.html#a745533780792c549205721f650518f52">eve::audio_editor::AudioSourcePresentation::state()</a>.</p>
+
+</div>
+</div>
+<a id="af5eb672dcefa6b60cfcf80295259ba2e" name="af5eb672dcefa6b60cfcf80295259ba2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5eb672dcefa6b60cfcf80295259ba2e">&#9670;&#160;</a></span>seekSeconds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt; eve::audio_editor::AudioSourceEditor::seekSeconds </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>seconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Seek preview to an exact time in seconds. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#ab4603049883ab9b3aa27f311b619e12c">eve::audio_editing::AudioAuditionTransport::seek()</a>, <a class="el" href="GraspingHands_8cpp.html#ab327b9812662f73168ffcdb547844810">snap</a>, and <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#a3739a7309ae88ff5d7ba8b5f876499fe">eve::audio_editing::AudioAuditionTransport::snapshot()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ab7fca32eef9b517c50fdf606dc6dc1f7">seekX()</a>.</p>
+
+</div>
+</div>
+<a id="ab7fca32eef9b517c50fdf606dc6dc1f7" name="ab7fca32eef9b517c50fdf606dc6dc1f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7fca32eef9b517c50fdf606dc6dc1f7">&#9670;&#160;</a></span>seekX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt; eve::audio_editor::AudioSourceEditor::seekX </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Seek from a waveform x coordinate in the current viewport. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Pixel x in the waveform view. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ad94be497650c76a845c745f7f1ced267">duration()</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#af5eb672dcefa6b60cfcf80295259ba2e">seekSeconds()</a>, and <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+</div>
+</div>
+<a id="a143505d16ad2d1b39714541b5a4fbd13" name="a143505d16ad2d1b39714541b5a4fbd13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a143505d16ad2d1b39714541b5a4fbd13">&#9670;&#160;</a></span>setPreviewProvider()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt; eve::audio_editor::AudioSourceEditor::setPreviewProvider </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="classeve_1_1audio__editor_1_1IAudioSourcePreviewProvider.html">IAudioSourcePreviewProvider</a> &gt;&#160;</td>
+          <td class="paramname"><em>provider</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace the owned immutable preview provider and invalidate all previous work, even for the same instance. @ownership Retains shared ownership; null explicitly disables previews, preserving the last successful payload. @thread Owner thread; providers run on a worker with owning immutable inputs and must cooperate with cancellation. @reentrancy Provider callbacks never run under editor locks or access this editor. </p>
+
+<p class="reference">References <a class="el" href="Coupling3DStep_8cpp.html#a1e97de47a8a461255d7e9130c8fcdee2">changed</a>, and <a class="el" href="ScriptLinks_8cpp.html#a5d842a6f5624813bbf240ce6655aa1af">provider</a>.</p>
+
+</div>
+</div>
+<a id="a81c358064951c4253d2bb86b308ef90d" name="a81c358064951c4253d2bb86b308ef90d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81c358064951c4253d2bb86b308ef90d">&#9670;&#160;</a></span>setProperty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt; eve::audio_editor::AudioSourceEditor::setProperty </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1audio__editing.html#a1f49b87603552e56a670baca3a325f69">audio_editing::EditorValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Commit an absolute property assignment through the document transaction path. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editor_1_1LocalTransactionBackend.html#acb21a13bfc0fd04670adbfc32483a693">eve::editor::LocalTransactionBackend::append()</a>, <a class="el" href="classeve_1_1editor_1_1LocalTransactionBackend.html#a21a43779eb24ddd9b5dfd791ea4546a3">eve::editor::LocalTransactionBackend::begin()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#a6be081a0b4cbac665e7de770416ed956">eve::audio_editing::AudioAuditionTransport::bind()</a>, <a class="el" href="classeve_1_1editor_1_1LocalTransactionBackend.html#a1f5cdfaad8fe666688e92a3c1b786224">eve::editor::LocalTransactionBackend::commit()</a>, <a class="el" href="Coupling3DStep_8cpp.html#a28712f511a3687635fff96e084fdab9a">committed</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#ad94be497650c76a845c745f7f1ced267">duration()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="structeve_1_1editing_1_1TransactionSpec.html#aae16bfda8b11c129cdc43fe3f48e7c83">eve::editing::TransactionSpec::id</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a5ed2b25d9f2f070cb0ee764aa0985308">loop</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html#ac8ee99e08dd4f1cec422ef5bb2ea7a0c">eve::audio_editing::AudioSourceTarget::makeSet()</a>, <a class="el" href="RpgDialect_8cpp.html#a01b4671c6b7cc8f831c951c000a37735">number</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="classeve_1_1editing_1_1EditableTargetState.html#ac367ba5b7c9c3b66876251c418432c84">eve::editing::EditableTargetState::revision()</a>, <a class="el" href="classeve_1_1editor_1_1LocalTransactionBackend.html#a8d97dc331e51061e21ebc0cd325fb91a">eve::editor::LocalTransactionBackend::rollback()</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioClockTransportBackend.html#a78c0f0dbf167b8a10cbb64446238bdf1">eve::audio_editor::AudioClockTransportBackend::setDuration()</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#a6a9ed785a30ab7885b9e8610986413e0">eve::audio_editing::AudioAuditionTransport::setLoop()</a>, <a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html#aedcaac3c6637e63f93758cc7fbc15d7d">eve::audio_editing::AudioSourceTarget::targetId()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourcePresentation.html#ae36a27c02e710582353a84e9c360ae6a">eve::audio_editor::AudioSourcePresentation::write()</a>.</p>
+
+</div>
+</div>
+<a id="a398f1ec29d9dd68ff9a330ea71008ed0" name="a398f1ec29d9dd68ff9a330ea71008ed0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a398f1ec29d9dd68ff9a330ea71008ed0">&#9670;&#160;</a></span>setViewportWidth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt; eve::audio_editor::AudioSourceEditor::setViewportWidth </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>width</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rebuild waveform envelopes for the given pixel width. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">width</td><td>Viewport width in pixels; finite, at least 8, and within waveform service limits. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Rejected on invalid input; failed rebuilds preserve the last valid waveform and layout. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio__editing_1_1AudioWaveformService.html#ad73cde50ab0fedcaa94612ace18bf927">eve::audio_editing::AudioWaveformService::maximumPreviewPixels</a>, and <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>.</p>
+
+</div>
+</div>
+<a id="a5f384e6e293645a26301172930cefb34" name="a5f384e6e293645a26301172930cefb34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f384e6e293645a26301172930cefb34">&#9670;&#160;</a></span>snapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1audio__editing.html#a1f49b87603552e56a670baca3a325f69">audio_editing::EditorValue</a> eve::audio_editor::AudioSourceEditor::snapshot </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Canonical snapshot of the source document. </p>
+
+</div>
+</div>
+<a id="ad1cf7a7f68f2a226b175a65adb97997e" name="ad1cf7a7f68f2a226b175a65adb97997e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1cf7a7f68f2a226b175a65adb97997e">&#9670;&#160;</a></span>stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; void &gt; eve::audio_editor::AudioSourceEditor::stop </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Stops . </p>
+
+<p class="reference">References <a class="el" href="GraspingHands_8cpp.html#ab327b9812662f73168ffcdb547844810">snap</a>, <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#a3739a7309ae88ff5d7ba8b5f876499fe">eve::audio_editing::AudioAuditionTransport::snapshot()</a>, and <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#a70a8d1bf3aef53f0da23933037a47e5c">eve::audio_editing::AudioAuditionTransport::stop()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourcePresentation.html#a0d040fc0316b939486b9cd40e3c3875b">eve::audio_editor::AudioSourcePresentation::action()</a>.</p>
+
+</div>
+</div>
+<a id="a28273746316c0f6aef265630e6109514" name="a28273746316c0f6aef265630e6109514"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28273746316c0f6aef265630e6109514">&#9670;&#160;</a></span>target()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTarget.html">audio_editing::AudioSourceTarget</a> &amp; eve::audio_editor::AudioSourceEditor::target </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the authoritative source document. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourcePresentation.html#a0cd745d028a16de4439d870a7824a8ef">eve::audio_editor::AudioSourcePresentation::schema()</a>, and <a class="el" href="classeve_1_1audio__editor_1_1AudioSourcePresentation.html#a745533780792c549205721f650518f52">eve::audio_editor::AudioSourcePresentation::state()</a>.</p>
+
+</div>
+</div>
+<a id="a7bcf88c3107e4161c0d22dbf441055da" name="a7bcf88c3107e4161c0d22dbf441055da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7bcf88c3107e4161c0d22dbf441055da">&#9670;&#160;</a></span>transport()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1audio__editing_1_1AudioTransportSnapshot.html">audio_editing::AudioTransportSnapshot</a> &amp; eve::audio_editor::AudioSourceEditor::transport </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Latest transport observation after a successful update/play. </p>
+
+</div>
+</div>
+<a id="a6e5d898cad32421f72f3ee732cdaed0c" name="a6e5d898cad32421f72f3ee732cdaed0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e5d898cad32421f72f3ee732cdaed0c">&#9670;&#160;</a></span>undo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#a8e400d2cbd322a16daa9d448db1cd327">editor::TransactionReceipt</a> &gt; eve::audio_editor::AudioSourceEditor::undo </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Undo. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="classeve_1_1editor_1_1LocalTransactionBackend.html#a4f82577222930a122b70dddcc0fb0e3e">eve::editor::LocalTransactionBackend::undo()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1audio__editor_1_1AudioSourcePresentation.html#a0d040fc0316b939486b9cd40e3c3875b">eve::audio_editor::AudioSourcePresentation::action()</a>.</p>
+
+</div>
+</div>
+<a id="a02052ffdf9c75587d5470bcf45fd47ef" name="a02052ffdf9c75587d5470bcf45fd47ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02052ffdf9c75587d5470bcf45fd47ef">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">audio_editing::Result</a>&lt; <a class="el" href="structeve_1_1audio__editing_1_1AudioTransportSnapshot.html">audio_editing::AudioTransportSnapshot</a> &gt; eve::audio_editor::AudioSourceEditor::update </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>deltaSeconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Poll audition and advance the clock backend. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">deltaSeconds</td><td>Injected frame time. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio__editor_1_1AudioClockTransportBackend.html#af9e899f58f8645576f00b86cbe19903f">eve::audio_editor::AudioClockTransportBackend::advance()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1audio__editor_1_1AudioSourceEditor.html#a17d8e6f321fc6e8269b06c012a97ee09">pollPreview()</a>, and <a class="el" href="classeve_1_1audio__editing_1_1AudioAuditionTransport.html#acbb435eabd3c27d0f7a1b67a5555dce1">eve::audio_editing::AudioAuditionTransport::update()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/audio/editor/<a class="el" href="AudioSourceEditor_8h.html">AudioSourceEditor.h</a></li>
+<li>src/modules/audio/editor/<a class="el" href="AudioSourceEditor_8cpp.html">AudioSourceEditor.cpp</a></li>
+<li>src/modules/audio/editor/<a class="el" href="AudioSourcePreview_8cpp.html">AudioSourcePreview.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

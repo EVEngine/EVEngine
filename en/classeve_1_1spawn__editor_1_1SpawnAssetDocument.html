@@ -1,0 +1,476 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::spawn_editor::SpawnAssetDocument Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1spawn__editor.html">spawn_editor</a></li><li class="navelem"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html">SpawnAssetDocument</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1spawn__editor_1_1SpawnAssetDocument-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::spawn_editor::SpawnAssetDocument Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Own an asset-backed form and revision-safe persistence coordinator. @ownership Shares the actual store and form; store outlives its owned DocumentService. No runtime world is retained. @thread Authoring owner thread. Store callbacks may edit the form, but opening/saving must not reenter or destroy this owner. No locks are held across callbacks. Store failure never discards source or transaction history.  
+ <a href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html#details">More...</a></p>
+
+<p><code>#include &lt;SpawnAssetDocument.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn__editor_1_1SpawnAssetDocument_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ac2579956f81354ef2a82c54416175a52" id="r_ac2579956f81354ef2a82c54416175a52"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html#ac2579956f81354ef2a82c54416175a52">~SpawnAssetDocument</a> ()</td></tr>
+<tr class="memdesc:ac2579956f81354ef2a82c54416175a52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release the coordinator before the real store owner; shared form observers may outlive this object.  <br /></td></tr>
+<tr class="separator:ac2579956f81354ef2a82c54416175a52"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a2b5e6ad2150ea0ede8bf718ceef200" id="r_a2a2b5e6ad2150ea0ede8bf718ceef200"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html#a2a2b5e6ad2150ea0ede8bf718ceef200">SpawnAssetDocument</a> (const <a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html">SpawnAssetDocument</a> &amp;)=delete</td></tr>
+<tr class="separator:a2a2b5e6ad2150ea0ede8bf718ceef200"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0bec038d4bd24aba92292a5a932c688c" id="r_a0bec038d4bd24aba92292a5a932c688c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html">SpawnAssetDocument</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html#a0bec038d4bd24aba92292a5a932c688c">operator=</a> (const <a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html">SpawnAssetDocument</a> &amp;)=delete</td></tr>
+<tr class="separator:a0bec038d4bd24aba92292a5a932c688c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a409c327c3dd1d47415dc57dbcf487abf" id="r_a409c327c3dd1d47415dc57dbcf487abf"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html#a409c327c3dd1d47415dc57dbcf487abf">form</a> () const noexcept</td></tr>
+<tr class="memdesc:a409c327c3dd1d47415dc57dbcf487abf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Share the actual authoritative form, including its existing undo/redo history.  <br /></td></tr>
+<tr class="separator:a409c327c3dd1d47415dc57dbcf487abf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8052655ee332dd957e6e121ea48349c7" id="r_a8052655ee332dd957e6e121ea48349c7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html#a8052655ee332dd957e6e121ea48349c7">dirty</a> () const noexcept</td></tr>
+<tr class="memdesc:a8052655ee332dd957e6e121ea48349c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when no source revision has been saved, or the actual form changed since the last successful save.  <br /></td></tr>
+<tr class="separator:a8052655ee332dd957e6e121ea48349c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f2a056d628f153c85f7c70989e6c921" id="r_a4f2a056d628f153c85f7c70989e6c921"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html#a4f2a056d628f153c85f7c70989e6c921">save</a> ()</td></tr>
+<tr class="memdesc:a4f2a056d628f153c85f7c70989e6c921"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capture committed source, request an exact save ticket and execute the existing store CAS.  <br /></td></tr>
+<tr class="separator:a4f2a056d628f153c85f7c70989e6c921"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a7420d9d5637f048d5d59c848442aaf92" id="r_a7420d9d5637f048d5d59c848442aaf92"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html">SpawnAssetDocument</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html#a7420d9d5637f048d5d59c848442aaf92">openSidecar</a> (std::shared_ptr&lt; <a class="el" href="classeve_1_1editor_1_1IAtomicDocumentStore.html">editor::IAtomicDocumentStore</a> &gt; store, <a class="el" href="structeve_1_1editor_1_1DocumentKey.html">editor::DocumentKey</a> <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, std::string <a class="el" href="PrefabActionCapabilities_8cpp.html#a0b26cd6c56b8561ce83a9eff61dee7c0">uri</a>, const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;initialSource, std::shared_ptr&lt; const <a class="el" href="classeve_1_1spawn_1_1ITemplateResolver.html">spawn::ITemplateResolver</a> &gt; <a class="el" href="RPGSpawnEditor_8cpp.html#a161aa3c0b31ba6ea5afb6bbc7d8c64cd">templates</a>, std::shared_ptr&lt; const <a class="el" href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html">spawn::IUnitDefinitionResolver</a> &gt; <a class="el" href="RPGSpawnEditor_8cpp.html#aba36c5007a945a7f9081ad071a7928ec">units</a>)</td></tr>
+<tr class="memdesc:a7420d9d5637f048d5d59c848442aaf92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read persisted content (or initial source when absent), canonically admit it and create a sidecar form.  <br /></td></tr>
+<tr class="separator:a7420d9d5637f048d5d59c848442aaf92"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1b7fccfb18782007bf9e10b72ebecca" id="r_af1b7fccfb18782007bf9e10b72ebecca"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html">SpawnAssetDocument</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html#af1b7fccfb18782007bf9e10b72ebecca">openTemplate</a> (std::shared_ptr&lt; <a class="el" href="classeve_1_1editor_1_1IAtomicDocumentStore.html">editor::IAtomicDocumentStore</a> &gt; store, <a class="el" href="structeve_1_1editor_1_1DocumentKey.html">editor::DocumentKey</a> <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, std::string <a class="el" href="PrefabActionCapabilities_8cpp.html#a0b26cd6c56b8561ce83a9eff61dee7c0">uri</a>, const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;initialSource, std::shared_ptr&lt; const <a class="el" href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html">spawn::IUnitDefinitionResolver</a> &gt; <a class="el" href="RPGSpawnEditor_8cpp.html#aba36c5007a945a7f9081ad071a7928ec">units</a>)</td></tr>
+<tr class="memdesc:af1b7fccfb18782007bf9e10b72ebecca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read and canonically admit a template using the same owned document/save protocol.  <br /></td></tr>
+<tr class="separator:af1b7fccfb18782007bf9e10b72ebecca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Own an asset-backed form and revision-safe persistence coordinator. @ownership Shares the actual store and form; store outlives its owned DocumentService. No runtime world is retained. @thread Authoring owner thread. Store callbacks may edit the form, but opening/saving must not reenter or destroy this owner. No locks are held across callbacks. Store failure never discards source or transaction history. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>The store controls its envelope/file format; this owner saves canonical configuration values, not runtime state. DiskAtomicDocumentStore envelopes require the host's asset import/export boundary for runtime sidecar files. </dd></dl>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ac2579956f81354ef2a82c54416175a52" name="ac2579956f81354ef2a82c54416175a52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2579956f81354ef2a82c54416175a52">&#9670;&#160;</a></span>~SpawnAssetDocument()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::spawn_editor::SpawnAssetDocument::~SpawnAssetDocument </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release the coordinator before the real store owner; shared form observers may outlive this object. </p>
+
+</div>
+</div>
+<a id="a2a2b5e6ad2150ea0ede8bf718ceef200" name="a2a2b5e6ad2150ea0ede8bf718ceef200"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a2b5e6ad2150ea0ede8bf718ceef200">&#9670;&#160;</a></span>SpawnAssetDocument()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::spawn_editor::SpawnAssetDocument::SpawnAssetDocument </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html">SpawnAssetDocument</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a8052655ee332dd957e6e121ea48349c7" name="a8052655ee332dd957e6e121ea48349c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8052655ee332dd957e6e121ea48349c7">&#9670;&#160;</a></span>dirty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::spawn_editor::SpawnAssetDocument::dirty </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when no source revision has been saved, or the actual form changed since the last successful save. </p>
+
+</div>
+</div>
+<a id="a409c327c3dd1d47415dc57dbcf487abf" name="a409c327c3dd1d47415dc57dbcf487abf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a409c327c3dd1d47415dc57dbcf487abf">&#9670;&#160;</a></span>form()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &gt; eve::spawn_editor::SpawnAssetDocument::form </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Share the actual authoritative form, including its existing undo/redo history. </p>
+
+</div>
+</div>
+<a id="a7420d9d5637f048d5d59c848442aaf92" name="a7420d9d5637f048d5d59c848442aaf92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7420d9d5637f048d5d59c848442aaf92">&#9670;&#160;</a></span>openSidecar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html">SpawnAssetDocument</a> &gt; &gt; eve::spawn_editor::SpawnAssetDocument::openSidecar </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1editor_1_1IAtomicDocumentStore.html">editor::IAtomicDocumentStore</a> &gt;&#160;</td>
+          <td class="paramname"><em>store</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1editor_1_1DocumentKey.html">editor::DocumentKey</a>&#160;</td>
+          <td class="paramname"><em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>uri</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>initialSource</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="classeve_1_1spawn_1_1ITemplateResolver.html">spawn::ITemplateResolver</a> &gt;&#160;</td>
+          <td class="paramname"><em>templates</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html">spawn::IUnitDefinitionResolver</a> &gt;&#160;</td>
+          <td class="paramname"><em>units</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Read persisted content (or initial source when absent), canonically admit it and create a sidecar form. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning document or store/configuration failure without writing the store. @ownership Copies source and retains real store/resolver owners before invoking external callbacks. @cost Store read plus full canonical compilation and form binding per asset open. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1spawn__editing_1_1SpawnDocumentTarget.html#aaf8687807835d6a090e422a33ea19f4d">eve::spawn_editing::SpawnDocumentTarget::create()</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="structeve_1_1spawn__editor_1_1SpawnAssetDocument_1_1Impl.html#a92db669b5085dcf595e5bb10c37c8de6">eve::spawn_editor::SpawnAssetDocument::Impl::open()</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a161aa3c0b31ba6ea5afb6bbc7d8c64cd">templates</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#aba36c5007a945a7f9081ad071a7928ec">units</a>, and <a class="el" href="PrefabActionCapabilities_8cpp.html#a0b26cd6c56b8561ce83a9eff61dee7c0">uri</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#a8fc3b9d78961363606da952fcddb540c">eve::spawn_editor::SpawnEditorApplication::open()</a>.</p>
+
+</div>
+</div>
+<a id="af1b7fccfb18782007bf9e10b72ebecca" name="af1b7fccfb18782007bf9e10b72ebecca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1b7fccfb18782007bf9e10b72ebecca">&#9670;&#160;</a></span>openTemplate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html">SpawnAssetDocument</a> &gt; &gt; eve::spawn_editor::SpawnAssetDocument::openTemplate </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1editor_1_1IAtomicDocumentStore.html">editor::IAtomicDocumentStore</a> &gt;&#160;</td>
+          <td class="paramname"><em>store</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1editor_1_1DocumentKey.html">editor::DocumentKey</a>&#160;</td>
+          <td class="paramname"><em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>uri</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>initialSource</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html">spawn::IUnitDefinitionResolver</a> &gt;&#160;</td>
+          <td class="paramname"><em>units</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Read and canonically admit a template using the same owned document/save protocol. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning document or failure without publication or store writes. @ownership Copies source and retains store/unit resolver owners before callbacks. @cost Store read plus canonical template compilation and form binding per asset open. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1spawn__editing_1_1SpawnTemplateDocumentTarget.html#aa4d89f4444254466724a3c282c86d1c6">eve::spawn_editing::SpawnTemplateDocumentTarget::create()</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="structeve_1_1spawn__editor_1_1SpawnAssetDocument_1_1Impl.html#a92db669b5085dcf595e5bb10c37c8de6">eve::spawn_editor::SpawnAssetDocument::Impl::open()</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#aba36c5007a945a7f9081ad071a7928ec">units</a>, and <a class="el" href="PrefabActionCapabilities_8cpp.html#a0b26cd6c56b8561ce83a9eff61dee7c0">uri</a>.</p>
+
+</div>
+</div>
+<a id="a0bec038d4bd24aba92292a5a932c688c" name="a0bec038d4bd24aba92292a5a932c688c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0bec038d4bd24aba92292a5a932c688c">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html">SpawnAssetDocument</a> &amp; eve::spawn_editor::SpawnAssetDocument::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html">SpawnAssetDocument</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4f2a056d628f153c85f7c70989e6c921" name="a4f2a056d628f153c85f7c70989e6c921"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f2a056d628f153c85f7c70989e6c921">&#9670;&#160;</a></span>save()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::spawn_editor::SpawnAssetDocument::save </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Capture committed source, request an exact save ticket and execute the existing store CAS. </p>
+<dl class="section return"><dt>Returns</dt><dd>Success or pending-transaction/reentry/store conflict/failure; dirty state advances only on success. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Edits during store callbacks remain dirty; retry captures current committed source. Unapplied UI drafts remain outside this operation. External conflicts require explicit host reconciliation, never blind overwrite. @cost Full source snapshot, document copy and store write per explicit save. </dd></dl>
+
+<p class="reference">References <a class="el" href="ProcgenPrefabSceneSink_8cpp.html#a733c888a6836a715ceb585561bcf1f37">busy</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="RTSRuntimePersistence_8cpp.html#ab63eba71edf4278df6c1f8de3daa796f">saved</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="namespaceeve_1_1editing.html#abd78b0f066704b15c7f9b41d157531ab">eve::editing::toEditingValue()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/map/spawn/editor/<a class="el" href="SpawnAssetDocument_8h.html">SpawnAssetDocument.h</a></li>
+<li>src/modules/map/spawn/editor/<a class="el" href="SpawnAssetDocument_8cpp.html">SpawnAssetDocument.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

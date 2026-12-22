@@ -1,0 +1,691 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::spawn::SpawnWorld::Impl Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1spawn.html">spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1spawn_1_1SpawnWorld.html">SpawnWorld</a></li><li class="navelem"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html">Impl</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::spawn::SpawnWorld::Impl Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="dynheader">
+Inheritance diagram for eve::spawn::SpawnWorld::Impl:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.png" usemap="#eve::spawn::SpawnWorld::Impl_map" alt=""/>
+  <map id="eve::spawn::SpawnWorld::Impl_map" name="eve::spawn::SpawnWorld::Impl_map">
+<area href="structeve_1_1spawn_1_1SpawnWorldFacts.html" alt="eve::spawn::SpawnWorldFacts" shape="rect" coords="0,0,183,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl_1_1Transition.html">Transition</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a2bb5a6feb270266b2e86959de28e519a" id="r_a2bb5a6feb270266b2e86959de28e519a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a2bb5a6feb270266b2e86959de28e519a">Impl</a> ()=default</td></tr>
+<tr class="separator:a2bb5a6feb270266b2e86959de28e519a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a47b066cca342d94bd4cf97e82049d1d9" id="r_a47b066cca342d94bd4cf97e82049d1d9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a47b066cca342d94bd4cf97e82049d1d9">Impl</a> (const <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">SpawnWorldFacts</a> &amp;facts)</td></tr>
+<tr class="separator:a47b066cca342d94bd4cf97e82049d1d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3113ebf940c583bc0c35f0b580b7a10" id="r_ab3113ebf940c583bc0c35f0b580b7a10"><td class="memItemLeft" align="right" valign="top">std::int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#ab3113ebf940c583bc0c35f0b580b7a10">age</a> (const <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts_1_1Slot.html">Slot</a> &amp;<a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>) const</td></tr>
+<tr class="separator:ab3113ebf940c583bc0c35f0b580b7a10"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0954585dd09318bb8f826e4d8dddcc60" id="r_a0954585dd09318bb8f826e4d8dddcc60"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a0954585dd09318bb8f826e4d8dddcc60">isValid</a> (<a class="el" href="structeve_1_1spawn_1_1SpawnerHandle.html">SpawnerHandle</a> <a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#adcc95334c949319ccc30b787cdaf392c">handle</a>) const</td></tr>
+<tr class="separator:a0954585dd09318bb8f826e4d8dddcc60"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adcc95334c949319ccc30b787cdaf392c" id="r_adcc95334c949319ccc30b787cdaf392c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1spawn_1_1SpawnerHandle.html">SpawnerHandle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#adcc95334c949319ccc30b787cdaf392c">handle</a> (std::size_t <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="separator:adcc95334c949319ccc30b787cdaf392c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e8cc957c77afffd2dba7ac10d75397a" id="r_a5e8cc957c77afffd2dba7ac10d75397a"><td class="memItemLeft" align="right" valign="top">std::int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a5e8cc957c77afffd2dba7ac10d75397a">deadline</a> (<a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts_1_1Slot.html">Slot</a> &amp;<a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, std::int64_t <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>, <a class="el" href="classeve_1_1Duration.html">Duration</a> <a class="el" href="BarrelExplosion_8cpp.html#a0bf98c9ae4eac6da250cb1e2fac20365">delay</a>) const</td></tr>
+<tr class="separator:a5e8cc957c77afffd2dba7ac10d75397a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af16416951249945355effa22b302466a" id="r_af16416951249945355effa22b302466a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#af16416951249945355effa22b302466a">emit</a> (std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1SpawnEvent.html">SpawnEvent</a> &gt; &amp;<a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>, std::size_t <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94c">SpawnEventKind</a> <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, std::size_t wave=0) const</td></tr>
+<tr class="separator:af16416951249945355effa22b302466a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a977ecb67dad419b693c4437c0c2f19c0" id="r_a977ecb67dad419b693c4437c0c2f19c0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a977ecb67dad419b693c4437c0c2f19c0">dispatch</a> (std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1SpawnEvent.html">SpawnEvent</a> &gt; &amp;<a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>, std::vector&lt; <a class="el" href="classeve_1_1Diagnostic.html">Diagnostic</a> &gt; &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a9e751d738de44e9cfbf4693e6a08cbda">diagnostics</a>)</td></tr>
+<tr class="separator:a977ecb67dad419b693c4437c0c2f19c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43b2314e1a3a76ede4591aa052df9894" id="r_a43b2314e1a3a76ede4591aa052df9894"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1spawn.html#aae363104224ee53c1712a57bf5b47a3d">Change</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a43b2314e1a3a76ede4591aa052df9894">apply</a> (<a class="el" href="structeve_1_1spawn_1_1ControlCommand.html">ControlCommand</a> command, std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1SpawnEvent.html">SpawnEvent</a> &gt; &amp;<a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>)</td></tr>
+<tr class="separator:a43b2314e1a3a76ede4591aa052df9894"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac1f65a0238283fcc2ab766a32bebfeaa" id="r_ac1f65a0238283fcc2ab766a32bebfeaa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#ac1f65a0238283fcc2ab766a32bebfeaa">scheduleReplacement</a> (<a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts_1_1Slot.html">Slot</a> &amp;<a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, const <a class="el" href="structeve_1_1spawn_1_1PopulationSchedule.html">PopulationSchedule</a> &amp;population)</td></tr>
+<tr class="separator:ac1f65a0238283fcc2ab766a32bebfeaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a92d1745dae9b0394a5c4feeaf2600d2f" id="r_a92d1745dae9b0394a5c4feeaf2600d2f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a92d1745dae9b0394a5c4feeaf2600d2f">finishInitialPopulation</a> (<a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts_1_1Slot.html">Slot</a> &amp;<a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, const <a class="el" href="structeve_1_1spawn_1_1PopulationSchedule.html">PopulationSchedule</a> &amp;population)</td></tr>
+<tr class="separator:a92d1745dae9b0394a5c4feeaf2600d2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4233b1a21ce064ef7ba5d081d33b797" id="r_af4233b1a21ce064ef7ba5d081d33b797"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1spawn_1_1BatchRequest.html">BatchRequest</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#af4233b1a21ce064ef7ba5d081d33b797">batch</a> (<a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts_1_1Slot.html">Slot</a> &amp;<a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, std::uint32_t <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, const std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1Member.html">Member</a> &gt; *fixed)</td></tr>
+<tr class="separator:af4233b1a21ce064ef7ba5d081d33b797"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:aae321f5dd7b113e55fbead13f2417ee9" id="r_aae321f5dd7b113e55fbead13f2417ee9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Observer.html">Observer</a>&lt; <a class="el" href="structeve_1_1spawn_1_1SpawnEvent.html">SpawnEvent</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#aae321f5dd7b113e55fbead13f2417ee9">observers</a></td></tr>
+<tr class="separator:aae321f5dd7b113e55fbead13f2417ee9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td colspan="2" onclick="javascript:toggleInherit('pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts')"><img src="closed.png" alt="-"/>&#160;Public Attributes inherited from <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">eve::spawn::SpawnWorldFacts</a></td></tr>
+<tr class="memitem:a0020851daab31e6a29ae547348ab7581 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_a0020851daab31e6a29ae547348ab7581"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1spawn.html#afc14161c8ce93eef9565f8b1cf1ddbf5">WorldIncarnation</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a0020851daab31e6a29ae547348ab7581">incarnation</a></td></tr>
+<tr class="separator:a0020851daab31e6a29ae547348ab7581 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79bcf54b22eca1b858fe89bbe4ea5ee0 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_a79bcf54b22eca1b858fe89bbe4ea5ee0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a79bcf54b22eca1b858fe89bbe4ea5ee0">restoredSaveEpoch</a></td></tr>
+<tr class="separator:a79bcf54b22eca1b858fe89bbe4ea5ee0 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1912e82ad040f97ae843d9357ed5741a inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_a1912e82ad040f97ae843d9357ed5741a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a1912e82ad040f97ae843d9357ed5741a">restoredRevision</a></td></tr>
+<tr class="separator:a1912e82ad040f97ae843d9357ed5741a inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aac4ed26d5803b0386414ddd9ac248921 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_aac4ed26d5803b0386414ddd9ac248921"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#aac4ed26d5803b0386414ddd9ac248921">owner</a></td></tr>
+<tr class="separator:aac4ed26d5803b0386414ddd9ac248921 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43f2c9ca1164ce3e3dec688efd5840ff inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_a43f2c9ca1164ce3e3dec688efd5840ff"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a43f2c9ca1164ce3e3dec688efd5840ff">seed</a> = 0</td></tr>
+<tr class="separator:a43f2c9ca1164ce3e3dec688efd5840ff inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98258c3deeb2b7505eea9d2c83232865 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_a98258c3deeb2b7505eea9d2c83232865"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a98258c3deeb2b7505eea9d2c83232865">epoch</a> = 1</td></tr>
+<tr class="separator:a98258c3deeb2b7505eea9d2c83232865 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a597b2e49d5451a591f24925639bec9fa inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_a597b2e49d5451a591f24925639bec9fa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1spawn_1_1WorkLimits.html">WorkLimits</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a597b2e49d5451a591f24925639bec9fa">limits</a></td></tr>
+<tr class="separator:a597b2e49d5451a591f24925639bec9fa inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30235e2cacdf83ed7b1e0b6c797dcbab inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_a30235e2cacdf83ed7b1e0b6c797dcbab"><td class="memItemLeft" align="right" valign="top">std::weak_ptr&lt; <a class="el" href="structeve_1_1spawn_1_1SpawnProviders.html">SpawnProviders</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a30235e2cacdf83ed7b1e0b6c797dcbab">providers</a></td></tr>
+<tr class="separator:a30235e2cacdf83ed7b1e0b6c797dcbab inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa10608593192f5d157463bcaff60451e inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_aa10608593192f5d157463bcaff60451e"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts_1_1Slot.html">Slot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#aa10608593192f5d157463bcaff60451e">slots</a></td></tr>
+<tr class="separator:aa10608593192f5d157463bcaff60451e inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2c8af0e1ccc3c5e48917fcd711f2e6fe inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_a2c8af0e1ccc3c5e48917fcd711f2e6fe"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1BudgetDefinition.html">BudgetDefinition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a2c8af0e1ccc3c5e48917fcd711f2e6fe">budgets</a></td></tr>
+<tr class="separator:a2c8af0e1ccc3c5e48917fcd711f2e6fe inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0d3ed03791245267fa9b5ab029a2e540 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_a0d3ed03791245267fa9b5ab029a2e540"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a0d3ed03791245267fa9b5ab029a2e540">budgetAlive</a></td></tr>
+<tr class="separator:a0d3ed03791245267fa9b5ab029a2e540 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c5b145a567df32f8c4dbc5ca66f5aa6 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_a4c5b145a567df32f8c4dbc5ca66f5aa6"><td class="memItemLeft" align="right" valign="top">std::map&lt; <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>, std::pair&lt; std::size_t, std::size_t &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a4c5b145a567df32f8c4dbc5ca66f5aa6">subjects</a></td></tr>
+<tr class="separator:a4c5b145a567df32f8c4dbc5ca66f5aa6 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c9b10686b64c53086173700a717b476 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_a8c9b10686b64c53086173700a717b476"><td class="memItemLeft" align="right" valign="top">std::int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a8c9b10686b64c53086173700a717b476">now</a> = 0</td></tr>
+<tr class="separator:a8c9b10686b64c53086173700a717b476 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aace97fa2b9094944536d48d400273ada inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_aace97fa2b9094944536d48d400273ada"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#aace97fa2b9094944536d48d400273ada">tick</a> = 0</td></tr>
+<tr class="separator:aace97fa2b9094944536d48d400273ada inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d302990e490707246f61bb82060065a inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_a5d302990e490707246f61bb82060065a"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a5d302990e490707246f61bb82060065a">sequence</a> = 0</td></tr>
+<tr class="separator:a5d302990e490707246f61bb82060065a inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a770347fbb3bab4f8367a5170dae57cd3 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_a770347fbb3bab4f8367a5170dae57cd3"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a770347fbb3bab4f8367a5170dae57cd3">cursor</a> = 0</td></tr>
+<tr class="separator:a770347fbb3bab4f8367a5170dae57cd3 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adac7e4b3e1995bf82ca461e861a25ca7 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_adac7e4b3e1995bf82ca461e861a25ca7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#adac7e4b3e1995bf82ca461e861a25ca7">advancing</a> = false</td></tr>
+<tr class="separator:adac7e4b3e1995bf82ca461e861a25ca7 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a32df58ad705c8633d62837f6a180890f inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_a32df58ad705c8633d62837f6a180890f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a32df58ad705c8633d62837f6a180890f">attached</a> = false</td></tr>
+<tr class="separator:a32df58ad705c8633d62837f6a180890f inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae6761198e30b8ac7f0e2604d06821a5b inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_ae6761198e30b8ac7f0e2604d06821a5b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#ae6761198e30b8ac7f0e2604d06821a5b">notifying</a> = false</td></tr>
+<tr class="separator:ae6761198e30b8ac7f0e2604d06821a5b inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75bee4cb081a0a9284b6f31fa1ad3190 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_a75bee4cb081a0a9284b6f31fa1ad3190"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a75bee4cb081a0a9284b6f31fa1ad3190">outputSequence</a> = 0</td></tr>
+<tr class="separator:a75bee4cb081a0a9284b6f31fa1ad3190 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a662ff510bae133f440cd3142a76ea79b inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_a662ff510bae133f440cd3142a76ea79b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1ControlCommand.html">ControlCommand</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a662ff510bae133f440cd3142a76ea79b">commands</a></td></tr>
+<tr class="separator:a662ff510bae133f440cd3142a76ea79b inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae786f277a3dc6ca85cec69ab5fe52f27 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts" id="r_ae786f277a3dc6ca85cec69ab5fe52f27"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1SpawnEvent.html">SpawnEvent</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#ae786f277a3dc6ca85cec69ab5fe52f27">pendingEvents</a></td></tr>
+<tr class="separator:ae786f277a3dc6ca85cec69ab5fe52f27 inherit pub_attribs_structeve_1_1spawn_1_1SpawnWorldFacts"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a2bb5a6feb270266b2e86959de28e519a" name="a2bb5a6feb270266b2e86959de28e519a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bb5a6feb270266b2e86959de28e519a">&#9670;&#160;</a></span>Impl() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::spawn::SpawnWorld::Impl::Impl </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a47b066cca342d94bd4cf97e82049d1d9" name="a47b066cca342d94bd4cf97e82049d1d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47b066cca342d94bd4cf97e82049d1d9">&#9670;&#160;</a></span>Impl() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::spawn::SpawnWorld::Impl::Impl </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">SpawnWorldFacts</a> &amp;&#160;</td>
+          <td class="paramname"><em>facts</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ab3113ebf940c583bc0c35f0b580b7a10" name="ab3113ebf940c583bc0c35f0b580b7a10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3113ebf940c583bc0c35f0b580b7a10">&#9670;&#160;</a></span>age()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::int64_t eve::spawn::SpawnWorld::Impl::age </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts_1_1Slot.html">Slot</a> &amp;&#160;</td>
+          <td class="paramname"><em>slot</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a8c9b10686b64c53086173700a717b476">eve::spawn::SpawnWorldFacts::now</a>, and <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>.</p>
+
+</div>
+</div>
+<a id="a43b2314e1a3a76ede4591aa052df9894" name="a43b2314e1a3a76ede4591aa052df9894"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43b2314e1a3a76ede4591aa052df9894">&#9670;&#160;</a></span>apply()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1spawn.html#aae363104224ee53c1712a57bf5b47a3d">Change</a> &gt; eve::spawn::SpawnWorld::Impl::apply </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn_1_1ControlCommand.html">ControlCommand</a>&#160;</td>
+          <td class="paramname"><em>command</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1SpawnEvent.html">SpawnEvent</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>events</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1spawn.html#a0fdd763e8674cf8b32fa1872e6b33ac3aa13367a8e2a3f3bf4f3409079e3fdf87">eve::spawn::Activate</a>, <a class="el" href="PlatformPluginRuntime_8cpp.html#a9fec294565128b5012cbe5fd8a566ac8">active</a>, <a class="el" href="ActRuntime_8cpp.html#a1ee8d58aac49b258d938f5ec6a1a77f6">age</a>, <a class="el" href="namespaceeve_1_1spawn.html#aae363104224ee53c1712a57bf5b47a3da820dbd2b8f606aff866c0bbfb6b737c1">eve::spawn::Changed</a>, <a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581da07ca5050e697392c9ed47e6453f1453f">eve::spawn::Completed</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581da2b46dc67347bda7f95a4d24afc40771e">eve::spawn::Dormant</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#af16416951249945355effa22b302466a">emit()</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>, <a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0deabf6519de58730c044ef9a4ad601e7581">eve::spawn::FactoryFailed</a>, <a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581da2b310d05c23325e2935ec87b25a60b8f">eve::spawn::Faulted</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a0954585dd09318bb8f826e4d8dddcc60">isValid()</a>, <a class="el" href="structeve_1_1spawn_1_1ControlCommand.html#ab6e347836b0fda410c1f04a8a7eaef2d">eve::spawn::ControlCommand::kind</a>, <a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0dea6adf97f83acf6453d4a6a4b1070f3754">eve::spawn::None</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a8c9b10686b64c53086173700a717b476">eve::spawn::SpawnWorldFacts::now</a>, <a class="el" href="namespaceeve_1_1spawn.html#a0fdd763e8674cf8b32fa1872e6b33ac3a105b296a83f9c105355403f3332af50f">eve::spawn::Pause</a>, <a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0dea35977b5b9dd557247c2b9ec1b7c1e198">eve::spawn::PlacementBlocked</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0dea2a3d67f9ba1535393ea9b671153fbe87">eve::spawn::ProviderUnavailable</a>, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94ca279dc75d9cdde59345864c6bf38fd4b3">eve::spawn::Reconciled</a>, <a class="el" href="namespaceeve_1_1spawn.html#a0fdd763e8674cf8b32fa1872e6b33ac3ab94479b8428b09f55babebb4471142bb">eve::spawn::ReconcilePopulation</a>, <a class="el" href="namespaceeve_1_1spawn.html#a0fdd763e8674cf8b32fa1872e6b33ac3a2f48a8568f113c8834ba8c5ec8a181e9">eve::spawn::RetryFault</a>, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94ca9ed6d45deb83d5a551994fb6a66bd74a">eve::spawn::RetryRequested</a>, <a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581da5bda814c4aedb126839228f1a3d92f09">eve::spawn::Running</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnerHandle.html#a01d2545731c3cec3c4e8da5296cbc90b">eve::spawn::SpawnerHandle::slot</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#aa10608593192f5d157463bcaff60451e">eve::spawn::SpawnWorldFacts::slots</a>, <a class="el" href="structeve_1_1spawn_1_1ControlCommand.html#aab40ad88c1b5785955061781e1b75703">eve::spawn::ControlCommand::source</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="namespaceeve_1_1spawn.html#aae363104224ee53c1712a57bf5b47a3da5ff3c6978f87d96febfdc8ed3899a97e">eve::spawn::Unchanged</a>.</p>
+
+</div>
+</div>
+<a id="af4233b1a21ce064ef7ba5d081d33b797" name="af4233b1a21ce064ef7ba5d081d33b797"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4233b1a21ce064ef7ba5d081d33b797">&#9670;&#160;</a></span>batch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1spawn_1_1BatchRequest.html">BatchRequest</a> eve::spawn::SpawnWorld::Impl::batch </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts_1_1Slot.html">Slot</a> &amp;&#160;</td>
+          <td class="paramname"><em>slot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1Member.html">Member</a> &gt; *&#160;</td>
+          <td class="paramname"><em>fixed</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Rig_8cpp.html#a570dacd6ea00e9e4e72df92a449c0138">member</a>, <a class="el" href="structeve_1_1spawn_1_1BatchRequest.html#a1db3257959f42807e5c97aef722b06bb">eve::spawn::BatchRequest::ordinal</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, and <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>.</p>
+
+</div>
+</div>
+<a id="a5e8cc957c77afffd2dba7ac10d75397a" name="a5e8cc957c77afffd2dba7ac10d75397a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e8cc957c77afffd2dba7ac10d75397a">&#9670;&#160;</a></span>deadline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::int64_t eve::spawn::SpawnWorld::Impl::deadline </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts_1_1Slot.html">Slot</a> &amp;&#160;</td>
+          <td class="paramname"><em>slot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>time</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td>
+          <td class="paramname"><em>delay</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0dea74948d2cbeaf62316c4fda9166a1ff72">eve::spawn::ArithmeticOverflow</a>, <a class="el" href="BarrelExplosion_8cpp.html#a0bf98c9ae4eac6da250cb1e2fac20365">delay</a>, <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>, <a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581da2b310d05c23325e2935ec87b25a60b8f">eve::spawn::Faulted</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>.</p>
+
+</div>
+</div>
+<a id="a977ecb67dad419b693c4437c0c2f19c0" name="a977ecb67dad419b693c4437c0c2f19c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a977ecb67dad419b693c4437c0c2f19c0">&#9670;&#160;</a></span>dispatch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::spawn::SpawnWorld::Impl::dispatch </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1SpawnEvent.html">SpawnEvent</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>events</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="classeve_1_1Diagnostic.html">Diagnostic</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>diagnostics</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a6cd8f0c56bd79a702aaf9aded4aaebb9">eve::CallbackFailure</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a9e751d738de44e9cfbf4693e6a08cbda">diagnostics</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>, <a class="el" href="SpawnDiagnosticsPanel_8cpp.html#a8d69a1594406edd53ea166f9f2ee8060">failures</a>, <a class="el" href="RPGSpawnSession_8cpp.html#a3c83caf4edb832178a58839197fbe677">flag</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#ae6761198e30b8ac7f0e2604d06821a5b">eve::spawn::SpawnWorldFacts::notifying</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#aae321f5dd7b113e55fbead13f2417ee9">observers</a>, and <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a75bee4cb081a0a9284b6f31fa1ad3190">eve::spawn::SpawnWorldFacts::outputSequence</a>.</p>
+
+</div>
+</div>
+<a id="af16416951249945355effa22b302466a" name="af16416951249945355effa22b302466a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af16416951249945355effa22b302466a">&#9670;&#160;</a></span>emit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::spawn::SpawnWorld::Impl::emit </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1SpawnEvent.html">SpawnEvent</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>events</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94c">SpawnEventKind</a>&#160;</td>
+          <td class="paramname"><em>kind</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>wave</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a1dc9a436abd54baca15824359de55d16">pending</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#aa10608593192f5d157463bcaff60451e">eve::spawn::SpawnWorldFacts::slots</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#aace97fa2b9094944536d48d400273ada">eve::spawn::SpawnWorldFacts::tick</a>, and <a class="el" href="structeve_1_1spawn_1_1SpawnEvent.html#ace3edb0407bf88a8f1b51a51ab089c01">eve::spawn::SpawnEvent::tick</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a43b2314e1a3a76ede4591aa052df9894">apply()</a>, and <a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl_1_1Transition.html#aed40c4cc98d7bd0a132e74c5d4971af2">eve::spawn::SpawnWorld::Impl::Transition::~Transition()</a>.</p>
+
+</div>
+</div>
+<a id="a92d1745dae9b0394a5c4feeaf2600d2f" name="a92d1745dae9b0394a5c4feeaf2600d2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92d1745dae9b0394a5c4feeaf2600d2f">&#9670;&#160;</a></span>finishInitialPopulation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::spawn::SpawnWorld::Impl::finishInitialPopulation </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts_1_1Slot.html">Slot</a> &amp;&#160;</td>
+          <td class="paramname"><em>slot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1spawn_1_1PopulationSchedule.html">PopulationSchedule</a> &amp;&#160;</td>
+          <td class="paramname"><em>population</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#ac1f65a0238283fcc2ab766a32bebfeaa">scheduleReplacement()</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, and <a class="el" href="structeve_1_1spawn_1_1PopulationSchedule.html#a553279d50eec686b10992270a4f8803e">eve::spawn::PopulationSchedule::target</a>.</p>
+
+</div>
+</div>
+<a id="adcc95334c949319ccc30b787cdaf392c" name="adcc95334c949319ccc30b787cdaf392c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adcc95334c949319ccc30b787cdaf392c">&#9670;&#160;</a></span>handle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1spawn_1_1SpawnerHandle.html">SpawnerHandle</a> eve::spawn::SpawnWorld::Impl::handle </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a98258c3deeb2b7505eea9d2c83232865">eve::spawn::SpawnWorldFacts::epoch</a>, <a class="el" href="ECS_8cpp.html#a53722de7c6c943c26ef6cd0e41ec958c">generation</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a0020851daab31e6a29ae547348ab7581">eve::spawn::SpawnWorldFacts::incarnation</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#aac4ed26d5803b0386414ddd9ac248921">eve::spawn::SpawnWorldFacts::owner</a>, and <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#aa10608593192f5d157463bcaff60451e">eve::spawn::SpawnWorldFacts::slots</a>.</p>
+
+</div>
+</div>
+<a id="a0954585dd09318bb8f826e4d8dddcc60" name="a0954585dd09318bb8f826e4d8dddcc60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0954585dd09318bb8f826e4d8dddcc60">&#9670;&#160;</a></span>isValid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::spawn::SpawnWorld::Impl::isValid </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn_1_1SpawnerHandle.html">SpawnerHandle</a>&#160;</td>
+          <td class="paramname"><em>handle</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a98258c3deeb2b7505eea9d2c83232865">eve::spawn::SpawnWorldFacts::epoch</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#a0020851daab31e6a29ae547348ab7581">eve::spawn::SpawnWorldFacts::incarnation</a>, <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#ac462d732a1c94f60944b884ac9fdc83d">eve::detail::StrongUint64&lt; Tag &gt;::isZero()</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#aac4ed26d5803b0386414ddd9ac248921">eve::spawn::SpawnWorldFacts::owner</a>, and <a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html#aa10608593192f5d157463bcaff60451e">eve::spawn::SpawnWorldFacts::slots</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a43b2314e1a3a76ede4591aa052df9894">apply()</a>.</p>
+
+</div>
+</div>
+<a id="ac1f65a0238283fcc2ab766a32bebfeaa" name="ac1f65a0238283fcc2ab766a32bebfeaa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1f65a0238283fcc2ab766a32bebfeaa">&#9670;&#160;</a></span>scheduleReplacement()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::spawn::SpawnWorld::Impl::scheduleReplacement </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts_1_1Slot.html">Slot</a> &amp;&#160;</td>
+          <td class="paramname"><em>slot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1spawn_1_1PopulationSchedule.html">PopulationSchedule</a> &amp;&#160;</td>
+          <td class="paramname"><em>population</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ActRuntime_8cpp.html#a1ee8d58aac49b258d938f5ec6a1a77f6">age</a>, <a class="el" href="McpFrameCapture_8cpp.html#a0406a4145be7bccc8bc4396e782afdbd">deadline</a>, <a class="el" href="structeve_1_1spawn_1_1PopulationSchedule.html#a2f5c7859deb109bfc3d72f3f83b144c7">eve::spawn::PopulationSchedule::maximumDelay</a>, <a class="el" href="GltfImporter_8cpp.html#a909c88a187a1961fa2765ce3b9cecb24">minimum</a>, <a class="el" href="structeve_1_1spawn_1_1PopulationSchedule.html#a465023cc795ec65470d1fd9e143e72dc">eve::spawn::PopulationSchedule::minimumDelay</a>, <a class="el" href="classeve_1_1Duration.html#a02d5084448d69f89a9855498af98c43c">eve::Duration::nanoseconds()</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, and <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a92d1745dae9b0394a5c4feeaf2600d2f">finishInitialPopulation()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="aae321f5dd7b113e55fbead13f2417ee9" name="aae321f5dd7b113e55fbead13f2417ee9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae321f5dd7b113e55fbead13f2417ee9">&#9670;&#160;</a></span>observers</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Observer.html">Observer</a>&lt;<a class="el" href="structeve_1_1spawn_1_1SpawnEvent.html">SpawnEvent</a>&gt; eve::spawn::SpawnWorld::Impl::observers</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a977ecb67dad419b693c4437c0c2f19c0">dispatch()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/spawn/<a class="el" href="SpawnWorld_8cpp.html">SpawnWorld.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

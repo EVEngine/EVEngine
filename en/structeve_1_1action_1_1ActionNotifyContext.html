@@ -1,0 +1,371 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::action::ActionNotifyContext Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1action.html">action</a></li><li class="navelem"><a class="el" href="structeve_1_1action_1_1ActionNotifyContext.html">ActionNotifyContext</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1action_1_1ActionNotifyContext-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::action::ActionNotifyContext Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Context linking a routed event to its action execution.  
+ <a href="structeve_1_1action_1_1ActionNotifyContext.html#details">More...</a></p>
+
+<p><code>#include &lt;ActionNotifyRegistry.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ad3401e778fb3ada0839f7e8b54fddc18" id="r_ad3401e778fb3ada0839f7e8b54fddc18"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1action.html#a96ab42e2e0a0c22be2fd2a059a3dc272">ActionExecutionId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionNotifyContext.html#ad3401e778fb3ada0839f7e8b54fddc18">executionId</a></td></tr>
+<tr class="memdesc:ad3401e778fb3ada0839f7e8b54fddc18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execution whose lifecycle is being routed.  <br /></td></tr>
+<tr class="separator:ad3401e778fb3ada0839f7e8b54fddc18"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3c19182388305046b2cb5c4e9eeef2f5" id="r_a3c19182388305046b2cb5c4e9eeef2f5"><td class="memItemLeft" align="right" valign="top">std::optional&lt; ecs::EntityHandle &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionNotifyContext.html#a3c19182388305046b2cb5c4e9eeef2f5">source</a></td></tr>
+<tr class="memdesc:a3c19182388305046b2cb5c4e9eeef2f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional source entity; resolved by consumers at call time.  <br /></td></tr>
+<tr class="separator:a3c19182388305046b2cb5c4e9eeef2f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aab0b1b88bba3979b2eff4aa07d493f81" id="r_aab0b1b88bba3979b2eff4aa07d493f81"><td class="memItemLeft" align="right" valign="top">std::vector&lt; ecs::EntityHandle &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionNotifyContext.html#aab0b1b88bba3979b2eff4aa07d493f81">targets</a></td></tr>
+<tr class="memdesc:aab0b1b88bba3979b2eff4aa07d493f81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning target handle list for this synchronous dispatch.  <br /></td></tr>
+<tr class="separator:aab0b1b88bba3979b2eff4aa07d493f81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e9eb544d03518c8a6db426448478354" id="r_a8e9eb544d03518c8a6db426448478354"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">OptionalRef</a>&lt; const <a class="el" href="classeve_1_1IAttachmentPointSource.html">IAttachmentPointSource</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionNotifyContext.html#a8e9eb544d03518c8a6db426448478354">sourceAttachment</a></td></tr>
+<tr class="memdesc:a8e9eb544d03518c8a6db426448478354"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional borrowed animated attachment source corresponding to source.  <br /></td></tr>
+<tr class="separator:a8e9eb544d03518c8a6db426448478354"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f8c8caeeff536bf720a116609aba74b" id="r_a9f8c8caeeff536bf720a116609aba74b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">OptionalRef</a>&lt; const <a class="el" href="classeve_1_1IAttachmentPointSource.html">IAttachmentPointSource</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionNotifyContext.html#a9f8c8caeeff536bf720a116609aba74b">targetAttachments</a></td></tr>
+<tr class="memdesc:a9f8c8caeeff536bf720a116609aba74b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrowed animated attachment sources indexed like targets; empty entries are valid.  <br /></td></tr>
+<tr class="separator:a9f8c8caeeff536bf720a116609aba74b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99bd58a241d00f08e592eb56680d87c0" id="r_a99bd58a241d00f08e592eb56680d87c0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionNotifyContext.html#a99bd58a241d00f08e592eb56680d87c0">time</a> = <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">Duration::zero</a>()</td></tr>
+<tr class="memdesc:a99bd58a241d00f08e592eb56680d87c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Authoritative timeline time associated with this dispatch.  <br /></td></tr>
+<tr class="separator:a99bd58a241d00f08e592eb56680d87c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace2fb40c2dd35322990fc217527f8170" id="r_ace2fb40c2dd35322990fc217527f8170"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionNotifyContext.html#ace2fb40c2dd35322990fc217527f8170">tick</a> = <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#aa0953a6ce6374a85a399e06ef11db5ce">SimulationTick::zero</a>()</td></tr>
+<tr class="memdesc:ace2fb40c2dd35322990fc217527f8170"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deterministic simulation tick associated with this dispatch, when available.  <br /></td></tr>
+<tr class="separator:ace2fb40c2dd35322990fc217527f8170"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a29b23902ac5c35cf45ccff3cb3ff5fba" id="r_a29b23902ac5c35cf45ccff3cb3ff5fba"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionNotifyContext.html#a29b23902ac5c35cf45ccff3cb3ff5fba">playbackRate</a> = 1.0</td></tr>
+<tr class="memdesc:a29b23902ac5c35cf45ccff3cb3ff5fba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finite positive host playback multiplier used by synchronized presentation blocks.  <br /></td></tr>
+<tr class="separator:a29b23902ac5c35cf45ccff3cb3ff5fba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f860d75488dc69ded33190970312c74" id="r_a9f860d75488dc69ded33190970312c74"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionNotifyContext.html#a9f860d75488dc69ded33190970312c74">preview</a> = false</td></tr>
+<tr class="memdesc:a9f860d75488dc69ded33190970312c74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the callback is an editor/runtime preview projection.  <br /></td></tr>
+<tr class="separator:a9f860d75488dc69ded33190970312c74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35741d49751131705bf510b730c2c1d7" id="r_a35741d49751131705bf510b730c2c1d7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionNotifyContext.html#a35741d49751131705bf510b730c2c1d7">scrubbing</a> = false</td></tr>
+<tr class="memdesc:a35741d49751131705bf510b730c2c1d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether preview time was positioned discontinuously.  <br /></td></tr>
+<tr class="separator:a35741d49751131705bf510b730c2c1d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a65eee29ecfdff8640d19465f404abb" id="r_a7a65eee29ecfdff8640d19465f404abb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionNotifyContext.html#a7a65eee29ecfdff8640d19465f404abb">interrupted</a> = false</td></tr>
+<tr class="memdesc:a7a65eee29ecfdff8640d19465f404abb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether state exits are being synthesized because the execution was interrupted.  <br /></td></tr>
+<tr class="separator:a7a65eee29ecfdff8640d19465f404abb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Context linking a routed event to its action execution. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="ad3401e778fb3ada0839f7e8b54fddc18" name="ad3401e778fb3ada0839f7e8b54fddc18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3401e778fb3ada0839f7e8b54fddc18">&#9670;&#160;</a></span>executionId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1action.html#a96ab42e2e0a0c22be2fd2a059a3dc272">ActionExecutionId</a> eve::action::ActionNotifyContext::executionId</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Execution whose lifecycle is being routed. </p>
+
+</div>
+</div>
+<a id="a7a65eee29ecfdff8640d19465f404abb" name="a7a65eee29ecfdff8640d19465f404abb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a65eee29ecfdff8640d19465f404abb">&#9670;&#160;</a></span>interrupted</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::action::ActionNotifyContext::interrupted = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether state exits are being synthesized because the execution was interrupted. </p>
+
+</div>
+</div>
+<a id="a29b23902ac5c35cf45ccff3cb3ff5fba" name="a29b23902ac5c35cf45ccff3cb3ff5fba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29b23902ac5c35cf45ccff3cb3ff5fba">&#9670;&#160;</a></span>playbackRate</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::action::ActionNotifyContext::playbackRate = 1.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finite positive host playback multiplier used by synchronized presentation blocks. </p>
+
+</div>
+</div>
+<a id="a9f860d75488dc69ded33190970312c74" name="a9f860d75488dc69ded33190970312c74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f860d75488dc69ded33190970312c74">&#9670;&#160;</a></span>preview</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::action::ActionNotifyContext::preview = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether the callback is an editor/runtime preview projection. </p>
+
+</div>
+</div>
+<a id="a35741d49751131705bf510b730c2c1d7" name="a35741d49751131705bf510b730c2c1d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35741d49751131705bf510b730c2c1d7">&#9670;&#160;</a></span>scrubbing</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::action::ActionNotifyContext::scrubbing = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether preview time was positioned discontinuously. </p>
+
+</div>
+</div>
+<a id="a3c19182388305046b2cb5c4e9eeef2f5" name="a3c19182388305046b2cb5c4e9eeef2f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c19182388305046b2cb5c4e9eeef2f5">&#9670;&#160;</a></span>source</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;ecs::EntityHandle&gt; eve::action::ActionNotifyContext::source</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Optional source entity; resolved by consumers at call time. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1ActionEncounter.html#a6d25c161b4f6927aa2b9f23e82984e73">eve::rpg::ActionEncounter::hit()</a>.</p>
+
+</div>
+</div>
+<a id="a8e9eb544d03518c8a6db426448478354" name="a8e9eb544d03518c8a6db426448478354"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e9eb544d03518c8a6db426448478354">&#9670;&#160;</a></span>sourceAttachment</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">OptionalRef</a>&lt;const <a class="el" href="classeve_1_1IAttachmentPointSource.html">IAttachmentPointSource</a>&gt; eve::action::ActionNotifyContext::sourceAttachment</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Optional borrowed animated attachment source corresponding to source. </p>
+
+</div>
+</div>
+<a id="a9f8c8caeeff536bf720a116609aba74b" name="a9f8c8caeeff536bf720a116609aba74b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f8c8caeeff536bf720a116609aba74b">&#9670;&#160;</a></span>targetAttachments</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">OptionalRef</a>&lt;const <a class="el" href="classeve_1_1IAttachmentPointSource.html">IAttachmentPointSource</a>&gt; &gt; eve::action::ActionNotifyContext::targetAttachments</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrowed animated attachment sources indexed like targets; empty entries are valid. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>References are valid only during synchronous dispatch and are never retained by handlers. </dd></dl>
+
+</div>
+</div>
+<a id="aab0b1b88bba3979b2eff4aa07d493f81" name="aab0b1b88bba3979b2eff4aa07d493f81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab0b1b88bba3979b2eff4aa07d493f81">&#9670;&#160;</a></span>targets</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;ecs::EntityHandle&gt; eve::action::ActionNotifyContext::targets</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Owning target handle list for this synchronous dispatch. </p>
+
+</div>
+</div>
+<a id="ace2fb40c2dd35322990fc217527f8170" name="ace2fb40c2dd35322990fc217527f8170"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace2fb40c2dd35322990fc217527f8170">&#9670;&#160;</a></span>tick</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a> eve::action::ActionNotifyContext::tick = <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#aa0953a6ce6374a85a399e06ef11db5ce">SimulationTick::zero</a>()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Deterministic simulation tick associated with this dispatch, when available. </p>
+
+</div>
+</div>
+<a id="a99bd58a241d00f08e592eb56680d87c0" name="a99bd58a241d00f08e592eb56680d87c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99bd58a241d00f08e592eb56680d87c0">&#9670;&#160;</a></span>time</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Duration.html">Duration</a> eve::action::ActionNotifyContext::time = <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">Duration::zero</a>()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Authoritative timeline time associated with this dispatch. </p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/action/<a class="el" href="ActionNotifyRegistry_8h.html">ActionNotifyRegistry.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

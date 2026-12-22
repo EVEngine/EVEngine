@@ -1,0 +1,391 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::scene_editor::PhysicsPlacementCollider Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1scene__editor.html">scene_editor</a></li><li class="navelem"><a class="el" href="structeve_1_1scene__editor_1_1PhysicsPlacementCollider.html">PhysicsPlacementCollider</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1scene__editor_1_1PhysicsPlacementCollider-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::scene_editor::PhysicsPlacementCollider Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>One local-space shape in a possibly compound placement collider.  
+ <a href="structeve_1_1scene__editor_1_1PhysicsPlacementCollider.html#details">More...</a></p>
+
+<p><code>#include &lt;ScenePhysicsPlacement.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:af121c0aed83e59227d8c93e0ba7eaa78" id="r_af121c0aed83e59227d8c93e0ba7eaa78"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1scene__editor.html#ada42828cc479ab7d49aea3012ef21dfe">PhysicsPlacementShape</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1scene__editor_1_1PhysicsPlacementCollider.html#af121c0aed83e59227d8c93e0ba7eaa78">shape</a> = <a class="el" href="namespaceeve_1_1scene__editor.html#ada42828cc479ab7d49aea3012ef21dfea3cfce651e667ab85486dd42a8185f98a">PhysicsPlacementShape::Box</a></td></tr>
+<tr class="separator:af121c0aed83e59227d8c93e0ba7eaa78"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a9514e1bcfb0ac3d51c26ca4acb882e" id="r_a4a9514e1bcfb0ac3d51c26ca4acb882e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1scene__editor.html#a981bb58bf85bd91a642fc92e731fdee0">PhysicsPlacementColliderSource</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1scene__editor_1_1PhysicsPlacementCollider.html#a4a9514e1bcfb0ac3d51c26ca4acb882e">source</a> = <a class="el" href="namespaceeve_1_1scene__editor.html#a981bb58bf85bd91a642fc92e731fdee0a5c5f06440fcb85cd5c8cfafe32e34b78">PhysicsPlacementColliderSource::Generated</a></td></tr>
+<tr class="separator:a4a9514e1bcfb0ac3d51c26ca4acb882e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd2b9bb200614292e9d46aab16ef9748" id="r_acd2b9bb200614292e9d46aab16ef9748"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1scene__editor_1_1PhysicsPlacementCollider.html#acd2b9bb200614292e9d46aab16ef9748">halfExtentX</a> = 0.5</td></tr>
+<tr class="separator:acd2b9bb200614292e9d46aab16ef9748"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a120b0d596c598b4cbd8bb2c17197542a" id="r_a120b0d596c598b4cbd8bb2c17197542a"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1scene__editor_1_1PhysicsPlacementCollider.html#a120b0d596c598b4cbd8bb2c17197542a">halfExtentY</a> = 0.5</td></tr>
+<tr class="separator:a120b0d596c598b4cbd8bb2c17197542a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ade4ae7482a174444d6c8cd974008c2f9" id="r_ade4ae7482a174444d6c8cd974008c2f9"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1scene__editor_1_1PhysicsPlacementCollider.html#ade4ae7482a174444d6c8cd974008c2f9">halfExtentZ</a> = 0.5</td></tr>
+<tr class="separator:ade4ae7482a174444d6c8cd974008c2f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a593fe7ac02c80b6255f95d854b6f9f2c" id="r_a593fe7ac02c80b6255f95d854b6f9f2c"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1scene__editor_1_1PhysicsPlacementCollider.html#a593fe7ac02c80b6255f95d854b6f9f2c">localX</a> = 0.0</td></tr>
+<tr class="separator:a593fe7ac02c80b6255f95d854b6f9f2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a5c2cd216c37aa70d157151bfd4b179" id="r_a9a5c2cd216c37aa70d157151bfd4b179"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1scene__editor_1_1PhysicsPlacementCollider.html#a9a5c2cd216c37aa70d157151bfd4b179">localY</a> = 0.0</td></tr>
+<tr class="separator:a9a5c2cd216c37aa70d157151bfd4b179"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18b6be9d56ff4d8bc487e6eda973b901" id="r_a18b6be9d56ff4d8bc487e6eda973b901"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1scene__editor_1_1PhysicsPlacementCollider.html#a18b6be9d56ff4d8bc487e6eda973b901">localZ</a> = 0.0</td></tr>
+<tr class="separator:a18b6be9d56ff4d8bc487e6eda973b901"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1675325af96473e8ad5f8e0059c8bb5c" id="r_a1675325af96473e8ad5f8e0059c8bb5c"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1scene__editor_1_1PhysicsPlacementCollider.html#a1675325af96473e8ad5f8e0059c8bb5c">localRotationX</a> = 0.0</td></tr>
+<tr class="separator:a1675325af96473e8ad5f8e0059c8bb5c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada40c8cc1c909bb73a60b9144dbdaaed" id="r_ada40c8cc1c909bb73a60b9144dbdaaed"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1scene__editor_1_1PhysicsPlacementCollider.html#ada40c8cc1c909bb73a60b9144dbdaaed">localRotationY</a> = 0.0</td></tr>
+<tr class="separator:ada40c8cc1c909bb73a60b9144dbdaaed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a550137891ea765236cf3c05816145e79" id="r_a550137891ea765236cf3c05816145e79"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1scene__editor_1_1PhysicsPlacementCollider.html#a550137891ea765236cf3c05816145e79">localRotationZ</a> = 0.0</td></tr>
+<tr class="separator:a550137891ea765236cf3c05816145e79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8ec96383fcd1e35754fbe34f5839e95" id="r_ae8ec96383fcd1e35754fbe34f5839e95"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1scene__editor_1_1PhysicsPlacementCollider.html#ae8ec96383fcd1e35754fbe34f5839e95">convexVertices</a></td></tr>
+<tr class="separator:ae8ec96383fcd1e35754fbe34f5839e95"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1728bef221857bd1c49f08facabf63b2" id="r_a1728bef221857bd1c49f08facabf63b2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1scene__editor_1_1PhysicsPlacementCollider.html#a1728bef221857bd1c49f08facabf63b2">convexMaxVertices</a> = 64</td></tr>
+<tr class="separator:a1728bef221857bd1c49f08facabf63b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>One local-space shape in a possibly compound placement collider. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a1728bef221857bd1c49f08facabf63b2" name="a1728bef221857bd1c49f08facabf63b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1728bef221857bd1c49f08facabf63b2">&#9670;&#160;</a></span>convexMaxVertices</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::scene_editor::PhysicsPlacementCollider::convexMaxVertices = 64</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1scene__editor_1_1SceneEditorSession.html#af6b54d23feadd68b1d18a24e57390d8e">eve::scene_editor::SceneEditorSession::cachePhysicsPlacementHull()</a>, <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#aebd4bea5ace9bedec7b0779387a4537e">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::createShape()</a>, and <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#ab107d4cd855b762a8f28eb04ef0d383d">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::selectedColliders()</a>.</p>
+
+</div>
+</div>
+<a id="ae8ec96383fcd1e35754fbe34f5839e95" name="ae8ec96383fcd1e35754fbe34f5839e95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8ec96383fcd1e35754fbe34f5839e95">&#9670;&#160;</a></span>convexVertices</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; eve::scene_editor::PhysicsPlacementCollider::convexVertices</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1scene__editor_1_1SceneEditorSession.html#af6b54d23feadd68b1d18a24e57390d8e">eve::scene_editor::SceneEditorSession::cachePhysicsPlacementHull()</a>, <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#aebd4bea5ace9bedec7b0779387a4537e">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::createShape()</a>, and <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#ab107d4cd855b762a8f28eb04ef0d383d">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::selectedColliders()</a>.</p>
+
+</div>
+</div>
+<a id="acd2b9bb200614292e9d46aab16ef9748" name="acd2b9bb200614292e9d46aab16ef9748"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd2b9bb200614292e9d46aab16ef9748">&#9670;&#160;</a></span>halfExtentX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::scene_editor::PhysicsPlacementCollider::halfExtentX = 0.5</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#aebd4bea5ace9bedec7b0779387a4537e">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::createShape()</a>, and <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#ab107d4cd855b762a8f28eb04ef0d383d">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::selectedColliders()</a>.</p>
+
+</div>
+</div>
+<a id="a120b0d596c598b4cbd8bb2c17197542a" name="a120b0d596c598b4cbd8bb2c17197542a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a120b0d596c598b4cbd8bb2c17197542a">&#9670;&#160;</a></span>halfExtentY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::scene_editor::PhysicsPlacementCollider::halfExtentY = 0.5</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#aebd4bea5ace9bedec7b0779387a4537e">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::createShape()</a>, and <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#ab107d4cd855b762a8f28eb04ef0d383d">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::selectedColliders()</a>.</p>
+
+</div>
+</div>
+<a id="ade4ae7482a174444d6c8cd974008c2f9" name="ade4ae7482a174444d6c8cd974008c2f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade4ae7482a174444d6c8cd974008c2f9">&#9670;&#160;</a></span>halfExtentZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::scene_editor::PhysicsPlacementCollider::halfExtentZ = 0.5</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#aebd4bea5ace9bedec7b0779387a4537e">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::createShape()</a>, and <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#ab107d4cd855b762a8f28eb04ef0d383d">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::selectedColliders()</a>.</p>
+
+</div>
+</div>
+<a id="a1675325af96473e8ad5f8e0059c8bb5c" name="a1675325af96473e8ad5f8e0059c8bb5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1675325af96473e8ad5f8e0059c8bb5c">&#9670;&#160;</a></span>localRotationX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::scene_editor::PhysicsPlacementCollider::localRotationX = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#aebd4bea5ace9bedec7b0779387a4537e">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::createShape()</a>.</p>
+
+</div>
+</div>
+<a id="ada40c8cc1c909bb73a60b9144dbdaaed" name="ada40c8cc1c909bb73a60b9144dbdaaed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada40c8cc1c909bb73a60b9144dbdaaed">&#9670;&#160;</a></span>localRotationY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::scene_editor::PhysicsPlacementCollider::localRotationY = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#aebd4bea5ace9bedec7b0779387a4537e">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::createShape()</a>.</p>
+
+</div>
+</div>
+<a id="a550137891ea765236cf3c05816145e79" name="a550137891ea765236cf3c05816145e79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a550137891ea765236cf3c05816145e79">&#9670;&#160;</a></span>localRotationZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::scene_editor::PhysicsPlacementCollider::localRotationZ = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#aebd4bea5ace9bedec7b0779387a4537e">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::createShape()</a>.</p>
+
+</div>
+</div>
+<a id="a593fe7ac02c80b6255f95d854b6f9f2c" name="a593fe7ac02c80b6255f95d854b6f9f2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a593fe7ac02c80b6255f95d854b6f9f2c">&#9670;&#160;</a></span>localX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::scene_editor::PhysicsPlacementCollider::localX = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#aebd4bea5ace9bedec7b0779387a4537e">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::createShape()</a>.</p>
+
+</div>
+</div>
+<a id="a9a5c2cd216c37aa70d157151bfd4b179" name="a9a5c2cd216c37aa70d157151bfd4b179"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a5c2cd216c37aa70d157151bfd4b179">&#9670;&#160;</a></span>localY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::scene_editor::PhysicsPlacementCollider::localY = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#aebd4bea5ace9bedec7b0779387a4537e">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::createShape()</a>.</p>
+
+</div>
+</div>
+<a id="a18b6be9d56ff4d8bc487e6eda973b901" name="a18b6be9d56ff4d8bc487e6eda973b901"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18b6be9d56ff4d8bc487e6eda973b901">&#9670;&#160;</a></span>localZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::scene_editor::PhysicsPlacementCollider::localZ = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#aebd4bea5ace9bedec7b0779387a4537e">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::createShape()</a>.</p>
+
+</div>
+</div>
+<a id="af121c0aed83e59227d8c93e0ba7eaa78" name="af121c0aed83e59227d8c93e0ba7eaa78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af121c0aed83e59227d8c93e0ba7eaa78">&#9670;&#160;</a></span>shape</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1scene__editor.html#ada42828cc479ab7d49aea3012ef21dfe">PhysicsPlacementShape</a> eve::scene_editor::PhysicsPlacementCollider::shape = <a class="el" href="namespaceeve_1_1scene__editor.html#ada42828cc479ab7d49aea3012ef21dfea3cfce651e667ab85486dd42a8185f98a">PhysicsPlacementShape::Box</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1scene__editor_1_1SceneEditorSession.html#af6b54d23feadd68b1d18a24e57390d8e">eve::scene_editor::SceneEditorSession::cachePhysicsPlacementHull()</a>, <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#aebd4bea5ace9bedec7b0779387a4537e">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::createShape()</a>, and <a class="el" href="structeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend_1_1Impl.html#ab107d4cd855b762a8f28eb04ef0d383d">eve::scene_editor::ScenePhysicsPlacementBackend::Impl::selectedColliders()</a>.</p>
+
+</div>
+</div>
+<a id="a4a9514e1bcfb0ac3d51c26ca4acb882e" name="a4a9514e1bcfb0ac3d51c26ca4acb882e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a9514e1bcfb0ac3d51c26ca4acb882e">&#9670;&#160;</a></span>source</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1scene__editor.html#a981bb58bf85bd91a642fc92e731fdee0">PhysicsPlacementColliderSource</a> eve::scene_editor::PhysicsPlacementCollider::source = <a class="el" href="namespaceeve_1_1scene__editor.html#a981bb58bf85bd91a642fc92e731fdee0a5c5f06440fcb85cd5c8cfafe32e34b78">PhysicsPlacementColliderSource::Generated</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/scene/editor/<a class="el" href="ScenePhysicsPlacement_8h.html">ScenePhysicsPlacement.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

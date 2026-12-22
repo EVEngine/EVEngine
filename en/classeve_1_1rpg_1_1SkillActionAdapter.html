@@ -1,0 +1,338 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rpg::SkillActionAdapter Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rpg.html">rpg</a></li><li class="navelem"><a class="el" href="classeve_1_1rpg_1_1SkillActionAdapter.html">SkillActionAdapter</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1rpg_1_1SkillActionAdapter-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rpg::SkillActionAdapter Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Translates a <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html" title="SkillDefinition public API.">SkillDefinition</a> into the common gameplay action model.  
+ <a href="classeve_1_1rpg_1_1SkillActionAdapter.html#details">More...</a></p>
+
+<p><code>#include &lt;SkillAction.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:aab1007e3906cf7e053d424ea37be53c3" id="r_aab1007e3906cf7e053d424ea37be53c3"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1action_1_1ActionDefinition.html">action::ActionDefinition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillActionAdapter.html#aab1007e3906cf7e053d424ea37be53c3">makeDefinition</a> (const <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html">SkillDefinition</a> &amp;skill)</td></tr>
+<tr class="memdesc:aab1007e3906cf7e053d424ea37be53c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the common definition for one <a class="el" href="classeve_1_1rpg_1_1RPG.html" title="RPG 模块（eve.RPG）：Actor 工厂 + 定义注册 + 帧调度 + 事件缓存。">RPG</a> skill.  <br /></td></tr>
+<tr class="separator:aab1007e3906cf7e053d424ea37be53c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e6a1eaf42cb122ed5cf15924dbd02d7" id="r_a6e6a1eaf42cb122ed5cf15924dbd02d7"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1action_1_1ActionRequest.html">action::ActionRequest</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillActionAdapter.html#a6e6a1eaf42cb122ed5cf15924dbd02d7">makeRequest</a> (const <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html">SkillDefinition</a> &amp;skill, std::optional&lt; ecs::EntityHandle &gt; <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>=std::nullopt, std::optional&lt; ecs::EntityHandle &gt; <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>=std::nullopt, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> requestedTick=<a class="el" href="classeve_1_1detail_1_1StrongUint64.html#aa0953a6ce6374a85a399e06ef11db5ce">eve::SimulationTick::zero</a>())</td></tr>
+<tr class="memdesc:a6e6a1eaf42cb122ed5cf15924dbd02d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build a request for one skill invocation.  <br /></td></tr>
+<tr class="separator:a6e6a1eaf42cb122ed5cf15924dbd02d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71c3779bec41ddfc99b6fe6ca73ee149" id="r_a71c3779bec41ddfc99b6fe6ca73ee149"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve_1_1action.html#a96ab42e2e0a0c22be2fd2a059a3dc272">action::ActionExecutionId</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillActionAdapter.html#a71c3779bec41ddfc99b6fe6ca73ee149">submit</a> (<a class="el" href="classeve_1_1action_1_1ActionRuntime.html">action::ActionRuntime</a> &amp;runtime, const <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html">SkillDefinition</a> &amp;skill, std::optional&lt; ecs::EntityHandle &gt; <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>=std::nullopt, std::optional&lt; ecs::EntityHandle &gt; <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>=std::nullopt, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> requestedTick=<a class="el" href="classeve_1_1detail_1_1StrongUint64.html#aa0953a6ce6374a85a399e06ef11db5ce">eve::SimulationTick::zero</a>())</td></tr>
+<tr class="memdesc:a71c3779bec41ddfc99b6fe6ca73ee149"><td class="mdescLeft">&#160;</td><td class="mdescRight">Translate and submit one skill to an existing lifecycle owner.  <br /></td></tr>
+<tr class="separator:a71c3779bec41ddfc99b6fe6ca73ee149"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Translates a <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html" title="SkillDefinition public API.">SkillDefinition</a> into the common gameplay action model. </p>
+<p>This adapter owns no cast timer, phase or target lifecycle. The caller owns one ActionRuntime and may submit the produced values to it. <a class="el" href="classeve_1_1rpg_1_1RPG.html" title="RPG 模块（eve.RPG）：Actor 工厂 + 定义注册 + 帧调度 + 事件缓存。">RPG</a> condition, resource-account and effect providers are injected into that runtime. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="aab1007e3906cf7e053d424ea37be53c3" name="aab1007e3906cf7e053d424ea37be53c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab1007e3906cf7e053d424ea37be53c3">&#9670;&#160;</a></span>makeDefinition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1action_1_1ActionDefinition.html">action::ActionDefinition</a> &gt; eve::rpg::SkillActionAdapter::makeDefinition </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html">SkillDefinition</a> &amp;&#160;</td>
+          <td class="paramname"><em>skill</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Build the common definition for one <a class="el" href="classeve_1_1rpg_1_1RPG.html" title="RPG 模块（eve.RPG）：Actor 工厂 + 定义注册 + 帧调度 + 事件缓存。">RPG</a> skill. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">skill</td><td>Borrowed definition observed during this call only. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An action definition or a structured mapping failure. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html#a9819616a4e6f94d365734e0e26b5b603">eve::rpg::SkillDefinition::castCondition</a>, <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html#a20d511e816c3e01f80e20652ff3c7c52">eve::rpg::SkillDefinition::castTime</a>, <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html#a51dd13d94bc627eae9db93704cd43d13">eve::rpg::SkillDefinition::cooldown</a>, <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html#aa8ca12c19c7347dde8c0eecb7db2c8ff">eve::rpg::SkillDefinition::cost</a>, <a class="el" href="namespaceeve_1_1action.html#abb4f4a0ed7d1642bbcba0cd0f4464577a9d71760e2dd451db2df354d0fd29cd7f">eve::action::Explicit</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html#a83cfd3c3c725ae6e18c8018b9006fe22">eve::rpg::SkillDefinition::grantedEffects</a>, <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html#a3ae2a444f6c38767ffee16830dc506ba">eve::rpg::SkillDefinition::id</a>, <a class="el" href="namespaceeve_1_1action.html#abb4f4a0ed7d1642bbcba0cd0f4464577a6adf97f83acf6453d4a6a4b1070f3754">eve::action::None</a>, <a class="el" href="ActionCapture_8cpp.html#ae29aa2d4ae440022daaed1107eb306b3">status</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html#a41d708857f719127f1f18f911b4bb7fd">eve::rpg::SkillDefinition::targetType</a>, and <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillActionAdapter.html#a6e6a1eaf42cb122ed5cf15924dbd02d7">makeRequest()</a>, and <a class="el" href="classeve_1_1rpg_1_1SkillActionAdapter.html#a71c3779bec41ddfc99b6fe6ca73ee149">submit()</a>.</p>
+
+</div>
+</div>
+<a id="a6e6a1eaf42cb122ed5cf15924dbd02d7" name="a6e6a1eaf42cb122ed5cf15924dbd02d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e6a1eaf42cb122ed5cf15924dbd02d7">&#9670;&#160;</a></span>makeRequest()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1action_1_1ActionRequest.html">action::ActionRequest</a> &gt; eve::rpg::SkillActionAdapter::makeRequest </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html">SkillDefinition</a> &amp;&#160;</td>
+          <td class="paramname"><em>skill</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; ecs::EntityHandle &gt;&#160;</td>
+          <td class="paramname"><em>source</em> = <code>std::nullopt</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; ecs::EntityHandle &gt;&#160;</td>
+          <td class="paramname"><em>target</em> = <code>std::nullopt</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>requestedTick</em> = <code><a class="el" href="classeve_1_1detail_1_1StrongUint64.html#aa0953a6ce6374a85a399e06ef11db5ce">eve::SimulationTick::zero</a>()</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Build a request for one skill invocation. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">skill</td><td>Borrowed definition observed during this call only. </td></tr>
+    <tr><td class="paramname">source</td><td>Optional source ECS handle; no raw pointer is retained. </td></tr>
+    <tr><td class="paramname">target</td><td>Optional target ECS handle for non-self skills. </td></tr>
+    <tr><td class="paramname">requestedTick</td><td>Deterministic simulation tick of the request. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>An owning action request or a structured mapping failure. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1action_1_1ActionRequest.html#a45e8e52dd21f3469bdfe4f162041c3f5">eve::action::ActionRequest::actionId</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve_1_1action.html#abb4f4a0ed7d1642bbcba0cd0f4464577a9d71760e2dd451db2df354d0fd29cd7f">eve::action::Explicit</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1rpg_1_1SkillActionAdapter.html#aab1007e3906cf7e053d424ea37be53c3">makeDefinition()</a>, <a class="el" href="namespaceeve_1_1action.html#abb4f4a0ed7d1642bbcba0cd0f4464577a6adf97f83acf6453d4a6a4b1070f3754">eve::action::None</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, and <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillActionAdapter.html#a71c3779bec41ddfc99b6fe6ca73ee149">submit()</a>.</p>
+
+</div>
+</div>
+<a id="a71c3779bec41ddfc99b6fe6ca73ee149" name="a71c3779bec41ddfc99b6fe6ca73ee149"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71c3779bec41ddfc99b6fe6ca73ee149">&#9670;&#160;</a></span>submit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve_1_1action.html#a96ab42e2e0a0c22be2fd2a059a3dc272">action::ActionExecutionId</a> &gt; eve::rpg::SkillActionAdapter::submit </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1action_1_1ActionRuntime.html">action::ActionRuntime</a> &amp;&#160;</td>
+          <td class="paramname"><em>runtime</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html">SkillDefinition</a> &amp;&#160;</td>
+          <td class="paramname"><em>skill</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; ecs::EntityHandle &gt;&#160;</td>
+          <td class="paramname"><em>source</em> = <code>std::nullopt</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; ecs::EntityHandle &gt;&#160;</td>
+          <td class="paramname"><em>target</em> = <code>std::nullopt</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>requestedTick</em> = <code><a class="el" href="classeve_1_1detail_1_1StrongUint64.html#aa0953a6ce6374a85a399e06ef11db5ce">eve::SimulationTick::zero</a>()</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Translate and submit one skill to an existing lifecycle owner. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">runtime</td><td>Caller-owned ActionRuntime; it remains the sole state owner. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>New execution identity or a checked validation failure. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillActionAdapter.html#aab1007e3906cf7e053d424ea37be53c3">makeDefinition()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillActionAdapter.html#a6e6a1eaf42cb122ed5cf15924dbd02d7">makeRequest()</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/rpg/<a class="el" href="SkillAction_8h.html">SkillAction.h</a></li>
+<li>src/modules/rpg/<a class="el" href="Skill_8cpp.html">Skill.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

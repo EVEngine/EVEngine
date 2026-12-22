@@ -1,0 +1,210 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/map/DualGrid.h File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_582b002fc0c2f43475ae6ca1126d8de3.html">map</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">DualGrid.h File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="Export_8h.html">common/Export.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Result_8h.html">common/Result.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TileLayer_8h.html">map/TileLayer.h</a>&quot;</code><br />
+<code>#include &lt;array&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map_1_1DualGridOptions.html">eve::map::DualGridOptions</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dual-grid autotile (Oskar Stålberg style).  <a href="structeve_1_1map_1_1DualGridOptions.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map_1_1DualGridMaskConfig.html">eve::map::DualGridMaskConfig</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deterministic settings for the reusable 16-frame procedural transition-mask atlas.  <a href="structeve_1_1map_1_1DualGridMaskConfig.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map_1_1DualGridMaskAtlas.html">eve::map::DualGridMaskAtlas</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning CPU result containing all 16 dual-grid masks and their signed-distance fields.  <a href="structeve_1_1map_1_1DualGridMaskAtlas.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map_1_1DualGridRgbaImage.html">eve::map::DualGridRgbaImage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning RGBA8 image used by the renderer-neutral transition-atlas baker.  <a href="structeve_1_1map_1_1DualGridRgbaImage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1map" id="r_namespaceeve_1_1map"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1map.html">eve::map</a></td></tr>
+<tr class="memdesc:namespaceeve_1_1map"><td class="mdescLeft">&#160;</td><td class="mdescRight">放置世界：格子占用（多通道）+ 地形语义 + 已放置建筑实例。 行为由 PlacementSystem 提供；本类暴露便于脚本绑定的薄封装方法。 坐标换算统一走 eve::grid（支持 rectangle / iso / staggered / hex 与 XY/XZ 平面轴）。 <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:afb1681bc3f49e22fd6f9ec26fe404ddb" id="r_afb1681bc3f49e22fd6f9ec26fe404ddb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1map_1_1DualGridMaskAtlas.html">DualGridMaskAtlas</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1map.html#afb1681bc3f49e22fd6f9ec26fe404ddb">eve::map::generateDualGridMaskAtlas</a> (const <a class="el" href="structeve_1_1map_1_1DualGridMaskConfig.html">DualGridMaskConfig</a> &amp;config)</td></tr>
+<tr class="memdesc:afb1681bc3f49e22fd6f9ec26fe404ddb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate the complete reusable 16-frame dual-grid mask atlas.  <br /></td></tr>
+<tr class="separator:afb1681bc3f49e22fd6f9ec26fe404ddb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a47d27438f2d89df264ba98e48ab7e74e" id="r_a47d27438f2d89df264ba98e48ab7e74e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1map_1_1DualGridRgbaImage.html">DualGridRgbaImage</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1map.html#a47d27438f2d89df264ba98e48ab7e74e">eve::map::bakeDualGridTransitionAtlas</a> (const <a class="el" href="structeve_1_1map_1_1DualGridRgbaImage.html">DualGridRgbaImage</a> &amp;terrainA, const <a class="el" href="structeve_1_1map_1_1DualGridRgbaImage.html">DualGridRgbaImage</a> &amp;terrainB, const <a class="el" href="structeve_1_1map_1_1DualGridMaskConfig.html">DualGridMaskConfig</a> &amp;config)</td></tr>
+<tr class="memdesc:a47d27438f2d89df264ba98e48ab7e74e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bake two ordinary same-size RGBA8 tiles into a row-major 4x4 transition atlas.  <br /></td></tr>
+<tr class="separator:a47d27438f2d89df264ba98e48ab7e74e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a463c955a1d7d3ee3ae2e0836a56cbaab" id="r_a463c955a1d7d3ee3ae2e0836a56cbaab"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1map.html#a463c955a1d7d3ee3ae2e0836a56cbaab">eve::map::dualGridMaskFromCorners</a> (bool <a class="el" href="Fountain_8cpp.html#af76b0f48baea07356242afdc67712264">tl</a>, bool <a class="el" href="ModelRenderer_8cpp.html#a6af87187b494e66b82de2561eaa5f93a">tr</a>, bool bl, bool br)</td></tr>
+<tr class="memdesc:a463c955a1d7d3ee3ae2e0836a56cbaab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pack four corner occupancy bits: TL=1, TR=2, BL=4, BR=8.  <br /></td></tr>
+<tr class="separator:a463c955a1d7d3ee3ae2e0836a56cbaab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae907fed74055b646594debcc4f9fc57f" id="r_ae907fed74055b646594debcc4f9fc57f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1map.html#ae907fed74055b646594debcc4f9fc57f">eve::map::dualGridDefaultFrame</a> (int <a class="el" href="BuildingFx_8cpp.html#ab77cc972f3ee899689ba053015472ccd">mask</a>)</td></tr>
+<tr class="memdesc:ae907fed74055b646594debcc4f9fc57f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default 4x4 atlas frame index for mask 0..15. -1 means draw nothing. Matches the SpriteCook / common dual-grid sheet layout.  <br /></td></tr>
+<tr class="separator:ae907fed74055b646594debcc4f9fc57f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ed645f612954e17659c7e1047f287e5" id="r_a8ed645f612954e17659c7e1047f287e5"><td class="memItemLeft" align="right" valign="top">const std::array&lt; int, 16 &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1map.html#a8ed645f612954e17659c7e1047f287e5">eve::map::dualGridDefaultFrameTable</a> ()</td></tr>
+<tr class="memdesc:a8ed645f612954e17659c7e1047f287e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy of the default frame table (16 entries).  <br /></td></tr>
+<tr class="separator:a8ed645f612954e17659c7e1047f287e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5ac646dccd0b0962926f2ecbb57d1c03" id="r_a5ac646dccd0b0962926f2ecbb57d1c03"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1map.html#a5ac646dccd0b0962926f2ecbb57d1c03">eve::map::dualGridHalfOffset</a> (const <a class="el" href="structeve_1_1map_1_1TileLayer_1_1Config.html">TileLayer::Config</a> &amp;cfg, float &amp;offX, float &amp;offY)</td></tr>
+<tr class="memdesc:a5ac646dccd0b0962926f2ecbb57d1c03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Half-step origin delta for the display layer (added to logic origin). Orthogonal: (-tileW/2, -tileH/2) Isometric: (0, -tileH/2) — equivalent to logic coords (tx-0.5, ty-0.5) Staggered/Hex Y: (-tileW/2, -pitchY/2) Staggered/Hex X: (-pitchX/2, -tileH/2)  <br /></td></tr>
+<tr class="separator:a5ac646dccd0b0962926f2ecbb57d1c03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1fa2644da2cc4afd8a89c60492eae906" id="r_a1fa2644da2cc4afd8a89c60492eae906"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1map.html#a1fa2644da2cc4afd8a89c60492eae906">eve::map::dualGridLogicFilled</a> (<a class="el" href="classeve_1_1map_1_1TileLayer.html">TileLayer</a> &amp;logic, int <a class="el" href="ArcaneMissiles_8cpp.html#ab5058bdb429c88a34305bb8fda03fe04">tx</a>, int <a class="el" href="ArcaneMissiles_8cpp.html#a7b0431ac1cbf4301da834aa1c3ba2f93">ty</a>, int filledGid)</td></tr>
+<tr class="memdesc:a1fa2644da2cc4afd8a89c60492eae906"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether logic cell (tx,ty) is filled under options. Out of bounds → false.  <br /></td></tr>
+<tr class="separator:a1fa2644da2cc4afd8a89c60492eae906"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a188defc75ef6d0b6ba582e23a733b8d4" id="r_a188defc75ef6d0b6ba582e23a733b8d4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1map.html#a188defc75ef6d0b6ba582e23a733b8d4">eve::map::dualGridMaskAt</a> (<a class="el" href="classeve_1_1map_1_1TileLayer.html">TileLayer</a> &amp;logic, int <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, int <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, int filledGid=0)</td></tr>
+<tr class="memdesc:a188defc75ef6d0b6ba582e23a733b8d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">4-bit corner mask for display cell (dx,dy) on a (logicW+1)×(logicH+1) grid. Samples logic (dx-1,dy-1), (dx,dy-1), (dx-1,dy), (dx,dy) in index space (orientation-independent topology).  <br /></td></tr>
+<tr class="separator:a188defc75ef6d0b6ba582e23a733b8d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9e81806478aee5d0329d5f0261191a6a" id="r_a9e81806478aee5d0329d5f0261191a6a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1map.html#a9e81806478aee5d0329d5f0261191a6a">eve::map::resolveDualGrid</a> (<a class="el" href="classeve_1_1map_1_1TileLayer.html">TileLayer</a> *logic, <a class="el" href="classeve_1_1map_1_1TileLayer.html">TileLayer</a> *<a class="el" href="SpawnAssetSavePanel_8cpp.html#a280013951fa2118432f75db30377019f">display</a>, const <a class="el" href="structeve_1_1map_1_1DualGridOptions.html">DualGridOptions</a> &amp;opts, std::string *<a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>=nullptr)</td></tr>
+<tr class="memdesc:a9e81806478aee5d0329d5f0261191a6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve logic → display dual-grid tiles. Resizes display to (logicW+1)×(logicH+1), copies tile size / orientation / stagger / hex from logic, optionally applies projection-correct half-step origin offset, writes GIDs. Returns false and sets error on invalid args.  <br /></td></tr>
+<tr class="separator:a9e81806478aee5d0329d5f0261191a6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e66ec8225611d2c6722878f85ca3ed1" id="r_a4e66ec8225611d2c6722878f85ca3ed1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1map.html#a4e66ec8225611d2c6722878f85ca3ed1">eve::map::resolveDualGrid</a> (<a class="el" href="classeve_1_1map_1_1TileLayer.html">TileLayer</a> *logic, <a class="el" href="classeve_1_1map_1_1TileLayer.html">TileLayer</a> *<a class="el" href="SpawnAssetSavePanel_8cpp.html#a280013951fa2118432f75db30377019f">display</a>, std::string *<a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>=nullptr)</td></tr>
+<tr class="memdesc:a4e66ec8225611d2c6722878f85ca3ed1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convenience: any non-zero filled, default frame table, half offset, hide logic.  <br /></td></tr>
+<tr class="separator:a4e66ec8225611d2c6722878f85ca3ed1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

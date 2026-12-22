@@ -1,0 +1,367 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::dnut::SequenceAsset Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1dnut.html">dnut</a></li><li class="navelem"><a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html">SequenceAsset</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1dnut_1_1SequenceAsset-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::dnut::SequenceAsset Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Immutable, parameterized and versioned compiled sequence.  
+ <a href="structeve_1_1dnut_1_1SequenceAsset.html#details">More...</a></p>
+
+<p><code>#include &lt;SequenceAsset.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a432d9534502ea5a784a774f006c4940a" id="r_a432d9534502ea5a784a774f006c4940a"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1dnut_1_1SequenceNode.html">SequenceNode</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a432d9534502ea5a784a774f006c4940a">findNode</a> (const std::string &amp;<a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>) const noexcept</td></tr>
+<tr class="memdesc:a432d9534502ea5a784a774f006c4940a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find one node by its stable identifier.  <br /></td></tr>
+<tr class="separator:a432d9534502ea5a784a774f006c4940a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a13f97127bbfa2d19a2d8de4ccb35f1d0" id="r_a13f97127bbfa2d19a2d8de4ccb35f1d0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a13f97127bbfa2d19a2d8de4ccb35f1d0">validate</a> () const</td></tr>
+<tr class="memdesc:a13f97127bbfa2d19a2d8de4ccb35f1d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate stable identifiers, the entry point and every graph reference.  <br /></td></tr>
+<tr class="separator:a13f97127bbfa2d19a2d8de4ccb35f1d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a33c2781126c358d01b8ef80e37e95d60" id="r_a33c2781126c358d01b8ef80e37e95d60"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a33c2781126c358d01b8ef80e37e95d60">id</a></td></tr>
+<tr class="separator:a33c2781126c358d01b8ef80e37e95d60"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6fecb240369392e8491a102da2387faf" id="r_a6fecb240369392e8491a102da2387faf"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a6fecb240369392e8491a102da2387faf">version</a> = 1</td></tr>
+<tr class="separator:a6fecb240369392e8491a102da2387faf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a210816b1bb33ae31142127c56178a2f6" id="r_a210816b1bb33ae31142127c56178a2f6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a210816b1bb33ae31142127c56178a2f6">repeatable</a> = false</td></tr>
+<tr class="separator:a210816b1bb33ae31142127c56178a2f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2fb6d34e3c0b7889e816b4e3296c12f" id="r_aa2fb6d34e3c0b7889e816b4e3296c12f"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#aa2fb6d34e3c0b7889e816b4e3296c12f">entry</a></td></tr>
+<tr class="separator:aa2fb6d34e3c0b7889e816b4e3296c12f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8561b2c984e093470ff54ca99f987830" id="r_a8561b2c984e093470ff54ca99f987830"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1dnut_1_1SequenceParameter.html">SequenceParameter</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a8561b2c984e093470ff54ca99f987830">parameters</a></td></tr>
+<tr class="separator:a8561b2c984e093470ff54ca99f987830"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a771338821c2b1c01b2f82434f35a782c" id="r_a771338821c2b1c01b2f82434f35a782c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1dnut_1_1SequenceNode.html">SequenceNode</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a771338821c2b1c01b2f82434f35a782c">nodes</a></td></tr>
+<tr class="separator:a771338821c2b1c01b2f82434f35a782c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4e0cc7adcc30d4619d95aa86fb84267" id="r_af4e0cc7adcc30d4619d95aa86fb84267"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#af4e0cc7adcc30d4619d95aa86fb84267">sourceLine</a> = 0</td></tr>
+<tr class="separator:af4e0cc7adcc30d4619d95aa86fb84267"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aadcce7c43b42810d9288c8551330ccf2" id="r_aadcce7c43b42810d9288c8551330ccf2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#aadcce7c43b42810d9288c8551330ccf2">sourceColumn</a> = 0</td></tr>
+<tr class="separator:aadcce7c43b42810d9288c8551330ccf2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Immutable, parameterized and versioned compiled sequence. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a432d9534502ea5a784a774f006c4940a" name="a432d9534502ea5a784a774f006c4940a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a432d9534502ea5a784a774f006c4940a">&#9670;&#160;</a></span>findNode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1dnut_1_1SequenceNode.html">SequenceNode</a> * eve::dnut::SequenceAsset::findNode </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>nodeId</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Find one node by its stable identifier. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed pointer into <code>nodes</code>; nullptr when the id is absent. @ownership Borrowed; this asset owns the node. @nullable Yes. @lifetime Valid until this asset is destroyed or <code>nodes</code> is structurally mutated. @thread Affine to this asset. </dd></dl>
+
+<p class="reference">References <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, and <a class="el" href="McpArchitectureTools_8cpp.html#ac544da480f9b8ec5f4ffb7cd59d1717a">nodes</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#a1618e068964ee52cdeefc73017fc3a09">eve::dnut::SequenceRuntime::currentNode()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#adc6a8a5d8be0f94400f99db7e643107c">eve::dnut::SequenceRuntime::restoreState()</a>, and <a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a13f97127bbfa2d19a2d8de4ccb35f1d0">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a13f97127bbfa2d19a2d8de4ccb35f1d0" name="a13f97127bbfa2d19a2d8de4ccb35f1d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13f97127bbfa2d19a2d8de4ccb35f1d0">&#9670;&#160;</a></span>validate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::dnut::SequenceAsset::validate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate stable identifiers, the entry point and every graph reference. </p>
+<dl class="section return"><dt>Returns</dt><dd>Success, or a structured diagnostic naming the first violated rule. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>This checks only language-level invariants. Step payload schemas and domain rules are validated by the owning <code><a class="el" href="classeve_1_1dnut_1_1StepKindRegistry.html" title="Canonical step vocabulary owner and runtime handler router.">StepKindRegistry</a></code>. @thread Affine to this asset; no synchronization and no callbacks. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a89b69484680b18e9179e826c6e023805">eve::AlreadyExists</a>, <a class="el" href="classeve_1_1Value.html#a1663c1302f82e823987ce46415e156ae">eve::Value::asString()</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#aa2fb6d34e3c0b7889e816b4e3296c12f">entry</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="classeve_1_1Value.html#afd64facea7492338bd76d36768d7c788">eve::Value::find()</a>, <a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a432d9534502ea5a784a774f006c4940a">findNode()</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a7d0eed72cfcad01584d5826f98ff249d">ids</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad5577819bdd3dadf2ce8cd0c265ff6b5">eve::InvariantViolation</a>, <a class="el" href="classeve_1_1Value.html#a704fd440c6dd096b0dc8f52405154c3e">eve::Value::isString()</a>, <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a771338821c2b1c01b2f82434f35a782c">nodes</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>, <a class="el" href="RPGBalance_8cpp.html#a87357fc793f22ba01a78f0037cb06555">parameter</a>, <a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a8561b2c984e093470ff54ca99f987830">parameters</a>, <a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, and <a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a6fecb240369392e8491a102da2387faf">version</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#a7935432c8746732f9aa8a6419d2f446e">eve::dnut::SequenceRuntime::start()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="aa2fb6d34e3c0b7889e816b4e3296c12f" name="aa2fb6d34e3c0b7889e816b4e3296c12f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2fb6d34e3c0b7889e816b4e3296c12f">&#9670;&#160;</a></span>entry</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::dnut::SequenceAsset::entry</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#ae7871489e6eb1c271240a506fe3c3fca">eve::dialogue::ConversationDocument::ConversationDocument()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#aa45ae0f9900e4c3ea0b71fc859ad021f">eve::dialogue::ConversationDocument::removeNode()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#a1a0b3e55dfabc47cc310f827efc551f3">eve::dialogue::ConversationDocument::setEntry()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#a7935432c8746732f9aa8a6419d2f446e">eve::dnut::SequenceRuntime::start()</a>, and <a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a13f97127bbfa2d19a2d8de4ccb35f1d0">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a33c2781126c358d01b8ef80e37e95d60" name="a33c2781126c358d01b8ef80e37e95d60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33c2781126c358d01b8ef80e37e95d60">&#9670;&#160;</a></span>id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::dnut::SequenceAsset::id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#ae7871489e6eb1c271240a506fe3c3fca">eve::dialogue::ConversationDocument::ConversationDocument()</a>, <a class="el" href="classeve_1_1dialogue_1_1DialogueFlow.html#adc751f9819442f9db6f13b9b7ce475dd">eve::dialogue::DialogueFlow::getConversationId()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#aca55ee859633cf2dad5654ea990f25e1">eve::dialogue::ConversationDocument::renameNode()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#adf543b2dd5d463799c51979bf10a8f09">eve::dialogue::ConversationDocument::setId()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#a7935432c8746732f9aa8a6419d2f446e">eve::dnut::SequenceRuntime::start()</a>, and <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#a03c102ced6dcf5322126957071d32d33">eve::dialogue::ConversationDocument::validate()</a>.</p>
+
+</div>
+</div>
+<a id="a771338821c2b1c01b2f82434f35a782c" name="a771338821c2b1c01b2f82434f35a782c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a771338821c2b1c01b2f82434f35a782c">&#9670;&#160;</a></span>nodes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1dnut_1_1SequenceNode.html">SequenceNode</a>&gt; eve::dnut::SequenceAsset::nodes</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#a06a22f62f22d65da63210086f7e53691">eve::dialogue::ConversationDocument::addNode()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#ae7871489e6eb1c271240a506fe3c3fca">eve::dialogue::ConversationDocument::ConversationDocument()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#a406e3c61bb2add7c3347b346f92e427d">eve::dialogue::ConversationDocument::getNodeCount()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#ab39dd7db666b5b42041faad29ab6aa3f">eve::dialogue::ConversationDocument::getNodeId()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#aa45ae0f9900e4c3ea0b71fc859ad021f">eve::dialogue::ConversationDocument::removeNode()</a>, and <a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a13f97127bbfa2d19a2d8de4ccb35f1d0">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a8561b2c984e093470ff54ca99f987830" name="a8561b2c984e093470ff54ca99f987830"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8561b2c984e093470ff54ca99f987830">&#9670;&#160;</a></span>parameters</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1dnut_1_1SequenceParameter.html">SequenceParameter</a>&gt; eve::dnut::SequenceAsset::parameters</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#a30eb9635a4421c446f2e441e93c805dd">eve::dialogue::ConversationDocument::addParameter()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#a09eafe59ba98bce15ce5ae79b60beb89">eve::dialogue::ConversationDocument::getParameter()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#af9d18e3d685660a884c8c94c8a5d85d1">eve::dialogue::ConversationDocument::getParameterCount()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#a3106c11ab51d35c1e67c96ce83ef34f0">eve::dialogue::ConversationDocument::removeParameter()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#a7935432c8746732f9aa8a6419d2f446e">eve::dnut::SequenceRuntime::start()</a>, and <a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a13f97127bbfa2d19a2d8de4ccb35f1d0">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a210816b1bb33ae31142127c56178a2f6" name="a210816b1bb33ae31142127c56178a2f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a210816b1bb33ae31142127c56178a2f6">&#9670;&#160;</a></span>repeatable</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::dnut::SequenceAsset::repeatable = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aadcce7c43b42810d9288c8551330ccf2" name="aadcce7c43b42810d9288c8551330ccf2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aadcce7c43b42810d9288c8551330ccf2">&#9670;&#160;</a></span>sourceColumn</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::dnut::SequenceAsset::sourceColumn = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af4e0cc7adcc30d4619d95aa86fb84267" name="af4e0cc7adcc30d4619d95aa86fb84267"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4e0cc7adcc30d4619d95aa86fb84267">&#9670;&#160;</a></span>sourceLine</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::dnut::SequenceAsset::sourceLine = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6fecb240369392e8491a102da2387faf" name="a6fecb240369392e8491a102da2387faf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fecb240369392e8491a102da2387faf">&#9670;&#160;</a></span>version</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::dnut::SequenceAsset::version = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#adc6a8a5d8be0f94400f99db7e643107c">eve::dnut::SequenceRuntime::restoreState()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#aac2a04b25d956e22025bbcd6e1c3e49e">eve::dialogue::ConversationDocument::setVersion()</a>, and <a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a13f97127bbfa2d19a2d8de4ccb35f1d0">validate()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/dnut_interpreter/<a class="el" href="SequenceAsset_8h.html">SequenceAsset.h</a></li>
+<li>src/modules/dnut_interpreter/<a class="el" href="SequenceAsset_8cpp.html">SequenceAsset.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

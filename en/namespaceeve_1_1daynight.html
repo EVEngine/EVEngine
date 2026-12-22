@@ -1,0 +1,278 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::daynight Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1daynight.html">daynight</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::daynight Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1daynight_1_1DayNight.html">DayNight</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1daynight_1_1DayNight.html" title="DayNight module — a time-of-day cycle that drives the sun, sky and light.">DayNight</a> module — a time-of-day cycle that drives the sun, sky and light.  <a href="classeve_1_1daynight_1_1DayNight.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1daynight_1_1PcgAmbientLightState.html">PcgAmbientLightState</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pcg ambient-gradient colors and global direct-light multiplier.  <a href="structeve_1_1daynight_1_1PcgAmbientLightState.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1daynight_1_1PcgFogState.html">PcgFogState</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Joint Pcg Photo Mode fog and density-volume state.  <a href="structeve_1_1daynight_1_1PcgFogState.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1daynight_1_1PcgLightingAmbientPhotoMode.html">PcgLightingAmbientPhotoMode</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit Lighting owner for Pcg ambient colors and global light multiplier. @lifetime The borrowed <a class="el" href="classeve_1_1daynight_1_1DayNight.html" title="DayNight module — a time-of-day cycle that drives the sun, sky and light.">DayNight</a> target must outlive this authority or be detached first. @thread Game thread only; assignments are synchronous and invoke no callbacks or scripts.  <a href="classeve_1_1daynight_1_1PcgLightingAmbientPhotoMode.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1daynight_1_1PcgLightingFogPhotoMode.html">PcgLightingFogPhotoMode</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit owner for Pcg's fourteen Lighting fog and density-volume fields. @lifetime The borrowed <a class="el" href="classeve_1_1daynight_1_1DayNight.html" title="DayNight module — a time-of-day cycle that drives the sun, sky and light.">DayNight</a> target must outlive this authority or be detached first. @thread Game thread only; assignments are synchronous and invoke no callbacks or scripts.  <a href="classeve_1_1daynight_1_1PcgLightingFogPhotoMode.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1daynight_1_1PcgLightingSkyboxPhotoMode.html">PcgLightingSkyboxPhotoMode</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit Lighting-field owner for Pcg's four skybox override controls. @lifetime The borrowed <a class="el" href="classeve_1_1daynight_1_1DayNight.html" title="DayNight module — a time-of-day cycle that drives the sun, sky and light.">DayNight</a> target must outlive this authority or be detached first. @thread Game thread only; assignments are synchronous and invoke no callbacks or scripts.  <a href="classeve_1_1daynight_1_1PcgLightingSkyboxPhotoMode.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1daynight_1_1PcgLightingSunPhotoMode.html">PcgLightingSunPhotoMode</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit Lighting-field owner for Pcg's six manual-sun controls. @lifetime The borrowed <a class="el" href="classeve_1_1daynight_1_1DayNight.html" title="DayNight module — a time-of-day cycle that drives the sun, sky and light.">DayNight</a> target must outlive this authority or be detached first. @thread Game thread only; assignments are synchronous and invoke no callbacks or scripts.  <a href="classeve_1_1daynight_1_1PcgLightingSunPhotoMode.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1daynight_1_1PcgLightingTimePhotoMode.html">PcgLightingTimePhotoMode</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit Lighting-field owner that projects Pcg time settings into <a class="el" href="classeve_1_1daynight_1_1DayNight.html" title="DayNight module — a time-of-day cycle that drives the sun, sky and light.">DayNight</a>. @lifetime The borrowed <a class="el" href="classeve_1_1daynight_1_1DayNight.html" title="DayNight module — a time-of-day cycle that drives the sun, sky and light.">DayNight</a> target must outlive this authority or be detached before destruction. @thread Game thread only; no callbacks or scripts are invoked.  <a href="classeve_1_1daynight_1_1PcgLightingTimePhotoMode.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1daynight_1_1PcgManualSunState.html">PcgManualSunState</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persistent manual sun settings projected from Pcg Photo Mode.  <a href="structeve_1_1daynight_1_1PcgManualSunState.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1daynight_1_1PcgSkyboxState.html">PcgSkyboxState</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persistent Pcg skybox override settings.  <a href="structeve_1_1daynight_1_1PcgSkyboxState.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1daynight_1_1SkyClock.html">SkyClock</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> clock configuration, independent of the legacy <a class="el" href="classeve_1_1daynight_1_1DayNight.html" title="DayNight module — a time-of-day cycle that drives the sun, sky and light.">DayNight</a> module.  <a href="structeve_1_1daynight_1_1SkyClock.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1daynight_1_1SkyCloudMotion.html">SkyCloudMotion</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source cloud-time controls; phase is additive, speed is source time per injected second.  <a href="structeve_1_1daynight_1_1SkyCloudMotion.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1daynight_1_1SkyFrame.html">SkyFrame</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copied sky simulation state shared by main-view and reflection consumers.  <a href="structeve_1_1daynight_1_1SkyFrame.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1daynight_1_1SkyProfile.html">SkyProfile</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable validated atmospheric sky profile, schema eve.sky-profile versions 1 through 7.  <a href="classeve_1_1daynight_1_1SkyProfile.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1daynight_1_1SkyRuntime.html">SkyRuntime</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owns independent sky simulation and its prepared atmospheric contributor.  <a href="classeve_1_1daynight_1_1SkyRuntime.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1daynight_1_1SkyRuntimeFrame.html">SkyRuntimeFrame</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copied simulation and evaluated solar lighting used by every view.  <a href="structeve_1_1daynight_1_1SkyRuntimeFrame.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1daynight_1_1SkyRuntimeSettings.html">SkyRuntimeSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Independent runtime settings; not a serialized profile or a legacy <a class="el" href="classeve_1_1daynight_1_1DayNight.html" title="DayNight module — a time-of-day cycle that drives the sun, sky and light.">DayNight</a> override.  <a href="structeve_1_1daynight_1_1SkyRuntimeSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1daynight_1_1SkySolarOrbit.html">SkySolarOrbit</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-astronomical daily solar orbit, matching the reference's manual pitch/yaw mode.  <a href="classeve_1_1daynight_1_1SkySolarOrbit.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1daynight_1_1SkyTimeline.html">SkyTimeline</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owns one independent sky clock, weather transition and integrated cloud travel.  <a href="classeve_1_1daynight_1_1SkyTimeline.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1daynight_1_1SkyWeather.html">SkyWeather</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Independent sky weather values; distances are metres and wind is metres/second.  <a href="structeve_1_1daynight_1_1SkyWeather.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:afa47eee13cc105d554eb0ad4ac790513" id="r_afa47eee13cc105d554eb0ad4ac790513"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1daynight.html#afa47eee13cc105d554eb0ad4ac790513">Module_IMPL</a> (<a class="el" href="classeve_1_1daynight_1_1DayNight.html">DayNight</a>, new <a class="el" href="classeve_1_1daynight_1_1DayNight.html">DayNight</a>())</td></tr>
+<tr class="separator:afa47eee13cc105d554eb0ad4ac790513"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af167cd47dfdb173fb08c7b0cf90c0563" id="r_af167cd47dfdb173fb08c7b0cf90c0563"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1daynight.html#af167cd47dfdb173fb08c7b0cf90c0563">exposeSkyScriptBindings</a> (ssq::Table &amp;<a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, ssq::Class &amp;daynightClass)</td></tr>
+<tr class="memdesc:af167cd47dfdb173fb08c7b0cf90c0563"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register independent sky bindings on the VM/graphics owner thread.  <br /></td></tr>
+<tr class="separator:af167cd47dfdb173fb08c7b0cf90c0563"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="af167cd47dfdb173fb08c7b0cf90c0563" name="af167cd47dfdb173fb08c7b0cf90c0563"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af167cd47dfdb173fb08c7b0cf90c0563">&#9670;&#160;</a></span>exposeSkyScriptBindings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::daynight::exposeSkyScriptBindings </td>
+          <td>(</td>
+          <td class="paramtype">ssq::Table &amp;&#160;</td>
+          <td class="paramname"><em>table</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ssq::Class &amp;&#160;</td>
+          <td class="paramname"><em>daynightClass</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Register independent sky bindings on the VM/graphics owner thread. </p>
+<p>Borrows tables only during registration; callbacks are owned by that VM. No script callback is invoked during registration. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1daynight_1_1SkyRuntime.html#a30f9d4e2a324ac5875139a53bfffca2b">eve::daynight::SkyRuntime::advance()</a>, <a class="el" href="classeve_1_1daynight_1_1SkyRuntime.html#a10d4875e9524b5f891a5df4bde85c76d">eve::daynight::SkyRuntime::attach()</a>, <a class="el" href="structeve_1_1graphics_1_1ShaderImageInput.html#a3b796a75a83ecc537ef0a3b1338a74b9">eve::graphics::ShaderImageInput::bytes</a>, <a class="el" href="ECS_8cpp.html#a091d9c8332bbc20675859af3713a8283">cls</a>, <a class="el" href="structeve_1_1graphics_1_1ShaderImageInput.html#a5293d79ab77dd72eb2a8c2d44107f06a">eve::graphics::ShaderImageInput::contentOwner</a>, <a class="el" href="classeve_1_1daynight_1_1SkyProfile.html#a4fa4d4a445d270c728466c33edaf65f6">eve::daynight::SkyProfile::decode()</a>, <a class="el" href="classeve_1_1daynight_1_1SkyRuntime.html#abdf06e275e222f6e15bed1864351497c">eve::daynight::SkyRuntime::detach()</a>, <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>, <a class="el" href="structeve_1_1graphics_1_1ShaderImageInput.html#ada252f00030c587cbdedf2c3b484e667">eve::graphics::ShaderImageInput::format</a>, <a class="el" href="classeve_1_1daynight_1_1SkyRuntime.html#a86b5d9b94a597f07675ffdeeb57c0e68">eve::daynight::SkyRuntime::frame()</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="classeve_1_1Duration.html#a2c92226d339c430b6a3310a7f72a9c2b">eve::Duration::fromSeconds()</a>, <a class="el" href="classeve_1_1graphics_1_1SkyWispsAsset.html#a26fe16d01bd9185f3e092576aea8e057">eve::graphics::SkyWispsAsset::generate()</a>, <a class="el" href="SceneVisibilityProvider_8cpp.html#a7b4888a79ec6bf11e4dab85b0657ac78">graphics</a>, <a class="el" href="structeve_1_1graphics_1_1ShaderImageInput.html#a549a5cc9f679341261c3fed09053f861">eve::graphics::ShaderImageInput::height</a>, <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a8301c5c52839fb1e2ef7ef5463639b12">eve::graphics::TextureSampler::linear()</a>, <a class="el" href="classeve_1_1graphics_1_1SkyWispsAsset.html#aef39b3796ab54b5a748569289c3a7cc1">eve::graphics::SkyWispsAsset::load()</a>, <a class="el" href="namespaceeve_1_1script.html#ad8c1e86164a37718d037e4ebda9bdb79">eve::script::makeOwnedSquirrelInstance()</a>, <a class="el" href="AudioCapabilities_8cpp.html#a374e8573581fe9b64dadaf512dc7ddda">owned</a>, <a class="el" href="classeve_1_1daynight_1_1SkyRuntime.html#a2b711220aff66ce321748551c7582d62">eve::daynight::SkyRuntime::prepare()</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="Aurora_8cpp.html#afb74dd2d0b85359d8fa2dbb480067fea">profile</a>, <a class="el" href="namespaceeve_1_1script.html#ac3b6f94120aaac0606b048042b94ec36">eve::script::projectResult()</a>, <a class="el" href="namespaceeve_1_1script.html#a94bfd12a7e62327a32df4333b09d7a2a">eve::script::projectStatusResult()</a>, <a class="el" href="namespaceeve_1_1filesystem.html#ad7b5f4389dcac970939471faca627ede">eve::filesystem::readPreparedFile()</a>, <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a1192d3984205fc47d56c7f24242d468a">eve::graphics::TextureSampler::repeatU</a>, <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#ab5ddbb7c817007b6dbe5b81ebd4b7c85">eve::graphics::TextureSampler::repeatV</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="namespaceeve_1_1graphics.html#a03522064038f77bd309db7340575ae70a0cca0b6589d82e116f2599ec50d58901">eve::graphics::RGBA8Srgb</a>, <a class="el" href="structeve_1_1graphics_1_1ShaderImageInput.html#a214947d8301b58ba2e8b46db9b984ca8">eve::graphics::ShaderImageInput::sampler</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, <a class="el" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>, <a class="el" href="structeve_1_1graphics_1_1ShaderImageInput.html#afb0a2fd53631c449a964767ac0cbac25">eve::graphics::ShaderImageInput::width</a>, and <a class="el" href="AcidSplash_8cpp.html#a38e4ce721c788984438eca6a1a030ba9">wisps</a>.</p>
+
+</div>
+</div>
+<a id="afa47eee13cc105d554eb0ad4ac790513" name="afa47eee13cc105d554eb0ad4ac790513"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa47eee13cc105d554eb0ad4ac790513">&#9670;&#160;</a></span>Module_IMPL()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::daynight::Module_IMPL </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1daynight_1_1DayNight.html">DayNight</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">new &#160;</td>
+          <td class="paramname"><em>DayNight</em>()&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

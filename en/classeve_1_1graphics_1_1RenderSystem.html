@@ -1,0 +1,279 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::RenderSystem Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="classeve_1_1graphics_1_1RenderSystem.html">RenderSystem</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1graphics_1_1RenderSystem-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::RenderSystem Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Walks ECS <a class="el" href="classeve_1_1graphics_1_1Renderable2D.html" title="Default renderable entity for declarative 2D sprites / solid quads.">Renderable2D</a> views and draws via <a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> batch path.  
+ <a href="classeve_1_1graphics_1_1RenderSystem.html#details">More...</a></p>
+
+<p><code>#include &lt;RenderSystem.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a9921af99884c2e01a59421ec5959dd28" id="r_a9921af99884c2e01a59421ec5959dd28"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem.html#a9921af99884c2e01a59421ec5959dd28">render</a> (<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;gfx)</td></tr>
+<tr class="memdesc:a9921af99884c2e01a59421ec5959dd28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Full sprite pass + present (existing tests / sprite-only scenes).  <br /></td></tr>
+<tr class="separator:a9921af99884c2e01a59421ec5959dd28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa22c8fbb042bea52f0e271dc36578226" id="r_aa22c8fbb042bea52f0e271dc36578226"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem.html#aa22c8fbb042bea52f0e271dc36578226">collectSprites</a> (std::vector&lt; <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html">DrawItem2D</a> &gt; &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:aa22c8fbb042bea52f0e271dc36578226"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append visible <a class="el" href="classeve_1_1graphics_1_1Renderable2D.html" title="Default renderable entity for declarative 2D sprites / solid quads.">Renderable2D</a> sprites into a shared queue.  <br /></td></tr>
+<tr class="separator:aa22c8fbb042bea52f0e271dc36578226"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca9ba0421bb799086c90cd556f9e2fd8" id="r_aca9ba0421bb799086c90cd556f9e2fd8"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem.html#aca9ba0421bb799086c90cd556f9e2fd8">drawItems</a> (<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;gfx, std::vector&lt; <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html">DrawItem2D</a> &gt; &amp;items, bool <a class="el" href="McpActionGuideTools_8cpp.html#aa84cc4dc60e16481b79b15b815aaea31">present</a>)</td></tr>
+<tr class="memdesc:aca9ba0421bb799086c90cd556f9e2fd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sort and draw items. If present=true, calls gfx.present() at the end. Map::render uses present=false so the frame can continue drawing.  <br /></td></tr>
+<tr class="separator:aca9ba0421bb799086c90cd556f9e2fd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Walks ECS <a class="el" href="classeve_1_1graphics_1_1Renderable2D.html" title="Default renderable entity for declarative 2D sprites / solid quads.">Renderable2D</a> views and draws via <a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> batch path. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="aa22c8fbb042bea52f0e271dc36578226" name="aa22c8fbb042bea52f0e271dc36578226"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa22c8fbb042bea52f0e271dc36578226">&#9670;&#160;</a></span>collectSprites()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::RenderSystem::collectSprites </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html">DrawItem2D</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>out</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Append visible <a class="el" href="classeve_1_1graphics_1_1Renderable2D.html" title="Default renderable entity for declarative 2D sprites / solid quads.">Renderable2D</a> sprites into a shared queue. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#aec21f6da63c5d0ae8971d7701bf3837c">eve::graphics::DrawItem2D::anchorX</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a83443a4757c3063affab958188b67dc6">eve::graphics::DrawItem2D::anchorY</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a2c9b7a0fb3f191e506241a74b33bcc10">eve::graphics::DrawItem2D::blend</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a2747cfc821b0f82c0e5a0c534111fa58">eve::graphics::DrawItem2D::camAmbientB</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#ab08de2647c342c3b1bfe4e57de88b64a">eve::graphics::DrawItem2D::camAmbientG</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a162803ce357f7b43e271b65edb6b6bc1">eve::graphics::DrawItem2D::camAmbientR</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a111c9cf42eb3c95e7c134e33397d94a8">eve::graphics::DrawItem2D::camClear</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#ad3c7bc9c777d9c49f6d5add3e336ff2c">eve::graphics::DrawItem2D::camera</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a838deb0b22ef3b498ec1e2a2da00e903">eve::graphics::DrawItem2D::camValid</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a6be74c8789d88216e2913e9adb5122f6">eve::graphics::DrawItem2D::camX</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#ab95036e946a431bdce7bae0bbb93f0e1">eve::graphics::DrawItem2D::camY</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#ac2cc2a77ac8b9734c0c859fcdc5487df">eve::graphics::DrawItem2D::camZoom</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a7a7d897f0508827281fb687bcf725478">eve::graphics::DrawItem2D::canvas</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a71a9aa09a5ed5fa39bc95281da9df984">eve::graphics::DrawItem2D::color</a>, <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#ae51186ada81b5027c81d789ea98900f0">eve::graphics::DrawItem2D::depthY</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a8fc359df7dfaccee3500aa14ace8e39b">eve::graphics::DrawItem2D::flipX</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a02ae7b9cf01cab6ed58027db36b9f777">eve::graphics::DrawItem2D::flipY</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="classeve_1_1graphics_1_1Texture.html#af57bd6f9a156caae806f7ed5481d7716">eve::graphics::Texture::getHeight()</a>, <a class="el" href="classeve_1_1graphics_1_1Quad.html#a2e76ae11c0c72d734858b024e14bbedd">eve::graphics::Quad::getUV()</a>, <a class="el" href="classeve_1_1graphics_1_1Texture.html#af0b2e8bb89592cb32b0d9aa8b39e52e7">eve::graphics::Texture::getWidth()</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#af064312392030d25c1cd1585e7b0b273">eve::graphics::DrawItem2D::h</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a2022347fd63e0767ff0b2462169f075d">eve::graphics::DrawItem2D::hasUV</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a8b7ae99074f55ea4ba608e6beece47d4">eve::graphics::DrawItem2D::layer</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#afc7119c5e9d080fca5748de64943d373">eve::graphics::DrawItem2D::litPath</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a9e3888519d315c9d5a3d7a90b1ce092e">eve::graphics::DrawItem2D::normal</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#aeb72351345554dc5f93e937b0daa4a97">eve::graphics::DrawItem2D::quad</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a68889a095074058fdf81f07210f83ba4">eve::graphics::DrawItem2D::receiveLight</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#af2b24a9b7572e93f57e389e8173e782c">eve::graphics::DrawItem2D::rotation</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#ac64eff41c30ded2f47e8a89d0caa1fcb">eve::graphics::DrawItem2D::shader</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#ae01ee809f16b5bdcd9043e79c2b2a284">eve::graphics::DrawItem2D::texture</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a71153f41788c0cc99aa7b55c5d27c9c9">eve::graphics::DrawItem2D::u0</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a520405c99335d2a5f4910851c1ff1aae">eve::graphics::DrawItem2D::u1</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a532e00f2a7d4c7541f65f643cc0767b5">eve::graphics::DrawItem2D::v0</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#aab49a210f7dc5b3de131c34220847421">eve::graphics::DrawItem2D::v1</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a20f7a01c65e0cec1613314b7c3e174f2">view</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#ae663f58c7a1d042da7c73ee26bbec906">eve::graphics::DrawItem2D::w</a>, <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#ad68ec315288a9d3c346a79e89eb98ce4">eve::graphics::DrawItem2D::x</a>, and <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html#a0c568107cb4eb1d7228cda45236fa434">eve::graphics::DrawItem2D::y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1RenderSystem.html#a9921af99884c2e01a59421ec5959dd28">render()</a>, <a class="el" href="classeve_1_1avatar_1_1Avatar.html#a4574ea6f4af698beeae671456e845986">eve::avatar::Avatar::render()</a>, and <a class="el" href="classeve_1_1map_1_1Map.html#ab3bcb2fd44c0435447cc960a7fc21b19">eve::map::Map::render()</a>.</p>
+
+</div>
+</div>
+<a id="aca9ba0421bb799086c90cd556f9e2fd8" name="aca9ba0421bb799086c90cd556f9e2fd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca9ba0421bb799086c90cd556f9e2fd8">&#9670;&#160;</a></span>drawItems()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::RenderSystem::drawItems </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;&#160;</td>
+          <td class="paramname"><em>gfx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1graphics_1_1DrawItem2D.html">DrawItem2D</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>items</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>present</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sort and draw items. If present=true, calls gfx.present() at the end. Map::render uses present=false so the frame can continue drawing. </p>
+
+<p class="reference">References <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="classeve_1_1graphics_1_1Canvas.html#a814c359e0f393e429926a6230cd99c8c">eve::graphics::Canvas::clear()</a>, <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a5504e881a72a77ec4f9c7068b18ba1a2">eve::graphics::Graphics::drawSceneColorDistortionUVRotated()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a69362b88d9a68889fcab66bee5f73146">eve::graphics::Graphics::drawSolidRect()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a915cf0adc784fb8ddc751b523062fafc">eve::graphics::Graphics::drawSolidRectRotated()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ae6f61e25f1aa05a823434f0a06dcac1b">eve::graphics::Graphics::drawTexturedRectLitUV()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a3ee96391df6373b35f201b47d490c763">eve::graphics::Graphics::drawTexturedRectLitUVRotated()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a33a135bee19f60052f90549a4d3ac74a">eve::graphics::Graphics::drawTexturedRectShaderUV()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a76596e35515a11fa30ef8961f623fee7">eve::graphics::Graphics::drawTexturedRectShaderUVRotated()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a452768e7a498b68c1b837956374793cc">eve::graphics::Graphics::getBackgroundColor()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#aec5d1735567305b330f5c1c6f86ae676">eve::graphics::Graphics::getHeight()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a291839c5e3c20797ebac64507156872f">eve::graphics::Graphics::getWidth()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="UrbanCrossField_8cpp.html#afc4e3a3e65efe3b49e37f2168bc9295d">ox</a>, <a class="el" href="UrbanCrossField_8cpp.html#a19a570f18d48a461a6e612b886dd2925">oy</a>, <a class="el" href="McpActionGuideTools_8cpp.html#aa84cc4dc60e16481b79b15b815aaea31">present</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#aa8b8a9003379e013a3942de85db780fb">eve::graphics::Graphics::present()</a>, <a class="el" href="namespaceeve_1_1debug.html#a0e4f9b64bb3b4b9e7b42b44a8952b383">eve::debug::rtBind()</a>, <a class="el" href="namespaceeve_1_1debug.html#ac3c4af2bdb399697e520d059215b87bb">eve::debug::rtDraw()</a>, <a class="el" href="namespaceeve_1_1debug.html#a8b8732ca91db1fae264d1318e0b6af7d">eve::debug::rtPassBegin()</a>, <a class="el" href="namespaceeve_1_1debug.html#aca5f5221ff03f67344a3255b2d5f416d">eve::debug::rtPassEnd()</a>, <a class="el" href="namespaceeve_1_1debug.html#a179091d995802564e9d76d56ab7d16b8">eve::debug::rtTarget()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a97f5ab4a9dfc44c1ca2ee873edc9fe7c">eve::graphics::Graphics::setCanvas()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a492b8d8d276dfef13d9d4d959948cc39">eve::graphics::Graphics::setLighting2D()</a>, <a class="el" href="BlinkIn_8cpp.html#a20625d74860c5fb1e126f089665e37be">sh</a>, <a class="el" href="namespaceeve_1_1graphics.html#ac57a2ef893af9fa844685a5c63c0d9a9">eve::graphics::sortDrawItems2D()</a>, <a class="el" href="GodRays_8cpp.html#a01532e7129a85741abd6c93ef0e225d4">sw</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#ae5a7fb9ce69778fd8de7ed7ca3d501ee">sx</a>, and <a class="el" href="PrefabActionCapabilities_8cpp.html#a45a3b372c24413308bf197591146bde9">sy</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpineAnim.html#aec1b4b824c1ab17968dd7f05d266526e">eve::animation::SpineAnim::draw()</a>, <a class="el" href="classeve_1_1graphics_1_1RenderSystem.html#a9921af99884c2e01a59421ec5959dd28">render()</a>, <a class="el" href="classeve_1_1avatar_1_1Avatar.html#a4574ea6f4af698beeae671456e845986">eve::avatar::Avatar::render()</a>, <a class="el" href="classeve_1_1map_1_1Map.html#ab3bcb2fd44c0435447cc960a7fc21b19">eve::map::Map::render()</a>, <a class="el" href="classeve_1_1map_1_1TileRenderSystem.html#a643075b69d2108c66f041e8e9a42e6a5">eve::map::TileRenderSystem::render()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleRenderSystem.html#a77362ae2bc33f588b8d37cc5465230be">eve::particles::ParticleRenderSystem::render()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorHost.html#a201485e97a9b6313391dcb3f24023403">eve::spawn_editor::SpawnEditorHost::renderBackground()</a>, and <a class="el" href="classeve_1_1particles_1_1ParticleRenderSystem.html#af883deb13bc86e6d9c5ac000dfa090ab">eve::particles::ParticleRenderSystem::renderEmitter()</a>.</p>
+
+</div>
+</div>
+<a id="a9921af99884c2e01a59421ec5959dd28" name="a9921af99884c2e01a59421ec5959dd28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9921af99884c2e01a59421ec5959dd28">&#9670;&#160;</a></span>render()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::RenderSystem::render </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;&#160;</td>
+          <td class="paramname"><em>gfx</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Full sprite pass + present (existing tests / sprite-only scenes). </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1graphics_1_1RenderSystem.html#aa22c8fbb042bea52f0e271dc36578226">collectSprites()</a>, <a class="el" href="classeve_1_1graphics_1_1RenderSystem.html#aca9ba0421bb799086c90cd556f9e2fd8">drawItems()</a>, <a class="el" href="Profile_8h.html#afb1a021433a7506983dc37028cab99cf">EV_PROFILE_MODULE</a>, <a class="el" href="namespaceeve_1_1debug.html#a93c9ad9107f66aef97bd010c9f2780ff">eve::debug::rtFrameBegin()</a>, and <a class="el" href="namespaceeve_1_1debug.html#aaaec25797526a2aaea9fadfbc59c9a7e">eve::debug::rtFrameEnd()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/graphics/<a class="el" href="RenderSystem_8h.html">RenderSystem.h</a></li>
+<li>src/modules/graphics/<a class="el" href="RenderSystem_8cpp.html">RenderSystem.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

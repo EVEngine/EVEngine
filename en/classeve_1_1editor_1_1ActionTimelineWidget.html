@@ -1,0 +1,860 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editor::ActionTimelineWidget Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editor.html">editor</a></li><li class="navelem"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html">ActionTimelineWidget</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1editor_1_1ActionTimelineWidget-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editor::ActionTimelineWidget Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Interactive timeline adapter shared by developer and in-game editor hosts.  
+ <a href="classeve_1_1editor_1_1ActionTimelineWidget.html#details">More...</a></p>
+
+<p><code>#include &lt;ActionTimelineWidget.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a6a0bf3a5643b7c88433b1b070b70f351" id="r_a6a0bf3a5643b7c88433b1b070b70f351"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a6a0bf3a5643b7c88433b1b070b70f351">ActionTimelineWidget</a> (<a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html">ActionTimelineEditor</a> &amp;editor, const <a class="el" href="classeve_1_1action_1_1ActionNotifyRegistry.html">action::ActionNotifyRegistry</a> &amp;<a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>)</td></tr>
+<tr class="memdesc:a6a0bf3a5643b7c88433b1b070b70f351"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a widget over authoritative editor and notify services.  <br /></td></tr>
+<tr class="separator:a6a0bf3a5643b7c88433b1b070b70f351"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d34952e969d5261ef3470f9e3f8600d" id="r_a9d34952e969d5261ef3470f9e3f8600d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a9d34952e969d5261ef3470f9e3f8600d">setViewport</a> (float <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, float rowHeight, float labelWidth=120.0f)</td></tr>
+<tr class="memdesc:a9d34952e969d5261ef3470f9e3f8600d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure host-space dimensions used for layout and hit testing.  <br /></td></tr>
+<tr class="separator:a9d34952e969d5261ef3470f9e3f8600d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac7abddcc173809cad4e8a28e5585cbc0" id="r_ac7abddcc173809cad4e8a28e5585cbc0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#ac7abddcc173809cad4e8a28e5585cbc0">setSnapInterval</a> (<a class="el" href="classeve_1_1Duration.html">Duration</a> interval)</td></tr>
+<tr class="memdesc:ac7abddcc173809cad4e8a28e5585cbc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set deterministic drag/seek snapping; zero disables snapping.  <br /></td></tr>
+<tr class="separator:ac7abddcc173809cad4e8a28e5585cbc0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94fdbf70febb4cab8192b5103f57f81c" id="r_a94fdbf70febb4cab8192b5103f57f81c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a94fdbf70febb4cab8192b5103f57f81c">setVisibleRange</a> (<a class="el" href="classeve_1_1Duration.html">Duration</a> <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>, <a class="el" href="classeve_1_1Duration.html">Duration</a> <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>)</td></tr>
+<tr class="memdesc:a94fdbf70febb4cab8192b5103f57f81c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the visible timeline interval used for zoomed projection and interaction.  <br /></td></tr>
+<tr class="separator:a94fdbf70febb4cab8192b5103f57f81c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9fb42bc917fc0b3de05f4755e144b797" id="r_a9fb42bc917fc0b3de05f4755e144b797"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a9fb42bc917fc0b3de05f4755e144b797">zoom</a> (double factor, double normalizedAnchor=0.5)</td></tr>
+<tr class="memdesc:a9fb42bc917fc0b3de05f4755e144b797"><td class="mdescLeft">&#160;</td><td class="mdescRight">Zoom the visible interval around a normalized anchor in [0, 1].  <br /></td></tr>
+<tr class="separator:a9fb42bc917fc0b3de05f4755e144b797"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95d6d2593b5d68baf7fdb3d55d2bb75d" id="r_a95d6d2593b5d68baf7fdb3d55d2bb75d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a95d6d2593b5d68baf7fdb3d55d2bb75d">pan</a> (<a class="el" href="classeve_1_1Duration.html">Duration</a> delta)</td></tr>
+<tr class="memdesc:a95d6d2593b5d68baf7fdb3d55d2bb75d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pan the visible interval by an exact timeline delta, clamped to the asset.  <br /></td></tr>
+<tr class="separator:a95d6d2593b5d68baf7fdb3d55d2bb75d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b899ad6bd85e79e650f92ca3ec944b0" id="r_a5b899ad6bd85e79e650f92ca3ec944b0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1editor_1_1TimelineWidgetLayout.html">TimelineWidgetLayout</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a5b899ad6bd85e79e650f92ca3ec944b0">layout</a> () const</td></tr>
+<tr class="memdesc:a5b899ad6bd85e79e650f92ca3ec944b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Project the current authoritative timeline plus any active drag preview.  <br /></td></tr>
+<tr class="separator:a5b899ad6bd85e79e650f92ca3ec944b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e75982f1312bac4220beea15a51a02d" id="r_a4e75982f1312bac4220beea15a51a02d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a4e75982f1312bac4220beea15a51a02d">draw</a> (<a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html">IEditorOverlay</a> &amp;overlay) const</td></tr>
+<tr class="memdesc:a4e75982f1312bac4220beea15a51a02d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emit rows, items, handles and playhead to an arbitrary overlay host.  <br /></td></tr>
+<tr class="separator:a4e75982f1312bac4220beea15a51a02d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d2de563834e4beeae9d0456c381d54f" id="r_a1d2de563834e4beeae9d0456c381d54f"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structeve_1_1editor_1_1TimelineHit.html">TimelineHit</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a1d2de563834e4beeae9d0456c381d54f">hitTest</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) const</td></tr>
+<tr class="memdesc:a1d2de563834e4beeae9d0456c381d54f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hit-test projected item bodies and state handles.  <br /></td></tr>
+<tr class="separator:a1d2de563834e4beeae9d0456c381d54f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fb9f87ecdba591a8afb17baf5f7184d" id="r_a0fb9f87ecdba591a8afb17baf5f7184d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a0fb9f87ecdba591a8afb17baf5f7184d">pointerDown</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, bool additiveSelection=false)</td></tr>
+<tr class="memdesc:a0fb9f87ecdba591a8afb17baf5f7184d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select an item and begin a pointer drag.  <br /></td></tr>
+<tr class="separator:a0fb9f87ecdba591a8afb17baf5f7184d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a922f81684c2c8ba59c9177b8cdee326c" id="r_a922f81684c2c8ba59c9177b8cdee326c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a922f81684c2c8ba59c9177b8cdee326c">pointerMove</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>)</td></tr>
+<tr class="memdesc:a922f81684c2c8ba59c9177b8cdee326c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the non-authoritative drag preview.  <br /></td></tr>
+<tr class="separator:a922f81684c2c8ba59c9177b8cdee326c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb87ad2bf0ca8978978c478b1c95aca2" id="r_acb87ad2bf0ca8978978c478b1c95aca2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#acb87ad2bf0ca8978978c478b1c95aca2">pointerUp</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>)</td></tr>
+<tr class="memdesc:acb87ad2bf0ca8978978c478b1c95aca2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Commit the active drag as one undoable edit.  <br /></td></tr>
+<tr class="separator:acb87ad2bf0ca8978978c478b1c95aca2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b671435b72823e9050fefeed55dd576" id="r_a8b671435b72823e9050fefeed55dd576"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a8b671435b72823e9050fefeed55dd576">cancelPointer</a> () noexcept</td></tr>
+<tr class="memdesc:a8b671435b72823e9050fefeed55dd576"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel a drag without mutating the timeline.  <br /></td></tr>
+<tr class="separator:a8b671435b72823e9050fefeed55dd576"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a13c392b19d1db986561aa35b95505e7e" id="r_a13c392b19d1db986561aa35b95505e7e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editor.html#af1c803448f9267e3b1382236c9beb382">TimelineDragStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a13c392b19d1db986561aa35b95505e7e">dragStatus</a> () const noexcept</td></tr>
+<tr class="memdesc:a13c392b19d1db986561aa35b95505e7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current pointer-drag lifecycle state.  <br /></td></tr>
+<tr class="separator:a13c392b19d1db986561aa35b95505e7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4f81203c8fcec6c86b5e8e402cad4ae" id="r_ab4f81203c8fcec6c86b5e8e402cad4ae"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#ab4f81203c8fcec6c86b5e8e402cad4ae">seek</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>)</td></tr>
+<tr class="memdesc:ab4f81203c8fcec6c86b5e8e402cad4ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seek the editor preview cursor from a host-space coordinate.  <br /></td></tr>
+<tr class="separator:ab4f81203c8fcec6c86b5e8e402cad4ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6ea54c1e0427382949e4ea660736c8e1" id="r_a6ea54c1e0427382949e4ea660736c8e1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a6ea54c1e0427382949e4ea660736c8e1">timeAt</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>) const noexcept</td></tr>
+<tr class="memdesc:a6ea54c1e0427382949e4ea660736c8e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a host-space coordinate to its snapped authoritative timeline time.  <br /></td></tr>
+<tr class="separator:a6ea54c1e0427382949e4ea660736c8e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a752df197e2e5567de76d4c7a3e527158" id="r_a752df197e2e5567de76d4c7a3e527158"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a752df197e2e5567de76d4c7a3e527158">inspectSelection</a> (<a class="el" href="classeve_1_1editor_1_1IEditorInspector.html">IEditorInspector</a> &amp;inspector)</td></tr>
+<tr class="memdesc:a752df197e2e5567de76d4c7a3e527158"><td class="mdescLeft">&#160;</td><td class="mdescRight">Present and apply selected item timing, type and JSON payload fields.  <br /></td></tr>
+<tr class="separator:a752df197e2e5567de76d4c7a3e527158"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afff7019fb69ffe40650e44a99f1b6661" id="r_afff7019fb69ffe40650e44a99f1b6661"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1editor_1_1TimelineWidgetCommandDescriptor.html">TimelineWidgetCommandDescriptor</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#afff7019fb69ffe40650e44a99f1b6661">commands</a> () const</td></tr>
+<tr class="memdesc:afff7019fb69ffe40650e44a99f1b6661"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return standard menu entries with current enabled state.  <br /></td></tr>
+<tr class="separator:afff7019fb69ffe40650e44a99f1b6661"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4481ded7521fab01fc18e579666ed1b" id="r_ab4481ded7521fab01fc18e579666ed1b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#ab4481ded7521fab01fc18e579666ed1b">invoke</a> (<a class="el" href="namespaceeve_1_1editor.html#a25cfe7055c10eb8f437cd13e03e329ff">TimelineWidgetCommand</a> command)</td></tr>
+<tr class="memdesc:ab4481ded7521fab01fc18e579666ed1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute a standard menu command.  <br /></td></tr>
+<tr class="separator:ab4481ded7521fab01fc18e579666ed1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab74012378a8f19d1efbe0f2f12531f47" id="r_ab74012378a8f19d1efbe0f2f12531f47"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#ab74012378a8f19d1efbe0f2f12531f47">handleShortcut</a> (std::string_view shortcut)</td></tr>
+<tr class="memdesc:ab74012378a8f19d1efbe0f2f12531f47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute a normalized shortcut such as Ctrl+C, Delete or Space.  <br /></td></tr>
+<tr class="separator:ab74012378a8f19d1efbe0f2f12531f47"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae82666b9fe8d1a07ac737f0bc161c7ff" id="r_ae82666b9fe8d1a07ac737f0bc161c7ff"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1action_1_1ActionNotifyDescriptor.html">action::ActionNotifyDescriptor</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#ae82666b9fe8d1a07ac737f0bc161c7ff">insertableTypes</a> (<a class="el" href="namespaceeve_1_1action.html#abffc8699e8900de8ed3118cd41916ec2">action::ActionNotifyShape</a> <a class="el" href="GraphicsShaderResources_8cpp.html#ac49da6a9b4532c873ea3cd746ab99862">shape</a>) const</td></tr>
+<tr class="memdesc:ae82666b9fe8d1a07ac737f0bc161c7ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Notify types suitable for an instant or state insertion picker.  <br /></td></tr>
+<tr class="separator:ae82666b9fe8d1a07ac737f0bc161c7ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9632fcf79bad6c1de0bfd370b1a847a" id="r_ac9632fcf79bad6c1de0bfd370b1a847a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#ac9632fcf79bad6c1de0bfd370b1a847a">addNotifyAtCursor</a> (const <a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a796271009cb4b679640c5ea4ecf8f6c8">trackId</a>, std::string_view <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a> <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>)</td></tr>
+<tr class="memdesc:ac9632fcf79bad6c1de0bfd370b1a847a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert a validated instant notify at the preview cursor.  <br /></td></tr>
+<tr class="separator:ac9632fcf79bad6c1de0bfd370b1a847a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a978df547438b3a8a5b10fe4d30339fa4" id="r_a978df547438b3a8a5b10fe4d30339fa4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a978df547438b3a8a5b10fe4d30339fa4">addStateAtCursor</a> (const <a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a796271009cb4b679640c5ea4ecf8f6c8">trackId</a>, std::string_view <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, <a class="el" href="classeve_1_1Duration.html">Duration</a> <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>, <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a> <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>)</td></tr>
+<tr class="memdesc:a978df547438b3a8a5b10fe4d30339fa4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert a validated notify state beginning at the preview cursor.  <br /></td></tr>
+<tr class="separator:a978df547438b3a8a5b10fe4d30339fa4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Interactive timeline adapter shared by developer and in-game editor hosts. </p>
+<p>The widget borrows an editor and notify registry that must outlive it. Pointer drags mutate only widget preview state until pointerUp commits exactly one undoable domain transaction. All methods are owner-thread-only. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a6a0bf3a5643b7c88433b1b070b70f351" name="a6a0bf3a5643b7c88433b1b070b70f351"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a0bf3a5643b7c88433b1b070b70f351">&#9670;&#160;</a></span>ActionTimelineWidget()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::editor::ActionTimelineWidget::ActionTimelineWidget </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html">ActionTimelineEditor</a> &amp;&#160;</td>
+          <td class="paramname"><em>editor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1action_1_1ActionNotifyRegistry.html">action::ActionNotifyRegistry</a> &amp;&#160;</td>
+          <td class="paramname"><em>registry</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Construct a widget over authoritative editor and notify services. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ac9632fcf79bad6c1de0bfd370b1a847a" name="ac9632fcf79bad6c1de0bfd370b1a847a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9632fcf79bad6c1de0bfd370b1a847a">&#9670;&#160;</a></span>addNotifyAtCursor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::ActionTimelineWidget::addNotifyAtCursor </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> &amp;&#160;</td>
+          <td class="paramname"><em>trackId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a>&#160;</td>
+          <td class="paramname"><em>payload</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Insert a validated instant notify at the preview cursor. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1action.html#a832973910da9dd22bd54e2316406536aaaaf9ed605d0193362321ba0def15c9b7">eve::action::Notify</a>, <a class="el" href="classeve_1_1LogicalId.html#a3d7ec7fe9744fb14a31f90d7759de528">eve::LogicalId::parse()</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a796271009cb4b679640c5ea4ecf8f6c8">trackId</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, and <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>.</p>
+
+</div>
+</div>
+<a id="a978df547438b3a8a5b10fe4d30339fa4" name="a978df547438b3a8a5b10fe4d30339fa4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a978df547438b3a8a5b10fe4d30339fa4">&#9670;&#160;</a></span>addStateAtCursor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::ActionTimelineWidget::addStateAtCursor </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> &amp;&#160;</td>
+          <td class="paramname"><em>trackId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td>
+          <td class="paramname"><em>duration</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a>&#160;</td>
+          <td class="paramname"><em>payload</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Insert a validated notify state beginning at the preview cursor. </p>
+
+<p class="reference">References <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="classeve_1_1LogicalId.html#a3d7ec7fe9744fb14a31f90d7759de528">eve::LogicalId::parse()</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>, <a class="el" href="namespaceeve_1_1action.html#a832973910da9dd22bd54e2316406536aaeb06aec00d27811e119e65554df2f9ce">eve::action::StateEnter</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a796271009cb4b679640c5ea4ecf8f6c8">trackId</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, and <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">eve::Duration::zero()</a>.</p>
+
+</div>
+</div>
+<a id="a8b671435b72823e9050fefeed55dd576" name="a8b671435b72823e9050fefeed55dd576"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b671435b72823e9050fefeed55dd576">&#9670;&#160;</a></span>cancelPointer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editor::ActionTimelineWidget::cancelPointer </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cancel a drag without mutating the timeline. </p>
+
+</div>
+</div>
+<a id="afff7019fb69ffe40650e44a99f1b6661" name="afff7019fb69ffe40650e44a99f1b6661"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afff7019fb69ffe40650e44a99f1b6661">&#9670;&#160;</a></span>commands()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1editor_1_1TimelineWidgetCommandDescriptor.html">TimelineWidgetCommandDescriptor</a> &gt; eve::editor::ActionTimelineWidget::commands </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return standard menu entries with current enabled state. </p>
+
+<p class="reference">References <a class="el" href="AnimationClipPreview_8cpp.html#a01e96676554675519ff3fe08ef33ddb1">selected</a>.</p>
+
+</div>
+</div>
+<a id="a13c392b19d1db986561aa35b95505e7e" name="a13c392b19d1db986561aa35b95505e7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13c392b19d1db986561aa35b95505e7e">&#9670;&#160;</a></span>dragStatus()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editor.html#af1c803448f9267e3b1382236c9beb382">TimelineDragStatus</a> eve::editor::ActionTimelineWidget::dragStatus </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Current pointer-drag lifecycle state. </p>
+
+</div>
+</div>
+<a id="a4e75982f1312bac4220beea15a51a02d" name="a4e75982f1312bac4220beea15a51a02d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e75982f1312bac4220beea15a51a02d">&#9670;&#160;</a></span>draw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editor::ActionTimelineWidget::draw </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html">IEditorOverlay</a> &amp;&#160;</td>
+          <td class="paramname"><em>overlay</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Emit rows, items, handles and playhead to an arbitrary overlay host. </p>
+
+<p class="reference">References <a class="el" href="Clouds_8cpp.html#a20f4c4490bc8ecbdd1ffcb79acce6035">alpha</a>, <a class="el" href="HolyPillar_8cpp.html#a6c934725ba6039510ede8a079b96a676">amplitude</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#a57305422b12d254f28b2672578e831b0">animationSection</a>, <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="WorldAnchorProjection_8cpp.html#a37c03c265e1d827465e655cfcc52976b">bottom</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#a2f37360b0fb300ddd9802b95088c7cc0">bucket</a>, <a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html#a7decf33b5af6d0c1b1e7ac55b566d85c">eve::editor::IEditorOverlay::circle()</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="TerrainGenerationSession_8cpp.html#a278e616fc7e696932a959a2290b83515">curve</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve_1_1action.html#ae74283f3449697192e8abe9374b220b2">eve::action::evaluateActionBlendCurve()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Duration.html#a3623bb018fddaebe73fe6646d1ea3ebe">eve::Duration::fromNanoseconds()</a>, <a class="el" href="structeve_1_1action_1_1ActionParameterCurveBinding.html#aa49f58048590725a26368aaf2cbe6ce1">eve::action::ActionParameterCurveBinding::fromPayload()</a>, <a class="el" href="structeve_1_1action_1_1ActionAudioBinding.html#a8a0d0147785e693c2a0f44eb28f4b0bc">eve::action::ActionAudioBinding::fromPayload()</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="FloorTextures_8cpp.html#accc3e5dba688a899c37c57e53edddb7f">layout</a>, <a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html#aaaa83da59f32b2b311b1775a7038d932">eve::editor::IEditorOverlay::line()</a>, <a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>, <a class="el" href="GltfImporter_8cpp.html#a909c88a187a1961fa2765ce3b9cecb24">minimum</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="PrototypeTextures_8cpp.html#a5e97f2110c1b66c571902dda9b85ab54">pixels</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html#ab98b9aad43e31bfcf325f6dfa4bcf535">eve::editor::IEditorOverlay::rectangle()</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, <a class="el" href="TreeMesh_8cpp.html#a32e4172d8952ac9f1db668982da57128">segments</a>, <a class="el" href="namespaceeve_1_1action.html#abd932983e543fbdbc0b46bc103ec3c5ea46a2a41cc6e552044816a2d04634545d">eve::action::State</a>, <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>, <a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html#a1198741f91915a44277040b712830866">eve::editor::IEditorOverlay::text()</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a8f53a853d53616e68dce5e5688ea3311">top</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a20f7a01c65e0cec1613314b7c3e174f2">view</a>, <a class="el" href="AudioSourcePreview_8cpp.html#ac88189cf35379820ed77617d5573a512">waveform</a>, <a class="el" href="UnityVegetationScene_8cpp.html#a99108733d00274978a4979dc072bd513">weight</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="ab74012378a8f19d1efbe0f2f12531f47" name="ab74012378a8f19d1efbe0f2f12531f47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab74012378a8f19d1efbe0f2f12531f47">&#9670;&#160;</a></span>handleShortcut()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::ActionTimelineWidget::handleShortcut </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>shortcut</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Execute a normalized shortcut such as Ctrl+C, Delete or Space. </p>
+
+</div>
+</div>
+<a id="a1d2de563834e4beeae9d0456c381d54f" name="a1d2de563834e4beeae9d0456c381d54f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d2de563834e4beeae9d0456c381d54f">&#9670;&#160;</a></span>hitTest()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="structeve_1_1editor_1_1TimelineHit.html">TimelineHit</a> &gt; eve::editor::ActionTimelineWidget::hitTest </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Hit-test projected item bodies and state handles. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1editor_1_1TimelineHit.html#ab4a87afedbb137c9ef749db9bf27b0d4">eve::editor::TimelineHit::itemId</a>, <a class="el" href="FloorTextures_8cpp.html#accc3e5dba688a899c37c57e53edddb7f">layout</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="ae82666b9fe8d1a07ac737f0bc161c7ff" name="ae82666b9fe8d1a07ac737f0bc161c7ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae82666b9fe8d1a07ac737f0bc161c7ff">&#9670;&#160;</a></span>insertableTypes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1action_1_1ActionNotifyDescriptor.html">action::ActionNotifyDescriptor</a> &gt; eve::editor::ActionTimelineWidget::insertableTypes </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1action.html#abffc8699e8900de8ed3118cd41916ec2">action::ActionNotifyShape</a>&#160;</td>
+          <td class="paramname"><em>shape</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Notify types suitable for an instant or state insertion picker. </p>
+
+<p class="reference">References <a class="el" href="AssetCommand_8cpp.html#a834ec2851d25006c87763cec4bedd900">descriptor</a>, and <a class="el" href="GraphicsShaderResources_8cpp.html#ac49da6a9b4532c873ea3cd746ab99862">shape</a>.</p>
+
+</div>
+</div>
+<a id="a752df197e2e5567de76d4c7a3e527158" name="a752df197e2e5567de76d4c7a3e527158"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a752df197e2e5567de76d4c7a3e527158">&#9670;&#160;</a></span>inspectSelection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::ActionTimelineWidget::inspectSelection </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1editor_1_1IEditorInspector.html">IEditorInspector</a> &amp;&#160;</td>
+          <td class="paramname"><em>inspector</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Present and apply selected item timing, type and JSON payload fields. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1action.html#a1f3b563deea554d13a87e76a08dfd95c">eve::action::actionBlendCurveFromName()</a>, <a class="el" href="namespaceeve_1_1action.html#a70bc27c1fa81b3c36a2321ccb8bf2668">eve::action::actionBlendCurveName()</a>, <a class="el" href="namespaceeve_1_1action.html#acd8beeaad77277a3e588e3df3f17fe2f">eve::action::actionParameterInterpolationName()</a>, <a class="el" href="namespaceeve_1_1action.html#a887ebaf60dbc826b7bf3b87d31e5d724">eve::action::actionParameterOperationName()</a>, <a class="el" href="structeve_1_1action_1_1ActionAnimationSection.html#ab60376534f10e1514403436ffa295137">eve::action::ActionAnimationSection::animationUri</a>, <a class="el" href="classeve_1_1editor_1_1IEditorInspector.html#aa870b363249bfba5bb37342335040fde">eve::editor::IEditorInspector::beginGroup()</a>, <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="structeve_1_1action_1_1ActionAnimationSection.html#a7e152bfdb16c3f870883cf08c2e39e86">eve::action::ActionAnimationSection::blendIn</a>, <a class="el" href="structeve_1_1action_1_1ActionAnimationSection.html#a013afd3890d5f41bde6038371a935658">eve::action::ActionAnimationSection::blendInCurve</a>, <a class="el" href="structeve_1_1action_1_1ActionAnimationSection.html#a3b9ebfa69bb3d3eb8ff0e9329279ae0e">eve::action::ActionAnimationSection::blendOut</a>, <a class="el" href="structeve_1_1action_1_1ActionAnimationSection.html#a8e8b857fb89229323f40d6158570624a">eve::action::ActionAnimationSection::blendOutCurve</a>, <a class="el" href="Coupling3DStep_8cpp.html#a1e97de47a8a461255d7e9130c8fcdee2">changed</a>, <a class="el" href="AssetCommand_8cpp.html#a834ec2851d25006c87763cec4bedd900">descriptor</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="structeve_1_1action_1_1ActionAnimationSection.html#aa068fb363599c11de5005125f9f807b3">eve::action::ActionAnimationSection::end</a>, <a class="el" href="classeve_1_1editor_1_1IEditorInspector.html#a875b2189fc7eb6360595a7710577faf2">eve::editor::IEditorInspector::endGroup()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1LogicalId.html#a3b62d2e23d9b07e1e81cff084e38738c">eve::LogicalId::format()</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="structeve_1_1action_1_1ActionParameterCurveBinding.html#aa49f58048590725a26368aaf2cbe6ce1">eve::action::ActionParameterCurveBinding::fromPayload()</a>, <a class="el" href="classeve_1_1Duration.html#a2c92226d339c430b6a3310a7f72a9c2b">eve::Duration::fromSeconds()</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve_1_1action.html#abffc8699e8900de8ed3118cd41916ec2a54828f327f31abd59f2f459c0247756d">eve::action::Instant</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>, <a class="el" href="namespaceeve_1_1editing.html#ac47a05926d5cb9b5531d89b68505abde">eve::editing::noOp()</a>, <a class="el" href="namespaceeve_1_1action.html#a832973910da9dd22bd54e2316406536aaaaf9ed605d0193362321ba0def15c9b7">eve::action::Notify</a>, <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="classeve_1_1LogicalId.html#a3d7ec7fe9744fb14a31f90d7759de528">eve::LogicalId::parse()</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>, <a class="el" href="LanguageIndex_8cpp.html#ad73a08b362d03aef0cbf46e78c9c0631">range</a>, <a class="el" href="classeve_1_1editor_1_1IEditorInspector.html#ae366e5a3a2914eb20da8e33790896f4b">eve::editor::IEditorInspector::scalar()</a>, <a class="el" href="AnimationClipPreview_8cpp.html#a01e96676554675519ff3fe08ef33ddb1">selected</a>, <a class="el" href="structeve_1_1action_1_1ActionAnimationSection.html#a4d34b4d33d52fac9ce6fe0bd8578797f">eve::action::ActionAnimationSection::sourceEnd</a>, <a class="el" href="structeve_1_1action_1_1ActionAnimationSection.html#a2c73950f491ce1219984ddc4c33d0b18">eve::action::ActionAnimationSection::sourceStart</a>, <a class="el" href="structeve_1_1action_1_1ActionAnimationSection.html#acd5ecaac646e80cc1a5fd14b8c531131">eve::action::ActionAnimationSection::start</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>, <a class="el" href="namespaceeve_1_1action.html#abffc8699e8900de8ed3118cd41916ec2a46a2a41cc6e552044816a2d04634545d">eve::action::State</a>, <a class="el" href="namespaceeve_1_1action.html#a832973910da9dd22bd54e2316406536aaeb06aec00d27811e119e65554df2f9ce">eve::action::StateEnter</a>, <a class="el" href="classeve_1_1editor_1_1IEditorInspector.html#aeb546fe1610195af4572c9746d008855">eve::editor::IEditorInspector::string()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>, <a class="el" href="classeve_1_1Value.html#a149d94e0856075c5fae2a61c2c0cd38d">eve::Value::toJson()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimelineEvent.html#a728d4e3cd8f309b7578db765e7b974fe">eve::action::ActionTimelineEvent::trackId</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, <a class="el" href="classeve_1_1Result.html#a4185a5624803a273bf2b753b7a7c658c">eve::Result&lt; T &gt;::value()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="ab4481ded7521fab01fc18e579666ed1b" name="ab4481ded7521fab01fc18e579666ed1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4481ded7521fab01fc18e579666ed1b">&#9670;&#160;</a></span>invoke()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::ActionTimelineWidget::invoke </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1editor.html#a25cfe7055c10eb8f437cd13e03e329ff">TimelineWidgetCommand</a>&#160;</td>
+          <td class="paramname"><em>command</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Execute a standard menu command. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="AnimationClipPreview_8cpp.html#a01e96676554675519ff3fe08ef33ddb1">selected</a>.</p>
+
+</div>
+</div>
+<a id="a5b899ad6bd85e79e650f92ca3ec944b0" name="a5b899ad6bd85e79e650f92ca3ec944b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b899ad6bd85e79e650f92ca3ec944b0">&#9670;&#160;</a></span>layout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1editor_1_1TimelineWidgetLayout.html">TimelineWidgetLayout</a> eve::editor::ActionTimelineWidget::layout </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Project the current authoritative timeline plus any active drag preview. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#aa9998da66e7e4aa44519722b6d766c25">eve::action::ActionTimeline::animationSections</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a85f58756e841a8a054565d21a8238d10">eve::action::ActionTimeline::duration</a>, <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="classeve_1_1Duration.html#a3623bb018fddaebe73fe6646d1ea3ebe">eve::Duration::fromNanoseconds()</a>, <a class="el" href="classeve_1_1LogicalId.html#a0845c85926edc2b5f12f82f472ea0c6f">eve::LogicalId::fromParts()</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="classeve_1_1Duration.html#a02d5084448d69f89a9855498af98c43c">eve::Duration::nanoseconds()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#a10db25767348e73fd4ecaf433d68ffeb">eve::editor::ActionTimelineEditor::previewTime()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="AnimationClipPreview_8cpp.html#a01e96676554675519ff3fe08ef33ddb1">selected</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#a247a12e64ef01c599dce1ab5b84915bd">eve::editor::ActionTimelineEditor::selectedItemIds()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#aa6ea87c3a514550b818219f3ba462a0e">eve::editor::ActionTimelineEditor::target()</a>, <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#a3d46ec202b30bb5881fea13fd722e5eb">time</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#ab50c4eeb8adaa81e32542a5a4f142ade">eve::editor::ActionTimelineTarget::timeline()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#ae90714fd295db299a86e03fece138699">eve::action::ActionTimeline::tracks</a>, and <a class="el" href="structeve_1_1editor_1_1TimelineWidgetLayout.html#ab0b2a9473ba6b01217ae6e6ab338d0c0">eve::editor::TimelineWidgetLayout::width</a>.</p>
+
+</div>
+</div>
+<a id="a95d6d2593b5d68baf7fdb3d55d2bb75d" name="a95d6d2593b5d68baf7fdb3d55d2bb75d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95d6d2593b5d68baf7fdb3d55d2bb75d">&#9670;&#160;</a></span>pan()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::ActionTimelineWidget::pan </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td>
+          <td class="paramname"><em>delta</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pan the visible interval by an exact timeline delta, clamped to the asset. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a85f58756e841a8a054565d21a8238d10">eve::action::ActionTimeline::duration</a>, <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="classeve_1_1Duration.html#a3623bb018fddaebe73fe6646d1ea3ebe">eve::Duration::fromNanoseconds()</a>, <a class="el" href="classeve_1_1Duration.html#a02d5084448d69f89a9855498af98c43c">eve::Duration::nanoseconds()</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#aa6ea87c3a514550b818219f3ba462a0e">eve::editor::ActionTimelineEditor::target()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#ab50c4eeb8adaa81e32542a5a4f142ade">eve::editor::ActionTimelineTarget::timeline()</a>, and <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">eve::Duration::zero()</a>.</p>
+
+</div>
+</div>
+<a id="a0fb9f87ecdba591a8afb17baf5f7184d" name="a0fb9f87ecdba591a8afb17baf5f7184d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0fb9f87ecdba591a8afb17baf5f7184d">&#9670;&#160;</a></span>pointerDown()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::ActionTimelineWidget::pointerDown </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>additiveSelection</em> = <code>false</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Select an item and begin a pointer drag. </p>
+
+<p class="reference">References <a class="el" href="PrimitiveDrawList_8cpp.html#a60be6f7b3d0d908fcedf0842fd96c1f4">hit</a>, <a class="el" href="namespaceeve_1_1editing.html#ac47a05926d5cb9b5531d89b68505abde">eve::editing::noOp()</a>, <a class="el" href="AnimationClipPreview_8cpp.html#a01e96676554675519ff3fe08ef33ddb1">selected</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a922f81684c2c8ba59c9177b8cdee326c" name="a922f81684c2c8ba59c9177b8cdee326c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a922f81684c2c8ba59c9177b8cdee326c">&#9670;&#160;</a></span>pointerMove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::ActionTimelineWidget::pointerMove </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update the non-authoritative drag preview. </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+</div>
+</div>
+<a id="acb87ad2bf0ca8978978c478b1c95aca2" name="acb87ad2bf0ca8978978c478b1c95aca2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb87ad2bf0ca8978978c478b1c95aca2">&#9670;&#160;</a></span>pointerUp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::ActionTimelineWidget::pointerUp </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Commit the active drag as one undoable edit. </p>
+
+<p class="reference">References <a class="el" href="RPGMapRuntime_8cpp.html#a56c48fee9f7c122cc68930da981c135a">completed</a>, <a class="el" href="PixelWorld_8cpp.html#a0908fbd3c52646ce62d3b26bfe7e72b5">updated</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+</div>
+</div>
+<a id="ab4f81203c8fcec6c86b5e8e402cad4ae" name="ab4f81203c8fcec6c86b5e8e402cad4ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4f81203c8fcec6c86b5e8e402cad4ae">&#9670;&#160;</a></span>seek()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::ActionTimelineWidget::seek </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Seek the editor preview cursor from a host-space coordinate. </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+</div>
+</div>
+<a id="ac7abddcc173809cad4e8a28e5585cbc0" name="ac7abddcc173809cad4e8a28e5585cbc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7abddcc173809cad4e8a28e5585cbc0">&#9670;&#160;</a></span>setSnapInterval()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::ActionTimelineWidget::setSnapInterval </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td>
+          <td class="paramname"><em>interval</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set deterministic drag/seek snapping; zero disables snapping. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">eve::Duration::zero()</a>.</p>
+
+</div>
+</div>
+<a id="a9d34952e969d5261ef3470f9e3f8600d" name="a9d34952e969d5261ef3470f9e3f8600d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d34952e969d5261ef3470f9e3f8600d">&#9670;&#160;</a></span>setViewport()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::ActionTimelineWidget::setViewport </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>rowHeight</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>labelWidth</em> = <code>120.0f</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configure host-space dimensions used for layout and hit testing. </p>
+
+<p class="reference">References <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>.</p>
+
+</div>
+</div>
+<a id="a94fdbf70febb4cab8192b5103f57f81c" name="a94fdbf70febb4cab8192b5103f57f81c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94fdbf70febb4cab8192b5103f57f81c">&#9670;&#160;</a></span>setVisibleRange()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::ActionTimelineWidget::setVisibleRange </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td>
+          <td class="paramname"><em>start</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td>
+          <td class="paramname"><em>end</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the visible timeline interval used for zoomed projection and interaction. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a85f58756e841a8a054565d21a8238d10">eve::action::ActionTimeline::duration</a>, <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#aa6ea87c3a514550b818219f3ba462a0e">eve::editor::ActionTimelineEditor::target()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#ab50c4eeb8adaa81e32542a5a4f142ade">eve::editor::ActionTimelineTarget::timeline()</a>, and <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">eve::Duration::zero()</a>.</p>
+
+</div>
+</div>
+<a id="a6ea54c1e0427382949e4ea660736c8e1" name="a6ea54c1e0427382949e4ea660736c8e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ea54c1e0427382949e4ea660736c8e1">&#9670;&#160;</a></span>timeAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Duration.html">Duration</a> eve::editor::ActionTimelineWidget::timeAt </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Convert a host-space coordinate to its snapped authoritative timeline time. </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+</div>
+</div>
+<a id="a9fb42bc917fc0b3de05f4755e144b797" name="a9fb42bc917fc0b3de05f4755e144b797"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fb42bc917fc0b3de05f4755e144b797">&#9670;&#160;</a></span>zoom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::ActionTimelineWidget::zoom </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>factor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>normalizedAnchor</em> = <code>0.5</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Zoom the visible interval around a normalized anchor in [0, 1]. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a85f58756e841a8a054565d21a8238d10">eve::action::ActionTimeline::duration</a>, <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="classeve_1_1Duration.html#a3623bb018fddaebe73fe6646d1ea3ebe">eve::Duration::fromNanoseconds()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#aa6ea87c3a514550b818219f3ba462a0e">eve::editor::ActionTimelineEditor::target()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#ab50c4eeb8adaa81e32542a5a4f142ade">eve::editor::ActionTimelineTarget::timeline()</a>, and <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">eve::Duration::zero()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/action/editor/<a class="el" href="ActionTimelineWidget_8h.html">ActionTimelineWidget.h</a></li>
+<li>src/modules/action/editor/<a class="el" href="ActionTimelineWidget_8cpp.html">ActionTimelineWidget.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

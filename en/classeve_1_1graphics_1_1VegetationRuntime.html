@@ -1,0 +1,783 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::VegetationRuntime Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html">VegetationRuntime</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1graphics_1_1VegetationRuntime-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::VegetationRuntime Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Scene-owned vegetation simulation and render preparation, without an ECS or weather dependency. Single writer on the graphics thread, non-reentrant, no callbacks. Owns its authoritative field and transient response grid. Immutable field reads are allowed only while no mutation runs. The resource factory passed to prepareFrame must outlive this object and its release; draws borrowing fields/surfaces must end before release/destruction. Destruction releases GPU resources on the owner thread. Inputs are copied; actor destruction withdraws its handle, scene destruction invalidates all handles. Reload rebuilds registrations; neither handles nor response grids are persistent asset state.  
+ <a href="classeve_1_1graphics_1_1VegetationRuntime.html#details">More...</a></p>
+
+<p><code>#include &lt;VegetationRuntime.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1VegetationRuntime_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aabdde542ef4e2816d921203b15dd32e4" id="r_aabdde542ef4e2816d921203b15dd32e4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#aabdde542ef4e2816d921203b15dd32e4">VegetationRuntime</a> ()</td></tr>
+<tr class="memdesc:aabdde542ef4e2816d921203b15dd32e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create an independent scene with an initially calm wind and 64x64, 16m-wide interaction slice.  <br /></td></tr>
+<tr class="separator:aabdde542ef4e2816d921203b15dd32e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a382921539fc3e21bd1dede8f8b08de45" id="r_a382921539fc3e21bd1dede8f8b08de45"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a382921539fc3e21bd1dede8f8b08de45">~VegetationRuntime</a> ()</td></tr>
+<tr class="memdesc:a382921539fc3e21bd1dede8f8b08de45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release owned GPU resources; the borrowed factory must still exist.  <br /></td></tr>
+<tr class="separator:a382921539fc3e21bd1dede8f8b08de45"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab826ef147a3a7d1d07785a7e4f720db8" id="r_ab826ef147a3a7d1d07785a7e4f720db8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#ab826ef147a3a7d1d07785a7e4f720db8">VegetationRuntime</a> (const <a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html">VegetationRuntime</a> &amp;)=delete</td></tr>
+<tr class="separator:ab826ef147a3a7d1d07785a7e4f720db8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a823a25a1fd99c538d1b6ee4d51bf9ab9" id="r_a823a25a1fd99c538d1b6ee4d51bf9ab9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html">VegetationRuntime</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a823a25a1fd99c538d1b6ee4d51bf9ab9">operator=</a> (const <a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html">VegetationRuntime</a> &amp;)=delete</td></tr>
+<tr class="separator:a823a25a1fd99c538d1b6ee4d51bf9ab9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e47acc734e5b172c31f0efba8803b74" id="r_a8e47acc734e5b172c31f0efba8803b74"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1graphics_1_1VegetationField.html">VegetationField</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a8e47acc734e5b172c31f0efba8803b74">field</a> () const noexcept</td></tr>
+<tr class="memdesc:a8e47acc734e5b172c31f0efba8803b74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the sole field authority until destruction; snapshots omit transient response.  <br /></td></tr>
+<tr class="separator:a8e47acc734e5b172c31f0efba8803b74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa21443d61a95a2302aae95b132e69048" id="r_aa21443d61a95a2302aae95b132e69048"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#aa21443d61a95a2302aae95b132e69048">restoreField</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>)</td></tr>
+<tr class="memdesc:aa21443d61a95a2302aae95b132e69048"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace static asset state atomically; runtime wind and interactions remain scene-owned.  <br /></td></tr>
+<tr class="separator:aa21443d61a95a2302aae95b132e69048"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9025834ae6112c36c1f87a8b02f246f" id="r_ac9025834ae6112c36c1f87a8b02f246f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#ac9025834ae6112c36c1f87a8b02f246f">replaceBakedFields</a> (std::span&lt; const <a class="el" href="structeve_1_1graphics_1_1VegetationAtlas.html">VegetationAtlas</a>, 9 &gt; <a class="el" href="TiledSpawnImport_8cpp.html#a039d4914cfa1d70de86f059c98767071">layers</a>)</td></tr>
+<tr class="memdesc:ac9025834ae6112c36c1f87a8b02f246f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy a native nine-layer imported manager projection into the sole field authority. All atlases must match the configured grid; static definitions are replaced, transient responses survive.  <br /></td></tr>
+<tr class="separator:ac9025834ae6112c36c1f87a8b02f246f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f67f719f930ed42f632e41ce74b78fb" id="r_a7f67f719f930ed42f632e41ce74b78fb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a7f67f719f930ed42f632e41ce74b78fb">configure</a> (glm::vec3 <a class="el" href="OceanRenderBindings_8cpp.html#af66d3611fb0f892ae16c305d1c161642">center</a>, glm::vec3 <a class="el" href="PoisonCloud_8cpp.html#a1a8824054e488441c39a48434d2c45d1">extent</a>, uint32_t <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, uint32_t <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>)</td></tr>
+<tr class="memdesc:a7f67f719f930ed42f632e41ce74b78fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure the root-sampling X/Z slice; clears responses, preserves live sources.  <br /></td></tr>
+<tr class="separator:a7f67f719f930ed42f632e41ce74b78fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a12c5aa9c677923b451f19bb38189d1a8" id="r_a12c5aa9c677923b451f19bb38189d1a8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a12c5aa9c677923b451f19bb38189d1a8">setWind</a> (glm::vec3 <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, float <a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>)</td></tr>
+<tr class="memdesc:a12c5aa9c677923b451f19bb38189d1a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select manual wind; finite horizontal direction and strength in [0,1.2], smoothed by advance.  <br /></td></tr>
+<tr class="separator:a12c5aa9c677923b451f19bb38189d1a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b77b680be2d694e31f9492c4665cf15" id="r_a7b77b680be2d694e31f9492c4665cf15"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a7b77b680be2d694e31f9492c4665cf15">setWeatherWind</a> (float metersPerSecond, float <a class="el" href="CardTypes_8cpp.html#aa6a11f8f07bde2d8bb6416cf51199a20">degrees</a>)</td></tr>
+<tr class="memdesc:a7b77b680be2d694e31f9492c4665cf15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select externally supplied weather wind; 0deg = +Z, 90deg = -X, strength=clamp(m/s / 12,0,1.2). Weather is borrowed by the caller only; setWind explicitly switches back to manual mode.  <br /></td></tr>
+<tr class="separator:a7b77b680be2d694e31f9492c4665cf15"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57bad19f059863d87cca30ce15be11dc" id="r_a57bad19f059863d87cca30ce15be11dc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a57bad19f059863d87cca30ce15be11dc">isWeatherWind</a> () const noexcept</td></tr>
+<tr class="memdesc:a57bad19f059863d87cca30ce15be11dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the last accepted wind command selected weather input.  <br /></td></tr>
+<tr class="separator:a57bad19f059863d87cca30ce15be11dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a17d009b2e129a6b201487da1eb13aa0f" id="r_a17d009b2e129a6b201487da1eb13aa0f"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1graphics_1_1VegetationWindState.html">VegetationWindState</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a17d009b2e129a6b201487da1eb13aa0f">wind</a> () const noexcept</td></tr>
+<tr class="memdesc:a17d009b2e129a6b201487da1eb13aa0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable shared TreeWind/GrassWind snapshot, valid until the next mutation.  <br /></td></tr>
+<tr class="separator:a17d009b2e129a6b201487da1eb13aa0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59b7195ecff0389a19b0e3a1c6df7699" id="r_a59b7195ecff0389a19b0e3a1c6df7699"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a59b7195ecff0389a19b0e3a1c6df7699">time</a> () const noexcept</td></tr>
+<tr class="memdesc:a59b7195ecff0389a19b0e3a1c6df7699"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simulation seconds supplied through advance; no wall clock is read.  <br /></td></tr>
+<tr class="separator:a59b7195ecff0389a19b0e3a1c6df7699"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a458036dcc647ace0b24fc5c690cdc969" id="r_a458036dcc647ace0b24fc5c690cdc969"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1graphics_1_1VegetationInteractorHandle.html">VegetationInteractorHandle</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a458036dcc647ace0b24fc5c690cdc969">registerInteractor</a> (const <a class="el" href="structeve_1_1graphics_1_1VegetationInteractor.html">VegetationInteractor</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)</td></tr>
+<tr class="memdesc:a458036dcc647ace0b24fc5c690cdc969"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy a source and return a scene-qualified generation handle; at most 64 live sources.  <br /></td></tr>
+<tr class="separator:a458036dcc647ace0b24fc5c690cdc969"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f7f54ba87f5c804b79a47c46460231d" id="r_a6f7f54ba87f5c804b79a47c46460231d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a6f7f54ba87f5c804b79a47c46460231d">updateInteractor</a> (<a class="el" href="structeve_1_1graphics_1_1VegetationInteractorHandle.html">VegetationInteractorHandle</a> <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, const <a class="el" href="structeve_1_1graphics_1_1VegetationInteractor.html">VegetationInteractor</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)</td></tr>
+<tr class="memdesc:a6f7f54ba87f5c804b79a47c46460231d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace copied source input; stale/foreign handles fail without mutation. No path sweep on teleport.  <br /></td></tr>
+<tr class="separator:a6f7f54ba87f5c804b79a47c46460231d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a2962ef0e5c96e19f5863aef7d3ca7e" id="r_a3a2962ef0e5c96e19f5863aef7d3ca7e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a3a2962ef0e5c96e19f5863aef7d3ca7e">withdrawInteractor</a> (<a class="el" href="structeve_1_1graphics_1_1VegetationInteractorHandle.html">VegetationInteractorHandle</a> <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>)</td></tr>
+<tr class="memdesc:a3a2962ef0e5c96e19f5863aef7d3ca7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Invalidate a source immediately; its already published displacement decays with damped rebound.  <br /></td></tr>
+<tr class="separator:a3a2962ef0e5c96e19f5863aef7d3ca7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab542789430471a9061316c4438644e38" id="r_ab542789430471a9061316c4438644e38"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#ab542789430471a9061316c4438644e38">advance</a> (float <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>)</td></tr>
+<tr class="memdesc:ab542789430471a9061316c4438644e38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integrate explicit dt in [0,1] seconds after actor motion; failures preserve published state. Uses an analytic damped spring per texel, stable source order and bounded displacement. @cost Linear in active sources times affected grid cells plus response grid area; call once per simulation frame.  <br /></td></tr>
+<tr class="separator:ab542789430471a9061316c4438644e38"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a80f81aca69b54c30f92a1e79231a5b6a" id="r_a80f81aca69b54c30f92a1e79231a5b6a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a80f81aca69b54c30f92a1e79231a5b6a">prepareFrame</a> (<a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html">IResourceFactory</a> &amp;factory, <a class="el" href="structeve_1_1graphics_1_1PbrSurface.html">PbrSurface</a> &amp;surface)</td></tr>
+<tr class="memdesc:a80f81aca69b54c30f92a1e79231a5b6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bake/publish before drawing; initial upload creates four atlases, subsequent frames reuse Motion storage.  <br /></td></tr>
+<tr class="separator:a80f81aca69b54c30f92a1e79231a5b6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6298ef5123062a1f5fea3d844af0c11c" id="r_a6298ef5123062a1f5fea3d844af0c11c"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1graphics_1_1VegetationGpuFieldSet.html">VegetationGpuFieldSet</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a6298ef5123062a1f5fea3d844af0c11c">gpuFields</a> () const noexcept</td></tr>
+<tr class="memdesc:a6298ef5123062a1f5fea3d844af0c11c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow published fields; contents change on prepareFrame, textures expire on static replacement/release.  <br /></td></tr>
+<tr class="separator:a6298ef5123062a1f5fea3d844af0c11c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94ef39d219eccc968040351aac9892df" id="r_a94ef39d219eccc968040351aac9892df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a94ef39d219eccc968040351aac9892df">release</a> ()</td></tr>
+<tr class="memdesc:a94ef39d219eccc968040351aac9892df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release owned textures; failed releases remain owned for retry. Does not reset simulation.  <br /></td></tr>
+<tr class="separator:a94ef39d219eccc968040351aac9892df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Scene-owned vegetation simulation and render preparation, without an ECS or weather dependency. Single writer on the graphics thread, non-reentrant, no callbacks. Owns its authoritative field and transient response grid. Immutable field reads are allowed only while no mutation runs. The resource factory passed to prepareFrame must outlive this object and its release; draws borrowing fields/surfaces must end before release/destruction. Destruction releases GPU resources on the owner thread. Inputs are copied; actor destruction withdraws its handle, scene destruction invalidates all handles. Reload rebuilds registrations; neither handles nor response grids are persistent asset state. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aabdde542ef4e2816d921203b15dd32e4" name="aabdde542ef4e2816d921203b15dd32e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabdde542ef4e2816d921203b15dd32e4">&#9670;&#160;</a></span>VegetationRuntime() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::VegetationRuntime::VegetationRuntime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Create an independent scene with an initially calm wind and 64x64, 16m-wide interaction slice. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a7f67f719f930ed42f632e41ce74b78fb">configure()</a>, and <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>.</p>
+
+</div>
+</div>
+<a id="a382921539fc3e21bd1dede8f8b08de45" name="a382921539fc3e21bd1dede8f8b08de45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a382921539fc3e21bd1dede8f8b08de45">&#9670;&#160;</a></span>~VegetationRuntime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::VegetationRuntime::~VegetationRuntime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Release owned GPU resources; the borrowed factory must still exist. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a94ef39d219eccc968040351aac9892df">release()</a>, and <a class="el" href="ChargeUp_8cpp.html#a91c2547547fac2e62cda07211affbde7">released</a>.</p>
+
+</div>
+</div>
+<a id="ab826ef147a3a7d1d07785a7e4f720db8" name="ab826ef147a3a7d1d07785a7e4f720db8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab826ef147a3a7d1d07785a7e4f720db8">&#9670;&#160;</a></span>VegetationRuntime() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::VegetationRuntime::VegetationRuntime </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html">VegetationRuntime</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ab542789430471a9061316c4438644e38" name="ab542789430471a9061316c4438644e38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab542789430471a9061316c4438644e38">&#9670;&#160;</a></span>advance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::VegetationRuntime::advance </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Integrate explicit dt in [0,1] seconds after actor motion; failures preserve published state. Uses an analytic damped spring per texel, stable source order and bounded displacement. @cost Linear in active sources times affected grid cells plus response grid area; call once per simulation frame. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="namespaceeve_1_1graphics.html#a1abd65a3d91598ed2fe198357e7bebe2">eve::graphics::advanceVegetationWind()</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>, <a class="el" href="structeve_1_1graphics_1_1VegetationWindState.html#a6f144abd85223ff7ce5e56d7805cec82">eve::graphics::VegetationWindState::direction</a>, <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a7403873a1be9e930f21dc1ca1d121254">displacement</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ChestOpen_8cpp.html#a4c45cdff103e6644a620ba5061509f22">frequency</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, <a class="el" href="ActRuntime_8cpp.html#abb392cd39076e3378bae50deb740759e">push</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="structeve_1_1graphics_1_1VegetationWindState.html#ad0d31d1a20f5054377f7360a30aa2528">eve::graphics::VegetationWindState::strength</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="AnimFullBodyIK_8cpp.html#a2827044fc17d4978ea1418c5b7c8c1d2">targets</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#acdae2484d6ee7eafc48f1fb62fbea1cc">velocity</a>, <a class="el" href="UnityVegetationScene_8cpp.html#a99108733d00274978a4979dc072bd513">weight</a>, <a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a17d009b2e129a6b201487da1eb13aa0f">wind()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, <a class="el" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="el" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a>, and <a class="el" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a>.</p>
+
+</div>
+</div>
+<a id="a7f67f719f930ed42f632e41ce74b78fb" name="a7f67f719f930ed42f632e41ce74b78fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f67f719f930ed42f632e41ce74b78fb">&#9670;&#160;</a></span>configure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::VegetationRuntime::configure </td>
+          <td>(</td>
+          <td class="paramtype">glm::vec3&#160;</td>
+          <td class="paramname"><em>center</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec3&#160;</td>
+          <td class="paramname"><em>extent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>height</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configure the root-sampling X/Z slice; clears responses, preserves live sources. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">center</td><td>World-space slice center; Y is the capsule sampling height. </td></tr>
+    <tr><td class="paramname">extent</td><td>Positive half bounds; width/height must be 4..256. Call before rendering or after release. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>InvalidArgument/Conflict without mutation, or success. @cost Linear allocation in nine layers times grid area; amortize over a scene lifetime. </dd></dl>
+
+<p class="reference">References <a class="el" href="OceanRenderBindings_8cpp.html#af66d3611fb0f892ae16c305d1c161642">center</a>, <a class="el" href="PoisonCloud_8cpp.html#a1a8824054e488441c39a48434d2c45d1">extent</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OnnxQuant_8cpp.html#a17baa4f903ac9966a0197d7067d9b425">finite</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#acdae2484d6ee7eafc48f1fb62fbea1cc">velocity</a>, and <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#aabdde542ef4e2816d921203b15dd32e4">VegetationRuntime()</a>.</p>
+
+</div>
+</div>
+<a id="a8e47acc734e5b172c31f0efba8803b74" name="a8e47acc734e5b172c31f0efba8803b74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e47acc734e5b172c31f0efba8803b74">&#9670;&#160;</a></span>field()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1graphics_1_1VegetationField.html">VegetationField</a> &amp; eve::graphics::VegetationRuntime::field </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the sole field authority until destruction; snapshots omit transient response. </p>
+
+</div>
+</div>
+<a id="a6298ef5123062a1f5fea3d844af0c11c" name="a6298ef5123062a1f5fea3d844af0c11c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6298ef5123062a1f5fea3d844af0c11c">&#9670;&#160;</a></span>gpuFields()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1graphics_1_1VegetationGpuFieldSet.html">VegetationGpuFieldSet</a> &amp; eve::graphics::VegetationRuntime::gpuFields </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow published fields; contents change on prepareFrame, textures expire on static replacement/release. </p>
+
+</div>
+</div>
+<a id="a57bad19f059863d87cca30ce15be11dc" name="a57bad19f059863d87cca30ce15be11dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57bad19f059863d87cca30ce15be11dc">&#9670;&#160;</a></span>isWeatherWind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::VegetationRuntime::isWeatherWind </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when the last accepted wind command selected weather input. </p>
+
+</div>
+</div>
+<a id="a823a25a1fd99c538d1b6ee4d51bf9ab9" name="a823a25a1fd99c538d1b6ee4d51bf9ab9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a823a25a1fd99c538d1b6ee4d51bf9ab9">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html">VegetationRuntime</a> &amp; eve::graphics::VegetationRuntime::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html">VegetationRuntime</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a80f81aca69b54c30f92a1e79231a5b6a" name="a80f81aca69b54c30f92a1e79231a5b6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80f81aca69b54c30f92a1e79231a5b6a">&#9670;&#160;</a></span>prepareFrame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::VegetationRuntime::prepareFrame </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html">IResourceFactory</a> &amp;&#160;</td>
+          <td class="paramname"><em>factory</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1graphics_1_1PbrSurface.html">PbrSurface</a> &amp;&#160;</td>
+          <td class="paramname"><em>surface</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bake/publish before drawing; initial upload creates four atlases, subsequent frames reuse Motion storage. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">factory</td><td>Borrowed graphics-thread resource owner; must remain identical until release. </td></tr>
+    <tr><td class="paramname">surface</td><td>Valid source material, replaced only after successful preparation. Textures remain factory-owned. Static field replacement invalidates older surface texture borrows; prepare every consuming material before drawing. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Failure keeps the previous surface and publication usable; CPU simulation can be retried independently. @cost Initial preparation scales with four nine-layer atlases; later uploads cover the changed Motion rectangle. </dd></dl>
+
+<p class="reference">References <a class="el" href="ScriptStructure_8cpp.html#aac83a4c2da46afd4932602be91f84961">begin</a>, <a class="el" href="namespaceeve_1_1graphics.html#a920919fd32b1937b01a8116ef0150f97">eve::graphics::bindVegetationGpuFields()</a>, <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a6edd54829c7dbe5c4b103b5b37e4a9b2">gpu</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html#a7d3f7a0f592185fa38c8fdbda3892382">eve::graphics::IResourceFactory::newTexture()</a>, <a class="el" href="VoidOrb_8cpp.html#abfc275fb52656acdce57b5d04e251e2d">noise</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="PrototypeTextures_8cpp.html#a5e97f2110c1b66c571902dda9b85ab54">pixels</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, <a class="el" href="namespaceeve_1_1graphics.html#a21915e45204e058056a4709c2210272a">eve::graphics::releaseVegetationGpuFieldSet()</a>, <a class="el" href="ClimbingServices_8cpp.html#a7a610afa9ba24ee93c89fb822536d7de">retired</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="PixelWorld_8cpp.html#a0908fbd3c52646ce62d3b26bfe7e72b5">updated</a>, <a class="el" href="classeve_1_1graphics_1_1IResourceFactory.html#a02217b01015274b6a85b95db37efda22">eve::graphics::IResourceFactory::updateTextureArrayRgba16f()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a6770f78c26607c8cba4a88d45a7a2746">eve::graphics::uploadVegetationGpuFieldSet()</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="namespaceeve_1_1graphics.html#a78e94c4a95d3537a50977ff3a1b8b745">eve::graphics::validatePbrSurface()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, <a class="el" href="Rain_8cpp.html#ac75b803b570527306e1e744bfb7a604f">x1</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="el" href="Bleeding_8cpp.html#ac38555452a014e6047413e7300a8deb5">y0</a>, and <a class="el" href="Clouds_8cpp.html#ac3b72e5b77595ca2340ecf8ccfe5fd99">y1</a>.</p>
+
+</div>
+</div>
+<a id="a458036dcc647ace0b24fc5c690cdc969" name="a458036dcc647ace0b24fc5c690cdc969"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a458036dcc647ace0b24fc5c690cdc969">&#9670;&#160;</a></span>registerInteractor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1graphics_1_1VegetationInteractorHandle.html">VegetationInteractorHandle</a> &gt; eve::graphics::VegetationRuntime::registerInteractor </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1VegetationInteractor.html">VegetationInteractor</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy a source and return a scene-qualified generation handle; at most 64 live sources. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>.</p>
+
+</div>
+</div>
+<a id="a94ef39d219eccc968040351aac9892df" name="a94ef39d219eccc968040351aac9892df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94ef39d219eccc968040351aac9892df">&#9670;&#160;</a></span>release()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::VegetationRuntime::release </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Release owned textures; failed releases remain owned for retry. Does not reset simulation. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ChargeUp_8cpp.html#a91c2547547fac2e62cda07211affbde7">released</a>, <a class="el" href="namespaceeve_1_1graphics.html#a21915e45204e058056a4709c2210272a">eve::graphics::releaseVegetationGpuFieldSet()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a382921539fc3e21bd1dede8f8b08de45">~VegetationRuntime()</a>.</p>
+
+</div>
+</div>
+<a id="ac9025834ae6112c36c1f87a8b02f246f" name="ac9025834ae6112c36c1f87a8b02f246f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9025834ae6112c36c1f87a8b02f246f">&#9670;&#160;</a></span>replaceBakedFields()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::VegetationRuntime::replaceBakedFields </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1graphics_1_1VegetationAtlas.html">VegetationAtlas</a>, 9 &gt;&#160;</td>
+          <td class="paramname"><em>layers</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy a native nine-layer imported manager projection into the sole field authority. All atlases must match the configured grid; static definitions are replaced, transient responses survive. </p>
+<dl class="section return"><dt>Returns</dt><dd>InvalidArgument/Failed without mutation, or success. Owner thread only; no callbacks. @cost Linear copy and validation in four channels times nine layers times grid area; only after authoring changes. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OnnxQuant_8cpp.html#a17baa4f903ac9966a0197d7067d9b425">finite</a>, <a class="el" href="TiledSpawnImport_8cpp.html#a039d4914cfa1d70de86f059c98767071">layers</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="aa21443d61a95a2302aae95b132e69048" name="aa21443d61a95a2302aae95b132e69048"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa21443d61a95a2302aae95b132e69048">&#9670;&#160;</a></span>restoreField()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::VegetationRuntime::restoreField </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>document</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace static asset state atomically; runtime wind and interactions remain scene-owned. </p>
+
+<p class="reference">References <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a7b77b680be2d694e31f9492c4665cf15" name="a7b77b680be2d694e31f9492c4665cf15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b77b680be2d694e31f9492c4665cf15">&#9670;&#160;</a></span>setWeatherWind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::VegetationRuntime::setWeatherWind </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>metersPerSecond</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>degrees</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Select externally supplied weather wind; 0deg = +Z, 90deg = -X, strength=clamp(m/s / 12,0,1.2). Weather is borrowed by the caller only; setWind explicitly switches back to manual mode. </p>
+
+<p class="reference">References <a class="el" href="PortableWorldSnapshot_8cpp.html#ab8ef1bf8a70cc07c6d55823c390a7e76">angle</a>, <a class="el" href="CardTypes_8cpp.html#aa6a11f8f07bde2d8bb6416cf51199a20">degrees</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a12c5aa9c677923b451f19bb38189d1a8">setWind()</a>, <a class="el" href="CollectBurst_8cpp.html#a6dc6e6f3c75c509ce943163afb5dade7">speed</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a12c5aa9c677923b451f19bb38189d1a8" name="a12c5aa9c677923b451f19bb38189d1a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12c5aa9c677923b451f19bb38189d1a8">&#9670;&#160;</a></span>setWind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::VegetationRuntime::setWind </td>
+          <td>(</td>
+          <td class="paramtype">glm::vec3&#160;</td>
+          <td class="paramname"><em>direction</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>strength</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Select manual wind; finite horizontal direction and strength in [0,1.2], smoothed by advance. </p>
+
+<p class="reference">References <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OnnxQuant_8cpp.html#a17baa4f903ac9966a0197d7067d9b425">finite</a>, <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, <a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#a7b77b680be2d694e31f9492c4665cf15">setWeatherWind()</a>.</p>
+
+</div>
+</div>
+<a id="a59b7195ecff0389a19b0e3a1c6df7699" name="a59b7195ecff0389a19b0e3a1c6df7699"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59b7195ecff0389a19b0e3a1c6df7699">&#9670;&#160;</a></span>time()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::graphics::VegetationRuntime::time </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Simulation seconds supplied through advance; no wall clock is read. </p>
+
+</div>
+</div>
+<a id="a6f7f54ba87f5c804b79a47c46460231d" name="a6f7f54ba87f5c804b79a47c46460231d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f7f54ba87f5c804b79a47c46460231d">&#9670;&#160;</a></span>updateInteractor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::VegetationRuntime::updateInteractor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1graphics_1_1VegetationInteractorHandle.html">VegetationInteractorHandle</a>&#160;</td>
+          <td class="paramname"><em>handle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1VegetationInteractor.html">VegetationInteractor</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace copied source input; stale/foreign handles fail without mutation. No path sweep on teleport. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>.</p>
+
+</div>
+</div>
+<a id="a17d009b2e129a6b201487da1eb13aa0f" name="a17d009b2e129a6b201487da1eb13aa0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17d009b2e129a6b201487da1eb13aa0f">&#9670;&#160;</a></span>wind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1graphics_1_1VegetationWindState.html">VegetationWindState</a> &amp; eve::graphics::VegetationRuntime::wind </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Immutable shared TreeWind/GrassWind snapshot, valid until the next mutation. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1VegetationRuntime.html#ab542789430471a9061316c4438644e38">advance()</a>.</p>
+
+</div>
+</div>
+<a id="a3a2962ef0e5c96e19f5863aef7d3ca7e" name="a3a2962ef0e5c96e19f5863aef7d3ca7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a2962ef0e5c96e19f5863aef7d3ca7e">&#9670;&#160;</a></span>withdrawInteractor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::VegetationRuntime::withdrawInteractor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1graphics_1_1VegetationInteractorHandle.html">VegetationInteractorHandle</a>&#160;</td>
+          <td class="paramname"><em>handle</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Invalidate a source immediately; its already published displacement decays with damped rebound. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="classeve_1_1RuntimeHandle.html#a598704261bd2411b38d66ff1202894d5">eve::RuntimeHandle&lt; Tag &gt;::nextGeneration()</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/graphics/<a class="el" href="VegetationRuntime_8h.html">VegetationRuntime.h</a></li>
+<li>src/modules/graphics/<a class="el" href="VegetationRuntime_8cpp.html">VegetationRuntime.cpp</a></li>
+<li>src/modules/graphics/<a class="el" href="VegetationRuntimeGpu_8cpp.html">VegetationRuntimeGpu.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

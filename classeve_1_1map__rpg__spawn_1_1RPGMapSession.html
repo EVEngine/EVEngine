@@ -1,0 +1,794 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::map_rpg_spawn::RPGMapSession类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1map__rpg__spawn.html">map_rpg_spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html">RPGMapSession</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#friends">友元</a> &#124;
+<a href="classeve_1_1map__rpg__spawn_1_1RPGMapSession-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::map_rpg_spawn::RPGMapSession类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning RPG/map runtime composition with durable-in-memory lifecycle handoff across rejected frames. @ownership Shares the actual domain Table/catalogue and owns the map spawn session; borrows Map per operation. Close before replacing/unloading Map. Destruction releases resources and never implicitly removes actors. @thread Simulation/render owner thread outside ECS Views; reentrant mutations are rejected.  
+ <a href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#details">更多...</a></p>
+
+<p><code>#include &lt;RPGMapSession.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rpg__spawn_1_1RPGMapSession_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:ae552a24dd0bf5ce28e7ddee068fcdb4f" id="r_ae552a24dd0bf5ce28e7ddee068fcdb4f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#ae552a24dd0bf5ce28e7ddee068fcdb4f">~RPGMapSession</a> ()</td></tr>
+<tr class="memdesc:ae552a24dd0bf5ce28e7ddee068fcdb4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release local resources; explicit close owns domain cleanup responsibility.  <br /></td></tr>
+<tr class="separator:ae552a24dd0bf5ce28e7ddee068fcdb4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16dade7b958e834ff5f09c139e4cd850" id="r_a16dade7b958e834ff5f09c139e4cd850"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#a16dade7b958e834ff5f09c139e4cd850">RPGMapSession</a> (const <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html">RPGMapSession</a> &amp;)=delete</td></tr>
+<tr class="separator:a16dade7b958e834ff5f09c139e4cd850"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a62d25b0672abcbdd02c802c2cf62c182" id="r_a62d25b0672abcbdd02c802c2cf62c182"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html">RPGMapSession</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#a62d25b0672abcbdd02c802c2cf62c182">operator=</a> (const <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html">RPGMapSession</a> &amp;)=delete</td></tr>
+<tr class="separator:a62d25b0672abcbdd02c802c2cf62c182"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad743fcd5cbbaea7884474493f4e3b1f0" id="r_ad743fcd5cbbaea7884474493f4e3b1f0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1AdvanceReport.html">spawn::AdvanceReport</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#ad743fcd5cbbaea7884474493f4e3b1f0">advance</a> (<a class="el" href="classeve_1_1map_1_1Map.html">map::Map</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;<a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>, std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1VitalsEvent.html">rpg::VitalsEvent</a> &gt; <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>, <a class="el" href="structeve_1_1spawn_1_1ActivationFrame.html">spawn::ActivationFrame</a> activation)</td></tr>
+<tr class="memdesc:ad743fcd5cbbaea7884474493f4e3b1f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Translate the caller's event batch, retain pending facts, and advance the coordinated map frame.  <br /></td></tr>
+<tr class="separator:ad743fcd5cbbaea7884474493f4e3b1f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6d9f139b744e2149ab30979158d19bf" id="r_af6d9f139b744e2149ab30979158d19bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#af6d9f139b744e2149ab30979158d19bf">retainLifecycle</a> (std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1VitalsEvent.html">rpg::VitalsEvent</a> &gt; <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>)</td></tr>
+<tr class="memdesc:af6d9f139b744e2149ab30979158d19bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retain one already-produced resource batch without advancing the scheduler or domain.  <br /></td></tr>
+<tr class="separator:af6d9f139b744e2149ab30979158d19bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95d272444f29064f22cbb233e78f7d7e" id="r_a95d272444f29064f22cbb233e78f7d7e"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; ecs::Table &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#a95d272444f29064f22cbb233e78f7d7e">world</a> () const noexcept</td></tr>
+<tr class="memdesc:a95d272444f29064f22cbb233e78f7d7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Share the actual RPG Table for canonical gameplay; external owners may retain retired actors. @ownership Real shared ownership, independent of this session's lifetime; no default Table wrapper.  <br /></td></tr>
+<tr class="separator:a95d272444f29064f22cbb233e78f7d7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2ee9c1892f93879f5afb284e0afc28ef" id="r_a2ee9c1892f93879f5afb284e0afc28ef"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1map__spawn_1_1MapSpawnSession.html">map_spawn::MapSpawnSession</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#a2ee9c1892f93879f5afb284e0afc28ef">spawning</a> () const noexcept</td></tr>
+<tr class="memdesc:a2ee9c1892f93879f5afb284e0afc28ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow read-only spawn diagnostics; no mutable scheduler bypass.  <br /></td></tr>
+<tr class="separator:a2ee9c1892f93879f5afb284e0afc28ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2ce2727bfef1b2b6ee325ab2f2d95f5" id="r_ab2ce2727bfef1b2b6ee325ab2f2d95f5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rpg__spawn_1_1ActorSnapshot.html">rpg_spawn::ActorSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#ab2ce2727bfef1b2b6ee325ab2f2d95f5">inspectActor</a> (<a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>) const</td></tr>
+<tr class="memdesc:ab2ce2727bfef1b2b6ee325ab2f2d95f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Observe one source-owned actual actor through the canonical factory identity index.  <br /></td></tr>
+<tr class="separator:ab2ce2727bfef1b2b6ee325ab2f2d95f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6342775d04fb76bb05e1b7a6a18ca6ea" id="r_a6342775d04fb76bb05e1b7a6a18ca6ea"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#a6342775d04fb76bb05e1b7a6a18ca6ea">applyDamage</a> (<a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, double amount)</td></tr>
+<tr class="memdesc:a6342775d04fb76bb05e1b7a6a18ca6ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply finite nonnegative canonical HP damage to a current source-owned actor.  <br /></td></tr>
+<tr class="separator:a6342775d04fb76bb05e1b7a6a18ca6ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae4846bbd28d0ddd7d9104ece4311e07e" id="r_ae4846bbd28d0ddd7d9104ece4311e07e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#ae4846bbd28d0ddd7d9104ece4311e07e">resetPlacementTrace</a> (<a class="el" href="namespaceeve_1_1map__spawn.html#a45c673e7c1a2ec9eeb83bfc19722f31e">map_spawn::PlacementTraceMode</a> <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>)</td></tr>
+<tr class="memdesc:ae4846bbd28d0ddd7d9104ece4311e07e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset bounded map placement observation without changing domain, schedule or RNG.  <br /></td></tr>
+<tr class="separator:ae4846bbd28d0ddd7d9104ece4311e07e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb00272990bfdeb593324e58db35c017" id="r_abb00272990bfdeb593324e58db35c017"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#abb00272990bfdeb593324e58db35c017">enqueue</a> (<a class="el" href="structeve_1_1spawn_1_1ControlCommand.html">spawn::ControlCommand</a> command)</td></tr>
+<tr class="memdesc:abb00272990bfdeb593324e58db35c017"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue controls, including from spawn observers; closing sessions reject new input.  <br /></td></tr>
+<tr class="separator:abb00272990bfdeb593324e58db35c017"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ebc33e4ca20b85db83ef2d0f0e99273" id="r_a0ebc33e4ca20b85db83ef2d0f0e99273"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Subscription.html">Subscription</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#a0ebc33e4ca20b85db83ef2d0f0e99273">subscribe</a> (<a class="el" href="classeve_1_1Observer.html">Observer</a>&lt; <a class="el" href="structeve_1_1spawn_1_1SpawnEvent.html">spawn::SpawnEvent</a> &gt;::Callback <a class="el" href="ViewPreparation_8cpp.html#a7e6592d256269a9069f3f9e4d65fb750">callback</a>)</td></tr>
+<tr class="memdesc:a0ebc33e4ca20b85db83ef2d0f0e99273"><td class="mdescLeft">&#160;</td><td class="mdescRight">Observe committed spawn events; callbacks may inspect or enqueue, never reenter advance.  <br /></td></tr>
+<tr class="separator:a0ebc33e4ca20b85db83ef2d0f0e99273"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10d60d30b535bfa31643bddec6ae5566" id="r_a10d60d30b535bfa31643bddec6ae5566"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#a10d60d30b535bfa31643bddec6ae5566">navigationNeedsRefresh</a> (<a class="el" href="classeve_1_1map_1_1Map.html">map::Map</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>) const</td></tr>
+<tr class="memdesc:a10d60d30b535bfa31643bddec6ae5566"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cheap revision query delegated to the canonical map session.  <br /></td></tr>
+<tr class="separator:a10d60d30b535bfa31643bddec6ae5566"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a477a1cab2d45252f8de67682f6e0790b" id="r_a477a1cab2d45252f8de67682f6e0790b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html">map_spawn::PreparedMapNavigation</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#a477a1cab2d45252f8de67682f6e0790b">prepareNavigationRefresh</a> (<a class="el" href="classeve_1_1map_1_1Map.html">map::Map</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>)</td></tr>
+<tr class="memdesc:a477a1cab2d45252f8de67682f6e0790b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicitly capture owning navigation for later canonical commit. @cost Grid-sized capture per changed map revision; no implicit capture in advance.  <br /></td></tr>
+<tr class="separator:a477a1cab2d45252f8de67682f6e0790b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aad44c81155a720545ce19c24a4f04a02" id="r_aad44c81155a720545ce19c24a4f04a02"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::size_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#aad44c81155a720545ce19c24a4f04a02">draw</a> (<a class="el" href="classeve_1_1graphics_1_1ISolidRectRenderer.html">graphics::ISolidRectRenderer</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a6765c8dda94e3cd9e7e858c4800d1abe">renderer</a>, const <a class="el" href="structeve_1_1map__rpg__spawn_1_1ActorStyle.html">ActorStyle</a> &amp;style) const</td></tr>
+<tr class="memdesc:aad44c81155a720545ce19c24a4f04a02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw actual source-owned actors after an accepted frame through the existing renderer. @cost Linear actor observation and temporary batch allocation per presentation.  <br /></td></tr>
+<tr class="separator:aad44c81155a720545ce19c24a4f04a02"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad9c8e1fa0ab9f2cddf562e3e99984bbb" id="r_ad9c8e1fa0ab9f2cddf562e3e99984bbb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#ad9c8e1fa0ab9f2cddf562e3e99984bbb">close</a> (<a class="el" href="namespaceeve_1_1spawn.html#a70b1b5ad6fdf4dc7861d21b36063ec39">spawn::DetachPolicy</a> policy)</td></tr>
+<tr class="memdesc:ad9c8e1fa0ab9f2cddf562e3e99984bbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicitly close; failures retain domain ownership and pending lifecycle responsibility. @cost Linear source/domain cleanup per unload attempt.  <br /></td></tr>
+<tr class="separator:ad9c8e1fa0ab9f2cddf562e3e99984bbb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaef89137608390912b110473b81e9a1a" id="r_aaef89137608390912b110473b81e9a1a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html">RPGMapCheckpoint</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#aaef89137608390912b110473b81e9a1a">capture</a> (<a class="el" href="classeve_1_1map_1_1Map.html">map::Map</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> saveEpoch, <a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a> checkpointRevision, std::span&lt; const std::string &gt; eventSkills={}, std::span&lt; const std::string &gt; eventEffects={})</td></tr>
+<tr class="memdesc:aaef89137608390912b110473b81e9a1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Freeze core, domain and retained lifecycle inputs at one quiescent session boundary.  <br /></td></tr>
+<tr class="separator:aaef89137608390912b110473b81e9a1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+友元</h2></td></tr>
+<tr class="memitem:a2671179d3f67cfc8ae0fbf4f715bc65b" id="r_a2671179d3f67cfc8ae0fbf4f715bc65b"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#a2671179d3f67cfc8ae0fbf4f715bc65b">PreparedRPGMapSession</a></td></tr>
+<tr class="separator:a2671179d3f67cfc8ae0fbf4f715bc65b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95990c367e9d505cfcb8b8122dfd9ba4" id="r_a95990c367e9d505cfcb8b8122dfd9ba4"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html#a95990c367e9d505cfcb8b8122dfd9ba4">PreparedRPGMapRestore</a></td></tr>
+<tr class="separator:a95990c367e9d505cfcb8b8122dfd9ba4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Owning RPG/map runtime composition with durable-in-memory lifecycle handoff across rejected frames. @ownership Shares the actual domain Table/catalogue and owns the map spawn session; borrows Map per operation. Close before replacing/unloading Map. Destruction releases resources and never implicitly removes actors. @thread Simulation/render owner thread outside ECS Views; reentrant mutations are rejected. </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="ae552a24dd0bf5ce28e7ddee068fcdb4f" name="ae552a24dd0bf5ce28e7ddee068fcdb4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae552a24dd0bf5ce28e7ddee068fcdb4f">&#9670;&#160;</a></span>~RPGMapSession()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rpg_spawn::RPGMapSession::~RPGMapSession </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release local resources; explicit close owns domain cleanup responsibility. </p>
+
+</div>
+</div>
+<a id="a16dade7b958e834ff5f09c139e4cd850" name="a16dade7b958e834ff5f09c139e4cd850"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16dade7b958e834ff5f09c139e4cd850">&#9670;&#160;</a></span>RPGMapSession()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rpg_spawn::RPGMapSession::RPGMapSession </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html">RPGMapSession</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="ad743fcd5cbbaea7884474493f4e3b1f0" name="ad743fcd5cbbaea7884474493f4e3b1f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad743fcd5cbbaea7884474493f4e3b1f0">&#9670;&#160;</a></span>advance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1AdvanceReport.html">spawn::AdvanceReport</a> &gt; eve::map_rpg_spawn::RPGMapSession::advance </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map_1_1Map.html">map::Map</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;&#160;</td>
+          <td class="paramname"><em>step</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1VitalsEvent.html">rpg::VitalsEvent</a> &gt;&#160;</td>
+          <td class="paramname"><em>events</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn_1_1ActivationFrame.html">spawn::ActivationFrame</a>&#160;</td>
+          <td class="paramname"><em>activation</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Translate the caller's event batch, retain pending facts, and advance the coordinated map frame. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning report; rejection/exception retains translated facts for a later retry. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Pass each already-polled event batch once; an empty batch retries retained facts. Never polls RPG. @cost Linear in tracked actors/events/pending facts plus bounded spawn work per frame. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>, <a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a> , 以及 <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+</div>
+</div>
+<a id="a6342775d04fb76bb05e1b7a6a18ca6ea" name="a6342775d04fb76bb05e1b7a6a18ca6ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6342775d04fb76bb05e1b7a6a18ca6ea">&#9670;&#160;</a></span>applyDamage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; double &gt; eve::map_rpg_spawn::RPGMapSession::applyDamage </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td>
+          <td class="paramname"><em>subject</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>amount</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply finite nonnegative canonical HP damage to a current source-owned actor. </p>
+<dl class="section return"><dt>返回</dt><dd>Actual damage or validation/lifetime error; no scheduler advance or lifecycle handoff. @ownership Caller owns the active RPG event scope and subsequent event-batch dispatch; no pointer escapes. @thread Session owner thread outside Views; rejects busy/closing and holds no locks. @reentrancy Canonical attribute calculators must not mutate/destroy actor, Table or session owners. @cost Logarithmic identity lookup and resource/event preparation per explicit damage action. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>.</p>
+
+</div>
+</div>
+<a id="aaef89137608390912b110473b81e9a1a" name="aaef89137608390912b110473b81e9a1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaef89137608390912b110473b81e9a1a">&#9670;&#160;</a></span>capture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint.html">RPGMapCheckpoint</a> &gt; eve::map_rpg_spawn::RPGMapSession::capture </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map_1_1Map.html">map::Map</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>saveEpoch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a>&#160;</td>
+          <td class="paramname"><em>checkpointRevision</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const std::string &gt;&#160;</td>
+          <td class="paramname"><em>eventSkills</em> = <code>{}</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const std::string &gt;&#160;</td>
+          <td class="paramname"><em>eventEffects</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Freeze core, domain and retained lifecycle inputs at one quiescent session boundary. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">target</td><td>Same live Map with current navigation; borrowed only for this operation. </td></tr>
+    <tr><td class="paramname">saveEpoch</td><td>Non-nil shared save identity; checkpointRevision must be nonzero. </td></tr>
+    <tr><td class="paramname">eventSkills</td><td>Pending-event skill content IDs; synchronous borrow, never retained. </td></tr>
+    <tr><td class="paramname">eventEffects</td><td>Pending-event effect content IDs; synchronous borrow, never retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Owning joined facts or failure without consuming pending events or modifying the live world. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Rejects missing/mismatched membership and unhanded-off deaths. Does not poll RPG queues; the caller must hand off already-polled events through advance first. Other gameplay events, map assets, persistent encoding and coordinated restore remain separate save participants. No callbacks or reentry. @cost Full core/domain capture plus indexed membership validation and lifecycle copy per save attempt. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Allocation failed without source mutation or lifecycle consumption. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="FireworkBurst_8cpp.html#a97ca34e6974f66d594be51b7070d3774">core</a>, <a class="el" href="QuestGeneration_8cpp.html#a22d28998e6b1ab632c64a0d0c563e6a6">domain</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="TimeStop_8cpp.html#a9ec42de702ac1fcf2d7307c5a2415b94">frozen</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="MapSpawnLoad_8cpp.html#a5344150ace96973a3df4603c2cbaebbf">navigation</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a1dc9a436abd54baca15824359de55d16">pending</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="ClimbingServices_8cpp.html#a7a610afa9ba24ee93c89fb822536d7de">retired</a>, <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a> , 以及 <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+</div>
+</div>
+<a id="ad9c8e1fa0ab9f2cddf562e3e99984bbb" name="ad9c8e1fa0ab9f2cddf562e3e99984bbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9c8e1fa0ab9f2cddf562e3e99984bbb">&#9670;&#160;</a></span>close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn::RPGMapSession::close </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1spawn.html#a70b1b5ad6fdf4dc7861d21b36063ec39">spawn::DetachPolicy</a>&#160;</td>
+          <td class="paramname"><em>policy</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Explicitly close; failures retain domain ownership and pending lifecycle responsibility. @cost Linear source/domain cleanup per unload attempt. </p>
+
+<p class="reference">引用了 <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<a id="aad44c81155a720545ce19c24a4f04a02" name="aad44c81155a720545ce19c24a4f04a02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad44c81155a720545ce19c24a4f04a02">&#9670;&#160;</a></span>draw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::size_t &gt; eve::map_rpg_spawn::RPGMapSession::draw </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1ISolidRectRenderer.html">graphics::ISolidRectRenderer</a> &amp;&#160;</td>
+          <td class="paramname"><em>renderer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1map__rpg__spawn_1_1ActorStyle.html">ActorStyle</a> &amp;&#160;</td>
+          <td class="paramname"><em>style</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Draw actual source-owned actors after an accepted frame through the existing renderer. @cost Linear actor observation and temporary batch allocation per presentation. </p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1map__rpg__spawn.html#ac12718f32b8e6187aff321034b8d1b48">eve::map_rpg_spawn::drawActors()</a> , 以及 <a class="el" href="OceanRenderBindings_8cpp.html#a6765c8dda94e3cd9e7e858c4800d1abe">renderer</a>.</p>
+
+</div>
+</div>
+<a id="abb00272990bfdeb593324e58db35c017" name="abb00272990bfdeb593324e58db35c017"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb00272990bfdeb593324e58db35c017">&#9670;&#160;</a></span>enqueue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn::RPGMapSession::enqueue </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn_1_1ControlCommand.html">spawn::ControlCommand</a>&#160;</td>
+          <td class="paramname"><em>command</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Queue controls, including from spawn observers; closing sessions reject new input. </p>
+
+</div>
+</div>
+<a id="ab2ce2727bfef1b2b6ee325ab2f2d95f5" name="ab2ce2727bfef1b2b6ee325ab2f2d95f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2ce2727bfef1b2b6ee325ab2f2d95f5">&#9670;&#160;</a></span>inspectActor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rpg__spawn_1_1ActorSnapshot.html">rpg_spawn::ActorSnapshot</a> &gt; eve::map_rpg_spawn::RPGMapSession::inspectActor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td>
+          <td class="paramname"><em>subject</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Observe one source-owned actual actor through the canonical factory identity index. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning resource/position snapshot, or busy/closing/stale/missing error; no callbacks or mutation. @cost Logarithmic identity lookup per explicit query on the simulation owner thread. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>.</p>
+
+</div>
+</div>
+<a id="a10d60d30b535bfa31643bddec6ae5566" name="a10d60d30b535bfa31643bddec6ae5566"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10d60d30b535bfa31643bddec6ae5566">&#9670;&#160;</a></span>navigationNeedsRefresh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; bool &gt; eve::map_rpg_spawn::RPGMapSession::navigationNeedsRefresh </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map_1_1Map.html">map::Map</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cheap revision query delegated to the canonical map session. </p>
+
+<p class="reference">引用了 <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+</div>
+</div>
+<a id="a62d25b0672abcbdd02c802c2cf62c182" name="a62d25b0672abcbdd02c802c2cf62c182"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62d25b0672abcbdd02c802c2cf62c182">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html">RPGMapSession</a> &amp; eve::map_rpg_spawn::RPGMapSession::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapSession.html">RPGMapSession</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a477a1cab2d45252f8de67682f6e0790b" name="a477a1cab2d45252f8de67682f6e0790b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a477a1cab2d45252f8de67682f6e0790b">&#9670;&#160;</a></span>prepareNavigationRefresh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1map__spawn_1_1PreparedMapNavigation.html">map_spawn::PreparedMapNavigation</a> &gt; &gt; eve::map_rpg_spawn::RPGMapSession::prepareNavigationRefresh </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map_1_1Map.html">map::Map</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Explicitly capture owning navigation for later canonical commit. @cost Grid-sized capture per changed map revision; no implicit capture in advance. </p>
+
+<p class="reference">引用了 <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+</div>
+</div>
+<a id="ae4846bbd28d0ddd7d9104ece4311e07e" name="ae4846bbd28d0ddd7d9104ece4311e07e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4846bbd28d0ddd7d9104ece4311e07e">&#9670;&#160;</a></span>resetPlacementTrace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn::RPGMapSession::resetPlacementTrace </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1map__spawn.html#a45c673e7c1a2ec9eeb83bfc19722f31e">map_spawn::PlacementTraceMode</a>&#160;</td>
+          <td class="paramname"><em>mode</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reset bounded map placement observation without changing domain, schedule or RNG. </p>
+<dl class="section return"><dt>返回</dt><dd>Failure while busy/closing or after map retirement; no callbacks, owner thread only. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>.</p>
+
+</div>
+</div>
+<a id="af6d9f139b744e2149ab30979158d19bf" name="af6d9f139b744e2149ab30979158d19bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6d9f139b744e2149ab30979158d19bf">&#9670;&#160;</a></span>retainLifecycle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rpg_spawn::RPGMapSession::retainLifecycle </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1VitalsEvent.html">rpg::VitalsEvent</a> &gt;&#160;</td>
+          <td class="paramname"><em>events</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retain one already-produced resource batch without advancing the scheduler or domain. </p>
+<dl class="section return"><dt>返回</dt><dd>Failure preserves previously retained facts; success accepts this batch exactly once. @ownership Input is borrowed synchronously. The caller owns its consumption watermark and must not resubmit. @thread Owner thread outside Views; no gameplay callbacks or locks; reentrant calls reject. @cost Linear tracked actor/event reconciliation per explicit lifecycle handoff. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Prior retained facts survive; no partial bridge publication. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>.</p>
+
+</div>
+</div>
+<a id="a2ee9c1892f93879f5afb284e0afc28ef" name="a2ee9c1892f93879f5afb284e0afc28ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ee9c1892f93879f5afb284e0afc28ef">&#9670;&#160;</a></span>spawning()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1map__spawn_1_1MapSpawnSession.html">map_spawn::MapSpawnSession</a> &amp; eve::map_rpg_spawn::RPGMapSession::spawning </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow read-only spawn diagnostics; no mutable scheduler bypass. </p>
+
+</div>
+</div>
+<a id="a0ebc33e4ca20b85db83ef2d0f0e99273" name="a0ebc33e4ca20b85db83ef2d0f0e99273"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ebc33e4ca20b85db83ef2d0f0e99273">&#9670;&#160;</a></span>subscribe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Subscription.html">Subscription</a> &gt; eve::map_rpg_spawn::RPGMapSession::subscribe </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Observer.html">Observer</a>&lt; <a class="el" href="structeve_1_1spawn_1_1SpawnEvent.html">spawn::SpawnEvent</a> &gt;::Callback&#160;</td>
+          <td class="paramname"><em>callback</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Observe committed spawn events; callbacks may inspect or enqueue, never reenter advance. </p>
+
+<p class="reference">引用了 <a class="el" href="ViewPreparation_8cpp.html#a7e6592d256269a9069f3f9e4d65fb750">callback</a>.</p>
+
+</div>
+</div>
+<a id="a95d272444f29064f22cbb233e78f7d7e" name="a95d272444f29064f22cbb233e78f7d7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95d272444f29064f22cbb233e78f7d7e">&#9670;&#160;</a></span>world()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; ecs::Table &gt; eve::map_rpg_spawn::RPGMapSession::world </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Share the actual RPG Table for canonical gameplay; external owners may retain retired actors. @ownership Real shared ownership, independent of this session's lifetime; no default Table wrapper. </p>
+
+</div>
+</div>
+<h2 class="groupheader">友元及相关函数文档</h2>
+<a id="a95990c367e9d505cfcb8b8122dfd9ba4" name="a95990c367e9d505cfcb8b8122dfd9ba4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95990c367e9d505cfcb8b8122dfd9ba4">&#9670;&#160;</a></span>PreparedRPGMapRestore</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1map__rpg__spawn_1_1PreparedRPGMapRestore.html">PreparedRPGMapRestore</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2671179d3f67cfc8ae0fbf4f715bc65b" name="a2671179d3f67cfc8ae0fbf4f715bc65b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2671179d3f67cfc8ae0fbf4f715bc65b">&#9670;&#160;</a></span>PreparedRPGMapSession</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1map__rpg__spawn_1_1PreparedRPGMapSession.html">PreparedRPGMapSession</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/map/rpg_spawn/<a class="el" href="RPGMapSession_8h.html">RPGMapSession.h</a></li>
+<li>src/modules/map/rpg_spawn/<a class="el" href="RPGMapSession_8cpp.html">RPGMapSession.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

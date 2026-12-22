@@ -1,0 +1,594 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rts::PreparedUnitArchetype类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rts.html">rts</a></li><li class="navelem"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="classeve_1_1rts_1_1PreparedUnitArchetype-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::rts::PreparedUnitArchetype类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Immutable unit fields plus exact owning unit/weapon source revisions; preparation creates no ECS rows. @ownership Owns shared const recipe storage; never retains the registry or entity pointers. @thread Owner-thread preparation/application; independent copies may be retained across asset replacement.  
+ <a href="classeve_1_1rts_1_1PreparedUnitArchetype.html#details">更多...</a></p>
+
+<p><code>#include &lt;RTSArchetype.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1PreparedUnitArchetype_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:aae309fb35575f6161ef0d0ad7c3d7173" id="r_aae309fb35575f6161ef0d0ad7c3d7173"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#aae309fb35575f6161ef0d0ad7c3d7173">~PreparedUnitArchetype</a> ()</td></tr>
+<tr class="memdesc:aae309fb35575f6161ef0d0ad7c3d7173"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release one owning recipe revision.  <br /></td></tr>
+<tr class="separator:aae309fb35575f6161ef0d0ad7c3d7173"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f35ae2f580145d008e15a1c18ba01d9" id="r_a5f35ae2f580145d008e15a1c18ba01d9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#a5f35ae2f580145d008e15a1c18ba01d9">PreparedUnitArchetype</a> (const <a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a> &amp;) noexcept</td></tr>
+<tr class="memdesc:a5f35ae2f580145d008e15a1c18ba01d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Share an immutable revision without reparsing content.  <br /></td></tr>
+<tr class="separator:a5f35ae2f580145d008e15a1c18ba01d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a337c3a5d5655883daa80f6f5fd1f1c71" id="r_a337c3a5d5655883daa80f6f5fd1f1c71"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#a337c3a5d5655883daa80f6f5fd1f1c71">operator=</a> (const <a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a> &amp;) noexcept</td></tr>
+<tr class="memdesc:a337c3a5d5655883daa80f6f5fd1f1c71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the owning immutable revision.  <br /></td></tr>
+<tr class="separator:a337c3a5d5655883daa80f6f5fd1f1c71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aad227fcded51284cb506efe9cc6ef0db" id="r_aad227fcded51284cb506efe9cc6ef0db"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#aad227fcded51284cb506efe9cc6ef0db">PreparedUnitArchetype</a> (<a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:aad227fcded51284cb506efe9cc6ef0db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer the owning revision; the source becomes empty.  <br /></td></tr>
+<tr class="separator:aad227fcded51284cb506efe9cc6ef0db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae36bbdc5cb1a7bd662523831c619c199" id="r_ae36bbdc5cb1a7bd662523831c619c199"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#ae36bbdc5cb1a7bd662523831c619c199">operator=</a> (<a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:ae36bbdc5cb1a7bd662523831c619c199"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer the revision; the source becomes empty.  <br /></td></tr>
+<tr class="separator:ae36bbdc5cb1a7bd662523831c619c199"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac6951af3b80396c69003e06bc2958160" id="r_ac6951af3b80396c69003e06bc2958160"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#ac6951af3b80396c69003e06bc2958160">encodeState</a> () const</td></tr>
+<tr class="memdesc:ac6951af3b80396c69003e06bc2958160"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode exact unit/weapon source revisions as owning rts.unit-archetype v1 values. @ownership <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a> owns source JSON and metadata; no registry, entity or callback is retained. @thread Read-only detached access; caller synchronizes this handle against replacement/destruction.  <br /></td></tr>
+<tr class="separator:ac6951af3b80396c69003e06bc2958160"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a599276bf4f2def2c1e7294d15a77298f" id="r_a599276bf4f2def2c1e7294d15a77298f"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::reference_wrapper&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#a599276bf4f2def2c1e7294d15a77298f">source</a> () const noexcept</td></tr>
+<tr class="memdesc:a599276bf4f2def2c1e7294d15a77298f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the captured unit source; empty for a moved-from recipe. @ownership Borrowed until this handle is reassigned/destroyed; copy the record to retain it.  <br /></td></tr>
+<tr class="separator:a599276bf4f2def2c1e7294d15a77298f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71b84e3c92cc71d478d470ded4d7e2c6" id="r_a71b84e3c92cc71d478d470ded4d7e2c6"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::reference_wrapper&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#a71b84e3c92cc71d478d470ded4d7e2c6">weaponSource</a> () const noexcept</td></tr>
+<tr class="memdesc:a71b84e3c92cc71d478d470ded4d7e2c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the exact captured weapon source, or empty when the recipe has no weapon/is moved-from. @ownership Borrowed until this handle is reassigned/destroyed; never a registry view.  <br /></td></tr>
+<tr class="separator:a71b84e3c92cc71d478d470ded4d7e2c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8e0f75c868e78cfadbed0d957df33a6" id="r_ae8e0f75c868e78cfadbed0d957df33a6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#ae8e0f75c868e78cfadbed0d957df33a6">apply</a> (<a class="el" href="classeve_1_1rts_1_1Unit.html">Unit</a> &amp;<a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>, const <a class="el" href="namespaceeve_1_1rts.html#ac6d35824c057af91fa3d6e46fbb79698">CapturedArchetypeWeaponFactory</a> &amp;weaponFactory) const</td></tr>
+<tr class="memdesc:ae8e0f75c868e78cfadbed0d957df33a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Materialize this recipe into a matching unpublished <a class="el" href="classeve_1_1rts_1_1Unit.html" title="RTS unit domain root.">Unit</a> inside its owning transaction.  <br /></td></tr>
+<tr class="separator:ae8e0f75c868e78cfadbed0d957df33a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a88a18ffe1da09e2c5606f845265d7998" id="r_a88a18ffe1da09e2c5606f845265d7998"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#a88a18ffe1da09e2c5606f845265d7998">prepare</a> (<a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html">definitions::DefinitionRegistry</a> &amp;<a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>, <a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> definition)</td></tr>
+<tr class="memdesc:a88a18ffe1da09e2c5606f845265d7998"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse canonical unit fields and capture exact unit/weapon source revisions without entities.  <br /></td></tr>
+<tr class="separator:a88a18ffe1da09e2c5606f845265d7998"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acfe3cb804dfa642ad403edde7b36c8e2" id="r_acfe3cb804dfa642ad403edde7b36c8e2"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#acfe3cb804dfa642ad403edde7b36c8e2">prepareState</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;state)</td></tr>
+<tr class="memdesc:acfe3cb804dfa642ad403edde7b36c8e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admit exact saved sources through the same canonical kernel as registry preparation.  <br /></td></tr>
+<tr class="separator:acfe3cb804dfa642ad403edde7b36c8e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Immutable unit fields plus exact owning unit/weapon source revisions; preparation creates no ECS rows. @ownership Owns shared const recipe storage; never retains the registry or entity pointers. @thread Owner-thread preparation/application; independent copies may be retained across asset replacement. </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="aae309fb35575f6161ef0d0ad7c3d7173" name="aae309fb35575f6161ef0d0ad7c3d7173"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae309fb35575f6161ef0d0ad7c3d7173">&#9670;&#160;</a></span>~PreparedUnitArchetype()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rts::PreparedUnitArchetype::~PreparedUnitArchetype </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release one owning recipe revision. </p>
+
+</div>
+</div>
+<a id="a5f35ae2f580145d008e15a1c18ba01d9" name="a5f35ae2f580145d008e15a1c18ba01d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f35ae2f580145d008e15a1c18ba01d9">&#9670;&#160;</a></span>PreparedUnitArchetype() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rts::PreparedUnitArchetype::PreparedUnitArchetype </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Share an immutable revision without reparsing content. </p>
+
+</div>
+</div>
+<a id="aad227fcded51284cb506efe9cc6ef0db" name="aad227fcded51284cb506efe9cc6ef0db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad227fcded51284cb506efe9cc6ef0db">&#9670;&#160;</a></span>PreparedUnitArchetype() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rts::PreparedUnitArchetype::PreparedUnitArchetype </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer the owning revision; the source becomes empty. </p>
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="ae8e0f75c868e78cfadbed0d957df33a6" name="ae8e0f75c868e78cfadbed0d957df33a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8e0f75c868e78cfadbed0d957df33a6">&#9670;&#160;</a></span>apply()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rts::PreparedUnitArchetype::apply </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1Unit.html">Unit</a> &amp;&#160;</td>
+          <td class="paramname"><em>unit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1rts.html#ac6d35824c057af91fa3d6e46fbb79698">CapturedArchetypeWeaponFactory</a> &amp;&#160;</td>
+          <td class="paramname"><em>weaponFactory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Materialize this recipe into a matching unpublished <a class="el" href="classeve_1_1rts_1_1Unit.html" title="RTS unit domain root.">Unit</a> inside its owning transaction. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">unit</td><td>Borrowed only during this call; owning transaction must roll it back on failure/exception. </td></tr>
+    <tr><td class="paramname">weaponFactory</td><td>Synchronous callback using the captured source; must not reenter/destroy this unit. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Structured admission/application failure or Applied. Exceptions propagate to the owning transaction. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>No registry lookups; callbacks are not retained and no locks/Views are held here. @cost Component initialization and weapon publication per new unit; parsing belongs to prepare. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1rts_1_1EntityLink.html#a88ea17a3141a5f68363a631b098453b5">eve::rts::EntityLink&lt; WeaponLinkTag &gt;::bind()</a>, <a class="el" href="SceneCapabilities_8cpp.html#a368c5f76ae2a22edbe18b4d087195a3e">created</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad5577819bdd3dadf2ce8cd0c265ff6b5">eve::InvariantViolation</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>.</p>
+
+</div>
+</div>
+<a id="ac6951af3b80396c69003e06bc2958160" name="ac6951af3b80396c69003e06bc2958160"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6951af3b80396c69003e06bc2958160">&#9670;&#160;</a></span>encodeState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::rts::PreparedUnitArchetype::encodeState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Encode exact unit/weapon source revisions as owning rts.unit-archetype v1 values. @ownership <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a> owns source JSON and metadata; no registry, entity or callback is retained. @thread Read-only detached access; caller synchronizes this handle against replacement/destruction. </p>
+<dl class="section return"><dt>返回</dt><dd>Complete value or moved recipe failure; no world is accessed. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Epoch, save revision/tick and graph membership belong to enclosing participants. @cost Copies the two source records once per saved recipe, independent of live world size. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Recipe and all live state remain unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Value.html#aec1ab0607c4131a57cf5d0a706aa5d92">eve::Value::object()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="ECS_8cpp.html#a91ff65d2f46d256d56ba9b7f09e93e0b">record</a>, <a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#a599276bf4f2def2c1e7294d15a77298f">source()</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a337c3a5d5655883daa80f6f5fd1f1c71" name="a337c3a5d5655883daa80f6f5fd1f1c71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a337c3a5d5655883daa80f6f5fd1f1c71">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a> &amp; eve::rts::PreparedUnitArchetype::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replace the owning immutable revision. </p>
+
+</div>
+</div>
+<a id="ae36bbdc5cb1a7bd662523831c619c199" name="ae36bbdc5cb1a7bd662523831c619c199"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae36bbdc5cb1a7bd662523831c619c199">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a> &amp; eve::rts::PreparedUnitArchetype::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer the revision; the source becomes empty. </p>
+
+</div>
+</div>
+<a id="a88a18ffe1da09e2c5606f845265d7998" name="a88a18ffe1da09e2c5606f845265d7998"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88a18ffe1da09e2c5606f845265d7998">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a> &gt; eve::rts::PreparedUnitArchetype::prepare </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html">definitions::DefinitionRegistry</a> &amp;&#160;</td>
+          <td class="paramname"><em>registry</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1LogicalId.html">LogicalId</a>&#160;</td>
+          <td class="paramname"><em>definition</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Parse canonical unit fields and capture exact unit/weapon source revisions without entities. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">registry</td><td>Borrowed only for this synchronous call; not retained by the result. </td></tr>
+    <tr><td class="paramname">definition</td><td><a class="el" href="classeve_1_1rts_1_1Unit.html" title="RTS unit domain root.">Unit</a> logical identity, in the unit namespace. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Owning immutable recipe or validation/reference failure. @cost Linear definition parsing and owning source copies, amortized per admitted recipe revision. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>, <a class="el" href="RoadPresetDocument_8cpp.html#a81c8a7a43eff63cf5a8f8bd49bfb2617">resolved</a>, <a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#a599276bf4f2def2c1e7294d15a77298f">source()</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a> , 以及 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl.html#af22a29b5a3f10e0ef69821dea9dfa3ce">eve::rts_spawn::RTSSpawnFactory::Impl::resolve()</a>.</p>
+
+</div>
+</div>
+<a id="acfe3cb804dfa642ad403edde7b36c8e2" name="acfe3cb804dfa642ad403edde7b36c8e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfe3cb804dfa642ad403edde7b36c8e2">&#9670;&#160;</a></span>prepareState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html">PreparedUnitArchetype</a> &gt; eve::rts::PreparedUnitArchetype::prepareState </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>state</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Admit exact saved sources through the same canonical kernel as registry preparation. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">state</td><td>Synchronous borrowed rts.unit-archetype v1 value; result owns all admitted facts. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Recipe or invalid schema/fields/version/generation, unit data or weapon reference/content. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Strict outer fields and source tuples; initial v1 has no implicit migration. Nested source JSON follows the existing unit/weapon v1 readers' unknown-field policy and is retained verbatim. Does not consult a registry, allocate entities, invoke factories or authorize named external logic. @thread Pure owning content preparation; no capabilities, simulation time/RNG or callbacks. @cost Parses and validates exact unit/weapon source revisions once per loaded recipe. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Input and all live worlds remain unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="ECS_8cpp.html#a53722de7c6c943c26ef6cd0e41ec958c">generation</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="ECS_8cpp.html#a91ff65d2f46d256d56ba9b7f09e93e0b">record</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#a599276bf4f2def2c1e7294d15a77298f">source()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a44766ce89c0a6bd59c7e1860e782fc78">eve::UnknownVersion</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a599276bf4f2def2c1e7294d15a77298f" name="a599276bf4f2def2c1e7294d15a77298f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a599276bf4f2def2c1e7294d15a77298f">&#9670;&#160;</a></span>source()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::reference_wrapper&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &gt; &gt; eve::rts::PreparedUnitArchetype::source </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the captured unit source; empty for a moved-from recipe. @ownership Borrowed until this handle is reassigned/destroyed; copy the record to retain it. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#ac6951af3b80396c69003e06bc2958160">encodeState()</a>, <a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#a88a18ffe1da09e2c5606f845265d7998">prepare()</a> , 以及 <a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#acfe3cb804dfa642ad403edde7b36c8e2">prepareState()</a>.</p>
+
+</div>
+</div>
+<a id="a71b84e3c92cc71d478d470ded4d7e2c6" name="a71b84e3c92cc71d478d470ded4d7e2c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71b84e3c92cc71d478d470ded4d7e2c6">&#9670;&#160;</a></span>weaponSource()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::reference_wrapper&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &gt; &gt; eve::rts::PreparedUnitArchetype::weaponSource </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the exact captured weapon source, or empty when the recipe has no weapon/is moved-from. @ownership Borrowed until this handle is reassigned/destroyed; never a registry view. </p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/rts/<a class="el" href="RTSArchetype_8h.html">RTSArchetype.h</a></li>
+<li>src/modules/rts/<a class="el" href="RTSAction_8cpp.html">RTSAction.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

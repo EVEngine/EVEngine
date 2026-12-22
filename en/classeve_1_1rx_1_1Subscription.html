@@ -1,0 +1,439 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rx::Subscription Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rx.html">rx</a></li><li class="navelem"><a class="el" href="classeve_1_1rx_1_1Subscription.html">Subscription</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1rx_1_1Subscription-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rx::Subscription Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>RAII-style dispose handle for an active stream subscription. Disposing unsubscribes from the source; move-only.  
+ <a href="classeve_1_1rx_1_1Subscription.html#details">More...</a></p>
+
+<p><code>#include &lt;Rx.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ae81b3fd95ae0702e83084f864e343fea" id="r_ae81b3fd95ae0702e83084f864e343fea"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Subscription.html#ae81b3fd95ae0702e83084f864e343fea">Subscription</a> ()=default</td></tr>
+<tr class="memdesc:ae81b3fd95ae0702e83084f864e343fea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="classeve_1_1rx_1_1Subscription.html" title="RAII-style dispose handle for an active stream subscription. Disposing unsubscribes from the source; ...">Subscription</a>.  <br /></td></tr>
+<tr class="separator:ae81b3fd95ae0702e83084f864e343fea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a402d9a87f908ac9185f733f0bfe9ad53" id="r_a402d9a87f908ac9185f733f0bfe9ad53"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Subscription.html#a402d9a87f908ac9185f733f0bfe9ad53">Subscription</a> (std::function&lt; void()&gt; <a class="el" href="classeve_1_1rx_1_1Subscription.html#a1d5765935732b29edd6d361e9914aa1d">dispose</a>)</td></tr>
+<tr class="memdesc:a402d9a87f908ac9185f733f0bfe9ad53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wraps a dispose callback (usually unsubscribing from a <a class="el" href="classeve_1_1rx_1_1Subject.html" title="Multicast push-based stream: both an Observable and a push source. Thread-safe: onNext/onError/onComp...">Subject</a>).  <br /></td></tr>
+<tr class="separator:a402d9a87f908ac9185f733f0bfe9ad53"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1a948e383edc1a5f04472379420a042" id="r_ab1a948e383edc1a5f04472379420a042"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Subscription.html#ab1a948e383edc1a5f04472379420a042">Subscription</a> (const <a class="el" href="classeve_1_1rx_1_1Subscription.html">Subscription</a> &amp;)=delete</td></tr>
+<tr class="separator:ab1a948e383edc1a5f04472379420a042"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abf356f15b68916e9bd86c496bcf39696" id="r_abf356f15b68916e9bd86c496bcf39696"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rx_1_1Subscription.html">Subscription</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Subscription.html#abf356f15b68916e9bd86c496bcf39696">operator=</a> (const <a class="el" href="classeve_1_1rx_1_1Subscription.html">Subscription</a> &amp;)=delete</td></tr>
+<tr class="separator:abf356f15b68916e9bd86c496bcf39696"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef7fa23dfbf2f68cd607a8a7baddf0af" id="r_aef7fa23dfbf2f68cd607a8a7baddf0af"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Subscription.html#aef7fa23dfbf2f68cd607a8a7baddf0af">Subscription</a> (<a class="el" href="classeve_1_1rx_1_1Subscription.html">Subscription</a> &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:aef7fa23dfbf2f68cd607a8a7baddf0af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="classeve_1_1rx_1_1Subscription.html" title="RAII-style dispose handle for an active stream subscription. Disposing unsubscribes from the source; ...">Subscription</a>.  <br /></td></tr>
+<tr class="separator:aef7fa23dfbf2f68cd607a8a7baddf0af"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8414a5a4ce41174a68d9bf8aa85736ff" id="r_a8414a5a4ce41174a68d9bf8aa85736ff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rx_1_1Subscription.html">Subscription</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Subscription.html#a8414a5a4ce41174a68d9bf8aa85736ff">operator=</a> (<a class="el" href="classeve_1_1rx_1_1Subscription.html">Subscription</a> &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:a8414a5a4ce41174a68d9bf8aa85736ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator =.  <br /></td></tr>
+<tr class="separator:a8414a5a4ce41174a68d9bf8aa85736ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e119effb531726d0491718b2ab8ed07" id="r_a8e119effb531726d0491718b2ab8ed07"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Subscription.html#a8e119effb531726d0491718b2ab8ed07">~Subscription</a> ()</td></tr>
+<tr class="memdesc:a8e119effb531726d0491718b2ab8ed07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1rx_1_1Subscription.html" title="RAII-style dispose handle for an active stream subscription. Disposing unsubscribes from the source; ...">Subscription</a> resources.  <br /></td></tr>
+<tr class="separator:a8e119effb531726d0491718b2ab8ed07"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d5765935732b29edd6d361e9914aa1d" id="r_a1d5765935732b29edd6d361e9914aa1d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Subscription.html#a1d5765935732b29edd6d361e9914aa1d">dispose</a> ()</td></tr>
+<tr class="memdesc:a1d5765935732b29edd6d361e9914aa1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the dispose callback once; idempotent.  <br /></td></tr>
+<tr class="separator:a1d5765935732b29edd6d361e9914aa1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5cc5398ff3c13be73882914b3bde7a11" id="r_a5cc5398ff3c13be73882914b3bde7a11"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Subscription.html#a5cc5398ff3c13be73882914b3bde7a11">isDisposed</a> () const</td></tr>
+<tr class="memdesc:a5cc5398ff3c13be73882914b3bde7a11"><td class="mdescLeft">&#160;</td><td class="mdescRight">True once <a class="el" href="classeve_1_1rx_1_1Subscription.html#a1d5765935732b29edd6d361e9914aa1d" title="Runs the dispose callback once; idempotent.">dispose()</a> has run (or the handle was moved from).  <br /></td></tr>
+<tr class="separator:a5cc5398ff3c13be73882914b3bde7a11"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>RAII-style dispose handle for an active stream subscription. Disposing unsubscribes from the source; move-only. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ae81b3fd95ae0702e83084f864e343fea" name="ae81b3fd95ae0702e83084f864e343fea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae81b3fd95ae0702e83084f864e343fea">&#9670;&#160;</a></span>Subscription() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rx::Subscription::Subscription </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a <a class="el" href="classeve_1_1rx_1_1Subscription.html" title="RAII-style dispose handle for an active stream subscription. Disposing unsubscribes from the source; ...">Subscription</a>. </p>
+
+</div>
+</div>
+<a id="a402d9a87f908ac9185f733f0bfe9ad53" name="a402d9a87f908ac9185f733f0bfe9ad53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a402d9a87f908ac9185f733f0bfe9ad53">&#9670;&#160;</a></span>Subscription() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rx::Subscription::Subscription </td>
+          <td>(</td>
+          <td class="paramtype">std::function&lt; void()&gt;&#160;</td>
+          <td class="paramname"><em>dispose</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Wraps a dispose callback (usually unsubscribing from a <a class="el" href="classeve_1_1rx_1_1Subject.html" title="Multicast push-based stream: both an Observable and a push source. Thread-safe: onNext/onError/onComp...">Subject</a>). </p>
+
+</div>
+</div>
+<a id="ab1a948e383edc1a5f04472379420a042" name="ab1a948e383edc1a5f04472379420a042"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1a948e383edc1a5f04472379420a042">&#9670;&#160;</a></span>Subscription() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rx::Subscription::Subscription </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rx_1_1Subscription.html">Subscription</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aef7fa23dfbf2f68cd607a8a7baddf0af" name="aef7fa23dfbf2f68cd607a8a7baddf0af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef7fa23dfbf2f68cd607a8a7baddf0af">&#9670;&#160;</a></span>Subscription() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rx::Subscription::Subscription </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rx_1_1Subscription.html">Subscription</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a <a class="el" href="classeve_1_1rx_1_1Subscription.html" title="RAII-style dispose handle for an active stream subscription. Disposing unsubscribes from the source; ...">Subscription</a>. </p>
+
+</div>
+</div>
+<a id="a8e119effb531726d0491718b2ab8ed07" name="a8e119effb531726d0491718b2ab8ed07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e119effb531726d0491718b2ab8ed07">&#9670;&#160;</a></span>~Subscription()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rx::Subscription::~Subscription </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Releases <a class="el" href="classeve_1_1rx_1_1Subscription.html" title="RAII-style dispose handle for an active stream subscription. Disposing unsubscribes from the source; ...">Subscription</a> resources. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1rx_1_1Subscription.html#a1d5765935732b29edd6d361e9914aa1d">dispose()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a1d5765935732b29edd6d361e9914aa1d" name="a1d5765935732b29edd6d361e9914aa1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d5765935732b29edd6d361e9914aa1d">&#9670;&#160;</a></span>dispose()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rx::Subscription::dispose </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Runs the dispose callback once; idempotent. </p>
+<p>Fn.</p>
+
+<p class="reference">References <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rx_1_1Subscription.html#a8414a5a4ce41174a68d9bf8aa85736ff">operator=()</a>, and <a class="el" href="classeve_1_1rx_1_1Subscription.html#a8e119effb531726d0491718b2ab8ed07">~Subscription()</a>.</p>
+
+</div>
+</div>
+<a id="a5cc5398ff3c13be73882914b3bde7a11" name="a5cc5398ff3c13be73882914b3bde7a11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cc5398ff3c13be73882914b3bde7a11">&#9670;&#160;</a></span>isDisposed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rx::Subscription::isDisposed </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True once <a class="el" href="classeve_1_1rx_1_1Subscription.html#a1d5765935732b29edd6d361e9914aa1d" title="Runs the dispose callback once; idempotent.">dispose()</a> has run (or the handle was moved from). </p>
+
+</div>
+</div>
+<a id="abf356f15b68916e9bd86c496bcf39696" name="abf356f15b68916e9bd86c496bcf39696"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf356f15b68916e9bd86c496bcf39696">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rx_1_1Subscription.html">Subscription</a> &amp; eve::rx::Subscription::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rx_1_1Subscription.html">Subscription</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8414a5a4ce41174a68d9bf8aa85736ff" name="a8414a5a4ce41174a68d9bf8aa85736ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8414a5a4ce41174a68d9bf8aa85736ff">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rx_1_1Subscription.html">Subscription</a> &amp; eve::rx::Subscription::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rx_1_1Subscription.html">Subscription</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator =. </p>
+<p>Dispose.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1rx_1_1Subscription.html#a1d5765935732b29edd6d361e9914aa1d">dispose()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/modules/rx/<a class="el" href="Rx_8h.html">Rx.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

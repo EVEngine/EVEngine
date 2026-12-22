@@ -1,0 +1,406 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::fluids::FluidParams Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1fluids.html">fluids</a></li><li class="navelem"><a class="el" href="structeve_1_1fluids_1_1FluidParams.html">FluidParams</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1fluids_1_1FluidParams-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::fluids::FluidParams Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Tuning knobs of one fluid simulation.  
+ <a href="structeve_1_1fluids_1_1FluidParams.html#details">More...</a></p>
+
+<p><code>#include &lt;FluidMath.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a4f1bffce1b28dc918c62765fcb8bf15e" id="r_a4f1bffce1b28dc918c62765fcb8bf15e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1FluidParams.html#a4f1bffce1b28dc918c62765fcb8bf15e">particleRadius</a> = 0.05<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:a4f1bffce1b28dc918c62765fcb8bf15e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resting particle radius in world units.  <br /></td></tr>
+<tr class="separator:a4f1bffce1b28dc918c62765fcb8bf15e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a02f465a4eed332247301cae9765cb5" id="r_a4a02f465a4eed332247301cae9765cb5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1FluidParams.html#a4a02f465a4eed332247301cae9765cb5">supportRadius</a> = 0.20f</td></tr>
+<tr class="memdesc:a4a02f465a4eed332247301cae9765cb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">SPH support radius h (kernel cutoff), typically 4x particleRadius.  <br /></td></tr>
+<tr class="separator:a4a02f465a4eed332247301cae9765cb5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c8a64e0be350bb6ca915624ea0384cb" id="r_a0c8a64e0be350bb6ca915624ea0384cb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1FluidParams.html#a0c8a64e0be350bb6ca915624ea0384cb">restDensity</a> = 1.0f</td></tr>
+<tr class="memdesc:a0c8a64e0be350bb6ca915624ea0384cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rest density; normalized to 1.  <br /></td></tr>
+<tr class="separator:a0c8a64e0be350bb6ca915624ea0384cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9e93b8e2079d1859c115600e6966903" id="r_ae9e93b8e2079d1859c115600e6966903"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1FluidParams.html#ae9e93b8e2079d1859c115600e6966903">gravity</a> {0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, -9.8<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="memdesc:ae9e93b8e2079d1859c115600e6966903"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gravity vector in world units / s^2.  <br /></td></tr>
+<tr class="separator:ae9e93b8e2079d1859c115600e6966903"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6bb4d83f7223a1f67a9196d43c6d43e" id="r_aa6bb4d83f7223a1f67a9196d43c6d43e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1FluidParams.html#aa6bb4d83f7223a1f67a9196d43c6d43e">viscosity</a> = 0.02<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:aa6bb4d83f7223a1f67a9196d43c6d43e"><td class="mdescLeft">&#160;</td><td class="mdescRight">XSPH viscosity strength (0 = inviscid).  <br /></td></tr>
+<tr class="separator:aa6bb4d83f7223a1f67a9196d43c6d43e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad5198f7b01e5e8bde9704114e336bc62" id="r_ad5198f7b01e5e8bde9704114e336bc62"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1FluidParams.html#ad5198f7b01e5e8bde9704114e336bc62">yieldStress</a> = 0.0f</td></tr>
+<tr class="memdesc:ad5198f7b01e5e8bde9704114e336bc62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bingham yield stress: below this shear rate particles "freeze".  <br /></td></tr>
+<tr class="separator:ad5198f7b01e5e8bde9704114e336bc62"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c4bb55cabe135366772edef43433ce8" id="r_a6c4bb55cabe135366772edef43433ce8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1FluidParams.html#a6c4bb55cabe135366772edef43433ce8">cohesion</a> = 0.0f</td></tr>
+<tr class="memdesc:a6c4bb55cabe135366772edef43433ce8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fluid-fluid cohesion strength (droplet formation).  <br /></td></tr>
+<tr class="separator:a6c4bb55cabe135366772edef43433ce8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a69a34e7474afdbde12e0223fd0ab7826" id="r_a69a34e7474afdbde12e0223fd0ab7826"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1FluidParams.html#a69a34e7474afdbde12e0223fd0ab7826">adhesion</a> = 0.0f</td></tr>
+<tr class="memdesc:a69a34e7474afdbde12e0223fd0ab7826"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fluid-surface adhesion strength (contact angle / sticking).  <br /></td></tr>
+<tr class="separator:a69a34e7474afdbde12e0223fd0ab7826"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0bd57a14822db156cad0c0e124e9fbaa" id="r_a0bd57a14822db156cad0c0e124e9fbaa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1FluidParams.html#a0bd57a14822db156cad0c0e124e9fbaa">damping</a> = 0.0f</td></tr>
+<tr class="memdesc:a0bd57a14822db156cad0c0e124e9fbaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linear air damping applied each substep.  <br /></td></tr>
+<tr class="separator:a0bd57a14822db156cad0c0e124e9fbaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf07c8a34a9a1343bd4e29a60a39a06e" id="r_aaf07c8a34a9a1343bd4e29a60a39a06e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1FluidParams.html#aaf07c8a34a9a1343bd4e29a60a39a06e">maxVelocity</a> = 20.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:aaf07c8a34a9a1343bd4e29a60a39a06e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Velocity clamp after integration.  <br /></td></tr>
+<tr class="separator:aaf07c8a34a9a1343bd4e29a60a39a06e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6682de27d563a182aa0103eaf4d1ae8" id="r_aa6682de27d563a182aa0103eaf4d1ae8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1FluidParams.html#aa6682de27d563a182aa0103eaf4d1ae8">iterations</a> = 1</td></tr>
+<tr class="memdesc:aa6682de27d563a182aa0103eaf4d1ae8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solver substeps per call to <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step(dt)</a>.  <br /></td></tr>
+<tr class="separator:aa6682de27d563a182aa0103eaf4d1ae8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a69aa817d7764d131267872afe7cb86d9" id="r_a69aa817d7764d131267872afe7cb86d9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1FluidParams.html#a69aa817d7764d131267872afe7cb86d9">pbfIterations</a> = 2</td></tr>
+<tr class="memdesc:a69aa817d7764d131267872afe7cb86d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">PBF density-constraint relaxation passes per substep.  <br /></td></tr>
+<tr class="separator:a69aa817d7764d131267872afe7cb86d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Tuning knobs of one fluid simulation. </p>
+<p>Units are normalized (mass = 1 per particle, rest density 1). The support radius defaults to 4x the particle radius, the common PBF/SPH choice, so a particle sees roughly a 2-cell neighborhood in the uniform grid. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a69a34e7474afdbde12e0223fd0ab7826" name="a69a34e7474afdbde12e0223fd0ab7826"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69a34e7474afdbde12e0223fd0ab7826">&#9670;&#160;</a></span>adhesion</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a> eve::fluids::FluidParams::adhesion = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fluid-surface adhesion strength (contact angle / sticking). </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1fluids_1_1FluidSimulator.html#a94ad195d4aa5397661f6ad338709a25a">eve::fluids::FluidSimulator::setAdhesion()</a>.</p>
+
+</div>
+</div>
+<a id="a6c4bb55cabe135366772edef43433ce8" name="a6c4bb55cabe135366772edef43433ce8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c4bb55cabe135366772edef43433ce8">&#9670;&#160;</a></span>cohesion</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a> eve::fluids::FluidParams::cohesion = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fluid-fluid cohesion strength (droplet formation). </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1fluids_1_1FluidSimulator.html#af1010e27b6eb75a6838dbb61cc09829e">eve::fluids::FluidSimulator::setCohesion()</a>.</p>
+
+</div>
+</div>
+<a id="a0bd57a14822db156cad0c0e124e9fbaa" name="a0bd57a14822db156cad0c0e124e9fbaa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0bd57a14822db156cad0c0e124e9fbaa">&#9670;&#160;</a></span>damping</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a> eve::fluids::FluidParams::damping = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Linear air damping applied each substep. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1fluids_1_1FluidSimulator.html#a90211eb8082665518d87417a1215d0a6">eve::fluids::FluidSimulator::setDamping()</a>.</p>
+
+</div>
+</div>
+<a id="ae9e93b8e2079d1859c115600e6966903" name="ae9e93b8e2079d1859c115600e6966903"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9e93b8e2079d1859c115600e6966903">&#9670;&#160;</a></span>gravity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 eve::fluids::FluidParams::gravity {0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, -9.8<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Gravity vector in world units / s^2. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1fluids_1_1FluidSimulator.html#aae4f527ee660ddcc753966de8c219d38">eve::fluids::FluidSimulator::setGravity()</a>.</p>
+
+</div>
+</div>
+<a id="aa6682de27d563a182aa0103eaf4d1ae8" name="aa6682de27d563a182aa0103eaf4d1ae8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6682de27d563a182aa0103eaf4d1ae8">&#9670;&#160;</a></span>iterations</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a> eve::fluids::FluidParams::iterations = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Solver substeps per call to <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step(dt)</a>. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1fluids_1_1FluidSimulator.html#a5f79934541c7900d8d4be3404d4b21a8">eve::fluids::FluidSimulator::step()</a>, and <a class="el" href="classeve_1_1fluids_1_1FluidSimulation.html#afe9ae050b814f17b6059e460fc0b3f3f">eve::fluids::FluidSimulation::step()</a>.</p>
+
+</div>
+</div>
+<a id="aaf07c8a34a9a1343bd4e29a60a39a06e" name="aaf07c8a34a9a1343bd4e29a60a39a06e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf07c8a34a9a1343bd4e29a60a39a06e">&#9670;&#160;</a></span>maxVelocity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a> eve::fluids::FluidParams::maxVelocity = 20.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Velocity clamp after integration. </p>
+
+</div>
+</div>
+<a id="a4f1bffce1b28dc918c62765fcb8bf15e" name="a4f1bffce1b28dc918c62765fcb8bf15e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f1bffce1b28dc918c62765fcb8bf15e">&#9670;&#160;</a></span>particleRadius</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a> eve::fluids::FluidParams::particleRadius = 0.05<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resting particle radius in world units. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1fluids__editing_1_1FluidSimulationRuntimeApplier.html#a8e3709ec107d2f8a48493a5b95e2ddb1">eve::fluids_editing::FluidSimulationRuntimeApplier::apply()</a>, <a class="el" href="classeve_1_1fluids_1_1FluidSimulator.html#a10ac335e0b080aa4f021597f9ff69b05">eve::fluids::FluidSimulator::setParticleRadius()</a>, and <a class="el" href="classeve_1_1fluids_1_1FluidSimulation.html#a5bf55dead3c57a4c6038b96cd4755ea4">eve::fluids::FluidSimulation::spawnDrop()</a>.</p>
+
+</div>
+</div>
+<a id="a69aa817d7764d131267872afe7cb86d9" name="a69aa817d7764d131267872afe7cb86d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69aa817d7764d131267872afe7cb86d9">&#9670;&#160;</a></span>pbfIterations</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a> eve::fluids::FluidParams::pbfIterations = 2</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>PBF density-constraint relaxation passes per substep. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1fluids_1_1FluidSimulator.html#a4e4e078414d6f4ac1dab49c58490c2d2">eve::fluids::FluidSimulator::setPbfIterations()</a>, and <a class="el" href="classeve_1_1fluids_1_1FluidSimulation.html#a09afbfcfe2edc5592ff7879e8c2bc5a3">eve::fluids::FluidSimulation::step()</a>.</p>
+
+</div>
+</div>
+<a id="a0c8a64e0be350bb6ca915624ea0384cb" name="a0c8a64e0be350bb6ca915624ea0384cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c8a64e0be350bb6ca915624ea0384cb">&#9670;&#160;</a></span>restDensity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a> eve::fluids::FluidParams::restDensity = 1.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rest density; normalized to 1. </p>
+
+</div>
+</div>
+<a id="a4a02f465a4eed332247301cae9765cb5" name="a4a02f465a4eed332247301cae9765cb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a02f465a4eed332247301cae9765cb5">&#9670;&#160;</a></span>supportRadius</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a> eve::fluids::FluidParams::supportRadius = 0.20f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>SPH support radius h (kernel cutoff), typically 4x particleRadius. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1fluids_1_1FluidSimulator.html#a382665a0a8fc36a440ccfaf8b5d62ad2">eve::fluids::FluidSimulator::setSdf()</a>, <a class="el" href="classeve_1_1fluids_1_1FluidSimulation.html#a503a211ff66f542cfd99ecb42cbb4248">eve::fluids::FluidSimulation::setSdf()</a>, and <a class="el" href="classeve_1_1fluids_1_1FluidSimulator.html#a94d3d9e050861a6a12bcf26b049a8085">eve::fluids::FluidSimulator::setSupportRadius()</a>.</p>
+
+</div>
+</div>
+<a id="aa6bb4d83f7223a1f67a9196d43c6d43e" name="aa6bb4d83f7223a1f67a9196d43c6d43e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6bb4d83f7223a1f67a9196d43c6d43e">&#9670;&#160;</a></span>viscosity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a> eve::fluids::FluidParams::viscosity = 0.02<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>XSPH viscosity strength (0 = inviscid). </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1fluids_1_1FluidSimulator.html#a33d25a8ad89526c928309b1d59e1b74b">eve::fluids::FluidSimulator::setViscosity()</a>.</p>
+
+</div>
+</div>
+<a id="ad5198f7b01e5e8bde9704114e336bc62" name="ad5198f7b01e5e8bde9704114e336bc62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5198f7b01e5e8bde9704114e336bc62">&#9670;&#160;</a></span>yieldStress</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a> eve::fluids::FluidParams::yieldStress = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bingham yield stress: below this shear rate particles "freeze". </p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/fluids/<a class="el" href="FluidMath_8h.html">FluidMath.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

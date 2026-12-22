@@ -1,0 +1,359 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rts::MissionObjectiveSpec Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rts.html">rts</a></li><li class="navelem"><a class="el" href="structeve_1_1rts_1_1MissionObjectiveSpec.html">MissionObjectiveSpec</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1rts_1_1MissionObjectiveSpec-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rts::MissionObjectiveSpec Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Persistent mission objective definition using stable subjects and team ids.  
+ <a href="structeve_1_1rts_1_1MissionObjectiveSpec.html#details">More...</a></p>
+
+<p><code>#include &lt;RTSTypes.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ac3353fd28aa5e741677f78494044472e" id="r_ac3353fd28aa5e741677f78494044472e"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionObjectiveSpec.html#ac3353fd28aa5e741677f78494044472e">id</a></td></tr>
+<tr class="separator:ac3353fd28aa5e741677f78494044472e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3fee1d9d7c021192a5ce2fc179dc0d46" id="r_a3fee1d9d7c021192a5ce2fc179dc0d46"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1rts.html#a166de424a768edfd072bc7d3c84adfff">MissionObjectiveKind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionObjectiveSpec.html#a3fee1d9d7c021192a5ce2fc179dc0d46">kind</a> = <a class="el" href="namespaceeve_1_1rts.html#a166de424a768edfd072bc7d3c84adfffa906eda36579fc99851155f815cc4c3ba">MissionObjectiveKind::EliminateFaction</a></td></tr>
+<tr class="separator:a3fee1d9d7c021192a5ce2fc179dc0d46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae71d68de3d6fef6bbc46cc1b6adcf012" id="r_ae71d68de3d6fef6bbc46cc1b6adcf012"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionObjectiveSpec.html#ae71d68de3d6fef6bbc46cc1b6adcf012">beneficiaryTeam</a> = 0</td></tr>
+<tr class="separator:ae71d68de3d6fef6bbc46cc1b6adcf012"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90adb46635296d56c077a37190a63721" id="r_a90adb46635296d56c077a37190a63721"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionObjectiveSpec.html#a90adb46635296d56c077a37190a63721">targetFaction</a></td></tr>
+<tr class="separator:a90adb46635296d56c077a37190a63721"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75bc43977903ed0bcb613930a7ed2a69" id="r_a75bc43977903ed0bcb613930a7ed2a69"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionObjectiveSpec.html#a75bc43977903ed0bcb613930a7ed2a69">targetSubject</a></td></tr>
+<tr class="separator:a75bc43977903ed0bcb613930a7ed2a69"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd180eba8277d2b1a506d7670b3d3eae" id="r_abd180eba8277d2b1a506d7670b3d3eae"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionObjectiveSpec.html#abd180eba8277d2b1a506d7670b3d3eae">archetype</a></td></tr>
+<tr class="separator:abd180eba8277d2b1a506d7670b3d3eae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca253828b625286e87e0c3a2fd9868bb" id="r_aca253828b625286e87e0c3a2fd9868bb"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionObjectiveSpec.html#aca253828b625286e87e0c3a2fd9868bb">resourceType</a></td></tr>
+<tr class="separator:aca253828b625286e87e0c3a2fd9868bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b21d16e94917a0a2924fb245c01aabc" id="r_a7b21d16e94917a0a2924fb245c01aabc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionObjectiveSpec.html#a7b21d16e94917a0a2924fb245c01aabc">requiredDuration</a> {}</td></tr>
+<tr class="separator:a7b21d16e94917a0a2924fb245c01aabc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb57c31281cfced6a5f83ae3418b643d" id="r_acb57c31281cfced6a5f83ae3418b643d"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionObjectiveSpec.html#acb57c31281cfced6a5f83ae3418b643d">targetValue</a> = 0.0</td></tr>
+<tr class="separator:acb57c31281cfced6a5f83ae3418b643d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39af71a6ca690290f04166c108af38b3" id="r_a39af71a6ca690290f04166c108af38b3"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionObjectiveSpec.html#a39af71a6ca690290f04166c108af38b3">requiredSubjects</a></td></tr>
+<tr class="separator:a39af71a6ca690290f04166c108af38b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5a51b3f840f1168535e93d103853b645" id="r_a5a51b3f840f1168535e93d103853b645"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionObjectiveSpec.html#a5a51b3f840f1168535e93d103853b645">endsMatch</a> = true</td></tr>
+<tr class="memdesc:a5a51b3f840f1168535e93d103853b645"><td class="mdescLeft">&#160;</td><td class="mdescRight">Completing this objective finishes the match for the beneficiary team.  <br /></td></tr>
+<tr class="separator:a5a51b3f840f1168535e93d103853b645"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a52631e3a715af29d42d2d201ef8bcc" id="r_a6a52631e3a715af29d42d2d201ef8bcc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1MissionObjectiveSpec.html#a6a52631e3a715af29d42d2d201ef8bcc">failsMatch</a> = true</td></tr>
+<tr class="memdesc:a6a52631e3a715af29d42d2d201ef8bcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Failing this objective finishes the match as a mission failure (winningTeam = -1).  <br /></td></tr>
+<tr class="separator:a6a52631e3a715af29d42d2d201ef8bcc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Persistent mission objective definition using stable subjects and team ids. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="abd180eba8277d2b1a506d7670b3d3eae" name="abd180eba8277d2b1a506d7670b3d3eae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd180eba8277d2b1a506d7670b3d3eae">&#9670;&#160;</a></span>archetype</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rts::MissionObjectiveSpec::archetype</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae71d68de3d6fef6bbc46cc1b6adcf012" name="ae71d68de3d6fef6bbc46cc1b6adcf012"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae71d68de3d6fef6bbc46cc1b6adcf012">&#9670;&#160;</a></span>beneficiaryTeam</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rts::MissionObjectiveSpec::beneficiaryTeam = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5a51b3f840f1168535e93d103853b645" name="a5a51b3f840f1168535e93d103853b645"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a51b3f840f1168535e93d103853b645">&#9670;&#160;</a></span>endsMatch</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::MissionObjectiveSpec::endsMatch = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Completing this objective finishes the match for the beneficiary team. </p>
+
+</div>
+</div>
+<a id="a6a52631e3a715af29d42d2d201ef8bcc" name="a6a52631e3a715af29d42d2d201ef8bcc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a52631e3a715af29d42d2d201ef8bcc">&#9670;&#160;</a></span>failsMatch</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::MissionObjectiveSpec::failsMatch = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Failing this objective finishes the match as a mission failure (winningTeam = -1). </p>
+
+</div>
+</div>
+<a id="ac3353fd28aa5e741677f78494044472e" name="ac3353fd28aa5e741677f78494044472e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3353fd28aa5e741677f78494044472e">&#9670;&#160;</a></span>id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rts::MissionObjectiveSpec::id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3fee1d9d7c021192a5ce2fc179dc0d46" name="a3fee1d9d7c021192a5ce2fc179dc0d46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fee1d9d7c021192a5ce2fc179dc0d46">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1rts.html#a166de424a768edfd072bc7d3c84adfff">MissionObjectiveKind</a> eve::rts::MissionObjectiveSpec::kind = <a class="el" href="namespaceeve_1_1rts.html#a166de424a768edfd072bc7d3c84adfffa906eda36579fc99851155f815cc4c3ba">MissionObjectiveKind::EliminateFaction</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7b21d16e94917a0a2924fb245c01aabc" name="a7b21d16e94917a0a2924fb245c01aabc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b21d16e94917a0a2924fb245c01aabc">&#9670;&#160;</a></span>requiredDuration</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Duration.html">Duration</a> eve::rts::MissionObjectiveSpec::requiredDuration {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a39af71a6ca690290f04166c108af38b3" name="a39af71a6ca690290f04166c108af38b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39af71a6ca690290f04166c108af38b3">&#9670;&#160;</a></span>requiredSubjects</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&gt; eve::rts::MissionObjectiveSpec::requiredSubjects</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1MatchSystem.html#a4d9b1633ae095ad707cf970b6a8ec6b9">eve::rts::MatchSystem::addObjective()</a>.</p>
+
+</div>
+</div>
+<a id="aca253828b625286e87e0c3a2fd9868bb" name="aca253828b625286e87e0c3a2fd9868bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca253828b625286e87e0c3a2fd9868bb">&#9670;&#160;</a></span>resourceType</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rts::MissionObjectiveSpec::resourceType</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a90adb46635296d56c077a37190a63721" name="a90adb46635296d56c077a37190a63721"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90adb46635296d56c077a37190a63721">&#9670;&#160;</a></span>targetFaction</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> eve::rts::MissionObjectiveSpec::targetFaction</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a75bc43977903ed0bcb613930a7ed2a69" name="a75bc43977903ed0bcb613930a7ed2a69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75bc43977903ed0bcb613930a7ed2a69">&#9670;&#160;</a></span>targetSubject</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> eve::rts::MissionObjectiveSpec::targetSubject</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acb57c31281cfced6a5f83ae3418b643d" name="acb57c31281cfced6a5f83ae3418b643d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb57c31281cfced6a5f83ae3418b643d">&#9670;&#160;</a></span>targetValue</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::rts::MissionObjectiveSpec::targetValue = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/rts/<a class="el" href="RTSTypes_8h.html">RTSTypes.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

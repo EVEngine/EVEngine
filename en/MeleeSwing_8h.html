@@ -1,0 +1,240 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/pixelfx/MeleeSwing.h File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li><li class="navelem"><a class="el" href="dir_cbebcd77d9716f882f0771f4906a603e.html">pixelfx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">MeleeSwing.h File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;type_traits&gt;</code><br />
+<code>#include &quot;<a class="el" href="stylize_2pixelfx_2Simulation_8h.html">stylize/pixelfx/Simulation.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html">eve::stylize::pixelfx::melee::Swing</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owned source swing geometry; fixed per prepared recipe, no retained painter/actor.  <a href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Travel.html">eve::stylize::pixelfx::melee::Travel</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owned edge position, finite-difference unit tangent and in-plane angle.  <a href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Travel.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Slash.html">eve::stylize::pixelfx::melee::Slash</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owned source slash geometry/timing; its material ramp is owned by the prepared kernel.  <a href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Slash.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Stone.html">eve::stylize::pixelfx::melee::Stone</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source stone material shades derived from one raw packed body color.  <a href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Stone.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Spike.html">eve::stylize::pixelfx::melee::Spike</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owned source comic-star ray geometry, independent of painter lifetime.  <a href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Spike.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Crack.html">eve::stylize::pixelfx::melee::Crack</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owned source crack polyline and authored fork start fraction.  <a href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Crack.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize" id="r_namespaceeve_1_1stylize"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html">eve::stylize</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize_1_1pixelfx" id="r_namespaceeve_1_1stylize_1_1pixelfx"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">eve::stylize::pixelfx</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize_1_1pixelfx_1_1melee" id="r_namespaceeve_1_1stylize_1_1pixelfx_1_1melee"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html">eve::stylize::pixelfx::melee</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a0986640d285d758262804e6b79816506" id="r_a0986640d285d758262804e6b79816506"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html">Swing</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#a0986640d285d758262804e6b79816506">eve::stylize::pixelfx::melee::through</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, double <a class="el" href="PortableWorldSnapshot_8cpp.html#ab8ef1bf8a70cc07c6d55823c390a7e76">angle</a>, double <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, double <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, double span, double <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a78ee29f7fde2517c7b53b9b3b8732bb7">at</a>=.55)</td></tr>
+<tr class="memdesc:a0986640d285d758262804e6b79816506"><td class="mdescLeft">&#160;</td><td class="mdescRight">Own a source circle passing through a point at an authored fraction of the span.  <br /></td></tr>
+<tr class="separator:a0986640d285d758262804e6b79816506"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a343551c329fac469919e796f78ae81b3" id="r_a343551c329fac469919e796f78ae81b3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#a343551c329fac469919e796f78ae81b3">eve::stylize::pixelfx::melee::onSwing</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html">Swing</a> &amp;<a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, double <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, double <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>)</td></tr>
+<tr class="memdesc:a343551c329fac469919e796f78ae81b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample screen coordinates at a source plane radius and swept angle.  <br /></td></tr>
+<tr class="separator:a343551c329fac469919e796f78ae81b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad34156a8e5adc6b949532a04218dff40" id="r_ad34156a8e5adc6b949532a04218dff40"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Travel.html">Travel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#ad34156a8e5adc6b949532a04218dff40">eve::stylize::pixelfx::melee::travel</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html">Swing</a> &amp;<a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, double <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>)</td></tr>
+<tr class="memdesc:ad34156a8e5adc6b949532a04218dff40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the original finite-difference tangent, including zero-length denominator semantics.  <br /></td></tr>
+<tr class="separator:ad34156a8e5adc6b949532a04218dff40"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43d251b64a8cef7ee20b484e9059df82" id="r_a43d251b64a8cef7ee20b484e9059df82"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#a43d251b64a8cef7ee20b484e9059df82">eve::stylize::pixelfx::melee::plane</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html">Swing</a> &amp;<a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="memdesc:a43d251b64a8cef7ee20b484e9059df82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Invert the source ellipse/cone at a screen position without reassociating the quadratic.  <br /></td></tr>
+<tr class="separator:a43d251b64a8cef7ee20b484e9059df82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4a51192b3d416c3951a53210b248c0e" id="r_ad4a51192b3d416c3951a53210b248c0e"><td class="memTemplParams" colspan="2">template&lt;class Shader &gt; </td></tr>
+<tr class="memitem:ad4a51192b3d416c3951a53210b248c0e"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#ad4a51192b3d416c3951a53210b248c0e">eve::stylize::pixelfx::melee::smear</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html">Swing</a> &amp;<a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, double u0, double u1, double <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, Shader <a class="el" href="FlamePillar_8cpp.html#a754748a316e03414b75446a19e031fdd">shade</a>, int half=0, double <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#ade6a86bbd7890b84c673b94136b8b473">pad</a>=1)</td></tr>
+<tr class="memdesc:ad4a51192b3d416c3951a53210b248c0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raster a source swing band through a synchronous trusted typed shader; no callback retained. @cost Work scales with the clipped swing bounds per explicit draw; no geometry allocation.  <br /></td></tr>
+<tr class="separator:ad4a51192b3d416c3951a53210b248c0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1141f44aae5950643b41e5f1451d050" id="r_ad1141f44aae5950643b41e5f1451d050"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </td></tr>
+<tr class="memitem:ad1141f44aae5950643b41e5f1451d050"><td class="memTemplItemLeft" align="right" valign="top">auto&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#ad1141f44aae5950643b41e5f1451d050">eve::stylize::pixelfx::melee::sample</a> (const <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, double <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>)</td></tr>
+<tr class="memdesc:ad1141f44aae5950643b41e5f1451d050"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample a known compiled value or function synchronously, without type-erased dispatch.  <br /></td></tr>
+<tr class="separator:ad1141f44aae5950643b41e5f1451d050"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a72af0e1afeaff18f20952c32980f2601" id="r_a72af0e1afeaff18f20952c32980f2601"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="namespaceeve.html#aa24f76aa08bfbd65db55962a5177d8ef">Color</a> , class Gain &gt; </td></tr>
+<tr class="memitem:a72af0e1afeaff18f20952c32980f2601"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#a72af0e1afeaff18f20952c32980f2601">eve::stylize::pixelfx::melee::trace</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html">Swing</a> &amp;<a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, double <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, double u0, double u1, const <a class="el" href="namespaceeve.html#aa24f76aa08bfbd65db55962a5177d8ef">Color</a> &amp;<a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, const Gain &amp;<a class="el" href="VehicleTires3D_8cpp.html#ac7b389a0254ed87600f959a5f6d58ab0">gain</a>, int half=0, double <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>=.6)</td></tr>
+<tr class="memdesc:a72af0e1afeaff18f20952c32980f2601"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw source dotted arc traces; compiled color/gain callables are borrowed synchronously. @cost Linear in traced arc length divided by authored step per draw; no retained callbacks or allocation.  <br /></td></tr>
+<tr class="separator:a72af0e1afeaff18f20952c32980f2601"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac1835f230e0512c5e5dc7810bd833ccd" id="r_ac1835f230e0512c5e5dc7810bd833ccd"><td class="memTemplParams" colspan="2">template&lt;class Gain &gt; </td></tr>
+<tr class="memitem:ac1835f230e0512c5e5dc7810bd833ccd"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#ac1835f230e0512c5e5dc7810bd833ccd">eve::stylize::pixelfx::melee::glowAlong</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Swing.html">Swing</a> &amp;<a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, double <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, double u0, double u1, double glowRadius, uint32_t <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, const Gain &amp;<a class="el" href="VehicleTires3D_8cpp.html#ac7b389a0254ed87600f959a5f6d58ab0">gain</a>, int half=0, double <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>=.35)</td></tr>
+<tr class="memdesc:ac1835f230e0512c5e5dc7810bd833ccd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw lights riding a source swing, with a synchronous trusted gain function/value. @cost Linear in swept angle divided by authored step per draw, multiplied by glow footprint.  <br /></td></tr>
+<tr class="separator:ac1835f230e0512c5e5dc7810bd833ccd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0d1ef4d5493f4014baf065695692eb11" id="r_a0d1ef4d5493f4014baf065695692eb11"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#a0d1ef4d5493f4014baf065695692eb11">eve::stylize::pixelfx::melee::slash</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Slash.html">Slash</a> &amp;slash, double <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, std::span&lt; const uint32_t &gt; <a class="el" href="IceShatter_8cpp.html#abbd628111342a0d31f1ebc073b90fbff">ramp</a>, int half=0)</td></tr>
+<tr class="memdesc:a0d1ef4d5493f4014baf065695692eb11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the original expanding/closing crescent and dotted trace from trusted prepared geometry. @cost Clipped band raster plus arc lights per explicit draw, reusing geometry and borrowed immutable ramp.  <br /></td></tr>
+<tr class="separator:a0d1ef4d5493f4014baf065695692eb11"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe3c03385101a85b4297bd0e04c3fd3e" id="r_abe3c03385101a85b4297bd0e04c3fd3e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Travel.html">Travel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#abe3c03385101a85b4297bd0e04c3fd3e">eve::stylize::pixelfx::melee::slashEnd</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Slash.html">Slash</a> &amp;<a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>)</td></tr>
+<tr class="memdesc:abe3c03385101a85b4297bd0e04c3fd3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the slash's final edge tangent using the original inward radius offset.  <br /></td></tr>
+<tr class="separator:abe3c03385101a85b4297bd0e04c3fd3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a46c3480160a4be1c7a7b779ca980c995" id="r_a46c3480160a4be1c7a7b779ca980c995"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Stone.html">Stone</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#a46c3480160a4be1c7a7b779ca980c995">eve::stylize::pixelfx::melee::stone</a> (uint32_t <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>)</td></tr>
+<tr class="memdesc:a46c3480160a4be1c7a7b779ca980c995"><td class="mdescLeft">&#160;</td><td class="mdescRight">Derive the original stone ramp synchronously; preserve raw body alpha bits and zero.  <br /></td></tr>
+<tr class="separator:a46c3480160a4be1c7a7b779ca980c995"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7cdad81afe098e86b577f80731f0188" id="r_ae7cdad81afe098e86b577f80731f0188"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#ae7cdad81afe098e86b577f80731f0188">eve::stylize::pixelfx::melee::shavings</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Particles.html">Particles</a> &amp;<a class="el" href="Achievement_8cpp.html#ad106bb14db3f6052702ba7436619fb94">ps</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;<a class="el" href="Achievement_8cpp.html#a9aee8b16f4c2f21fdebf0ecb0b514b96">rng</a>, const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Slash.html">Slash</a> &amp;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#a0d1ef4d5493f4014baf065695692eb11">slash</a>, int <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, std::span&lt; const uint32_t &gt; <a class="el" href="MotionScriptBindings_8cpp.html#a1a84225f3145cc3b31dc8cb04acb1d35">colors</a>, double <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>=.3)</td></tr>
+<tr class="memdesc:ae7cdad81afe098e86b577f80731f0188"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emit source edge shavings with ordered draws from the caller-owned RNG.  <br /></td></tr>
+<tr class="separator:ae7cdad81afe098e86b577f80731f0188"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafd58ad3fadb992bcc3e32ca8657172c" id="r_aafd58ad3fadb992bcc3e32ca8657172c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#aafd58ad3fadb992bcc3e32ca8657172c">eve::stylize::pixelfx::melee::sliver</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, double <a class="el" href="PortableWorldSnapshot_8cpp.html#ab8ef1bf8a70cc07c6d55823c390a7e76">angle</a>, double <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, double <a class="el" href="DaggerFlurry_8cpp.html#aa2c54d661ef437d53384884b3e355499">arc</a>, uint32_t <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, double <a class="el" href="VehicleTires3D_8cpp.html#ac7b389a0254ed87600f959a5f6d58ab0">gain</a>)</td></tr>
+<tr class="memdesc:aafd58ad3fadb992bcc3e32ca8657172c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a source flying arc sliver through the synchronous painter borrow. @cost Linear in arc length and authored ribbon width per explicit draw, with no allocation.  <br /></td></tr>
+<tr class="separator:aafd58ad3fadb992bcc3e32ca8657172c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7cb7384dc6caf7d5878a9e11a0487755" id="r_a7cb7384dc6caf7d5878a9e11a0487755"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#a7cb7384dc6caf7d5878a9e11a0487755">eve::stylize::pixelfx::melee::star</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Spike.html">Spike</a> &gt; <a class="el" href="AcidSplash_8cpp.html#a32f2bcaf9b9ded96fd920e04d1bb98f7">spikes</a>, double sc, double <a class="el" href="DarkExplosion_8cpp.html#aa78c78a33ff8aacecd1105f94444acd3">th</a>, uint32_t <a class="el" href="FireworkBurst_8cpp.html#a97ca34e6974f66d594be51b7070d3774">core</a>, uint32_t <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, uint32_t <a class="el" href="ImpactFrame_8cpp.html#a0243bba2167b2e826597d060f34f3f2e">inner</a>, uint32_t <a class="el" href="BulletImpact_8cpp.html#ad6685ff98a121da79ebbea413e3b5b71">rim</a>)</td></tr>
+<tr class="memdesc:a7cb7384dc6caf7d5878a9e11a0487755"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the original three-pass comic impact star synchronously. @cost Linear in authored ray area across three raster passes per explicit draw; no allocation.  <br /></td></tr>
+<tr class="separator:a7cb7384dc6caf7d5878a9e11a0487755"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fb2602ef8df8bfdf19c66682040c807" id="r_a0fb2602ef8df8bfdf19c66682040c807"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Crack.html">Crack</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#a0fb2602ef8df8bfdf19c66682040c807">eve::stylize::pixelfx::melee::cracks</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Rng.html">Rng</a> &amp;<a class="el" href="Achievement_8cpp.html#a9aee8b16f4c2f21fdebf0ecb0b514b96">rng</a>, double <a class="el" href="Confetti_8cpp.html#ae553c80321ef2d7c454cc4f62b42d0d1">x0</a>, int <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, double <a class="el" href="FireRing_8cpp.html#af1dde4c00684a95d916f399ec9b0178a">reach</a>, double <a class="el" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a>=7, double <a class="el" href="Shadow_8cpp.html#ab881305da614121cd59b58172248c151">bias</a>=.3)</td></tr>
+<tr class="memdesc:a0fb2602ef8df8bfdf19c66682040c807"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct source floor cracks once from the caller-owned RNG. @cost Linear in authored crack reach and fork count per program preparation; amortized over its draws.  <br /></td></tr>
+<tr class="separator:a0fb2602ef8df8bfdf19c66682040c807"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d0613c6be54dbadcd1791351511225d" id="r_a9d0613c6be54dbadcd1791351511225d"><td class="memTemplParams" colspan="2">template&lt;class Fn &gt; </td></tr>
+<tr class="memitem:a9d0613c6be54dbadcd1791351511225d"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#a9d0613c6be54dbadcd1791351511225d">eve::stylize::pixelfx::melee::along</a> (std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt; <a class="el" href="PrimitiveDrawList_8cpp.html#a294aae2204c93b7ba3628b25f45967cd">points</a>, double <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, Fn <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:a9d0613c6be54dbadcd1791351511225d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Visit a borrowed source polyline prefix with a trusted compiled synchronous callback. @cost Linear in visited segments per explicit draw; no allocation or retained callback.  <br /></td></tr>
+<tr class="separator:a9d0613c6be54dbadcd1791351511225d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad9032b7dd7e6818e90afa8a6ae565ad0" id="r_ad9032b7dd7e6818e90afa8a6ae565ad0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#ad9032b7dd7e6818e90afa8a6ae565ad0">eve::stylize::pixelfx::melee::rock</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Debris.html">Debris</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1melee_1_1Stone.html">Stone</a> &amp;<a class="el" href="FlamePillar_8cpp.html#a689209fa71a8cdaccb5106508ea4cbdd">st</a>)</td></tr>
+<tr class="memdesc:ad9032b7dd7e6818e90afa8a6ae565ad0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shade a borrowed source tumbling rock with its owned stone ramp. @cost Linear in clipped rock bounding area per explicit draw; no allocation or retained data.  <br /></td></tr>
+<tr class="separator:ad9032b7dd7e6818e90afa8a6ae565ad0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

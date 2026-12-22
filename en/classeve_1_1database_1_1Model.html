@@ -1,0 +1,356 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::database::Model Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1database.html">database</a></li><li class="navelem"><a class="el" href="classeve_1_1database_1_1Model.html">Model</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1database_1_1Model-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::database::Model Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> ORM model exposed to Squirrel.  
+ <a href="classeve_1_1database_1_1Model.html#details">More...</a></p>
+
+<p><code>#include &lt;Database.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aef9a97742329ff834a20a89502aae290" id="r_aef9a97742329ff834a20a89502aae290"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1database_1_1Model.html#aef9a97742329ff834a20a89502aae290">Model</a> (<a class="el" href="classeve_1_1database_1_1Connection.html">Connection</a> *connection, std::string <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, std::string primaryKey)</td></tr>
+<tr class="memdesc:aef9a97742329ff834a20a89502aae290"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1database_1_1Model.html" title="Runtime ORM model exposed to Squirrel.">Model</a>.  <br /></td></tr>
+<tr class="separator:aef9a97742329ff834a20a89502aae290"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7faac3a9ae10dbf88bf4a8b58deaad29" id="r_a7faac3a9ae10dbf88bf4a8b58deaad29"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1database_1_1Model.html#a7faac3a9ae10dbf88bf4a8b58deaad29">insertJson</a> (const std::string &amp;json)</td></tr>
+<tr class="memdesc:a7faac3a9ae10dbf88bf4a8b58deaad29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts json.  <br /></td></tr>
+<tr class="separator:a7faac3a9ae10dbf88bf4a8b58deaad29"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a164a52e94ad3b7bd202ccfbe3a307f33" id="r_a164a52e94ad3b7bd202ccfbe3a307f33"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1database_1_1Model.html#a164a52e94ad3b7bd202ccfbe3a307f33">allJson</a> ()</td></tr>
+<tr class="memdesc:a164a52e94ad3b7bd202ccfbe3a307f33"><td class="mdescLeft">&#160;</td><td class="mdescRight">All json.  <br /></td></tr>
+<tr class="separator:a164a52e94ad3b7bd202ccfbe3a307f33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afcd123a3e6bf050af705fda97847baf4" id="r_afcd123a3e6bf050af705fda97847baf4"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1database_1_1Model.html#afcd123a3e6bf050af705fda97847baf4">findJson</a> (const std::string &amp;idJson)</td></tr>
+<tr class="memdesc:afcd123a3e6bf050af705fda97847baf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds json.  <br /></td></tr>
+<tr class="separator:afcd123a3e6bf050af705fda97847baf4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a370d41b0c10b5159a43a3b8b348a5674" id="r_a370d41b0c10b5159a43a3b8b348a5674"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1database_1_1Model.html#a370d41b0c10b5159a43a3b8b348a5674">updateJson</a> (const std::string &amp;idJson, const std::string &amp;json)</td></tr>
+<tr class="memdesc:a370d41b0c10b5159a43a3b8b348a5674"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates json.  <br /></td></tr>
+<tr class="separator:a370d41b0c10b5159a43a3b8b348a5674"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0d4244e94c989a355b56058914177b9" id="r_ae0d4244e94c989a355b56058914177b9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1database_1_1Model.html#ae0d4244e94c989a355b56058914177b9">remove</a> (const std::string &amp;idJson)</td></tr>
+<tr class="memdesc:ae0d4244e94c989a355b56058914177b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes remove.  <br /></td></tr>
+<tr class="separator:ae0d4244e94c989a355b56058914177b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a12b5d4a7fb40b9ed5013deb8d0116e86" id="r_a12b5d4a7fb40b9ed5013deb8d0116e86"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1database_1_1Query.html">Query</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1database_1_1Model.html#a12b5d4a7fb40b9ed5013deb8d0116e86">query</a> ()</td></tr>
+<tr class="memdesc:a12b5d4a7fb40b9ed5013deb8d0116e86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queries query.  <br /></td></tr>
+<tr class="separator:a12b5d4a7fb40b9ed5013deb8d0116e86"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> ORM model exposed to Squirrel. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aef9a97742329ff834a20a89502aae290" name="aef9a97742329ff834a20a89502aae290"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef9a97742329ff834a20a89502aae290">&#9670;&#160;</a></span>Model()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::database::Model::Model </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1database_1_1Connection.html">Connection</a> *&#160;</td>
+          <td class="paramname"><em>connection</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>table</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>primaryKey</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1database_1_1Model.html" title="Runtime ORM model exposed to Squirrel.">Model</a>. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a164a52e94ad3b7bd202ccfbe3a307f33" name="a164a52e94ad3b7bd202ccfbe3a307f33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a164a52e94ad3b7bd202ccfbe3a307f33">&#9670;&#160;</a></span>allJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::database::Model::allJson </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>All json. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1database_1_1Connection.html#a2baffe63517f3189512956eca91f2463">eve::database::Connection::queryJson()</a>.</p>
+
+</div>
+</div>
+<a id="afcd123a3e6bf050af705fda97847baf4" name="afcd123a3e6bf050af705fda97847baf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcd123a3e6bf050af705fda97847baf4">&#9670;&#160;</a></span>findJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::database::Model::findJson </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>idJson</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds json. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1database_1_1Connection.html#a74d53f16645d1d0fa6b76e3aa48086ef">eve::database::Connection::queryByKey()</a>.</p>
+
+</div>
+</div>
+<a id="a7faac3a9ae10dbf88bf4a8b58deaad29" name="a7faac3a9ae10dbf88bf4a8b58deaad29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7faac3a9ae10dbf88bf4a8b58deaad29">&#9670;&#160;</a></span>insertJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::database::Model::insertJson </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>json</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inserts json. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1database_1_1Connection.html#af6ad14c11d0b5920c9c5c758208d7b4f">eve::database::Connection::insertJson()</a>.</p>
+
+</div>
+</div>
+<a id="a12b5d4a7fb40b9ed5013deb8d0116e86" name="a12b5d4a7fb40b9ed5013deb8d0116e86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12b5d4a7fb40b9ed5013deb8d0116e86">&#9670;&#160;</a></span>query()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1database_1_1Query.html">Query</a> * eve::database::Model::query </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Queries query. </p>
+
+</div>
+</div>
+<a id="ae0d4244e94c989a355b56058914177b9" name="ae0d4244e94c989a355b56058914177b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0d4244e94c989a355b56058914177b9">&#9670;&#160;</a></span>remove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::database::Model::remove </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>idJson</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Removes remove. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1database_1_1Connection.html#ab3c4404d74125ea43071147a2c76920b">eve::database::Connection::removeByKey()</a>.</p>
+
+</div>
+</div>
+<a id="a370d41b0c10b5159a43a3b8b348a5674" name="a370d41b0c10b5159a43a3b8b348a5674"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a370d41b0c10b5159a43a3b8b348a5674">&#9670;&#160;</a></span>updateJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::database::Model::updateJson </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>idJson</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>json</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Updates json. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1database_1_1Connection.html#affe6cbcb84f4c5998177956a72073565">eve::database::Connection::updateByKey()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/database/<a class="el" href="Database_8h.html">Database.h</a></li>
+<li>src/modules/database/<a class="el" href="Database_8cpp.html">Database.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

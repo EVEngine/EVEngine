@@ -1,0 +1,272 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rts::RTSFrameState Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rts.html">rts</a></li><li class="navelem"><a class="el" href="structeve_1_1rts_1_1RTSFrameState.html">RTSFrameState</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1rts_1_1RTSFrameState-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rts::RTSFrameState Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Detached native event queues and their exact publication cursors; no providers or ECS handles.  
+ <a href="structeve_1_1rts_1_1RTSFrameState.html#details">More...</a></p>
+
+<p><code>#include &lt;RTS.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a26bdccdcceccbcee32915cc34229c1f0" id="r_a26bdccdcceccbcee32915cc34229c1f0"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1rts_1_1RTSFrameDamageEvent.html">RTSFrameDamageEvent</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSFrameState.html#a26bdccdcceccbcee32915cc34229c1f0">damage</a></td></tr>
+<tr class="separator:a26bdccdcceccbcee32915cc34229c1f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad413943df7fe4872e69eb75bb9607a89" id="r_ad413943df7fe4872e69eb75bb9607a89"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1rts_1_1RTSFrameCombatEvent.html">RTSFrameCombatEvent</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSFrameState.html#ad413943df7fe4872e69eb75bb9607a89">combat</a></td></tr>
+<tr class="separator:ad413943df7fe4872e69eb75bb9607a89"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59170c3eb63b5ca841b574809816132b" id="r_a59170c3eb63b5ca841b574809816132b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1rts_1_1RTSFrameLifecycleEvent.html">RTSFrameLifecycleEvent</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSFrameState.html#a59170c3eb63b5ca841b574809816132b">lifecycle</a></td></tr>
+<tr class="separator:a59170c3eb63b5ca841b574809816132b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa15b7ee9f4d164dae65dee636284eb10" id="r_aa15b7ee9f4d164dae65dee636284eb10"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSFrameState.html#aa15b7ee9f4d164dae65dee636284eb10">sequence</a> = 0</td></tr>
+<tr class="separator:aa15b7ee9f4d164dae65dee636284eb10"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c24e44c51ac2b012b37566d5b48753e" id="r_a9c24e44c51ac2b012b37566d5b48753e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSFrameState.html#a9c24e44c51ac2b012b37566d5b48753e">preserveOnNextStep</a> = false</td></tr>
+<tr class="separator:a9c24e44c51ac2b012b37566d5b48753e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c94f15922f610d858c6c9025f1c64c3" id="r_a6c94f15922f610d858c6c9025f1c64c3"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1GameplayEvent.html">GameplayEvent</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSFrameState.html#a6c94f15922f610d858c6c9025f1c64c3">gameplay</a></td></tr>
+<tr class="separator:a6c94f15922f610d858c6c9025f1c64c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6679f17549f20deb56221ba5845fc910" id="r_a6679f17549f20deb56221ba5845fc910"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSFrameState.html#a6679f17549f20deb56221ba5845fc910">nextGameplaySequence</a> = 1</td></tr>
+<tr class="separator:a6679f17549f20deb56221ba5845fc910"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Detached native event queues and their exact publication cursors; no providers or ECS handles. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>In-memory participant only. Domain clocks, simulation caches and consumer acknowledgements are separate. </dd></dl>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="ad413943df7fe4872e69eb75bb9607a89" name="ad413943df7fe4872e69eb75bb9607a89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad413943df7fe4872e69eb75bb9607a89">&#9670;&#160;</a></span>combat</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1rts_1_1RTSFrameCombatEvent.html">RTSFrameCombatEvent</a>&gt; eve::rts::RTSFrameState::combat</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a26bdccdcceccbcee32915cc34229c1f0" name="a26bdccdcceccbcee32915cc34229c1f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26bdccdcceccbcee32915cc34229c1f0">&#9670;&#160;</a></span>damage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1rts_1_1RTSFrameDamageEvent.html">RTSFrameDamageEvent</a>&gt; eve::rts::RTSFrameState::damage</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6c94f15922f610d858c6c9025f1c64c3" name="a6c94f15922f610d858c6c9025f1c64c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c94f15922f610d858c6c9025f1c64c3">&#9670;&#160;</a></span>gameplay</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1GameplayEvent.html">GameplayEvent</a>&gt; eve::rts::RTSFrameState::gameplay</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a59170c3eb63b5ca841b574809816132b" name="a59170c3eb63b5ca841b574809816132b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59170c3eb63b5ca841b574809816132b">&#9670;&#160;</a></span>lifecycle</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1rts_1_1RTSFrameLifecycleEvent.html">RTSFrameLifecycleEvent</a>&gt; eve::rts::RTSFrameState::lifecycle</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6679f17549f20deb56221ba5845fc910" name="a6679f17549f20deb56221ba5845fc910"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6679f17549f20deb56221ba5845fc910">&#9670;&#160;</a></span>nextGameplaySequence</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::rts::RTSFrameState::nextGameplaySequence = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9c24e44c51ac2b012b37566d5b48753e" name="a9c24e44c51ac2b012b37566d5b48753e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c24e44c51ac2b012b37566d5b48753e">&#9670;&#160;</a></span>preserveOnNextStep</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts::RTSFrameState::preserveOnNextStep = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa15b7ee9f4d164dae65dee636284eb10" name="aa15b7ee9f4d164dae65dee636284eb10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa15b7ee9f4d164dae65dee636284eb10">&#9670;&#160;</a></span>sequence</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::rts::RTSFrameState::sequence = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/rts/<a class="el" href="RTS_8h.html">RTS.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

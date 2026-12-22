@@ -1,0 +1,339 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::SkyCelestialLayer Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html">SkyCelestialLayer</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
+<a href="structeve_1_1graphics_1_1SkyCelestialLayer-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::SkyCelestialLayer Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;SkyAtmospherePass.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ae7dbdaf852f840b7fcae6c2fc8c61226" id="r_ae7dbdaf852f840b7fcae6c2fc8c61226"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a74b09fdcf18b26aea79409bf319c562c">EVENGINE_API_BACKENDS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#ae7dbdaf852f840b7fcae6c2fc8c61226">validate</a> () const</td></tr>
+<tr class="separator:ae7dbdaf852f840b7fcae6c2fc8c61226"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ab1b69afc0c4b166f21f5aa219b62d4c0" id="r_ab1b69afc0c4b166f21f5aa219b62d4c0"><td class="memItemLeft" align="right" valign="top">std::array&lt; float, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#ab1b69afc0c4b166f21f5aa219b62d4c0">sunColor</a> {}</td></tr>
+<tr class="separator:ab1b69afc0c4b166f21f5aa219b62d4c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab368308e696c4abcf0854e6fafec8414" id="r_ab368308e696c4abcf0854e6fafec8414"><td class="memItemLeft" align="right" valign="top">std::array&lt; float, 3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#ab368308e696c4abcf0854e6fafec8414">starColor</a> {}</td></tr>
+<tr class="separator:ab368308e696c4abcf0854e6fafec8414"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2fe93ae73c9c6250b9351be5c29d7936" id="r_a2fe93ae73c9c6250b9351be5c29d7936"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#a2fe93ae73c9c6250b9351be5c29d7936">sunRadiusDegrees</a> = .5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a2fe93ae73c9c6250b9351be5c29d7936"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40051b4bd96d43c2485b8cb1a763f8b0" id="r_a40051b4bd96d43c2485b8cb1a763f8b0"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#a40051b4bd96d43c2485b8cb1a763f8b0">starDensity</a> = 0</td></tr>
+<tr class="separator:a40051b4bd96d43c2485b8cb1a763f8b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa93e1adb195c0ec576ebe8b9bbe1a829" id="r_aa93e1adb195c0ec576ebe8b9bbe1a829"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#aa93e1adb195c0ec576ebe8b9bbe1a829">starRotationDegrees</a> = 0</td></tr>
+<tr class="separator:aa93e1adb195c0ec576ebe8b9bbe1a829"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf34929fd78e6eb2de1d6b723d4b5f65" id="r_acf34929fd78e6eb2de1d6b723d4b5f65"><td class="memItemLeft" align="right" valign="top">std::array&lt; float, 2 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#acf34929fd78e6eb2de1d6b723d4b5f65">starTwilightDegrees</a> {-13, -3}</td></tr>
+<tr class="separator:acf34929fd78e6eb2de1d6b723d4b5f65"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c470fc324168cfed5fa52b119883d76" id="r_a4c470fc324168cfed5fa52b119883d76"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1graphics_1_1SkyBody.html">SkyBody</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#a4c470fc324168cfed5fa52b119883d76">bodies</a></td></tr>
+<tr class="separator:a4c470fc324168cfed5fa52b119883d76"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:ac1be2fd0b7370f82d3e642d13bf3c69f" id="r_ac1be2fd0b7370f82d3e642d13bf3c69f"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#ac1be2fd0b7370f82d3e642d13bf3c69f">MaxBodies</a> = 4</td></tr>
+<tr class="separator:ac1be2fd0b7370f82d3e642d13bf3c69f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ae7dbdaf852f840b7fcae6c2fc8c61226" name="ae7dbdaf852f840b7fcae6c2fc8c61226"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7dbdaf852f840b7fcae6c2fc8c61226">&#9670;&#160;</a></span>validate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::SkyCelestialLayer::validate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#a4c470fc324168cfed5fa52b119883d76">bodies</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a83471f7ade6567abc38a7bbed900c0dfa3e07f09b9e68132787658c84fccb75fc">eve::graphics::GasGiant</a>, <a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#ac1be2fd0b7370f82d3e642d13bf3c69f">MaxBodies</a>, <a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>, <a class="el" href="GltfImporter_8cpp.html#a909c88a187a1961fa2765ce3b9cecb24">minimum</a>, <a class="el" href="namespaceeve_1_1graphics.html#a83471f7ade6567abc38a7bbed900c0dfad405e3063aac76a254e44386c961b24c">eve::graphics::Rocky</a>, <a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#ab368308e696c4abcf0854e6fafec8414">starColor</a>, <a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#a40051b4bd96d43c2485b8cb1a763f8b0">starDensity</a>, <a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#aa93e1adb195c0ec576ebe8b9bbe1a829">starRotationDegrees</a>, <a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#acf34929fd78e6eb2de1d6b723d4b5f65">starTwilightDegrees</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#ab1b69afc0c4b166f21f5aa219b62d4c0">sunColor</a>, <a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#a2fe93ae73c9c6250b9351be5c29d7936">sunRadiusDegrees</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1SkyAtmospherePass.html#ab1bfb05b31a022c6fe71c2ab468a0c02">eve::graphics::SkyAtmospherePass::prepare()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a4c470fc324168cfed5fa52b119883d76" name="a4c470fc324168cfed5fa52b119883d76"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c470fc324168cfed5fa52b119883d76">&#9670;&#160;</a></span>bodies</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1graphics_1_1SkyBody.html">SkyBody</a>&gt; eve::graphics::SkyCelestialLayer::bodies</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1SkyAtmospherePass.html#ab1bfb05b31a022c6fe71c2ab468a0c02">eve::graphics::SkyAtmospherePass::prepare()</a>, and <a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#ae7dbdaf852f840b7fcae6c2fc8c61226">validate()</a>.</p>
+
+</div>
+</div>
+<a id="ac1be2fd0b7370f82d3e642d13bf3c69f" name="ac1be2fd0b7370f82d3e642d13bf3c69f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1be2fd0b7370f82d3e642d13bf3c69f">&#9670;&#160;</a></span>MaxBodies</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr size_t eve::graphics::SkyCelestialLayer::MaxBodies = 4</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1daynight_1_1SkyProfile.html#a4fa4d4a445d270c728466c33edaf65f6">eve::daynight::SkyProfile::decode()</a>, and <a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#ae7dbdaf852f840b7fcae6c2fc8c61226">validate()</a>.</p>
+
+</div>
+</div>
+<a id="ab368308e696c4abcf0854e6fafec8414" name="ab368308e696c4abcf0854e6fafec8414"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab368308e696c4abcf0854e6fafec8414">&#9670;&#160;</a></span>starColor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;float, 3&gt; eve::graphics::SkyCelestialLayer::starColor {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#ae7dbdaf852f840b7fcae6c2fc8c61226">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a40051b4bd96d43c2485b8cb1a763f8b0" name="a40051b4bd96d43c2485b8cb1a763f8b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40051b4bd96d43c2485b8cb1a763f8b0">&#9670;&#160;</a></span>starDensity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::SkyCelestialLayer::starDensity = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#ae7dbdaf852f840b7fcae6c2fc8c61226">validate()</a>.</p>
+
+</div>
+</div>
+<a id="aa93e1adb195c0ec576ebe8b9bbe1a829" name="aa93e1adb195c0ec576ebe8b9bbe1a829"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa93e1adb195c0ec576ebe8b9bbe1a829">&#9670;&#160;</a></span>starRotationDegrees</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::SkyCelestialLayer::starRotationDegrees = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#ae7dbdaf852f840b7fcae6c2fc8c61226">validate()</a>.</p>
+
+</div>
+</div>
+<a id="acf34929fd78e6eb2de1d6b723d4b5f65" name="acf34929fd78e6eb2de1d6b723d4b5f65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf34929fd78e6eb2de1d6b723d4b5f65">&#9670;&#160;</a></span>starTwilightDegrees</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;float, 2&gt; eve::graphics::SkyCelestialLayer::starTwilightDegrees {-13, -3}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#ae7dbdaf852f840b7fcae6c2fc8c61226">validate()</a>.</p>
+
+</div>
+</div>
+<a id="ab1b69afc0c4b166f21f5aa219b62d4c0" name="ab1b69afc0c4b166f21f5aa219b62d4c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1b69afc0c4b166f21f5aa219b62d4c0">&#9670;&#160;</a></span>sunColor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;float, 3&gt; eve::graphics::SkyCelestialLayer::sunColor {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#ae7dbdaf852f840b7fcae6c2fc8c61226">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a2fe93ae73c9c6250b9351be5c29d7936" name="a2fe93ae73c9c6250b9351be5c29d7936"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fe93ae73c9c6250b9351be5c29d7936">&#9670;&#160;</a></span>sunRadiusDegrees</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::SkyCelestialLayer::sunRadiusDegrees = .5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1SkyCelestialLayer.html#ae7dbdaf852f840b7fcae6c2fc8c61226">validate()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/graphics/sky/<a class="el" href="SkyAtmospherePass_8h.html">SkyAtmospherePass.h</a></li>
+<li>src/modules/graphics/sky/<a class="el" href="SkyAtmospherePass_8cpp.html">SkyAtmospherePass.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

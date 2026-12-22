@@ -1,0 +1,295 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/StylizeAttackVfx.cpp 文件参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">StylizeAttackVfx.cpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="Capability_8h.html">common/Capability.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="AttackVfxLayerExecutor_8h.html">stylize/AttackVfxLayerExecutor.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="MeshVfxAsset_8h.html">stylize/MeshVfxAsset.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="SkillMeshEffect_8h.html">stylize/SkillMeshEffect.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="TrailEffect_8h.html">stylize/TrailEffect.h</a>&quot;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;optional&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;unordered_map&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+<code>#include &lt;variant&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize" id="r_namespaceeve_1_1stylize"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html">eve::stylize</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a9a7b6846990351ddf71b5217bc43d381" id="r_a9a7b6846990351ddf71b5217bc43d381"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html#a9a7b6846990351ddf71b5217bc43d381">eve::stylize::registerStylizeAttackVfxExecutors</a> ()</td></tr>
+<tr class="separator:a9a7b6846990351ddf71b5217bc43d381"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a88eeb8fc194d77326486604e17c24ddb" id="r_a88eeb8fc194d77326486604e17c24ddb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html#a88eeb8fc194d77326486604e17c24ddb">eve::stylize::unregisterStylizeAttackVfxExecutors</a> ()</td></tr>
+<tr class="separator:a88eeb8fc194d77326486604e17c24ddb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">变量说明</h2>
+<a id="a4a90a40acab9207ed680bd7c74d8bc72" name="a4a90a40acab9207ed680bd7c74d8bc72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a90a40acab9207ed680bd7c74d8bc72">&#9670;&#160;</a></span>draining</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool draining = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a597de2084235ba1d769706f8969902be" name="a597de2084235ba1d769706f8969902be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a597de2084235ba1d769706f8969902be">&#9670;&#160;</a></span>emitter</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;TrailEmitter&gt; emitter</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1particles_1_1ParticleEmitterPool.html#a5ad734b5f303542ab01a50cc134e0f1a">eve::particles::ParticleEmitterPool::acquire()</a>, <a class="el" href="classeve_1_1particles__editing_1_1ParticleGraphRuntimeBuilder.html#a4f1f131e3ab5714189e9ed9ffb44b561">eve::particles_editing::ParticleGraphRuntimeBuilder::apply()</a>, <a class="el" href="namespaceeve_1_1particles.html#a4d4c4fc403963a8bb1bbc1f25d1744ba">eve::particles::applyConfigDocument()</a>, <a class="el" href="namespaceeve_1_1particles.html#a84a1f3b709abd8e0217a54e86a7e1b1d">eve::particles::applyConfigText()</a>, <a class="el" href="namespaceeve_1_1particles.html#a57c014a7f9949a8a6b871c48171ef26c">eve::particles::applyGroundParticleCulling()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitterPool.html#a6714a1e91d11dae8767db8067f2a0e1c">eve::particles::ParticleEmitterPool::clear()</a>, <a class="el" href="classeve_1_1particles__graphics__editing_1_1ParticleEmitterOffscreenPresenter.html#a0855b598956b48102d52f69b5cd9f28e">eve::particles_graphics_editing::ParticleEmitterOffscreenPresenter::draw()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEffect.html#ae145710e70384a329a2345a194c139e1">eve::particles::ParticleEffect::emit()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a36ee6d818009e899b03c3566c893f29c">eve::fluids::exposeVolumeFluidType()</a>, <a class="el" href="namespaceeve_1_1particles.html#ae8a4a76c26bb35c5bffeadbb63873fff">eve::particles::finishParticleRecording()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEffect.html#a19a1ef3587c421f3c6b23c6a522aa716">eve::particles::ParticleEffect::getEmitter()</a>, <a class="el" href="namespaceeve_1_1particles.html#a49f87166ee644f4781e85b231e830252">eve::particles::loadConfigFile()</a>, <a class="el" href="namespaceeve_1_1particles.html#a1afe4bd4caafda9f7aeb2afa49ab39f8">eve::particles::prepareParticleRecording()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitterPool.html#ab1c50c92fab51e0602ae77e9d978c19e">eve::particles::ParticleEmitterPool::recycle()</a>, <a class="el" href="namespaceeve_1_1particles.html#a542980426994f48a1cb352b3e6c04a92">eve::particles::reloadConfigFile()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleRenderSystem.html#a77362ae2bc33f588b8d37cc5465230be">eve::particles::ParticleRenderSystem::render()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleRenderSystem.html#af883deb13bc86e6d9c5ac000dfa090ab">eve::particles::ParticleRenderSystem::renderEmitter()</a>, <a class="el" href="namespaceeve_1_1particles.html#a5d7e129b37c418d7cd01f534233161bf">eve::particles::runParticleSimulation()</a>, <a class="el" href="classeve_1_1particles_1_1PcgMaterialSelector.html#a236b7a2c03674b5540623bca7daa5b4b">eve::particles::PcgMaterialSelector::selectAndApply()</a> , 以及 <a class="el" href="namespaceeve_1_1particles.html#aaf9bacdd167921d4e808a11161917023">eve::particles::shiftWorldSpaceParticles()</a>.</p>
+
+</div>
+</div>
+<a id="ae1682c4e88910676503fdbaf4a4051a0" name="ae1682c4e88910676503fdbaf4a4051a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1682c4e88910676503fdbaf4a4051a0">&#9670;&#160;</a></span>owned</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Owned owned</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a275dd6dafe5d4455e599ffd15feb06f8" name="a275dd6dafe5d4455e599ffd15feb06f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a275dd6dafe5d4455e599ffd15feb06f8">&#9670;&#160;</a></span>phase</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float phase = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6f6449d4d452c98a760ccdc08492f977" name="a6f6449d4d452c98a760ccdc08492f977"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f6449d4d452c98a760ccdc08492f977">&#9670;&#160;</a></span>sourceX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float sourceX = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1fluids_1_1FluidSurfaceRenderer.html#a88080e8f635385e82710c644d7559bb2">eve::fluids::FluidSurfaceRenderer::compositeConfiguredSceneRefraction()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#ae145e69eecc78fa903ebf53cc33d9133">eve::procgen::road::conformHeightmapToRoadWithReceipt()</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a61ef6cd4b8e137bea264fe9ac7d68a98">pixelworld::PixelWorld::Impl::moveOrSwapWithinChunk()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#ae46f06c76302928f599aeea5f7357f6a">eve::asset_import::prepareUnrealM4Import()</a> , 以及 <a class="el" href="classeve_1_1image_1_1ImageData.html#ac283515233e4e868097162ef8792b2fc">eve::image::ImageData::scalePcg()</a>.</p>
+
+</div>
+</div>
+<a id="a5516cb7e2fddc92ffa1e3668e4250079" name="a5516cb7e2fddc92ffa1e3668e4250079"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5516cb7e2fddc92ffa1e3668e4250079">&#9670;&#160;</a></span>targetX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float targetX = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1animation_1_1AnimConstraintStack.html#a387d6fd5914857220dd7e8c03799e7ae">eve::animation::AnimConstraintStack::addAim()</a>, <a class="el" href="classeve_1_1animation_1_1AnimConstraintStack.html#ad2056ff1401e23b757dcba764fdf3140">eve::animation::AnimConstraintStack::addTwoBoneIK()</a>, <a class="el" href="classeve_1_1animation_1_1AnimPose.html#ae3d8c08bb57a54267b62c9da02c4258b">eve::animation::AnimPose::aimBone()</a>, <a class="el" href="classeve_1_1camera_1_1CinemaDirector.html#a9b0aa2d0acf9587ee09304bbcf411f55">eve::camera::CinemaDirector::defineOverview()</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a61ef6cd4b8e137bea264fe9ac7d68a98">pixelworld::PixelWorld::Impl::moveOrSwapWithinChunk()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a513c1a9fa3ee4f11e5fd44ae8bc8f7b1">eve::map_rts_spawn::MapRTSSpawn::Impl::prepare()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#abb01d712a5b99d6a83733603c644f2b2">eve::sensing::SensingWorld::queryPositions()</a>, <a class="el" href="classeve_1_1graphics_1_1AmbientOcclusion.html#a52ec05efd84ee2d7064496458527e6f8">eve::graphics::AmbientOcclusion::setCamera()</a>, <a class="el" href="classeve_1_1graphics_1_1ContactShadow.html#ad5ba640743850770be6c097eb6e02bc1">eve::graphics::ContactShadow::setCamera()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#a56da28b82562909246db83a31f0515ea">eve::graphics::GlobalIllumination::setCamera()</a>, <a class="el" href="classeve_1_1graphics_1_1ScreenSpaceReflection.html#a139f52072a5c09ebaa8ed65d8462f9a5">eve::graphics::ScreenSpaceReflection::setCamera()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a6ec4aa4c29209024dc5a9f8ad0ac17da">eve::graphics::Volumetric::setCamera()</a>, <a class="el" href="classeve_1_1animation_1_1AnimPose.html#aff9a8d9d2988fd05fc5ba7280f699250">eve::animation::AnimPose::solveTwoBoneIK()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#ae4aef03276887a022e5e3356d2993e2c">eve::math::Math::steeringArrive2()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#a67e82005277177267d6f9e940c3a6f15">eve::math::Math::steeringArrive3()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#a062b50abcc05293ba25ec5b3bfb2d3fd">eve::math::Math::steeringFlee2()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#a0d2c2e2cfdee74b6b55f86d66feeb90a">eve::math::Math::steeringFlee3()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#a26d7c072ad393c9eb920f9741f2cfc69">eve::math::Math::steeringSeek2()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#a674099c66fd43eaadb00a67b1d75d555">eve::math::Math::steeringSeek3()</a> , 以及 <a class="el" href="classeve_1_1rts_1_1TacticsSystem.html#ae6242556ab8a92a90ba58217ed8e4baf">eve::rts::TacticsSystem::step()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

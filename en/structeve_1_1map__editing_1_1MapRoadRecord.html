@@ -1,0 +1,265 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::map_editing::MapRoadRecord Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1map__editing.html">map_editing</a></li><li class="navelem"><a class="el" href="structeve_1_1map__editing_1_1MapRoadRecord.html">MapRoadRecord</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1map__editing_1_1MapRoadRecord-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::map_editing::MapRoadRecord Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Road spline authoring record independent from rendering/mesh generation.  
+ <a href="structeve_1_1map__editing_1_1MapRoadRecord.html#details">More...</a></p>
+
+<p><code>#include &lt;MapDocument.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a2407ce65b6bc2a83afb3712cd3f50cb3" id="r_a2407ce65b6bc2a83afb3712cd3f50cb3"><td class="memItemLeft" align="right" valign="top">StableId&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__editing_1_1MapRoadRecord.html#a2407ce65b6bc2a83afb3712cd3f50cb3">id</a></td></tr>
+<tr class="separator:a2407ce65b6bc2a83afb3712cd3f50cb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8055ecad3aa315d09f4f21056adbaa42" id="r_a8055ecad3aa315d09f4f21056adbaa42"><td class="memItemLeft" align="right" valign="top">StableId&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__editing_1_1MapRoadRecord.html#a8055ecad3aa315d09f4f21056adbaa42">layer</a></td></tr>
+<tr class="separator:a8055ecad3aa315d09f4f21056adbaa42"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab96812e4bc96bd15f8774e6c84696973" id="r_ab96812e4bc96bd15f8774e6c84696973"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__editing_1_1MapRoadRecord.html#ab96812e4bc96bd15f8774e6c84696973">name</a></td></tr>
+<tr class="separator:ab96812e4bc96bd15f8774e6c84696973"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a97c37d3410ec9695dbc1968ff8f575a1" id="r_a97c37d3410ec9695dbc1968ff8f575a1"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__editing_1_1MapRoadRecord.html#a97c37d3410ec9695dbc1968ff8f575a1">materialAsset</a></td></tr>
+<tr class="separator:a97c37d3410ec9695dbc1968ff8f575a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aabe0fd24ad8a63aec1e8f32d550f2f08" id="r_aabe0fd24ad8a63aec1e8f32d550f2f08"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__editing_1_1MapRoadRecord.html#aabe0fd24ad8a63aec1e8f32d550f2f08">closed</a> = false</td></tr>
+<tr class="separator:aabe0fd24ad8a63aec1e8f32d550f2f08"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa3af31f8a8f1e08737e373dc8e85c86b" id="r_aa3af31f8a8f1e08737e373dc8e85c86b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1map__editing_1_1MapSplinePointRecord.html">MapSplinePointRecord</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__editing_1_1MapRoadRecord.html#aa3af31f8a8f1e08737e373dc8e85c86b">points</a></td></tr>
+<tr class="separator:aa3af31f8a8f1e08737e373dc8e85c86b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Road spline authoring record independent from rendering/mesh generation. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="aabe0fd24ad8a63aec1e8f32d550f2f08" name="aabe0fd24ad8a63aec1e8f32d550f2f08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabe0fd24ad8a63aec1e8f32d550f2f08">&#9670;&#160;</a></span>closed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::map_editing::MapRoadRecord::closed = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1map__editing_1_1MapDocumentTarget.html#ab48155d386af4551b2b637a1615349f8">eve::map_editing::MapDocumentTarget::previewRoad()</a>.</p>
+
+</div>
+</div>
+<a id="a2407ce65b6bc2a83afb3712cd3f50cb3" name="a2407ce65b6bc2a83afb3712cd3f50cb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2407ce65b6bc2a83afb3712cd3f50cb3">&#9670;&#160;</a></span>id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">StableId eve::map_editing::MapRoadRecord::id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1map__editing_1_1MapDocumentTarget.html#a4b7c30f9edbbe66b9e13024a20b6c34f">eve::map_editing::MapDocumentTarget::makeSetRoad()</a>.</p>
+
+</div>
+</div>
+<a id="a8055ecad3aa315d09f4f21056adbaa42" name="a8055ecad3aa315d09f4f21056adbaa42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8055ecad3aa315d09f4f21056adbaa42">&#9670;&#160;</a></span>layer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">StableId eve::map_editing::MapRoadRecord::layer</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1map__editing_1_1MapDocumentTarget.html#a4b7c30f9edbbe66b9e13024a20b6c34f">eve::map_editing::MapDocumentTarget::makeSetRoad()</a>.</p>
+
+</div>
+</div>
+<a id="a97c37d3410ec9695dbc1968ff8f575a1" name="a97c37d3410ec9695dbc1968ff8f575a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97c37d3410ec9695dbc1968ff8f575a1">&#9670;&#160;</a></span>materialAsset</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::map_editing::MapRoadRecord::materialAsset</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1map__editing_1_1MapDocumentTarget.html#ab48155d386af4551b2b637a1615349f8">eve::map_editing::MapDocumentTarget::previewRoad()</a>.</p>
+
+</div>
+</div>
+<a id="ab96812e4bc96bd15f8774e6c84696973" name="ab96812e4bc96bd15f8774e6c84696973"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab96812e4bc96bd15f8774e6c84696973">&#9670;&#160;</a></span>name</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::map_editing::MapRoadRecord::name</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa3af31f8a8f1e08737e373dc8e85c86b" name="aa3af31f8a8f1e08737e373dc8e85c86b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3af31f8a8f1e08737e373dc8e85c86b">&#9670;&#160;</a></span>points</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1map__editing_1_1MapSplinePointRecord.html">MapSplinePointRecord</a>&gt; eve::map_editing::MapRoadRecord::points</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1map__editing_1_1MapDocumentTarget.html#ab48155d386af4551b2b637a1615349f8">eve::map_editing::MapDocumentTarget::previewRoad()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/map/editing/<a class="el" href="MapDocument_8h.html">MapDocument.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

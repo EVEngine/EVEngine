@@ -1,0 +1,335 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::animation::DynamicBoneColliderConfig Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation.html">animation</a></li><li class="navelem"><a class="el" href="structeve_1_1animation_1_1DynamicBoneColliderConfig.html">DynamicBoneColliderConfig</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1animation_1_1DynamicBoneColliderConfig-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::animation::DynamicBoneColliderConfig Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Persisted fixed or bone-following sphere/capsule configuration.  
+ <a href="structeve_1_1animation_1_1DynamicBoneColliderConfig.html#details">More...</a></p>
+
+<p><code>#include &lt;ProceduralBoneConfig.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:abcbed892e201b1960a11f140fdeb0db6" id="r_abcbed892e201b1960a11f140fdeb0db6"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1DynamicBoneColliderConfig.html#abcbed892e201b1960a11f140fdeb0db6">bone</a></td></tr>
+<tr class="separator:abcbed892e201b1960a11f140fdeb0db6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee5182e814488064ba80de4cff9942f6" id="r_aee5182e814488064ba80de4cff9942f6"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1DynamicBoneColliderConfig.html#aee5182e814488064ba80de4cff9942f6">startX</a> =0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:aee5182e814488064ba80de4cff9942f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a44f2e770a7bc66a07a3ff73ec24e5137" id="r_a44f2e770a7bc66a07a3ff73ec24e5137"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1DynamicBoneColliderConfig.html#a44f2e770a7bc66a07a3ff73ec24e5137">startY</a> =0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a44f2e770a7bc66a07a3ff73ec24e5137"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afecf84582ccb0c430a7b3f431ae12772" id="r_afecf84582ccb0c430a7b3f431ae12772"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1DynamicBoneColliderConfig.html#afecf84582ccb0c430a7b3f431ae12772">startZ</a> =0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:afecf84582ccb0c430a7b3f431ae12772"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0cec37592b01c8602b03805dc956ad66" id="r_a0cec37592b01c8602b03805dc956ad66"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1DynamicBoneColliderConfig.html#a0cec37592b01c8602b03805dc956ad66">endX</a> =0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a0cec37592b01c8602b03805dc956ad66"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e1c2ea22e3910c168419a69435ebeb1" id="r_a2e1c2ea22e3910c168419a69435ebeb1"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1DynamicBoneColliderConfig.html#a2e1c2ea22e3910c168419a69435ebeb1">endY</a> =0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a2e1c2ea22e3910c168419a69435ebeb1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af18ecd8f00b6c39be8cb0daa5d8847ab" id="r_af18ecd8f00b6c39be8cb0daa5d8847ab"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1DynamicBoneColliderConfig.html#af18ecd8f00b6c39be8cb0daa5d8847ab">endZ</a> =0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:af18ecd8f00b6c39be8cb0daa5d8847ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a599d16c78b892a15bb61e43ec91daf59" id="r_a599d16c78b892a15bb61e43ec91daf59"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1DynamicBoneColliderConfig.html#a599d16c78b892a15bb61e43ec91daf59">radius</a> =0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a599d16c78b892a15bb61e43ec91daf59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a03433e4a1d9921ccae53e45135276c" id="r_a0a03433e4a1d9921ccae53e45135276c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1DynamicBoneColliderConfig.html#a0a03433e4a1d9921ccae53e45135276c">capsule</a> =false</td></tr>
+<tr class="separator:a0a03433e4a1d9921ccae53e45135276c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75a81f2fc35f81791b6aa58743f10593" id="r_a75a81f2fc35f81791b6aa58743f10593"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1DynamicBoneColliderConfig.html#a75a81f2fc35f81791b6aa58743f10593">inside</a> =false</td></tr>
+<tr class="separator:a75a81f2fc35f81791b6aa58743f10593"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a97ee32b8317cdcac4dc1f5488e4c0909" id="r_a97ee32b8317cdcac4dc1f5488e4c0909"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1DynamicBoneColliderConfig.html#a97ee32b8317cdcac4dc1f5488e4c0909">enabled</a> =true</td></tr>
+<tr class="separator:a97ee32b8317cdcac4dc1f5488e4c0909"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Persisted fixed or bone-following sphere/capsule configuration. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="abcbed892e201b1960a11f140fdeb0db6" name="abcbed892e201b1960a11f140fdeb0db6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abcbed892e201b1960a11f140fdeb0db6">&#9670;&#160;</a></span>bone</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::animation::DynamicBoneColliderConfig::bone</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0a03433e4a1d9921ccae53e45135276c" name="a0a03433e4a1d9921ccae53e45135276c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a03433e4a1d9921ccae53e45135276c">&#9670;&#160;</a></span>capsule</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::animation::DynamicBoneColliderConfig::capsule =false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a97ee32b8317cdcac4dc1f5488e4c0909" name="a97ee32b8317cdcac4dc1f5488e4c0909"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97ee32b8317cdcac4dc1f5488e4c0909">&#9670;&#160;</a></span>enabled</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::animation::DynamicBoneColliderConfig::enabled =true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0cec37592b01c8602b03805dc956ad66" name="a0cec37592b01c8602b03805dc956ad66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0cec37592b01c8602b03805dc956ad66">&#9670;&#160;</a></span>endX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::DynamicBoneColliderConfig::endX =0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2e1c2ea22e3910c168419a69435ebeb1" name="a2e1c2ea22e3910c168419a69435ebeb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e1c2ea22e3910c168419a69435ebeb1">&#9670;&#160;</a></span>endY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::DynamicBoneColliderConfig::endY =0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af18ecd8f00b6c39be8cb0daa5d8847ab" name="af18ecd8f00b6c39be8cb0daa5d8847ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af18ecd8f00b6c39be8cb0daa5d8847ab">&#9670;&#160;</a></span>endZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::DynamicBoneColliderConfig::endZ =0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a75a81f2fc35f81791b6aa58743f10593" name="a75a81f2fc35f81791b6aa58743f10593"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75a81f2fc35f81791b6aa58743f10593">&#9670;&#160;</a></span>inside</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::animation::DynamicBoneColliderConfig::inside =false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a599d16c78b892a15bb61e43ec91daf59" name="a599d16c78b892a15bb61e43ec91daf59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a599d16c78b892a15bb61e43ec91daf59">&#9670;&#160;</a></span>radius</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::DynamicBoneColliderConfig::radius =0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aee5182e814488064ba80de4cff9942f6" name="aee5182e814488064ba80de4cff9942f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee5182e814488064ba80de4cff9942f6">&#9670;&#160;</a></span>startX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::DynamicBoneColliderConfig::startX =0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a44f2e770a7bc66a07a3ff73ec24e5137" name="a44f2e770a7bc66a07a3ff73ec24e5137"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44f2e770a7bc66a07a3ff73ec24e5137">&#9670;&#160;</a></span>startY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::DynamicBoneColliderConfig::startY =0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afecf84582ccb0c430a7b3f431ae12772" name="afecf84582ccb0c430a7b3f431ae12772"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afecf84582ccb0c430a7b3f431ae12772">&#9670;&#160;</a></span>startZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::DynamicBoneColliderConfig::startZ =0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/animation/<a class="el" href="ProceduralBoneConfig_8h.html">ProceduralBoneConfig.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

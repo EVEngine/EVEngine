@@ -1,0 +1,910 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rpg::SkillDefinitionRuntime Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rpg.html">rpg</a></li><li class="navelem"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html">SkillDefinitionRuntime</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1rpg_1_1SkillDefinitionRuntime-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rpg::SkillDefinitionRuntime Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Typed SkillDefinition-to-runtime adapter.  
+ <a href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#details">More...</a></p>
+
+<p><code>#include &lt;SkillDefinitionRuntime.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a03cbaab5c1b0cae847908ccf418fdad4" id="r_a03cbaab5c1b0cae847908ccf418fdad4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a03cbaab5c1b0cae847908ccf418fdad4">SkillDefinitionRuntime</a> (<a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html">SkillDefinitionRuntime</a> &amp;&amp;) noexcept=default</td></tr>
+<tr class="memdesc:a03cbaab5c1b0cae847908ccf418fdad4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Skill definition runtime.  <br /></td></tr>
+<tr class="separator:a03cbaab5c1b0cae847908ccf418fdad4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a288fde364a31cde1e397b52ae15f8722" id="r_a288fde364a31cde1e397b52ae15f8722"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html">SkillDefinitionRuntime</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a288fde364a31cde1e397b52ae15f8722">operator=</a> (<a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html">SkillDefinitionRuntime</a> &amp;&amp;) noexcept=default</td></tr>
+<tr class="memdesc:a288fde364a31cde1e397b52ae15f8722"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator =.  <br /></td></tr>
+<tr class="separator:a288fde364a31cde1e397b52ae15f8722"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3fc4210e45797efe9f9c3f21289304fd" id="r_a3fc4210e45797efe9f9c3f21289304fd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a3fc4210e45797efe9f9c3f21289304fd">SkillDefinitionRuntime</a> (const <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html">SkillDefinitionRuntime</a> &amp;)=delete</td></tr>
+<tr class="separator:a3fc4210e45797efe9f9c3f21289304fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8e025b4abd86d04304b7916187648ef" id="r_aa8e025b4abd86d04304b7916187648ef"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html">SkillDefinitionRuntime</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#aa8e025b4abd86d04304b7916187648ef">operator=</a> (const <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html">SkillDefinitionRuntime</a> &amp;)=delete</td></tr>
+<tr class="separator:aa8e025b4abd86d04304b7916187648ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d94eb9e884bf24792b9b0d9c36aee15" id="r_a4d94eb9e884bf24792b9b0d9c36aee15"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a4d94eb9e884bf24792b9b0d9c36aee15">~SkillDefinitionRuntime</a> ()=default</td></tr>
+<tr class="memdesc:a4d94eb9e884bf24792b9b0d9c36aee15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Skill definition runtime.  <br /></td></tr>
+<tr class="separator:a4d94eb9e884bf24792b9b0d9c36aee15"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a68b06e89cba7c331fa4ad07687f683bf" id="r_a68b06e89cba7c331fa4ad07687f683bf"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html">eve::definition::InstanceIdentity</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a68b06e89cba7c331fa4ad07687f683bf">identity</a> () const noexcept</td></tr>
+<tr class="memdesc:a68b06e89cba7c331fa4ad07687f683bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the common identity, including exact definition generation.  <br /></td></tr>
+<tr class="separator:a68b06e89cba7c331fa4ad07687f683bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acff00772da9b6bca55ed07bf47949bf9" id="r_acff00772da9b6bca55ed07bf47949bf9"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1rpg_1_1SkillRuntimeState.html">SkillRuntimeState</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#acff00772da9b6bca55ed07bf47949bf9">state</a> () const noexcept</td></tr>
+<tr class="memdesc:acff00772da9b6bca55ed07bf47949bf9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow mutable per-instance skill state.  <br /></td></tr>
+<tr class="separator:acff00772da9b6bca55ed07bf47949bf9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a462a704bf36a242fb139f1725816064e" id="r_a462a704bf36a242fb139f1725816064e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1rpg_1_1SkillRuntimeState.html">SkillRuntimeState</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a462a704bf36a242fb139f1725816064e">state</a> () noexcept</td></tr>
+<tr class="memdesc:a462a704bf36a242fb139f1725816064e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mutate per-instance state on the owner thread.  <br /></td></tr>
+<tr class="separator:a462a704bf36a242fb139f1725816064e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4855f7dea0ca83aea7dfec3efe026cab" id="r_a4855f7dea0ca83aea7dfec3efe026cab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1definition_1_1DefinitionHandle.html">eve::definition::DefinitionHandle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a4855f7dea0ca83aea7dfec3efe026cab">definitionHandle</a> () const noexcept</td></tr>
+<tr class="memdesc:a4855f7dea0ca83aea7dfec3efe026cab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the exact generation-qualified definition handle.  <br /></td></tr>
+<tr class="separator:a4855f7dea0ca83aea7dfec3efe026cab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a791357058ee7c47915da8d90d81926fa" id="r_a791357058ee7c47915da8d90d81926fa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html">SkillDefinition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a791357058ee7c47915da8d90d81926fa">definition</a> () const</td></tr>
+<tr class="memdesc:a791357058ee7c47915da8d90d81926fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve and parse the current typed definition projection.  <br /></td></tr>
+<tr class="separator:a791357058ee7c47915da8d90d81926fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af5109555fb33a54ac333f0a04ff38763" id="r_af5109555fb33a54ac333f0a04ff38763"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1definition.html#a3d64f47e218ceb4a83d17f201372b9a8">eve::definition::ReloadPolicy</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#af5109555fb33a54ac333f0a04ff38763">reloadPolicy</a> () const noexcept</td></tr>
+<tr class="memdesc:af5109555fb33a54ac333f0a04ff38763"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the configured reload policy.  <br /></td></tr>
+<tr class="separator:af5109555fb33a54ac333f0a04ff38763"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f4b2da28a5aad7f5e91e0df36b1635c" id="r_a1f4b2da28a5aad7f5e91e0df36b1635c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a1f4b2da28a5aad7f5e91e0df36b1635c">setActive</a> (bool <a class="el" href="PlatformPluginRuntime_8cpp.html#a9fec294565128b5012cbe5fd8a566ac8">active</a>) noexcept</td></tr>
+<tr class="memdesc:a1f4b2da28a5aad7f5e91e0df36b1635c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the active-cast guard used by RejectWhileActive.  <br /></td></tr>
+<tr class="separator:a1f4b2da28a5aad7f5e91e0df36b1635c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ee2110086f45c5a36785e553751c64b" id="r_a8ee2110086f45c5a36785e553751c64b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a8ee2110086f45c5a36785e553751c64b">isActive</a> () const noexcept</td></tr>
+<tr class="memdesc:a8ee2110086f45c5a36785e553751c64b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return whether this skill is currently active.  <br /></td></tr>
+<tr class="separator:a8ee2110086f45c5a36785e553751c64b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9661c9eb48d4adffbf3f4921aab8d46e" id="r_a9661c9eb48d4adffbf3f4921aab8d46e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a9661c9eb48d4adffbf3f4921aab8d46e">applyTo</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>) const</td></tr>
+<tr class="memdesc:a9661c9eb48d4adffbf3f4921aab8d46e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Project this skill instance into an <a class="el" href="classeve_1_1rpg_1_1RPGActor.html" title="属性 / 状态 / 技能三表合一的 ECS 实体。">RPGActor</a>'s Skills component.  <br /></td></tr>
+<tr class="separator:a9661c9eb48d4adffbf3f4921aab8d46e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afb78c6d9b28e885df1c803925e1090c3" id="r_afb78c6d9b28e885df1c803925e1090c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1definition_1_1ReloadOutcome.html">eve::definition::ReloadOutcome</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#afb78c6d9b28e885df1c803925e1090c3">reload</a> (<a class="el" href="namespaceeve_1_1definition.html#a3d64f47e218ceb4a83d17f201372b9a8">eve::definition::ReloadPolicy</a> policy)</td></tr>
+<tr class="memdesc:afb78c6d9b28e885df1c803925e1090c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reload the current registry generation using a typed policy.  <br /></td></tr>
+<tr class="separator:afb78c6d9b28e885df1c803925e1090c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a930b6eda4c7af07ea5cccdb75537263b" id="r_a930b6eda4c7af07ea5cccdb75537263b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">eve::SnapshotEnvelope</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a930b6eda4c7af07ea5cccdb75537263b">snapshot</a> (<a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">eve::Revision</a> <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">eve::SnapshotHashProvider</a> &amp;hashProvider) const</td></tr>
+<tr class="memdesc:a930b6eda4c7af07ea5cccdb75537263b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capture this skill's instance state in a common <a class="el" href="structeve_1_1SnapshotEnvelope.html" title="Stable outer format shared by persistence and cross-process snapshots.">SnapshotEnvelope</a>.  <br /></td></tr>
+<tr class="separator:a930b6eda4c7af07ea5cccdb75537263b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a13f353ef86c1e25d7a58560160786735" id="r_a13f353ef86c1e25d7a58560160786735"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a13f353ef86c1e25d7a58560160786735">snapshotJson</a> (<a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">eve::Revision</a> <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">eve::SnapshotHashProvider</a> &amp;hashProvider) const</td></tr>
+<tr class="memdesc:a13f353ef86c1e25d7a58560160786735"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize snapshot() as canonical JSON.  <br /></td></tr>
+<tr class="separator:a13f353ef86c1e25d7a58560160786735"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abdbe345634ea3c0bdf752b55540ad98b" id="r_abdbe345634ea3c0bdf752b55540ad98b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#abdbe345634ea3c0bdf752b55540ad98b">restore</a> (const <a class="el" href="structeve_1_1SnapshotEnvelope.html">eve::SnapshotEnvelope</a> &amp;<a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a930b6eda4c7af07ea5cccdb75537263b">snapshot</a>, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">eve::SnapshotHashProvider</a> &amp;hashProvider)</td></tr>
+<tr class="memdesc:abdbe345634ea3c0bdf752b55540ad98b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify and restore a same-generation skill snapshot atomically.  <br /></td></tr>
+<tr class="separator:abdbe345634ea3c0bdf752b55540ad98b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a9a7fdd9d5e0f1dec6f475cea0df81766" id="r_a9a7fdd9d5e0f1dec6f475cea0df81766"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html">SkillDefinition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a9a7fdd9d5e0f1dec6f475cea0df81766">prepareCaptured</a> (const <a class="el" href="structeve_1_1definitions_1_1Definition.html">eve::definitions::Definition</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)</td></tr>
+<tr class="memdesc:a9a7fdd9d5e0f1dec6f475cea0df81766"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admit an exact archived rpg.skill/v1 record using the canonical typed codec, without publication.  <br /></td></tr>
+<tr class="separator:a9a7fdd9d5e0f1dec6f475cea0df81766"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeecb9c4500e437c71a49896b921250a1" id="r_aeecb9c4500e437c71a49896b921250a1"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html">SkillDefinitionRuntime</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#aeecb9c4500e437c71a49896b921250a1">create</a> (<a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html">eve::definitions::DefinitionRegistry</a> &amp;<a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>, <a class="el" href="classeve_1_1DefinitionRef.html">eve::DefinitionRef</a> <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a791357058ee7c47915da8d90d81926fa">definition</a>, <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">eve::PersistentId</a> <a class="el" href="EquipmentUpgrade_8cpp.html#a9c5c9e76be01f674256a46aacab950d0">instanceId</a>, <a class="el" href="namespaceeve_1_1definition.html#a3d64f47e218ceb4a83d17f201372b9a8">eve::definition::ReloadPolicy</a> policy=<a class="el" href="namespaceeve_1_1definition.html#a3d64f47e218ceb4a83d17f201372b9a8a94ff701218b4c831310b588590a40373">eve::definition::ReloadPolicy::RebuildInstance</a>)</td></tr>
+<tr class="memdesc:aeecb9c4500e437c71a49896b921250a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a runtime from a generation-qualified common definition.  <br /></td></tr>
+<tr class="separator:aeecb9c4500e437c71a49896b921250a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee04a56b4667ccd90f9d1cbae87e127b" id="r_aee04a56b4667ccd90f9d1cbae87e127b"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html">SkillDefinitionRuntime</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#aee04a56b4667ccd90f9d1cbae87e127b">create</a> (<a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">eve::PersistentId</a> <a class="el" href="EquipmentUpgrade_8cpp.html#a9c5c9e76be01f674256a46aacab950d0">instanceId</a>, std::string_view skillId, <a class="el" href="namespaceeve_1_1definition.html#a3d64f47e218ceb4a83d17f201372b9a8">eve::definition::ReloadPolicy</a> policy=<a class="el" href="namespaceeve_1_1definition.html#a3d64f47e218ceb4a83d17f201372b9a8a94ff701218b4c831310b588590a40373">eve::definition::ReloadPolicy::RebuildInstance</a>)</td></tr>
+<tr class="memdesc:aee04a56b4667ccd90f9d1cbae87e127b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create from the canonical legacy <a class="el" href="classeve_1_1rpg_1_1SkillRegistry.html" title="EVENGINE_API_PLATFORM public API.">SkillRegistry</a> facade.  <br /></td></tr>
+<tr class="separator:aee04a56b4667ccd90f9d1cbae87e127b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Typed SkillDefinition-to-runtime adapter. </p>
+<p>The registry is borrowed and must outlive this object. All methods are synchronous and owner-thread affine. <code>RebuildInstance</code> is the default policy: it adopts the new typed definition while retaining a valid cooldown/learned state. <code>RejectWhileActive</code> uses the adapter active flag; callers set it while a cast session owns the skill. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a03cbaab5c1b0cae847908ccf418fdad4" name="a03cbaab5c1b0cae847908ccf418fdad4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03cbaab5c1b0cae847908ccf418fdad4">&#9670;&#160;</a></span>SkillDefinitionRuntime() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg::SkillDefinitionRuntime::SkillDefinitionRuntime </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html">SkillDefinitionRuntime</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Skill definition runtime. </p>
+
+</div>
+</div>
+<a id="a3fc4210e45797efe9f9c3f21289304fd" name="a3fc4210e45797efe9f9c3f21289304fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fc4210e45797efe9f9c3f21289304fd">&#9670;&#160;</a></span>SkillDefinitionRuntime() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg::SkillDefinitionRuntime::SkillDefinitionRuntime </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html">SkillDefinitionRuntime</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4d94eb9e884bf24792b9b0d9c36aee15" name="a4d94eb9e884bf24792b9b0d9c36aee15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d94eb9e884bf24792b9b0d9c36aee15">&#9670;&#160;</a></span>~SkillDefinitionRuntime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg::SkillDefinitionRuntime::~SkillDefinitionRuntime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Skill definition runtime. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a9661c9eb48d4adffbf3f4921aab8d46e" name="a9661c9eb48d4adffbf3f4921aab8d46e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9661c9eb48d4adffbf3f4921aab8d46e">&#9670;&#160;</a></span>applyTo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::rpg::SkillDefinitionRuntime::applyTo </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Project this skill instance into an <a class="el" href="classeve_1_1rpg_1_1RPGActor.html" title="属性 / 状态 / 技能三表合一的 ECS 实体。">RPGActor</a>'s Skills component. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">actor</td><td>Borrowed ECS actor; no pointer is retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Success or InvalidArgument; projection is committed as one component swap. </dd></dl>
+
+<p class="reference">References <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="structeve_1_1rpg_1_1SkillRuntimeState.html#a8f9f551f31052ca34f4430601d2cf250">eve::rpg::SkillRuntimeState::cooldownRemaining</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a791357058ee7c47915da8d90d81926fa">definition()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a68b06e89cba7c331fa4ad07687f683bf">identity()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#acff00772da9b6bca55ed07bf47949bf9">state()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="namespaceeve_1_1rpg.html#af42c1cb6b6a6987308612a7f4568f774">eve::rpg::swap()</a>.</p>
+
+</div>
+</div>
+<a id="aeecb9c4500e437c71a49896b921250a1" name="aeecb9c4500e437c71a49896b921250a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeecb9c4500e437c71a49896b921250a1">&#9670;&#160;</a></span>create() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html">SkillDefinitionRuntime</a> &gt; eve::rpg::SkillDefinitionRuntime::create </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html">eve::definitions::DefinitionRegistry</a> &amp;&#160;</td>
+          <td class="paramname"><em>registry</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1DefinitionRef.html">eve::DefinitionRef</a>&#160;</td>
+          <td class="paramname"><em>definition</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">eve::PersistentId</a>&#160;</td>
+          <td class="paramname"><em>instanceId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1definition.html#a3d64f47e218ceb4a83d17f201372b9a8">eve::definition::ReloadPolicy</a>&#160;</td>
+          <td class="paramname"><em>policy</em> = <code><a class="el" href="namespaceeve_1_1definition.html#a3d64f47e218ceb4a83d17f201372b9a8a94ff701218b4c831310b588590a40373">eve::definition::ReloadPolicy::RebuildInstance</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Create a runtime from a generation-qualified common definition. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">registry</td><td>Borrowed registry containing a <code>rpg.skill:&lt;name&gt;</code> entry. </td></tr>
+    <tr><td class="paramname">definition</td><td>Logical skill definition reference. </td></tr>
+    <tr><td class="paramname">instanceId</td><td>Non-nil persistent identity of this learned skill. </td></tr>
+    <tr><td class="paramname">policy</td><td>Reload policy used by subsequent reload calls. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A typed adapter or a structured resolution/validation failure. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1definition_1_1RuntimeInstance.html#a8cd549986d976be4fb79608f79626767">eve::definition::RuntimeInstance&lt; State &gt;::create()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a791357058ee7c47915da8d90d81926fa">definition()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="EquipmentUpgrade_8cpp.html#a9c5c9e76be01f674256a46aacab950d0">instanceId</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a9a7fdd9d5e0f1dec6f475cea0df81766">prepareCaptured()</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>, <a class="el" href="RoadPresetDocument_8cpp.html#a81c8a7a43eff63cf5a8f8bd49bfb2617">resolved</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#aee04a56b4667ccd90f9d1cbae87e127b">create()</a>.</p>
+
+</div>
+</div>
+<a id="aee04a56b4667ccd90f9d1cbae87e127b" name="aee04a56b4667ccd90f9d1cbae87e127b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee04a56b4667ccd90f9d1cbae87e127b">&#9670;&#160;</a></span>create() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html">SkillDefinitionRuntime</a> &gt; eve::rpg::SkillDefinitionRuntime::create </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">eve::PersistentId</a>&#160;</td>
+          <td class="paramname"><em>instanceId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>skillId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1definition.html#a3d64f47e218ceb4a83d17f201372b9a8">eve::definition::ReloadPolicy</a>&#160;</td>
+          <td class="paramname"><em>policy</em> = <code><a class="el" href="namespaceeve_1_1definition.html#a3d64f47e218ceb4a83d17f201372b9a8a94ff701218b4c831310b588590a40373">eve::definition::ReloadPolicy::RebuildInstance</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Create from the canonical legacy <a class="el" href="classeve_1_1rpg_1_1SkillRegistry.html" title="EVENGINE_API_PLATFORM public API.">SkillRegistry</a> facade. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#aeecb9c4500e437c71a49896b921250a1">create()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillRegistry.html#a24dfc2c84739836ffc589479eacae434">eve::rpg::SkillRegistry::definitionRegistry()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1DefinitionRef.html#ab01912dfa9fdfa0319428038098eacc2">eve::DefinitionRef::fromId()</a>, <a class="el" href="classeve_1_1LogicalId.html#a0845c85926edc2b5f12f82f472ea0c6f">eve::LogicalId::fromParts()</a>, <a class="el" href="EquipmentUpgrade_8cpp.html#a9c5c9e76be01f674256a46aacab950d0">instanceId</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, and <a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>.</p>
+
+</div>
+</div>
+<a id="a791357058ee7c47915da8d90d81926fa" name="a791357058ee7c47915da8d90d81926fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a791357058ee7c47915da8d90d81926fa">&#9670;&#160;</a></span>definition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html">SkillDefinition</a> &gt; eve::rpg::SkillDefinitionRuntime::definition </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolve and parse the current typed definition projection. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a4855f7dea0ca83aea7dfec3efe026cab">definitionHandle()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a9a7fdd9d5e0f1dec6f475cea0df81766">prepareCaptured()</a>, <a class="el" href="RoadPresetDocument_8cpp.html#a81c8a7a43eff63cf5a8f8bd49bfb2617">resolved</a>, and <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a54e069d8ef3d33a3f62ff789eb32c1db">eve::definitions::DefinitionRegistry::resolveHandle()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a9661c9eb48d4adffbf3f4921aab8d46e">applyTo()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#aeecb9c4500e437c71a49896b921250a1">create()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#afb78c6d9b28e885df1c803925e1090c3">reload()</a>, and <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#abdbe345634ea3c0bdf752b55540ad98b">restore()</a>.</p>
+
+</div>
+</div>
+<a id="a4855f7dea0ca83aea7dfec3efe026cab" name="a4855f7dea0ca83aea7dfec3efe026cab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4855f7dea0ca83aea7dfec3efe026cab">&#9670;&#160;</a></span>definitionHandle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1definition_1_1DefinitionHandle.html">eve::definition::DefinitionHandle</a> eve::rpg::SkillDefinitionRuntime::definitionHandle </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the exact generation-qualified definition handle. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a791357058ee7c47915da8d90d81926fa">definition()</a>, and <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#abdbe345634ea3c0bdf752b55540ad98b">restore()</a>.</p>
+
+</div>
+</div>
+<a id="a68b06e89cba7c331fa4ad07687f683bf" name="a68b06e89cba7c331fa4ad07687f683bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68b06e89cba7c331fa4ad07687f683bf">&#9670;&#160;</a></span>identity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html">eve::definition::InstanceIdentity</a> &amp; eve::rpg::SkillDefinitionRuntime::identity </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the common identity, including exact definition generation. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a9661c9eb48d4adffbf3f4921aab8d46e">applyTo()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#afb78c6d9b28e885df1c803925e1090c3">reload()</a>, and <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#abdbe345634ea3c0bdf752b55540ad98b">restore()</a>.</p>
+
+</div>
+</div>
+<a id="a8ee2110086f45c5a36785e553751c64b" name="a8ee2110086f45c5a36785e553751c64b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ee2110086f45c5a36785e553751c64b">&#9670;&#160;</a></span>isActive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::SkillDefinitionRuntime::isActive </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return whether this skill is currently active. </p>
+
+</div>
+</div>
+<a id="aa8e025b4abd86d04304b7916187648ef" name="aa8e025b4abd86d04304b7916187648ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8e025b4abd86d04304b7916187648ef">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html">SkillDefinitionRuntime</a> &amp; eve::rpg::SkillDefinitionRuntime::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html">SkillDefinitionRuntime</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a288fde364a31cde1e397b52ae15f8722" name="a288fde364a31cde1e397b52ae15f8722"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a288fde364a31cde1e397b52ae15f8722">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html">SkillDefinitionRuntime</a> &amp; eve::rpg::SkillDefinitionRuntime::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html">SkillDefinitionRuntime</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator =. </p>
+
+</div>
+</div>
+<a id="a9a7fdd9d5e0f1dec6f475cea0df81766" name="a9a7fdd9d5e0f1dec6f475cea0df81766"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a7fdd9d5e0f1dec6f475cea0df81766">&#9670;&#160;</a></span>prepareCaptured()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html">SkillDefinition</a> &gt; eve::rpg::SkillDefinitionRuntime::prepareCaptured </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1definitions_1_1Definition.html">eve::definitions::Definition</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Admit an exact archived rpg.skill/v1 record using the canonical typed codec, without publication. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">source</td><td>Synchronous immutable borrow; type, logical key, version and nonzero generation are checked. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Owning skill facts, independent of the record and all live registries; no latest-content fallback. @ownership The result owns strings, condition tree and resource costs. Effect IDs remain unresolved references. @thread Content owner thread; no callbacks, entity creation or registry mutation. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Optional payload id must match the record key. Existing v1 unknown fields are ignored; absent optional fields retain canonical defaults. This does not publish or resolve effect definitions. @cost Full JSON parse and typed field allocation per archived revision; share admitted immutable content. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Allocation failed without changing live state. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1LogicalId.html#a0845c85926edc2b5f12f82f472ea0c6f">eve::LogicalId::fromParts()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a2782c4707c245684aa95545098e1b70b">eve::TypeMismatch</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a44766ce89c0a6bd59c7e1860e782fc78">eve::UnknownVersion</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillRegistry.html#a9a78fcd72850b48938e2d19b0872f77a">eve::rpg::SkillRegistry::captureDefinition()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#aeecb9c4500e437c71a49896b921250a1">create()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a791357058ee7c47915da8d90d81926fa">definition()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillContent.html#a82081b9b08717fdbf86393a6f3521346">eve::rpg::SkillContent::prepare()</a>, and <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#afb78c6d9b28e885df1c803925e1090c3">reload()</a>.</p>
+
+</div>
+</div>
+<a id="afb78c6d9b28e885df1c803925e1090c3" name="afb78c6d9b28e885df1c803925e1090c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb78c6d9b28e885df1c803925e1090c3">&#9670;&#160;</a></span>reload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1definition_1_1ReloadOutcome.html">eve::definition::ReloadOutcome</a> &gt; eve::rpg::SkillDefinitionRuntime::reload </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1definition.html#a3d64f47e218ceb4a83d17f201372b9a8">eve::definition::ReloadPolicy</a>&#160;</td>
+          <td class="paramname"><em>policy</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reload the current registry generation using a typed policy. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1rpg_1_1SkillRuntimeState.html#a8f9f551f31052ca34f4430601d2cf250">eve::rpg::SkillRuntimeState::cooldownRemaining</a>, <a class="el" href="ECS_8cpp.html#a109fe3813d449335d4179e5d01425077">defaults</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a791357058ee7c47915da8d90d81926fa">definition()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a68b06e89cba7c331fa4ad07687f683bf">identity()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a9a7fdd9d5e0f1dec6f475cea0df81766">prepareCaptured()</a>, <a class="el" href="RoadPresetDocument_8cpp.html#a81c8a7a43eff63cf5a8f8bd49bfb2617">resolved</a>, <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a54e069d8ef3d33a3f62ff789eb32c1db">eve::definitions::DefinitionRegistry::resolveHandle()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="af5109555fb33a54ac333f0a04ff38763" name="af5109555fb33a54ac333f0a04ff38763"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5109555fb33a54ac333f0a04ff38763">&#9670;&#160;</a></span>reloadPolicy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1definition.html#a3d64f47e218ceb4a83d17f201372b9a8">eve::definition::ReloadPolicy</a> eve::rpg::SkillDefinitionRuntime::reloadPolicy </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the configured reload policy. </p>
+
+</div>
+</div>
+<a id="abdbe345634ea3c0bdf752b55540ad98b" name="abdbe345634ea3c0bdf752b55540ad98b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdbe345634ea3c0bdf752b55540ad98b">&#9670;&#160;</a></span>restore()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::rpg::SkillDefinitionRuntime::restore </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SnapshotEnvelope.html">eve::SnapshotEnvelope</a> &amp;&#160;</td>
+          <td class="paramname"><em>snapshot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">eve::SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hashProvider</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verify and restore a same-generation skill snapshot atomically. </p>
+<dl class="section return"><dt>Returns</dt><dd>Success, or schema/hash/definition/stale/decode failure; state remains unchanged on every failure. </dd></dl>
+
+<p class="reference">References <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a791357058ee7c47915da8d90d81926fa">definition()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a4855f7dea0ca83aea7dfec3efe026cab">definitionHandle()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a68b06e89cba7c331fa4ad07687f683bf">identity()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1definition.html#a6eb04ddb9be3732134a049443ed364f0">eve::definition::restoreRuntimeInstance()</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>.</p>
+
+</div>
+</div>
+<a id="a1f4b2da28a5aad7f5e91e0df36b1635c" name="a1f4b2da28a5aad7f5e91e0df36b1635c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f4b2da28a5aad7f5e91e0df36b1635c">&#9670;&#160;</a></span>setActive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::SkillDefinitionRuntime::setActive </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>active</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the active-cast guard used by RejectWhileActive. </p>
+
+<p class="reference">References <a class="el" href="PlatformPluginRuntime_8cpp.html#a9fec294565128b5012cbe5fd8a566ac8">active</a>.</p>
+
+</div>
+</div>
+<a id="a930b6eda4c7af07ea5cccdb75537263b" name="a930b6eda4c7af07ea5cccdb75537263b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a930b6eda4c7af07ea5cccdb75537263b">&#9670;&#160;</a></span>snapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">eve::SnapshotEnvelope</a> &gt; eve::rpg::SkillDefinitionRuntime::snapshot </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">eve::Revision</a>&#160;</td>
+          <td class="paramname"><em>revision</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">eve::SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hashProvider</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Capture this skill's instance state in a common <a class="el" href="structeve_1_1SnapshotEnvelope.html" title="Stable outer format shared by persistence and cross-process snapshots.">SnapshotEnvelope</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">revision</td><td>Domain revision associated with the capture. </td></tr>
+    <tr><td class="paramname">tick</td><td>Deterministic simulation tick associated with the capture. </td></tr>
+    <tr><td class="paramname">hashProvider</td><td>Explicit content digest provider. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A sealed snapshot or a structured failure. </dd></dl>
+
+<p class="reference">References <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="namespaceeve_1_1definition.html#a40632c7db0d93d4538a284e7f1d2ba72">eve::definition::snapshotRuntimeInstance()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a13f353ef86c1e25d7a58560160786735">snapshotJson()</a>.</p>
+
+</div>
+</div>
+<a id="a13f353ef86c1e25d7a58560160786735" name="a13f353ef86c1e25d7a58560160786735"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13f353ef86c1e25d7a58560160786735">&#9670;&#160;</a></span>snapshotJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::string &gt; eve::rpg::SkillDefinitionRuntime::snapshotJson </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">eve::Revision</a>&#160;</td>
+          <td class="paramname"><em>revision</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">eve::SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hashProvider</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Serialize snapshot() as canonical JSON. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="namespaceeve.html#a88fa47382a7db88ab2831d1433518549">eve::serializeSnapshotEnvelope()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a930b6eda4c7af07ea5cccdb75537263b">snapshot()</a>, <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="acff00772da9b6bca55ed07bf47949bf9" name="acff00772da9b6bca55ed07bf47949bf9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acff00772da9b6bca55ed07bf47949bf9">&#9670;&#160;</a></span>state() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1rpg_1_1SkillRuntimeState.html">SkillRuntimeState</a> &amp; eve::rpg::SkillDefinitionRuntime::state </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow mutable per-instance skill state. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a9661c9eb48d4adffbf3f4921aab8d46e">applyTo()</a>.</p>
+
+</div>
+</div>
+<a id="a462a704bf36a242fb139f1725816064e" name="a462a704bf36a242fb139f1725816064e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a462a704bf36a242fb139f1725816064e">&#9670;&#160;</a></span>state() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1rpg_1_1SkillRuntimeState.html">SkillRuntimeState</a> &amp; eve::rpg::SkillDefinitionRuntime::state </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mutate per-instance state on the owner thread. </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/rpg/<a class="el" href="SkillDefinitionRuntime_8h.html">SkillDefinitionRuntime.h</a></li>
+<li>src/modules/rpg/<a class="el" href="SkillDefinitionRuntime_8cpp.html">SkillDefinitionRuntime.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

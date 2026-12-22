@@ -1,0 +1,335 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::MeshVfxRendererCommand Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html">MeshVfxRendererCommand</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1stylize_1_1MeshVfxRendererCommand-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::MeshVfxRendererCommand Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Concrete draw payload resolved for one batched stable instance ID.  
+ <a href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#details">More...</a></p>
+
+<p><code>#include &lt;MeshEffectRenderer.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:ada303ea463e37d8d264dcbce41cc1975" id="r_ada303ea463e37d8d264dcbce41cc1975"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#ada303ea463e37d8d264dcbce41cc1975">Kind</a> : std::uint8_t { <a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#ada303ea463e37d8d264dcbce41cc1975a6b551379c3c0b59326abdaf3b4395bd3">Overlay</a>
+, <a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#ada303ea463e37d8d264dcbce41cc1975ad518a06262ac68f1f006a4f802588130">Trail</a>
+, <a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#ada303ea463e37d8d264dcbce41cc1975a5e9328c486b44b9a58bca20f7f2064f4">Particle</a>
+ }</td></tr>
+<tr class="memdesc:ada303ea463e37d8d264dcbce41cc1975"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kind public API.  <a href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#ada303ea463e37d8d264dcbce41cc1975">More...</a><br /></td></tr>
+<tr class="separator:ada303ea463e37d8d264dcbce41cc1975"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a8d5719ec7e992a494151d712a2ba02fd" id="r_a8d5719ec7e992a494151d712a2ba02fd"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#a8d5719ec7e992a494151d712a2ba02fd">stableInstanceId</a> = 0</td></tr>
+<tr class="separator:a8d5719ec7e992a494151d712a2ba02fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8244d3aa60dede6fce394d7a88c7995a" id="r_a8244d3aa60dede6fce394d7a88c7995a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#ada303ea463e37d8d264dcbce41cc1975">Kind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#a8244d3aa60dede6fce394d7a88c7995a">kind</a> = <a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#ada303ea463e37d8d264dcbce41cc1975a6b551379c3c0b59326abdaf3b4395bd3">Kind::Overlay</a></td></tr>
+<tr class="separator:a8244d3aa60dede6fce394d7a88c7995a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af474f7818c8e777ae264aa299da073bf" id="r_af474f7818c8e777ae264aa299da073bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1stylize_1_1MeshEffectInstance.html">MeshEffectInstance</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#af474f7818c8e777ae264aa299da073bf">effect</a> = nullptr</td></tr>
+<tr class="separator:af474f7818c8e777ae264aa299da073bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad57723548c339ddb0805a04a4896f12d" id="r_ad57723548c339ddb0805a04a4896f12d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1MeshEffectDrawSource.html">MeshEffectDrawSource</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#ad57723548c339ddb0805a04a4896f12d">overlay</a></td></tr>
+<tr class="separator:ad57723548c339ddb0805a04a4896f12d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab16b8d9f03d9838854e6bdcfe4407690" id="r_ab16b8d9f03d9838854e6bdcfe4407690"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1TrailMeshSnapshot.html">TrailMeshSnapshot</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#ab16b8d9f03d9838854e6bdcfe4407690">trail</a></td></tr>
+<tr class="separator:ab16b8d9f03d9838854e6bdcfe4407690"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0722b87daee9f45f71ea52144bedf79" id="r_aa0722b87daee9f45f71ea52144bedf79"><td class="memItemLeft" align="right" valign="top">glm::mat4&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#aa0722b87daee9f45f71ea52144bedf79">trailModel</a> {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:aa0722b87daee9f45f71ea52144bedf79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a15a804e9eccc21b08aa8afdff5a8f52e" id="r_a15a804e9eccc21b08aa8afdff5a8f52e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1graphics.html#a48a7ad247237d3f4710ceabe4251d6c5">graphics::Color</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#a15a804e9eccc21b08aa8afdff5a8f52e">trailTint</a> {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:a15a804e9eccc21b08aa8afdff5a8f52e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67f22f01c1613d710d007cf8996675ed" id="r_a67f22f01c1613d710d007cf8996675ed"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1MeshParticleDrawSource.html">MeshParticleDrawSource</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#a67f22f01c1613d710d007cf8996675ed">particle</a></td></tr>
+<tr class="separator:a67f22f01c1613d710d007cf8996675ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Concrete draw payload resolved for one batched stable instance ID. </p>
+</div><h2 class="groupheader">Member Enumeration Documentation</h2>
+<a id="ada303ea463e37d8d264dcbce41cc1975" name="ada303ea463e37d8d264dcbce41cc1975"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada303ea463e37d8d264dcbce41cc1975">&#9670;&#160;</a></span>Kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#ada303ea463e37d8d264dcbce41cc1975">eve::stylize::MeshVfxRendererCommand::Kind</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Kind public API. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ada303ea463e37d8d264dcbce41cc1975a6b551379c3c0b59326abdaf3b4395bd3" name="ada303ea463e37d8d264dcbce41cc1975a6b551379c3c0b59326abdaf3b4395bd3"></a>Overlay&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ada303ea463e37d8d264dcbce41cc1975ad518a06262ac68f1f006a4f802588130" name="ada303ea463e37d8d264dcbce41cc1975ad518a06262ac68f1f006a4f802588130"></a>Trail&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ada303ea463e37d8d264dcbce41cc1975a5e9328c486b44b9a58bca20f7f2064f4" name="ada303ea463e37d8d264dcbce41cc1975a5e9328c486b44b9a58bca20f7f2064f4"></a>Particle&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="af474f7818c8e777ae264aa299da073bf" name="af474f7818c8e777ae264aa299da073bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af474f7818c8e777ae264aa299da073bf">&#9670;&#160;</a></span>effect</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1stylize_1_1MeshEffectInstance.html">MeshEffectInstance</a>* eve::stylize::MeshVfxRendererCommand::effect = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize.html#ae6d111ebf33f17877b989a796bd7cc4c">eve::stylize::buildMeshParticleRenderInputs()</a>.</p>
+
+</div>
+</div>
+<a id="a8244d3aa60dede6fce394d7a88c7995a" name="a8244d3aa60dede6fce394d7a88c7995a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8244d3aa60dede6fce394d7a88c7995a">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#ada303ea463e37d8d264dcbce41cc1975">Kind</a> eve::stylize::MeshVfxRendererCommand::kind = <a class="el" href="structeve_1_1stylize_1_1MeshVfxRendererCommand.html#ada303ea463e37d8d264dcbce41cc1975a6b551379c3c0b59326abdaf3b4395bd3">Kind::Overlay</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize.html#ae6d111ebf33f17877b989a796bd7cc4c">eve::stylize::buildMeshParticleRenderInputs()</a>.</p>
+
+</div>
+</div>
+<a id="ad57723548c339ddb0805a04a4896f12d" name="ad57723548c339ddb0805a04a4896f12d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad57723548c339ddb0805a04a4896f12d">&#9670;&#160;</a></span>overlay</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1MeshEffectDrawSource.html">MeshEffectDrawSource</a> eve::stylize::MeshVfxRendererCommand::overlay</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a67f22f01c1613d710d007cf8996675ed" name="a67f22f01c1613d710d007cf8996675ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67f22f01c1613d710d007cf8996675ed">&#9670;&#160;</a></span>particle</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1MeshParticleDrawSource.html">MeshParticleDrawSource</a> eve::stylize::MeshVfxRendererCommand::particle</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize.html#ae6d111ebf33f17877b989a796bd7cc4c">eve::stylize::buildMeshParticleRenderInputs()</a>.</p>
+
+</div>
+</div>
+<a id="a8d5719ec7e992a494151d712a2ba02fd" name="a8d5719ec7e992a494151d712a2ba02fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d5719ec7e992a494151d712a2ba02fd">&#9670;&#160;</a></span>stableInstanceId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::stylize::MeshVfxRendererCommand::stableInstanceId = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize.html#ae6d111ebf33f17877b989a796bd7cc4c">eve::stylize::buildMeshParticleRenderInputs()</a>.</p>
+
+</div>
+</div>
+<a id="ab16b8d9f03d9838854e6bdcfe4407690" name="ab16b8d9f03d9838854e6bdcfe4407690"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab16b8d9f03d9838854e6bdcfe4407690">&#9670;&#160;</a></span>trail</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1TrailMeshSnapshot.html">TrailMeshSnapshot</a> eve::stylize::MeshVfxRendererCommand::trail</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa0722b87daee9f45f71ea52144bedf79" name="aa0722b87daee9f45f71ea52144bedf79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0722b87daee9f45f71ea52144bedf79">&#9670;&#160;</a></span>trailModel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::mat4 eve::stylize::MeshVfxRendererCommand::trailModel {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a15a804e9eccc21b08aa8afdff5a8f52e" name="a15a804e9eccc21b08aa8afdff5a8f52e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15a804e9eccc21b08aa8afdff5a8f52e">&#9670;&#160;</a></span>trailTint</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1graphics.html#a48a7ad247237d3f4710ceabe4251d6c5">graphics::Color</a> eve::stylize::MeshVfxRendererCommand::trailTint {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/stylize/<a class="el" href="MeshEffectRenderer_8h.html">MeshEffectRenderer.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,775 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::vulkan::Graphics::InspectionService Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics_1_1vulkan.html">vulkan</a></li><li class="navelem"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html">Graphics</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html">InspectionService</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::vulkan::Graphics::InspectionService Struct Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+<div class="dynheader">
+Inheritance diagram for eve::graphics::vulkan::Graphics::InspectionService:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.png" usemap="#eve::graphics::vulkan::Graphics::InspectionService_map" alt=""/>
+  <map id="eve::graphics::vulkan::Graphics::InspectionService_map" name="eve::graphics::vulkan::Graphics::InspectionService_map">
+<area href="classeve_1_1IEntityInspection.html" title="Optional native geometry-inspection provider, independent of graphics types. @thread Engine owner thr..." alt="eve::IEntityInspection" shape="rect" coords="0,0,295,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a6646a1901a098c653829c8283ff6be68" id="r_a6646a1901a098c653829c8283ff6be68"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a6646a1901a098c653829c8283ff6be68">InspectionService</a> (<a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html">Graphics</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>)</td></tr>
+<tr class="separator:a6646a1901a098c653829c8283ff6be68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff7143101d08cc6f98c7d25e26d44960" id="r_aff7143101d08cc6f98c7d25e26d44960"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#aff7143101d08cc6f98c7d25e26d44960">~InspectionService</a> () override</td></tr>
+<tr class="separator:aff7143101d08cc6f98c7d25e26d44960"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1575bef40190200f5ed3cbd39202cd4d" id="r_a1575bef40190200f5ed3cbd39202cd4d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a1575bef40190200f5ed3cbd39202cd4d">clearGpu</a> ()</td></tr>
+<tr class="separator:a1575bef40190200f5ed3cbd39202cd4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82d1f7088d9ba6c73514591335d1bf2f" id="r_a82d1f7088d9ba6c73514591335d1bf2f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a82d1f7088d9ba6c73514591335d1bf2f">request</a> (<a class="el" href="structeve_1_1EntityViewRequest.html">EntityViewRequest</a> request) override</td></tr>
+<tr class="memdesc:a82d1f7088d9ba6c73514591335d1bf2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue a bounded geometry-only capture; never wait for GPU completion.  <br /></td></tr>
+<tr class="separator:a82d1f7088d9ba6c73514591335d1bf2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f57b430d0979609f6881e4b210530fe" id="r_a4f57b430d0979609f6881e4b210530fe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1EntityViewSnapshot.html">EntityViewSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a4f57b430d0979609f6881e4b210530fe">snapshot</a> (std::string_view requested) override</td></tr>
+<tr class="memdesc:a4f57b430d0979609f6881e4b210530fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Poll token without waiting; returns owning metadata and CPU lease only when ready.  <br /></td></tr>
+<tr class="separator:a4f57b430d0979609f6881e4b210530fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82017bedc42d714f3cc405338fc5ca1b" id="r_a82017bedc42d714f3cc405338fc5ca1b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve.html#a1f4b1bdca6668a5fc725d242f35fd208">FrameCapturePhase</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a82017bedc42d714f3cc405338fc5ca1b">release</a> (std::string_view requested) override</td></tr>
+<tr class="memdesc:a82017bedc42d714f3cc405338fc5ca1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel/release; submitted resources survive until their fence completes.  <br /></td></tr>
+<tr class="separator:a82017bedc42d714f3cc405338fc5ca1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae832b2a400139d48edcab45cd7be4a0b" id="r_ae832b2a400139d48edcab45cd7be4a0b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Primitive3DVertex.html">Primitive3DVertex</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ae832b2a400139d48edcab45cd7be4a0b">freeze</a> ()</td></tr>
+<tr class="separator:ae832b2a400139d48edcab45cd7be4a0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a187a1d8f3bc6a2b7a74f4be6b91033a4" id="r_a187a1d8f3bc6a2b7a74f4be6b91033a4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a187a1d8f3bc6a2b7a74f4be6b91033a4">record</a> (const std::vector&lt; <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Primitive3DVertex.html">Primitive3DVertex</a> &gt; &amp;<a class="el" href="MapSpawnLoad_8cpp.html#ae8531217a689c2601f981ebdc6af6b36">geometry</a>)</td></tr>
+<tr class="separator:a187a1d8f3bc6a2b7a74f4be6b91033a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e7d218077ae5e08b14a4206e982ed0f" id="r_a5e7d218077ae5e08b14a4206e982ed0f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a5e7d218077ae5e08b14a4206e982ed0f">poll</a> ()</td></tr>
+<tr class="separator:a5e7d218077ae5e08b14a4206e982ed0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1IEntityInspection"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1IEntityInspection')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1IEntityInspection.html">eve::IEntityInspection</a></td></tr>
+<tr class="memitem:a1edabb7e85dde416624a6fb7b4ae565e inherit pub_methods_classeve_1_1IEntityInspection" id="r_a1edabb7e85dde416624a6fb7b4ae565e"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IEntityInspection.html#a1edabb7e85dde416624a6fb7b4ae565e">~IEntityInspection</a> ()=default</td></tr>
+<tr class="memdesc:a1edabb7e85dde416624a6fb7b4ae565e inherit pub_methods_classeve_1_1IEntityInspection"><td class="mdescLeft">&#160;</td><td class="mdescRight">Withdraw registration before destroying the provider.  <br /></td></tr>
+<tr class="separator:a1edabb7e85dde416624a6fb7b4ae565e inherit pub_methods_classeve_1_1IEntityInspection"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ab85e858d9ec8c49b0f3f129952e0af4e" id="r_ab85e858d9ec8c49b0f3f129952e0af4e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html">Graphics</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ab85e858d9ec8c49b0f3f129952e0af4e">graphics</a></td></tr>
+<tr class="separator:ab85e858d9ec8c49b0f3f129952e0af4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac03593e3d8789675485aa9f6f1a35095" id="r_ac03593e3d8789675485aa9f6f1a35095"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1FrameCaptureStore.html">FrameCaptureStore</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ac03593e3d8789675485aa9f6f1a35095">store</a></td></tr>
+<tr class="separator:ac03593e3d8789675485aa9f6f1a35095"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0426abe4a46eb0004e80cbb1bf1d0d82" id="r_a0426abe4a46eb0004e80cbb1bf1d0d82"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1EntityViewSnapshot.html">EntityViewSnapshot</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a0426abe4a46eb0004e80cbb1bf1d0d82">evidence</a></td></tr>
+<tr class="separator:a0426abe4a46eb0004e80cbb1bf1d0d82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c6b74eb884e24cdd12c37181856c411" id="r_a7c6b74eb884e24cdd12c37181856c411"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a7c6b74eb884e24cdd12c37181856c411">token</a></td></tr>
+<tr class="separator:a7c6b74eb884e24cdd12c37181856c411"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac92efff94ee5f8ff473b6914939ffdfb" id="r_ac92efff94ee5f8ff473b6914939ffdfb"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Primitive3DVertex.html">Primitive3DVertex</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ac92efff94ee5f8ff473b6914939ffdfb">frozenGeometry</a></td></tr>
+<tr class="separator:ac92efff94ee5f8ff473b6914939ffdfb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae315d4396574f1994a677cb1e57202f" id="r_aae315d4396574f1994a677cb1e57202f"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#aae315d4396574f1994a677cb1e57202f">frozenFrame</a> = 0</td></tr>
+<tr class="separator:aae315d4396574f1994a677cb1e57202f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a58dac9e77aaf9a8d4a9425d168fa12" id="r_a3a58dac9e77aaf9a8d4a9425d168fa12"><td class="memItemLeft" align="right" valign="top">vkb::ColorTarget&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a3a58dac9e77aaf9a8d4a9425d168fa12">color</a></td></tr>
+<tr class="separator:a3a58dac9e77aaf9a8d4a9425d168fa12"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a311e83b1c6dd1970bd5b91e81612aed2" id="r_a311e83b1c6dd1970bd5b91e81612aed2"><td class="memItemLeft" align="right" valign="top">vkb::DepthTarget&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a311e83b1c6dd1970bd5b91e81612aed2">depth</a></td></tr>
+<tr class="separator:a311e83b1c6dd1970bd5b91e81612aed2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f269c2ff4c46fea8d9f9d267a38fb1e" id="r_a3f269c2ff4c46fea8d9f9d267a38fb1e"><td class="memItemLeft" align="right" valign="top">vkb::HostVertexBuffer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a3f269c2ff4c46fea8d9f9d267a38fb1e">vertices</a></td></tr>
+<tr class="separator:a3f269c2ff4c46fea8d9f9d267a38fb1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa3c02d517e969d37a5af96ab4f30f334" id="r_aa3c02d517e969d37a5af96ab4f30f334"><td class="memItemLeft" align="right" valign="top">vkb::GenericBuffer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#aa3c02d517e969d37a5af96ab4f30f334">staging</a></td></tr>
+<tr class="separator:aa3c02d517e969d37a5af96ab4f30f334"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a63e9e3059fbdcccfa0e7c90ee0264170" id="r_a63e9e3059fbdcccfa0e7c90ee0264170"><td class="memItemLeft" align="right" valign="top">vkb::BuiltRenderPass&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a63e9e3059fbdcccfa0e7c90ee0264170">pass</a></td></tr>
+<tr class="separator:a63e9e3059fbdcccfa0e7c90ee0264170"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b36efe19cc027af9f1bd774c7e6f5ce" id="r_a7b36efe19cc027af9f1bd774c7e6f5ce"><td class="memItemLeft" align="right" valign="top">vk::Framebuffer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a7b36efe19cc027af9f1bd774c7e6f5ce">framebuffer</a> {}</td></tr>
+<tr class="separator:a7b36efe19cc027af9f1bd774c7e6f5ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4658b26df7e3768230294d1312bab167" id="r_a4658b26df7e3768230294d1312bab167"><td class="memItemLeft" align="right" valign="top">vk::PipelineLayout&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a4658b26df7e3768230294d1312bab167">layout</a> {}</td></tr>
+<tr class="separator:a4658b26df7e3768230294d1312bab167"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a80204304a00369eb65166dfa946bc588" id="r_a80204304a00369eb65166dfa946bc588"><td class="memItemLeft" align="right" valign="top">vk::Pipeline&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a80204304a00369eb65166dfa946bc588">pipeline</a> {}</td></tr>
+<tr class="separator:a80204304a00369eb65166dfa946bc588"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66fcdd20ae2fd51d69344d064c4b1f15" id="r_a66fcdd20ae2fd51d69344d064c4b1f15"><td class="memItemLeft" align="right" valign="top">vk::CommandPool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a66fcdd20ae2fd51d69344d064c4b1f15">pool</a> {}</td></tr>
+<tr class="separator:a66fcdd20ae2fd51d69344d064c4b1f15"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adbaa39eff94fcc60931873f428259712" id="r_adbaa39eff94fcc60931873f428259712"><td class="memItemLeft" align="right" valign="top">vk::Fence&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#adbaa39eff94fcc60931873f428259712">fence</a> {}</td></tr>
+<tr class="separator:adbaa39eff94fcc60931873f428259712"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa7e986da6e7b5192205b074b40be556" id="r_afa7e986da6e7b5192205b074b40be556"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#afa7e986da6e7b5192205b074b40be556">submitted</a> = false</td></tr>
+<tr class="separator:afa7e986da6e7b5192205b074b40be556"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
+Additional Inherited Members</h2></td></tr>
+<tr class="inherit_header pub_static_attribs_classeve_1_1IEntityInspection"><td colspan="2" onclick="javascript:toggleInherit('pub_static_attribs_classeve_1_1IEntityInspection')"><img src="closed.png" alt="-"/>&#160;Static Public Attributes inherited from <a class="el" href="classeve_1_1IEntityInspection.html">eve::IEntityInspection</a></td></tr>
+<tr class="memitem:a614a3e40d5e1bbc662d5256b3a8a30be inherit pub_static_attribs_classeve_1_1IEntityInspection" id="r_a614a3e40d5e1bbc662d5256b3a8a30be"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IEntityInspection.html#a614a3e40d5e1bbc662d5256b3a8a30be">capabilityName</a> = &quot;IEntityInspection&quot;</td></tr>
+<tr class="separator:a614a3e40d5e1bbc662d5256b3a8a30be inherit pub_static_attribs_classeve_1_1IEntityInspection"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a6646a1901a098c653829c8283ff6be68" name="a6646a1901a098c653829c8283ff6be68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6646a1901a098c653829c8283ff6be68">&#9670;&#160;</a></span>InspectionService()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::vulkan::Graphics::InspectionService::InspectionService </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html">Graphics</a> &amp;&#160;</td>
+          <td class="paramname"><em>owner</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="TreeMesh_8cpp.html#ad644c20e1fd4da1454a7302453e983d4">caps</a>, <a class="el" href="classeve_1_1FrameCaptureStore.html#a7b27305d3e728107c850c78c6795fdb5">eve::FrameCaptureStore::configure()</a>, <a class="el" href="namespaceeve.html#ae42b55def310d0f99854cd5882e3d676abeae421a14a34f831c113f61323d1ab3">eve::Final</a>, and <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ac03593e3d8789675485aa9f6f1a35095">store</a>.</p>
+
+</div>
+</div>
+<a id="aff7143101d08cc6f98c7d25e26d44960" name="aff7143101d08cc6f98c7d25e26d44960"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff7143101d08cc6f98c7d25e26d44960">&#9670;&#160;</a></span>~InspectionService()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::vulkan::Graphics::InspectionService::~InspectionService </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a1575bef40190200f5ed3cbd39202cd4d">clearGpu()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a1575bef40190200f5ed3cbd39202cd4d" name="a1575bef40190200f5ed3cbd39202cd4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1575bef40190200f5ed3cbd39202cd4d">&#9670;&#160;</a></span>clearGpu()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::vulkan::Graphics::InspectionService::clearGpu </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a3a58dac9e77aaf9a8d4a9425d168fa12">color</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a311e83b1c6dd1970bd5b91e81612aed2">depth</a>, <a class="el" href="GraphicsInternal_8h.html#a06dd41ecb2d0928d25f7c8180156197f">device</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#adbaa39eff94fcc60931873f428259712">fence</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a7b36efe19cc027af9f1bd774c7e6f5ce">framebuffer</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ab85e858d9ec8c49b0f3f129952e0af4e">graphics</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a4658b26df7e3768230294d1312bab167">layout</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a63e9e3059fbdcccfa0e7c90ee0264170">pass</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a80204304a00369eb65166dfa946bc588">pipeline</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a66fcdd20ae2fd51d69344d064c4b1f15">pool</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#aa3c02d517e969d37a5af96ab4f30f334">staging</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#afa7e986da6e7b5192205b074b40be556">submitted</a>, and <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a3f269c2ff4c46fea8d9f9d267a38fb1e">vertices</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#aff7143101d08cc6f98c7d25e26d44960">~InspectionService()</a>.</p>
+
+</div>
+</div>
+<a id="ae832b2a400139d48edcab45cd7be4a0b" name="ae832b2a400139d48edcab45cd7be4a0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae832b2a400139d48edcab45cd7be4a0b">&#9670;&#160;</a></span>freeze()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Primitive3DVertex.html">Primitive3DVertex</a> &gt; &gt; eve::graphics::vulkan::Graphics::InspectionService::freeze </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="Joint2DBindings_8cpp.html#ae10a8406c828c4e67a5a81a81280531f">axis</a>, <a class="el" href="AnimFullBodyIK_8cpp.html#a879433977cf1b60713c6a31704c91ab6">bone</a>, <a class="el" href="structeve_1_1EntityViewSnapshot.html#aca6f60ffce85991fb8d3f2ec74894538">eve::EntityViewSnapshot::bounds</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#a940cebe82cc3421a1b665752b3131564">bounds</a>, <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="GraphicsParticles_8cpp.html#a1468de14d9d902d332a919bb846dc8f2">camera</a>, <a class="el" href="namespaceeve_1_1graphics.html#a2fc10ad5921e54fc8466aa345c620f2b">eve::graphics::cameraProjectionVulkanRH_ZO()</a>, <a class="el" href="structeve_1_1EntityViewSnapshot.html#acdd8650b74dae8e33482d902a551af38">eve::EntityViewSnapshot::cameras</a>, <a class="el" href="structeve_1_1EntityViewRequest.html#ace23a9eaab3953ad1a6502c6b6caeae1">eve::EntityViewRequest::cellSize</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a429247e36826bf41a055b00cf234b302">eve::graphics::vulkan::Graphics::describeMesh()</a>, <a class="el" href="SpellFragmentCompiler_8cpp.html#a4edccbdb3071d02294d441b32afd6472">element</a>, <a class="el" href="QuestGeneration_8cpp.html#a78baa8b2b6a6e87cababbf2c25ad1e8b">entity</a>, <a class="el" href="structeve_1_1EntityViewRequest.html#a59c731d249c4d3ef1e2364413471c558">eve::EntityViewRequest::entityId</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a0426abe4a46eb0004e80cbb1bf1d0d82">evidence</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1EntityViewRequest.html#a0d388664ced5c8568bbc61766701b5f6">eve::EntityViewRequest::generation</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a11bd8ef74786138943781b9632dae0b6">eve::graphics::Graphics::getPixelHeight()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#adf516bcbcc6f5fb069f77455005b9e7c">eve::graphics::Graphics::getPixelWidth()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a6edd54829c7dbe5c4b103b5b37e4a9b2">gpu</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ab85e858d9ec8c49b0f3f129952e0af4e">graphics</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="structeve_1_1graphics_1_1InspectionCamera.html#ab392020b45e0e99a260d4438c5d4eda7">eve::graphics::InspectionCamera::height</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="HeightmapMesh_8cpp.html#a1c05ae841a0f4a10fbccd8a5438951a8">indices</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1graphics_1_1Renderable3D_1_1MeshRenderer.html#abbc1e2e3af372dd7531b686021c9bce6">eve::graphics::Renderable3D::MeshRenderer::kMaxParts</a>, <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a55139a87ffac9b4f63e8c424b9d090b1">mesh</a>, <a class="el" href="RenderSystem3D_8cpp.html#ade56622421c713a8290c025626759118">model</a>, <a class="el" href="namespaceeve_1_1graphics_1_1detail.html#aa3f4fde74d86c48d1926cd89ad296888">eve::graphics::detail::modelFromTransform()</a>, <a class="el" href="ModelRenderer_8cpp.html#a7fc298ed6f70a0822720769c13216978">normal</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="FloorTextures_8cpp.html#ac92a942e4a459af30d01ef0fc9c7f2ec">palette</a>, <a class="el" href="namespaceeve_1_1graphics.html#ae33ee6a43a346b485479aadf376c1eab">eve::graphics::planInspectionViews()</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, <a class="el" href="structeve_1_1graphics_1_1InspectionCamera.html#ad9b6d2a8901fe27b3e36f14cd7ae10db">eve::graphics::InspectionCamera::projection</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a6765c8dda94e3cd9e7e858c4800d1abe">renderer</a>, <a class="el" href="structeve_1_1EntityViewSnapshot.html#a63f8bf10c904aa20e880aac8230968e7">eve::EntityViewSnapshot::request</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="ActRuntime_8cpp.html#a5d4e3793fe01f776a52f797f47fc42a0">skin</a>, <a class="el" href="structeve_1_1EntityViewRequest.html#a9c83eafe4394701cd1b99217604a657e">eve::EntityViewRequest::skinPalettes</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a20f7a01c65e0cec1613314b7c3e174f2">view</a>, <a class="el" href="structeve_1_1graphics_1_1InspectionCamera.html#ad1f278efb729245a6f5db0c21038e4bb">eve::graphics::InspectionCamera::view</a>, <a class="el" href="TerrainImageAdapter_8cpp.html#a633d91a1601098fad1287d3764b947f4">weights</a>, <a class="el" href="structeve_1_1graphics_1_1InspectionCamera.html#a790c29142404f0de2e40384fbfc13f9a">eve::graphics::InspectionCamera::width</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, and <a class="el" href="structeve_1_1EntityViewSnapshot.html#a75d2ba95db739c21611e448ace6376ad">eve::EntityViewSnapshot::worldUnitsPerPixel</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a82d1f7088d9ba6c73514591335d1bf2f">request()</a>.</p>
+
+</div>
+</div>
+<a id="a5e7d218077ae5e08b14a4206e982ed0f" name="a5e7d218077ae5e08b14a4206e982ed0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e7d218077ae5e08b14a4206e982ed0f">&#9670;&#160;</a></span>poll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::vulkan::Graphics::InspectionService::poll </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1FrameCaptureStore.html#a07a44acbaa7adfed0c2c7bc0ff20d92a">eve::FrameCaptureStore::begin()</a>, <a class="el" href="ScriptStructure_8cpp.html#aac83a4c2da46afd4932602be91f84961">begin</a>, <a class="el" href="OnnxGpgpu_8cpp.html#a90fb29238b3761db70cfbff3bc865e75">buffer</a>, <a class="el" href="structeve_1_1FrameCaptureSnapshot.html#ad0829bbd3e8cbf40fa5e4f6a13227b98">eve::FrameCaptureSnapshot::buffers</a>, <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="classeve_1_1FrameCaptureStore.html#aeba1ccd6a62230dd2f42dfd4cc720849">eve::FrameCaptureStore::collect()</a>, <a class="el" href="classeve_1_1FrameCaptureStore.html#a1d252dd5e03b4a673269733c9722c013">eve::FrameCaptureStore::complete()</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a74fbe19815e92b81c09eb882e6565186">evidence</a>, <a class="el" href="SceneVisibilityProvider_8cpp.html#a7b4888a79ec6bf11e4dab85b0657ac78">graphics</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a1dc9a436abd54baca15824359de55d16">pending</a>, <a class="el" href="namespaceeve.html#a1f4b1bdca6668a5fc725d242f35fd208a7b2f31b90fe1c2cc33a52233c1925df3">eve::Queued</a>, <a class="el" href="namespaceeve.html#a1f4b1bdca6668a5fc725d242f35fd208a0995b7b11da1280bec02effb34c76f76">eve::ReadbackPending</a>, <a class="el" href="ECS_8cpp.html#a91ff65d2f46d256d56ba9b7f09e93e0b">record</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1FrameCaptureStore.html#a378429399a73f30477926ec299597035">eve::FrameCaptureStore::retire()</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="classeve_1_1FrameCaptureStore.html#aaad2d9739da7f398ae0d69261a688098">eve::FrameCaptureStore::snapshot()</a>, <a class="el" href="RTSMapRuntime_8cpp.html#a112fdef4077123b280ad5484583f0cda">staging</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="ActionCapture_8cpp.html#ae29aa2d4ae440022daaed1107eb306b3">status</a>, <a class="el" href="classeve_1_1FrameCaptureStore.html#a80533418bad9c1833daa869b398e3985">eve::FrameCaptureStore::submitted()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>, and <a class="el" href="structeve_1_1FrameCaptureBuffer.html#af8febb7aabab0e2690e68fab2da89af0">eve::FrameCaptureBuffer::width</a>.</p>
+
+</div>
+</div>
+<a id="a187a1d8f3bc6a2b7a74f4be6b91033a4" name="a187a1d8f3bc6a2b7a74f4be6b91033a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a187a1d8f3bc6a2b7a74f4be6b91033a4">&#9670;&#160;</a></span>record()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::vulkan::Graphics::InspectionService::record </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Primitive3DVertex.html">Primitive3DVertex</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>geometry</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ScriptStructure_8cpp.html#aac83a4c2da46afd4932602be91f84961">begin</a>, <a class="el" href="GraphicsParticles_8cpp.html#a1468de14d9d902d332a919bb846dc8f2">camera</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a>, <a class="el" href="GraphicsInternal_8h.html#a06dd41ecb2d0928d25f7c8180156197f">device</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a74fbe19815e92b81c09eb882e6565186">evidence</a>, <a class="el" href="MapSpawnLoad_8cpp.html#ae8531217a689c2601f981ebdc6af6b36">geometry</a>, <a class="el" href="SceneVisibilityProvider_8cpp.html#a7b4888a79ec6bf11e4dab85b0657ac78">graphics</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="FloorTextures_8cpp.html#accc3e5dba688a899c37c57e53edddb7f">layout</a>, <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, <a class="el" href="namespaceeve_1_1graphics_1_1vulkan_1_1detail.html#ae04bb687c00580ccc6e4fa60ce5d5905">eve::graphics::vulkan::detail::recordFrameReadback()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="RTSMapRuntime_8cpp.html#a112fdef4077123b280ad5484583f0cda">staging</a>, <a class="el" href="TiledSpawnImport_8cpp.html#aeddd5dd3d53543294c9e0b15d98d33b3">vertices</a>, and <a class="el" href="RPGSpawnEditor_8cpp.html#aedb84a3304a1f92760028ff28a37cee3">viewport</a>.</p>
+
+</div>
+</div>
+<a id="a82017bedc42d714f3cc405338fc5ca1b" name="a82017bedc42d714f3cc405338fc5ca1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82017bedc42d714f3cc405338fc5ca1b">&#9670;&#160;</a></span>release()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve.html#a1f4b1bdca6668a5fc725d242f35fd208">FrameCapturePhase</a> &gt; eve::graphics::vulkan::Graphics::InspectionService::release </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>token</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cancel/release; submitted resources survive until their fence completes. </p>
+
+<p>Implements <a class="el" href="classeve_1_1IEntityInspection.html#a05a2ed7682159df654b44a8f24a4444f">eve::IEntityInspection</a>.</p>
+
+<p class="reference">References <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ac92efff94ee5f8ff473b6914939ffdfb">frozenGeometry</a>, <a class="el" href="classeve_1_1FrameCaptureStore.html#ac6f5acf977b871f37df9c7e03ea8d315">eve::FrameCaptureStore::release()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ac03593e3d8789675485aa9f6f1a35095">store</a>, and <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a7c6b74eb884e24cdd12c37181856c411">token</a>.</p>
+
+</div>
+</div>
+<a id="a82d1f7088d9ba6c73514591335d1bf2f" name="a82d1f7088d9ba6c73514591335d1bf2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82d1f7088d9ba6c73514591335d1bf2f">&#9670;&#160;</a></span>request()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::graphics::vulkan::Graphics::InspectionService::request </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1EntityViewRequest.html">EntityViewRequest</a>&#160;</td>
+          <td class="paramname"><em>request</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Queue a bounded geometry-only capture; never wait for GPU completion. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">request</td><td>Owning target identity and panel dimensions; resolved and frozen on this owner-thread call. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Opaque token or explicit unsupported/budget diagnostic. @cost Four extra raster views plus readback per request; reuse the resulting snapshot. </dd></dl>
+
+<p>Implements <a class="el" href="classeve_1_1IEntityInspection.html#a3a2ebfb122f6d5fcc2dab0f2b22f29e3">eve::IEntityInspection</a>.</p>
+
+<p class="reference">References <a class="el" href="structeve_1_1FrameCaptureRequest.html#a8d5f017654dae377f5aed691efb439ba">eve::FrameCaptureRequest::attachments</a>, <a class="el" href="namespaceeve.html#a1f4b1bdca6668a5fc725d242f35fd208aa149e85a44aeec9140e92733d9ed694e">eve::Cancelled</a>, <a class="el" href="SpawnDiagnosticsPanel_8cpp.html#adeecb04af0242a388348c00f82558bbd">capture</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a0426abe4a46eb0004e80cbb1bf1d0d82">evidence</a>, <a class="el" href="namespaceeve.html#a1f4b1bdca6668a5fc725d242f35fd208a24fe48030f7d3097d5882535b04c3fa8">eve::Expired</a>, <a class="el" href="namespaceeve.html#a1f4b1bdca6668a5fc725d242f35fd208ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#ae42b55def310d0f99854cd5882e3d676abeae421a14a34f831c113f61323d1ab3">eve::Final</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ae832b2a400139d48edcab45cd7be4a0b">freeze()</a>, <a class="el" href="TimeStop_8cpp.html#a9ec42de702ac1fcf2d7307c5a2415b94">frozen</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#aae315d4396574f1994a677cb1e57202f">frozenFrame</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ac92efff94ee5f8ff473b6914939ffdfb">frozenGeometry</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ab85e858d9ec8c49b0f3f129952e0af4e">graphics</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="OnnxGpgpu_8cpp.html#ab57ef30f94fcf6670be4b9b6fafdc4a2">queued</a>, <a class="el" href="namespaceeve.html#a1f4b1bdca6668a5fc725d242f35fd208aea1e34304a5d8ffa7c9b0ed8ede4ef1a">eve::Released</a>, <a class="el" href="structeve_1_1EntityViewSnapshot.html#a63f8bf10c904aa20e880aac8230968e7">eve::EntityViewSnapshot::request</a>, <a class="el" href="classeve_1_1FrameCaptureStore.html#a6ca97ccd224215ac5a65ed658a3320d1">eve::FrameCaptureStore::request()</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="structeve_1_1EntityViewRequest.html#a9c83eafe4394701cd1b99217604a657e">eve::EntityViewRequest::skinPalettes</a>, <a class="el" href="classeve_1_1FrameCaptureStore.html#aaad2d9739da7f398ae0d69261a688098">eve::FrameCaptureStore::snapshot()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ac03593e3d8789675485aa9f6f1a35095">store</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#afa7e986da6e7b5192205b074b40be556">submitted</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a7c6b74eb884e24cdd12c37181856c411">token</a>.</p>
+
+</div>
+</div>
+<a id="a4f57b430d0979609f6881e4b210530fe" name="a4f57b430d0979609f6881e4b210530fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f57b430d0979609f6881e4b210530fe">&#9670;&#160;</a></span>snapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1EntityViewSnapshot.html">EntityViewSnapshot</a> &gt; eve::graphics::vulkan::Graphics::InspectionService::snapshot </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>token</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Poll token without waiting; returns owning metadata and CPU lease only when ready. </p>
+
+<p>Implements <a class="el" href="classeve_1_1IEntityInspection.html#ab96d09ad032ad163cacde488baa8f320">eve::IEntityInspection</a>.</p>
+
+<p class="reference">References <a class="el" href="structeve_1_1EntityViewSnapshot.html#a2e5db49b318ac2d24133f6245fb6de64">eve::EntityViewSnapshot::capture</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a0426abe4a46eb0004e80cbb1bf1d0d82">evidence</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1FrameCaptureStore.html#aaad2d9739da7f398ae0d69261a688098">eve::FrameCaptureStore::snapshot()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ac03593e3d8789675485aa9f6f1a35095">store</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a7c6b74eb884e24cdd12c37181856c411">token</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a3a58dac9e77aaf9a8d4a9425d168fa12" name="a3a58dac9e77aaf9a8d4a9425d168fa12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a58dac9e77aaf9a8d4a9425d168fa12">&#9670;&#160;</a></span>color</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vkb::ColorTarget eve::graphics::vulkan::Graphics::InspectionService::color</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a1575bef40190200f5ed3cbd39202cd4d">clearGpu()</a>.</p>
+
+</div>
+</div>
+<a id="a311e83b1c6dd1970bd5b91e81612aed2" name="a311e83b1c6dd1970bd5b91e81612aed2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a311e83b1c6dd1970bd5b91e81612aed2">&#9670;&#160;</a></span>depth</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vkb::DepthTarget eve::graphics::vulkan::Graphics::InspectionService::depth</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a1575bef40190200f5ed3cbd39202cd4d">clearGpu()</a>.</p>
+
+</div>
+</div>
+<a id="a0426abe4a46eb0004e80cbb1bf1d0d82" name="a0426abe4a46eb0004e80cbb1bf1d0d82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0426abe4a46eb0004e80cbb1bf1d0d82">&#9670;&#160;</a></span>evidence</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1EntityViewSnapshot.html">EntityViewSnapshot</a> eve::graphics::vulkan::Graphics::InspectionService::evidence</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ae832b2a400139d48edcab45cd7be4a0b">freeze()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a82d1f7088d9ba6c73514591335d1bf2f">request()</a>, and <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a4f57b430d0979609f6881e4b210530fe">snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="adbaa39eff94fcc60931873f428259712" name="adbaa39eff94fcc60931873f428259712"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbaa39eff94fcc60931873f428259712">&#9670;&#160;</a></span>fence</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vk::Fence eve::graphics::vulkan::Graphics::InspectionService::fence {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a1575bef40190200f5ed3cbd39202cd4d">clearGpu()</a>.</p>
+
+</div>
+</div>
+<a id="a7b36efe19cc027af9f1bd774c7e6f5ce" name="a7b36efe19cc027af9f1bd774c7e6f5ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b36efe19cc027af9f1bd774c7e6f5ce">&#9670;&#160;</a></span>framebuffer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vk::Framebuffer eve::graphics::vulkan::Graphics::InspectionService::framebuffer {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a1575bef40190200f5ed3cbd39202cd4d">clearGpu()</a>.</p>
+
+</div>
+</div>
+<a id="aae315d4396574f1994a677cb1e57202f" name="aae315d4396574f1994a677cb1e57202f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae315d4396574f1994a677cb1e57202f">&#9670;&#160;</a></span>frozenFrame</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::graphics::vulkan::Graphics::InspectionService::frozenFrame = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a82d1f7088d9ba6c73514591335d1bf2f">request()</a>.</p>
+
+</div>
+</div>
+<a id="ac92efff94ee5f8ff473b6914939ffdfb" name="ac92efff94ee5f8ff473b6914939ffdfb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac92efff94ee5f8ff473b6914939ffdfb">&#9670;&#160;</a></span>frozenGeometry</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Primitive3DVertex.html">Primitive3DVertex</a>&gt; eve::graphics::vulkan::Graphics::InspectionService::frozenGeometry</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a82017bedc42d714f3cc405338fc5ca1b">release()</a>, and <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a82d1f7088d9ba6c73514591335d1bf2f">request()</a>.</p>
+
+</div>
+</div>
+<a id="ab85e858d9ec8c49b0f3f129952e0af4e" name="ab85e858d9ec8c49b0f3f129952e0af4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab85e858d9ec8c49b0f3f129952e0af4e">&#9670;&#160;</a></span>graphics</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html">Graphics</a>&amp; eve::graphics::vulkan::Graphics::InspectionService::graphics</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a1575bef40190200f5ed3cbd39202cd4d">clearGpu()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#ae832b2a400139d48edcab45cd7be4a0b">freeze()</a>, and <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a82d1f7088d9ba6c73514591335d1bf2f">request()</a>.</p>
+
+</div>
+</div>
+<a id="a4658b26df7e3768230294d1312bab167" name="a4658b26df7e3768230294d1312bab167"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4658b26df7e3768230294d1312bab167">&#9670;&#160;</a></span>layout</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vk::PipelineLayout eve::graphics::vulkan::Graphics::InspectionService::layout {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a1575bef40190200f5ed3cbd39202cd4d">clearGpu()</a>.</p>
+
+</div>
+</div>
+<a id="a63e9e3059fbdcccfa0e7c90ee0264170" name="a63e9e3059fbdcccfa0e7c90ee0264170"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63e9e3059fbdcccfa0e7c90ee0264170">&#9670;&#160;</a></span>pass</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vkb::BuiltRenderPass eve::graphics::vulkan::Graphics::InspectionService::pass</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a1575bef40190200f5ed3cbd39202cd4d">clearGpu()</a>.</p>
+
+</div>
+</div>
+<a id="a80204304a00369eb65166dfa946bc588" name="a80204304a00369eb65166dfa946bc588"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80204304a00369eb65166dfa946bc588">&#9670;&#160;</a></span>pipeline</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vk::Pipeline eve::graphics::vulkan::Graphics::InspectionService::pipeline {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a1575bef40190200f5ed3cbd39202cd4d">clearGpu()</a>.</p>
+
+</div>
+</div>
+<a id="a66fcdd20ae2fd51d69344d064c4b1f15" name="a66fcdd20ae2fd51d69344d064c4b1f15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66fcdd20ae2fd51d69344d064c4b1f15">&#9670;&#160;</a></span>pool</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vk::CommandPool eve::graphics::vulkan::Graphics::InspectionService::pool {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a1575bef40190200f5ed3cbd39202cd4d">clearGpu()</a>.</p>
+
+</div>
+</div>
+<a id="aa3c02d517e969d37a5af96ab4f30f334" name="aa3c02d517e969d37a5af96ab4f30f334"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3c02d517e969d37a5af96ab4f30f334">&#9670;&#160;</a></span>staging</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vkb::GenericBuffer eve::graphics::vulkan::Graphics::InspectionService::staging</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a1575bef40190200f5ed3cbd39202cd4d">clearGpu()</a>.</p>
+
+</div>
+</div>
+<a id="ac03593e3d8789675485aa9f6f1a35095" name="ac03593e3d8789675485aa9f6f1a35095"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac03593e3d8789675485aa9f6f1a35095">&#9670;&#160;</a></span>store</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1FrameCaptureStore.html">FrameCaptureStore</a> eve::graphics::vulkan::Graphics::InspectionService::store</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a6646a1901a098c653829c8283ff6be68">InspectionService()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a82017bedc42d714f3cc405338fc5ca1b">release()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a82d1f7088d9ba6c73514591335d1bf2f">request()</a>, and <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a4f57b430d0979609f6881e4b210530fe">snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="afa7e986da6e7b5192205b074b40be556" name="afa7e986da6e7b5192205b074b40be556"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa7e986da6e7b5192205b074b40be556">&#9670;&#160;</a></span>submitted</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::vulkan::Graphics::InspectionService::submitted = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a1575bef40190200f5ed3cbd39202cd4d">clearGpu()</a>, and <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a82d1f7088d9ba6c73514591335d1bf2f">request()</a>.</p>
+
+</div>
+</div>
+<a id="a7c6b74eb884e24cdd12c37181856c411" name="a7c6b74eb884e24cdd12c37181856c411"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c6b74eb884e24cdd12c37181856c411">&#9670;&#160;</a></span>token</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::graphics::vulkan::Graphics::InspectionService::token</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a82017bedc42d714f3cc405338fc5ca1b">release()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a82d1f7088d9ba6c73514591335d1bf2f">request()</a>, and <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a4f57b430d0979609f6881e4b210530fe">snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="a3f269c2ff4c46fea8d9f9d267a38fb1e" name="a3f269c2ff4c46fea8d9f9d267a38fb1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f269c2ff4c46fea8d9f9d267a38fb1e">&#9670;&#160;</a></span>vertices</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vkb::HostVertexBuffer eve::graphics::vulkan::Graphics::InspectionService::vertices</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1InspectionService.html#a1575bef40190200f5ed3cbd39202cd4d">clearGpu()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/graphics/vulkan/<a class="el" href="GraphicsEntityInspection_8cpp.html">GraphicsEntityInspection.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

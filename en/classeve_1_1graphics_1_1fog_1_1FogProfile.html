@@ -1,0 +1,567 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::fog::FogProfile Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics_1_1fog.html">fog</a></li><li class="navelem"><a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html">FogProfile</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1graphics_1_1fog_1_1FogProfile-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::fog::FogProfile Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Unit-density optical profile for participating media.  
+ <a href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#details">More...</a></p>
+
+<p><code>#include &lt;FogProfile.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a1064ad035e1e4a6ad16d4a298d92cea4" id="r_a1064ad035e1e4a6ad16d4a298d92cea4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a1064ad035e1e4a6ad16d4a298d92cea4">extinctionPerDensity</a> () const noexcept</td></tr>
+<tr class="memdesc:a1064ad035e1e4a6ad16d4a298d92cea4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extinction coefficient per unit density (σ_t), non-negative.  <br /></td></tr>
+<tr class="separator:a1064ad035e1e4a6ad16d4a298d92cea4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee0a336f31b3e268f5121563f01cf264" id="r_aee0a336f31b3e268f5121563f01cf264"><td class="memItemLeft" align="right" valign="top">const glm::vec3 &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#aee0a336f31b3e268f5121563f01cf264">albedo</a> () const noexcept</td></tr>
+<tr class="memdesc:aee0a336f31b3e268f5121563f01cf264"><td class="mdescLeft">&#160;</td><td class="mdescRight">Single-scattering albedo in [0,1].  <br /></td></tr>
+<tr class="separator:aee0a336f31b3e268f5121563f01cf264"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a00f9467cdcf309afe4ab75e3ba46f1b3" id="r_a00f9467cdcf309afe4ab75e3ba46f1b3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a00f9467cdcf309afe4ab75e3ba46f1b3">ambientOcclusion</a> () const noexcept</td></tr>
+<tr class="memdesc:a00f9467cdcf309afe4ab75e3ba46f1b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ambient occlusion strength in [0,1].  <br /></td></tr>
+<tr class="separator:a00f9467cdcf309afe4ab75e3ba46f1b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad41c5fcaf04a6e3dfd631cd1c1fa7289" id="r_ad41c5fcaf04a6e3dfd631cd1c1fa7289"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#ad41c5fcaf04a6e3dfd631cd1c1fa7289">ambientUp</a> () const noexcept</td></tr>
+<tr class="memdesc:ad41c5fcaf04a6e3dfd631cd1c1fa7289"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upward ambient visibility scale in [0,1].  <br /></td></tr>
+<tr class="separator:ad41c5fcaf04a6e3dfd631cd1c1fa7289"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8eab663501e07a572c0076230b03a68e" id="r_a8eab663501e07a572c0076230b03a68e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a8eab663501e07a572c0076230b03a68e">ambientDown</a> () const noexcept</td></tr>
+<tr class="memdesc:a8eab663501e07a572c0076230b03a68e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Downward ambient visibility scale in [0,1].  <br /></td></tr>
+<tr class="separator:a8eab663501e07a572c0076230b03a68e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a305a10bb99c8a085d9bbcb7322336808" id="r_a305a10bb99c8a085d9bbcb7322336808"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a305a10bb99c8a085d9bbcb7322336808">anisotropy</a> () const noexcept</td></tr>
+<tr class="memdesc:a305a10bb99c8a085d9bbcb7322336808"><td class="mdescLeft">&#160;</td><td class="mdescRight">Henyey–Greenstein anisotropy in [-0.99, 0.99].  <br /></td></tr>
+<tr class="separator:a305a10bb99c8a085d9bbcb7322336808"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a389565cc1f3950beede7af3552d98e3f" id="r_a389565cc1f3950beede7af3552d98e3f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a389565cc1f3950beede7af3552d98e3f">configure</a> (float <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a1064ad035e1e4a6ad16d4a298d92cea4">extinctionPerDensity</a>, const glm::vec3 &amp;<a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#aee0a336f31b3e268f5121563f01cf264">albedo</a>, float <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a00f9467cdcf309afe4ab75e3ba46f1b3">ambientOcclusion</a>, float <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#ad41c5fcaf04a6e3dfd631cd1c1fa7289">ambientUp</a>, float <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a8eab663501e07a572c0076230b03a68e">ambientDown</a>, float <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a305a10bb99c8a085d9bbcb7322336808">anisotropy</a>)</td></tr>
+<tr class="memdesc:a389565cc1f3950beede7af3552d98e3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically replace the optical profile.  <br /></td></tr>
+<tr class="separator:a389565cc1f3950beede7af3552d98e3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a07d59557c95c1ada27506883d05ef223" id="r_a07d59557c95c1ada27506883d05ef223"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a07d59557c95c1ada27506883d05ef223">extinctionAt</a> (float <a class="el" href="ForceBindings_8cpp.html#af5d1a3cc4fffecd94d9cb9eb0096b071">density</a>) const noexcept</td></tr>
+<tr class="memdesc:a07d59557c95c1ada27506883d05ef223"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extinction for a sampled density value.  <br /></td></tr>
+<tr class="separator:a07d59557c95c1ada27506883d05ef223"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac76ecee93e18a027926625a732dd2d13" id="r_ac76ecee93e18a027926625a732dd2d13"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#ac76ecee93e18a027926625a732dd2d13">scatteringAt</a> (float <a class="el" href="ForceBindings_8cpp.html#af5d1a3cc4fffecd94d9cb9eb0096b071">density</a>) const noexcept</td></tr>
+<tr class="memdesc:ac76ecee93e18a027926625a732dd2d13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scattering coefficient σ_s = albedo * σ_t.  <br /></td></tr>
+<tr class="separator:ac76ecee93e18a027926625a732dd2d13"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75bcdd8b36d8cfd7e849c4ec9d6cfb0e" id="r_a75bcdd8b36d8cfd7e849c4ec9d6cfb0e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a75bcdd8b36d8cfd7e849c4ec9d6cfb0e">phase</a> (float cosTheta) const noexcept</td></tr>
+<tr class="memdesc:a75bcdd8b36d8cfd7e849c4ec9d6cfb0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dual-lobe Henyey–Greenstein phase evaluated for cosθ.  <br /></td></tr>
+<tr class="separator:a75bcdd8b36d8cfd7e849c4ec9d6cfb0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c32a11d9a5c55f961e85e7ffaf29c22" id="r_a4c32a11d9a5c55f961e85e7ffaf29c22"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a4c32a11d9a5c55f961e85e7ffaf29c22">ambientRadiance</a> (const glm::vec3 &amp;skyUp, const glm::vec3 &amp;groundDown, float <a class="el" href="ForceBindings_8cpp.html#af5d1a3cc4fffecd94d9cb9eb0096b071">density</a>) const noexcept</td></tr>
+<tr class="memdesc:a4c32a11d9a5c55f961e85e7ffaf29c22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ambient term using up/down visibility and AO.  <br /></td></tr>
+<tr class="separator:a4c32a11d9a5c55f961e85e7ffaf29c22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Unit-density optical profile for participating media. </p>
+<p>Art layers must not write these fields; they only consume rendered results. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="aee0a336f31b3e268f5121563f01cf264" name="aee0a336f31b3e268f5121563f01cf264"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee0a336f31b3e268f5121563f01cf264">&#9670;&#160;</a></span>albedo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const glm::vec3 &amp; eve::graphics::fog::FogProfile::albedo </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Single-scattering albedo in [0,1]. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a389565cc1f3950beede7af3552d98e3f">configure()</a>.</p>
+
+</div>
+</div>
+<a id="a8eab663501e07a572c0076230b03a68e" name="a8eab663501e07a572c0076230b03a68e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8eab663501e07a572c0076230b03a68e">&#9670;&#160;</a></span>ambientDown()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::fog::FogProfile::ambientDown </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Downward ambient visibility scale in [0,1]. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a389565cc1f3950beede7af3552d98e3f">configure()</a>.</p>
+
+</div>
+</div>
+<a id="a00f9467cdcf309afe4ab75e3ba46f1b3" name="a00f9467cdcf309afe4ab75e3ba46f1b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00f9467cdcf309afe4ab75e3ba46f1b3">&#9670;&#160;</a></span>ambientOcclusion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::fog::FogProfile::ambientOcclusion </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Ambient occlusion strength in [0,1]. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a389565cc1f3950beede7af3552d98e3f">configure()</a>.</p>
+
+</div>
+</div>
+<a id="a4c32a11d9a5c55f961e85e7ffaf29c22" name="a4c32a11d9a5c55f961e85e7ffaf29c22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c32a11d9a5c55f961e85e7ffaf29c22">&#9670;&#160;</a></span>ambientRadiance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 eve::graphics::fog::FogProfile::ambientRadiance </td>
+          <td>(</td>
+          <td class="paramtype">const glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>skyUp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>groundDown</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>density</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Ambient term using up/down visibility and AO. </p>
+
+<p class="reference">References <a class="el" href="BuiltinTextures_8cpp.html#aca507ba81530dbefe708ee3e936880a3">ao</a>, and <a class="el" href="ForceBindings_8cpp.html#af5d1a3cc4fffecd94d9cb9eb0096b071">density</a>.</p>
+
+</div>
+</div>
+<a id="ad41c5fcaf04a6e3dfd631cd1c1fa7289" name="ad41c5fcaf04a6e3dfd631cd1c1fa7289"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad41c5fcaf04a6e3dfd631cd1c1fa7289">&#9670;&#160;</a></span>ambientUp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::fog::FogProfile::ambientUp </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Upward ambient visibility scale in [0,1]. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a389565cc1f3950beede7af3552d98e3f">configure()</a>.</p>
+
+</div>
+</div>
+<a id="a305a10bb99c8a085d9bbcb7322336808" name="a305a10bb99c8a085d9bbcb7322336808"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a305a10bb99c8a085d9bbcb7322336808">&#9670;&#160;</a></span>anisotropy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::fog::FogProfile::anisotropy </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Henyey–Greenstein anisotropy in [-0.99, 0.99]. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a389565cc1f3950beede7af3552d98e3f">configure()</a>.</p>
+
+</div>
+</div>
+<a id="a389565cc1f3950beede7af3552d98e3f" name="a389565cc1f3950beede7af3552d98e3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a389565cc1f3950beede7af3552d98e3f">&#9670;&#160;</a></span>configure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::fog::FogProfile::configure </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>extinctionPerDensity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>albedo</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>ambientOcclusion</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>ambientUp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>ambientDown</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>anisotropy</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically replace the optical profile. </p>
+<dl class="section return"><dt>Returns</dt><dd>Ok, or Rejected when any argument is non-finite / out of range. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#aee0a336f31b3e268f5121563f01cf264">albedo()</a>, <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a8eab663501e07a572c0076230b03a68e">ambientDown()</a>, <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a00f9467cdcf309afe4ab75e3ba46f1b3">ambientOcclusion()</a>, <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#ad41c5fcaf04a6e3dfd631cd1c1fa7289">ambientUp()</a>, <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a305a10bb99c8a085d9bbcb7322336808">anisotropy()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a1064ad035e1e4a6ad16d4a298d92cea4">extinctionPerDensity()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+</div>
+</div>
+<a id="a07d59557c95c1ada27506883d05ef223" name="a07d59557c95c1ada27506883d05ef223"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07d59557c95c1ada27506883d05ef223">&#9670;&#160;</a></span>extinctionAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::fog::FogProfile::extinctionAt </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>density</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Extinction for a sampled density value. </p>
+
+<p class="reference">References <a class="el" href="ForceBindings_8cpp.html#af5d1a3cc4fffecd94d9cb9eb0096b071">density</a>.</p>
+
+</div>
+</div>
+<a id="a1064ad035e1e4a6ad16d4a298d92cea4" name="a1064ad035e1e4a6ad16d4a298d92cea4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1064ad035e1e4a6ad16d4a298d92cea4">&#9670;&#160;</a></span>extinctionPerDensity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::fog::FogProfile::extinctionPerDensity </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Extinction coefficient per unit density (σ_t), non-negative. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html#a389565cc1f3950beede7af3552d98e3f">configure()</a>.</p>
+
+</div>
+</div>
+<a id="a75bcdd8b36d8cfd7e849c4ec9d6cfb0e" name="a75bcdd8b36d8cfd7e849c4ec9d6cfb0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75bcdd8b36d8cfd7e849c4ec9d6cfb0e">&#9670;&#160;</a></span>phase()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::fog::FogProfile::phase </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>cosTheta</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Dual-lobe Henyey–Greenstein phase evaluated for cosθ. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cosTheta</td><td>Dot product of view and light directions in [-1,1]. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, and <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>.</p>
+
+</div>
+</div>
+<a id="ac76ecee93e18a027926625a732dd2d13" name="ac76ecee93e18a027926625a732dd2d13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac76ecee93e18a027926625a732dd2d13">&#9670;&#160;</a></span>scatteringAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 eve::graphics::fog::FogProfile::scatteringAt </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>density</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Scattering coefficient σ_s = albedo * σ_t. </p>
+
+<p class="reference">References <a class="el" href="ForceBindings_8cpp.html#af5d1a3cc4fffecd94d9cb9eb0096b071">density</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/graphics/fog/<a class="el" href="FogProfile_8h.html">FogProfile.h</a></li>
+<li>src/modules/graphics/fog/<a class="el" href="FogDensityField_8cpp.html">FogDensityField.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

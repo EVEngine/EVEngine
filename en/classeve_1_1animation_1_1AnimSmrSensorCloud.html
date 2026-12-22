@@ -1,0 +1,410 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::animation::AnimSmrSensorCloud Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation.html">animation</a></li><li class="navelem"><a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html">AnimSmrSensorCloud</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1animation_1_1AnimSmrSensorCloud-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::animation::AnimSmrSensorCloud Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Bone-attached sensor cloud for skinned-motion-retarget interaction queries. Script type: <code><a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html" title="Bone-attached sensor cloud for skinned-motion-retarget interaction queries. Script type: AnimSmrSenso...">AnimSmrSensorCloud</a></code>.  
+ <a href="classeve_1_1animation_1_1AnimSmrSensorCloud.html#details">More...</a></p>
+
+<p><code>#include &lt;AnimSmr.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a8f346094b576f25ae1047d26c4a26e80" id="r_a8f346094b576f25ae1047d26c4a26e80"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html#a8f346094b576f25ae1047d26c4a26e80">getSensorCount</a> () const</td></tr>
+<tr class="memdesc:a8f346094b576f25ae1047d26c4a26e80"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the sensor count.  <br /></td></tr>
+<tr class="separator:a8f346094b576f25ae1047d26c4a26e80"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afdb08ced14d7060f6c0595fa662b3c20" id="r_afdb08ced14d7060f6c0595fa662b3c20"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1animation_1_1AnimSmrSensor.html">AnimSmrSensor</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html#afdb08ced14d7060f6c0595fa662b3c20">getSensor</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:afdb08ced14d7060f6c0595fa662b3c20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the sensor.  <br /></td></tr>
+<tr class="separator:afdb08ced14d7060f6c0595fa662b3c20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ca1b918863e49c3ef284f8860fd7010" id="r_a0ca1b918863e49c3ef284f8860fd7010"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1animation.html#a11d22d07aeb526b0f2b7ff896ed167a9">AnimSmrBodyPart</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html#a0ca1b918863e49c3ef284f8860fd7010">getSensorPart</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a0ca1b918863e49c3ef284f8860fd7010"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the sensor part.  <br /></td></tr>
+<tr class="separator:a0ca1b918863e49c3ef284f8860fd7010"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a259f44b68e5065297419ce6366474df0" id="r_a259f44b68e5065297419ce6366474df0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html#a259f44b68e5065297419ce6366474df0">evaluateWorldPositions</a> (const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> *<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, std::vector&lt; float &gt; &amp;outXYZ) const</td></tr>
+<tr class="memdesc:a259f44b68e5065297419ce6366474df0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate world-space sensor positions for a pose that already has computeWorld() applied.  <br /></td></tr>
+<tr class="separator:a259f44b68e5065297419ce6366474df0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:acb45ba9799cfe2315cb540deb81cd8cc" id="r_acb45ba9799cfe2315cb540deb81cd8cc"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html">AnimSmrSensorCloud</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html#acb45ba9799cfe2315cb540deb81cd8cc">fromSkeleton</a> (const <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> *skeleton)</td></tr>
+<tr class="memdesc:acb45ba9799cfe2315cb540deb81cd8cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build sensors for every bone: one at the joint and one mid-segment toward the first child.  <br /></td></tr>
+<tr class="separator:acb45ba9799cfe2315cb540deb81cd8cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acca10914bb2036d502629998a80471f5" id="r_acca10914bb2036d502629998a80471f5"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html">AnimSmrSensorCloud</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html#acca10914bb2036d502629998a80471f5">fromSkeletonDense</a> (const <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> *skeleton, int ringsPerBone, int pointsPerRing)</td></tr>
+<tr class="memdesc:acca10914bb2036d502629998a80471f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build denser MeshRet-style SCS rings around each bone segment.  <br /></td></tr>
+<tr class="separator:acca10914bb2036d502629998a80471f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Bone-attached sensor cloud for skinned-motion-retarget interaction queries. Script type: <code><a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html" title="Bone-attached sensor cloud for skinned-motion-retarget interaction queries. Script type: AnimSmrSenso...">AnimSmrSensorCloud</a></code>. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a259f44b68e5065297419ce6366474df0" name="a259f44b68e5065297419ce6366474df0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a259f44b68e5065297419ce6366474df0">&#9670;&#160;</a></span>evaluateWorldPositions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::AnimSmrSensorCloud::evaluateWorldPositions </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> *&#160;</td>
+          <td class="paramname"><em>pose</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; float &gt; &amp;&#160;</td>
+          <td class="paramname"><em>outXYZ</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Evaluate world-space sensor positions for a pose that already has computeWorld() applied. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">outXYZ</td><td>Packed xyz triples; resized to <a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html#a8f346094b576f25ae1047d26c4a26e80" title="Returns the sensor count.">getSensorCount()</a>*3. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classeve_1_1Exception.html" title="EVENGINE_API_FOUNDATION public API.">Exception</a></td><td>if pose is null. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1animation_1_1AnimSmrSensor.html#ac75fb3d623c9e9cbb5f86c8f3dd47ef5">eve::animation::AnimSmrSensor::boneIndex</a>, <a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html#a8f346094b576f25ae1047d26c4a26e80">getSensorCount()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1animation_1_1AnimSmrSensor.html#af4b753daf591a7cd60941e4977259455">eve::animation::AnimSmrSensor::localX</a>, <a class="el" href="structeve_1_1animation_1_1AnimSmrSensor.html#a7b0d5b4413c6a135c9a476a20e409a22">eve::animation::AnimSmrSensor::localY</a>, <a class="el" href="structeve_1_1animation_1_1AnimSmrSensor.html#ae9fcd073cf567a1810fd2949a98a8ef0">eve::animation::AnimSmrSensor::localZ</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, and <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#a18f7b541e3ec74a07ac0f18622e33eff">eve::animation::buildSmrFeatures()</a>.</p>
+
+</div>
+</div>
+<a id="acb45ba9799cfe2315cb540deb81cd8cc" name="acb45ba9799cfe2315cb540deb81cd8cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb45ba9799cfe2315cb540deb81cd8cc">&#9670;&#160;</a></span>fromSkeleton()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html">AnimSmrSensorCloud</a> eve::animation::AnimSmrSensorCloud::fromSkeleton </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> *&#160;</td>
+          <td class="paramname"><em>skeleton</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Build sensors for every bone: one at the joint and one mid-segment toward the first child. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">skeleton</td><td>Non-null borrowed skeleton; not retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classeve_1_1Exception.html" title="EVENGINE_API_FOUNDATION public API.">Exception</a></td><td>if skeleton is null. @thread Owner thread. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="AnimFullBodyIK_8cpp.html#a879433977cf1b60713c6a31704c91ab6">bone</a>, <a class="el" href="structeve_1_1animation_1_1AnimSmrSensor.html#ac75fb3d623c9e9cbb5f86c8f3dd47ef5">eve::animation::AnimSmrSensor::boneIndex</a>, <a class="el" href="AnimSmr_8cpp.html#a50cb91e41ad7e1631895177b9ce32457">mid</a>, <a class="el" href="LDrawImporter_8cpp.html#aa77d8b2654f3ab520ecdff679da7f8c4">parent</a>, <a class="el" href="structeve_1_1animation_1_1AnimSmrSensor.html#ace252126150de0346e4811d06b0f7328">eve::animation::AnimSmrSensor::part</a>, <a class="el" href="structeve_1_1animation_1_1TransformTRS.html#a7988b734d588744dc063c61f10a7a11b">eve::animation::TransformTRS::px</a>, <a class="el" href="structeve_1_1animation_1_1TransformTRS.html#aadc2748cb1a7d93ef3991b89ff314d56">eve::animation::TransformTRS::py</a>, <a class="el" href="structeve_1_1animation_1_1TransformTRS.html#a14236e7d34b16f26e502889402b0c3c8">eve::animation::TransformTRS::pz</a>, <a class="el" href="structeve_1_1animation_1_1AnimSmrSensor.html#a685c011f1efaf9d79bfaf5c23cbbab2f">eve::animation::AnimSmrSensor::semanticKey</a>, and <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html#acca10914bb2036d502629998a80471f5">fromSkeletonDense()</a>.</p>
+
+</div>
+</div>
+<a id="acca10914bb2036d502629998a80471f5" name="acca10914bb2036d502629998a80471f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acca10914bb2036d502629998a80471f5">&#9670;&#160;</a></span>fromSkeletonDense()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html">AnimSmrSensorCloud</a> eve::animation::AnimSmrSensorCloud::fromSkeletonDense </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> *&#160;</td>
+          <td class="paramname"><em>skeleton</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>ringsPerBone</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>pointsPerRing</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Build denser MeshRet-style SCS rings around each bone segment. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ringsPerBone</td><td>Number of rings along each parent→child segment (&gt;=1). </td></tr>
+    <tr><td class="paramname">pointsPerRing</td><td>Samples around each ring (&gt;=3). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classeve_1_1Exception.html" title="EVENGINE_API_FOUNDATION public API.">Exception</a></td><td>if skeleton is null or ring counts are invalid. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="PortableWorldSnapshot_8cpp.html#ab8ef1bf8a70cc07c6d55823c390a7e76">angle</a>, <a class="el" href="HealingBloom_8cpp.html#a9d8d973bb53fc6f8b61c92a7d1178080">az</a>, <a class="el" href="AnimFullBodyIK_8cpp.html#a879433977cf1b60713c6a31704c91ab6">bone</a>, <a class="el" href="structeve_1_1animation_1_1AnimSmrSensor.html#ac75fb3d623c9e9cbb5f86c8f3dd47ef5">eve::animation::AnimSmrSensor::boneIndex</a>, <a class="el" href="FireworkRocket_8cpp.html#a4f2308ba06a1f517e1f1babc5603d79a">bx</a>, <a class="el" href="FireworkRocket_8cpp.html#a0a09dbcb752a501160228ab6239c70d0">by</a>, <a class="el" href="Fountain_8cpp.html#a5a9fef097021e31d4d56a1fea8dfc26c">ca</a>, <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html#acb45ba9799cfe2315cb540deb81cd8cc">fromSkeleton()</a>, <a class="el" href="Freeze_8cpp.html#ad4bd51cdbe6ba41894905207ed94974f">len</a>, <a class="el" href="structeve_1_1animation_1_1AnimSmrSensor.html#af4b753daf591a7cd60941e4977259455">eve::animation::AnimSmrSensor::localX</a>, <a class="el" href="structeve_1_1animation_1_1AnimSmrSensor.html#a7b0d5b4413c6a135c9a476a20e409a22">eve::animation::AnimSmrSensor::localY</a>, <a class="el" href="structeve_1_1animation_1_1AnimSmrSensor.html#ae9fcd073cf567a1810fd2949a98a8ef0">eve::animation::AnimSmrSensor::localZ</a>, <a class="el" href="LDrawImporter_8cpp.html#aa77d8b2654f3ab520ecdff679da7f8c4">parent</a>, <a class="el" href="structeve_1_1animation_1_1AnimSmrSensor.html#ace252126150de0346e4811d06b0f7328">eve::animation::AnimSmrSensor::part</a>, <a class="el" href="structeve_1_1animation_1_1TransformTRS.html#a7988b734d588744dc063c61f10a7a11b">eve::animation::TransformTRS::px</a>, <a class="el" href="structeve_1_1animation_1_1TransformTRS.html#aadc2748cb1a7d93ef3991b89ff314d56">eve::animation::TransformTRS::py</a>, <a class="el" href="structeve_1_1animation_1_1TransformTRS.html#a14236e7d34b16f26e502889402b0c3c8">eve::animation::TransformTRS::pz</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="Fountain_8cpp.html#a511d78bce8691d2fae5b65e404f7171b">sa</a>, <a class="el" href="structeve_1_1animation_1_1AnimSmrSensor.html#a685c011f1efaf9d79bfaf5c23cbbab2f">eve::animation::AnimSmrSensor::semanticKey</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, and <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#a18f7b541e3ec74a07ac0f18622e33eff">eve::animation::buildSmrFeatures()</a>.</p>
+
+</div>
+</div>
+<a id="afdb08ced14d7060f6c0595fa662b3c20" name="afdb08ced14d7060f6c0595fa662b3c20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdb08ced14d7060f6c0595fa662b3c20">&#9670;&#160;</a></span>getSensor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1animation_1_1AnimSmrSensor.html">AnimSmrSensor</a> &amp; eve::animation::AnimSmrSensorCloud::getSensor </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the sensor. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html#a8f346094b576f25ae1047d26c4a26e80">getSensorCount()</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#a18f7b541e3ec74a07ac0f18622e33eff">eve::animation::buildSmrFeatures()</a>, and <a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html#a0ca1b918863e49c3ef284f8860fd7010">getSensorPart()</a>.</p>
+
+</div>
+</div>
+<a id="a8f346094b576f25ae1047d26c4a26e80" name="a8f346094b576f25ae1047d26c4a26e80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f346094b576f25ae1047d26c4a26e80">&#9670;&#160;</a></span>getSensorCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::AnimSmrSensorCloud::getSensorCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the sensor count. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#a18f7b541e3ec74a07ac0f18622e33eff">eve::animation::buildSmrFeatures()</a>, <a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html#a259f44b68e5065297419ce6366474df0">evaluateWorldPositions()</a>, and <a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html#afdb08ced14d7060f6c0595fa662b3c20">getSensor()</a>.</p>
+
+</div>
+</div>
+<a id="a0ca1b918863e49c3ef284f8860fd7010" name="a0ca1b918863e49c3ef284f8860fd7010"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ca1b918863e49c3ef284f8860fd7010">&#9670;&#160;</a></span>getSensorPart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1animation.html#a11d22d07aeb526b0f2b7ff896ed167a9">AnimSmrBodyPart</a> eve::animation::AnimSmrSensorCloud::getSensorPart </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the sensor part. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1AnimSmrSensorCloud.html#afdb08ced14d7060f6c0595fa662b3c20">getSensor()</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, and <a class="el" href="structeve_1_1animation_1_1AnimSmrSensor.html#ace252126150de0346e4811d06b0f7328">eve::animation::AnimSmrSensor::part</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#a18f7b541e3ec74a07ac0f18622e33eff">eve::animation::buildSmrFeatures()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/animation/<a class="el" href="AnimSmr_8h.html">AnimSmr.h</a></li>
+<li>src/modules/animation/<a class="el" href="AnimSmr_8cpp.html">AnimSmr.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

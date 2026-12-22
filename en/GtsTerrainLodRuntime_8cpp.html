@@ -1,0 +1,227 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/procgen/GtsTerrainLodRuntime.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_b9cecc0e175b6763f5f5f897464db2c3.html">procgen</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">GtsTerrainLodRuntime.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="GtsTerrainLodRuntime_8h.html">procgen/GtsTerrainLodRuntime.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ECS_8h.html">common/ECS.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="RenderSystem3D_8h.html">graphics/RenderSystem3D.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="GtsTerrainLod_8h.html">procgen/GtsTerrainLod.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Procgen_8h.html">procgen/Procgen.h</a>&quot;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &quot;<a class="el" href="Heightmap_8h.html">procgen/heightmap/Heightmap.h</a>&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &quot;<a class="el" href="Value_8h.html">common/Value.h</a>&quot;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;set&gt;</code><br />
+<code>#include &quot;<a class="el" href="GtsTerrainExportSettings_8h.html">procgen/GtsTerrainExportSettings.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ImageData_8h.html">image/ImageData.h</a>&quot;</code><br />
+<code>#include &lt;iomanip&gt;</code><br />
+<code>#include &lt;locale&gt;</code><br />
+<code>#include &lt;sstream&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1GtsTerrainLodRuntime_1_1Impl.html">eve::procgen::GtsTerrainLodRuntime::Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1procgen" id="r_namespaceeve_1_1procgen"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html">eve::procgen</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ab4a73bcfd078002000cfe16e4a63c157" id="r_ab4a73bcfd078002000cfe16e4a63c157"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#ab4a73bcfd078002000cfe16e4a63c157">eve::procgen::buildGtsTerrainBaseMesh</a> (<a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heightmap, <a class="el" href="namespaceeve_1_1procgen.html#a275fc5463d5fe3a0992fae3e8447c587">GtsTerrainSaveResolution</a> resolution, float sizeX, float sizeY, float sizeZ)</td></tr>
+<tr class="memdesc:ab4a73bcfd078002000cfe16e4a63c157"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the local-space base mesh consumed by the GTS split and LOD pipeline.  <br /></td></tr>
+<tr class="separator:ab4a73bcfd078002000cfe16e4a63c157"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab7e7658becaa83b327cd9182fa4c81b0" id="r_ab7e7658becaa83b327cd9182fa4c81b0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1GtsTerrainLodLevelSettings.html">GtsTerrainLodLevelSettings</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#ab7e7658becaa83b327cd9182fa4c81b0">eve::procgen::defaultGtsTerrainLodLevels</a> ()</td></tr>
+<tr class="memdesc:ab7e7658becaa83b327cd9182fa4c81b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the four-level quality and transition profile used by GTSMeshSettings.  <br /></td></tr>
+<tr class="separator:ab7e7658becaa83b327cd9182fa4c81b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab827375bd819e2db4edff6f9966b4682" id="r_ab827375bd819e2db4edff6f9966b4682"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1GtsTerrainLodAssetEntry.html">GtsTerrainLodAssetEntry</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#ab827375bd819e2db4edff6f9966b4682">eve::procgen::planGtsTerrainLodAssets</a> (const <a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodSet.html">GtsTerrainLodSet</a> &amp;lods, const std::string &amp;terrainName, const std::string &amp;meshFolder=&quot;Meshes&quot;)</td></tr>
+<tr class="memdesc:ab827375bd819e2db4edff6f9966b4682"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the deterministic object and mesh naming plan used by GTS terrain export.  <br /></td></tr>
+<tr class="separator:ab827375bd819e2db4edff6f9966b4682"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acfc202fe33b6a1e0bd80e0181575b089" id="r_acfc202fe33b6a1e0bd80e0181575b089"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#acfc202fe33b6a1e0bd80e0181575b089">eve::procgen::planGtsTerrainLodAssetsInto</a> (<a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodAssetPlan.html">GtsTerrainLodAssetPlan</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, const <a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodSet.html">GtsTerrainLodSet</a> &amp;lods, const std::string &amp;terrainName, const std::string &amp;meshFolder=&quot;Meshes&quot;)</td></tr>
+<tr class="memdesc:acfc202fe33b6a1e0bd80e0181575b089"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically replace a script-friendly export plan.  <br /></td></tr>
+<tr class="separator:acfc202fe33b6a1e0bd80e0181575b089"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a137c164fd803e26ace8e888e2a050985" id="r_a137c164fd803e26ace8e888e2a050985"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodSet.html">GtsTerrainLodSet</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a137c164fd803e26ace8e888e2a050985">eve::procgen::buildGtsTerrainLods</a> (const <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, int xSplits, int zSplits, <a class="el" href="namespaceeve_1_1procgen.html#a4387252bdb02bc041d78222cffcd7688">GtsMeshPivot</a> pivot, const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1GtsTerrainLodLevelSettings.html">GtsTerrainLodLevelSettings</a> &gt; &amp;<a class="el" href="Haste_8cpp.html#a1dd2b07f6189b55ca8b43134ff6a3e19">levels</a>)</td></tr>
+<tr class="memdesc:a137c164fd803e26ace8e888e2a050985"><td class="mdescLeft">&#160;</td><td class="mdescRight">Split a terrain mesh and generate each tile's sequential GTS LOD chain.  <br /></td></tr>
+<tr class="separator:a137c164fd803e26ace8e888e2a050985"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ff32554ae173e6692d2dd4bcbb29feb" id="r_a4ff32554ae173e6692d2dd4bcbb29feb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodSet.html">GtsTerrainLodSet</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a4ff32554ae173e6692d2dd4bcbb29feb">eve::procgen::buildGtsTerrainLodsFromHeightmap</a> (const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heightmap, <a class="el" href="namespaceeve_1_1procgen.html#a275fc5463d5fe3a0992fae3e8447c587">GtsTerrainSaveResolution</a> resolution, float sizeX, float sizeY, float sizeZ, int subTileSplits, <a class="el" href="namespaceeve_1_1procgen.html#a4387252bdb02bc041d78222cffcd7688">GtsMeshPivot</a> pivot, const std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1GtsTerrainLodLevelSettings.html">GtsTerrainLodLevelSettings</a> &gt; &amp;<a class="el" href="Haste_8cpp.html#a1dd2b07f6189b55ca8b43134ff6a3e19">levels</a>)</td></tr>
+<tr class="memdesc:a4ff32554ae173e6692d2dd4bcbb29feb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute the complete GTS heightmap-to-split-LOD conversion as one atomic operation.  <br /></td></tr>
+<tr class="separator:a4ff32554ae173e6692d2dd4bcbb29feb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adeaa5ed434926a87fb398af92077d11b" id="r_adeaa5ed434926a87fb398af92077d11b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#adeaa5ed434926a87fb398af92077d11b">eve::procgen::buildDefaultGtsTerrainLodsFromHeightmapInto</a> (<a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodSet.html">GtsTerrainLodSet</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heightmap, <a class="el" href="namespaceeve_1_1procgen.html#a275fc5463d5fe3a0992fae3e8447c587">GtsTerrainSaveResolution</a> resolution, float sizeX, float sizeY, float sizeZ, int subTileSplits, <a class="el" href="namespaceeve_1_1procgen.html#a4387252bdb02bc041d78222cffcd7688">GtsMeshPivot</a> pivot=<a class="el" href="namespaceeve_1_1procgen.html#a4387252bdb02bc041d78222cffcd7688a6adf97f83acf6453d4a6a4b1070f3754">GtsMeshPivot::None</a>)</td></tr>
+<tr class="memdesc:adeaa5ed434926a87fb398af92077d11b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically replace output with the complete default four-level GTS terrain conversion.  <br /></td></tr>
+<tr class="separator:adeaa5ed434926a87fb398af92077d11b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff86e1682ba4d1a759c0fad3f843c1bb" id="r_aff86e1682ba4d1a759c0fad3f843c1bb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#aff86e1682ba4d1a759c0fad3f843c1bb">eve::procgen::buildGtsTerrainLodsFromHeightmapInto</a> (<a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodSet.html">GtsTerrainLodSet</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heightmap, const <a class="el" href="classeve_1_1procgen_1_1GtsTerrainMeshSettings.html">GtsTerrainMeshSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, float sizeX, float sizeY, float sizeZ, <a class="el" href="namespaceeve_1_1procgen.html#a4387252bdb02bc041d78222cffcd7688">GtsMeshPivot</a> pivot=<a class="el" href="namespaceeve_1_1procgen.html#a4387252bdb02bc041d78222cffcd7688a6adf97f83acf6453d4a6a4b1070f3754">GtsMeshPivot::None</a>)</td></tr>
+<tr class="memdesc:aff86e1682ba4d1a759c0fad3f843c1bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically build a complete heightmap conversion using persisted GTS mesh settings.  <br /></td></tr>
+<tr class="separator:aff86e1682ba4d1a759c0fad3f843c1bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a880fdafdd63455a8cc32bfdb22fd0c55" id="r_a880fdafdd63455a8cc32bfdb22fd0c55"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1procgen_1_1GtsTerrainExportLodSettings.html">GtsTerrainExportLodSettings</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a880fdafdd63455a8cc32bfdb22fd0c55">eve::procgen::makeGtsTerrainImpostorLod</a> (int <a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a>)</td></tr>
+<tr class="memdesc:a880fdafdd63455a8cc32bfdb22fd0c55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct the exact GTS impostor preset for a zero-based LOD index.  <br /></td></tr>
+<tr class="separator:a880fdafdd63455a8cc32bfdb22fd0c55"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c8c5f0063d71346ce127888a41484a1" id="r_a6c8c5f0063d71346ce127888a41484a1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1procgen_1_1GtsTerrainExportLodSettings.html">GtsTerrainExportLodSettings</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a6c8c5f0063d71346ce127888a41484a1">eve::procgen::makeGtsTerrainLowPolyLod</a> (int <a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a>)</td></tr>
+<tr class="memdesc:a6c8c5f0063d71346ce127888a41484a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct the exact GTS low-poly preset for a zero-based LOD index.  <br /></td></tr>
+<tr class="separator:a6c8c5f0063d71346ce127888a41484a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a45e223c07f8b597fe8f2d684ee42c36f" id="r_a45e223c07f8b597fe8f2d684ee42c36f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a45e223c07f8b597fe8f2d684ee42c36f">eve::procgen::buildGtsTerrainExportLodsFromHeightmapInto</a> (<a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodSet.html">GtsTerrainLodSet</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heightmap, const <a class="el" href="classeve_1_1procgen_1_1GtsTerrainExportSettings.html">GtsTerrainExportSettings</a> &amp;<a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, float sizeX, float sizeY, float sizeZ, int subTiles, <a class="el" href="namespaceeve_1_1procgen.html#a4387252bdb02bc041d78222cffcd7688">GtsMeshPivot</a> pivot=<a class="el" href="namespaceeve_1_1procgen.html#a4387252bdb02bc041d78222cffcd7688a6adf97f83acf6453d4a6a4b1070f3754">GtsMeshPivot::None</a>)</td></tr>
+<tr class="memdesc:a45e223c07f8b597fe8f2d684ee42c36f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build source-terrain LODs using the first export record's SaveResolution and the complete sequential list.  <br /></td></tr>
+<tr class="separator:a45e223c07f8b597fe8f2d684ee42c36f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9002fa58714472285700a67d7862fcad" id="r_a9002fa58714472285700a67d7862fcad"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a9002fa58714472285700a67d7862fcad">eve::procgen::buildGtsTerrainColliderMeshFromHeightmapInto</a> (<a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heightmap, const <a class="el" href="structeve_1_1procgen_1_1GtsTerrainExportWorkflow.html">GtsTerrainExportWorkflow</a> &amp;workflow, float sizeX, float sizeY, float sizeZ)</td></tr>
+<tr class="memdesc:a9002fa58714472285700a67d7862fcad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the independently sampled and simplified MeshCollider geometry requested by a workflow.  <br /></td></tr>
+<tr class="separator:a9002fa58714472285700a67d7862fcad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59f51a34edec2e599933bd3b741e15c0" id="r_a59f51a34edec2e599933bd3b741e15c0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a59f51a34edec2e599933bd3b741e15c0">eve::procgen::encodeGtsTerrainObj</a> (const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heightmap, <a class="el" href="namespaceeve_1_1procgen.html#a275fc5463d5fe3a0992fae3e8447c587">GtsTerrainSaveResolution</a> resolution, float sizeX, float sizeY, float sizeZ, <a class="el" href="namespaceeve_1_1procgen.html#afb6271e7abc5d77460fc85f7808a8fae">GtsTerrainObjFaceMode</a> faceMode)</td></tr>
+<tr class="memdesc:a59f51a34edec2e599933bd3b741e15c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode the original Pcg unmasked terrain OBJ coordinate, UV and face convention.  <br /></td></tr>
+<tr class="separator:a59f51a34edec2e599933bd3b741e15c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7670c776de18272a82c9ee0adabbe44f" id="r_a7670c776de18272a82c9ee0adabbe44f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a7670c776de18272a82c9ee0adabbe44f">eve::procgen::encodeGtsMaskedTerrainObj</a> (const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;heightmap, const <a class="el" href="classeve_1_1procgen_1_1Heightmap.html">Heightmap</a> &amp;maskmap, <a class="el" href="namespaceeve_1_1procgen.html#a275fc5463d5fe3a0992fae3e8447c587">GtsTerrainSaveResolution</a> resolution, float sizeX, float sizeY, float sizeZ, <a class="el" href="namespaceeve_1_1procgen.html#afb6271e7abc5d77460fc85f7808a8fae">GtsTerrainObjFaceMode</a> faceMode, float threshold=0.2<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, bool invert=false)</td></tr>
+<tr class="memdesc:a7670c776de18272a82c9ee0adabbe44f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode Pcg's cell-classified masked terrain OBJ convention.  <br /></td></tr>
+<tr class="separator:a7670c776de18272a82c9ee0adabbe44f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab16821a049bb30216f1677a73284e038" id="r_ab16821a049bb30216f1677a73284e038"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#ab16821a049bb30216f1677a73284e038">eve::procgen::bakeGtsTerrainVertexColorsInto</a> (<a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp;<a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, const <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, const <a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> &amp;bakedTexture, <a class="el" href="namespaceeve_1_1procgen.html#af22033a0a968e6fd190841d67bc9e70a">GtsTerrainNormalEdgeMode</a> edgeMode, int smoothingIterations, float terrainSizeX, float terrainSizeZ, bool linearize=false)</td></tr>
+<tr class="memdesc:ab16821a049bb30216f1677a73284e038"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply Pcg low-poly edge processing and baked texture vertex colors atomically.  <br /></td></tr>
+<tr class="separator:ab16821a049bb30216f1677a73284e038"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

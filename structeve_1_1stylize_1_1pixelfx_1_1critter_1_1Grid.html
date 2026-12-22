@@ -1,0 +1,1194 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::critter::Grid&lt; W, H &gt; 模板结构体 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1critter.html">critter</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">Grid</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-attribs">Public 属性</a> &#124;
+<a href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt; 模板结构体 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Call-local creature grid owning color/Float32 alpha/tags; no external buffers retained.  
+ <a href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#details">更多...</a></p>
+
+<p><code>#include &lt;Critter.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid_1_1Output.html">Output</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a3a1ebc7a9f34fd118cc5753ce752198c" id="r_a3a1ebc7a9f34fd118cc5753ce752198c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a3a1ebc7a9f34fd118cc5753ce752198c">Grid</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="memdesc:a3a1ebc7a9f34fd118cc5753ce752198c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a bounded grid with integer source origin.  <br /></td></tr>
+<tr class="separator:a3a1ebc7a9f34fd118cc5753ce752198c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd85e89d143a15a8766fd6bd51ec653f" id="r_acd85e89d143a15a8766fd6bd51ec653f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#acd85e89d143a15a8766fd6bd51ec653f">index</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) const</td></tr>
+<tr class="memdesc:acd85e89d143a15a8766fd6bd51ec653f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a local cell index, or negative for a clipped coordinate.  <br /></td></tr>
+<tr class="separator:acd85e89d143a15a8766fd6bd51ec653f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a11130881b39386719f912f9dfcb81e3b" id="r_a11130881b39386719f912f9dfcb81e3b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a11130881b39386719f912f9dfcb81e3b">set</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, uint32_t <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, double <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>=1, uint8_t <a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>=0)</td></tr>
+<tr class="memdesc:a11130881b39386719f912f9dfcb81e3b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> a nonzero source color; zero leaves existing storage unchanged.  <br /></td></tr>
+<tr class="separator:a11130881b39386719f912f9dfcb81e3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5018df61cae600236dcc30652772e099" id="r_a5018df61cae600236dcc30652772e099"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a5018df61cae600236dcc30652772e099">get</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) const</td></tr>
+<tr class="memdesc:a5018df61cae600236dcc30652772e099"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read a cell, treating out-of-grid coordinates as empty.  <br /></td></tr>
+<tr class="separator:a5018df61cae600236dcc30652772e099"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab95ef5345e77eb61f61f0a979a7cf063" id="r_ab95ef5345e77eb61f61f0a979a7cf063"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ab95ef5345e77eb61f61f0a979a7cf063">cellTag</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) const</td></tr>
+<tr class="memdesc:ab95ef5345e77eb61f61f0a979a7cf063"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read a source tag; out-of-grid coordinates have tag zero.  <br /></td></tr>
+<tr class="separator:ab95ef5345e77eb61f61f0a979a7cf063"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeeb0895b40a50348b3524fd8ec2adc8a" id="r_aeeb0895b40a50348b3524fd8ec2adc8a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#aeeb0895b40a50348b3524fd8ec2adc8a">computeDepths</a> (uint8_t <a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>=4)</td></tr>
+<tr class="memdesc:aeeb0895b40a50348b3524fd8ec2adc8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute owning source four-neighbor inward distances, saturated at maximum. @cost Linear in grid cell count; recompute only after preparing the cell silhouette.  <br /></td></tr>
+<tr class="separator:aeeb0895b40a50348b3524fd8ec2adc8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afeb0ab3ac36001d42043c9061da60da0" id="r_afeb0ab3ac36001d42043c9061da60da0"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#afeb0ab3ac36001d42043c9061da60da0">cellDepth</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) const</td></tr>
+<tr class="memdesc:afeb0ab3ac36001d42043c9061da60da0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the last depth snapshot at a floored source coordinate; outside or uncomputed cells return zero.  <br /></td></tr>
+<tr class="separator:afeb0ab3ac36001d42043c9061da60da0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa5807bbba190667c46fb9a0cce0c11b9" id="r_aa5807bbba190667c46fb9a0cce0c11b9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#aa5807bbba190667c46fb9a0cce0c11b9">erase</a> (double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="memdesc:aa5807bbba190667c46fb9a0cce0c11b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Erase only the color, preserving source alpha/tag storage until overwritten.  <br /></td></tr>
+<tr class="separator:aa5807bbba190667c46fb9a0cce0c11b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a20798e5330dc57f08a80167f0ba5f6ba" id="r_a20798e5330dc57f08a80167f0ba5f6ba"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> &gt; </td></tr>
+<tr class="memitem:a20798e5330dc57f08a80167f0ba5f6ba"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a20798e5330dc57f08a80167f0ba5f6ba">shade</a> (double ax, double ay, double <a class="el" href="FireworkRocket_8cpp.html#a4f2308ba06a1f517e1f1babc5603d79a">bx</a>, double <a class="el" href="FireworkRocket_8cpp.html#a0a09dbcb752a501160228ab6239c70d0">by</a>, <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:a20798e5330dc57f08a80167f0ba5f6ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample a borrowed callback at source cell centers; output state resets for each sample.  <br /></td></tr>
+<tr class="separator:a20798e5330dc57f08a80167f0ba5f6ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa51d0c78e1dff9b88cb244e02fb3e152" id="r_aa51d0c78e1dff9b88cb244e02fb3e152"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </td></tr>
+<tr class="memitem:aa51d0c78e1dff9b88cb244e02fb3e152"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#aa51d0c78e1dff9b88cb244e02fb3e152">ellipse</a> (double <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, double <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, double rx, double <a class="el" href="Portal_8cpp.html#a03e8e5cd4bdc88ed7aac05700bb3aadd">ry</a>, <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, double <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>=1)</td></tr>
+<tr class="memdesc:aa51d0c78e1dff9b88cb244e02fb3e152"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill a source ellipse; color may be a synchronous normalized-coordinate callback.  <br /></td></tr>
+<tr class="separator:aa51d0c78e1dff9b88cb244e02fb3e152"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a179a536acae9b5f70582158e85201b3f" id="r_a179a536acae9b5f70582158e85201b3f"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </td></tr>
+<tr class="memitem:a179a536acae9b5f70582158e85201b3f"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a179a536acae9b5f70582158e85201b3f">line</a> (double ax, double ay, double <a class="el" href="FireworkRocket_8cpp.html#a4f2308ba06a1f517e1f1babc5603d79a">bx</a>, double <a class="el" href="FireworkRocket_8cpp.html#a0a09dbcb752a501160228ab6239c70d0">by</a>, <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, double <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>=1)</td></tr>
+<tr class="memdesc:a179a536acae9b5f70582158e85201b3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rasterize the source single-cell line; callback color receives normalized segment time.  <br /></td></tr>
+<tr class="separator:a179a536acae9b5f70582158e85201b3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acca60e6b8f45cdcfc542d83c7bfa4fe8" id="r_acca60e6b8f45cdcfc542d83c7bfa4fe8"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a> , class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </td></tr>
+<tr class="memitem:acca60e6b8f45cdcfc542d83c7bfa4fe8"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#acca60e6b8f45cdcfc542d83c7bfa4fe8">tube</a> (std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt; <a class="el" href="Bird_8cpp.html#a8e8aefa572e2d3f47a265c26136036d9">pts</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a> <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, double alphaValue=1)</td></tr>
+<tr class="memdesc:acca60e6b8f45cdcfc542d83c7bfa4fe8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stamp a source tapering path of discs, borrowing vertices/radius/color callbacks synchronously.  <br /></td></tr>
+<tr class="separator:acca60e6b8f45cdcfc542d83c7bfa4fe8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae658c77dfde96895b9e772cf4774b19" id="r_aae658c77dfde96895b9e772cf4774b19"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </td></tr>
+<tr class="memitem:aae658c77dfde96895b9e772cf4774b19"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#aae658c77dfde96895b9e772cf4774b19">poly</a> (std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt; <a class="el" href="Bird_8cpp.html#a8e8aefa572e2d3f47a265c26136036d9">pts</a>, <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, double <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>=1)</td></tr>
+<tr class="memdesc:aae658c77dfde96895b9e772cf4774b19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill a source even-odd polygon, borrowing vertices and callback only for this call.  <br /></td></tr>
+<tr class="separator:aae658c77dfde96895b9e772cf4774b19"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a6fde99d7511397fd2988d8c221ec02" id="r_a2a6fde99d7511397fd2988d8c221ec02"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </td></tr>
+<tr class="memitem:a2a6fde99d7511397fd2988d8c221ec02"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a2a6fde99d7511397fd2988d8c221ec02">outline</a> (<a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, double <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>=1)</td></tr>
+<tr class="memdesc:a2a6fde99d7511397fd2988d8c221ec02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Outline an immutable snapshot; callback receives local cell and summed outward normal.  <br /></td></tr>
+<tr class="separator:a2a6fde99d7511397fd2988d8c221ec02"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa541feeaa55ab723447674bc801112c7" id="r_aa541feeaa55ab723447674bc801112c7"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> &gt; </td></tr>
+<tr class="memitem:aa541feeaa55ab723447674bc801112c7"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#aa541feeaa55ab723447674bc801112c7">reworkCells</a> (<a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:aa541feeaa55ab723447674bc801112c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rework filled cells through a synchronous borrowed callback; zero erases only color.  <br /></td></tr>
+<tr class="separator:aa541feeaa55ab723447674bc801112c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a89b64e603fee59bfe79d5cfa9ddfe37b" id="r_a89b64e603fee59bfe79d5cfa9ddfe37b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a89b64e603fee59bfe79d5cfa9ddfe37b">draw</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, double fade=1, double <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>=0, double <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>=0) const</td></tr>
+<tr class="memdesc:a89b64e603fee59bfe79d5cfa9ddfe37b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stamp opaque cells with source dither and translucent Float32 cells with source blending.  <br /></td></tr>
+<tr class="separator:a89b64e603fee59bfe79d5cfa9ddfe37b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41d860b4b91365c1f52a8ad332abefff" id="r_a41d860b4b91365c1f52a8ad332abefff"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a41d860b4b91365c1f52a8ad332abefff">clear</a> ()</td></tr>
+<tr class="memdesc:a41d860b4b91365c1f52a8ad332abefff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear colors/tags while preserving source alpha storage.  <br /></td></tr>
+<tr class="separator:a41d860b4b91365c1f52a8ad332abefff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:ac33344a8b61d9a47ac2a622a94df66ef" id="r_ac33344a8b61d9a47ac2a622a94df66ef"><td class="memItemLeft" align="right" valign="top">std::array&lt; uint32_t, size_t(<a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>) *<a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ac33344a8b61d9a47ac2a622a94df66ef">colors</a> {}</td></tr>
+<tr class="separator:ac33344a8b61d9a47ac2a622a94df66ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e169679e3704ae3c27af349ef3a9af8" id="r_a8e169679e3704ae3c27af349ef3a9af8"><td class="memItemLeft" align="right" valign="top">std::array&lt; float, size_t(<a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>) *<a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a8e169679e3704ae3c27af349ef3a9af8">alpha</a> {}</td></tr>
+<tr class="separator:a8e169679e3704ae3c27af349ef3a9af8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9f4a64832fb254813c385383e00d812" id="r_ae9f4a64832fb254813c385383e00d812"><td class="memItemLeft" align="right" valign="top">std::array&lt; uint8_t, size_t(<a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>) *<a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ae9f4a64832fb254813c385383e00d812">tags</a> {}</td></tr>
+<tr class="separator:ae9f4a64832fb254813c385383e00d812"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae63542c7fee0ae27b9463f9a9162dd5e" id="r_ae63542c7fee0ae27b9463f9a9162dd5e"><td class="memItemLeft" align="right" valign="top">std::array&lt; uint8_t, size_t(<a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>) *<a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ae63542c7fee0ae27b9463f9a9162dd5e">depthValues</a> {}</td></tr>
+<tr class="separator:ae63542c7fee0ae27b9463f9a9162dd5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7ec8b02a03f5cac7d9b13fd726ae85c0" id="r_a7ec8b02a03f5cac7d9b13fd726ae85c0"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a7ec8b02a03f5cac7d9b13fd726ae85c0">x0</a></td></tr>
+<tr class="separator:a7ec8b02a03f5cac7d9b13fd726ae85c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a44ff65cc26bbc6e96b6eaf69d205e80d" id="r_a44ff65cc26bbc6e96b6eaf69d205e80d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a44ff65cc26bbc6e96b6eaf69d205e80d">y0</a></td></tr>
+<tr class="separator:a44ff65cc26bbc6e96b6eaf69d205e80d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;int W, int H&gt;<br />
+struct eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;</div><p>Call-local creature grid owning color/Float32 alpha/tags; no external buffers retained. </p>
+<dl class="section note"><dt>注解</dt><dd>Caller-thread affine; all callbacks and painter/material references are synchronous borrows. </dd></dl>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a3a1ebc7a9f34fd118cc5753ce752198c" name="a3a1ebc7a9f34fd118cc5753ce752198c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a1ebc7a9f34fd118cc5753ce752198c">&#9670;&#160;</a></span>Grid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::Grid </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a bounded grid with integer source origin. </p>
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="afeb0ab3ac36001d42043c9061da60da0" name="afeb0ab3ac36001d42043c9061da60da0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afeb0ab3ac36001d42043c9061da60da0">&#9670;&#160;</a></span>cellDepth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::cellDepth </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Read the last depth snapshot at a floored source coordinate; outside or uncomputed cells return zero. </p>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ae63542c7fee0ae27b9463f9a9162dd5e">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::depthValues</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="ab95ef5345e77eb61f61f0a979a7cf063" name="ab95ef5345e77eb61f61f0a979a7cf063"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab95ef5345e77eb61f61f0a979a7cf063">&#9670;&#160;</a></span>cellTag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::cellTag </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Read a source tag; out-of-grid coordinates have tag zero. </p>
+
+<p class="reference">引用了 <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ae9f4a64832fb254813c385383e00d812">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::tags</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a41d860b4b91365c1f52a8ad332abefff" name="a41d860b4b91365c1f52a8ad332abefff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41d860b4b91365c1f52a8ad332abefff">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clear colors/tags while preserving source alpha storage. </p>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ac33344a8b61d9a47ac2a622a94df66ef">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::colors</a> , 以及 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ae9f4a64832fb254813c385383e00d812">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::tags</a>.</p>
+
+</div>
+</div>
+<a id="aeeb0895b40a50348b3524fd8ec2adc8a" name="aeeb0895b40a50348b3524fd8ec2adc8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeeb0895b40a50348b3524fd8ec2adc8a">&#9670;&#160;</a></span>computeDepths()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::computeDepths </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>maximum</em> = <code>4</code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compute owning source four-neighbor inward distances, saturated at maximum. @cost Linear in grid cell count; recompute only after preparing the cell silhouette. </p>
+<dl class="section note"><dt>注解</dt><dd>Depths are a snapshot and persist across subsequent cell writes and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a41d860b4b91365c1f52a8ad332abefff" title="Clear colors/tags while preserving source alpha storage.">clear()</a>, matching source grids. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ac33344a8b61d9a47ac2a622a94df66ef">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::colors</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ae63542c7fee0ae27b9463f9a9162dd5e">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::depthValues</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a89b64e603fee59bfe79d5cfa9ddfe37b" name="a89b64e603fee59bfe79d5cfa9ddfe37b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89b64e603fee59bfe79d5cfa9ddfe37b">&#9670;&#160;</a></span>draw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::draw </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>fade</em> = <code>1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>dx</em> = <code>0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>dy</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stamp opaque cells with source dither and translucent Float32 cells with source blending. </p>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a8e169679e3704ae3c27af349ef3a9af8">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::alpha</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ac33344a8b61d9a47ac2a622a94df66ef">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::colors</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">eve::stylize::pixelfx::jsRound()</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ForceField_8cpp.html#a1059b82f84827fc49ea81b12566b3cdb">X</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a7ec8b02a03f5cac7d9b13fd726ae85c0">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::x0</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="el" href="BluntHit_8cpp.html#a2dfcbcba4702a95f8214ef08153a9707">Y</a> , 以及 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a44ff65cc26bbc6e96b6eaf69d205e80d">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::y0</a>.</p>
+
+</div>
+</div>
+<a id="aa51d0c78e1dff9b88cb244e02fb3e152" name="aa51d0c78e1dff9b88cb244e02fb3e152"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa51d0c78e1dff9b88cb244e02fb3e152">&#9670;&#160;</a></span>ellipse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<div class="memtemplate">
+template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::ellipse </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>cx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>cy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>ry</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>&#160;</td>
+          <td class="paramname"><em>c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>a</em> = <code>1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Fill a source ellipse; color may be a synchronous normalized-coordinate callback. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a74d17801d3876700834f1b5eca4605f7">nx</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a9c79b33ae8c9c2a5388a32077d5eed37">ny</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="Portal_8cpp.html#a7fcdc676efc52d3bc1359eb1490ebe81">rx</a>, <a class="el" href="Portal_8cpp.html#a03e8e5cd4bdc88ed7aac05700bb3aadd">ry</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a33ef5e56b65365bb5de589b363ea89e8">eve::stylize::pixelfx::sample()</a>, <a class="el" href="FlamePillar_8cpp.html#a754748a316e03414b75446a19e031fdd">shade</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="aa5807bbba190667c46fb9a0cce0c11b9" name="aa5807bbba190667c46fb9a0cce0c11b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5807bbba190667c46fb9a0cce0c11b9">&#9670;&#160;</a></span>erase()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::erase </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Erase only the color, preserving source alpha/tag storage until overwritten. </p>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ac33344a8b61d9a47ac2a622a94df66ef">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::colors</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a5018df61cae600236dcc30652772e099" name="a5018df61cae600236dcc30652772e099"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5018df61cae600236dcc30652772e099">&#9670;&#160;</a></span>get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::get </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Read a cell, treating out-of-grid coordinates as empty. </p>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ac33344a8b61d9a47ac2a622a94df66ef">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::colors</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="acd85e89d143a15a8766fd6bd51ec653f" name="acd85e89d143a15a8766fd6bd51ec653f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd85e89d143a15a8766fd6bd51ec653f">&#9670;&#160;</a></span>index()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::index </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return a local cell index, or negative for a clipped coordinate. </p>
+
+<p class="reference">引用了 <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>, <a class="el" href="TimeStop_8cpp.html#a6250b9ea65a63012cee77e4eb1fdb55b">ix</a>, <a class="el" href="TimeStop_8cpp.html#aa3cea7280273797a5beea37a800fbf6a">iy</a>, <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a7ec8b02a03f5cac7d9b13fd726ae85c0">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::x0</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> , 以及 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a44ff65cc26bbc6e96b6eaf69d205e80d">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::y0</a>.</p>
+
+</div>
+</div>
+<a id="a179a536acae9b5f70582158e85201b3f" name="a179a536acae9b5f70582158e85201b3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a179a536acae9b5f70582158e85201b3f">&#9670;&#160;</a></span>line()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<div class="memtemplate">
+template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::line </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>ax</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>ay</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>bx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>by</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>&#160;</td>
+          <td class="paramname"><em>c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>a</em> = <code>1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Rasterize the source single-cell line; callback color receives normalized segment time. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="FireworkRocket_8cpp.html#a4f2308ba06a1f517e1f1babc5603d79a">bx</a>, <a class="el" href="FireworkRocket_8cpp.html#a0a09dbcb752a501160228ab6239c70d0">by</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a33ef5e56b65365bb5de589b363ea89e8">eve::stylize::pixelfx::sample()</a> , 以及 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a11130881b39386719f912f9dfcb81e3b">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::set()</a>.</p>
+
+</div>
+</div>
+<a id="a2a6fde99d7511397fd2988d8c221ec02" name="a2a6fde99d7511397fd2988d8c221ec02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a6fde99d7511397fd2988d8c221ec02">&#9670;&#160;</a></span>outline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<div class="memtemplate">
+template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::outline </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>&#160;</td>
+          <td class="paramname"><em>c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>a</em> = <code>1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Outline an immutable snapshot; callback receives local cell and summed outward normal. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a8e169679e3704ae3c27af349ef3a9af8">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::alpha</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="Blizzard_8cpp.html#a46dc68d3ad0ce52b079edf24b466ed58">col</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ac33344a8b61d9a47ac2a622a94df66ef">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::colors</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a33ef5e56b65365bb5de589b363ea89e8">eve::stylize::pixelfx::sample()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ae9f4a64832fb254813c385383e00d812">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::tags</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a7ec8b02a03f5cac7d9b13fd726ae85c0">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::x0</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a> , 以及 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a44ff65cc26bbc6e96b6eaf69d205e80d">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::y0</a>.</p>
+
+</div>
+</div>
+<a id="aae658c77dfde96895b9e772cf4774b19" name="aae658c77dfde96895b9e772cf4774b19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae658c77dfde96895b9e772cf4774b19">&#9670;&#160;</a></span>poly()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<div class="memtemplate">
+template&lt;class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::poly </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt;&#160;</td>
+          <td class="paramname"><em>pts</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>&#160;</td>
+          <td class="paramname"><em>c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>a</em> = <code>1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Fill a source even-odd polygon, borrowing vertices and callback only for this call. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="SwordSlash_8cpp.html#ad95dcba445836b4ba94129111a4b888c">a0</a>, <a class="el" href="FireworkRocket_8cpp.html#a4f2308ba06a1f517e1f1babc5603d79a">bx</a>, <a class="el" href="FireworkRocket_8cpp.html#a0a09dbcb752a501160228ab6239c70d0">by</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UrbanCrossField_8cpp.html#aac826de644f6d8b5f194b2b4fd0faa09">inside</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="Bird_8cpp.html#a8e8aefa572e2d3f47a265c26136036d9">pts</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a33ef5e56b65365bb5de589b363ea89e8">eve::stylize::pixelfx::sample()</a>, <a class="el" href="FlamePillar_8cpp.html#a754748a316e03414b75446a19e031fdd">shade</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="aa541feeaa55ab723447674bc801112c7" name="aa541feeaa55ab723447674bc801112c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa541feeaa55ab723447674bc801112c7">&#9670;&#160;</a></span>reworkCells()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<div class="memtemplate">
+template&lt;class <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::reworkCells </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a>&#160;</td>
+          <td class="paramname"><em>fn</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Rework filled cells through a synchronous borrowed callback; zero erases only color. </p>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a8e169679e3704ae3c27af349ef3a9af8">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::alpha</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ac33344a8b61d9a47ac2a622a94df66ef">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::colors</a>, <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a33ef5e56b65365bb5de589b363ea89e8">eve::stylize::pixelfx::sample()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ae9f4a64832fb254813c385383e00d812">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::tags</a>, <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a7ec8b02a03f5cac7d9b13fd726ae85c0">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::x0</a> , 以及 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a44ff65cc26bbc6e96b6eaf69d205e80d">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::y0</a>.</p>
+
+</div>
+</div>
+<a id="a11130881b39386719f912f9dfcb81e3b" name="a11130881b39386719f912f9dfcb81e3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11130881b39386719f912f9dfcb81e3b">&#9670;&#160;</a></span>set()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::set </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>a</em> = <code>1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>tag</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> a nonzero source color; zero leaves existing storage unchanged. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a8e169679e3704ae3c27af349ef3a9af8">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::alpha</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ac33344a8b61d9a47ac2a622a94df66ef">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::colors</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ae9f4a64832fb254813c385383e00d812">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::tags</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a179a536acae9b5f70582158e85201b3f">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::line()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a20798e5330dc57f08a80167f0ba5f6ba">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::shade()</a> , 以及 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#acca60e6b8f45cdcfc542d83c7bfa4fe8">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::tube()</a>.</p>
+
+</div>
+</div>
+<a id="a20798e5330dc57f08a80167f0ba5f6ba" name="a20798e5330dc57f08a80167f0ba5f6ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20798e5330dc57f08a80167f0ba5f6ba">&#9670;&#160;</a></span>shade()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<div class="memtemplate">
+template&lt;class <a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::shade </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>ax</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>ay</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>bx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>by</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="BarrelExplosion_8cpp.html#ab5feb9d7df49e19689873d71f6c6eade">F</a>&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sample a borrowed callback at source cell centers; output state resets for each sample. </p>
+
+<p class="reference">引用了 <a class="el" href="FireworkRocket_8cpp.html#a4f2308ba06a1f517e1f1babc5603d79a">bx</a>, <a class="el" href="FireworkRocket_8cpp.html#a0a09dbcb752a501160228ab6239c70d0">by</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a33ef5e56b65365bb5de589b363ea89e8">eve::stylize::pixelfx::sample()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a11130881b39386719f912f9dfcb81e3b">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::set()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="acca60e6b8f45cdcfc542d83c7bfa4fe8" name="acca60e6b8f45cdcfc542d83c7bfa4fe8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acca60e6b8f45cdcfc542d83c7bfa4fe8">&#9670;&#160;</a></span>tube()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+<div class="memtemplate">
+template&lt;class <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a> , class <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::tube </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt;&#160;</td>
+          <td class="paramname"><em>pts</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>&#160;</td>
+          <td class="paramname"><em>color</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>alphaValue</em> = <code>1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stamp a source tapering path of discs, borrowing vertices/radius/color callbacks synchronously. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#af3f2d7fd6f40d5dd418aef858956a49b">color</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a52d960ff6da48c41a3e233875161637b">eve::stylize::pixelfx::jsHypot2()</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="Bird_8cpp.html#a8e8aefa572e2d3f47a265c26136036d9">pts</a>, <a class="el" href="ImageData_8cpp.html#aecb57814a4eed9c5ec6047d3af2a9488">px</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a709aad4619f93afb87fab238013812b2">py</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a33ef5e56b65365bb5de589b363ea89e8">eve::stylize::pixelfx::sample()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a11130881b39386719f912f9dfcb81e3b">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::set()</a>, <a class="el" href="FlamePillar_8cpp.html#a754748a316e03414b75446a19e031fdd">shade</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">类成员变量说明</h2>
+<a id="a8e169679e3704ae3c27af349ef3a9af8" name="a8e169679e3704ae3c27af349ef3a9af8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e169679e3704ae3c27af349ef3a9af8">&#9670;&#160;</a></span>alpha</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;float, size_t(<a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>) * <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>&gt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::alpha {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a89b64e603fee59bfe79d5cfa9ddfe37b">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::draw()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a2a6fde99d7511397fd2988d8c221ec02">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::outline()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#aa541feeaa55ab723447674bc801112c7">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::reworkCells()</a> , 以及 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a11130881b39386719f912f9dfcb81e3b">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::set()</a>.</p>
+
+</div>
+</div>
+<a id="ac33344a8b61d9a47ac2a622a94df66ef" name="ac33344a8b61d9a47ac2a622a94df66ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac33344a8b61d9a47ac2a622a94df66ef">&#9670;&#160;</a></span>colors</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;uint32_t, size_t(<a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>) * <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>&gt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::colors {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a41d860b4b91365c1f52a8ad332abefff">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::clear()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#aeeb0895b40a50348b3524fd8ec2adc8a">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::computeDepths()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a89b64e603fee59bfe79d5cfa9ddfe37b">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::draw()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#aa5807bbba190667c46fb9a0cce0c11b9">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::erase()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a5018df61cae600236dcc30652772e099">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::get()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a2a6fde99d7511397fd2988d8c221ec02">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::outline()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#aa541feeaa55ab723447674bc801112c7">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::reworkCells()</a> , 以及 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a11130881b39386719f912f9dfcb81e3b">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::set()</a>.</p>
+
+</div>
+</div>
+<a id="ae63542c7fee0ae27b9463f9a9162dd5e" name="ae63542c7fee0ae27b9463f9a9162dd5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae63542c7fee0ae27b9463f9a9162dd5e">&#9670;&#160;</a></span>depthValues</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;uint8_t, size_t(<a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>) * <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>&gt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::depthValues {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#afeb0ab3ac36001d42043c9061da60da0">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::cellDepth()</a> , 以及 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#aeeb0895b40a50348b3524fd8ec2adc8a">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::computeDepths()</a>.</p>
+
+</div>
+</div>
+<a id="ae9f4a64832fb254813c385383e00d812" name="ae9f4a64832fb254813c385383e00d812"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9f4a64832fb254813c385383e00d812">&#9670;&#160;</a></span>tags</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;uint8_t, size_t(<a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>) * <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a>&gt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::tags {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#ab95ef5345e77eb61f61f0a979a7cf063">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::cellTag()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a41d860b4b91365c1f52a8ad332abefff">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::clear()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a2a6fde99d7511397fd2988d8c221ec02">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::outline()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#aa541feeaa55ab723447674bc801112c7">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::reworkCells()</a> , 以及 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a11130881b39386719f912f9dfcb81e3b">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::set()</a>.</p>
+
+</div>
+</div>
+<a id="a7ec8b02a03f5cac7d9b13fd726ae85c0" name="a7ec8b02a03f5cac7d9b13fd726ae85c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ec8b02a03f5cac7d9b13fd726ae85c0">&#9670;&#160;</a></span>x0</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::x0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a89b64e603fee59bfe79d5cfa9ddfe37b">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::draw()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#acd85e89d143a15a8766fd6bd51ec653f">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::index()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a2a6fde99d7511397fd2988d8c221ec02">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::outline()</a> , 以及 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#aa541feeaa55ab723447674bc801112c7">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::reworkCells()</a>.</p>
+
+</div>
+</div>
+<a id="a44ff65cc26bbc6e96b6eaf69d205e80d" name="a44ff65cc26bbc6e96b6eaf69d205e80d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44ff65cc26bbc6e96b6eaf69d205e80d">&#9670;&#160;</a></span>y0</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;int W, int H&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html">eve::stylize::pixelfx::critter::Grid</a>&lt; <a class="el" href="ChestOpen_8cpp.html#a4ce5d5e9bf7cd5470b52d2736195f4e4">W</a>, <a class="el" href="EarthSpike_8cpp.html#ad7cd26dc1ce30ff209c71b309a3134e6">H</a> &gt;::y0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a89b64e603fee59bfe79d5cfa9ddfe37b">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::draw()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#acd85e89d143a15a8766fd6bd51ec653f">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::index()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a2a6fde99d7511397fd2988d8c221ec02">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::outline()</a> , 以及 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#aa541feeaa55ab723447674bc801112c7">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::reworkCells()</a>.</p>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li>src/modules/stylize/pixelfx/<a class="el" href="Critter_8h.html">Critter.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

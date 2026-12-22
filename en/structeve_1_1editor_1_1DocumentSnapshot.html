@@ -1,0 +1,346 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editor::DocumentSnapshot Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editor.html">editor</a></li><li class="navelem"><a class="el" href="structeve_1_1editor_1_1DocumentSnapshot.html">DocumentSnapshot</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1editor_1_1DocumentSnapshot-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editor::DocumentSnapshot Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Immutable document metadata snapshot.  
+ <a href="structeve_1_1editor_1_1DocumentSnapshot.html#details">More...</a></p>
+
+<p><code>#include &lt;EditorDocumentService.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a135f0e9796e4a8ab8f9da3c02dacc5d0" id="r_a135f0e9796e4a8ab8f9da3c02dacc5d0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editor_1_1DocumentSnapshot.html#a135f0e9796e4a8ab8f9da3c02dacc5d0">dirty</a> () const</td></tr>
+<tr class="memdesc:a135f0e9796e4a8ab8f9da3c02dacc5d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the latest edit revision has not been saved.  <br /></td></tr>
+<tr class="separator:a135f0e9796e4a8ab8f9da3c02dacc5d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ae3c9a3988fb74ec9d0025d24b7c542e2" id="r_ae3c9a3988fb74ec9d0025d24b7c542e2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editor.html#acc58ef0dbc2f7fd711d51a96e40d4ded">DocumentId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editor_1_1DocumentSnapshot.html#ae3c9a3988fb74ec9d0025d24b7c542e2">id</a></td></tr>
+<tr class="separator:ae3c9a3988fb74ec9d0025d24b7c542e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa4338b89968b3420ef380119caea729f" id="r_aa4338b89968b3420ef380119caea729f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1editor_1_1DocumentKey.html">DocumentKey</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editor_1_1DocumentSnapshot.html#aa4338b89968b3420ef380119caea729f">key</a></td></tr>
+<tr class="separator:aa4338b89968b3420ef380119caea729f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5ab20bf930b6457d241ed877d00bda6" id="r_ae5ab20bf930b6457d241ed877d00bda6"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editor_1_1DocumentSnapshot.html#ae5ab20bf930b6457d241ed877d00bda6">title</a></td></tr>
+<tr class="separator:ae5ab20bf930b6457d241ed877d00bda6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a589a4f8afdff3c23517bdf39a6a4c66d" id="r_a589a4f8afdff3c23517bdf39a6a4c66d"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editor_1_1DocumentSnapshot.html#a589a4f8afdff3c23517bdf39a6a4c66d">resourceUri</a></td></tr>
+<tr class="separator:a589a4f8afdff3c23517bdf39a6a4c66d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4084f3ced944c4fcfb5c962ea4a6778e" id="r_a4084f3ced944c4fcfb5c962ea4a6778e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1editor.html#a3d18229db9da6f8df2cf192dedc2f156">DocumentState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editor_1_1DocumentSnapshot.html#a4084f3ced944c4fcfb5c962ea4a6778e">state</a> = <a class="el" href="namespaceeve_1_1editor.html#a3d18229db9da6f8df2cf192dedc2f156a16bfbf9c462762cf1cba4134ec53c504">DocumentState::Loading</a></td></tr>
+<tr class="separator:a4084f3ced944c4fcfb5c962ea4a6778e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5bb8ecbf6dd1fcb5eb812188c664bbf0" id="r_a5bb8ecbf6dd1fcb5eb812188c664bbf0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1editor_1_1DocumentRevision.html">DocumentRevision</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editor_1_1DocumentSnapshot.html#a5bb8ecbf6dd1fcb5eb812188c664bbf0">revision</a></td></tr>
+<tr class="separator:a5bb8ecbf6dd1fcb5eb812188c664bbf0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a15456d396c9555cc72498e0c02640381" id="r_a15456d396c9555cc72498e0c02640381"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editor_1_1DocumentSnapshot.html#a15456d396c9555cc72498e0c02640381">diskContentHash</a></td></tr>
+<tr class="separator:a15456d396c9555cc72498e0c02640381"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c920e6243fb518b02d9b9d28c7299dd" id="r_a1c920e6243fb518b02d9b9d28c7299dd"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="namespaceeve_1_1editor.html#a0377b6158f0e722179dde541f17ebf93">StableId</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editor_1_1DocumentSnapshot.html#a1c920e6243fb518b02d9b9d28c7299dd">viewIds</a></td></tr>
+<tr class="separator:a1c920e6243fb518b02d9b9d28c7299dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad139416370fd025ab3bf0e7a7f12383d" id="r_ad139416370fd025ab3bf0e7a7f12383d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="namespaceeve_1_1editor.html#a64f92964d99d9433283d0fc2df2e9547">EditorDiagnostic</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editor_1_1DocumentSnapshot.html#ad139416370fd025ab3bf0e7a7f12383d">diagnostics</a></td></tr>
+<tr class="separator:ad139416370fd025ab3bf0e7a7f12383d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Immutable document metadata snapshot. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a135f0e9796e4a8ab8f9da3c02dacc5d0" name="a135f0e9796e4a8ab8f9da3c02dacc5d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a135f0e9796e4a8ab8f9da3c02dacc5d0">&#9670;&#160;</a></span>dirty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::editor::DocumentSnapshot::dirty </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when the latest edit revision has not been saved. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1editor_1_1DocumentRevision.html#adb6a2b23a2ab9153715bfc367e0fa69c">eve::editor::DocumentRevision::edit</a>, <a class="el" href="structeve_1_1editor_1_1DocumentSnapshot.html#a5bb8ecbf6dd1fcb5eb812188c664bbf0">revision</a>, and <a class="el" href="structeve_1_1editor_1_1DocumentRevision.html#ab88515b5828797239aa6afcb07b2266a">eve::editor::DocumentRevision::saved</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="ad139416370fd025ab3bf0e7a7f12383d" name="ad139416370fd025ab3bf0e7a7f12383d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad139416370fd025ab3bf0e7a7f12383d">&#9670;&#160;</a></span>diagnostics</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="namespaceeve_1_1editor.html#a64f92964d99d9433283d0fc2df2e9547">EditorDiagnostic</a>&gt; eve::editor::DocumentSnapshot::diagnostics</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a15456d396c9555cc72498e0c02640381" name="a15456d396c9555cc72498e0c02640381"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15456d396c9555cc72498e0c02640381">&#9670;&#160;</a></span>diskContentHash</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::editor::DocumentSnapshot::diskContentHash</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1AutosaveService.html#a9bc27c40f6079b9f73cb1a83f2d8775e">eve::editor::AutosaveService::shouldOfferRecovery()</a>.</p>
+
+</div>
+</div>
+<a id="ae3c9a3988fb74ec9d0025d24b7c542e2" name="ae3c9a3988fb74ec9d0025d24b7c542e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3c9a3988fb74ec9d0025d24b7c542e2">&#9670;&#160;</a></span>id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editor.html#acc58ef0dbc2f7fd711d51a96e40d4ded">DocumentId</a> eve::editor::DocumentSnapshot::id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1AutosaveService.html#a9bc27c40f6079b9f73cb1a83f2d8775e">eve::editor::AutosaveService::shouldOfferRecovery()</a>.</p>
+
+</div>
+</div>
+<a id="aa4338b89968b3420ef380119caea729f" name="aa4338b89968b3420ef380119caea729f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4338b89968b3420ef380119caea729f">&#9670;&#160;</a></span>key</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1editor_1_1DocumentKey.html">DocumentKey</a> eve::editor::DocumentSnapshot::key</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a589a4f8afdff3c23517bdf39a6a4c66d" name="a589a4f8afdff3c23517bdf39a6a4c66d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a589a4f8afdff3c23517bdf39a6a4c66d">&#9670;&#160;</a></span>resourceUri</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::editor::DocumentSnapshot::resourceUri</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5bb8ecbf6dd1fcb5eb812188c664bbf0" name="a5bb8ecbf6dd1fcb5eb812188c664bbf0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bb8ecbf6dd1fcb5eb812188c664bbf0">&#9670;&#160;</a></span>revision</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1editor_1_1DocumentRevision.html">DocumentRevision</a> eve::editor::DocumentSnapshot::revision</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1editor_1_1DocumentSnapshot.html#a135f0e9796e4a8ab8f9da3c02dacc5d0">dirty()</a>, and <a class="el" href="classeve_1_1editor_1_1AutosaveService.html#a9bc27c40f6079b9f73cb1a83f2d8775e">eve::editor::AutosaveService::shouldOfferRecovery()</a>.</p>
+
+</div>
+</div>
+<a id="a4084f3ced944c4fcfb5c962ea4a6778e" name="a4084f3ced944c4fcfb5c962ea4a6778e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4084f3ced944c4fcfb5c962ea4a6778e">&#9670;&#160;</a></span>state</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1editor.html#a3d18229db9da6f8df2cf192dedc2f156">DocumentState</a> eve::editor::DocumentSnapshot::state = <a class="el" href="namespaceeve_1_1editor.html#a3d18229db9da6f8df2cf192dedc2f156a16bfbf9c462762cf1cba4134ec53c504">DocumentState::Loading</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae5ab20bf930b6457d241ed877d00bda6" name="ae5ab20bf930b6457d241ed877d00bda6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5ab20bf930b6457d241ed877d00bda6">&#9670;&#160;</a></span>title</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::editor::DocumentSnapshot::title</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1c920e6243fb518b02d9b9d28c7299dd" name="a1c920e6243fb518b02d9b9d28c7299dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c920e6243fb518b02d9b9d28c7299dd">&#9670;&#160;</a></span>viewIds</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="namespaceeve_1_1editor.html#a0377b6158f0e722179dde541f17ebf93">StableId</a>&gt; eve::editor::DocumentSnapshot::viewIds</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/editor/<a class="el" href="EditorDocumentService_8h.html">EditorDocumentService.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

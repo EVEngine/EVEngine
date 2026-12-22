@@ -1,0 +1,604 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::ui::ImGuiBackend Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1ui.html">ui</a></li><li class="navelem"><a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html">ImGuiBackend</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1ui_1_1ImGuiBackend-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::ui::ImGuiBackend Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Dear <a class="el" href="namespaceImGui.html">ImGui</a> + SDL input + Vulkan present overlay.  
+ <a href="classeve_1_1ui_1_1ImGuiBackend.html#details">More...</a></p>
+
+<p><code>#include &lt;ImGuiBackend.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::ui::ImGuiBackend:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1ui_1_1ImGuiBackend.png" usemap="#eve::ui::ImGuiBackend_map" alt=""/>
+  <map id="eve::ui::ImGuiBackend_map" name="eve::ui::ImGuiBackend_map">
+<area href="classeve_1_1ui_1_1UIBackend.html" title="Platform / renderer backend for declarative UI. Concrete implementations live under ui/&lt;backend&gt;/ (e...." alt="eve::ui::UIBackend" shape="rect" coords="0,0,135,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ac94506f293c07dc860e92b562c0f781f" id="r_ac94506f293c07dc860e92b562c0f781f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html#ac94506f293c07dc860e92b562c0f781f">ImGuiBackend</a> ()=default</td></tr>
+<tr class="memdesc:ac94506f293c07dc860e92b562c0f781f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html" title="Dear ImGui + SDL input + Vulkan present overlay.">ImGuiBackend</a>.  <br /></td></tr>
+<tr class="separator:ac94506f293c07dc860e92b562c0f781f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac393d5e94491d97ecd39e8071b8d24b6" id="r_ac393d5e94491d97ecd39e8071b8d24b6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html#ac393d5e94491d97ecd39e8071b8d24b6">~ImGuiBackend</a> () override</td></tr>
+<tr class="memdesc:ac393d5e94491d97ecd39e8071b8d24b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html" title="Dear ImGui + SDL input + Vulkan present overlay.">ImGuiBackend</a> resources.  <br /></td></tr>
+<tr class="separator:ac393d5e94491d97ecd39e8071b8d24b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad6e8904e74d2c41d9efbc8c5cea0434f" id="r_ad6e8904e74d2c41d9efbc8c5cea0434f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html#ad6e8904e74d2c41d9efbc8c5cea0434f">ImGuiBackend</a> (const <a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html">ImGuiBackend</a> &amp;)=delete</td></tr>
+<tr class="separator:ad6e8904e74d2c41d9efbc8c5cea0434f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab70b1b9c65e04550b2b396ee41542e0b" id="r_ab70b1b9c65e04550b2b396ee41542e0b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html">ImGuiBackend</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html#ab70b1b9c65e04550b2b396ee41542e0b">operator=</a> (const <a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html">ImGuiBackend</a> &amp;)=delete</td></tr>
+<tr class="separator:ab70b1b9c65e04550b2b396ee41542e0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafba1825ce836bf836783ffc0ff2cc6a" id="r_aafba1825ce836bf836783ffc0ff2cc6a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html#aafba1825ce836bf836783ffc0ff2cc6a">init</a> (SDL_Window *<a class="el" href="namespaceeve_1_1ui.html#a5d7f163d29b8b7997480e2e2ded1a53e">window</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html">eve::graphics::Graphics</a> *gfx) override</td></tr>
+<tr class="memdesc:aafba1825ce836bf836783ffc0ff2cc6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes .  <br /></td></tr>
+<tr class="separator:aafba1825ce836bf836783ffc0ff2cc6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b6ec4ca84dfc00eb33f2b4926fb5db2" id="r_a4b6ec4ca84dfc00eb33f2b4926fb5db2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html#a4b6ec4ca84dfc00eb33f2b4926fb5db2">shutdown</a> () override</td></tr>
+<tr class="memdesc:a4b6ec4ca84dfc00eb33f2b4926fb5db2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shutdown.  <br /></td></tr>
+<tr class="separator:a4b6ec4ca84dfc00eb33f2b4926fb5db2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a030c42262a1a136f46ecaa1df6fc7f80" id="r_a030c42262a1a136f46ecaa1df6fc7f80"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html#a030c42262a1a136f46ecaa1df6fc7f80">isInitialized</a> () const override</td></tr>
+<tr class="memdesc:a030c42262a1a136f46ecaa1df6fc7f80"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when initialized.  <br /></td></tr>
+<tr class="separator:a030c42262a1a136f46ecaa1df6fc7f80"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef30da5b2306c2459808944242743793" id="r_aef30da5b2306c2459808944242743793"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html#aef30da5b2306c2459808944242743793">processEvent</a> (const SDL_Event *event) override</td></tr>
+<tr class="memdesc:aef30da5b2306c2459808944242743793"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process event.  <br /></td></tr>
+<tr class="separator:aef30da5b2306c2459808944242743793"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa31e29ec6e54629c865eadb882ac2fba" id="r_aa31e29ec6e54629c865eadb882ac2fba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html#aa31e29ec6e54629c865eadb882ac2fba">newFrame</a> () override</td></tr>
+<tr class="memdesc:aa31e29ec6e54629c865eadb882ac2fba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a frame. @ownership Caller deletes unless documented otherwise.  <br /></td></tr>
+<tr class="separator:aa31e29ec6e54629c865eadb882ac2fba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae01e38052219935e3f81c57e3ff795b4" id="r_ae01e38052219935e3f81c57e3ff795b4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html#ae01e38052219935e3f81c57e3ff795b4">wantCaptureMouse</a> () const override</td></tr>
+<tr class="memdesc:ae01e38052219935e3f81c57e3ff795b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Want capture mouse.  <br /></td></tr>
+<tr class="separator:ae01e38052219935e3f81c57e3ff795b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a86f3e067218c3f089e3a9074b8193ff1" id="r_a86f3e067218c3f089e3a9074b8193ff1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html#a86f3e067218c3f089e3a9074b8193ff1">wantCaptureKeyboard</a> () const override</td></tr>
+<tr class="memdesc:a86f3e067218c3f089e3a9074b8193ff1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Want capture keyboard.  <br /></td></tr>
+<tr class="separator:a86f3e067218c3f089e3a9074b8193ff1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb7767d7a054adbf9e73fa1ce1d5b0a5" id="r_aeb7767d7a054adbf9e73fa1ce1d5b0a5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html#aeb7767d7a054adbf9e73fa1ce1d5b0a5">setScale</a> (float <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>) override</td></tr>
+<tr class="memdesc:aeb7767d7a054adbf9e73fa1ce1d5b0a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the scale.  <br /></td></tr>
+<tr class="separator:aeb7767d7a054adbf9e73fa1ce1d5b0a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3039548bb661d33dc9665638b3ce5ac4" id="r_a3039548bb661d33dc9665638b3ce5ac4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html#a3039548bb661d33dc9665638b3ce5ac4">getScale</a> () const override</td></tr>
+<tr class="memdesc:a3039548bb661d33dc9665638b3ce5ac4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the scale.  <br /></td></tr>
+<tr class="separator:a3039548bb661d33dc9665638b3ce5ac4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1ui_1_1UIBackend"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1ui_1_1UIBackend')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1ui_1_1UIBackend.html">eve::ui::UIBackend</a></td></tr>
+<tr class="memitem:a71c202c1af7585e382f5ecb1153d2b18 inherit pub_methods_classeve_1_1ui_1_1UIBackend" id="r_a71c202c1af7585e382f5ecb1153d2b18"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UIBackend.html#a71c202c1af7585e382f5ecb1153d2b18">~UIBackend</a> ()=default</td></tr>
+<tr class="memdesc:a71c202c1af7585e382f5ecb1153d2b18 inherit pub_methods_classeve_1_1ui_1_1UIBackend"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1ui_1_1UIBackend.html" title="Platform / renderer backend for declarative UI. Concrete implementations live under ui/&lt;backend&gt;/ (e....">UIBackend</a> resources.  <br /></td></tr>
+<tr class="separator:a71c202c1af7585e382f5ecb1153d2b18 inherit pub_methods_classeve_1_1ui_1_1UIBackend"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Dear <a class="el" href="namespaceImGui.html">ImGui</a> + SDL input + Vulkan present overlay. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ac94506f293c07dc860e92b562c0f781f" name="ac94506f293c07dc860e92b562c0f781f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac94506f293c07dc860e92b562c0f781f">&#9670;&#160;</a></span>ImGuiBackend() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::ui::ImGuiBackend::ImGuiBackend </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a <a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html" title="Dear ImGui + SDL input + Vulkan present overlay.">ImGuiBackend</a>. </p>
+
+</div>
+</div>
+<a id="ac393d5e94491d97ecd39e8071b8d24b6" name="ac393d5e94491d97ecd39e8071b8d24b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac393d5e94491d97ecd39e8071b8d24b6">&#9670;&#160;</a></span>~ImGuiBackend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::ui::ImGuiBackend::~ImGuiBackend </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Releases <a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html" title="Dear ImGui + SDL input + Vulkan present overlay.">ImGuiBackend</a> resources. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html#a4b6ec4ca84dfc00eb33f2b4926fb5db2">shutdown()</a>.</p>
+
+</div>
+</div>
+<a id="ad6e8904e74d2c41d9efbc8c5cea0434f" name="ad6e8904e74d2c41d9efbc8c5cea0434f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6e8904e74d2c41d9efbc8c5cea0434f">&#9670;&#160;</a></span>ImGuiBackend() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::ui::ImGuiBackend::ImGuiBackend </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html">ImGuiBackend</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a3039548bb661d33dc9665638b3ce5ac4" name="a3039548bb661d33dc9665638b3ce5ac4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3039548bb661d33dc9665638b3ce5ac4">&#9670;&#160;</a></span>getScale()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui::ImGuiBackend::getScale </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the scale. </p>
+
+<p>Reimplemented from <a class="el" href="classeve_1_1ui_1_1UIBackend.html#aa9ba7e1baeb277ff836c41a69e784b31">eve::ui::UIBackend</a>.</p>
+
+</div>
+</div>
+<a id="aafba1825ce836bf836783ffc0ff2cc6a" name="aafba1825ce836bf836783ffc0ff2cc6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafba1825ce836bf836783ffc0ff2cc6a">&#9670;&#160;</a></span>init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::ui::ImGuiBackend::init </td>
+          <td>(</td>
+          <td class="paramtype">SDL_Window *&#160;</td>
+          <td class="paramname"><em>window</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">eve::graphics::Graphics</a> *&#160;</td>
+          <td class="paramname"><em>gfx</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Initializes . </p>
+
+<p>Implements <a class="el" href="classeve_1_1ui_1_1UIBackend.html#a48677a8288122272e18eef40bbaebf19">eve::ui::UIBackend</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a4696839e6c2df5c217697444f6c32158">eve::graphics::Graphics::addWindowDestroyedCallback()</a>, <a class="el" href="namespaceeve_1_1ui.html#ad40179e951f9da761864329e897873aa">eve::ui::applyThemeToImGui()</a>, <a class="el" href="GraphicsInternal_8h.html#a06dd41ecb2d0928d25f7c8180156197f">device</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#ae06598719f1a8e19914526842fb236f0">eve::graphics::vulkan::Graphics::getDevice()</a>, <a class="el" href="namespaceeve_1_1ui.html#aca6deec4f4097234d3bfed4ee935d065">eve::ui::globalTheme()</a>, <a class="el" href="imgui__impl__wgpu_8h.html#a205e7bcc1188cc39e07b8a7e1115fb93">ImGui_ImplWGPU_CreateFontsTexture()</a>, <a class="el" href="imgui__impl__wgpu_8h.html#ab6bf7820d59d827612f70df546c78685">ImGui_ImplWGPU_Init()</a>, <a class="el" href="namespaceeve_1_1ui.html#a3efcb33e45f899de64fbe3d83129b440">eve::ui::setThemeDpiScale()</a>, <a class="el" href="namespaceeve_1_1ui.html#a5c90ca2eaa115345067ba30c97e1b723">eve::ui::setThemeUiScale()</a>, and <a class="el" href="namespaceeve_1_1ui.html#a5d7f163d29b8b7997480e2e2ded1a53e">eve::ui::window()</a>.</p>
+
+</div>
+</div>
+<a id="a030c42262a1a136f46ecaa1df6fc7f80" name="a030c42262a1a136f46ecaa1df6fc7f80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a030c42262a1a136f46ecaa1df6fc7f80">&#9670;&#160;</a></span>isInitialized()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::ui::ImGuiBackend::isInitialized </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when initialized. </p>
+
+<p>Implements <a class="el" href="classeve_1_1ui_1_1UIBackend.html#aeff2542b16c03acfdfd81f1bed31adb8">eve::ui::UIBackend</a>.</p>
+
+</div>
+</div>
+<a id="aa31e29ec6e54629c865eadb882ac2fba" name="aa31e29ec6e54629c865eadb882ac2fba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa31e29ec6e54629c865eadb882ac2fba">&#9670;&#160;</a></span>newFrame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::ui::ImGuiBackend::newFrame </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Creates a frame. @ownership Caller deletes unless documented otherwise. </p>
+
+<p>Implements <a class="el" href="classeve_1_1ui_1_1UIBackend.html#afdd697ab58e46e97d18207f9419da64e">eve::ui::UIBackend</a>.</p>
+
+<p class="reference">References <a class="el" href="imgui__impl__wgpu_8h.html#aff570d3e2469305ca0a0b87cfd819bc4">ImGui_ImplWGPU_NewFrame()</a>, and <a class="el" href="classeve_1_1graphics_1_1Graphics.html#af0f6e4a8ebc0c542d2de26f37caca312">eve::graphics::Graphics::setPresentOverlay()</a>.</p>
+
+</div>
+</div>
+<a id="ab70b1b9c65e04550b2b396ee41542e0b" name="ab70b1b9c65e04550b2b396ee41542e0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab70b1b9c65e04550b2b396ee41542e0b">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html">ImGuiBackend</a> &amp; eve::ui::ImGuiBackend::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html">ImGuiBackend</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aef30da5b2306c2459808944242743793" name="aef30da5b2306c2459808944242743793"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef30da5b2306c2459808944242743793">&#9670;&#160;</a></span>processEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::ui::ImGuiBackend::processEvent </td>
+          <td>(</td>
+          <td class="paramtype">const SDL_Event *&#160;</td>
+          <td class="paramname"><em>event</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Process event. </p>
+
+<p>Implements <a class="el" href="classeve_1_1ui_1_1UIBackend.html#a1e279c57cfa991f6913ef909e3ffc56e">eve::ui::UIBackend</a>.</p>
+
+</div>
+</div>
+<a id="aeb7767d7a054adbf9e73fa1ce1d5b0a5" name="aeb7767d7a054adbf9e73fa1ce1d5b0a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb7767d7a054adbf9e73fa1ce1d5b0a5">&#9670;&#160;</a></span>setScale()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::ui::ImGuiBackend::setScale </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>scale</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the scale. </p>
+
+<p>Reimplemented from <a class="el" href="classeve_1_1ui_1_1UIBackend.html#acfaeeb9c5dfea09c012ae30506cc465d">eve::ui::UIBackend</a>.</p>
+
+<p class="reference">References <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>.</p>
+
+</div>
+</div>
+<a id="a4b6ec4ca84dfc00eb33f2b4926fb5db2" name="a4b6ec4ca84dfc00eb33f2b4926fb5db2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b6ec4ca84dfc00eb33f2b4926fb5db2">&#9670;&#160;</a></span>shutdown()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::ui::ImGuiBackend::shutdown </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Shutdown. </p>
+
+<p>Implements <a class="el" href="classeve_1_1ui_1_1UIBackend.html#a9bbd50bc644e688fda8e16391665bdb0">eve::ui::UIBackend</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1graphics_1_1Graphics.html#af0796649adfe9ecc96b33f2780386896">eve::graphics::Graphics::getPresentOverlayUser()</a>, <a class="el" href="imgui__impl__wgpu_8h.html#af7f4e72487b3d8b5f98ca6c7adf31e82">ImGui_ImplWGPU_Shutdown()</a>, <a class="el" href="StarIris_8cpp.html#ac11087972d213af90dea85bbcb6b9490">prev</a>, and <a class="el" href="classeve_1_1graphics_1_1Graphics.html#af0f6e4a8ebc0c542d2de26f37caca312">eve::graphics::Graphics::setPresentOverlay()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1ImGuiBackend.html#ac393d5e94491d97ecd39e8071b8d24b6">~ImGuiBackend()</a>.</p>
+
+</div>
+</div>
+<a id="a86f3e067218c3f089e3a9074b8193ff1" name="a86f3e067218c3f089e3a9074b8193ff1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86f3e067218c3f089e3a9074b8193ff1">&#9670;&#160;</a></span>wantCaptureKeyboard()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::ui::ImGuiBackend::wantCaptureKeyboard </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Want capture keyboard. </p>
+
+<p>Reimplemented from <a class="el" href="classeve_1_1ui_1_1UIBackend.html#a75a2692919405ac280e56ccf99073f8a">eve::ui::UIBackend</a>.</p>
+
+</div>
+</div>
+<a id="ae01e38052219935e3f81c57e3ff795b4" name="ae01e38052219935e3f81c57e3ff795b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae01e38052219935e3f81c57e3ff795b4">&#9670;&#160;</a></span>wantCaptureMouse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::ui::ImGuiBackend::wantCaptureMouse </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Want capture mouse. </p>
+
+<p>Reimplemented from <a class="el" href="classeve_1_1ui_1_1UIBackend.html#a3ca614fe48b535e0e63b31af6d31459f">eve::ui::UIBackend</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/ui/imgui/<a class="el" href="ImGuiBackend_8h.html">ImGuiBackend.h</a></li>
+<li>src/modules/ui/imgui/<a class="el" href="ImGuiBackend_8cpp.html">ImGuiBackend.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

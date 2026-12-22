@@ -1,0 +1,316 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::action::ActionPrefabSpawnBinding Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1action.html">action</a></li><li class="navelem"><a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html">ActionPrefabSpawnBinding</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1action_1_1ActionPrefabSpawnBinding-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::action::ActionPrefabSpawnBinding Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Fully validated, owning settings for one prefab-spawn state block.  
+ <a href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html#details">More...</a></p>
+
+<p><code>#include &lt;ActionPrefabBlock.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:acab8cafb2240379e09a4bdf8d9f0f84a" id="r_acab8cafb2240379e09a4bdf8d9f0f84a"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html#acab8cafb2240379e09a4bdf8d9f0f84a">operator&lt;=&gt;</a> (const <a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html">ActionPrefabSpawnBinding</a> &amp;) const =default</td></tr>
+<tr class="memdesc:acab8cafb2240379e09a4bdf8d9f0f84a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator &lt;=&gt;.  <br /></td></tr>
+<tr class="separator:acab8cafb2240379e09a4bdf8d9f0f84a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:ac226e39a0c6c88919f316cc662e34050" id="r_ac226e39a0c6c88919f316cc662e34050"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html">ActionPrefabSpawnBinding</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html#ac226e39a0c6c88919f316cc662e34050">fromPayload</a> (const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a> &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>)</td></tr>
+<tr class="memdesc:ac226e39a0c6c88919f316cc662e34050"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode a prefab-spawn payload without mutating runtime state.  <br /></td></tr>
+<tr class="separator:ac226e39a0c6c88919f316cc662e34050"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a1cf034381ba0bf542b893137979bd3c5" id="r_a1cf034381ba0bf542b893137979bd3c5"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html#a1cf034381ba0bf542b893137979bd3c5">uri</a></td></tr>
+<tr class="separator:a1cf034381ba0bf542b893137979bd3c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaee9d56d0fe71f7453cddb1a2df8daa5" id="r_aaee9d56d0fe71f7453cddb1a2df8daa5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1action.html#ac901df8876443fdf5c9e3d133df60b86">PrefabSpawnLifecycle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html#aaee9d56d0fe71f7453cddb1a2df8daa5">lifecycle</a> = <a class="el" href="namespaceeve_1_1action.html#ac901df8876443fdf5c9e3d133df60b86a74b3c353944ad58a5ec6fada7b7e516f">PrefabSpawnLifecycle::RecycleOnBlockExit</a></td></tr>
+<tr class="separator:aaee9d56d0fe71f7453cddb1a2df8daa5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43976b6961241a38ccbbd2f85e03d249" id="r_a43976b6961241a38ccbbd2f85e03d249"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html#a43976b6961241a38ccbbd2f85e03d249">customDuration</a> = <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">Duration::zero</a>()</td></tr>
+<tr class="separator:a43976b6961241a38ccbbd2f85e03d249"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ae5735fd8fb61b4518e4f0998860e73" id="r_a4ae5735fd8fb61b4518e4f0998860e73"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1action_1_1ActionSpatialBinding.html">ActionSpatialBinding</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html#a4ae5735fd8fb61b4518e4f0998860e73">spatial</a></td></tr>
+<tr class="separator:a4ae5735fd8fb61b4518e4f0998860e73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Fully validated, owning settings for one prefab-spawn state block. </p>
+<p>This is the renderer-neutral contract shared by editor validation and the runtime provider. It stores no entity, scene-node, resource, or bone pointer. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="ac226e39a0c6c88919f316cc662e34050" name="ac226e39a0c6c88919f316cc662e34050"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac226e39a0c6c88919f316cc662e34050">&#9670;&#160;</a></span>fromPayload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html">ActionPrefabSpawnBinding</a> &gt; eve::action::ActionPrefabSpawnBinding::fromPayload </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a> &amp;&#160;</td>
+          <td class="paramname"><em>payload</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Decode a prefab-spawn payload without mutating runtime state. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">payload</td><td>Owning action payload containing uri, lifecycle and spatial fields. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Validated settings or a stable field-path diagnostic. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>lifecycle defaults to recycle_on_block_exit. custom_duration requires a positive finite customDurationSeconds value. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1action.html#ac901df8876443fdf5c9e3d133df60b86a362e35d537e18261a82a4e1fb5cb0b89">eve::action::CustomDuration</a>, <a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html#a43976b6961241a38ccbbd2f85e03d249">customDuration</a>, <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="structeve_1_1action_1_1ActionSpatialBinding.html#a76c11ba4dda7362edcc88486ddcb54c7">eve::action::ActionSpatialBinding::fromPayload()</a>, <a class="el" href="classeve_1_1Duration.html#a2c92226d339c430b6a3310a7f72a9c2b">eve::Duration::fromSeconds()</a>, <a class="el" href="namespaceeve_1_1action.html#ac901df8876443fdf5c9e3d133df60b86ae9e003c325eec6946ed1d23c6ac90a21">eve::action::Independent</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html#aaee9d56d0fe71f7453cddb1a2df8daa5">lifecycle</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>, <a class="el" href="namespaceeve_1_1action.html#ac901df8876443fdf5c9e3d133df60b86a74b3c353944ad58a5ec6fada7b7e516f">eve::action::RecycleOnBlockExit</a>, <a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html#a4ae5735fd8fb61b4518e4f0998860e73">spatial</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html#a1cf034381ba0bf542b893137979bd3c5">uri</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1action_1_1ActionNotifyRegistry.html#a240ff69f0a81ce1dd652698d9b5ff474">eve::action::ActionNotifyRegistry::validate()</a>.</p>
+
+</div>
+</div>
+<a id="acab8cafb2240379e09a4bdf8d9f0f84a" name="acab8cafb2240379e09a4bdf8d9f0f84a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acab8cafb2240379e09a4bdf8d9f0f84a">&#9670;&#160;</a></span>operator&lt;=&gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto eve::action::ActionPrefabSpawnBinding::operator&lt;=&gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html">ActionPrefabSpawnBinding</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator &lt;=&gt;. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a43976b6961241a38ccbbd2f85e03d249" name="a43976b6961241a38ccbbd2f85e03d249"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43976b6961241a38ccbbd2f85e03d249">&#9670;&#160;</a></span>customDuration</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Duration.html">Duration</a> eve::action::ActionPrefabSpawnBinding::customDuration = <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">Duration::zero</a>()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html#ac226e39a0c6c88919f316cc662e34050">fromPayload()</a>.</p>
+
+</div>
+</div>
+<a id="aaee9d56d0fe71f7453cddb1a2df8daa5" name="aaee9d56d0fe71f7453cddb1a2df8daa5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaee9d56d0fe71f7453cddb1a2df8daa5">&#9670;&#160;</a></span>lifecycle</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1action.html#ac901df8876443fdf5c9e3d133df60b86">PrefabSpawnLifecycle</a> eve::action::ActionPrefabSpawnBinding::lifecycle = <a class="el" href="namespaceeve_1_1action.html#ac901df8876443fdf5c9e3d133df60b86a74b3c353944ad58a5ec6fada7b7e516f">PrefabSpawnLifecycle::RecycleOnBlockExit</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html#ac226e39a0c6c88919f316cc662e34050">fromPayload()</a>.</p>
+
+</div>
+</div>
+<a id="a4ae5735fd8fb61b4518e4f0998860e73" name="a4ae5735fd8fb61b4518e4f0998860e73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ae5735fd8fb61b4518e4f0998860e73">&#9670;&#160;</a></span>spatial</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1action_1_1ActionSpatialBinding.html">ActionSpatialBinding</a> eve::action::ActionPrefabSpawnBinding::spatial</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html#ac226e39a0c6c88919f316cc662e34050">fromPayload()</a>.</p>
+
+</div>
+</div>
+<a id="a1cf034381ba0bf542b893137979bd3c5" name="a1cf034381ba0bf542b893137979bd3c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1cf034381ba0bf542b893137979bd3c5">&#9670;&#160;</a></span>uri</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::action::ActionPrefabSpawnBinding::uri</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html#ac226e39a0c6c88919f316cc662e34050">fromPayload()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/action/<a class="el" href="ActionPrefabBlock_8h.html">ActionPrefabBlock.h</a></li>
+<li>src/modules/action/<a class="el" href="ActionPrefabBlock_8cpp.html">ActionPrefabBlock.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

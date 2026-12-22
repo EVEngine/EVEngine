@@ -1,0 +1,1990 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::Value Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="classeve_1_1Value.html">Value</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1Value-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::Value Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>The canonical owning dynamic value used by data-facing protocols.  
+ <a href="classeve_1_1Value.html#details">More...</a></p>
+
+<p><code>#include &lt;Value.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a91aa989866fb244908f7032ea059e742" id="r_a91aa989866fb244908f7032ea059e742"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742">Type</a> : std::uint8_t { <br />
+&#160;&#160;<a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742abbb93ef26e3c101ff11cdd21cab08a94">Null</a> = 0
+, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742ac26f15e86e3de4c398a8273272aba034">Bool</a>
+, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742afbde23b11d7e59af7828e81144c8b487">Int64</a>
+, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742ad909d38d705ce75386dd86e611a82f5b">Double</a>
+, <br />
+&#160;&#160;<a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742a27118326006d3829667a400ad23d5d98">String</a>
+, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742a4410ec34d9e6c1a68100ca0ce033fb17">Array</a>
+, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742a497031794414a552435f90151ac3b54b">Object</a>
+, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742aa0faef0851b4294c06f2b94bb1cb2044">Integer</a> = Int64
+, <br />
+&#160;&#160;<a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742ab2ee912b91d69b435159c7c3f6df7f5f">Number</a> = Double
+, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742a1686a6c336b71b36d77354cea19a8b52">Int</a> = Int64
+, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742a22ae0e2b89e5e3d477f988cc36d3272b">Float</a> = Double
+<br />
+ }</td></tr>
+<tr class="memdesc:a91aa989866fb244908f7032ea059e742"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> kind of the owned value.  <a href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742">More...</a><br /></td></tr>
+<tr class="separator:a91aa989866fb244908f7032ea059e742"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1d85b7f682f864577d9030a3e7ea6c5" id="r_ab1d85b7f682f864577d9030a3e7ea6c5"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#ab1d85b7f682f864577d9030a3e7ea6c5">Array</a> = std::vector&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;</td></tr>
+<tr class="separator:ab1d85b7f682f864577d9030a3e7ea6c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d59a6ba7d844c2561c606a8973be87d" id="r_a2d59a6ba7d844c2561c606a8973be87d"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Object</a> = std::map&lt; std::string, <a class="el" href="classeve_1_1Value.html">Value</a> &gt;</td></tr>
+<tr class="separator:a2d59a6ba7d844c2561c606a8973be87d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acebe0e679b34bcbd7da198f72c4de6db" id="r_acebe0e679b34bcbd7da198f72c4de6db"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#acebe0e679b34bcbd7da198f72c4de6db">Storage</a> = std::variant&lt; std::monostate, bool, std::int64_t, double, std::string, <a class="el" href="classeve_1_1Value.html#ab1d85b7f682f864577d9030a3e7ea6c5">Array</a>, <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Object</a> &gt;</td></tr>
+<tr class="separator:acebe0e679b34bcbd7da198f72c4de6db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5884848f9bbeef51ccebb6adfd753e1e" id="r_a5884848f9bbeef51ccebb6adfd753e1e"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a5884848f9bbeef51ccebb6adfd753e1e">Kind</a> = <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742">Type</a></td></tr>
+<tr class="memdesc:a5884848f9bbeef51ccebb6adfd753e1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility spelling for code that used <a class="el" href="classeve_1_1StateValue.html#ab0922d5d43322780bc24887579f16759" title="Kind public API.">StateValue::Kind</a>.  <br /></td></tr>
+<tr class="separator:a5884848f9bbeef51ccebb6adfd753e1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a9f04d2aff6e1d1ba7eed553870aba506" id="r_a9f04d2aff6e1d1ba7eed553870aba506"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a9f04d2aff6e1d1ba7eed553870aba506">Value</a> () noexcept</td></tr>
+<tr class="memdesc:a9f04d2aff6e1d1ba7eed553870aba506"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a null value.  <br /></td></tr>
+<tr class="separator:a9f04d2aff6e1d1ba7eed553870aba506"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04e4b81ef2a3cc6ee8ad5632a9988e0f" id="r_a04e4b81ef2a3cc6ee8ad5632a9988e0f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a04e4b81ef2a3cc6ee8ad5632a9988e0f">Value</a> (std::nullptr_t)</td></tr>
+<tr class="memdesc:a04e4b81ef2a3cc6ee8ad5632a9988e0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a null value from nullptr.  <br /></td></tr>
+<tr class="separator:a04e4b81ef2a3cc6ee8ad5632a9988e0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40356df282cd7f18bff09e837f1a47ed" id="r_a40356df282cd7f18bff09e837f1a47ed"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a40356df282cd7f18bff09e837f1a47ed">Value</a> (bool <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a40356df282cd7f18bff09e837f1a47ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a boolean value.  <br /></td></tr>
+<tr class="separator:a40356df282cd7f18bff09e837f1a47ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30794fbc535b38b64e11a09962519a48" id="r_a30794fbc535b38b64e11a09962519a48"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a30794fbc535b38b64e11a09962519a48">Value</a> (std::int64_t <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a30794fbc535b38b64e11a09962519a48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an Int64 value without narrowing.  <br /></td></tr>
+<tr class="separator:a30794fbc535b38b64e11a09962519a48"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9ef45ea08e7b8aae66de4716f060a6cd" id="r_a9ef45ea08e7b8aae66de4716f060a6cd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a9ef45ea08e7b8aae66de4716f060a6cd">Value</a> (int <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a9ef45ea08e7b8aae66de4716f060a6cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an integer value using the canonical Int64 type.  <br /></td></tr>
+<tr class="separator:a9ef45ea08e7b8aae66de4716f060a6cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57452d8a7b8af83f25c838debf293aa2" id="r_a57452d8a7b8af83f25c838debf293aa2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a57452d8a7b8af83f25c838debf293aa2">Value</a> (double <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a57452d8a7b8af83f25c838debf293aa2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a Double value; non-finite values serialize as errors.  <br /></td></tr>
+<tr class="separator:a57452d8a7b8af83f25c838debf293aa2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae080a31b08a11edfdd8843b58207c89c" id="r_ae080a31b08a11edfdd8843b58207c89c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#ae080a31b08a11edfdd8843b58207c89c">Value</a> (float <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:ae080a31b08a11edfdd8843b58207c89c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a Double value from a float.  <br /></td></tr>
+<tr class="separator:ae080a31b08a11edfdd8843b58207c89c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abdabb1e64d4d57d24377b9209696a218" id="r_abdabb1e64d4d57d24377b9209696a218"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#abdabb1e64d4d57d24377b9209696a218">Value</a> (const char *<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:abdabb1e64d4d57d24377b9209696a218"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a string value, copying the supplied text.  <br /></td></tr>
+<tr class="separator:abdabb1e64d4d57d24377b9209696a218"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af7ca07d0a873bbe589372f1d85e857c8" id="r_af7ca07d0a873bbe589372f1d85e857c8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#af7ca07d0a873bbe589372f1d85e857c8">Value</a> (std::string <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:af7ca07d0a873bbe589372f1d85e857c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a string value by taking the supplied text.  <br /></td></tr>
+<tr class="separator:af7ca07d0a873bbe589372f1d85e857c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d0802894d559c8a4889aa7cad57000f" id="r_a2d0802894d559c8a4889aa7cad57000f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a2d0802894d559c8a4889aa7cad57000f">Value</a> (<a class="el" href="classeve_1_1Value.html#ab1d85b7f682f864577d9030a3e7ea6c5">Array</a> <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a2d0802894d559c8a4889aa7cad57000f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an array value by taking its elements.  <br /></td></tr>
+<tr class="separator:a2d0802894d559c8a4889aa7cad57000f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a089e22c17ccfa0231a334435c6fc182c" id="r_a089e22c17ccfa0231a334435c6fc182c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a089e22c17ccfa0231a334435c6fc182c">Value</a> (<a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Object</a> <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a089e22c17ccfa0231a334435c6fc182c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an object value by taking its members.  <br /></td></tr>
+<tr class="separator:a089e22c17ccfa0231a334435c6fc182c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a678521224086bceb91314da380a7f687" id="r_a678521224086bceb91314da380a7f687"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a678521224086bceb91314da380a7f687">~Value</a> () noexcept</td></tr>
+<tr class="memdesc:a678521224086bceb91314da380a7f687"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy the recursively owned payload.  <br /></td></tr>
+<tr class="separator:a678521224086bceb91314da380a7f687"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec350cb0e71020481bbdc6ce5e10b23a" id="r_aec350cb0e71020481bbdc6ce5e10b23a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#aec350cb0e71020481bbdc6ce5e10b23a">Value</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;other)</td></tr>
+<tr class="memdesc:aec350cb0e71020481bbdc6ce5e10b23a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the recursively owned payload.  <br /></td></tr>
+<tr class="separator:aec350cb0e71020481bbdc6ce5e10b23a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae784066201fd09f77eb7bdb155b9ccd1" id="r_ae784066201fd09f77eb7bdb155b9ccd1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#ae784066201fd09f77eb7bdb155b9ccd1">Value</a> (<a class="el" href="classeve_1_1Value.html">Value</a> &amp;&amp;other) noexcept(std::is_nothrow_move_constructible_v&lt; <a class="el" href="classeve_1_1Value.html#acebe0e679b34bcbd7da198f72c4de6db">Storage</a> &gt;)</td></tr>
+<tr class="memdesc:ae784066201fd09f77eb7bdb155b9ccd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the owned payload without copying.  <br /></td></tr>
+<tr class="separator:ae784066201fd09f77eb7bdb155b9ccd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f9b1ed3f65b8c2dad20b5eb60f66947" id="r_a6f9b1ed3f65b8c2dad20b5eb60f66947"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a6f9b1ed3f65b8c2dad20b5eb60f66947">operator=</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;other)</td></tr>
+<tr class="memdesc:a6f9b1ed3f65b8c2dad20b5eb60f66947"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace this payload with a recursive copy.  <br /></td></tr>
+<tr class="separator:a6f9b1ed3f65b8c2dad20b5eb60f66947"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae061e91df783ab38fee80c81f313df2a" id="r_ae061e91df783ab38fee80c81f313df2a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#ae061e91df783ab38fee80c81f313df2a">operator=</a> (<a class="el" href="classeve_1_1Value.html">Value</a> &amp;&amp;other) noexcept(std::is_nothrow_move_assignable_v&lt; <a class="el" href="classeve_1_1Value.html#acebe0e679b34bcbd7da198f72c4de6db">Storage</a> &gt;)</td></tr>
+<tr class="memdesc:ae061e91df783ab38fee80c81f313df2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace this payload by moving ownership.  <br /></td></tr>
+<tr class="separator:ae061e91df783ab38fee80c81f313df2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd55b08e1f4e95e0e7d13325b7e4f4d9" id="r_afd55b08e1f4e95e0e7d13325b7e4f4d9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742">Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#afd55b08e1f4e95e0e7d13325b7e4f4d9">type</a> () const noexcept</td></tr>
+<tr class="memdesc:afd55b08e1f4e95e0e7d13325b7e4f4d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the active value kind.  <br /></td></tr>
+<tr class="separator:afd55b08e1f4e95e0e7d13325b7e4f4d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2bebd5ee7017d578def6d4dbf3b9062d" id="r_a2bebd5ee7017d578def6d4dbf3b9062d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742">Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a2bebd5ee7017d578def6d4dbf3b9062d">kind</a> () const noexcept</td></tr>
+<tr class="memdesc:a2bebd5ee7017d578def6d4dbf3b9062d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility spelling for the former dialogue data tree.  <br /></td></tr>
+<tr class="separator:a2bebd5ee7017d578def6d4dbf3b9062d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf548a17814ead4723572a22b30a23d8" id="r_acf548a17814ead4723572a22b30a23d8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#acf548a17814ead4723572a22b30a23d8">isNull</a> () const noexcept</td></tr>
+<tr class="memdesc:acf548a17814ead4723572a22b30a23d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when this value is null.  <br /></td></tr>
+<tr class="separator:acf548a17814ead4723572a22b30a23d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad894653c6c0d7110a090407b351c65bd" id="r_ad894653c6c0d7110a090407b351c65bd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#ad894653c6c0d7110a090407b351c65bd">isBool</a> () const noexcept</td></tr>
+<tr class="memdesc:ad894653c6c0d7110a090407b351c65bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when this value is a boolean.  <br /></td></tr>
+<tr class="separator:ad894653c6c0d7110a090407b351c65bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a17bebc17412f4a0a118e952fa9723af3" id="r_a17bebc17412f4a0a118e952fa9723af3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a17bebc17412f4a0a118e952fa9723af3">isInt64</a> () const noexcept</td></tr>
+<tr class="memdesc:a17bebc17412f4a0a118e952fa9723af3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when this value is an Int64.  <br /></td></tr>
+<tr class="separator:a17bebc17412f4a0a118e952fa9723af3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afb2463ddc9b05ba7a873e395584742c7" id="r_afb2463ddc9b05ba7a873e395584742c7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#afb2463ddc9b05ba7a873e395584742c7">isDouble</a> () const noexcept</td></tr>
+<tr class="memdesc:afb2463ddc9b05ba7a873e395584742c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when this value is a Double.  <br /></td></tr>
+<tr class="separator:afb2463ddc9b05ba7a873e395584742c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a704fd440c6dd096b0dc8f52405154c3e" id="r_a704fd440c6dd096b0dc8f52405154c3e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a704fd440c6dd096b0dc8f52405154c3e">isString</a> () const noexcept</td></tr>
+<tr class="memdesc:a704fd440c6dd096b0dc8f52405154c3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when this value is a string.  <br /></td></tr>
+<tr class="separator:a704fd440c6dd096b0dc8f52405154c3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a33a12500934e07c540012c03c9c4da61" id="r_a33a12500934e07c540012c03c9c4da61"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a33a12500934e07c540012c03c9c4da61">isArray</a> () const noexcept</td></tr>
+<tr class="memdesc:a33a12500934e07c540012c03c9c4da61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when this value is an array.  <br /></td></tr>
+<tr class="separator:a33a12500934e07c540012c03c9c4da61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada425d4505031bff67bc1ff521e964ff" id="r_ada425d4505031bff67bc1ff521e964ff"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#ada425d4505031bff67bc1ff521e964ff">isObject</a> () const noexcept</td></tr>
+<tr class="memdesc:ada425d4505031bff67bc1ff521e964ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true when this value is an object.  <br /></td></tr>
+<tr class="separator:ada425d4505031bff67bc1ff521e964ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85b14bca711dd856ddbb4097c79b91ee" id="r_a85b14bca711dd856ddbb4097c79b91ee"><td class="memItemLeft" align="right" valign="top">std::int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a85b14bca711dd856ddbb4097c79b91ee">asInt</a> () const</td></tr>
+<tr class="memdesc:a85b14bca711dd856ddbb4097c79b91ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the Int64 payload; the caller must have checked the kind.  <br /></td></tr>
+<tr class="separator:a85b14bca711dd856ddbb4097c79b91ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6730c964483eb68ba1f12a1d00a50569" id="r_a6730c964483eb68ba1f12a1d00a50569"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a6730c964483eb68ba1f12a1d00a50569">asDouble</a> () const</td></tr>
+<tr class="memdesc:a6730c964483eb68ba1f12a1d00a50569"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the Double payload; the caller must have checked the kind.  <br /></td></tr>
+<tr class="separator:a6730c964483eb68ba1f12a1d00a50569"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1c168147f2abc635ef8bda108facd97" id="r_ad1c168147f2abc635ef8bda108facd97"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#ad1c168147f2abc635ef8bda108facd97">asBool</a> () const</td></tr>
+<tr class="memdesc:ad1c168147f2abc635ef8bda108facd97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the boolean payload; the caller must have checked the kind.  <br /></td></tr>
+<tr class="separator:ad1c168147f2abc635ef8bda108facd97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1663c1302f82e823987ce46415e156ae" id="r_a1663c1302f82e823987ce46415e156ae"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a1663c1302f82e823987ce46415e156ae">asString</a> () const</td></tr>
+<tr class="memdesc:a1663c1302f82e823987ce46415e156ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the string payload; the caller must have checked the kind.  <br /></td></tr>
+<tr class="separator:a1663c1302f82e823987ce46415e156ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abfb65c9093741ec2b88944beadcae52f" id="r_abfb65c9093741ec2b88944beadcae52f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#abfb65c9093741ec2b88944beadcae52f">pushBack</a> (<a class="el" href="classeve_1_1Value.html">Value</a> <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:abfb65c9093741ec2b88944beadcae52f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append an element to an array value.  <br /></td></tr>
+<tr class="separator:abfb65c9093741ec2b88944beadcae52f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac1359f87b1ca45916e113de85cd837e8" id="r_ac1359f87b1ca45916e113de85cd837e8"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#ac1359f87b1ca45916e113de85cd837e8">arraySize</a> () const</td></tr>
+<tr class="memdesc:ac1359f87b1ca45916e113de85cd837e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the number of array elements.  <br /></td></tr>
+<tr class="separator:ac1359f87b1ca45916e113de85cd837e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae35dcd440478baa4a941f6210d88a5b5" id="r_ae35dcd440478baa4a941f6210d88a5b5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#ae35dcd440478baa4a941f6210d88a5b5">at</a> (std::size_t <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>)</td></tr>
+<tr class="memdesc:ae35dcd440478baa4a941f6210d88a5b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a bounds-checked array element.  <br /></td></tr>
+<tr class="separator:ae35dcd440478baa4a941f6210d88a5b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1077f113357a3ab798c401470f21d69d" id="r_a1077f113357a3ab798c401470f21d69d"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a1077f113357a3ab798c401470f21d69d">at</a> (std::size_t <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a1077f113357a3ab798c401470f21d69d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a bounds-checked immutable array element.  <br /></td></tr>
+<tr class="separator:a1077f113357a3ab798c401470f21d69d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d3dd714c94ba8391f6cc0fec9b5ca6c" id="r_a6d3dd714c94ba8391f6cc0fec9b5ca6c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a6d3dd714c94ba8391f6cc0fec9b5ca6c">set</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="classeve_1_1Value.html">Value</a> <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a6d3dd714c94ba8391f6cc0fec9b5ca6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert or replace an object member.  <br /></td></tr>
+<tr class="separator:a6d3dd714c94ba8391f6cc0fec9b5ca6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd64facea7492338bd76d36768d7c788" id="r_afd64facea7492338bd76d36768d7c788"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">Value</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#afd64facea7492338bd76d36768d7c788">find</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>) noexcept</td></tr>
+<tr class="memdesc:afd64facea7492338bd76d36768d7c788"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return an object member, or nullptr when absent.  <br /></td></tr>
+<tr class="separator:afd64facea7492338bd76d36768d7c788"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa67d22670b49f30330b3baa622a06618" id="r_aa67d22670b49f30330b3baa622a06618"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1Value.html">Value</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#aa67d22670b49f30330b3baa622a06618">find</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>) const noexcept</td></tr>
+<tr class="memdesc:aa67d22670b49f30330b3baa622a06618"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return an immutable object member, or nullptr when absent.  <br /></td></tr>
+<tr class="separator:aa67d22670b49f30330b3baa622a06618"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a342f35c2d09d7787e2e00f88fb0b08f8" id="r_a342f35c2d09d7787e2e00f88fb0b08f8"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a342f35c2d09d7787e2e00f88fb0b08f8">keys</a> () const</td></tr>
+<tr class="memdesc:a342f35c2d09d7787e2e00f88fb0b08f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return object member names in deterministic order.  <br /></td></tr>
+<tr class="separator:a342f35c2d09d7787e2e00f88fb0b08f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e084c8120767fa62a4c2b46bb9d5d2d" id="r_a2e084c8120767fa62a4c2b46bb9d5d2d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a2e084c8120767fa62a4c2b46bb9d5d2d">isNumeric</a> () const noexcept</td></tr>
+<tr class="memdesc:a2e084c8120767fa62a4c2b46bb9d5d2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return whether this value is an integer or finite number.  <br /></td></tr>
+<tr class="separator:a2e084c8120767fa62a4c2b46bb9d5d2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a292b87b59a76767b5d5e4e984050bd59" id="r_a292b87b59a76767b5d5e4e984050bd59"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a292b87b59a76767b5d5e4e984050bd59">typeName</a> () const</td></tr>
+<tr class="memdesc:a292b87b59a76767b5d5e4e984050bd59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the compatibility type name used by dialogue scripts.  <br /></td></tr>
+<tr class="separator:a292b87b59a76767b5d5e4e984050bd59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab407357c095aa60b08a641edf6dffc61" id="r_ab407357c095aa60b08a641edf6dffc61"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#ab407357c095aa60b08a641edf6dffc61">toString</a> () const</td></tr>
+<tr class="memdesc:ab407357c095aa60b08a641edf6dffc61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render a scalar using the former dialogue formatting rules.  <br /></td></tr>
+<tr class="separator:ab407357c095aa60b08a641edf6dffc61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2abd341ebc70ae5e3083ad80d6b7cbc5" id="r_a2abd341ebc70ae5e3083ad80d6b7cbc5"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1Value.html#acebe0e679b34bcbd7da198f72c4de6db">Storage</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a2abd341ebc70ae5e3083ad80d6b7cbc5">storage</a> () const noexcept</td></tr>
+<tr class="memdesc:a2abd341ebc70ae5e3083ad80d6b7cbc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the immutable variant storage for visitors.  <br /></td></tr>
+<tr class="separator:a2abd341ebc70ae5e3083ad80d6b7cbc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3b5d9619e0186de2c6277cf1dc3a28c" id="r_ab3b5d9619e0186de2c6277cf1dc3a28c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html#acebe0e679b34bcbd7da198f72c4de6db">Storage</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#ab3b5d9619e0186de2c6277cf1dc3a28c">storage</a> () noexcept</td></tr>
+<tr class="memdesc:ab3b5d9619e0186de2c6277cf1dc3a28c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return mutable variant storage for owning edits.  <br /></td></tr>
+<tr class="separator:ab3b5d9619e0186de2c6277cf1dc3a28c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad40218aab1f03170b5739b0bc7b1bd3a" id="r_ad40218aab1f03170b5739b0bc7b1bd3a"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </td></tr>
+<tr class="memitem:ad40218aab1f03170b5739b0bc7b1bd3a"><td class="memTemplItemLeft" align="right" valign="top">const <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#ad40218aab1f03170b5739b0bc7b1bd3a">getIf</a> () const noexcept</td></tr>
+<tr class="memdesc:ad40218aab1f03170b5739b0bc7b1bd3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a typed pointer, or nullptr when the kind differs.  <br /></td></tr>
+<tr class="separator:ad40218aab1f03170b5739b0bc7b1bd3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:affc25ae3af38a1d0cf62cb0f1187f557" id="r_affc25ae3af38a1d0cf62cb0f1187f557"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </td></tr>
+<tr class="memitem:affc25ae3af38a1d0cf62cb0f1187f557"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#affc25ae3af38a1d0cf62cb0f1187f557">getIf</a> () noexcept</td></tr>
+<tr class="memdesc:affc25ae3af38a1d0cf62cb0f1187f557"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a mutable typed pointer, or nullptr when the kind differs.  <br /></td></tr>
+<tr class="separator:affc25ae3af38a1d0cf62cb0f1187f557"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a149d94e0856075c5fae2a61c2c0cd38d" id="r_a149d94e0856075c5fae2a61c2c0cd38d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a149d94e0856075c5fae2a61c2c0cd38d">toJson</a> () const</td></tr>
+<tr class="memdesc:a149d94e0856075c5fae2a61c2c0cd38d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize this value as deterministic compact JSON.  <br /></td></tr>
+<tr class="separator:a149d94e0856075c5fae2a61c2c0cd38d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4e009ec255a6f3b7efc7ccce0129405" id="r_ab4e009ec255a6f3b7efc7ccce0129405"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#ab4e009ec255a6f3b7efc7ccce0129405">operator==</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;) const</td></tr>
+<tr class="memdesc:ab4e009ec255a6f3b7efc7ccce0129405"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare two values recursively, including their numeric kinds.  <br /></td></tr>
+<tr class="separator:ab4e009ec255a6f3b7efc7ccce0129405"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a221f200edc14fd33b298458daf8f339f" id="r_a221f200edc14fd33b298458daf8f339f"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a221f200edc14fd33b298458daf8f339f">null</a> ()</td></tr>
+<tr class="memdesc:a221f200edc14fd33b298458daf8f339f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility factory for a null value.  <br /></td></tr>
+<tr class="separator:a221f200edc14fd33b298458daf8f339f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab85179eae1aaa4bb534b580597d6b09f" id="r_ab85179eae1aaa4bb534b580597d6b09f"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#ab85179eae1aaa4bb534b580597d6b09f">integer</a> (std::int64_t <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:ab85179eae1aaa4bb534b580597d6b09f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility factory for an Int64 value.  <br /></td></tr>
+<tr class="separator:ab85179eae1aaa4bb534b580597d6b09f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f597ed6bb1be0252be80f5e13f0140d" id="r_a6f597ed6bb1be0252be80f5e13f0140d"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a6f597ed6bb1be0252be80f5e13f0140d">number</a> (double <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a6f597ed6bb1be0252be80f5e13f0140d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility factory for a Double value.  <br /></td></tr>
+<tr class="separator:a6f597ed6bb1be0252be80f5e13f0140d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad11bd41ece0923964c95be3c150d8e11" id="r_ad11bd41ece0923964c95be3c150d8e11"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#ad11bd41ece0923964c95be3c150d8e11">boolean</a> (bool <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:ad11bd41ece0923964c95be3c150d8e11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility factory for a boolean value.  <br /></td></tr>
+<tr class="separator:ad11bd41ece0923964c95be3c150d8e11"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a789703915b7c67032e12b28efba85f93" id="r_a789703915b7c67032e12b28efba85f93"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a789703915b7c67032e12b28efba85f93">string</a> (std::string <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a789703915b7c67032e12b28efba85f93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility factory for a string value.  <br /></td></tr>
+<tr class="separator:a789703915b7c67032e12b28efba85f93"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2d926154ff34ab16ca7ac9e44307ddd" id="r_ab2d926154ff34ab16ca7ac9e44307ddd"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#ab2d926154ff34ab16ca7ac9e44307ddd">array</a> (<a class="el" href="classeve_1_1Value.html#ab1d85b7f682f864577d9030a3e7ea6c5">Array</a> <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:ab2d926154ff34ab16ca7ac9e44307ddd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility factory for an array value.  <br /></td></tr>
+<tr class="separator:ab2d926154ff34ab16ca7ac9e44307ddd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec1ab0607c4131a57cf5d0a706aa5d92" id="r_aec1ab0607c4131a57cf5d0a706aa5d92"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#aec1ab0607c4131a57cf5d0a706aa5d92">object</a> (<a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Object</a> <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:aec1ab0607c4131a57cf5d0a706aa5d92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility factory for an object value.  <br /></td></tr>
+<tr class="separator:aec1ab0607c4131a57cf5d0a706aa5d92"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf735567ed356fd65ae44212e3de3108" id="r_adf735567ed356fd65ae44212e3de3108"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#adf735567ed356fd65ae44212e3de3108">array</a> (std::initializer_list&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>)</td></tr>
+<tr class="memdesc:adf735567ed356fd65ae44212e3de3108"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy elements into an owning array without a caller-side vector temporary.  <br /></td></tr>
+<tr class="separator:adf735567ed356fd65ae44212e3de3108"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a223d66b0b2e133a6aac2f90120fe7bae" id="r_a223d66b0b2e133a6aac2f90120fe7bae"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a223d66b0b2e133a6aac2f90120fe7bae">object</a> (std::initializer_list&lt; Object::value_type &gt; <a class="el" href="UnityPackage_8cpp.html#a07d3cf07e7831b4b6c40d01c4c84ef5d">members</a>)</td></tr>
+<tr class="memdesc:a223d66b0b2e133a6aac2f90120fe7bae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy members into an owning object with lexicographically ordered keys.  <br /></td></tr>
+<tr class="separator:a223d66b0b2e133a6aac2f90120fe7bae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a28cbd61fec3de5a669f0cd8b96db34ed" id="r_a28cbd61fec3de5a669f0cd8b96db34ed"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">fromJson</a> (std::string_view json)</td></tr>
+<tr class="memdesc:a28cbd61fec3de5a669f0cd8b96db34ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse one strict JSON value into an owning <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a>.  <br /></td></tr>
+<tr class="separator:a28cbd61fec3de5a669f0cd8b96db34ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>The canonical owning dynamic value used by data-facing protocols. </p>
+<p>A <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a> owns all recursively contained storage. Object members use <code>std::map</code>, so key traversal and compact JSON serialization are deterministic. Native pointers, ECS handles, renderer objects and other domain-specific values are intentionally not part of this protocol. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
+<a id="ab1d85b7f682f864577d9030a3e7ea6c5" name="ab1d85b7f682f864577d9030a3e7ea6c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1d85b7f682f864577d9030a3e7ea6c5">&#9670;&#160;</a></span>Array</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1Value.html#ab1d85b7f682f864577d9030a3e7ea6c5">eve::Value::Array</a> =  std::vector&lt;<a class="el" href="classeve_1_1Value.html">Value</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5884848f9bbeef51ccebb6adfd753e1e" name="a5884848f9bbeef51ccebb6adfd753e1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5884848f9bbeef51ccebb6adfd753e1e">&#9670;&#160;</a></span>Kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742">eve::Value::Kind</a> =  <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742">Type</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compatibility spelling for code that used <a class="el" href="classeve_1_1StateValue.html#ab0922d5d43322780bc24887579f16759" title="Kind public API.">StateValue::Kind</a>. </p>
+
+</div>
+</div>
+<a id="a2d59a6ba7d844c2561c606a8973be87d" name="a2d59a6ba7d844c2561c606a8973be87d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d59a6ba7d844c2561c606a8973be87d">&#9670;&#160;</a></span>Object</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">eve::Value::Object</a> =  std::map&lt;std::string, <a class="el" href="classeve_1_1Value.html">Value</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acebe0e679b34bcbd7da198f72c4de6db" name="acebe0e679b34bcbd7da198f72c4de6db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acebe0e679b34bcbd7da198f72c4de6db">&#9670;&#160;</a></span>Storage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1Value.html#acebe0e679b34bcbd7da198f72c4de6db">eve::Value::Storage</a> =  std::variant&lt;std::monostate, bool, std::int64_t, double, std::string, <a class="el" href="classeve_1_1Value.html#ab1d85b7f682f864577d9030a3e7ea6c5">Array</a>, <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Object</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Enumeration Documentation</h2>
+<a id="a91aa989866fb244908f7032ea059e742" name="a91aa989866fb244908f7032ea059e742"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91aa989866fb244908f7032ea059e742">&#9670;&#160;</a></span>Type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742">eve::Value::Type</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> kind of the owned value. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a91aa989866fb244908f7032ea059e742abbb93ef26e3c101ff11cdd21cab08a94" name="a91aa989866fb244908f7032ea059e742abbb93ef26e3c101ff11cdd21cab08a94"></a>Null&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a91aa989866fb244908f7032ea059e742ac26f15e86e3de4c398a8273272aba034" name="a91aa989866fb244908f7032ea059e742ac26f15e86e3de4c398a8273272aba034"></a>Bool&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a91aa989866fb244908f7032ea059e742afbde23b11d7e59af7828e81144c8b487" name="a91aa989866fb244908f7032ea059e742afbde23b11d7e59af7828e81144c8b487"></a>Int64&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a91aa989866fb244908f7032ea059e742ad909d38d705ce75386dd86e611a82f5b" name="a91aa989866fb244908f7032ea059e742ad909d38d705ce75386dd86e611a82f5b"></a>Double&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a91aa989866fb244908f7032ea059e742a27118326006d3829667a400ad23d5d98" name="a91aa989866fb244908f7032ea059e742a27118326006d3829667a400ad23d5d98"></a>String&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a91aa989866fb244908f7032ea059e742a4410ec34d9e6c1a68100ca0ce033fb17" name="a91aa989866fb244908f7032ea059e742a4410ec34d9e6c1a68100ca0ce033fb17"></a>Array&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a91aa989866fb244908f7032ea059e742a497031794414a552435f90151ac3b54b" name="a91aa989866fb244908f7032ea059e742a497031794414a552435f90151ac3b54b"></a>Object&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a91aa989866fb244908f7032ea059e742aa0faef0851b4294c06f2b94bb1cb2044" name="a91aa989866fb244908f7032ea059e742aa0faef0851b4294c06f2b94bb1cb2044"></a>Integer&#160;</td><td class="fielddoc"><p>Compatibility spelling for Int64. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a91aa989866fb244908f7032ea059e742ab2ee912b91d69b435159c7c3f6df7f5f" name="a91aa989866fb244908f7032ea059e742ab2ee912b91d69b435159c7c3f6df7f5f"></a>Number&#160;</td><td class="fielddoc"><p>Compatibility spelling for Double. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a91aa989866fb244908f7032ea059e742a1686a6c336b71b36d77354cea19a8b52" name="a91aa989866fb244908f7032ea059e742a1686a6c336b71b36d77354cea19a8b52"></a>Int&#160;</td><td class="fielddoc"><p>Compatibility spelling used by the former dialogue value. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a91aa989866fb244908f7032ea059e742a22ae0e2b89e5e3d477f988cc36d3272b" name="a91aa989866fb244908f7032ea059e742a22ae0e2b89e5e3d477f988cc36d3272b"></a>Float&#160;</td><td class="fielddoc"><p>Compatibility spelling used by the former dialogue value. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a9f04d2aff6e1d1ba7eed553870aba506" name="a9f04d2aff6e1d1ba7eed553870aba506"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f04d2aff6e1d1ba7eed553870aba506">&#9670;&#160;</a></span>Value() <span class="overload">[1/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::Value::Value </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a null value. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1Value.html#ab2d926154ff34ab16ca7ac9e44307ddd">array()</a>, <a class="el" href="classeve_1_1Value.html#adf735567ed356fd65ae44212e3de3108">array()</a>, <a class="el" href="classeve_1_1Value.html#aec1ab0607c4131a57cf5d0a706aa5d92">object()</a>, and <a class="el" href="classeve_1_1Value.html#a223d66b0b2e133a6aac2f90120fe7bae">object()</a>.</p>
+
+</div>
+</div>
+<a id="a04e4b81ef2a3cc6ee8ad5632a9988e0f" name="a04e4b81ef2a3cc6ee8ad5632a9988e0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04e4b81ef2a3cc6ee8ad5632a9988e0f">&#9670;&#160;</a></span>Value() <span class="overload">[2/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::Value::Value </td>
+          <td>(</td>
+          <td class="paramtype">std::nullptr_t&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Construct a null value from nullptr. </p>
+
+</div>
+</div>
+<a id="a40356df282cd7f18bff09e837f1a47ed" name="a40356df282cd7f18bff09e837f1a47ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40356df282cd7f18bff09e837f1a47ed">&#9670;&#160;</a></span>Value() <span class="overload">[3/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::Value::Value </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Construct a boolean value. </p>
+
+</div>
+</div>
+<a id="a30794fbc535b38b64e11a09962519a48" name="a30794fbc535b38b64e11a09962519a48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30794fbc535b38b64e11a09962519a48">&#9670;&#160;</a></span>Value() <span class="overload">[4/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::Value::Value </td>
+          <td>(</td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Construct an Int64 value without narrowing. </p>
+
+</div>
+</div>
+<a id="a9ef45ea08e7b8aae66de4716f060a6cd" name="a9ef45ea08e7b8aae66de4716f060a6cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ef45ea08e7b8aae66de4716f060a6cd">&#9670;&#160;</a></span>Value() <span class="overload">[5/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::Value::Value </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Construct an integer value using the canonical Int64 type. </p>
+
+</div>
+</div>
+<a id="a57452d8a7b8af83f25c838debf293aa2" name="a57452d8a7b8af83f25c838debf293aa2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57452d8a7b8af83f25c838debf293aa2">&#9670;&#160;</a></span>Value() <span class="overload">[6/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::Value::Value </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Construct a Double value; non-finite values serialize as errors. </p>
+
+</div>
+</div>
+<a id="ae080a31b08a11edfdd8843b58207c89c" name="ae080a31b08a11edfdd8843b58207c89c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae080a31b08a11edfdd8843b58207c89c">&#9670;&#160;</a></span>Value() <span class="overload">[7/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::Value::Value </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Construct a Double value from a float. </p>
+
+</div>
+</div>
+<a id="abdabb1e64d4d57d24377b9209696a218" name="abdabb1e64d4d57d24377b9209696a218"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdabb1e64d4d57d24377b9209696a218">&#9670;&#160;</a></span>Value() <span class="overload">[8/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::Value::Value </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Construct a string value, copying the supplied text. </p>
+
+<p class="reference">References <a class="el" href="SettlementRules_8cpp.html#a97e7e8062940786c1012d3203be046c2">string</a>.</p>
+
+</div>
+</div>
+<a id="af7ca07d0a873bbe589372f1d85e857c8" name="af7ca07d0a873bbe589372f1d85e857c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7ca07d0a873bbe589372f1d85e857c8">&#9670;&#160;</a></span>Value() <span class="overload">[9/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::Value::Value </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Construct a string value by taking the supplied text. </p>
+
+</div>
+</div>
+<a id="a2d0802894d559c8a4889aa7cad57000f" name="a2d0802894d559c8a4889aa7cad57000f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d0802894d559c8a4889aa7cad57000f">&#9670;&#160;</a></span>Value() <span class="overload">[10/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::Value::Value </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Value.html#ab1d85b7f682f864577d9030a3e7ea6c5">Array</a>&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Construct an array value by taking its elements. </p>
+
+</div>
+</div>
+<a id="a089e22c17ccfa0231a334435c6fc182c" name="a089e22c17ccfa0231a334435c6fc182c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a089e22c17ccfa0231a334435c6fc182c">&#9670;&#160;</a></span>Value() <span class="overload">[11/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::Value::Value </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Object</a>&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Construct an object value by taking its members. </p>
+
+</div>
+</div>
+<a id="a678521224086bceb91314da380a7f687" name="a678521224086bceb91314da380a7f687"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a678521224086bceb91314da380a7f687">&#9670;&#160;</a></span>~Value()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::Value::~Value </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Destroy the recursively owned payload. </p>
+
+</div>
+</div>
+<a id="aec350cb0e71020481bbdc6ce5e10b23a" name="aec350cb0e71020481bbdc6ce5e10b23a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec350cb0e71020481bbdc6ce5e10b23a">&#9670;&#160;</a></span>Value() <span class="overload">[12/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::Value::Value </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy the recursively owned payload. </p>
+
+</div>
+</div>
+<a id="ae784066201fd09f77eb7bdb155b9ccd1" name="ae784066201fd09f77eb7bdb155b9ccd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae784066201fd09f77eb7bdb155b9ccd1">&#9670;&#160;</a></span>Value() <span class="overload">[13/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::Value::Value </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Value.html">Value</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move the owned payload without copying. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ab2d926154ff34ab16ca7ac9e44307ddd" name="ab2d926154ff34ab16ca7ac9e44307ddd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2d926154ff34ab16ca7ac9e44307ddd">&#9670;&#160;</a></span>array() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> eve::Value::array </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Value.html#ab1d85b7f682f864577d9030a3e7ea6c5">Array</a>&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compatibility factory for an array value. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#a9f04d2aff6e1d1ba7eed553870aba506">Value()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a4d2483f2c4072f8ea61a00f9d4b7bf76">eve::stylize::pixelfx::actorConstraints()</a>, <a class="el" href="classeve_1_1Value.html#ac1359f87b1ca45916e113de85cd837e8">arraySize()</a>, <a class="el" href="classeve_1_1Value.html#ae35dcd440478baa4a941f6210d88a5b5">at()</a>, <a class="el" href="classeve_1_1Value.html#a1077f113357a3ab798c401470f21d69d">at()</a>, <a class="el" href="namespaceeve_1_1spawn.html#a5c078bbe8d1eb8865b5c4bf77b51e48b">eve::spawn::buildRegionSource()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnRestoreState.html#a94b9b15b25182fe578451490b247bb5a">eve::spawn::SpawnRestoreState::decode()</a>, <a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a925a0882ccd4fa586b10981d2dcbd52a">eve::stylize::PixelFx::describeParameters()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#af1209fc4c76251133b4662ddca9b82ef">eve::stylize::pixelfx::encodeActor()</a>, <a class="el" href="namespaceeve_1_1animation.html#ad843ed56dd93940dd3154e1ffe1bbae9">eve::animation::encodeControlRig()</a>, <a class="el" href="namespaceeve.html#a58f3e6fe30cd454544dccd7cdb98212f">eve::executeGameplayControlRequest()</a>, <a class="el" href="namespaceeve_1_1animation.html#ad2b0f5a28bc5d5b9dc2a48e4adc21e21">eve::animation::exposeAnimClipBindings()</a>, <a class="el" href="namespaceeve_1_1stylize.html#ae9234a824a58198e750a1b3036042ba5">eve::stylize::exposePixelFx()</a>, <a class="el" href="namespaceeve_1_1stylize.html#a3ac72df64c221c429f7ec2094ea4cc73">eve::stylize::exposePixelFxAct()</a>, <a class="el" href="namespaceeve_1_1graphics.html#af3c9b2aca40f1853965aea6b1e0bdddd">eve::graphics::exposeVegetationRuntimeBindings()</a>, <a class="el" href="classeve_1_1Value.html#abfb65c9093741ec2b88944beadcae52f">pushBack()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a5fa5468395bfd3a4951140b353e0bf29">eve::stylize::pixelfx::readOption()</a>, <a class="el" href="classeve_1_1animation__editing_1_1ControlRigDocument.html#a1a40b0c2340d3d49278a3bc6b0f47505">eve::animation_editing::ControlRigDocument::replaceGraph()</a>, <a class="el" href="namespaceeve.html#afb42aaf3c59e722b5b36e9978d95ef54">eve::snapshotScriptComponents()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a4fcba7a3333aa2c02c4a6fe831dea640">eve::graphics::snapshotVegetationDetails()</a>, <a class="el" href="namespaceeve.html#a6e16272802f1aeebadb2431fbaff8c2b">eve::toCanonicalStateValue()</a>, and <a class="el" href="namespaceeve_1_1dialogue.html#a3252dcfc27cdf81d98e32d617c12348a">eve::dialogue::toCanonicalValue()</a>.</p>
+
+</div>
+</div>
+<a id="adf735567ed356fd65ae44212e3de3108" name="adf735567ed356fd65ae44212e3de3108"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf735567ed356fd65ae44212e3de3108">&#9670;&#160;</a></span>array() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> eve::Value::array </td>
+          <td>(</td>
+          <td class="paramtype">std::initializer_list&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td>
+          <td class="paramname"><em>values</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy elements into an owning array without a caller-side vector temporary. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">values</td><td>Borrowed elements, copied before return; no references are retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Independent array value. @cost Linear in the number and recursively owned size of elements, once per construction. @thread No shared mutable state; inputs must remain stable during the call. @reentrancy Does not invoke callbacks. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#a9f04d2aff6e1d1ba7eed553870aba506">Value()</a>, and <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>.</p>
+
+</div>
+</div>
+<a id="ac1359f87b1ca45916e113de85cd837e8" name="ac1359f87b1ca45916e113de85cd837e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1359f87b1ca45916e113de85cd837e8">&#9670;&#160;</a></span>arraySize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::Value::arraySize </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the number of array elements. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#ab2d926154ff34ab16ca7ac9e44307ddd">array()</a>, and <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1weapon.html#ad5bbcf6b0a7015ca2b6cbf9630f3c4e6">eve::weapon::compileSpellFragments()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a6fb4c04a8f7d83ee52f971cd984ec901">eve::fluids::decodeVolumeFluid()</a>, <a class="el" href="namespaceeve_1_1fluids.html#aee9133f85f3d061bc14e98de45535d1c">eve::fluids::exposeVolumeFluidFactory()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySaveSession.html#a88746a636869df7cfbaa8d5480dfc9b9">eve::inventory::InventorySaveSession::prepareRestoreSnapshotJson()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>, <a class="el" href="namespaceeve.html#a5efbcc1ad7cbdae3a3b570fc48afa51e">eve::restoreScriptComponents()</a>, <a class="el" href="classeve_1_1rpg_1_1Tracker.html#ab12ff5d9a482ee40e4aba1994724f7ab">eve::rpg::Tracker::restoreSnapshotJson()</a>, and <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#adc6a8a5d8be0f94400f99db7e643107c">eve::dnut::SequenceRuntime::restoreState()</a>.</p>
+
+</div>
+</div>
+<a id="ad1c168147f2abc635ef8bda108facd97" name="ad1c168147f2abc635ef8bda108facd97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1c168147f2abc635ef8bda108facd97">&#9670;&#160;</a></span>asBool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::Value::asBool </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the boolean payload; the caller must have checked the kind. </p>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1statepatch_1_1StatePatchStateAdapter.html#a8e894b520535ec8a0ca747015e99e031">eve::statepatch::StatePatchStateAdapter::hasTag()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackInstanceSetLoader.html#a2b667a1cedcb073551d114c4fb270736">eve::asset_procgen::EvpackInstanceSetLoader::load()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#adc6a8a5d8be0f94400f99db7e643107c">eve::dnut::SequenceRuntime::restoreState()</a>, and <a class="el" href="classeve_1_1Value.html#ab407357c095aa60b08a641edf6dffc61">toString()</a>.</p>
+
+</div>
+</div>
+<a id="a6730c964483eb68ba1f12a1d00a50569" name="a6730c964483eb68ba1f12a1d00a50569"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6730c964483eb68ba1f12a1d00a50569">&#9670;&#160;</a></span>asDouble()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::Value::asDouble </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the Double payload; the caller must have checked the kind. </p>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a4529c03202c01e609c3e1cca80897e83">eve::spawn::detail::coordinate()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a32d7a7316364a2f04de20b25ef8d1b7a">eve::action::ActionTimeline::fromValue()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#a4cf1a841ae14e3c247553c38b618f10f">eve::hexmap::hexTerrainBakeFromValue()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackTerrainMaterialLoader.html#a824070e1aa19815e14eca482f406948c">eve::asset_procgen::EvpackTerrainMaterialLoader::load()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#ac17629822762ea164173f41e76f963e9">eve::spawn::detail::Reader::number()</a>, <a class="el" href="classeve_1_1rpg_1_1Tracker.html#ab12ff5d9a482ee40e4aba1994724f7ab">eve::rpg::Tracker::restoreSnapshotJson()</a>, and <a class="el" href="classeve_1_1Value.html#ab407357c095aa60b08a641edf6dffc61">toString()</a>.</p>
+
+</div>
+</div>
+<a id="a85b14bca711dd856ddbb4097c79b91ee" name="a85b14bca711dd856ddbb4097c79b91ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85b14bca711dd856ddbb4097c79b91ee">&#9670;&#160;</a></span>asInt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::int64_t eve::Value::asInt </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the Int64 payload; the caller must have checked the kind. </p>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1asset.html#a34a70c651bb3078a80aa977303798a29">eve::asset::cookCanonicalImageRgba8()</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a4529c03202c01e609c3e1cca80897e83">eve::spawn::detail::coordinate()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a6fb4c04a8f7d83ee52f971cd984ec901">eve::fluids::decodeVolumeFluid()</a>, <a class="el" href="classeve_1_1physics_1_1ClothModel.html#a0cc08d86e04a8761b389dd8faf7da0f0">eve::physics::ClothModel::fromValue()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a32d7a7316364a2f04de20b25ef8d1b7a">eve::action::ActionTimeline::fromValue()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#a4cf1a841ae14e3c247553c38b618f10f">eve::hexmap::hexTerrainBakeFromValue()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#aa50670b43708b292e2a1b075969e9df8">eve::spawn::detail::Reader::integer()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a64592dff6abd8664081e9260b72c92bd">eve::spawn::detail::Reader::integer64()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackInstanceSetLoader.html#a2b667a1cedcb073551d114c4fb270736">eve::asset_procgen::EvpackInstanceSetLoader::load()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackTerrainMaterialLoader.html#a824070e1aa19815e14eca482f406948c">eve::asset_procgen::EvpackTerrainMaterialLoader::load()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#ac17629822762ea164173f41e76f963e9">eve::spawn::detail::Reader::number()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#adc6a8a5d8be0f94400f99db7e643107c">eve::dnut::SequenceRuntime::restoreState()</a>, and <a class="el" href="classeve_1_1Value.html#ab407357c095aa60b08a641edf6dffc61">toString()</a>.</p>
+
+</div>
+</div>
+<a id="a1663c1302f82e823987ce46415e156ae" name="a1663c1302f82e823987ce46415e156ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1663c1302f82e823987ce46415e156ae">&#9670;&#160;</a></span>asString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string &amp; eve::Value::asString </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the string payload; the caller must have checked the kind. </p>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1asset__import_1_1gltf.html#a0360290a86ad88a08099800e5c5649a4">eve::asset_import::gltf::accessorAt()</a>, <a class="el" href="namespaceeve_1_1asset.html#a34a70c651bb3078a80aa977303798a29">eve::asset::cookCanonicalImageRgba8()</a>, <a class="el" href="namespaceeve_1_1asset.html#aa5a77bae021b110fa79a7119fb676344">eve::asset::cookCanonicalPcgGraph()</a>, <a class="el" href="classeve_1_1physics_1_1ClothModel.html#a0cc08d86e04a8761b389dd8faf7da0f0">eve::physics::ClothModel::fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1FractureRecipe.html#a646b55e4cfc672bb2a9e51f69296e1db">eve::physics::FractureRecipe::fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a5cfcb908d59d3f6d766b68e055f8d501">eve::physics::GeometryCollectionAsset::fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionInstanceSnapshot.html#adb5bbe8d139aec576f550978dbf992d1">eve::physics::GeometryCollectionInstanceSnapshot::fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">eve::physics::SoftBody3DDefinition::fromValue()</a>, <a class="el" href="classeve_1_1tags_1_1GameplayTagRegistry.html#aef13f209b645da1a0d8e9fcfcd4165a6">eve::tags::GameplayTagRegistry::fromValue()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#a4cf1a841ae14e3c247553c38b618f10f">eve::hexmap::hexTerrainBakeFromValue()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackPointGraphLoader.html#aa9dc2542daa8f69fb52ed08b991d2a9c">eve::asset_procgen::EvpackPointGraphLoader::load()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackInstanceSetLoader.html#a2b667a1cedcb073551d114c4fb270736">eve::asset_procgen::EvpackInstanceSetLoader::load()</a>, <a class="el" href="classeve_1_1asset__scene_1_1EvpackSceneTemplateLoader.html#a88a0e89afaa7f96ef37c6f69cf83e3c8">eve::asset_scene::EvpackSceneTemplateLoader::load()</a>, <a class="el" href="namespaceeve_1_1asset.html#a98f5c366a27e4cb916cf01ca7e1d5c26">eve::asset::parseEvaManifest()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGSaveSession.html#a3cbe5d1af7b905a61950d34c2b37dfbc">eve::rpg::RPGSaveSession::prepareRestoreSnapshotJson()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySaveSession.html#a88746a636869df7cfbaa8d5480dfc9b9">eve::inventory::InventorySaveSession::prepareRestoreSnapshotJson()</a>, <a class="el" href="namespaceeve_1_1asset__import_1_1gltf.html#a4abb4767dddf02f7cd7b4482795f4755">eve::asset_import::gltf::resolveBuffers()</a>, <a class="el" href="classeve_1_1GameSaveSession.html#adbdb7fa3c32dac1839ee446807793eca">eve::GameSaveSession::restoreJson()</a>, <a class="el" href="classeve_1_1rpg_1_1GameState.html#a3d8374bea1f01a766d4db8f582866edb">eve::rpg::GameState::restoreSnapshotJson()</a>, <a class="el" href="classeve_1_1rpg_1_1Tracker.html#ab12ff5d9a482ee40e4aba1994724f7ab">eve::rpg::Tracker::restoreSnapshotJson()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#adc6a8a5d8be0f94400f99db7e643107c">eve::dnut::SequenceRuntime::restoreState()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a3eac670d7511e0b9f43f5ba748cb464e">eve::spawn::detail::Reader::text()</a>, <a class="el" href="classeve_1_1Value.html#ab407357c095aa60b08a641edf6dffc61">toString()</a>, <a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a13f97127bbfa2d19a2d8de4ccb35f1d0">eve::dnut::SequenceAsset::validate()</a>, and <a class="el" href="namespaceeve_1_1map.html#abe4b08114ae0a3cb73bcce0c075dbe13">eve::map::validateMapObjects()</a>.</p>
+
+</div>
+</div>
+<a id="ae35dcd440478baa4a941f6210d88a5b5" name="ae35dcd440478baa4a941f6210d88a5b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae35dcd440478baa4a941f6210d88a5b5">&#9670;&#160;</a></span>at() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> &amp; eve::Value::at </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return a bounds-checked array element. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#ab2d926154ff34ab16ca7ac9e44307ddd">array()</a>, <a class="el" href="classeve_1_1Value.html#ae35dcd440478baa4a941f6210d88a5b5">at()</a>, <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1Value.html#ae35dcd440478baa4a941f6210d88a5b5">at()</a>, <a class="el" href="classeve_1_1Value.html#a1077f113357a3ab798c401470f21d69d">at()</a>, <a class="el" href="classeve_1_1scene__editor_1_1SceneEditorSession.html#ab84416b43eff717bee274f3ede2df727">eve::scene_editor::SceneEditorSession::checkRelationPlacement()</a>, <a class="el" href="namespaceeve_1_1weapon.html#ad5bbcf6b0a7015ca2b6cbf9630f3c4e6">eve::weapon::compileSpellFragments()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnRestoreState.html#a94b9b15b25182fe578451490b247bb5a">eve::spawn::SpawnRestoreState::decode()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a6fb4c04a8f7d83ee52f971cd984ec901">eve::fluids::decodeVolumeFluid()</a>, <a class="el" href="namespaceeve_1_1fluids.html#aee9133f85f3d061bc14e98de45535d1c">eve::fluids::exposeVolumeFluidFactory()</a>, <a class="el" href="classeve_1_1housegen_1_1HouseLayout.html#a873b9abdf1af1ebb235a6a1798a62ec5">eve::housegen::HouseLayout::fromJson()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySaveSession.html#a88746a636869df7cfbaa8d5480dfc9b9">eve::inventory::InventorySaveSession::prepareRestoreSnapshotJson()</a>, <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#ac41801ff30b0e3e02749122beb53e766">eve::rts::RTSStateSnapshot::prepareState()</a>, <a class="el" href="namespaceeve.html#a5efbcc1ad7cbdae3a3b570fc48afa51e">eve::restoreScriptComponents()</a>, <a class="el" href="classeve_1_1rpg_1_1Tracker.html#ab12ff5d9a482ee40e4aba1994724f7ab">eve::rpg::Tracker::restoreSnapshotJson()</a>, and <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#adc6a8a5d8be0f94400f99db7e643107c">eve::dnut::SequenceRuntime::restoreState()</a>.</p>
+
+</div>
+</div>
+<a id="a1077f113357a3ab798c401470f21d69d" name="a1077f113357a3ab798c401470f21d69d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1077f113357a3ab798c401470f21d69d">&#9670;&#160;</a></span>at() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp; eve::Value::at </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return a bounds-checked immutable array element. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#ab2d926154ff34ab16ca7ac9e44307ddd">array()</a>, <a class="el" href="classeve_1_1Value.html#ae35dcd440478baa4a941f6210d88a5b5">at()</a>, <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="ad11bd41ece0923964c95be3c150d8e11" name="ad11bd41ece0923964c95be3c150d8e11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad11bd41ece0923964c95be3c150d8e11">&#9670;&#160;</a></span>boolean()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1Value.html">Value</a> eve::Value::boolean </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compatibility factory for a boolean value. </p>
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1rpg.html#a5023b9f1588b83a9e40edb3fd20f46c1">eve::rpg::captureRpgState()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#a449036fc611b04ed8465d1b5e2366e60">eve::dnut::SequenceRuntime::captureState()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#afa5f868b19adc797dc78f001a075fa70">eve::dialogue::encodeSequenceStateMutations()</a>, <a class="el" href="namespaceeve.html#a6e16272802f1aeebadb2431fbaff8c2b">eve::toCanonicalStateValue()</a>, and <a class="el" href="namespaceeve_1_1dialogue.html#a3252dcfc27cdf81d98e32d617c12348a">eve::dialogue::toCanonicalValue()</a>.</p>
+
+</div>
+</div>
+<a id="aa67d22670b49f30330b3baa622a06618" name="aa67d22670b49f30330b3baa622a06618"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa67d22670b49f30330b3baa622a06618">&#9670;&#160;</a></span>find() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1Value.html">Value</a> * eve::Value::find </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>key</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return an immutable object member, or nullptr when absent. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed const pointer into this <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a>; nullptr when not an object or key is absent. @ownership Borrowed; this <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a> owns the returned member. @nullable Yes. @lifetime Valid until this <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a> is destroyed, moved, or structurally mutated. @thread Affine to this <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a>; no synchronization. @reentrancy Does not invoke callbacks. </dd></dl>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.</p>
+
+</div>
+</div>
+<a id="afd64facea7492338bd76d36768d7c788" name="afd64facea7492338bd76d36768d7c788"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd64facea7492338bd76d36768d7c788">&#9670;&#160;</a></span>find() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> * eve::Value::find </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>key</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return an object member, or nullptr when absent. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed mutable pointer into this <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a>; nullptr when not an object or key is absent. @ownership Borrowed; this <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a> owns the returned member. @nullable Yes. @lifetime Valid until this <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a> is destroyed, moved, or structurally mutated. @thread Affine to this <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a>; no synchronization. @reentrancy Does not invoke callbacks. </dd></dl>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1avatar_1_1Appearance.html#ab16a4ff1e52b5542095b3a4bf94d2648">eve::avatar::Appearance::apply()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#ab20816993afef09ad5e172acae5cf298">eve::spawn::detail::Reader::at()</a>, <a class="el" href="namespaceeve_1_1condition.html#ad51678e9cac12e9b9a9da55d5bf4048d">eve::condition::authorityAllowScope()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#a5e93506798273f6d8c194a8d296a7f07">eve::dialogue::decodeDialogueCommandRequest()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#aa0d09dfb079cdba111f6f26338b25b78">eve::dialogue::decodeSequencePayment()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#a08f9811448a0f52d394a66d4e411a1fe">eve::dialogue::decodeSequenceStateMutations()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a6fb4c04a8f7d83ee52f971cd984ec901">eve::fluids::decodeVolumeFluid()</a>, <a class="el" href="namespaceeve_1_1fluids.html#aa05f4d875060baa846c35a50243ea92a">eve::fluids::decodeVolumeFluidEmission()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a2acf05bfc47b86a1f53507f1c1c3fd4a">eve::physics::snapshot_detail::field()</a>, <a class="el" href="structeve_1_1dialogue_1_1PaymentSpec.html#aca4c5e64fe36ba37c386281fa3e0b1f4">eve::dialogue::PaymentSpec::fromValue()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#a2c1e2aa32913023d94781e748c729043">eve::dialogue::ConversationDocument::getField()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#a4cf1a841ae14e3c247553c38b618f10f">eve::hexmap::hexTerrainBakeFromValue()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#aa8157f006de9a5411ca1344e93d67813">eve::cmd::plugin::install()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#a698b92ca217f42604799de60856e21ee">eve::dialogue::lintConversationWorkspace()</a>, <a class="el" href="namespaceeve_1_1map.html#af75ced4cb3ec8a4ef844406cf6e5ff54">eve::map::member()</a>, <a class="el" href="namespaceeve_1_1scene.html#a5306be669a0fc1650d46c093e1c5d385">eve::scene::member()</a>, <a class="el" href="namespaceeve_1_1asset__import_1_1gltf.html#ad9c73ec91d6137d41ad728f1ee890e46">eve::asset_import::gltf::member()</a>, <a class="el" href="classeve_1_1schema_1_1SchemaRegistry.html#a75852f088e383ef9c3881a1735ae2c2c">eve::schema::SchemaRegistry::migrate()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#abb6d1817ff434f741425b81595c045cc">eve::physics::snapshot_detail::migratePlanarV2()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGSaveSession.html#a3cbe5d1af7b905a61950d34c2b37dfbc">eve::rpg::RPGSaveSession::prepareRestoreSnapshotJson()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySaveSession.html#a88746a636869df7cfbaa8d5480dfc9b9">eve::inventory::InventorySaveSession::prepareRestoreSnapshotJson()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#af1ff346fa496c68896bb136c1d2092bd">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::prepareTiledImport()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>, <a class="el" href="classeve_1_1procgen_1_1ArtifactPublisher.html#a7482c68d7349f3b4be6a098fcc2fb325">eve::procgen::ArtifactPublisher::restore()</a>, <a class="el" href="classeve_1_1GameSaveSession.html#adbdb7fa3c32dac1839ee446807793eca">eve::GameSaveSession::restoreJson()</a>, <a class="el" href="namespaceeve.html#a5efbcc1ad7cbdae3a3b570fc48afa51e">eve::restoreScriptComponents()</a>, <a class="el" href="classeve_1_1rpg_1_1GameState.html#a3d8374bea1f01a766d4db8f582866edb">eve::rpg::GameState::restoreSnapshotJson()</a>, <a class="el" href="classeve_1_1rpg_1_1Tracker.html#ab12ff5d9a482ee40e4aba1994724f7ab">eve::rpg::Tracker::restoreSnapshotJson()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#adc6a8a5d8be0f94400f99db7e643107c">eve::dnut::SequenceRuntime::restoreState()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#aa791f5581180bf20529a93afe689cdba">eve::dnut::SequenceRuntime::resumeStep()</a>, <a class="el" href="namespaceeve.html#ade6df41234c49c4beb13e150cf2fa6d1">eve::scriptComponentField()</a>, <a class="el" href="namespaceeve.html#ae8b6836a2a2fcfa89fd60f583ebc9172">eve::scriptComponentInstancesOf()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#a9321fd6929e7ffc235002ec844d024d4">eve::dialogue::sequencePayloadString()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#a681f8d87c9c3633b39cacbada4c90dd5">eve::dialogue::sequenceRoutePayloadString()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#a7935432c8746732f9aa8a6419d2f446e">eve::dnut::SequenceRuntime::start()</a>, <a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a13f97127bbfa2d19a2d8de4ccb35f1d0">eve::dnut::SequenceAsset::validate()</a>, and <a class="el" href="classeve_1_1dnut_1_1StepKindRegistry.html#a383e406d34531da7dd5e8c9e5e14527e">eve::dnut::StepKindRegistry::validate()</a>.</p>
+
+</div>
+</div>
+<a id="a28cbd61fec3de5a669f0cd8b96db34ed" name="a28cbd61fec3de5a669f0cd8b96db34ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28cbd61fec3de5a669f0cd8b96db34ed">&#9670;&#160;</a></span>fromJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::Value::fromJson </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>json</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Parse one strict JSON value into an owning <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">json</td><td>UTF-8 JSON text; duplicate object keys are rejected. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The parsed value, or a ParseError diagnostic. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>JSON numbers without a fraction or exponent must fit Int64; fractional and exponent forms become finite Double values. </dd></dl>
+
+<p class="reference">References <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="classeve_1_1json_1_1Document.html#acdc53c6204e9e091bdff29afd52e8da2">eve::json::Document::parse()</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1ModuleAssemblyPlan.html#a3be82bfc4c7ce57da1e3cc4eebd32b03">eve::procgen::ModuleAssemblyPlan::applyConfigJson()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#adecf670be468f2de960098ea3fc065ed">eve::editor::ActionTimelineTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1animation__editing_1_1ControlRigDocument.html#ad51fd1d906e80a97ab32ea76b10b65ae">eve::animation_editing::ControlRigDocument::applyDomainOperation()</a>, <a class="el" href="namespaceeve_1_1spawn__editing_1_1detail.html#a4b74123beaeb553e8eb0a7e671217db6">eve::spawn_editing::detail::applyReplace()</a>, <a class="el" href="classeve_1_1physics_1_1Destruction.html#aea2afd85f81b8514e3771f70769eee04">eve::physics::Destruction::assetFromJson()</a>, <a class="el" href="classeve_1_1rpg_1_1RpgStorySession.html#a73a384e9373f930e48e151e48ac99f56">eve::rpg::RpgStorySession::begin()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#adc1b3252f5953bcc52cd63ffb6483592">eve::asset_import::bindUnityRenderers()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGGameSaveParticipant.html#a9de04f62d339464092471d20d86e6be8">eve::rpg::RPGGameSaveParticipant::capture()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillRegistry.html#a9a78fcd72850b48938e2d19b0872f77a">eve::rpg::SkillRegistry::captureDefinition()</a>, <a class="el" href="classeve_1_1rpg_1_1Party.html#ab107c6093aa7f96d81868469360c65c5">eve::rpg::Party::checkpointJson()</a>, <a class="el" href="namespaceeve_1_1weapon.html#abdb5ad2e71daedbbbd79b9a5a86ec49d">eve::weapon::compileSpellFragmentsJson()</a>, <a class="el" href="classeve_1_1settlement_1_1SettlementRuleSet.html#a0fb090d825756e3ee584dfe1d1a063ac">eve::settlement::SettlementRuleSet::configureJson()</a>, <a class="el" href="namespaceeve_1_1asset.html#a34a70c651bb3078a80aa977303798a29">eve::asset::cookCanonicalImageRgba8()</a>, <a class="el" href="namespaceeve_1_1asset.html#aa5a77bae021b110fa79a7119fb676344">eve::asset::cookCanonicalPcgGraph()</a>, <a class="el" href="namespaceeve_1_1asset.html#a1719da08761be058849d68cb9e6b0cf6">eve::asset::cookCanonicalVolumeTextureRgba8()</a>, <a class="el" href="namespaceeve_1_1asset.html#a49a0773b174fbb6b21eab10f2be86bfd">eve::asset::cookEvaToEvpack()</a>, <a class="el" href="classeve_1_1rpg_1_1ForgeBench.html#aee40f9551327b7d3a9cf943e0a1585a4">eve::rpg::ForgeBench::craftFromJson()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnRestoreState.html#a94b9b15b25182fe578451490b247bb5a">eve::spawn::SpawnRestoreState::decode()</a>, <a class="el" href="structeve_1_1rts_1_1RTSOrderState.html#a21044dfc4ccdf27d1e017a87fab87db0">eve::rts::RTSOrderState::encodeState()</a>, <a class="el" href="namespaceeve_1_1dev.html#a24677917ea1263bbe4dde70584518669">eve::dev::executePlayJson()</a>, <a class="el" href="namespaceeve_1_1editor.html#a86252321182991debc011aaa825d34b3">eve::editor::exposeActionTimelineScriptBindings()</a>, <a class="el" href="namespaceeve_1_1avatar.html#abc0d62880b31c6a0b6d726d752627243">eve::avatar::exposeAppearance()</a>, <a class="el" href="namespaceeve_1_1script.html#ae2072b9e619d0a8dc86450662157cf91">eve::script::exposeResultBindings()</a>, <a class="el" href="namespaceeve_1_1daynight.html#af167cd47dfdb173fb08c7b0cf90c0563">eve::daynight::exposeSkyScriptBindings()</a>, <a class="el" href="structeve_1_1graphics_1_1WaterStyleConfig.html#af3e6cc3b86deefbad8166cf32c558505">eve::graphics::WaterStyleConfig::fromJson()</a>, <a class="el" href="classeve_1_1physics_1_1ClothModel.html#a282d222d8084df228d4e203bea671df1">eve::physics::ClothModel::fromJson()</a>, <a class="el" href="structeve_1_1stylize_1_1AttackVfxSkin.html#a1a14b41f2565c106d1a85b73e4928f67">eve::stylize::AttackVfxSkin::fromJson()</a>, <a class="el" href="structeve_1_1stylize_1_1AttackVfxRecipe.html#a2186a1c5c3eb7f7319d5c54bde9554b9">eve::stylize::AttackVfxRecipe::fromJson()</a>, <a class="el" href="structeve_1_1stylize_1_1MeshVfxAsset.html#a421e6be468a4dc172db1a3c633677aa2">eve::stylize::MeshVfxAsset::fromJson()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a752df197e2e5567de76d4c7a3e527158">eve::editor::ActionTimelineWidget::inspectSelection()</a>, <a class="el" href="namespaceeve_1_1dev.html#a720fa901774ccdc590d1e069f568ceb0">eve::dev::liveGameWorldSnapshot()</a>, <a class="el" href="classeve_1_1editor_1_1ActionPreviewProfileStore.html#a02b45c2fec0d8d69d84a64abcfe48198">eve::editor::ActionPreviewProfileStore::load()</a>, <a class="el" href="classeve_1_1rts_1_1RTSContentLoader.html#a01efb34b7aff089c32f1819861b97ff9">eve::rts::RTSContentLoader::load()</a>, <a class="el" href="namespaceeve_1_1dev.html#af02eb3facb485ca468a39dde39e8f6f1">eve::dev::loadActionGuideCandidates()</a>, <a class="el" href="classeve_1_1rpg_1_1EffectRegistry.html#a55bf2b37d8e8d7a71720a396a75bc85d">eve::rpg::EffectRegistry::loadFromJson()</a>, <a class="el" href="classeve_1_1economy_1_1MarketRegistry.html#ae82a6e2be2aebc9d4d51add7053e2bf2">eve::economy::MarketRegistry::loadFromJson()</a>, <a class="el" href="classeve_1_1growth_1_1SpeciesRegistry.html#ad735757015f76952b6dc23d66bb6d213">eve::growth::SpeciesRegistry::loadFromJson()</a>, <a class="el" href="classeve_1_1warship_1_1WarshipRegistry.html#acf851bb5422f888f8a57f32bcc68cde7">eve::warship::WarshipRegistry::loadFunctionsFromJson()</a>, <a class="el" href="classeve_1_1warship_1_1WarshipRegistry.html#a8578ebcdb82dd9f332034efb999fc4f2">eve::warship::WarshipRegistry::loadHullsFromJson()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#aad23fcd5e58211c11da4d80e4662a213">eve::editor::ActionTimelineTarget::loadSnapshot()</a>, <a class="el" href="namespaceeve_1_1rpg.html#a8057c26f37e0b271a5c23454f0a2a76b">eve::rpg::makeStatusTickSettlementRequest()</a>, <a class="el" href="classeve_1_1schema_1_1SchemaRegistry.html#a0993eb3bd6ae78c67d957bf341ffc9f1">eve::schema::SchemaRegistry::migrateJson()</a>, <a class="el" href="classeve_1_1graphics_1_1TexturePagePackage.html#a77dbbf7ac0004a217ae5ea4bbb717f2e">eve::graphics::TexturePagePackage::open()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#a8fc3b9d78961363606da952fcddb540c">eve::spawn_editor::SpawnEditorApplication::open()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a1d1992d64e990e631a2f502ddb78fa05">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::open()</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnArchive.html#a89c416a282ab9c36e2f625ea183d9184">eve::rpg_spawn::RPGSpawnArchive::parse()</a>, <a class="el" href="classeve_1_1transaction_1_1AtomicBatch.html#a38a52549afe675b52a3763a4ca2d07e7">eve::transaction::AtomicBatch::parseCost()</a>, <a class="el" href="namespaceeve_1_1asset__import_1_1gltf.html#aa236b4de4743c7843ed3d1270ecf28dc">eve::asset_import::gltf::parseDocument()</a>, <a class="el" href="namespaceeve_1_1asset.html#a98f5c366a27e4cb916cf01ca7e1d5c26">eve::asset::parseEvaManifest()</a>, <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#ad01ee0a8ce8672c6bb6b276c7e53143e">eve::rts::MissionScriptSystem::parseMonitorJson()</a>, <a class="el" href="namespaceeve.html#a621af260c952e45ba0ff99974db42cd7">eve::parseSnapshotEnvelope()</a>, <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#af6f7c1eb527d836e70cea820de74b3e8">eve::rts::MissionScriptSystem::parseTriggerJson()</a>, <a class="el" href="namespaceeve_1_1vehicle.html#aa2c511d4a72f691e06dfe3e2ccffab79">eve::vehicle::parseVehicleDefinition()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1PreparedRoadGeometrySources.html#a97d8e16c5957b8650f96369b905c2f84">eve::procgen::road::PreparedRoadGeometrySources::prepare()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a513c1a9fa3ee4f11e5fd44ae8bc8f7b1">eve::map_rts_spawn::MapRTSSpawn::Impl::prepare()</a>, <a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#a88a18ffe1da09e2c5606f845265d7998">eve::rts::PreparedUnitArchetype::prepare()</a>, <a class="el" href="classeve_1_1map__spawn_1_1PreparedMapSpawn.html#a6cd23f46a3ec1f411feee6fb5626028e">eve::map_spawn::PreparedMapSpawn::prepare()</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1MapRPGSpawn_1_1Impl.html#ae38c688286996bec3a0464fd832be52e">eve::map_rpg_spawn::MapRPGSpawn::Impl::prepare()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGSaveSession.html#a3cbe5d1af7b905a61950d34c2b37dfbc">eve::rpg::RPGSaveSession::prepareRestoreSnapshotJson()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySaveSession.html#a88746a636869df7cfbaa8d5480dfc9b9">eve::inventory::InventorySaveSession::prepareRestoreSnapshotJson()</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1MapRPGSpawn_1_1Impl.html#aac0e27e7f54a04b8dfc2186e3b13fe48">eve::map_rpg_spawn::MapRPGSpawn::Impl::prepareRuntime()</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1MapRPGSpawn_1_1Impl.html#a0feb73a9a781d3ae488cd89337a814b2">eve::map_rpg_spawn::MapRPGSpawn::Impl::prepareRuntimeActivation()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#acb8f7725bb65385b927cae0025ac1bcd">eve::rts::RTS::prepareScriptUnit()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a708ba1dcd62baed17ce4f16a02edd8b7">eve::asset_import::prepareShaderImport()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#af1ff346fa496c68896bb136c1d2092bd">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::prepareTiledImport()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a3b19d02738de3e6f8fcf3225e941c0b7">eve::asset_import::prepareUnityMaterial()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#adea4896421a2f30ab23ce3448a57c351">eve::asset_import::prepareUnityNativeMesh()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a9f946f61eea28f59163958b07acfb9b3">eve::asset_import::prepareUnityNativeTexture()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#ae46f06c76302928f599aeea5f7357f6a">eve::asset_import::prepareUnrealM4Import()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#af778482dfa3612edf61a1231b00cfbaa">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::publish()</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1MapRPGSpawn_1_1Impl.html#a1531d79d6f5a9aefd8615d60a73410bd">eve::map_rpg_spawn::MapRPGSpawn::Impl::publish()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a220eb3e379baa9883ab9aa8af3360c12">eve::rts::RTS::queueScriptResearch()</a>, <a class="el" href="classeve_1_1warship_1_1WarshipSystem.html#a625cb70dbc264ce38ec4ccae75bffcf1">eve::warship::WarshipSystem::rearrangeFromJson()</a>, <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#ae06e6aaf4a410e60d4b9ec383f80564d">eve::vehicle::Vehicle::registerVehiclesFromJson()</a>, <a class="el" href="classeve_1_1weapon_1_1Weapon.html#aa89e8c806270b0a44a21a1d0e6ef03b9">eve::weapon::Weapon::registerWeaponsFromJson()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a1d380ab4988bbf29601bbd63a8e63c8c">eve::climbing::ClimbingRuntime::reloadProfileJson()</a>, <a class="el" href="classeve_1_1emergence_1_1RuleEngine.html#a2818c09d6e29901056eadf4b1d945e29">eve::emergence::RuleEngine::replaceCatalogueJson()</a>, <a class="el" href="classeve_1_1animation__editing_1_1ControlRigDocument.html#a1a40b0c2340d3d49278a3bc6b0f47505">eve::animation_editing::ControlRigDocument::replaceGraph()</a>, <a class="el" href="classeve_1_1tactics_1_1Tactics.html#a8c436d80e18a9cbdb143df8358009726">eve::tactics::Tactics::replayJson()</a>, <a class="el" href="structeve_1_1graphics_1_1vulkan_1_1Graphics_1_1GuideCaptureService.html#a80734992937898fa499b3e8cf5507a67">eve::graphics::vulkan::Graphics::GuideCaptureService::requestCapture()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnTemplateSource.html#a8c679c7db9b7cda262e2523da086c719">eve::spawn::SpawnTemplateSource::resolve()</a>, <a class="el" href="namespaceeve_1_1rts_1_1script__internal.html#aa04db86b3ad750a72960f9be398d95e6">eve::rts::script_internal::resolveEffectDefinition()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#ab5f4b4ef9b7db62a96c434fc627efc3c">eve::procgen::road::resolveRoadRecipeNetwork()</a>, <a class="el" href="classeve_1_1orders_1_1CommandQueue.html#a150d6d0b6dd705d763443d839b5387d1">eve::orders::CommandQueue::restore()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#a7af4f7dde2912f72ef36dc8e9fc8e007">eve::production::WorkQueue::restore()</a>, <a class="el" href="classeve_1_1policyregistry_1_1PolicyRegistry.html#a74a10c7aa2e001d10921ffb841873be2">eve::policyregistry::PolicyRegistry::restoreJson()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsTerrainExportSettings.html#a83655588857b5cb00adc74a58deeb0fb">eve::procgen::GtsTerrainExportSettings::restoreJson()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsTerrainMeshSettings.html#ab24acc56a3fb1f9164e3dc83ce17de81">eve::procgen::GtsTerrainMeshSettings::restoreJson()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodSet.html#a184923cbe6f90d921e8492e016fbe345">eve::procgen::GtsTerrainLodSet::restoreJson()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainBiomePreset.html#a81dc45d271bce2e03409ad2bd3773895">eve::procgen::TerrainBiomePreset::restoreJson()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainGenerationSession.html#aad03e60e226863be64feaa93cdff1aed">eve::procgen::TerrainGenerationSession::restoreJson()</a>, <a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#a25701336d57159d76017ba57a12f8774">eve::ui::PcgPhotoModeValues::restoreJson()</a>, <a class="el" href="classeve_1_1emergence_1_1FactStore.html#a314e107574d765ed8e6dbd51563d0b8d">eve::emergence::FactStore::restoreJson()</a>, <a class="el" href="classeve_1_1emergence_1_1RuleEngine.html#a5b747960116a84cdeab1880f24a4d761">eve::emergence::RuleEngine::restoreJson()</a>, <a class="el" href="classeve_1_1scene_1_1LocationProfile.html#ae1cfd7ef4228e9be8f9b0d2bfb147689">eve::scene::LocationProfile::restoreJson()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a7e6b0ab2b9e20be8c2fc874c84353539">eve::climbing::ClimbingRuntime::restoreJson()</a>, <a class="el" href="classeve_1_1rpg_1_1GameState.html#a3d8374bea1f01a766d4db8f582866edb">eve::rpg::GameState::restoreSnapshotJson()</a>, <a class="el" href="classeve_1_1rpg_1_1Tracker.html#ab12ff5d9a482ee40e4aba1994724f7ab">eve::rpg::Tracker::restoreSnapshotJson()</a>, <a class="el" href="classeve_1_1combat_1_1DamageCapture.html#ae2dae3dc29e1d06d1d5fd7df278acbb5">eve::combat::DamageCapture::seal()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a8527f355514d6cfa150879d730a43c5c">eve::rts::RTS::sellScriptBuilding()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#ad7b6846c0133be5579256a1e5e68e85b">eve::dialogue::ConversationDocument::setField()</a>, <a class="el" href="classeve_1_1effects_1_1EffectPayload.html#a94959b04e72def88b09be87a18b93e6b">eve::effects::EffectPayload::setJson()</a>, <a class="el" href="classeve_1_1orders_1_1OrderPayload.html#a668bf149163a5c87e13c57d6d68440a6">eve::orders::OrderPayload::setJson()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a9303168cc199764f92f95b7ef26d4d76">eve::climbing::ClimbingRuntime::setProfileJson()</a>, <a class="el" href="classeve_1_1growth_1_1GrowthCalendar.html#a0c72e916352d04dbac831749c7501736">eve::growth::GrowthCalendar::setSeasonLayoutFromJson()</a>, <a class="el" href="namespaceeve_1_1settlement.html#a26b49863eff1bf6d811df76e9f6b75d9">eve::settlement::settlementRequestFromJson()</a>, <a class="el" href="namespaceeve_1_1settlement.html#ad91c67f2f8259ad77be5720301b43225">eve::settlement::settlementResultFromJson()</a>, <a class="el" href="classeve_1_1authority_1_1Store.html#ae2c5e1e08404a88d308ca5ef23e65723">eve::authority::Store::snapshot()</a>, <a class="el" href="classeve_1_1game__event_1_1GameEventLog.html#a4a7c8120517a7ca2b0ff662582543270">eve::game_event::GameEventLog::snapshot()</a>, <a class="el" href="classeve_1_1policyregistry_1_1PolicyRegistry.html#a9a7a6d8b24a2be61b46a10e53b30e8c4">eve::policyregistry::PolicyRegistry::snapshot()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#a4c073691be759894f621f157eff721ef">eve::production::WorkQueue::snapshot()</a>, <a class="el" href="classeve_1_1statepatch_1_1Store.html#aa90f1caa263728197f59b77b6fcf69ec">eve::statepatch::Store::snapshot()</a>, <a class="el" href="classeve_1_1transaction_1_1Ledger.html#a4b91b493bb79ae8673eefb1f4cb29ec5">eve::transaction::Ledger::snapshot()</a>, <a class="el" href="classeve_1_1emergence_1_1RuleEngine.html#a6621b0358c238516432f3a8422a7e34a">eve::emergence::RuleEngine::snapshotJson()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGSaveSession.html#a25348f62021cf058d5c4edc80d5cb8f2">eve::rpg::RPGSaveSession::snapshotJson()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#aec9f5044422b31d2738256b75c6b8c1b">eve::rts::RTS::startScriptConstruction()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac10dcad972d9462c8114c20243e95d6c">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::stepPreview()</a>, <a class="el" href="classeve_1_1rpg_1_1ForgeBench.html#a06b40cba3d5597fe4e0efb2635db7c47">eve::rpg::ForgeBench::upgradeFromJson()</a>, and <a class="el" href="namespaceeve_1_1map.html#abe4b08114ae0a3cb73bcce0c075dbe13">eve::map::validateMapObjects()</a>.</p>
+
+</div>
+</div>
+<a id="ad40218aab1f03170b5739b0bc7b1bd3a" name="ad40218aab1f03170b5739b0bc7b1bd3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad40218aab1f03170b5739b0bc7b1bd3a">&#9670;&#160;</a></span>getIf() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> * eve::Value::getIf </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return a typed pointer, or nullptr when the kind differs. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed const pointer into this <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a>'s variant storage. @ownership Borrowed; this <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a> owns the storage. @nullable Yes when <code>T</code> is not the active type. @lifetime Valid until this <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a> is destroyed, moved, or assigned a different kind. @thread Affine to this <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a>; no synchronization. @reentrancy Does not invoke callbacks. </dd></dl>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1PlayTraceBuffer.html#a7aa1a16c2d7d385308285b8dc03a1d56">eve::dev::PlayTraceBuffer::append()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#ae716568400353e4a503c46ab50d7e5e6">eve::spawn::detail::Reader::array()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a1f4487a0363aa820d617e2dc49736d03">eve::spawn::detail::Reader::arrayValues()</a>, <a class="el" href="namespaceeve_1_1condition.html#ad51678e9cac12e9b9a9da55d5bf4048d">eve::condition::authorityAllowScope()</a>, <a class="el" href="classeve_1_1scene__editor_1_1SceneEditorSession.html#ab84416b43eff717bee274f3ede2df727">eve::scene_editor::SceneEditorSession::checkRelationPlacement()</a>, <a class="el" href="classeve_1_1scene__editor_1_1ScriptComponentOperationTarget.html#ab79adb50824aa2832f2c3bc94885084a">eve::scene_editor::ScriptComponentOperationTarget::cloneDomainState()</a>, <a class="el" href="namespaceeve_1_1weapon.html#ad5bbcf6b0a7015ca2b6cbf9630f3c4e6">eve::weapon::compileSpellFragments()</a>, <a class="el" href="namespaceeve_1_1asset.html#aa5a77bae021b110fa79a7119fb676344">eve::asset::cookCanonicalPcgGraph()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4049402926f04b4632bbe7fe5e0948a8">eve::climbing::decodeClimbingActionDefinition()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a3c7c150e3e22583ab3c0d53ff6674b1d">eve::climbing::decodeClimbingAnchorGraphDefinition()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a46c239b1784c080059c57fa6c9b16952">eve::climbing::decodeClimbingProfileDefinition()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#aa87002d3545d4fafe628e793c14bae43">eve::production::WorkQueue::enqueue()</a>, <a class="el" href="classeve_1_1physics_1_1ClothModel.html#a0cc08d86e04a8761b389dd8faf7da0f0">eve::physics::ClothModel::fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a5cfcb908d59d3f6d766b68e055f8d501">eve::physics::GeometryCollectionAsset::fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionInstanceSnapshot.html#adb5bbe8d139aec576f550978dbf992d1">eve::physics::GeometryCollectionInstanceSnapshot::fromValue()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a32d7a7316364a2f04de20b25ef8d1b7a">eve::action::ActionTimeline::fromValue()</a>, <a class="el" href="structeve_1_1animation_1_1DynamicBoneConfig.html#a1d5ab953341934f561c6cc56684e11ea">eve::animation::DynamicBoneConfig::fromValue()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackPointGraphLoader.html#aa9dc2542daa8f69fb52ed08b991d2a9c">eve::asset_procgen::EvpackPointGraphLoader::load()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackInstanceSetLoader.html#a2b667a1cedcb073551d114c4fb270736">eve::asset_procgen::EvpackInstanceSetLoader::load()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackTerrainMaterialLoader.html#a824070e1aa19815e14eca482f406948c">eve::asset_procgen::EvpackTerrainMaterialLoader::load()</a>, <a class="el" href="classeve_1_1asset__scene_1_1EvpackSceneTemplateLoader.html#a88a0e89afaa7f96ef37c6f69cf83e3c8">eve::asset_scene::EvpackSceneTemplateLoader::load()</a>, <a class="el" href="classeve_1_1rts_1_1RTSContentLoader.html#a01efb34b7aff089c32f1819861b97ff9">eve::rts::RTSContentLoader::load()</a>, <a class="el" href="classeve_1_1economy_1_1MarketRegistry.html#ae82a6e2be2aebc9d4d51add7053e2bf2">eve::economy::MarketRegistry::loadFromJson()</a>, <a class="el" href="classeve_1_1growth_1_1SpeciesRegistry.html#ad735757015f76952b6dc23d66bb6d213">eve::growth::SpeciesRegistry::loadFromJson()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#abb6d1817ff434f741425b81595c045cc">eve::physics::snapshot_detail::migratePlanarV2()</a>, <a class="el" href="namespaceeve_1_1building_1_1codec.html#a0d9a872b3af47aa2f9cbfc832bcb58b3">eve::building::codec::parseEdgeCurve()</a>, <a class="el" href="namespaceeve_1_1asset.html#a98f5c366a27e4cb916cf01ca7e1d5c26">eve::asset::parseEvaManifest()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#aec8cb4ae4eddbd7ea13dadc73c2073be">eve::asset_import::prepareGltfImport()</a>, <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#ac41801ff30b0e3e02749122beb53e766">eve::rts::RTSStateSnapshot::prepareState()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#af1ff346fa496c68896bb136c1d2092bd">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::prepareTiledImport()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#ae46f06c76302928f599aeea5f7357f6a">eve::asset_import::prepareUnrealM4Import()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#ac64ed593b77f8919e531c181f8cbbd35">eve::physics::snapshot_detail::prepareWorld2D()</a>, <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#ae06e6aaf4a410e60d4b9ec383f80564d">eve::vehicle::Vehicle::registerVehiclesFromJson()</a>, <a class="el" href="namespaceeve_1_1asset__import_1_1gltf.html#a4abb4767dddf02f7cd7b4482795f4755">eve::asset_import::gltf::resolveBuffers()</a>, <a class="el" href="classeve_1_1physics_1_1World.html#a8e2101588809df071df0929a441e02c7">eve::physics::World::restore()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#abbd32a7427d69e05b2bf4ce201d59191">eve::climbing::ClimbingRuntime::restore()</a>, <a class="el" href="classeve_1_1orders_1_1CommandQueue.html#a150d6d0b6dd705d763443d839b5387d1">eve::orders::CommandQueue::restore()</a>, <a class="el" href="classeve_1_1policyregistry_1_1PolicyRegistry.html#a74a10c7aa2e001d10921ffb841873be2">eve::policyregistry::PolicyRegistry::restoreJson()</a>, <a class="el" href="classeve_1_1GameSaveSession.html#adbdb7fa3c32dac1839ee446807793eca">eve::GameSaveSession::restoreJson()</a>, <a class="el" href="classeve_1_1rpg_1_1GameState.html#a3d8374bea1f01a766d4db8f582866edb">eve::rpg::GameState::restoreSnapshotJson()</a>, <a class="el" href="classeve_1_1graphics_1_1GraphicsArtifactProvider.html#a2a76aa309a4b229edfc511166d6b8c05">eve::graphics::GraphicsArtifactProvider::restoreState()</a>, <a class="el" href="classeve_1_1physics_1_1PhysicsArtifactProvider.html#a3f250081dec5ac78fdc755744c903b0a">eve::physics::PhysicsArtifactProvider::restoreState()</a>, <a class="el" href="classeve_1_1growth_1_1GrowthCalendar.html#a0c72e916352d04dbac831749c7501736">eve::growth::GrowthCalendar::setSeasonLayoutFromJson()</a>, and <a class="el" href="namespaceeve_1_1map.html#abe4b08114ae0a3cb73bcce0c075dbe13">eve::map::validateMapObjects()</a>.</p>
+
+</div>
+</div>
+<a id="affc25ae3af38a1d0cf62cb0f1187f557" name="affc25ae3af38a1d0cf62cb0f1187f557"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affc25ae3af38a1d0cf62cb0f1187f557">&#9670;&#160;</a></span>getIf() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> * eve::Value::getIf </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return a mutable typed pointer, or nullptr when the kind differs. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed mutable pointer into this <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a>'s variant storage. @ownership Borrowed; this <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a> owns the storage. @nullable Yes when <code>T</code> is not the active type. @lifetime Valid until this <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a> is destroyed, moved, or assigned a different kind. @thread Affine to this <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a>; no synchronization. @reentrancy Does not invoke callbacks. </dd></dl>
+
+</div>
+</div>
+<a id="ab85179eae1aaa4bb534b580597d6b09f" name="ab85179eae1aaa4bb534b580597d6b09f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab85179eae1aaa4bb534b580597d6b09f">&#9670;&#160;</a></span>integer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1Value.html">Value</a> eve::Value::integer </td>
+          <td>(</td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compatibility factory for an Int64 value. </p>
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#a449036fc611b04ed8465d1b5e2366e60">eve::dnut::SequenceRuntime::captureState()</a>, <a class="el" href="namespaceeve.html#afb42aaf3c59e722b5b36e9978d95ef54">eve::snapshotScriptComponents()</a>, <a class="el" href="namespaceeve.html#a6e16272802f1aeebadb2431fbaff8c2b">eve::toCanonicalStateValue()</a>, and <a class="el" href="namespaceeve_1_1dialogue.html#a3252dcfc27cdf81d98e32d617c12348a">eve::dialogue::toCanonicalValue()</a>.</p>
+
+</div>
+</div>
+<a id="a33a12500934e07c540012c03c9c4da61" name="a33a12500934e07c540012c03c9c4da61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33a12500934e07c540012c03c9c4da61">&#9670;&#160;</a></span>isArray()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::Value::isArray </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return true when this value is an array. </p>
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1weapon.html#ad5bbcf6b0a7015ca2b6cbf9630f3c4e6">eve::weapon::compileSpellFragments()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a6fb4c04a8f7d83ee52f971cd984ec901">eve::fluids::decodeVolumeFluid()</a>, <a class="el" href="namespaceeve_1_1fluids.html#aee9133f85f3d061bc14e98de45535d1c">eve::fluids::exposeVolumeFluidFactory()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a32d7a7316364a2f04de20b25ef8d1b7a">eve::action::ActionTimeline::fromValue()</a>, <a class="el" href="structeve_1_1animation_1_1DynamicBoneConfig.html#a1d5ab953341934f561c6cc56684e11ea">eve::animation::DynamicBoneConfig::fromValue()</a>, <a class="el" href="classeve_1_1housegen_1_1HouseComponentLibrary.html#a5bbb3ac25a6283942c3d082a81c87dfe">eve::housegen::HouseComponentLibrary::loadFromJson()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aa4287b40495fffbeb3aa895c086aaebc">eve::physics::snapshot_detail::parseBody2D()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySaveSession.html#a88746a636869df7cfbaa8d5480dfc9b9">eve::inventory::InventorySaveSession::prepareRestoreSnapshotJson()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>, <a class="el" href="namespaceeve.html#a5efbcc1ad7cbdae3a3b570fc48afa51e">eve::restoreScriptComponents()</a>, <a class="el" href="classeve_1_1rpg_1_1Tracker.html#ab12ff5d9a482ee40e4aba1994724f7ab">eve::rpg::Tracker::restoreSnapshotJson()</a>, and <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#adc6a8a5d8be0f94400f99db7e643107c">eve::dnut::SequenceRuntime::restoreState()</a>.</p>
+
+</div>
+</div>
+<a id="ad894653c6c0d7110a090407b351c65bd" name="ad894653c6c0d7110a090407b351c65bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad894653c6c0d7110a090407b351c65bd">&#9670;&#160;</a></span>isBool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::Value::isBool </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return true when this value is a boolean. </p>
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1statepatch_1_1StatePatchStateAdapter.html#a8e894b520535ec8a0ca747015e99e031">eve::statepatch::StatePatchStateAdapter::hasTag()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackInstanceSetLoader.html#a2b667a1cedcb073551d114c4fb270736">eve::asset_procgen::EvpackInstanceSetLoader::load()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#adc6a8a5d8be0f94400f99db7e643107c">eve::dnut::SequenceRuntime::restoreState()</a>, and <a class="el" href="classeve_1_1Value.html#ab407357c095aa60b08a641edf6dffc61">toString()</a>.</p>
+
+</div>
+</div>
+<a id="afb2463ddc9b05ba7a873e395584742c7" name="afb2463ddc9b05ba7a873e395584742c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb2463ddc9b05ba7a873e395584742c7">&#9670;&#160;</a></span>isDouble()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::Value::isDouble </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return true when this value is a Double. </p>
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a32d7a7316364a2f04de20b25ef8d1b7a">eve::action::ActionTimeline::fromValue()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#a4cf1a841ae14e3c247553c38b618f10f">eve::hexmap::hexTerrainBakeFromValue()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackTerrainMaterialLoader.html#a824070e1aa19815e14eca482f406948c">eve::asset_procgen::EvpackTerrainMaterialLoader::load()</a>, and <a class="el" href="classeve_1_1Value.html#ab407357c095aa60b08a641edf6dffc61">toString()</a>.</p>
+
+</div>
+</div>
+<a id="a17bebc17412f4a0a118e952fa9723af3" name="a17bebc17412f4a0a118e952fa9723af3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17bebc17412f4a0a118e952fa9723af3">&#9670;&#160;</a></span>isInt64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::Value::isInt64 </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return true when this value is an Int64. </p>
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1asset.html#a34a70c651bb3078a80aa977303798a29">eve::asset::cookCanonicalImageRgba8()</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a4529c03202c01e609c3e1cca80897e83">eve::spawn::detail::coordinate()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a6fb4c04a8f7d83ee52f971cd984ec901">eve::fluids::decodeVolumeFluid()</a>, <a class="el" href="classeve_1_1physics_1_1ClothModel.html#a0cc08d86e04a8761b389dd8faf7da0f0">eve::physics::ClothModel::fromValue()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a32d7a7316364a2f04de20b25ef8d1b7a">eve::action::ActionTimeline::fromValue()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#aa50670b43708b292e2a1b075969e9df8">eve::spawn::detail::Reader::integer()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a64592dff6abd8664081e9260b72c92bd">eve::spawn::detail::Reader::integer64()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackInstanceSetLoader.html#a2b667a1cedcb073551d114c4fb270736">eve::asset_procgen::EvpackInstanceSetLoader::load()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackTerrainMaterialLoader.html#a824070e1aa19815e14eca482f406948c">eve::asset_procgen::EvpackTerrainMaterialLoader::load()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#ac17629822762ea164173f41e76f963e9">eve::spawn::detail::Reader::number()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#adc6a8a5d8be0f94400f99db7e643107c">eve::dnut::SequenceRuntime::restoreState()</a>, and <a class="el" href="classeve_1_1Value.html#ab407357c095aa60b08a641edf6dffc61">toString()</a>.</p>
+
+</div>
+</div>
+<a id="acf548a17814ead4723572a22b30a23d8" name="acf548a17814ead4723572a22b30a23d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf548a17814ead4723572a22b30a23d8">&#9670;&#160;</a></span>isNull()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::Value::isNull </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return true when this value is null. </p>
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1condition.html#ae4cba6389aac741120c11c2368560a45">eve::condition::encodeCondition()</a>, <a class="el" href="classeve_1_1physics_1_1ClothModel.html#a0cc08d86e04a8761b389dd8faf7da0f0">eve::physics::ClothModel::fromValue()</a>, and <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#abbd32a7427d69e05b2bf4ce201d59191">eve::climbing::ClimbingRuntime::restore()</a>.</p>
+
+</div>
+</div>
+<a id="a2e084c8120767fa62a4c2b46bb9d5d2d" name="a2e084c8120767fa62a4c2b46bb9d5d2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e084c8120767fa62a4c2b46bb9d5d2d">&#9670;&#160;</a></span>isNumeric()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::Value::isNumeric </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return whether this value is an integer or finite number. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a4529c03202c01e609c3e1cca80897e83">eve::spawn::detail::coordinate()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#a4cf1a841ae14e3c247553c38b618f10f">eve::hexmap::hexTerrainBakeFromValue()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#ac17629822762ea164173f41e76f963e9">eve::spawn::detail::Reader::number()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySaveSession.html#a88746a636869df7cfbaa8d5480dfc9b9">eve::inventory::InventorySaveSession::prepareRestoreSnapshotJson()</a>, and <a class="el" href="classeve_1_1rpg_1_1Tracker.html#ab12ff5d9a482ee40e4aba1994724f7ab">eve::rpg::Tracker::restoreSnapshotJson()</a>.</p>
+
+</div>
+</div>
+<a id="ada425d4505031bff67bc1ff521e964ff" name="ada425d4505031bff67bc1ff521e964ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada425d4505031bff67bc1ff521e964ff">&#9670;&#160;</a></span>isObject()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::Value::isObject </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return true when this value is an object. </p>
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1fluids.html#a6fb4c04a8f7d83ee52f971cd984ec901">eve::fluids::decodeVolumeFluid()</a>, <a class="el" href="namespaceeve_1_1fluids.html#aa05f4d875060baa846c35a50243ea92a">eve::fluids::decodeVolumeFluidEmission()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a7e7aa812c94636d4a4c11dc5386ad543">eve::spawn::detail::Reader::fields()</a>, <a class="el" href="classeve_1_1housegen_1_1HouseLayout.html#a873b9abdf1af1ebb235a6a1798a62ec5">eve::housegen::HouseLayout::fromJson()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a32d7a7316364a2f04de20b25ef8d1b7a">eve::action::ActionTimeline::fromValue()</a>, <a class="el" href="structeve_1_1animation_1_1DynamicBoneConfig.html#a1d5ab953341934f561c6cc56684e11ea">eve::animation::DynamicBoneConfig::fromValue()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#a698b92ca217f42604799de60856e21ee">eve::dialogue::lintConversationWorkspace()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGSaveSession.html#a3cbe5d1af7b905a61950d34c2b37dfbc">eve::rpg::RPGSaveSession::prepareRestoreSnapshotJson()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySaveSession.html#a88746a636869df7cfbaa8d5480dfc9b9">eve::inventory::InventorySaveSession::prepareRestoreSnapshotJson()</a>, <a class="el" href="namespaceeve.html#aae2a05185b4cf287cd044d01e9091522">eve::reconcileScriptComponentValues()</a>, <a class="el" href="classeve_1_1GameSaveSession.html#adbdb7fa3c32dac1839ee446807793eca">eve::GameSaveSession::restoreJson()</a>, <a class="el" href="namespaceeve.html#a5efbcc1ad7cbdae3a3b570fc48afa51e">eve::restoreScriptComponents()</a>, <a class="el" href="classeve_1_1rpg_1_1GameState.html#a3d8374bea1f01a766d4db8f582866edb">eve::rpg::GameState::restoreSnapshotJson()</a>, <a class="el" href="classeve_1_1rpg_1_1Tracker.html#ab12ff5d9a482ee40e4aba1994724f7ab">eve::rpg::Tracker::restoreSnapshotJson()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#adc6a8a5d8be0f94400f99db7e643107c">eve::dnut::SequenceRuntime::restoreState()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#ad7b6846c0133be5579256a1e5e68e85b">eve::dialogue::ConversationDocument::setField()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#a029750fd2a4263c08dfa64825bbf069c">eve::production::WorkQueue::settle()</a>, and <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#a7935432c8746732f9aa8a6419d2f446e">eve::dnut::SequenceRuntime::start()</a>.</p>
+
+</div>
+</div>
+<a id="a704fd440c6dd096b0dc8f52405154c3e" name="a704fd440c6dd096b0dc8f52405154c3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a704fd440c6dd096b0dc8f52405154c3e">&#9670;&#160;</a></span>isString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::Value::isString </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return true when this value is a string. </p>
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1asset__import_1_1gltf.html#a0360290a86ad88a08099800e5c5649a4">eve::asset_import::gltf::accessorAt()</a>, <a class="el" href="classeve_1_1dialogue_1_1DialogueFlow.html#ac81407820f3b7454d90d99091330a721">eve::dialogue::DialogueFlow::configureIntegration()</a>, <a class="el" href="namespaceeve_1_1asset.html#a34a70c651bb3078a80aa977303798a29">eve::asset::cookCanonicalImageRgba8()</a>, <a class="el" href="namespaceeve_1_1asset.html#aa5a77bae021b110fa79a7119fb676344">eve::asset::cookCanonicalPcgGraph()</a>, <a class="el" href="classeve_1_1physics_1_1ClothModel.html#a0cc08d86e04a8761b389dd8faf7da0f0">eve::physics::ClothModel::fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1FractureRecipe.html#a646b55e4cfc672bb2a9e51f69296e1db">eve::physics::FractureRecipe::fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a5cfcb908d59d3f6d766b68e055f8d501">eve::physics::GeometryCollectionAsset::fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionInstanceSnapshot.html#adb5bbe8d139aec576f550978dbf992d1">eve::physics::GeometryCollectionInstanceSnapshot::fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">eve::physics::SoftBody3DDefinition::fromValue()</a>, <a class="el" href="classeve_1_1tags_1_1GameplayTagRegistry.html#aef13f209b645da1a0d8e9fcfcd4165a6">eve::tags::GameplayTagRegistry::fromValue()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#a4cf1a841ae14e3c247553c38b618f10f">eve::hexmap::hexTerrainBakeFromValue()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackPointGraphLoader.html#aa9dc2542daa8f69fb52ed08b991d2a9c">eve::asset_procgen::EvpackPointGraphLoader::load()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackInstanceSetLoader.html#a2b667a1cedcb073551d114c4fb270736">eve::asset_procgen::EvpackInstanceSetLoader::load()</a>, <a class="el" href="classeve_1_1asset__scene_1_1EvpackSceneTemplateLoader.html#a88a0e89afaa7f96ef37c6f69cf83e3c8">eve::asset_scene::EvpackSceneTemplateLoader::load()</a>, <a class="el" href="namespaceeve_1_1asset.html#a98f5c366a27e4cb916cf01ca7e1d5c26">eve::asset::parseEvaManifest()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGSaveSession.html#a3cbe5d1af7b905a61950d34c2b37dfbc">eve::rpg::RPGSaveSession::prepareRestoreSnapshotJson()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySaveSession.html#a88746a636869df7cfbaa8d5480dfc9b9">eve::inventory::InventorySaveSession::prepareRestoreSnapshotJson()</a>, <a class="el" href="namespaceeve_1_1asset__import_1_1gltf.html#a4abb4767dddf02f7cd7b4482795f4755">eve::asset_import::gltf::resolveBuffers()</a>, <a class="el" href="classeve_1_1GameSaveSession.html#adbdb7fa3c32dac1839ee446807793eca">eve::GameSaveSession::restoreJson()</a>, <a class="el" href="classeve_1_1rpg_1_1GameState.html#a3d8374bea1f01a766d4db8f582866edb">eve::rpg::GameState::restoreSnapshotJson()</a>, <a class="el" href="classeve_1_1rpg_1_1Tracker.html#ab12ff5d9a482ee40e4aba1994724f7ab">eve::rpg::Tracker::restoreSnapshotJson()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#adc6a8a5d8be0f94400f99db7e643107c">eve::dnut::SequenceRuntime::restoreState()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#a9321fd6929e7ffc235002ec844d024d4">eve::dialogue::sequencePayloadString()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#a681f8d87c9c3633b39cacbada4c90dd5">eve::dialogue::sequenceRoutePayloadString()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a3eac670d7511e0b9f43f5ba748cb464e">eve::spawn::detail::Reader::text()</a>, <a class="el" href="classeve_1_1Value.html#ab407357c095aa60b08a641edf6dffc61">toString()</a>, <a class="el" href="structeve_1_1dnut_1_1SequenceAsset.html#a13f97127bbfa2d19a2d8de4ccb35f1d0">eve::dnut::SequenceAsset::validate()</a>, and <a class="el" href="namespaceeve_1_1map.html#abe4b08114ae0a3cb73bcce0c075dbe13">eve::map::validateMapObjects()</a>.</p>
+
+</div>
+</div>
+<a id="a342f35c2d09d7787e2e00f88fb0b08f8" name="a342f35c2d09d7787e2e00f88fb0b08f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a342f35c2d09d7787e2e00f88fb0b08f8">&#9670;&#160;</a></span>keys()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; eve::Value::keys </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return object member names in deterministic order. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a7e7aa812c94636d4a4c11dc5386ad543">eve::spawn::detail::Reader::fields()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#a698b92ca217f42604799de60856e21ee">eve::dialogue::lintConversationWorkspace()</a>, and <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#a7935432c8746732f9aa8a6419d2f446e">eve::dnut::SequenceRuntime::start()</a>.</p>
+
+</div>
+</div>
+<a id="a2bebd5ee7017d578def6d4dbf3b9062d" name="a2bebd5ee7017d578def6d4dbf3b9062d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bebd5ee7017d578def6d4dbf3b9062d">&#9670;&#160;</a></span>kind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742">Type</a> eve::Value::kind </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compatibility spelling for the former dialogue data tree. </p>
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1condition.html#ae4cba6389aac741120c11c2368560a45">eve::condition::encodeCondition()</a>.</p>
+
+</div>
+</div>
+<a id="a221f200edc14fd33b298458daf8f339f" name="a221f200edc14fd33b298458daf8f339f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a221f200edc14fd33b298458daf8f339f">&#9670;&#160;</a></span>null()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1Value.html">Value</a> eve::Value::null </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compatibility factory for a null value. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1Snapshot.html#a1dd77c8469f64999e63bd315cbbeab8b">eve::dev::Snapshot::restoreState()</a>, <a class="el" href="namespaceeve.html#a6e16272802f1aeebadb2431fbaff8c2b">eve::toCanonicalStateValue()</a>, and <a class="el" href="namespaceeve_1_1dialogue.html#a3252dcfc27cdf81d98e32d617c12348a">eve::dialogue::toCanonicalValue()</a>.</p>
+
+</div>
+</div>
+<a id="a6f597ed6bb1be0252be80f5e13f0140d" name="a6f597ed6bb1be0252be80f5e13f0140d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f597ed6bb1be0252be80f5e13f0140d">&#9670;&#160;</a></span>number()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1Value.html">Value</a> eve::Value::number </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compatibility factory for a Double value. </p>
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1rpg.html#a5023b9f1588b83a9e40edb3fd20f46c1">eve::rpg::captureRpgState()</a>, <a class="el" href="namespaceeve.html#a6e16272802f1aeebadb2431fbaff8c2b">eve::toCanonicalStateValue()</a>, and <a class="el" href="namespaceeve_1_1dialogue.html#a3252dcfc27cdf81d98e32d617c12348a">eve::dialogue::toCanonicalValue()</a>.</p>
+
+</div>
+</div>
+<a id="aec1ab0607c4131a57cf5d0a706aa5d92" name="aec1ab0607c4131a57cf5d0a706aa5d92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec1ab0607c4131a57cf5d0a706aa5d92">&#9670;&#160;</a></span>object() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> eve::Value::object </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Object</a>&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compatibility factory for an object value. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#a9f04d2aff6e1d1ba7eed553870aba506">Value()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a4d2483f2c4072f8ea61a00f9d4b7bf76">eve::stylize::pixelfx::actorConstraints()</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1MapRPGSpawn_1_1Impl.html#ade92048e89e478586b9be690e3afb11e">eve::map_rpg_spawn::MapRPGSpawn::Impl::advance()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#a4ad0d77ebedbeef504849e29b30c25b3">eve::map_rts_spawn::MapRTSSpawn::Impl::advance()</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1MapRPGSpawn_1_1Impl.html#ad8f2c26f9e9fe7d2c64e1cb16f5652ba">eve::map_rpg_spawn::MapRPGSpawn::Impl::advanceRuntime()</a>, <a class="el" href="namespaceeve_1_1spawn.html#a5c078bbe8d1eb8865b5c4bf77b51e48b">eve::spawn::buildRegionSource()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnWorld.html#a6ebf4950dcc2c586e0d6812e2c7ff5b1">eve::spawn::SpawnWorld::capture()</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1MapRPGSpawn_1_1Impl.html#a118f40328c7a62c129380f574379bec8">eve::map_rpg_spawn::MapRPGSpawn::Impl::captureDiagnostics()</a>, <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#aa824f1e6ce78fff77e96a78e1454e962">eve::map_rpg_spawn::RPGMapRuntime::captureState()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapRuntime.html#a19b725c5d47d79b3ce219b5895739337">eve::map_rts_spawn::RTSMapRuntime::captureState()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#ac335c4f378b69ad4c2215da3ea6cb852">eve::rpg::RPGActor::checkpointJson()</a>, <a class="el" href="namespaceeve_1_1climbing.html#adafd0fba63f97e395ba89537761c5b3a">eve::climbing::climbingEventValue()</a>, <a class="el" href="classeve_1_1scene__editor_1_1ScriptComponentOperationTarget.html#a8cffc6c5b9668e406be58d6bc8143ee8">eve::scene_editor::ScriptComponentOperationTarget::commitDomainState()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnRestoreState.html#a94b9b15b25182fe578451490b247bb5a">eve::spawn::SpawnRestoreState::decode()</a>, <a class="el" href="classeve_1_1stylize_1_1PixelFx.html#a925a0882ccd4fa586b10981d2dcbd52a">eve::stylize::PixelFx::describeParameters()</a>, <a class="el" href="namespaceeve.html#aeea2bc740bd724b5e35ec801f22a611e">eve::encodeActionGuideVerifyReport()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#af1209fc4c76251133b4662ddca9b82ef">eve::stylize::pixelfx::encodeActor()</a>, <a class="el" href="namespaceeve_1_1rpg.html#a1c3782305626ee33adf981a92a6a8ffc">eve::rpg::encodeCastingState()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a1e31ac6698720c704eacf879b334cba5">eve::climbing::encodeClimbingAnchorBakeRequest()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a44f3bb59aec426154e3f0354c713afce">eve::climbing::encodeClimbingProfileDefinition()</a>, <a class="el" href="namespaceeve_1_1animation.html#ad843ed56dd93940dd3154e1ffe1bbae9">eve::animation::encodeControlRig()</a>, <a class="el" href="namespaceeve_1_1rpg.html#aa8e13b274b15a81d77f94378dad3ba6a">eve::rpg::encodeEffectDefinition()</a>, <a class="el" href="namespaceeve_1_1agent.html#a14bb108af00060d577ff1889e49d7a26">eve::agent::encodePolicy()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a541578f9c45eafd7bd025e33ea93572b">eve::stylize::pixelfx::rig::encodePose()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeProjectionCapture.html#a93cca3b9dd1c17f60b5a73507d38f4ed">eve::attributes::AttributeProjectionCapture::encodeState()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#ad7ae11fe6458b44cb77a49c28c0a9218">eve::attributes::AttributeSet::encodeState()</a>, <a class="el" href="classeve_1_1crowd_1_1CrowdField.html#ae36948a5a925cd322d7334eac0501061">eve::crowd::CrowdField::encodeState()</a>, <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#a0e337e7c920712e8556d982ba39cbe2d">eve::effects::EffectContainer::encodeState()</a>, <a class="el" href="classeve_1_1map_1_1PathfinderState.html#a8ff036d54e51206467a0995a448d3c15">eve::map::PathfinderState::encodeState()</a>, <a class="el" href="classeve_1_1rts_1_1PreparedUnitArchetype.html#ac6951af3b80396c69003e06bc2958160">eve::rts::PreparedUnitArchetype::encodeState()</a>, <a class="el" href="structeve_1_1rts_1_1RTSEffectSnapshot.html#a34c44ee3eb9f68bb1557ccb999dff8ae">eve::rts::RTSEffectSnapshot::encodeState()</a>, <a class="el" href="structeve_1_1rts_1_1RTSOrderState.html#a21044dfc4ccdf27d1e017a87fab87db0">eve::rts::RTSOrderState::encodeState()</a>, <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#abe1746bd047a5324a9c4af10e64f2c41">eve::rts::RTSStateSnapshot::encodeState()</a>, <a class="el" href="structeve_1_1weapon_1_1CapturedAmmoPool.html#afe37c4dbecf245c093f78ef399437fc2">eve::weapon::CapturedAmmoPool::encodeState()</a>, <a class="el" href="classeve_1_1weapon_1_1WeaponCapture.html#a91a58c756bd6dad05ca539233d287bc8">eve::weapon::WeaponCapture::encodeState()</a>, <a class="el" href="namespaceeve_1_1rpg.html#af3105fcaa34216384c2bfb0bd7ef074c">eve::rpg::encodeStatusState()</a>, <a class="el" href="namespaceeve_1_1agent.html#aada6fd24339834957d63b0991eb250bc">eve::agent::encodeTrace()</a>, <a class="el" href="namespaceeve.html#a58f3e6fe30cd454544dccd7cdb98212f">eve::executeGameplayControlRequest()</a>, <a class="el" href="namespaceeve_1_1animation__editor.html#ac5015ebf921c3364e2e16700ca610e51">eve::animation_editor::exposeAnimationClipEditorScriptBindings()</a>, <a class="el" href="namespaceeve_1_1animation.html#ad2b0f5a28bc5d5b9dc2a48e4adc21e21">eve::animation::exposeAnimClipBindings()</a>, <a class="el" href="namespaceeve_1_1graphics.html#ab720c3c7a28e917bed3c1fea40a38cf3">eve::graphics::exposeFontAndDamageNumberBindings()</a>, <a class="el" href="namespaceeve_1_1stylize.html#ae9234a824a58198e750a1b3036042ba5">eve::stylize::exposePixelFx()</a>, <a class="el" href="namespaceeve_1_1stylize.html#a3ac72df64c221c429f7ec2094ea4cc73">eve::stylize::exposePixelFxAct()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a36ee6d818009e899b03c3566c893f29c">eve::fluids::exposeVolumeFluidType()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#ae9d54a4b1e1364206df7fab4a783042e">eve::hexmap::hexTerrainBakeToValue()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#ab1b3e9a6e94e555cf65b74226e078e7c">eve::cmd::plugin::inspect()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#aa8157f006de9a5411ca1344e93d67813">eve::cmd::plugin::install()</a>, <a class="el" href="classeve_1_1asset__graphics_1_1EvpackVegetationSceneLoader.html#a5a501851a20a848c6450e61626921d76">eve::asset_graphics::EvpackVegetationSceneLoader::load()</a>, <a class="el" href="classeve_1_1rpg_1_1balance_1_1RPGBalanceSuite.html#a0f28bb172ed83b72669aed786e256ca4">eve::rpg::balance::RPGBalanceSuite::measure()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#a3a036af48cc82ccd4b7695307a912a19">eve::dialogue::parseDnutDocument()</a>, <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1PoseTrack.html#a7c81e1918e8f9bff317128ee2e70afc6">eve::stylize::pixelfx::rig::PoseTrack::prepare()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a692fb5ef1d52852d6320ec0244976a6c">eve::asset_import::prepareUnityVegetationScene()</a>, <a class="el" href="structeve_1_1map__rpg__spawn_1_1MapRPGSpawn_1_1Impl.html#aadffd4793d0c486076ccefbd030a28a9">eve::map_rpg_spawn::MapRPGSpawn::Impl::readRuntimeEvents()</a>, <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGRuntimeCheckpoint.html#a42546e5bc84c07c4b7d2e82ee150c24e">eve::map_rpg_spawn::RPGRuntimeCheckpoint::seal()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint.html#ad34c03686e31ef25230ac1334297839e">eve::map_rts_spawn::RTSRuntimeCheckpoint::seal()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeHandoff.html#a55ae129858ca2d29a3d47e9ef8578843">eve::map_rts_spawn::RTSRuntimeHandoff::seal()</a>, <a class="el" href="classeve_1_1combat_1_1DamageCapture.html#ae2dae3dc29e1d06d1d5fd7df278acbb5">eve::combat::DamageCapture::seal()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingCapture.html#ab67e09e77278ba61a50df64669290fd6">eve::sensing::SensingCapture::seal()</a>, <a class="el" href="classeve_1_1map__spawn_1_1MapSpawnAssets.html#ab1b27e601cedcf01bc6861cb726fb115">eve::map_spawn::MapSpawnAssets::seal()</a>, <a class="el" href="classeve_1_1action_1_1ActionCapture.html#a8b681f117f3d1d95051387b8cc98e7a9">eve::action::ActionCapture::seal()</a>, <a class="el" href="classeve_1_1rts_1_1RTSUnitAttributeCapture.html#a83626facfe478600de78ee3b5db6848f">eve::rts::RTSUnitAttributeCapture::seal()</a>, <a class="el" href="classeve_1_1rts_1_1RTSCrowdCapture.html#a14cdeba7fb6d4278a2f82ab11fa3d3cd">eve::rts::RTSCrowdCapture::seal()</a>, <a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#af828036ade774e2005f33f6472f5735c">eve::rts::RTSNavigationCapture::seal()</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnCapture.html#a9c0bb77deaab648cf9c633f739917d74">eve::rpg_spawn::RPGSpawnCapture::seal()</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnJointRestore.html#ada4f0379782a9021e5886f13ec4f172a">eve::rpg_spawn::RPGSpawnJointRestore::sealBundle()</a>, <a class="el" href="namespaceeve_1_1sensing_1_1detail.html#a4d0395ecf5c88f4e69c06e0e1da98211">eve::sensing::detail::sensingWorldPayload()</a>, <a class="el" href="classeve_1_1cmd_1_1plugin_1_1PlatformPluginRuntime.html#af72b9fc43061cdb00c4ddcdc172a001b">eve::cmd::plugin::PlatformPluginRuntime::snapshot()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a925798fe8dc241c04de4f38d05e1c238">eve::climbing::ClimbingRuntime::snapshot()</a>, <a class="el" href="classeve_1_1graphics_1_1VegetationField.html#af881119ef7b7871963d1db42b6a2ae3c">eve::graphics::VegetationField::snapshot()</a>, <a class="el" href="namespaceeve.html#afb42aaf3c59e722b5b36e9978d95ef54">eve::snapshotScriptComponents()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a4fcba7a3333aa2c02c4a6fe831dea640">eve::graphics::snapshotVegetationDetails()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#a2f9a46060d9e1229c300365dbbddaa93">eve::cmd::plugin::stageRuntimePlugins()</a>, <a class="el" href="classeve_1_1rpg_1_1balance_1_1RPGBalanceSuite.html#a16ade91deeb3d2b282307c08dfda5f65">eve::rpg::balance::RPGBalanceSuite::targets()</a>, <a class="el" href="namespaceeve.html#a6e16272802f1aeebadb2431fbaff8c2b">eve::toCanonicalStateValue()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#a3252dcfc27cdf81d98e32d617c12348a">eve::dialogue::toCanonicalValue()</a>, <a class="el" href="structeve_1_1graphics_1_1WaterStyleConfig.html#a8d2adf5935b47614c48635d229dd5b3c">eve::graphics::WaterStyleConfig::toValue()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a3e26b12d955bd572ef144dd41f1f77b5">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::update()</a>, <a class="el" href="namespaceeve_1_1dev.html#a2bf2a9879112548c34d0b7e1cce20d07">eve::dev::writeActionGuideArtifactPack()</a>, <a class="el" href="namespaceeve_1_1dev.html#a255bcce33f9985aa626de2989eeaa980">eve::dev::writeActionGuideIngestPack()</a>, and <a class="el" href="namespaceeve_1_1dev.html#aaa3d8585166ecfb2b1372a8d7b4f36d1">eve::dev::writeActionGuideVerifyEvidence()</a>.</p>
+
+</div>
+</div>
+<a id="a223d66b0b2e133a6aac2f90120fe7bae" name="a223d66b0b2e133a6aac2f90120fe7bae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a223d66b0b2e133a6aac2f90120fe7bae">&#9670;&#160;</a></span>object() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> eve::Value::object </td>
+          <td>(</td>
+          <td class="paramtype">std::initializer_list&lt; Object::value_type &gt;&#160;</td>
+          <td class="paramname"><em>members</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy members into an owning object with lexicographically ordered keys. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">members</td><td>Borrowed members, copied before return; duplicate keys keep the first entry. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Independent object value; no references to members are retained. @cost Map insertion plus recursive value copies, once per construction. @thread No shared mutable state; inputs must remain stable during the call. @reentrancy Does not invoke callbacks. </dd></dl>
+
+<p class="reference">References <a class="el" href="UnityPackage_8cpp.html#a07d3cf07e7831b4b6c40d01c4c84ef5d">members</a>, and <a class="el" href="classeve_1_1Value.html#a9f04d2aff6e1d1ba7eed553870aba506">Value()</a>.</p>
+
+</div>
+</div>
+<a id="a6f9b1ed3f65b8c2dad20b5eb60f66947" name="a6f9b1ed3f65b8c2dad20b5eb60f66947"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f9b1ed3f65b8c2dad20b5eb60f66947">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> &amp; eve::Value::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replace this payload with a recursive copy. </p>
+
+</div>
+</div>
+<a id="ae061e91df783ab38fee80c81f313df2a" name="ae061e91df783ab38fee80c81f313df2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae061e91df783ab38fee80c81f313df2a">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> &amp; eve::Value::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Value.html">Value</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replace this payload by moving ownership. </p>
+
+</div>
+</div>
+<a id="ab4e009ec255a6f3b7efc7ccce0129405" name="ab4e009ec255a6f3b7efc7ccce0129405"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4e009ec255a6f3b7efc7ccce0129405">&#9670;&#160;</a></span>operator==()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::Value::operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compare two values recursively, including their numeric kinds. </p>
+
+</div>
+</div>
+<a id="abfb65c9093741ec2b88944beadcae52f" name="abfb65c9093741ec2b88944beadcae52f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abfb65c9093741ec2b88944beadcae52f">&#9670;&#160;</a></span>pushBack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::Value::pushBack </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append an element to an array value. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#ab2d926154ff34ab16ca7ac9e44307ddd">array()</a>, <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ad843ed56dd93940dd3154e1ffe1bbae9">eve::animation::encodeControlRig()</a>, <a class="el" href="namespaceeve.html#a58f3e6fe30cd454544dccd7cdb98212f">eve::executeGameplayControlRequest()</a>, and <a class="el" href="namespaceeve_1_1animation.html#ad2b0f5a28bc5d5b9dc2a48e4adc21e21">eve::animation::exposeAnimClipBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a6d3dd714c94ba8391f6cc0fec9b5ca6c" name="a6d3dd714c94ba8391f6cc0fec9b5ca6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d3dd714c94ba8391f6cc0fec9b5ca6c">&#9670;&#160;</a></span>set()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::Value::set </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Insert or replace an object member. </p>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1spawn.html#a5c078bbe8d1eb8865b5c4bf77b51e48b">eve::spawn::buildRegionSource()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#a449036fc611b04ed8465d1b5e2366e60">eve::dnut::SequenceRuntime::captureState()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a6fb4c04a8f7d83ee52f971cd984ec901">eve::fluids::decodeVolumeFluid()</a>, <a class="el" href="namespaceeve_1_1fluids.html#aa05f4d875060baa846c35a50243ea92a">eve::fluids::decodeVolumeFluidEmission()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#af1209fc4c76251133b4662ddca9b82ef">eve::stylize::pixelfx::encodeActor()</a>, <a class="el" href="namespaceeve_1_1animation.html#ad843ed56dd93940dd3154e1ffe1bbae9">eve::animation::encodeControlRig()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#afa5f868b19adc797dc78f001a075fa70">eve::dialogue::encodeSequenceStateMutations()</a>, <a class="el" href="namespaceeve_1_1fluids.html#abe595f6d261aba06f85e28e2c4acd118">eve::fluids::encodeVolumeFluidEmission()</a>, <a class="el" href="namespaceeve_1_1fluids.html#aa77e9227e71518364972b95b7d73e61a">eve::fluids::encodeVolumeFluidEmitterBlueprintApplication3D()</a>, <a class="el" href="namespaceeve_1_1fluids.html#adbaf36c0fa3f52f57c5b395e96ca9e98">eve::fluids::encodeVolumeFluidEmitterCheckpoint()</a>, <a class="el" href="namespaceeve_1_1fluids.html#aee9133f85f3d061bc14e98de45535d1c">eve::fluids::exposeVolumeFluidFactory()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#ae9d54a4b1e1364206df7fab4a783042e">eve::hexmap::hexTerrainBakeToValue()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#aa8157f006de9a5411ca1344e93d67813">eve::cmd::plugin::install()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#aa791f5581180bf20529a93afe689cdba">eve::dnut::SequenceRuntime::resumeStep()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#a7935432c8746732f9aa8a6419d2f446e">eve::dnut::SequenceRuntime::start()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a3e26b12d955bd572ef144dd41f1f77b5">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::update()</a>.</p>
+
+</div>
+</div>
+<a id="a2abd341ebc70ae5e3083ad80d6b7cbc5" name="a2abd341ebc70ae5e3083ad80d6b7cbc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2abd341ebc70ae5e3083ad80d6b7cbc5">&#9670;&#160;</a></span>storage() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1Value.html#acebe0e679b34bcbd7da198f72c4de6db">Storage</a> &amp; eve::Value::storage </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the immutable variant storage for visitors. </p>
+
+</div>
+</div>
+<a id="ab3b5d9619e0186de2c6277cf1dc3a28c" name="ab3b5d9619e0186de2c6277cf1dc3a28c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3b5d9619e0186de2c6277cf1dc3a28c">&#9670;&#160;</a></span>storage() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html#acebe0e679b34bcbd7da198f72c4de6db">Storage</a> &amp; eve::Value::storage </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return mutable variant storage for owning edits. </p>
+
+</div>
+</div>
+<a id="a789703915b7c67032e12b28efba85f93" name="a789703915b7c67032e12b28efba85f93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a789703915b7c67032e12b28efba85f93">&#9670;&#160;</a></span>string()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1Value.html">Value</a> eve::Value::string </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compatibility factory for a string value. </p>
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1rpg.html#a5023b9f1588b83a9e40edb3fd20f46c1">eve::rpg::captureRpgState()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#a449036fc611b04ed8465d1b5e2366e60">eve::dnut::SequenceRuntime::captureState()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#afa5f868b19adc797dc78f001a075fa70">eve::dialogue::encodeSequenceStateMutations()</a>, <a class="el" href="classeve_1_1dialogue_1_1Dialogue.html#a64c191161293dfb8b643a738e15f8da8">eve::dialogue::Dialogue::getVarValue()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#aa45ae0f9900e4c3ea0b71fc859ad021f">eve::dialogue::ConversationDocument::removeNode()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#ad77fe4a43c90a91c8a0d19c750f6e387">eve::dialogue::renameConversationAsset()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#a30051ea8f8fe0de087f99afed020c540">eve::dialogue::renameConversationNode()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#ad7b6846c0133be5579256a1e5e68e85b">eve::dialogue::ConversationDocument::setField()</a>, <a class="el" href="namespaceeve.html#afb42aaf3c59e722b5b36e9978d95ef54">eve::snapshotScriptComponents()</a>, <a class="el" href="namespaceeve.html#a6e16272802f1aeebadb2431fbaff8c2b">eve::toCanonicalStateValue()</a>, and <a class="el" href="namespaceeve_1_1dialogue.html#a3252dcfc27cdf81d98e32d617c12348a">eve::dialogue::toCanonicalValue()</a>.</p>
+
+</div>
+</div>
+<a id="a149d94e0856075c5fae2a61c2c0cd38d" name="a149d94e0856075c5fae2a61c2c0cd38d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a149d94e0856075c5fae2a61c2c0cd38d">&#9670;&#160;</a></span>toJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::Value::toJson </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Serialize this value as deterministic compact JSON. </p>
+<dl class="section return"><dt>Returns</dt><dd>JSON text, or a SerializationError for NaN or infinity. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Object keys are emitted in lexicographic order. Non-finite Double values are intentionally rejected rather than silently converted to null. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1json.html#a2cb8af4650f7452556e584086196a976">eve::json::stringify()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1Party.html#ab107c6093aa7f96d81868469360c65c5">eve::rpg::Party::checkpointJson()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#ac335c4f378b69ad4c2215da3ea6cb852">eve::rpg::RPGActor::checkpointJson()</a>, <a class="el" href="namespaceeve_1_1asset.html#aa5a77bae021b110fa79a7119fb676344">eve::asset::cookCanonicalPcgGraph()</a>, <a class="el" href="namespaceeve_1_1asset.html#a1719da08761be058849d68cb9e6b0cf6">eve::asset::cookCanonicalVolumeTextureRgba8()</a>, <a class="el" href="namespaceeve_1_1editor.html#a86252321182991debc011aaa825d34b3">eve::editor::exposeActionTimelineScriptBindings()</a>, <a class="el" href="namespaceeve_1_1avatar.html#abc0d62880b31c6a0b6d726d752627243">eve::avatar::exposeAppearance()</a>, <a class="el" href="classeve_1_1schema_1_1SchemaRegistry.html#ad0db6fb03a2eb8b59c0227d46239a19f">eve::schema::SchemaRegistry::generateBindingContract()</a>, <a class="el" href="classeve_1_1rpg_1_1QuestGenerator.html#ad7728101af4cb877a4fc22e1d1b7e7e6">eve::rpg::QuestGenerator::generateJson()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationDocument.html#a2c1e2aa32913023d94781e748c729043">eve::dialogue::ConversationDocument::getField()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a752df197e2e5567de76d4c7a3e527158">eve::editor::ActionTimelineWidget::inspectSelection()</a>, <a class="el" href="classeve_1_1schema_1_1SchemaRegistry.html#a75852f088e383ef9c3881a1735ae2c2c">eve::schema::SchemaRegistry::migrate()</a>, <a class="el" href="namespaceeve_1_1asset__import_1_1structured__detail.html#a4de3b581579417a263e390258ba3f0c2">eve::asset_import::structured_detail::packageModel()</a>, <a class="el" href="classeve_1_1rpg_1_1RpgStorySession_1_1Impl.html#a5c8f516e2d7be49a0354e28629539276">eve::rpg::RpgStorySession::Impl::persistProgress()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#aec8cb4ae4eddbd7ea13dadc73c2073be">eve::asset_import::prepareGltfImport()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#adce1b9dcc49c61d13207726c9a864ce0">eve::asset_import::prepareImageImport()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a15aaeaab7a8df646cf251fba1feaaf45">eve::asset_import::prepareLegacyAnimationImport()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadPresetDocument.html#aa9ab158748140b457956288f32b28437">eve::procgen_editing::RoadPresetDocument::prepareRestore()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGSaveSession.html#a3cbe5d1af7b905a61950d34c2b37dfbc">eve::rpg::RPGSaveSession::prepareRestoreSnapshotJson()</a>, <a class="el" href="classeve_1_1weapon_1_1WeaponCapture.html#adb835b95465bcdab77dd3e9cfeb37c4b">eve::weapon::WeaponCapture::prepareState()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#adea4896421a2f30ab23ce3448a57c351">eve::asset_import::prepareUnityNativeMesh()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a6b918e52edb90035e63c9348b2d1a297">eve::asset_import::prepareUnityNativeVolumeTexture()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a81df5ee8aaf006c2f939ad10d13730d0">eve::asset_import::prepareUnityVegetationMaterial()</a>, <a class="el" href="namespaceeve_1_1asset.html#ad735b8648ddb44aed89bbef8a363af65">eve::asset::serializeEvaManifest()</a>, <a class="el" href="classeve_1_1scene_1_1LocationProfile.html#a13ec9f3eb11deb77a9794ddc544f9a75">eve::scene::LocationProfile::serializeJson()</a>, <a class="el" href="classeve_1_1orders_1_1CommandQueue.html#a37acd92838cde289092bf49fe7da70d6">eve::orders::CommandQueue::snapshot()</a>, <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a4cc08492eee6244813be5ff0b782db41">eve::definitions::DefinitionRegistry::snapshotJson()</a>, <a class="el" href="classeve_1_1emergence_1_1FactStore.html#a10c1e4ce36f3133ffb77f8f79cf5b5da">eve::emergence::FactStore::snapshotJson()</a>, <a class="el" href="classeve_1_1emergence_1_1RuleEngine.html#a6621b0358c238516432f3a8422a7e34a">eve::emergence::RuleEngine::snapshotJson()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySaveSession.html#a72d294e519f1bd890c78328031556358">eve::inventory::InventorySaveSession::snapshotJson()</a>, <a class="el" href="classeve_1_1policyregistry_1_1PolicyRegistry.html#ae8ab7ee8e0270dc005d3c4f2882c2525">eve::policyregistry::PolicyRegistry::snapshotJson()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainSpawnPlan.html#a4ac4407d793650969dc0e08c74fb65a1">eve::procgen::TerrainSpawnPlan::snapshotJson()</a>, <a class="el" href="classeve_1_1rpg_1_1GameState.html#a6d951a4c4b95ed139786880eb7229b38">eve::rpg::GameState::snapshotJson()</a>, <a class="el" href="classeve_1_1rpg_1_1Tracker.html#a77ad8b94a7a9ef702c016f591799c236">eve::rpg::Tracker::snapshotJson()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a3e07a06bab16d234a7e6b581906b1364">eve::sensing::SensingWorld::snapshotJson()</a>, <a class="el" href="classeve_1_1effects_1_1EffectPayload.html#a15cdcacf4d83dc8c3d5501fdae87bb61">eve::effects::EffectPayload::toJson()</a>, <a class="el" href="classeve_1_1orders_1_1OrderPayload.html#af32794ef3ebaa6e25cb79e20c58c7217">eve::orders::OrderPayload::toJson()</a>, <a class="el" href="classeve_1_1physics_1_1ClothModel.html#a1b48efd2e2618be9154db4a98dbeaf08">eve::physics::ClothModel::toJson()</a>, <a class="el" href="structeve_1_1stylize_1_1AttackVfxSkin.html#a61ad1a4b84e7227661777fecda460b33">eve::stylize::AttackVfxSkin::toJson()</a>, <a class="el" href="structeve_1_1stylize_1_1AttackVfxRecipe.html#a0bcaa6f48f0dd6e1cbfee86fc4260f8d">eve::stylize::AttackVfxRecipe::toJson()</a>, <a class="el" href="structeve_1_1stylize_1_1MeshVfxAsset.html#ad7358adeb45684ce993b30674e241cf1">eve::stylize::MeshVfxAsset::toJson()</a>, and <a class="el" href="namespaceeve_1_1dev.html#a2bf2a9879112548c34d0b7e1cce20d07">eve::dev::writeActionGuideArtifactPack()</a>.</p>
+
+</div>
+</div>
+<a id="ab407357c095aa60b08a641edf6dffc61" name="ab407357c095aa60b08a641edf6dffc61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab407357c095aa60b08a641edf6dffc61">&#9670;&#160;</a></span>toString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::Value::toString </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Render a scalar using the former dialogue formatting rules. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#ad1c168147f2abc635ef8bda108facd97">asBool()</a>, <a class="el" href="classeve_1_1Value.html#a6730c964483eb68ba1f12a1d00a50569">asDouble()</a>, <a class="el" href="classeve_1_1Value.html#a85b14bca711dd856ddbb4097c79b91ee">asInt()</a>, <a class="el" href="classeve_1_1Value.html#a1663c1302f82e823987ce46415e156ae">asString()</a>, <a class="el" href="OnnxGpgpu_8cpp.html#a90fb29238b3761db70cfbff3bc865e75">buffer</a>, <a class="el" href="classeve_1_1Value.html#ad894653c6c0d7110a090407b351c65bd">isBool()</a>, <a class="el" href="classeve_1_1Value.html#afb2463ddc9b05ba7a873e395584742c7">isDouble()</a>, <a class="el" href="classeve_1_1Value.html#a17bebc17412f4a0a118e952fa9723af3">isInt64()</a>, and <a class="el" href="classeve_1_1Value.html#a704fd440c6dd096b0dc8f52405154c3e">isString()</a>.</p>
+
+</div>
+</div>
+<a id="afd55b08e1f4e95e0e7d13325b7e4f4d9" name="afd55b08e1f4e95e0e7d13325b7e4f4d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd55b08e1f4e95e0e7d13325b7e4f4d9">&#9670;&#160;</a></span>type()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742">Type</a> eve::Value::type </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the active value kind. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1Value.html#a292b87b59a76767b5d5e4e984050bd59">typeName()</a>.</p>
+
+</div>
+</div>
+<a id="a292b87b59a76767b5d5e4e984050bd59" name="a292b87b59a76767b5d5e4e984050bd59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a292b87b59a76767b5d5e4e984050bd59">&#9670;&#160;</a></span>typeName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::Value::typeName </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the compatibility type name used by dialogue scripts. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742a4410ec34d9e6c1a68100ca0ce033fb17">Array</a>, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742ac26f15e86e3de4c398a8273272aba034">Bool</a>, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742ad909d38d705ce75386dd86e611a82f5b">Double</a>, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742afbde23b11d7e59af7828e81144c8b487">Int64</a>, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742abbb93ef26e3c101ff11cdd21cab08a94">Null</a>, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742a497031794414a552435f90151ac3b54b">Object</a>, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742a27118326006d3829667a400ad23d5d98">String</a>, and <a class="el" href="classeve_1_1Value.html#afd55b08e1f4e95e0e7d13325b7e4f4d9">type()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dialogue_1_1Dialogue.html#aa5d2c56e10625383487c98c461a2920c">eve::dialogue::Dialogue::getVarType()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/engine/common/<a class="el" href="Value_8h.html">Value.h</a></li>
+<li>src/engine/common/<a class="el" href="Value_8cpp.html">Value.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

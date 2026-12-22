@@ -1,0 +1,490 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::map::PathfinderState类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1map.html">map</a></li><li class="navelem"><a class="el" href="classeve_1_1map_1_1PathfinderState.html">PathfinderState</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="#friends">友元</a> &#124;
+<a href="classeve_1_1map_1_1PathfinderState-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::map::PathfinderState类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Immutable provider state, including pending layer synchronization and derived cache revisions. @ownership Owns detached CPU facts; does not retain the source provider, layer, Table or callbacks. @thread Capture and restoration run synchronously on the map owner thread without callbacks.  
+ <a href="classeve_1_1map_1_1PathfinderState.html#details">更多...</a></p>
+
+<p><code>#include &lt;PathfinderState.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map_1_1PathfinderState_1_1Data.html">Data</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a3b7279b819cb04ac712d64f732f97c52" id="r_a3b7279b819cb04ac712d64f732f97c52"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map_1_1PathfinderState.html#a3b7279b819cb04ac712d64f732f97c52">~PathfinderState</a> ()</td></tr>
+<tr class="memdesc:a3b7279b819cb04ac712d64f732f97c52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release detached facts.  <br /></td></tr>
+<tr class="separator:a3b7279b819cb04ac712d64f732f97c52"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd3d7a2b7bdcd56ed30b87eda26d3b2d" id="r_acd3d7a2b7bdcd56ed30b87eda26d3b2d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map_1_1PathfinderState.html#acd3d7a2b7bdcd56ed30b87eda26d3b2d">PathfinderState</a> (<a class="el" href="classeve_1_1map_1_1PathfinderState.html">PathfinderState</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:acd3d7a2b7bdcd56ed30b87eda26d3b2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer detached facts.  <br /></td></tr>
+<tr class="separator:acd3d7a2b7bdcd56ed30b87eda26d3b2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af89232a4977c36fb4b9ac669e4780a81" id="r_af89232a4977c36fb4b9ac669e4780a81"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map_1_1PathfinderState.html">PathfinderState</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map_1_1PathfinderState.html#af89232a4977c36fb4b9ac669e4780a81">operator=</a> (<a class="el" href="classeve_1_1map_1_1PathfinderState.html">PathfinderState</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:af89232a4977c36fb4b9ac669e4780a81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace detached facts.  <br /></td></tr>
+<tr class="separator:af89232a4977c36fb4b9ac669e4780a81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a763d47c192c4ff71bca8e461bea14623" id="r_a763d47c192c4ff71bca8e461bea14623"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map_1_1PathfinderState.html#a763d47c192c4ff71bca8e461bea14623">PathfinderState</a> (const <a class="el" href="classeve_1_1map_1_1PathfinderState.html">PathfinderState</a> &amp;)=delete</td></tr>
+<tr class="separator:a763d47c192c4ff71bca8e461bea14623"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1ad8929ce84c6cf918abf42fe4db5f5" id="r_ae1ad8929ce84c6cf918abf42fe4db5f5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map_1_1PathfinderState.html">PathfinderState</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map_1_1PathfinderState.html#ae1ad8929ce84c6cf918abf42fe4db5f5">operator=</a> (const <a class="el" href="classeve_1_1map_1_1PathfinderState.html">PathfinderState</a> &amp;)=delete</td></tr>
+<tr class="separator:ae1ad8929ce84c6cf918abf42fe4db5f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ca96709740181d802d7d7256ae749c8" id="r_a1ca96709740181d802d7d7256ae749c8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map_1_1PathfinderState.html#a1ca96709740181d802d7d7256ae749c8">bound</a> () const noexcept</td></tr>
+<tr class="memdesc:a1ca96709740181d802d7d7256ae749c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether restoration requires an explicitly supplied map layer.  <br /></td></tr>
+<tr class="separator:a1ca96709740181d802d7d7256ae749c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ff036d54e51206467a0995a448d3c15" id="r_a8ff036d54e51206467a0995a448d3c15"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map_1_1PathfinderState.html#a8ff036d54e51206467a0995a448d3c15">encodeState</a> () const</td></tr>
+<tr class="memdesc:a8ff036d54e51206467a0995a448d3c15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode exact cached grid, pending layer inputs, capture history and cached field as v1.  <br /></td></tr>
+<tr class="separator:a8ff036d54e51206467a0995a448d3c15"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a63f450bd2107a5374cb7a30f5ccc1b16" id="r_a63f450bd2107a5374cb7a30f5ccc1b16"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1map_1_1PathfinderState.html">PathfinderState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map_1_1PathfinderState.html#a63f450bd2107a5374cb7a30f5ccc1b16">prepareState</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a63f450bd2107a5374cb7a30f5ccc1b16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admit strict map.pathfinder-state v1 without creating a provider or binding a layer.  <br /></td></tr>
+<tr class="separator:a63f450bd2107a5374cb7a30f5ccc1b16"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+友元</h2></td></tr>
+<tr class="memitem:a1809cf929064f85fa6d99680e8483941" id="r_a1809cf929064f85fa6d99680e8483941"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map_1_1PathfinderState.html#a1809cf929064f85fa6d99680e8483941">Pathfinder</a></td></tr>
+<tr class="separator:a1809cf929064f85fa6d99680e8483941"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Immutable provider state, including pending layer synchronization and derived cache revisions. @ownership Owns detached CPU facts; does not retain the source provider, layer, Table or callbacks. @thread Capture and restoration run synchronously on the map owner thread without callbacks. </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a3b7279b819cb04ac712d64f732f97c52" name="a3b7279b819cb04ac712d64f732f97c52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b7279b819cb04ac712d64f732f97c52">&#9670;&#160;</a></span>~PathfinderState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map::PathfinderState::~PathfinderState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release detached facts. </p>
+
+</div>
+</div>
+<a id="acd3d7a2b7bdcd56ed30b87eda26d3b2d" name="acd3d7a2b7bdcd56ed30b87eda26d3b2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd3d7a2b7bdcd56ed30b87eda26d3b2d">&#9670;&#160;</a></span>PathfinderState() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map::PathfinderState::PathfinderState </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map_1_1PathfinderState.html">PathfinderState</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer detached facts. </p>
+
+</div>
+</div>
+<a id="a763d47c192c4ff71bca8e461bea14623" name="a763d47c192c4ff71bca8e461bea14623"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a763d47c192c4ff71bca8e461bea14623">&#9670;&#160;</a></span>PathfinderState() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map::PathfinderState::PathfinderState </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map_1_1PathfinderState.html">PathfinderState</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a1ca96709740181d802d7d7256ae749c8" name="a1ca96709740181d802d7d7256ae749c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ca96709740181d802d7d7256ae749c8">&#9670;&#160;</a></span>bound()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::map::PathfinderState::bound </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether restoration requires an explicitly supplied map layer. </p>
+
+</div>
+</div>
+<a id="a8ff036d54e51206467a0995a448d3c15" name="a8ff036d54e51206467a0995a448d3c15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ff036d54e51206467a0995a448d3c15">&#9670;&#160;</a></span>encodeState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::map::PathfinderState::encodeState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Encode exact cached grid, pending layer inputs, capture history and cached field as v1. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning map.pathfinder-state value, or invalid/nonfinite/oversized native facts. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Preserves blocked costs and unreachable field cells; does not synchronize or rebuild caches. @ownership No layer pointers, provenance tokens, services or callbacks are serialized. @thread Immutable CPU encoding; caller synchronizes moves. No callbacks. @cost Copies complete grid/history/cache-sized facts per explicit save boundary. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Source and live providers remain unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="SpawnDiagnosticsPanel_8cpp.html#adeecb04af0242a388348c00f82558bbd">capture</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Value.html#aec1ab0607c4131a57cf5d0a706aa5d92">eve::Value::object()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a> , 以及 <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>.</p>
+
+</div>
+</div>
+<a id="ae1ad8929ce84c6cf918abf42fe4db5f5" name="ae1ad8929ce84c6cf918abf42fe4db5f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1ad8929ce84c6cf918abf42fe4db5f5">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map_1_1PathfinderState.html">PathfinderState</a> &amp; eve::map::PathfinderState::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map_1_1PathfinderState.html">PathfinderState</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af89232a4977c36fb4b9ac669e4780a81" name="af89232a4977c36fb4b9ac669e4780a81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af89232a4977c36fb4b9ac669e4780a81">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map_1_1PathfinderState.html">PathfinderState</a> &amp; eve::map::PathfinderState::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map_1_1PathfinderState.html">PathfinderState</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replace detached facts. </p>
+
+</div>
+</div>
+<a id="a63f450bd2107a5374cb7a30f5ccc1b16" name="a63f450bd2107a5374cb7a30f5ccc1b16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63f450bd2107a5374cb7a30f5ccc1b16">&#9670;&#160;</a></span>prepareState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1map_1_1PathfinderState.html">PathfinderState</a> &gt; eve::map::PathfinderState::prepareState </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Admit strict map.pathfinder-state v1 without creating a provider or binding a layer. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>Synchronously borrowed tree; the result owns independent CPU facts. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Detached state or unknown schema/fields/version, dimensions, buffers or value failure. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Initial v1 has no implicit migration; each dimension and grid product is limited to 4M cells. A real layer must still pass <a class="el" href="classeve_1_1map_1_1Pathfinder.html#a848d00bc8b30b08fa58c7ad3c899519d" title="Construct an isolated provider from detached native facts and the actual restored map layer.">Pathfinder::prepareRestored</a>; no old provenance/handle is reinstated. @thread Pure CPU admission with no callbacks, clocks or live-world access. @cost Validates and copies grid/history/cache-sized facts once per explicit load. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Input and live providers remain unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="AnimFullBodyIK_8cpp.html#a771d8b2e3ecc4246ad27d005a9cd84a0">goal</a>, <a class="el" href="namespaceeve_1_1map.html#aaa7be652d0695e37cc2f47fd1c56b88fa92640bd72988395b326c888614f8937a">eve::map::Hex</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="Glitch_8cpp.html#a72e27dee31b1c4c6a504fbed29542d97">last</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a44766ce89c0a6bd59c7e1860e782fc78">eve::UnknownVersion</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#a53848cbc372ab520008e08ae63336915">eve::rts::RTSNavigationCapture::parse()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">友元及相关函数文档</h2>
+<a id="a1809cf929064f85fa6d99680e8483941" name="a1809cf929064f85fa6d99680e8483941"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1809cf929064f85fa6d99680e8483941">&#9670;&#160;</a></span>Pathfinder</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1map_1_1Pathfinder.html">Pathfinder</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/map/<a class="el" href="PathfinderState_8h.html">PathfinderState.h</a></li>
+<li>src/modules/map/<a class="el" href="Pathfinder_8cpp.html">Pathfinder.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

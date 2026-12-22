@@ -1,0 +1,1034 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::attributes::AttributeSet Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1attributes.html">attributes</a></li><li class="navelem"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html">AttributeSet</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1attributes_1_1AttributeSet-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::attributes::AttributeSet Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Generic owning collection of canonical attributes and modifiers.  
+ <a href="classeve_1_1attributes_1_1AttributeSet.html#details">More...</a></p>
+
+<p><code>#include &lt;AttributeSet.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab6fc302a3a66d54cc9e427e3d3ea687e" id="r_ab6fc302a3a66d54cc9e427e3d3ea687e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#ab6fc302a3a66d54cc9e427e3d3ea687e">AttributeSet</a> (std::string <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#ab15ac5907d16a48746d257dae86374f1">subject</a>={})</td></tr>
+<tr class="memdesc:ab6fc302a3a66d54cc9e427e3d3ea687e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a set associated with an optional stable subject id.  <br /></td></tr>
+<tr class="separator:ab6fc302a3a66d54cc9e427e3d3ea687e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4cd25a95556e74a604a29f50762392e4" id="r_a4cd25a95556e74a604a29f50762392e4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a4cd25a95556e74a604a29f50762392e4">~AttributeSet</a> ()</td></tr>
+<tr class="memdesc:a4cd25a95556e74a604a29f50762392e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Withdraw world-state capability listeners.  <br /></td></tr>
+<tr class="separator:a4cd25a95556e74a604a29f50762392e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa30427505ca73eb8fdcdcb521bfe8b6a" id="r_aa30427505ca73eb8fdcdcb521bfe8b6a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#aa30427505ca73eb8fdcdcb521bfe8b6a">AttributeSet</a> (const <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html">AttributeSet</a> &amp;other)</td></tr>
+<tr class="memdesc:aa30427505ca73eb8fdcdcb521bfe8b6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy a set while rebuilding its internal borrowed enumeration view.  <br /></td></tr>
+<tr class="separator:aa30427505ca73eb8fdcdcb521bfe8b6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aac45f3a926a0c840d88c91e28fa91fe3" id="r_aac45f3a926a0c840d88c91e28fa91fe3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html">AttributeSet</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#aac45f3a926a0c840d88c91e28fa91fe3">operator=</a> (const <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html">AttributeSet</a> &amp;other)</td></tr>
+<tr class="memdesc:aac45f3a926a0c840d88c91e28fa91fe3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy a set while rebuilding its internal borrowed enumeration view.  <br /></td></tr>
+<tr class="separator:aac45f3a926a0c840d88c91e28fa91fe3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41fc499d76ec64ac1172547613507c5e" id="r_a41fc499d76ec64ac1172547613507c5e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a41fc499d76ec64ac1172547613507c5e">AttributeSet</a> (<a class="el" href="classeve_1_1attributes_1_1AttributeSet.html">AttributeSet</a> &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:a41fc499d76ec64ac1172547613507c5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move a set while rebuilding its internal borrowed enumeration view.  <br /></td></tr>
+<tr class="separator:a41fc499d76ec64ac1172547613507c5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a855c2ab5641bb7bee3cf2520569d48e9" id="r_a855c2ab5641bb7bee3cf2520569d48e9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html">AttributeSet</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a855c2ab5641bb7bee3cf2520569d48e9">operator=</a> (<a class="el" href="classeve_1_1attributes_1_1AttributeSet.html">AttributeSet</a> &amp;&amp;other) noexcept</td></tr>
+<tr class="memdesc:a855c2ab5641bb7bee3cf2520569d48e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move-assign a set while rebuilding its internal borrowed enumeration view.  <br /></td></tr>
+<tr class="separator:a855c2ab5641bb7bee3cf2520569d48e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41b167d4edde50806bb882acd72742d7" id="r_a41b167d4edde50806bb882acd72742d7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a41b167d4edde50806bb882acd72742d7">prepareCopy</a> () const</td></tr>
+<tr class="memdesc:a41b167d4edde50806bb882acd72742d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy canonical values into an opaque candidate without registering world-state capabilities.  <br /></td></tr>
+<tr class="separator:a41b167d4edde50806bb882acd72742d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad7ae11fe6458b44cb77a49c28c0a9218" id="r_ad7ae11fe6458b44cb77a49c28c0a9218"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#ad7ae11fe6458b44cb77a49c28c0a9218">encodeState</a> () const</td></tr>
+<tr class="memdesc:ad7ae11fe6458b44cb77a49c28c0a9218"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode attributes.set v1 canonical values, exact modifiers and allocation watermarks.  <br /></td></tr>
+<tr class="separator:ad7ae11fe6458b44cb77a49c28c0a9218"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acbc7b57fa2227c2a39d9d1723fac0686" id="r_acbc7b57fa2227c2a39d9d1723fac0686"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#acbc7b57fa2227c2a39d9d1723fac0686">commitPrepared</a> (<a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> &amp;&amp;candidate) noexcept</td></tr>
+<tr class="memdesc:acbc7b57fa2227c2a39d9d1723fac0686"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consume a non-moved candidate and replace values without callbacks or allocation.  <br /></td></tr>
+<tr class="separator:acbc7b57fa2227c2a39d9d1723fac0686"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab15ac5907d16a48746d257dae86374f1" id="r_ab15ac5907d16a48746d257dae86374f1"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#ab15ac5907d16a48746d257dae86374f1">subject</a> () const</td></tr>
+<tr class="memdesc:ab15ac5907d16a48746d257dae86374f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable game-defined id of the entity or object owning this set.  <br /></td></tr>
+<tr class="separator:ab15ac5907d16a48746d257dae86374f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a708a5655964bf114a05f51afcd1af2bc" id="r_a708a5655964bf114a05f51afcd1af2bc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a708a5655964bf114a05f51afcd1af2bc">setBase</a> (const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;<a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, double <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a708a5655964bf114a05f51afcd1af2bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set or replace a base value. Empty attribute ids are ignored for compatibility.  <br /></td></tr>
+<tr class="separator:a708a5655964bf114a05f51afcd1af2bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6042691e2b773e85ae27b9ae7071a784" id="r_a6042691e2b773e85ae27b9ae7071a784"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a6042691e2b773e85ae27b9ae7071a784">modifyBase</a> (const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;<a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, double delta)</td></tr>
+<tr class="memdesc:a6042691e2b773e85ae27b9ae7071a784"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add delta to a base value, creating it from zero when absent.  <br /></td></tr>
+<tr class="separator:a6042691e2b773e85ae27b9ae7071a784"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef31d5efb24e77c943d22b2bbdb5582f" id="r_aef31d5efb24e77c943d22b2bbdb5582f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#aef31d5efb24e77c943d22b2bbdb5582f">has</a> (const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;<a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>) const</td></tr>
+<tr class="memdesc:aef31d5efb24e77c943d22b2bbdb5582f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return whether a base value or modifier names the attribute.  <br /></td></tr>
+<tr class="separator:aef31d5efb24e77c943d22b2bbdb5582f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ade8ae880ec0cae86dfeaf20b297dfdc0" id="r_ade8ae880ec0cae86dfeaf20b297dfdc0"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#ade8ae880ec0cae86dfeaf20b297dfdc0">getBase</a> (const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;<a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, double fallback=0.0) const</td></tr>
+<tr class="memdesc:ade8ae880ec0cae86dfeaf20b297dfdc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a base value, or fallback when absent.  <br /></td></tr>
+<tr class="separator:ade8ae880ec0cae86dfeaf20b297dfdc0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c9f01e9754a51c28fee89f3785d68a9" id="r_a1c9f01e9754a51c28fee89f3785d68a9"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a1c9f01e9754a51c28fee89f3785d68a9">getFinal</a> (const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;<a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, double fallback=0.0, const <a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html">AttributeOperationRegistry</a> *customOperations=nullptr) const</td></tr>
+<tr class="memdesc:a1c9f01e9754a51c28fee89f3785d68a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the deterministic final value after all modifiers.  <br /></td></tr>
+<tr class="separator:a1c9f01e9754a51c28fee89f3785d68a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a53a7dd27b9a996ef5fbd2cf0a98a8f4a" id="r_a53a7dd27b9a996ef5fbd2cf0a98a8f4a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve_1_1attributes.html#afe2518c85498659f0ae676249d7b94f8">ModifierId</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a53a7dd27b9a996ef5fbd2cf0a98a8f4a">addModifier</a> (<a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html">AttributeModifier</a> modifier)</td></tr>
+<tr class="memdesc:a53a7dd27b9a996ef5fbd2cf0a98a8f4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add or replace a canonical modifier and return its stable id.  <br /></td></tr>
+<tr class="separator:a53a7dd27b9a996ef5fbd2cf0a98a8f4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a009df23d2db0bb673439565c872f6142" id="r_a009df23d2db0bb673439565c872f6142"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a009df23d2db0bb673439565c872f6142">addModifier</a> (const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, const std::string &amp;<a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, const std::string &amp;source, const std::string &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, double <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="namespaceeve_1_1attributes.html#afd5ec976475059b165f840591ea78b7e">ModifierPriority</a> priority=0)</td></tr>
+<tr class="memdesc:a009df23d2db0bb673439565c872f6142"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility facade for the former string operation API.  <br /></td></tr>
+<tr class="separator:a009df23d2db0bb673439565c872f6142"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af83202126669f868e19d1247d1ec7d99" id="r_af83202126669f868e19d1247d1ec7d99"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#af83202126669f868e19d1247d1ec7d99">removeModifier</a> (const <a class="el" href="namespaceeve_1_1attributes.html#afe2518c85498659f0ae676249d7b94f8">ModifierId</a> &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:af83202126669f868e19d1247d1ec7d99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove one modifier with a structured result.  <br /></td></tr>
+<tr class="separator:af83202126669f868e19d1247d1ec7d99"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a33f8d5b47ac54428d7eaa6768624b077" id="r_a33f8d5b47ac54428d7eaa6768624b077"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a33f8d5b47ac54428d7eaa6768624b077">removeModifier</a> (const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;<a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, const <a class="el" href="namespaceeve_1_1attributes.html#afe2518c85498659f0ae676249d7b94f8">ModifierId</a> &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:a33f8d5b47ac54428d7eaa6768624b077"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove one modifier from a named attribute with a structured result.  <br /></td></tr>
+<tr class="separator:a33f8d5b47ac54428d7eaa6768624b077"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea222191ef8c38720ffc522f56e93a54" id="r_aea222191ef8c38720ffc522f56e93a54"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#aea222191ef8c38720ffc522f56e93a54">removeBySource</a> (const <a class="el" href="namespaceeve_1_1attributes.html#ab49807b9ba8ce48f462f34436e15a0a7">SourceId</a> &amp;source, const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;<a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>={})</td></tr>
+<tr class="memdesc:aea222191ef8c38720ffc522f56e93a54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove source modifiers with a structured result containing the count.  <br /></td></tr>
+<tr class="separator:aea222191ef8c38720ffc522f56e93a54"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a794e16b825639b23881e759d5bb4c424" id="r_a794e16b825639b23881e759d5bb4c424"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a794e16b825639b23881e759d5bb4c424">invalidate</a> (const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;<a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>)</td></tr>
+<tr class="memdesc:a794e16b825639b23881e759d5bb4c424"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark one attribute dirty after an external policy or restore change.  <br /></td></tr>
+<tr class="separator:a794e16b825639b23881e759d5bb4c424"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b1ac2b52ae0ada542cdfe8716ab67a5" id="r_a8b1ac2b52ae0ada542cdfe8716ab67a5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a8b1ac2b52ae0ada542cdfe8716ab67a5">clearModifiers</a> ()</td></tr>
+<tr class="memdesc:a8b1ac2b52ae0ada542cdfe8716ab67a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove all modifiers.  <br /></td></tr>
+<tr class="separator:a8b1ac2b52ae0ada542cdfe8716ab67a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79e4a82e0ba10fad53339c1b3da2d171" id="r_a79e4a82e0ba10fad53339c1b3da2d171"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a79e4a82e0ba10fad53339c1b3da2d171">modifierCount</a> () const</td></tr>
+<tr class="memdesc:a79e4a82e0ba10fad53339c1b3da2d171"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of modifiers.  <br /></td></tr>
+<tr class="separator:a79e4a82e0ba10fad53339c1b3da2d171"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac21864c0d47ae1203f9c182f4d159aa4" id="r_ac21864c0d47ae1203f9c182f4d159aa4"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html">AttributeModifier</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#ac21864c0d47ae1203f9c182f4d159aa4">modifierAt</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:ac21864c0d47ae1203f9c182f4d159aa4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a modifier by deterministic sequence order, or null when out of range.  <br /></td></tr>
+<tr class="separator:ac21864c0d47ae1203f9c182f4d159aa4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a29c26c45012ed96dec3ae02c754ab065" id="r_a29c26c45012ed96dec3ae02c754ab065"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a29c26c45012ed96dec3ae02c754ab065">attributeCount</a> () const</td></tr>
+<tr class="memdesc:a29c26c45012ed96dec3ae02c754ab065"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of named attribute values, including modifier-only values.  <br /></td></tr>
+<tr class="separator:a29c26c45012ed96dec3ae02c754ab065"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a26f70648d790a8ecc1985b2726eb8556" id="r_a26f70648d790a8ecc1985b2726eb8556"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a26f70648d790a8ecc1985b2726eb8556">attributeAt</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a26f70648d790a8ecc1985b2726eb8556"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return an attribute id in deterministic lexical order, or an empty string.  <br /></td></tr>
+<tr class="separator:a26f70648d790a8ecc1985b2726eb8556"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a925e1d83de1d16237726f8e19defd532" id="r_a925e1d83de1d16237726f8e19defd532"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a925e1d83de1d16237726f8e19defd532">prepareEmpty</a> ()</td></tr>
+<tr class="memdesc:a925e1d83de1d16237726f8e19defd532"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare empty unpublished canonical values for a new domain object.  <br /></td></tr>
+<tr class="separator:a925e1d83de1d16237726f8e19defd532"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af351ebb0ebedad924b781aafa2b1f996" id="r_af351ebb0ebedad924b781aafa2b1f996"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#af351ebb0ebedad924b781aafa2b1f996">prepareState</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;state)</td></tr>
+<tr class="memdesc:af351ebb0ebedad924b781aafa2b1f996"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admit strict attributes.set v1 into detached canonical storage without renumbering modifiers.  <br /></td></tr>
+<tr class="separator:af351ebb0ebedad924b781aafa2b1f996"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Generic owning collection of canonical attributes and modifiers. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ab6fc302a3a66d54cc9e427e3d3ea687e" name="ab6fc302a3a66d54cc9e427e3d3ea687e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6fc302a3a66d54cc9e427e3d3ea687e">&#9670;&#160;</a></span>AttributeSet() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::attributes::AttributeSet::AttributeSet </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>subject</em> = <code>{}</code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a set associated with an optional stable subject id. </p>
+
+</div>
+</div>
+<a id="a4cd25a95556e74a604a29f50762392e4" name="a4cd25a95556e74a604a29f50762392e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cd25a95556e74a604a29f50762392e4">&#9670;&#160;</a></span>~AttributeSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::attributes::AttributeSet::~AttributeSet </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Withdraw world-state capability listeners. </p>
+
+</div>
+</div>
+<a id="aa30427505ca73eb8fdcdcb521bfe8b6a" name="aa30427505ca73eb8fdcdcb521bfe8b6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa30427505ca73eb8fdcdcb521bfe8b6a">&#9670;&#160;</a></span>AttributeSet() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::attributes::AttributeSet::AttributeSet </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html">AttributeSet</a> &amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy a set while rebuilding its internal borrowed enumeration view. </p>
+
+</div>
+</div>
+<a id="a41fc499d76ec64ac1172547613507c5e" name="a41fc499d76ec64ac1172547613507c5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41fc499d76ec64ac1172547613507c5e">&#9670;&#160;</a></span>AttributeSet() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::attributes::AttributeSet::AttributeSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html">AttributeSet</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move a set while rebuilding its internal borrowed enumeration view. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a53a7dd27b9a996ef5fbd2cf0a98a8f4a" name="a53a7dd27b9a996ef5fbd2cf0a98a8f4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53a7dd27b9a996ef5fbd2cf0a98a8f4a">&#9670;&#160;</a></span>addModifier() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="namespaceeve_1_1attributes.html#afe2518c85498659f0ae676249d7b94f8">ModifierId</a> &gt; eve::attributes::AttributeSet::addModifier </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html">AttributeModifier</a>&#160;</td>
+          <td class="paramname"><em>modifier</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Add or replace a canonical modifier and return its stable id. </p>
+<dl class="section return"><dt>Returns</dt><dd>Rejected for invalid attribute/custom policy data; the returned id is owned by the <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a> and remains valid for this set. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a6ecc2597ca6408b773407f1343548162">eve::attributes::AttributeModifier::attribute</a>, <a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, <a class="el" href="TiledSpawnImport_8cpp.html#a121f5baa8b18e4788f879d4eb687e731">existing</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a7eb6079e424baff1392aa2cfff94a274">eve::attributes::AttributeModifier::id</a>, <a class="el" href="classeve_1_1Result_3_01void_01_4.html#aa25a474a0e9b02d286999f1e9a50e10a">eve::Result&lt; void &gt;::ignore()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#af83202126669f868e19d1247d1ec7d99">removeModifier()</a>, <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a56152bc61d31cce9b534f48a5d101cb8">eve::attributes::AttributeModifier::sequence</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a0a6e169d49c93d6e492bc5853bdb405c">eve::attributes::AttributeModifier::value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1attributes_1_1AttributeProjection.html#aedd073a7e49aeb5b7c9c10d1ff0a4c3d">eve::attributes::AttributeProjection::addModifier()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a009df23d2db0bb673439565c872f6142">addModifier()</a>, and <a class="el" href="classeve_1_1attributes_1_1AttributeProjection.html#a2dce15146d194ba77fc829ca2c4d2b2d">eve::attributes::AttributeProjection::restore()</a>.</p>
+
+</div>
+</div>
+<a id="a009df23d2db0bb673439565c872f6142" name="a009df23d2db0bb673439565c872f6142"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a009df23d2db0bb673439565c872f6142">&#9670;&#160;</a></span>addModifier() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::attributes::AttributeSet::addModifier </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>attribute</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>operation</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1attributes.html#afd5ec976475059b165f840591ea78b7e">ModifierPriority</a>&#160;</td>
+          <td class="paramname"><em>priority</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compatibility facade for the former string operation API. </p>
+<dl class="section return"><dt>Returns</dt><dd>false only for invalid legacy input; canonical computation still happens in <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a53a7dd27b9a996ef5fbd2cf0a98a8f4a" title="Add or replace a canonical modifier and return its stable id.">addModifier(AttributeModifier)</a>. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a53a7dd27b9a996ef5fbd2cf0a98a8f4a">addModifier()</a>, <a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="namespaceeve_1_1attributes.html#afddd059f011cae73bd2ca10b6b6e5149">eve::attributes::parseAttributeOperation()</a>, <a class="el" href="Capability_8cpp.html#acec9ce2df15222151ad66fcb1d74eb9f">priority</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a26f70648d790a8ecc1985b2726eb8556" name="a26f70648d790a8ecc1985b2726eb8556"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26f70648d790a8ecc1985b2726eb8556">&#9670;&#160;</a></span>attributeAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::attributes::AttributeSet::attributeAt </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return an attribute id in deterministic lexical order, or an empty string. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a29c26c45012ed96dec3ae02c754ab065" name="a29c26c45012ed96dec3ae02c754ab065"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29c26c45012ed96dec3ae02c754ab065">&#9670;&#160;</a></span>attributeCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::attributes::AttributeSet::attributeCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Number of named attribute values, including modifier-only values. </p>
+
+</div>
+</div>
+<a id="a8b1ac2b52ae0ada542cdfe8716ab67a5" name="a8b1ac2b52ae0ada542cdfe8716ab67a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b1ac2b52ae0ada542cdfe8716ab67a5">&#9670;&#160;</a></span>clearModifiers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::attributes::AttributeSet::clearModifiers </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove all modifiers. </p>
+
+<p class="reference">References <a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, and <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.</p>
+
+</div>
+</div>
+<a id="acbc7b57fa2227c2a39d9d1723fac0686" name="acbc7b57fa2227c2a39d9d1723fac0686"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbc7b57fa2227c2a39d9d1723fac0686">&#9670;&#160;</a></span>commitPrepared()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::attributes::AttributeSet::commitPrepared </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>candidate</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Consume a non-moved candidate and replace values without callbacks or allocation. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Retains this set's subject and existing capability adapter; does not publish a detached target. Candidate validation and target lifetime/phase checks belong to the owning restore transaction. @thread Owner thread outside iteration/callbacks; no reentry. Candidate must not have been consumed. </dd></dl>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1attributes_1_1AttributeProjection.html#ac40aca8de7557af9c13d77f34fe4b94c">eve::attributes::AttributeProjection::restore()</a>.</p>
+
+</div>
+</div>
+<a id="ad7ae11fe6458b44cb77a49c28c0a9218" name="ad7ae11fe6458b44cb77a49c28c0a9218"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7ae11fe6458b44cb77a49c28c0a9218">&#9670;&#160;</a></span>encodeState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::attributes::AttributeSet::encodeState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Encode attributes.set v1 canonical values, exact modifiers and allocation watermarks. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning versioned value or invalid/nonfinite state diagnostics; source caches and adapters unchanged. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Derived cache/order pointers are excluded. Custom policy ids are declarations, not execution authorization; domain restoration must admit matching external implementation revisions separately. @thread Stable source on owner thread; no policies, callbacks or capability operations. @cost Sorts attribute ids and copies value/modifier-sized facts per explicit persistent encoding. </dd></dl>
+
+<p class="reference">References <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Value.html#aec1ab0607c4131a57cf5d0a706aa5d92">eve::Value::object()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#af351ebb0ebedad924b781aafa2b1f996">prepareState()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>.</p>
+
+</div>
+</div>
+<a id="ade8ae880ec0cae86dfeaf20b297dfdc0" name="ade8ae880ec0cae86dfeaf20b297dfdc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade8ae880ec0cae86dfeaf20b297dfdc0">&#9670;&#160;</a></span>getBase()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::attributes::AttributeSet::getBase </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;&#160;</td>
+          <td class="paramname"><em>attribute</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>fallback</em> = <code>0.0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return a base value, or fallback when absent. </p>
+
+<p class="reference">References <a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1combat_1_1CombatAttributeRuntime.html#a7b87973e179718efa7cc9f17028099f5">eve::combat::CombatAttributeRuntime::advance()</a>, <a class="el" href="classeve_1_1combat_1_1CombatAttributeRuntime.html#ac3730e07434ea787c6e093e4e89e6870">eve::combat::CombatAttributeRuntime::modify()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeProjection.html#a4417a45f81b36eca80e7c6f563565b2d">eve::attributes::AttributeProjection::snapshot()</a>, and <a class="el" href="classeve_1_1combat_1_1CombatAttributeRuntime.html#aa5c2ca17e1ab575b8d0cff8dceaaf09c">eve::combat::CombatAttributeRuntime::value()</a>.</p>
+
+</div>
+</div>
+<a id="a1c9f01e9754a51c28fee89f3785d68a9" name="a1c9f01e9754a51c28fee89f3785d68a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c9f01e9754a51c28fee89f3785d68a9">&#9670;&#160;</a></span>getFinal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::attributes::AttributeSet::getFinal </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;&#160;</td>
+          <td class="paramname"><em>attribute</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>fallback</em> = <code>0.0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1attributes_1_1AttributeOperationRegistry.html">AttributeOperationRegistry</a> *&#160;</td>
+          <td class="paramname"><em>customOperations</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the deterministic final value after all modifiers. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">customOperations</td><td>Optional borrowed policy registry. When supplied, custom policies are evaluated and the value is not cached across registry changes. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, <a class="el" href="namespaceeve_1_1attributes.html#ad2f4c621e5b7f0af0ea2a12c28e229c3">eve::attributes::computeAttributeValue()</a>, and <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1attributes_1_1AttributeSetStateAdapter.html#aaadf1ce096193232e065afea68736b66">eve::attributes::AttributeSetStateAdapter::apply()</a>, and <a class="el" href="classeve_1_1attributes_1_1AttributeProjection.html#a3e36a2b5f4f6ce4389614d4d79d3eb48">eve::attributes::AttributeProjection::getFinal()</a>.</p>
+
+</div>
+</div>
+<a id="aef31d5efb24e77c943d22b2bbdb5582f" name="aef31d5efb24e77c943d22b2bbdb5582f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef31d5efb24e77c943d22b2bbdb5582f">&#9670;&#160;</a></span>has()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::attributes::AttributeSet::has </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;&#160;</td>
+          <td class="paramname"><em>attribute</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return whether a base value or modifier names the attribute. </p>
+
+<p class="reference">References <a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1attributes_1_1AttributeProjection.html#a1d69215bcfaa074526fc334cd467e561">eve::attributes::AttributeProjection::has()</a>.</p>
+
+</div>
+</div>
+<a id="a794e16b825639b23881e759d5bb4c424" name="a794e16b825639b23881e759d5bb4c424"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a794e16b825639b23881e759d5bb4c424">&#9670;&#160;</a></span>invalidate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::attributes::AttributeSet::invalidate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;&#160;</td>
+          <td class="paramname"><em>attribute</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Mark one attribute dirty after an external policy or restore change. </p>
+
+<p class="reference">References <a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>.</p>
+
+</div>
+</div>
+<a id="ac21864c0d47ae1203f9c182f4d159aa4" name="ac21864c0d47ae1203f9c182f4d159aa4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac21864c0d47ae1203f9c182f4d159aa4">&#9670;&#160;</a></span>modifierAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html">AttributeModifier</a> * eve::attributes::AttributeSet::modifierAt </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return a modifier by deterministic sequence order, or null when out of range. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1attributes_1_1AttributeProjection.html#a2dce15146d194ba77fc829ca2c4d2b2d">eve::attributes::AttributeProjection::restore()</a>.</p>
+
+</div>
+</div>
+<a id="a79e4a82e0ba10fad53339c1b3da2d171" name="a79e4a82e0ba10fad53339c1b3da2d171"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79e4a82e0ba10fad53339c1b3da2d171">&#9670;&#160;</a></span>modifierCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::attributes::AttributeSet::modifierCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Number of modifiers. </p>
+
+<p class="reference">References <a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, and <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1attributes_1_1AttributeProjection.html#a2dce15146d194ba77fc829ca2c4d2b2d">eve::attributes::AttributeProjection::restore()</a>.</p>
+
+</div>
+</div>
+<a id="a6042691e2b773e85ae27b9ae7071a784" name="a6042691e2b773e85ae27b9ae7071a784"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6042691e2b773e85ae27b9ae7071a784">&#9670;&#160;</a></span>modifyBase()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::attributes::AttributeSet::modifyBase </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;&#160;</td>
+          <td class="paramname"><em>attribute</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>delta</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Add delta to a base value, creating it from zero when absent. </p>
+
+<p class="reference">References <a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, and <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1attributes_1_1AttributeSetStateAdapter.html#aaadf1ce096193232e065afea68736b66">eve::attributes::AttributeSetStateAdapter::apply()</a>, and <a class="el" href="classeve_1_1attributes_1_1AttributeProjection.html#a87d2c5ddaf1f82f6bfab93725c975b0d">eve::attributes::AttributeProjection::modifyBase()</a>.</p>
+
+</div>
+</div>
+<a id="a855c2ab5641bb7bee3cf2520569d48e9" name="a855c2ab5641bb7bee3cf2520569d48e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a855c2ab5641bb7bee3cf2520569d48e9">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html">AttributeSet</a> &amp; eve::attributes::AttributeSet::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html">AttributeSet</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move-assign a set while rebuilding its internal borrowed enumeration view. </p>
+
+</div>
+</div>
+<a id="aac45f3a926a0c840d88c91e28fa91fe3" name="aac45f3a926a0c840d88c91e28fa91fe3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac45f3a926a0c840d88c91e28fa91fe3">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1attributes_1_1AttributeSet.html">AttributeSet</a> &amp; eve::attributes::AttributeSet::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html">AttributeSet</a> &amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy a set while rebuilding its internal borrowed enumeration view. </p>
+
+</div>
+</div>
+<a id="a41b167d4edde50806bb882acd72742d7" name="a41b167d4edde50806bb882acd72742d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41b167d4edde50806bb882acd72742d7">&#9670;&#160;</a></span>prepareCopy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> eve::attributes::AttributeSet::prepareCopy </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy canonical values into an opaque candidate without registering world-state capabilities. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning unpublished candidate; source remains unchanged and need not outlive the result. @cost Linear in attributes and modifiers with owning allocation, once per restore preparation. @thread Owner thread; source must remain stable for this call. No callbacks or locks. </dd></dl>
+
+</div>
+</div>
+<a id="a925e1d83de1d16237726f8e19defd532" name="a925e1d83de1d16237726f8e19defd532"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a925e1d83de1d16237726f8e19defd532">&#9670;&#160;</a></span>prepareEmpty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> eve::attributes::AttributeSet::prepareEmpty </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare empty unpublished canonical values for a new domain object. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning candidate with no subject, attributes, modifiers or capability registrations. @thread Owner thread; no callbacks or locks. @cost One owning candidate allocation, once per new object preparation. </dd></dl>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#af351ebb0ebedad924b781aafa2b1f996">prepareState()</a>.</p>
+
+</div>
+</div>
+<a id="af351ebb0ebedad924b781aafa2b1f996" name="af351ebb0ebedad924b781aafa2b1f996"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af351ebb0ebedad924b781aafa2b1f996">&#9670;&#160;</a></span>prepareState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> &gt; eve::attributes::AttributeSet::prepareState </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>state</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Admit strict attributes.set v1 into detached canonical storage without renumbering modifiers. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">state</td><td>Borrowed versioned value only during this call; all accepted facts are copied. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Unpublished candidate or version/field/identity/range/counter diagnostics; no live set is changed. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Unknown fields/versions reject, with no implicit migration. Derived caches start dirty and are computed only on later explicit value queries; no custom policies run. Publication owner must check subject, physical lifetime and external implementation bindings before commitPrepared. @thread Owner thread, outside callbacks; no adapter registration. @cost Copies and indexes all attribute/modifier facts once per explicit admission. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a6ecc2597ca6408b773407f1343548162">eve::attributes::AttributeModifier::attribute</a>, <a class="el" href="namespaceeve_1_1attributes.html#ad494bfaa5f634564da12d93611415192a90589c47f06eb971d548591f23c285af">eve::attributes::Custom</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a7eb6079e424baff1392aa2cfff94a274">eve::attributes::AttributeModifier::id</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a7d0eed72cfcad01584d5826f98ff249d">ids</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="RpgDialect_8cpp.html#a01b4671c6b7cc8f831c951c000a37735">number</a>, <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a27cefcd1addab4fe9cfb86dcdf7fb503">eve::attributes::AttributeModifier::operation</a>, <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a5d42e9bdb964933d699df8ecf83c3e04">eve::attributes::AttributeModifier::policyId</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a925e1d83de1d16237726f8e19defd532">prepareEmpty()</a>, <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a300ff947c551910caa30802cb3ef13f0">eve::attributes::AttributeModifier::priority</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a56152bc61d31cce9b534f48a5d101cb8">eve::attributes::AttributeModifier::sequence</a>, <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a8f18d4c7ee6ae9ba6e43c93c46263ed6">eve::attributes::AttributeModifier::source</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a44766ce89c0a6bd59c7e1860e782fc78">eve::UnknownVersion</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="structeve_1_1attributes_1_1AttributeModifier.html#a0a6e169d49c93d6e492bc5853bdb405c">eve::attributes::AttributeModifier::value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#ad7ae11fe6458b44cb77a49c28c0a9218">encodeState()</a>, and <a class="el" href="classeve_1_1attributes_1_1AttributeProjectionCapture.html#a3071c71382579bfd088f91cea38db840">eve::attributes::AttributeProjectionCapture::prepareState()</a>.</p>
+
+</div>
+</div>
+<a id="aea222191ef8c38720ffc522f56e93a54" name="aea222191ef8c38720ffc522f56e93a54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea222191ef8c38720ffc522f56e93a54">&#9670;&#160;</a></span>removeBySource()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt; eve::attributes::AttributeSet::removeBySource </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1attributes.html#ab49807b9ba8ce48f462f34436e15a0a7">SourceId</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;&#160;</td>
+          <td class="paramname"><em>attribute</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove source modifiers with a structured result containing the count. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, <a class="el" href="GltfAnimation_8cpp.html#ae9304e5e48b5f29bd2351ffc45b2b11a">code</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa60832e2e4bbebccf26555b9ba658bad5">eve::NoOp</a>, <a class="el" href="SceneCapabilities_8cpp.html#aa72a7853b4a4529a809c8ecd8b06ce9b">removed</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a33f8d5b47ac54428d7eaa6768624b077" name="a33f8d5b47ac54428d7eaa6768624b077"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33f8d5b47ac54428d7eaa6768624b077">&#9670;&#160;</a></span>removeModifier() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::attributes::AttributeSet::removeModifier </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;&#160;</td>
+          <td class="paramname"><em>attribute</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1attributes.html#afe2518c85498659f0ae676249d7b94f8">ModifierId</a> &amp;&#160;</td>
+          <td class="paramname"><em>id</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove one modifier from a named attribute with a structured result. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Status.html#af690431c5a78ab4182c39ccffc24095a">eve::Status::failure()</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="af83202126669f868e19d1247d1ec7d99" name="af83202126669f868e19d1247d1ec7d99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af83202126669f868e19d1247d1ec7d99">&#9670;&#160;</a></span>removeModifier() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::attributes::AttributeSet::removeModifier </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1attributes.html#afe2518c85498659f0ae676249d7b94f8">ModifierId</a> &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove one modifier with a structured result. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Status.html#af690431c5a78ab4182c39ccffc24095a">eve::Status::failure()</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a53a7dd27b9a996ef5fbd2cf0a98a8f4a">addModifier()</a>, and <a class="el" href="classeve_1_1attributes_1_1AttributeProjection.html#a2dce15146d194ba77fc829ca2c4d2b2d">eve::attributes::AttributeProjection::restore()</a>.</p>
+
+</div>
+</div>
+<a id="a708a5655964bf114a05f51afcd1af2bc" name="a708a5655964bf114a05f51afcd1af2bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a708a5655964bf114a05f51afcd1af2bc">&#9670;&#160;</a></span>setBase()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::attributes::AttributeSet::setBase </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;&#160;</td>
+          <td class="paramname"><em>attribute</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set or replace a base value. Empty attribute ids are ignored for compatibility. </p>
+
+<p class="reference">References <a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1attributes_1_1AttributeSetStateAdapter.html#aaadf1ce096193232e065afea68736b66">eve::attributes::AttributeSetStateAdapter::apply()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeProjection.html#a534a372ec18eb27ee7fbd049341d1a1c">eve::attributes::AttributeProjection::initialize()</a>, <a class="el" href="classeve_1_1combat_1_1CombatAttributeRuntime.html#afcc7d6e82084c0a32bc8945cb9f39dc4">eve::combat::CombatAttributeRuntime::registerAttribute()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeProjection.html#a2dce15146d194ba77fc829ca2c4d2b2d">eve::attributes::AttributeProjection::restore()</a>, and <a class="el" href="classeve_1_1attributes_1_1AttributeProjection.html#acbeb01227566d209cfcd2bfc9e83ad1f">eve::attributes::AttributeProjection::setBase()</a>.</p>
+
+</div>
+</div>
+<a id="ab15ac5907d16a48746d257dae86374f1" name="ab15ac5907d16a48746d257dae86374f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab15ac5907d16a48746d257dae86374f1">&#9670;&#160;</a></span>subject()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string &amp; eve::attributes::AttributeSet::subject </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Stable game-defined id of the entity or object owning this set. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1attributes_1_1AttributeProjection.html#a4363fe1723adf2aec2446537c993dda0">eve::attributes::AttributeProjection::validateRestore()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/attributes/<a class="el" href="AttributeSet_8h.html">AttributeSet.h</a></li>
+<li>src/modules/attributes/<a class="el" href="AttributeSet_8cpp.html">AttributeSet.cpp</a></li>
+<li>src/modules/attributes/<a class="el" href="AttributeSetPersistence_8cpp.html">AttributeSetPersistence.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

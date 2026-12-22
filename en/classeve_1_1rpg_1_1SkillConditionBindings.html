@@ -1,0 +1,428 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rpg::SkillConditionBindings Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rpg.html">rpg</a></li><li class="navelem"><a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">SkillConditionBindings</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1rpg_1_1SkillConditionBindings-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rpg::SkillConditionBindings Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Shared immutable policy execution owner; revision/contract cannot be replaced separately from code. @ownership Owns copied functions and metadata. Actor/context references share real ownership, never a no-op deleter. @thread Simulation owner thread. Callbacks execute synchronously without locks; they must not mutate actors, input trees or content registries, destroy borrowed actors/definitions, or retain temporary arguments. Their captured resources must outlive the shared binding owner.  
+ <a href="classeve_1_1rpg_1_1SkillConditionBindings.html#details">More...</a></p>
+
+<p><code>#include &lt;SkillConditionBindings.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg_1_1SkillConditionBindings_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a41ddf05fe1f4c68147f5f54fccece477" id="r_a41ddf05fe1f4c68147f5f54fccece477"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html#a41ddf05fe1f4c68147f5f54fccece477">~SkillConditionBindings</a> ()</td></tr>
+<tr class="memdesc:a41ddf05fe1f4c68147f5f54fccece477"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release callback/resource ownership; no callback is invoked.  <br /></td></tr>
+<tr class="separator:a41ddf05fe1f4c68147f5f54fccece477"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaab2de473338b6dabfef1639084f394f" id="r_aaab2de473338b6dabfef1639084f394f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html#aaab2de473338b6dabfef1639084f394f">SkillConditionBindings</a> (const <a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">SkillConditionBindings</a> &amp;)=delete</td></tr>
+<tr class="separator:aaab2de473338b6dabfef1639084f394f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afdfff92e461a44ff4987c94f09d744a2" id="r_afdfff92e461a44ff4987c94f09d744a2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">SkillConditionBindings</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html#afdfff92e461a44ff4987c94f09d744a2">operator=</a> (const <a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">SkillConditionBindings</a> &amp;)=delete</td></tr>
+<tr class="separator:afdfff92e461a44ff4987c94f09d744a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0f298051424d5034f5391c061bf5962" id="r_ab0f298051424d5034f5391c061bf5962"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classeve_1_1condition_1_1ConditionResult.html">condition::ConditionResult</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html#ab0f298051424d5034f5391c061bf5962">evaluate</a> (std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, const <a class="el" href="classeve_1_1json_1_1Value.html">Value</a> &amp;arguments, const <a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>=nullptr) const</td></tr>
+<tr class="memdesc:ab0f298051424d5034f5391c061bf5962"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute the owned named callback, or return unavailable without calling other providers.  <br /></td></tr>
+<tr class="separator:ab0f298051424d5034f5391c061bf5962"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3210a2501ffd9a1bfb748ce635926c53" id="r_a3210a2501ffd9a1bfb748ce635926c53"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html#a3210a2501ffd9a1bfb748ce635926c53">revision</a> (std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="memdesc:a3210a2501ffd9a1bfb748ce635926c53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the actual callback's declared revision, or NotFound; never execute code. @ownership Returned string survives this owner; owner-thread query only.  <br /></td></tr>
+<tr class="separator:a3210a2501ffd9a1bfb748ce635926c53"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac6cf4635ea0325db9f38bbaa4b8f5d6e" id="r_ac6cf4635ea0325db9f38bbaa4b8f5d6e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html#ac6cf4635ea0325db9f38bbaa4b8f5d6e">validateDeclaration</a> (std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, const std::optional&lt; <a class="el" href="structeve_1_1condition_1_1ScriptConditionDeclaration.html">condition::ScriptConditionDeclaration</a> &gt; &amp;declaration, const <a class="el" href="classeve_1_1json_1_1Value.html">Value</a> &amp;arguments={}) const</td></tr>
+<tr class="memdesc:ac6cf4635ea0325db9f38bbaa4b8f5d6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare one source use's optional declaration with the actual callback's exact declared contract.  <br /></td></tr>
+<tr class="separator:ac6cf4635ea0325db9f38bbaa4b8f5d6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:af382c4f75b9a20ecc40ccf78fa5dfe86" id="r_af382c4f75b9a20ecc40ccf78fa5dfe86"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::shared_ptr&lt; const <a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">SkillConditionBindings</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html#af382c4f75b9a20ecc40ccf78fa5dfe86">prepare</a> (std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1SkillConditionPolicy.html">SkillConditionPolicy</a> &gt; policies)</td></tr>
+<tr class="memdesc:af382c4f75b9a20ecc40ccf78fa5dfe86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy and admit a complete immutable named execution set without calling policy functions.  <br /></td></tr>
+<tr class="separator:af382c4f75b9a20ecc40ccf78fa5dfe86"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Shared immutable policy execution owner; revision/contract cannot be replaced separately from code. @ownership Owns copied functions and metadata. Actor/context references share real ownership, never a no-op deleter. @thread Simulation owner thread. Callbacks execute synchronously without locks; they must not mutate actors, input trees or content registries, destroy borrowed actors/definitions, or retain temporary arguments. Their captured resources must outlive the shared binding owner. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a41ddf05fe1f4c68147f5f54fccece477" name="a41ddf05fe1f4c68147f5f54fccece477"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41ddf05fe1f4c68147f5f54fccece477">&#9670;&#160;</a></span>~SkillConditionBindings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg::SkillConditionBindings::~SkillConditionBindings </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release callback/resource ownership; no callback is invoked. </p>
+
+</div>
+</div>
+<a id="aaab2de473338b6dabfef1639084f394f" name="aaab2de473338b6dabfef1639084f394f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaab2de473338b6dabfef1639084f394f">&#9670;&#160;</a></span>SkillConditionBindings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg::SkillConditionBindings::SkillConditionBindings </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">SkillConditionBindings</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ab0f298051424d5034f5391c061bf5962" name="ab0f298051424d5034f5391c061bf5962"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0f298051424d5034f5391c061bf5962">&#9670;&#160;</a></span>evaluate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="classeve_1_1condition_1_1ConditionResult.html">condition::ConditionResult</a> &gt; eve::rpg::SkillConditionBindings::evaluate </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1json_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>arguments</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Execute the owned named callback, or return unavailable without calling other providers. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>Synchronous policy-name borrow. </td></tr>
+    <tr><td class="paramname">arguments</td><td>Synchronous immutable argument borrow, never retained by this owner. </td></tr>
+    <tr><td class="paramname">actor</td><td>Nullable synchronous read-only domain borrow passed to the actual executor; must never be retained. Mutable actor facts belong to this invocation's actor, not a captured per-actor copy in a shared code owner. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Callback's condition result, or nullopt when the named implementation/result is unavailable. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Reentry retains immutable records; no lock is held. Callback exceptions propagate to the caller. </dd></dl>
+
+<p class="reference">References <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="namespaceeve_1_1condition.html#a6a947bb79eb3be9742fb6f77ccf20211">eve::condition::resolveAuthorityAllow()</a>, and <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>.</p>
+
+</div>
+</div>
+<a id="afdfff92e461a44ff4987c94f09d744a2" name="afdfff92e461a44ff4987c94f09d744a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdfff92e461a44ff4987c94f09d744a2">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">SkillConditionBindings</a> &amp; eve::rpg::SkillConditionBindings::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">SkillConditionBindings</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af382c4f75b9a20ecc40ccf78fa5dfe86" name="af382c4f75b9a20ecc40ccf78fa5dfe86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af382c4f75b9a20ecc40ccf78fa5dfe86">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::shared_ptr&lt; const <a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">SkillConditionBindings</a> &gt; &gt; eve::rpg::SkillConditionBindings::prepare </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1SkillConditionPolicy.html">SkillConditionPolicy</a> &gt;&#160;</td>
+          <td class="paramname"><em>policies</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy and admit a complete immutable named execution set without calling policy functions. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning shared binding set or invalid/duplicate-name failure; no source or registry mutation. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Names/revisions/functions are required; optional static declarations use the canonical Condition codec. Authority executors must use name authority.allow and omit a static declaration: their actual typed adapter derives the scope-specific contract, without executing the authority function. Publisher must change revision when behavior changes. authority.allow may be bound explicitly like any policy; a supplied binding set is authoritative, so missing names never fall back to legacy callbacks. @cost Callback/metadata copies and canonical declaration validation per policy at content admission. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Local allocation failed without publication. </td></tr>
+    <tr><td class="paramname">Any</td><td>exception copying a captured callable propagates without publishing an owner. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="namespaceeve_1_1condition.html#ab1b6df60c07171085c8063497bf3bd8f">eve::condition::decodeCondition()</a>, <a class="el" href="namespaceeve_1_1condition.html#ae4cba6389aac741120c11c2368560a45">eve::condition::encodeCondition()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="SchemaRegistry_8cpp.html#a2048e73eae4842e77700dd84f3aef92c">function</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1condition.html#ae118d4db66dbcb6112de6216954f3345">eve::condition::kAuthorityAllowPolicy</a>, <a class="el" href="classeve_1_1condition_1_1Condition.html#ada1070b23417c5884d1065ad65bab716">eve::condition::Condition::policyCall()</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, and <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.</p>
+
+</div>
+</div>
+<a id="a3210a2501ffd9a1bfb748ce635926c53" name="a3210a2501ffd9a1bfb748ce635926c53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3210a2501ffd9a1bfb748ce635926c53">&#9670;&#160;</a></span>revision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::rpg::SkillConditionBindings::revision </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy the actual callback's declared revision, or NotFound; never execute code. @ownership Returned string survives this owner; owner-thread query only. </p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Owning output allocation failed without mutation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1rpg.html#ae0cbf428afe6890641a8b266fc179836">eve::rpg::currentImplementationRevision()</a>.</p>
+
+</div>
+</div>
+<a id="ac6cf4635ea0325db9f38bbaa4b8f5d6e" name="ac6cf4635ea0325db9f38bbaa4b8f5d6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6cf4635ea0325db9f38bbaa4b8f5d6e">&#9670;&#160;</a></span>validateDeclaration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rpg::SkillConditionBindings::validateDeclaration </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::optional&lt; <a class="el" href="structeve_1_1condition_1_1ScriptConditionDeclaration.html">condition::ScriptConditionDeclaration</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>declaration</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1json_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>arguments</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compare one source use's optional declaration with the actual callback's exact declared contract. </p>
+<dl class="section return"><dt>Returns</dt><dd>Success, NotFound, or Conflict; never executes code or changes source/bindings. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Static policy declaration presence/name/dependency order/determinism must match. Typed authority executors derive their declaration from arguments.scope through canonical authorityAllow; different scopes are validated independently. Inputs are borrowed synchronously; no undeclared script fallback or callback invocation. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1condition.html#ac4bd46a3cc65fa0b469b71f1489871d3">eve::condition::authorityAllow()</a>, <a class="el" href="namespaceeve_1_1condition.html#ad51678e9cac12e9b9a9da55d5bf4048d">eve::condition::authorityAllowScope()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, <a class="el" href="classeve_1_1condition_1_1Condition.html#adfdb55c37a105e08306ae4bcb307121c">eve::condition::Condition::scriptDeclaration()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillContent.html#abaa60aa7b3703e444ed95616a88f51bf">eve::rpg::SkillContent::validateImplementationBindings()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/rpg/<a class="el" href="SkillConditionBindings_8h.html">SkillConditionBindings.h</a></li>
+<li>src/modules/rpg/<a class="el" href="SkillConditionBindings_8cpp.html">SkillConditionBindings.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

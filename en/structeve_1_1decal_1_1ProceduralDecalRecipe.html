@@ -1,0 +1,351 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::decal::ProceduralDecalRecipe Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1decal.html">decal</a></li><li class="navelem"><a class="el" href="structeve_1_1decal_1_1ProceduralDecalRecipe.html">ProceduralDecalRecipe</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
+<a href="structeve_1_1decal_1_1ProceduralDecalRecipe-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::decal::ProceduralDecalRecipe Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Versioned two-layer authoring recipe analogous to Procedural <a class="el" href="classeve_1_1decal_1_1Decal.html" title="Runtime decal module — project surface effects (blood, dirt, scorch, dents via normal maps,...">Decal</a>'s Standard graph and material-instance presets.  
+ <a href="structeve_1_1decal_1_1ProceduralDecalRecipe.html#details">More...</a></p>
+
+<p><code>#include &lt;ProceduralDecal.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ae08eb0c1916d17679c29c47dd42457b3" id="r_ae08eb0c1916d17679c29c47dd42457b3"><td class="memItemLeft" align="right" valign="top">std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1decal_1_1ProceduralDecalRecipe.html#ae08eb0c1916d17679c29c47dd42457b3">schemaVersion</a> = <a class="el" href="structeve_1_1decal_1_1ProceduralDecalRecipe.html#a9767f40368d9431fc464c7763e47f6a9">kSchemaVersion</a></td></tr>
+<tr class="separator:ae08eb0c1916d17679c29c47dd42457b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4560454e0f7c6ef3a67e67e5e673dad0" id="r_a4560454e0f7c6ef3a67e67e5e673dad0"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1decal_1_1ProceduralDecalRecipe.html#a4560454e0f7c6ef3a67e67e5e673dad0">width</a> = 256</td></tr>
+<tr class="separator:a4560454e0f7c6ef3a67e67e5e673dad0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa8bf9415a4b4058c7b5ffdc48135b9d" id="r_afa8bf9415a4b4058c7b5ffdc48135b9d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1decal_1_1ProceduralDecalRecipe.html#afa8bf9415a4b4058c7b5ffdc48135b9d">height</a> = 256</td></tr>
+<tr class="separator:afa8bf9415a4b4058c7b5ffdc48135b9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afe9347a2e058957088128e53abb824c1" id="r_afe9347a2e058957088128e53abb824c1"><td class="memItemLeft" align="right" valign="top">std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1decal_1_1ProceduralDecalRecipe.html#afe9347a2e058957088128e53abb824c1">seed</a> = 1</td></tr>
+<tr class="separator:afe9347a2e058957088128e53abb824c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad2189f93baad2657a905f221ea78d35d" id="r_ad2189f93baad2657a905f221ea78d35d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1decal_1_1ProceduralDecalLayer.html">ProceduralDecalLayer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1decal_1_1ProceduralDecalRecipe.html#ad2189f93baad2657a905f221ea78d35d">layerA</a> {}</td></tr>
+<tr class="separator:ad2189f93baad2657a905f221ea78d35d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a082caacce5ef9144ba2f7808484605a2" id="r_a082caacce5ef9144ba2f7808484605a2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1decal_1_1ProceduralDecalLayer.html">ProceduralDecalLayer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1decal_1_1ProceduralDecalRecipe.html#a082caacce5ef9144ba2f7808484605a2">layerB</a> {}</td></tr>
+<tr class="separator:a082caacce5ef9144ba2f7808484605a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a931b417015169b6e54b3672b4a250991" id="r_a931b417015169b6e54b3672b4a250991"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1decal_1_1ProceduralDecalRecipe.html#a931b417015169b6e54b3672b4a250991">layerHeightBlend</a> = 0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a931b417015169b6e54b3672b4a250991"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3591ffccd9b038f684ec5b560d6661f" id="r_ac3591ffccd9b038f684ec5b560d6661f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1decal_1_1ProceduralDecalRecipe.html#ac3591ffccd9b038f684ec5b560d6661f">layerBalance</a> = 0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ac3591ffccd9b038f684ec5b560d6661f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a056f14199f24151ef9dee19d9eb8da8f" id="r_a056f14199f24151ef9dee19d9eb8da8f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1decal_1_1ProceduralDecalRecipe.html#a056f14199f24151ef9dee19d9eb8da8f">layerBlendMode</a> = 0</td></tr>
+<tr class="separator:a056f14199f24151ef9dee19d9eb8da8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94b43b9b68e16d5807f2b59956cfb73f" id="r_a94b43b9b68e16d5807f2b59956cfb73f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1decal_1_1ProceduralDecalRecipe.html#a94b43b9b68e16d5807f2b59956cfb73f">opacity</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a94b43b9b68e16d5807f2b59956cfb73f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:a9767f40368d9431fc464c7763e47f6a9" id="r_a9767f40368d9431fc464c7763e47f6a9"><td class="memItemLeft" align="right" valign="top">static constexpr std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1decal_1_1ProceduralDecalRecipe.html#a9767f40368d9431fc464c7763e47f6a9">kSchemaVersion</a> = 2</td></tr>
+<tr class="separator:a9767f40368d9431fc464c7763e47f6a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Versioned two-layer authoring recipe analogous to Procedural <a class="el" href="classeve_1_1decal_1_1Decal.html" title="Runtime decal module — project surface effects (blood, dirt, scorch, dents via normal maps,...">Decal</a>'s Standard graph and material-instance presets. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="afa8bf9415a4b4058c7b5ffdc48135b9d" name="afa8bf9415a4b4058c7b5ffdc48135b9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa8bf9415a4b4058c7b5ffdc48135b9d">&#9670;&#160;</a></span>height</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::decal::ProceduralDecalRecipe::height = 256</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9767f40368d9431fc464c7763e47f6a9" name="a9767f40368d9431fc464c7763e47f6a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9767f40368d9431fc464c7763e47f6a9">&#9670;&#160;</a></span>kSchemaVersion</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::uint32_t eve::decal::ProceduralDecalRecipe::kSchemaVersion = 2</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1decal.html#a6cf897ba61f621cf2703e554c36cd522">eve::decal::bakeProceduralDecal()</a>.</p>
+
+</div>
+</div>
+<a id="ad2189f93baad2657a905f221ea78d35d" name="ad2189f93baad2657a905f221ea78d35d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2189f93baad2657a905f221ea78d35d">&#9670;&#160;</a></span>layerA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1decal_1_1ProceduralDecalLayer.html">ProceduralDecalLayer</a> eve::decal::ProceduralDecalRecipe::layerA {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a082caacce5ef9144ba2f7808484605a2" name="a082caacce5ef9144ba2f7808484605a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a082caacce5ef9144ba2f7808484605a2">&#9670;&#160;</a></span>layerB</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1decal_1_1ProceduralDecalLayer.html">ProceduralDecalLayer</a> eve::decal::ProceduralDecalRecipe::layerB {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac3591ffccd9b038f684ec5b560d6661f" name="ac3591ffccd9b038f684ec5b560d6661f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3591ffccd9b038f684ec5b560d6661f">&#9670;&#160;</a></span>layerBalance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::decal::ProceduralDecalRecipe::layerBalance = 0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a056f14199f24151ef9dee19d9eb8da8f" name="a056f14199f24151ef9dee19d9eb8da8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a056f14199f24151ef9dee19d9eb8da8f">&#9670;&#160;</a></span>layerBlendMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::decal::ProceduralDecalRecipe::layerBlendMode = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a931b417015169b6e54b3672b4a250991" name="a931b417015169b6e54b3672b4a250991"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a931b417015169b6e54b3672b4a250991">&#9670;&#160;</a></span>layerHeightBlend</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::decal::ProceduralDecalRecipe::layerHeightBlend = 0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a94b43b9b68e16d5807f2b59956cfb73f" name="a94b43b9b68e16d5807f2b59956cfb73f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94b43b9b68e16d5807f2b59956cfb73f">&#9670;&#160;</a></span>opacity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::decal::ProceduralDecalRecipe::opacity = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae08eb0c1916d17679c29c47dd42457b3" name="ae08eb0c1916d17679c29c47dd42457b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae08eb0c1916d17679c29c47dd42457b3">&#9670;&#160;</a></span>schemaVersion</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint32_t eve::decal::ProceduralDecalRecipe::schemaVersion = <a class="el" href="structeve_1_1decal_1_1ProceduralDecalRecipe.html#a9767f40368d9431fc464c7763e47f6a9">kSchemaVersion</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afe9347a2e058957088128e53abb824c1" name="afe9347a2e058957088128e53abb824c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe9347a2e058957088128e53abb824c1">&#9670;&#160;</a></span>seed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint32_t eve::decal::ProceduralDecalRecipe::seed = 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1decal.html#a72d8972c3a201cd744957a1a1193a95d">eve::decal::proceduralDecalPreset()</a>.</p>
+
+</div>
+</div>
+<a id="a4560454e0f7c6ef3a67e67e5e673dad0" name="a4560454e0f7c6ef3a67e67e5e673dad0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4560454e0f7c6ef3a67e67e5e673dad0">&#9670;&#160;</a></span>width</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::decal::ProceduralDecalRecipe::width = 256</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/decal/<a class="el" href="ProceduralDecal_8h.html">ProceduralDecal.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

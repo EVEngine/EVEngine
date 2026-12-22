@@ -1,0 +1,378 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::ice::Panes Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ice.html">ice</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Panes.html">Panes</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Panes-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::ice::Panes Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Own all mutable panes; no retained RNG, actor, callback or target references.  
+ <a href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Panes.html#details">More...</a></p>
+
+<p><code>#include &lt;IcePanes.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a72672447608f91521356052115452627" id="r_a72672447608f91521356052115452627"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Panes.html#a72672447608f91521356052115452627">add</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Pane.html">Pane</a> <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>)</td></tr>
+<tr class="memdesc:a72672447608f91521356052115452627"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer an authored pane into this owner; input storage is not borrowed. @cost Amortized constant append per fragment; owned storage may grow at emission.  <br /></td></tr>
+<tr class="separator:a72672447608f91521356052115452627"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73aa738892c65c39b6b2e35ff2085d0c" id="r_a73aa738892c65c39b6b2e35ff2085d0c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Panes.html#a73aa738892c65c39b6b2e35ff2085d0c">corners</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Pane.html">Pane</a> &amp;<a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>) const</td></tr>
+<tr class="memdesc:a73aa738892c65c39b6b2e35ff2085d0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return an independent projected-corner snapshot; retains no input references. @cost Allocates one point per authored corner per explicit snapshot/draw.  <br /></td></tr>
+<tr class="separator:a73aa738892c65c39b6b2e35ff2085d0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2945f876693752f2633e9144117de98f" id="r_a2945f876693752f2633e9144117de98f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Panes.html#a2945f876693752f2633e9144117de98f">seat</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Pane.html">Pane</a> &amp;<a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>) const</td></tr>
+<tr class="memdesc:a2945f876693752f2633e9144117de98f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the lowest projected corner synchronously, without allocation.  <br /></td></tr>
+<tr class="separator:a2945f876693752f2633e9144117de98f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeecba3f28bb3dafe3561669090ddb468" id="r_aeecba3f28bb3dafe3561669090ddb468"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Panes.html#aeecba3f28bb3dafe3561669090ddb468">draw</a> (<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, std::span&lt; const uint32_t &gt; <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>) const</td></tr>
+<tr class="memdesc:aeecba3f28bb3dafe3561669090ddb468"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw owned panes into a synchronous target/ramp borrow, without advancing time. @cost Projects corners and rasterizes each visible fragment's bounding area per draw.  <br /></td></tr>
+<tr class="separator:aeecba3f28bb3dafe3561669090ddb468"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a42e8063f50eb6ff95d7417f86479a3e5" id="r_a42e8063f50eb6ff95d7417f86479a3e5"><td class="memTemplParams" colspan="2">template&lt;class Ground , class Land , class Crumble , class Skid &gt; </td></tr>
+<tr class="memitem:a42e8063f50eb6ff95d7417f86479a3e5"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Panes.html#a42e8063f50eb6ff95d7417f86479a3e5">update</a> (double <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, Ground <a class="el" href="RoadTerrainWorkspace_8cpp.html#aa8eddaa65e7f9f44ec37b1aace29d274">ground</a>, Land onLand, Crumble onCrumble, Skid onSkid)</td></tr>
+<tr class="memdesc:a42e8063f50eb6ff95d7417f86479a3e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance by an injected fixed tick using trusted compiled callbacks borrowed only during this call.  <br /></td></tr>
+<tr class="separator:a42e8063f50eb6ff95d7417f86479a3e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:aca200274c6a44df17a3d24ce58e935ba" id="r_aca200274c6a44df17a3d24ce58e935ba"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Pane.html">Pane</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Panes.html#aca200274c6a44df17a3d24ce58e935ba">list</a></td></tr>
+<tr class="separator:aca200274c6a44df17a3d24ce58e935ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Own all mutable panes; no retained RNG, actor, callback or target references. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a72672447608f91521356052115452627" name="a72672447608f91521356052115452627"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72672447608f91521356052115452627">&#9670;&#160;</a></span>add()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::ice::Panes::add </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Pane.html">Pane</a>&#160;</td>
+          <td class="paramname"><em>q</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer an authored pane into this owner; input storage is not borrowed. @cost Amortized constant append per fragment; owned storage may grow at emission. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Panes.html#aca200274c6a44df17a3d24ce58e935ba">list</a>, and <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>.</p>
+
+</div>
+</div>
+<a id="a73aa738892c65c39b6b2e35ff2085d0c" name="a73aa738892c65c39b6b2e35ff2085d0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73aa738892c65c39b6b2e35ff2085d0c">&#9670;&#160;</a></span>corners()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Point.html">Point</a> &gt; eve::stylize::pixelfx::ice::Panes::corners </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Pane.html">Pane</a> &amp;&#160;</td>
+          <td class="paramname"><em>q</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return an independent projected-corner snapshot; retains no input references. @cost Allocates one point per authored corner per explicit snapshot/draw. </p>
+
+<p class="reference">References <a class="el" href="Fountain_8cpp.html#a5a9fef097021e31d4d56a1fea8dfc26c">ca</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, and <a class="el" href="Fountain_8cpp.html#a511d78bce8691d2fae5b65e404f7171b">sa</a>.</p>
+
+</div>
+</div>
+<a id="aeecba3f28bb3dafe3561669090ddb468" name="aeecba3f28bb3dafe3561669090ddb468"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeecba3f28bb3dafe3561669090ddb468">&#9670;&#160;</a></span>draw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::ice::Panes::draw </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html">Paint</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const uint32_t &gt;&#160;</td>
+          <td class="paramname"><em>C</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Draw owned panes into a synchronous target/ramp borrow, without advancing time. @cost Projects corners and rasterizes each visible fragment's bounding area per draw. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="UnityVegetationPreset_8cpp.html#af1f11291c39b6010d450a6cc8b755b99">at</a>, <a class="el" href="AcidSplash_8cpp.html#aeffd5d57b13164bf87c3d4ea857e6bef">C</a>, <a class="el" href="Fountain_8cpp.html#a5a9fef097021e31d4d56a1fea8dfc26c">ca</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3ee6254f53c311191d113b7f4aa698ad">eve::stylize::pixelfx::clamp()</a>, <a class="el" href="SceneAuthoring_8cpp.html#a38c88fdb9d1097966d3bb28efc87b3c6">corners</a>, <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="ActRuntime_8cpp.html#a172cb609ff643a58088263bbea866bdb">flash</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ice.html#a3718cb164a79efd1c0a288ee49b1edc9">eve::stylize::pixelfx::ice::glassPoly()</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a52d960ff6da48c41a3e233875161637b">eve::stylize::pixelfx::jsHypot2()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aeb749146a49f40f57c3a66f774892836">eve::stylize::pixelfx::jsRound()</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Panes.html#aca200274c6a44df17a3d24ce58e935ba">list</a>, <a class="el" href="Freeze_8cpp.html#a639ac857fceb50a9cc69a8c138943b6e">lit</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a74d17801d3876700834f1b5eca4605f7">nx</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a9c79b33ae8c9c2a5388a32077d5eed37">ny</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="Bird_8cpp.html#a8e8aefa572e2d3f47a265c26136036d9">pts</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <a class="el" href="Portal_8cpp.html#a7fcdc676efc52d3bc1359eb1490ebe81">rx</a>, <a class="el" href="Portal_8cpp.html#a03e8e5cd4bdc88ed7aac05700bb3aadd">ry</a>, <a class="el" href="Fountain_8cpp.html#a511d78bce8691d2fae5b65e404f7171b">sa</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a8f53a853d53616e68dce5e5688ea3311">top</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a369bb2c02a1c8f416e6c8c3e1ffad855">eve::stylize::pixelfx::WHITE</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a2945f876693752f2633e9144117de98f" name="a2945f876693752f2633e9144117de98f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2945f876693752f2633e9144117de98f">&#9670;&#160;</a></span>seat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::stylize::pixelfx::ice::Panes::seat </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Pane.html">Pane</a> &amp;&#160;</td>
+          <td class="paramname"><em>q</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Evaluate the lowest projected corner synchronously, without allocation. </p>
+
+<p class="reference">References <a class="el" href="Fountain_8cpp.html#a5a9fef097021e31d4d56a1fea8dfc26c">ca</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, and <a class="el" href="Fountain_8cpp.html#a511d78bce8691d2fae5b65e404f7171b">sa</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Panes.html#a42e8063f50eb6ff95d7417f86479a3e5">update()</a>.</p>
+
+</div>
+</div>
+<a id="a42e8063f50eb6ff95d7417f86479a3e5" name="a42e8063f50eb6ff95d7417f86479a3e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42e8063f50eb6ff95d7417f86479a3e5">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Ground , class Land , class Crumble , class Skid &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::pixelfx::ice::Panes::update </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>dt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Ground&#160;</td>
+          <td class="paramname"><em>ground</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Land&#160;</td>
+          <td class="paramname"><em>onLand</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Crumble&#160;</td>
+          <td class="paramname"><em>onCrumble</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Skid&#160;</td>
+          <td class="paramname"><em>onSkid</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Advance by an injected fixed tick using trusted compiled callbacks borrowed only during this call. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dt</td><td>Positive fixed source tick. </td></tr>
+    <tr><td class="paramname">ground</td><td>Evaluate floor height at x; never retained. </td></tr>
+    <tr><td class="paramname">onLand</td><td>Observe a hard landing before brittle removal or rebound. </td></tr>
+    <tr><td class="paramname">onCrumble</td><td>Observe a resting fragment immediately before removal. </td></tr>
+    <tr><td class="paramname">onSkid</td><td>Observe sliding before movement; source floor coordinate is supplied. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Caller-thread affine, no locks. Callbacks may emit into other owning systems; they must not mutate this list or retain <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Pane.html" title="Owning authored ice fragment; sole mutable owner is its Panes instance, caller-thread affine.">Pane</a> references. Reverse erase preserves source order. </dd></dl>
+
+<p class="reference">References <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="Freeze_8cpp.html#af65dfb764f1f675c93f027fa5fb27f3d">floor</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab8550f7b0b462039e26ed282aba62155">eve::stylize::pixelfx::GRAVITY</a>, <a class="el" href="RoadTerrainWorkspace_8cpp.html#aa8eddaa65e7f9f44ec37b1aace29d274">ground</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Panes.html#aca200274c6a44df17a3d24ce58e935ba">list</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Panes.html#a2945f876693752f2633e9144117de98f">seat()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="aca200274c6a44df17a3d24ce58e935ba" name="aca200274c6a44df17a3d24ce58e935ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca200274c6a44df17a3d24ce58e935ba">&#9670;&#160;</a></span>list</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Pane.html">Pane</a>&gt; eve::stylize::pixelfx::ice::Panes::list</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Panes.html#a72672447608f91521356052115452627">add()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Panes.html#aeecba3f28bb3dafe3561669090ddb468">draw()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ice_1_1Panes.html#a42e8063f50eb6ff95d7417f86479a3e5">update()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/stylize/pixelfx/<a class="el" href="IcePanes_8h.html">IcePanes.h</a></li>
+<li>src/modules/stylize/pixelfx/<a class="el" href="IcePanes_8cpp.html">IcePanes.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rpg::ActorEventRef Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rpg.html">rpg</a></li><li class="navelem"><a class="el" href="classeve_1_1rpg_1_1ActorEventRef.html">ActorEventRef</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1rpg_1_1ActorEventRef-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rpg::ActorEventRef Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Copyable event reference; never retains an actor or its Table. @ownership Holds an inert generation handle and a weak Table incarnation witness. @thread Actor/Table owner thread only; not synchronization against concurrent destruction. @reentrancy No callbacks. Resolve again after any callback or structural mutation.  
+ <a href="classeve_1_1rpg_1_1ActorEventRef.html#details">More...</a></p>
+
+<p><code>#include &lt;ActorEventRef.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:af1bbd746279fa00d0f94443a5466b83b" id="r_af1bbd746279fa00d0f94443a5466b83b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1ActorEventRef.html#af1bbd746279fa00d0f94443a5466b83b">ActorEventRef</a> ()=default</td></tr>
+<tr class="memdesc:af1bbd746279fa00d0f94443a5466b83b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an absent reference, for example a default-self cast target.  <br /></td></tr>
+<tr class="separator:af1bbd746279fa00d0f94443a5466b83b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a873fd39103f5a09a11de18767fa51aaa" id="r_a873fd39103f5a09a11de18767fa51aaa"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1ActorEventRef.html#a873fd39103f5a09a11de18767fa51aaa">ActorEventRef</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> &amp;<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>) noexcept</td></tr>
+<tr class="memdesc:a873fd39103f5a09a11de18767fa51aaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capture a currently borrowed actor; its Table must still be alive. No allocation.  <br /></td></tr>
+<tr class="separator:a873fd39103f5a09a11de18767fa51aaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac57438ef38f3a74908dce5dfe072f984" id="r_ac57438ef38f3a74908dce5dfe072f984"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">OptionalRef</a>&lt; <a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1ActorEventRef.html#ac57438ef38f3a74908dce5dfe072f984">resolve</a> () const noexcept</td></tr>
+<tr class="memdesc:ac57438ef38f3a74908dce5dfe072f984"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the original live actor for the immediate operation, or return empty if retired/absent.  <br /></td></tr>
+<tr class="separator:ac57438ef38f3a74908dce5dfe072f984"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7c5176b7f961259cf79f86ef4595776" id="r_ae7c5176b7f961259cf79f86ef4595776"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1rpg.html#a93618cbc9440df253505f396e6397551">ActorEventPresence</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1ActorEventRef.html#ae7c5176b7f961259cf79f86ef4595776">presence</a> () const noexcept</td></tr>
+<tr class="memdesc:ae7c5176b7f961259cf79f86ef4595776"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distinguish absent from retired references without accessing an expired world.  <br /></td></tr>
+<tr class="separator:ae7c5176b7f961259cf79f86ef4595776"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1aa22d1e9875bd9cb5d946670e37442d" id="r_a1aa22d1e9875bd9cb5d946670e37442d"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1ActorEventRef.html#a1aa22d1e9875bd9cb5d946670e37442d">capturedSubject</a> () const noexcept</td></tr>
+<tr class="memdesc:a1aa22d1e9875bd9cb5d946670e37442d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identity observed at reference construction, including after retirement; never backfilled by later registration. @ownership Returns an immutable historical value, not the actor's current registration or a resolver.  <br /></td></tr>
+<tr class="separator:a1aa22d1e9875bd9cb5d946670e37442d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0b28cfdf2594839dfdb10c029f9651a" id="r_aa0b28cfdf2594839dfdb10c029f9651a"><td class="memItemLeft" align="right" valign="top">ecs::EntityHandle&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1ActorEventRef.html#aa0b28cfdf2594839dfdb10c029f9651a">handle</a> () const noexcept</td></tr>
+<tr class="memdesc:aa0b28cfdf2594839dfdb10c029f9651a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inert process-local identity; resolving this handle alone requires an independently live Table.  <br /></td></tr>
+<tr class="separator:aa0b28cfdf2594839dfdb10c029f9651a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0e01d2bb0d058ef0f80890762cbdf72" id="r_aa0e01d2bb0d058ef0f80890762cbdf72"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1ActorEventRef.html#aa0e01d2bb0d058ef0f80890762cbdf72">isFromWorld</a> (const ecs::TableLifetime &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>) const noexcept</td></tr>
+<tr class="memdesc:aa0e01d2bb0d058ef0f80890762cbdf72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this reference belongs to the given simulation Table incarnation, including after retirement.  <br /></td></tr>
+<tr class="separator:aa0e01d2bb0d058ef0f80890762cbdf72"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a021bcc96ee97cfbaeb8f9eccb3ae411d" id="r_a021bcc96ee97cfbaeb8f9eccb3ae411d"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1ActorEventRef.html#a021bcc96ee97cfbaeb8f9eccb3ae411d">SimulationEventArchive</a></td></tr>
+<tr class="separator:a021bcc96ee97cfbaeb8f9eccb3ae411d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Copyable event reference; never retains an actor or its Table. @ownership Holds an inert generation handle and a weak Table incarnation witness. @thread Actor/Table owner thread only; not synchronization against concurrent destruction. @reentrancy No callbacks. Resolve again after any callback or structural mutation. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="af1bbd746279fa00d0f94443a5466b83b" name="af1bbd746279fa00d0f94443a5466b83b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1bbd746279fa00d0f94443a5466b83b">&#9670;&#160;</a></span>ActorEventRef() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg::ActorEventRef::ActorEventRef </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct an absent reference, for example a default-self cast target. </p>
+
+</div>
+</div>
+<a id="a873fd39103f5a09a11de18767fa51aaa" name="a873fd39103f5a09a11de18767fa51aaa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a873fd39103f5a09a11de18767fa51aaa">&#9670;&#160;</a></span>ActorEventRef() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg::ActorEventRef::ActorEventRef </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> &amp;&#160;</td>
+          <td class="paramname"><em>actor</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Capture a currently borrowed actor; its Table must still be alive. No allocation. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a1aa22d1e9875bd9cb5d946670e37442d" name="a1aa22d1e9875bd9cb5d946670e37442d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1aa22d1e9875bd9cb5d946670e37442d">&#9670;&#160;</a></span>capturedSubject()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> &gt; eve::rpg::ActorEventRef::capturedSubject </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Identity observed at reference construction, including after retirement; never backfilled by later registration. @ownership Returns an immutable historical value, not the actor's current registration or a resolver. </p>
+
+</div>
+</div>
+<a id="aa0b28cfdf2594839dfdb10c029f9651a" name="aa0b28cfdf2594839dfdb10c029f9651a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0b28cfdf2594839dfdb10c029f9651a">&#9670;&#160;</a></span>handle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ecs::EntityHandle eve::rpg::ActorEventRef::handle </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Inert process-local identity; resolving this handle alone requires an independently live Table. </p>
+
+</div>
+</div>
+<a id="aa0e01d2bb0d058ef0f80890762cbdf72" name="aa0e01d2bb0d058ef0f80890762cbdf72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0e01d2bb0d058ef0f80890762cbdf72">&#9670;&#160;</a></span>isFromWorld()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::ActorEventRef::isFromWorld </td>
+          <td>(</td>
+          <td class="paramtype">const ecs::TableLifetime &amp;&#160;</td>
+          <td class="paramname"><em>world</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether this reference belongs to the given simulation Table incarnation, including after retirement. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Restored retired history has destination affiliation but deliberately no native entity handle. </dd></dl>
+
+<p class="reference">References <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="ae7c5176b7f961259cf79f86ef4595776" name="ae7c5176b7f961259cf79f86ef4595776"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7c5176b7f961259cf79f86ef4595776">&#9670;&#160;</a></span>presence()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1rpg.html#a93618cbc9440df253505f396e6397551">ActorEventPresence</a> eve::rpg::ActorEventRef::presence </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Distinguish absent from retired references without accessing an expired world. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1rpg.html#a93618cbc9440df253505f396e6397551a955ad3298db330b5ee880c2c9e6f23a0">eve::rpg::Live</a>, <a class="el" href="namespaceeve_1_1rpg.html#a93618cbc9440df253505f396e6397551a6adf97f83acf6453d4a6a4b1070f3754">eve::rpg::None</a>, <a class="el" href="classeve_1_1rpg_1_1ActorEventRef.html#ac57438ef38f3a74908dce5dfe072f984">resolve()</a>, and <a class="el" href="namespaceeve_1_1rpg.html#a93618cbc9440df253505f396e6397551ad109ac74df282488efd1dd7621a847d2">eve::rpg::Retired</a>.</p>
+
+</div>
+</div>
+<a id="ac57438ef38f3a74908dce5dfe072f984" name="ac57438ef38f3a74908dce5dfe072f984"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac57438ef38f3a74908dce5dfe072f984">&#9670;&#160;</a></span>resolve()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">OptionalRef</a>&lt; <a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> &gt; eve::rpg::ActorEventRef::resolve </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the original live actor for the immediate operation, or return empty if retired/absent. </p>
+
+<p class="reference">References <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1ActorEventRef.html#ae7c5176b7f961259cf79f86ef4595776">presence()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a021bcc96ee97cfbaeb8f9eccb3ae411d" name="a021bcc96ee97cfbaeb8f9eccb3ae411d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a021bcc96ee97cfbaeb8f9eccb3ae411d">&#9670;&#160;</a></span>SimulationEventArchive</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1rpg_1_1SimulationEventArchive.html">SimulationEventArchive</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/rpg/<a class="el" href="ActorEventRef_8h.html">ActorEventRef.h</a></li>
+<li>src/modules/rpg/<a class="el" href="ActorEventRef_8cpp.html">ActorEventRef.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

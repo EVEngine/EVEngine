@@ -1,0 +1,1129 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::animation::MotionDatabase Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation.html">animation</a></li><li class="navelem"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html">MotionDatabase</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1animation_1_1MotionDatabase-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::animation::MotionDatabase Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Baked motion-matching feature database from one or more AnimClips. Feature layout per frame: [0..1] root velocity xz [2..7] trajectory pos xz at +0.33/+0.66/+1.0s (character space) [8..9] trajectory facing dir xz at +1.0s [10..] selected joint world positions (xyz each) The optional locomotion layout has 19 trajectory and 11 pose dimensions; see <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#ad223fb277d995b21e7f6bac1661bdb00" title="Configure the locomotion layout before baking or creating matchers.">setLocomotionFeatures()</a>. Existing databases retain the basic layout. Script type: <code><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html" title="Baked motion-matching feature database from one or more AnimClips. Feature layout per frame: [0....">MotionDatabase</a></code>.  
+ <a href="classeve_1_1animation_1_1MotionDatabase.html#details">More...</a></p>
+
+<p><code>#include &lt;MotionDatabase.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1MotionDatabase_1_1Frame.html">Frame</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structeve_1_1animation_1_1MotionDatabase_1_1Frame.html" title="Frame public API.">Frame</a> public API.  <a href="structeve_1_1animation_1_1MotionDatabase_1_1Frame.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1MotionDatabase_1_1SchemaSampler.html">SchemaSampler</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aeb0ecc320576e69eaa1f23232703d439" id="r_aeb0ecc320576e69eaa1f23232703d439"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#aeb0ecc320576e69eaa1f23232703d439">MotionDatabase</a> (<a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> *skeleton)</td></tr>
+<tr class="memdesc:aeb0ecc320576e69eaa1f23232703d439"><td class="mdescLeft">&#160;</td><td class="mdescRight">Motion database.  <br /></td></tr>
+<tr class="separator:aeb0ecc320576e69eaa1f23232703d439"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aecd0041a37021054830ae507a5f64f86" id="r_aecd0041a37021054830ae507a5f64f86"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#aecd0041a37021054830ae507a5f64f86">~MotionDatabase</a> ()</td></tr>
+<tr class="memdesc:aecd0041a37021054830ae507a5f64f86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Motion database.  <br /></td></tr>
+<tr class="separator:aecd0041a37021054830ae507a5f64f86"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a100fb2811dd7aa99fdff211f935768b7" id="r_a100fb2811dd7aa99fdff211f935768b7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a100fb2811dd7aa99fdff211f935768b7">MotionDatabase</a> (const <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html">MotionDatabase</a> &amp;)=delete</td></tr>
+<tr class="separator:a100fb2811dd7aa99fdff211f935768b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d6d30a61787357b121ed75975f1a6e6" id="r_a9d6d30a61787357b121ed75975f1a6e6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html">MotionDatabase</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a9d6d30a61787357b121ed75975f1a6e6">operator=</a> (const <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html">MotionDatabase</a> &amp;)=delete</td></tr>
+<tr class="separator:a9d6d30a61787357b121ed75975f1a6e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a548ea9be45d12d548ebcf66fd3ff4a35" id="r_a548ea9be45d12d548ebcf66fd3ff4a35"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a548ea9be45d12d548ebcf66fd3ff4a35">getSkeleton</a> () const</td></tr>
+<tr class="memdesc:a548ea9be45d12d548ebcf66fd3ff4a35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the skeleton.  <br /></td></tr>
+<tr class="separator:a548ea9be45d12d548ebcf66fd3ff4a35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6bf4a6aba74de54b7118fdad0c68ade6" id="r_a6bf4a6aba74de54b7118fdad0c68ade6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a6bf4a6aba74de54b7118fdad0c68ade6">addFeatureBone</a> (int boneIndex)</td></tr>
+<tr class="memdesc:a6bf4a6aba74de54b7118fdad0c68ade6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Include bone world position in pose features (by index).  <br /></td></tr>
+<tr class="separator:a6bf4a6aba74de54b7118fdad0c68ade6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aadbec4520c558175161489b7220cd909" id="r_aadbec4520c558175161489b7220cd909"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#aadbec4520c558175161489b7220cd909">addFeatureBoneByName</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:aadbec4520c558175161489b7220cd909"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds feature bone by name.  <br /></td></tr>
+<tr class="separator:aadbec4520c558175161489b7220cd909"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad223fb277d995b21e7f6bac1661bdb00" id="r_ad223fb277d995b21e7f6bac1661bdb00"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#ad223fb277d995b21e7f6bac1661bdb00">setLocomotionFeatures</a> (int leftFoot, int rightFoot, int pelvis)</td></tr>
+<tr class="memdesc:ad223fb277d995b21e7f6bac1661bdb00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure the locomotion layout before baking or creating matchers.  <br /></td></tr>
+<tr class="separator:ad223fb277d995b21e7f6bac1661bdb00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8aa7e16a481e23cacf965abf06e71f2" id="r_ac8aa7e16a481e23cacf965abf06e71f2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#ac8aa7e16a481e23cacf965abf06e71f2">hasLocomotionFeatures</a> () const</td></tr>
+<tr class="memdesc:ac8aa7e16a481e23cacf965abf06e71f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this database uses the 30-dimensional locomotion layout.  <br /></td></tr>
+<tr class="separator:ac8aa7e16a481e23cacf965abf06e71f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa13f5c10fe058b066f5fcf68f3bf43bf" id="r_aa13f5c10fe058b066f5fcf68f3bf43bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#aa13f5c10fe058b066f5fcf68f3bf43bf">setFeatureLayout</a> (const <a class="el" href="structeve_1_1animation_1_1MotionFeatureLayout.html">MotionFeatureLayout</a> &amp;<a class="el" href="FloorTextures_8cpp.html#accc3e5dba688a899c37c57e53edddb7f">layout</a>)</td></tr>
+<tr class="memdesc:aa13f5c10fe058b066f5fcf68f3bf43bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically configure an owning variable feature layout before bake.  <br /></td></tr>
+<tr class="separator:aa13f5c10fe058b066f5fcf68f3bf43bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d3099f439078e45e47a31c3239beb00" id="r_a5d3099f439078e45e47a31c3239beb00"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a5d3099f439078e45e47a31c3239beb00">hasFeatureLayout</a> () const</td></tr>
+<tr class="memdesc:a5d3099f439078e45e47a31c3239beb00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this database uses an explicitly configured variable layout.  <br /></td></tr>
+<tr class="separator:a5d3099f439078e45e47a31c3239beb00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad13a63a1cb61f2dbbdab34b56835fad8" id="r_ad13a63a1cb61f2dbbdab34b56835fad8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#ad13a63a1cb61f2dbbdab34b56835fad8">setFeatureCurves</a> (std::span&lt; const std::byte &gt; <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, std::span&lt; const std::string &gt; <a class="el" href="OceanSprayBindings_8cpp.html#ad6dfd92ccf0feac258295f908b682fdf">sources</a>)</td></tr>
+<tr class="memdesc:ad13a63a1cb61f2dbbdab34b56835fad8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically copy scalar source curves for the configured layout.  <br /></td></tr>
+<tr class="separator:ad13a63a1cb61f2dbbdab34b56835fad8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a233d59743d0a6fc2a0483d63557bd239" id="r_a233d59743d0a6fc2a0483d63557bd239"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a233d59743d0a6fc2a0483d63557bd239">setFeatureNormalizationRanges</a> (std::span&lt; const <a class="el" href="structeve_1_1animation_1_1MotionNormalizationRange.html">MotionNormalizationRange</a> &gt; ranges)</td></tr>
+<tr class="memdesc:a233d59743d0a6fc2a0483d63557bd239"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically select weighted source ranges used to normalize a variable feature layout.  <br /></td></tr>
+<tr class="separator:a233d59743d0a6fc2a0483d63557bd239"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad7c79ad639da9fd2aed13fba31f1343b" id="r_ad7c79ad639da9fd2aed13fba31f1343b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#ad7c79ad639da9fd2aed13fba31f1343b">setRootBone</a> (int boneIndex)</td></tr>
+<tr class="memdesc:ad7c79ad639da9fd2aed13fba31f1343b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bone used for trajectory / velocity features (default 0). Mixamo clips typically want hips (<code>mixamorig:Hips</code>).  <br /></td></tr>
+<tr class="separator:ad7c79ad639da9fd2aed13fba31f1343b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaba2b199dfeea4af0d306ee952b335b4" id="r_aaba2b199dfeea4af0d306ee952b335b4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#aaba2b199dfeea4af0d306ee952b335b4">getRootBone</a> () const</td></tr>
+<tr class="memdesc:aaba2b199dfeea4af0d306ee952b335b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the root bone.  <br /></td></tr>
+<tr class="separator:aaba2b199dfeea4af0d306ee952b335b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a062a12025e27d153037d1969fb91f8bd" id="r_a062a12025e27d153037d1969fb91f8bd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a062a12025e27d153037d1969fb91f8bd">setRootBoneByName</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a062a12025e27d153037d1969fb91f8bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the root bone by name.  <br /></td></tr>
+<tr class="separator:a062a12025e27d153037d1969fb91f8bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad8718e56659410d175a9c3141341f4ca" id="r_ad8718e56659410d175a9c3141341f4ca"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#ad8718e56659410d175a9c3141341f4ca">addClip</a> (<a class="el" href="classeve_1_1animation_1_1AnimClip.html">AnimClip</a> *<a class="el" href="GraphicsVirtualGeometry_8cpp.html#a30a948bc4ba3defbec563e070a66fbc6">clip</a>)</td></tr>
+<tr class="memdesc:ad8718e56659410d175a9c3141341f4ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds clip.  <br /></td></tr>
+<tr class="separator:ad8718e56659410d175a9c3141341f4ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff47233d6ab752bd14a1ebfff13840f9" id="r_aff47233d6ab752bd14a1ebfff13840f9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#aff47233d6ab752bd14a1ebfff13840f9">getClipCount</a> () const</td></tr>
+<tr class="memdesc:aff47233d6ab752bd14a1ebfff13840f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the clip count.  <br /></td></tr>
+<tr class="separator:aff47233d6ab752bd14a1ebfff13840f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac65330fd021464b5205a871f5bf60056" id="r_ac65330fd021464b5205a871f5bf60056"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#ac65330fd021464b5205a871f5bf60056">bake</a> ()</td></tr>
+<tr class="memdesc:ac65330fd021464b5205a871f5bf60056"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bake all clips into searchable frames. Call after addClip / feature bones.  <br /></td></tr>
+<tr class="separator:ac65330fd021464b5205a871f5bf60056"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f25390f7ea3290d45c4470b2321aa40" id="r_a6f25390f7ea3290d45c4470b2321aa40"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a6f25390f7ea3290d45c4470b2321aa40">isBaked</a> () const</td></tr>
+<tr class="memdesc:a6f25390f7ea3290d45c4470b2321aa40"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when baked.  <br /></td></tr>
+<tr class="separator:a6f25390f7ea3290d45c4470b2321aa40"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4b7b1edd6147867fa84bcb63befa312" id="r_ad4b7b1edd6147867fa84bcb63befa312"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#ad4b7b1edd6147867fa84bcb63befa312">getFrameCount</a> () const</td></tr>
+<tr class="memdesc:ad4b7b1edd6147867fa84bcb63befa312"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the frame count.  <br /></td></tr>
+<tr class="separator:ad4b7b1edd6147867fa84bcb63befa312"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aab4ac7fa8df6c33973a0ef48d5c79ab2" id="r_aab4ac7fa8df6c33973a0ef48d5c79ab2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#aab4ac7fa8df6c33973a0ef48d5c79ab2">getFeatureSize</a> () const</td></tr>
+<tr class="memdesc:aab4ac7fa8df6c33973a0ef48d5c79ab2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the feature size.  <br /></td></tr>
+<tr class="separator:aab4ac7fa8df6c33973a0ef48d5c79ab2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6da4289df7ab57f5951fe21f891f0548" id="r_a6da4289df7ab57f5951fe21f891f0548"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a6da4289df7ab57f5951fe21f891f0548">getFrameTime</a> (int frameIndex) const</td></tr>
+<tr class="memdesc:a6da4289df7ab57f5951fe21f891f0548"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the frame time.  <br /></td></tr>
+<tr class="separator:a6da4289df7ab57f5951fe21f891f0548"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afe878640aede16a19dd4109e53c8afab" id="r_afe878640aede16a19dd4109e53c8afab"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#afe878640aede16a19dd4109e53c8afab">getFrameClipIndex</a> (int frameIndex) const</td></tr>
+<tr class="memdesc:afe878640aede16a19dd4109e53c8afab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the frame clip index.  <br /></td></tr>
+<tr class="separator:afe878640aede16a19dd4109e53c8afab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8a48b6237a196d92665917555314946a" id="r_a8a48b6237a196d92665917555314946a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1AnimClip.html">AnimClip</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a8a48b6237a196d92665917555314946a">getClip</a> (int clipIndex) const</td></tr>
+<tr class="memdesc:a8a48b6237a196d92665917555314946a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the clip.  <br /></td></tr>
+<tr class="separator:a8a48b6237a196d92665917555314946a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a744f7b218206ab26bb27e06510b9987f" id="r_a744f7b218206ab26bb27e06510b9987f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a744f7b218206ab26bb27e06510b9987f">getFeatureBoneCount</a> () const</td></tr>
+<tr class="memdesc:a744f7b218206ab26bb27e06510b9987f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the feature bone count.  <br /></td></tr>
+<tr class="separator:a744f7b218206ab26bb27e06510b9987f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb2a07b4482d8fbd8c024358f1cbf3b6" id="r_acb2a07b4482d8fbd8c024358f1cbf3b6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#acb2a07b4482d8fbd8c024358f1cbf3b6">getFeatureBone</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:acb2a07b4482d8fbd8c024358f1cbf3b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the feature bone.  <br /></td></tr>
+<tr class="separator:acb2a07b4482d8fbd8c024358f1cbf3b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57b0ceac193af44a1abb719ad90c7197" id="r_a57b0ceac193af44a1abb719ad90c7197"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a57b0ceac193af44a1abb719ad90c7197">getFeature</a> (int frameIndex, float *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, int outCount) const</td></tr>
+<tr class="memdesc:a57b0ceac193af44a1abb719ad90c7197"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy feature vector into out[0..featureSize).  <br /></td></tr>
+<tr class="separator:a57b0ceac193af44a1abb719ad90c7197"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51e8acdf802ca3722f1bbef334e412cf" id="r_a51e8acdf802ca3722f1bbef334e412cf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a51e8acdf802ca3722f1bbef334e412cf">normalizeFeature</a> (std::vector&lt; float &gt; &amp;feature) const</td></tr>
+<tr class="memdesc:a51e8acdf802ca3722f1bbef334e412cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Normalize a query with statistics computed by <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#ac65330fd021464b5205a871f5bf60056" title="Bake all clips into searchable frames. Call after addClip / feature bones.">bake()</a>.  <br /></td></tr>
+<tr class="separator:a51e8acdf802ca3722f1bbef334e412cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d577c76c8379326265e6e8bc3bc9b88" id="r_a9d577c76c8379326265e6e8bc3bc9b88"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1animation_1_1MotionDatabase_1_1Frame.html">Frame</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a9d577c76c8379326265e6e8bc3bc9b88">frameAt</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="separator:a9d577c76c8379326265e6e8bc3bc9b88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:ac8fa69e40e8bbc1c58ab62dfb409be81" id="r_ac8fa69e40e8bbc1c58ab62dfb409be81"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#ac8fa69e40e8bbc1c58ab62dfb409be81">MotionMatcher</a></td></tr>
+<tr class="separator:ac8fa69e40e8bbc1c58ab62dfb409be81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Baked motion-matching feature database from one or more AnimClips. Feature layout per frame: [0..1] root velocity xz [2..7] trajectory pos xz at +0.33/+0.66/+1.0s (character space) [8..9] trajectory facing dir xz at +1.0s [10..] selected joint world positions (xyz each) The optional locomotion layout has 19 trajectory and 11 pose dimensions; see <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#ad223fb277d995b21e7f6bac1661bdb00" title="Configure the locomotion layout before baking or creating matchers.">setLocomotionFeatures()</a>. Existing databases retain the basic layout. Script type: <code><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html" title="Baked motion-matching feature database from one or more AnimClips. Feature layout per frame: [0....">MotionDatabase</a></code>. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aeb0ecc320576e69eaa1f23232703d439" name="aeb0ecc320576e69eaa1f23232703d439"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb0ecc320576e69eaa1f23232703d439">&#9670;&#160;</a></span>MotionDatabase() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::animation::MotionDatabase::MotionDatabase </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> *&#160;</td>
+          <td class="paramname"><em>skeleton</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Motion database. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html#a44d26194685931ff9c09672982daddba">eve::animation::AnimSkeleton::getBoneCount()</a>, and <a class="el" href="classeve_1_1animation_1_1AnimPose.html#aeea32fec7441e303ac3c6216448d4e33">eve::animation::AnimPose::resize()</a>.</p>
+
+</div>
+</div>
+<a id="aecd0041a37021054830ae507a5f64f86" name="aecd0041a37021054830ae507a5f64f86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecd0041a37021054830ae507a5f64f86">&#9670;&#160;</a></span>~MotionDatabase()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::animation::MotionDatabase::~MotionDatabase </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Motion database. </p>
+
+</div>
+</div>
+<a id="a100fb2811dd7aa99fdff211f935768b7" name="a100fb2811dd7aa99fdff211f935768b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a100fb2811dd7aa99fdff211f935768b7">&#9670;&#160;</a></span>MotionDatabase() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::animation::MotionDatabase::MotionDatabase </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html">MotionDatabase</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ad8718e56659410d175a9c3141341f4ca" name="ad8718e56659410d175a9c3141341f4ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8718e56659410d175a9c3141341f4ca">&#9670;&#160;</a></span>addClip()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::MotionDatabase::addClip </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1AnimClip.html">AnimClip</a> *&#160;</td>
+          <td class="paramname"><em>clip</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adds clip. </p>
+
+<p class="reference">References <a class="el" href="GraphicsVirtualGeometry_8cpp.html#a30a948bc4ba3defbec563e070a66fbc6">clip</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a6bf4a6aba74de54b7118fdad0c68ade6" name="a6bf4a6aba74de54b7118fdad0c68ade6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bf4a6aba74de54b7118fdad0c68ade6">&#9670;&#160;</a></span>addFeatureBone()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::MotionDatabase::addFeatureBone </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>boneIndex</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Include bone world position in pose features (by index). </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, and <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html#a44d26194685931ff9c09672982daddba">eve::animation::AnimSkeleton::getBoneCount()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#aadbec4520c558175161489b7220cd909">addFeatureBoneByName()</a>, <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#ac65330fd021464b5205a871f5bf60056">bake()</a>, and <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>.</p>
+
+</div>
+</div>
+<a id="aadbec4520c558175161489b7220cd909" name="aadbec4520c558175161489b7220cd909"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aadbec4520c558175161489b7220cd909">&#9670;&#160;</a></span>addFeatureBoneByName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::MotionDatabase::addFeatureBoneByName </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adds feature bone by name. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a6bf4a6aba74de54b7118fdad0c68ade6">addFeatureBone()</a>, <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html#af18ed708e13e9f78c16631f3bfacbde0">eve::animation::AnimSkeleton::findBone()</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>.</p>
+
+</div>
+</div>
+<a id="ac65330fd021464b5205a871f5bf60056" name="ac65330fd021464b5205a871f5bf60056"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac65330fd021464b5205a871f5bf60056">&#9670;&#160;</a></span>bake()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::MotionDatabase::bake </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bake all clips into searchable frames. Call after addClip / feature bones. </p>
+<p>Uses up to eight native threads for 16 or more clips; frame and normalization order match serial baking exactly. Borrowed skeleton and clips must remain immutable until this synchronous owner-thread call returns. No callbacks or retained jobs. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a6bf4a6aba74de54b7118fdad0c68ade6">addFeatureBone()</a>, <a class="el" href="GraphicsVirtualGeometry_8cpp.html#a30a948bc4ba3defbec563e070a66fbc6">clip</a>, <a class="el" href="structeve_1_1animation_1_1MotionDatabase_1_1Frame.html#a14bd032c38dbcc6563a7db4a6622faa7">eve::animation::MotionDatabase::Frame::clipIndex</a>, <a class="el" href="namespaceeve_1_1animation.html#a2bb8f1b2a8247164df8df1b64307c624a2cb4d4a3f8dacd623fa045a44febd476">eve::animation::Curve</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>, <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html#a44d26194685931ff9c09672982daddba">eve::animation::AnimSkeleton::getBoneCount()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a51e8acdf802ca3722f1bbef334e412cf">normalizeFeature()</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="namespaceeve_1_1animation_1_1detail.html#aeb23cd640e13b7228f8e79b9bfaef637">eve::animation::detail::parallelAnimationItems()</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a0b872fb569a8d6ca3c6e55e3d7182e57">rate</a>, and <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a9d577c76c8379326265e6e8bc3bc9b88" name="a9d577c76c8379326265e6e8bc3bc9b88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d577c76c8379326265e6e8bc3bc9b88">&#9670;&#160;</a></span>frameAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1animation_1_1MotionDatabase_1_1Frame.html">MotionDatabase::Frame</a> &amp; eve::animation::MotionDatabase::frameAt </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#ad4b7b1edd6147867fa84bcb63befa312">getFrameCount()</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a57b0ceac193af44a1abb719ad90c7197">getFeature()</a>, <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#afe878640aede16a19dd4109e53c8afab">getFrameClipIndex()</a>, <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a6da4289df7ab57f5951fe21f891f0548">getFrameTime()</a>, <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a02924aa1d6fc0be68d1e400cdc64fe38">eve::animation::MotionMatcher::search()</a>, and <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a5a22ef876d349a8af90e19061242eb83">eve::animation::MotionMatcher::setCandidateRanges()</a>.</p>
+
+</div>
+</div>
+<a id="a8a48b6237a196d92665917555314946a" name="a8a48b6237a196d92665917555314946a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a48b6237a196d92665917555314946a">&#9670;&#160;</a></span>getClip()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1AnimClip.html">AnimClip</a> * eve::animation::MotionDatabase::getClip </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>clipIndex</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the clip. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#aff47233d6ab752bd14a1ebfff13840f9">getClipCount()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a02924aa1d6fc0be68d1e400cdc64fe38">eve::animation::MotionMatcher::search()</a>, and <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a5a22ef876d349a8af90e19061242eb83">eve::animation::MotionMatcher::setCandidateRanges()</a>.</p>
+
+</div>
+</div>
+<a id="aff47233d6ab752bd14a1ebfff13840f9" name="aff47233d6ab752bd14a1ebfff13840f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff47233d6ab752bd14a1ebfff13840f9">&#9670;&#160;</a></span>getClipCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::MotionDatabase::getClipCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the clip count. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>, <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a8a48b6237a196d92665917555314946a">getClip()</a>, and <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a5a22ef876d349a8af90e19061242eb83">eve::animation::MotionMatcher::setCandidateRanges()</a>.</p>
+
+</div>
+</div>
+<a id="a57b0ceac193af44a1abb719ad90c7197" name="a57b0ceac193af44a1abb719ad90c7197"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57b0ceac193af44a1abb719ad90c7197">&#9670;&#160;</a></span>getFeature()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::MotionDatabase::getFeature </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>frameIndex</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>outCount</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy feature vector into out[0..featureSize). </p>
+
+<p class="reference">References <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a9d577c76c8379326265e6e8bc3bc9b88">frameAt()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, and <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>.</p>
+
+</div>
+</div>
+<a id="acb2a07b4482d8fbd8c024358f1cbf3b6" name="acb2a07b4482d8fbd8c024358f1cbf3b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb2a07b4482d8fbd8c024358f1cbf3b6">&#9670;&#160;</a></span>getFeatureBone()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::MotionDatabase::getFeatureBone </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the feature bone. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a744f7b218206ab26bb27e06510b9987f">getFeatureBoneCount()</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a744f7b218206ab26bb27e06510b9987f" name="a744f7b218206ab26bb27e06510b9987f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a744f7b218206ab26bb27e06510b9987f">&#9670;&#160;</a></span>getFeatureBoneCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::MotionDatabase::getFeatureBoneCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the feature bone count. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>, and <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#acb2a07b4482d8fbd8c024358f1cbf3b6">getFeatureBone()</a>.</p>
+
+</div>
+</div>
+<a id="aab4ac7fa8df6c33973a0ef48d5c79ab2" name="aab4ac7fa8df6c33973a0ef48d5c79ab2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab4ac7fa8df6c33973a0ef48d5c79ab2">&#9670;&#160;</a></span>getFeatureSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::MotionDatabase::getFeatureSize </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the feature size. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>.</p>
+
+</div>
+</div>
+<a id="afe878640aede16a19dd4109e53c8afab" name="afe878640aede16a19dd4109e53c8afab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe878640aede16a19dd4109e53c8afab">&#9670;&#160;</a></span>getFrameClipIndex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::MotionDatabase::getFrameClipIndex </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>frameIndex</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the frame clip index. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1animation_1_1MotionDatabase_1_1Frame.html#a14bd032c38dbcc6563a7db4a6622faa7">eve::animation::MotionDatabase::Frame::clipIndex</a>, and <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a9d577c76c8379326265e6e8bc3bc9b88">frameAt()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>, <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#aafb0f592d8a42f1493e9581fabbbd801">eve::animation::MotionMatcher::getMatchedClipIndex()</a>, and <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a02924aa1d6fc0be68d1e400cdc64fe38">eve::animation::MotionMatcher::search()</a>.</p>
+
+</div>
+</div>
+<a id="ad4b7b1edd6147867fa84bcb63befa312" name="ad4b7b1edd6147867fa84bcb63befa312"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4b7b1edd6147867fa84bcb63befa312">&#9670;&#160;</a></span>getFrameCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::MotionDatabase::getFrameCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the frame count. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>, <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a9d577c76c8379326265e6e8bc3bc9b88">frameAt()</a>, <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a02924aa1d6fc0be68d1e400cdc64fe38">eve::animation::MotionMatcher::search()</a>, and <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a5a22ef876d349a8af90e19061242eb83">eve::animation::MotionMatcher::setCandidateRanges()</a>.</p>
+
+</div>
+</div>
+<a id="a6da4289df7ab57f5951fe21f891f0548" name="a6da4289df7ab57f5951fe21f891f0548"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6da4289df7ab57f5951fe21f891f0548">&#9670;&#160;</a></span>getFrameTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::MotionDatabase::getFrameTime </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>frameIndex</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the frame time. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a9d577c76c8379326265e6e8bc3bc9b88">frameAt()</a>, and <a class="el" href="structeve_1_1animation_1_1MotionDatabase_1_1Frame.html#a622ebb3fb05949b737784937f428527a">eve::animation::MotionDatabase::Frame::time</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>, and <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a02924aa1d6fc0be68d1e400cdc64fe38">eve::animation::MotionMatcher::search()</a>.</p>
+
+</div>
+</div>
+<a id="aaba2b199dfeea4af0d306ee952b335b4" name="aaba2b199dfeea4af0d306ee952b335b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaba2b199dfeea4af0d306ee952b335b4">&#9670;&#160;</a></span>getRootBone()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::MotionDatabase::getRootBone </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the root bone. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>, and <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a146be0cb99f6a0fe3ccbbf87eaf5c650">eve::animation::MotionMatcher::setFeatureQuery()</a>.</p>
+
+</div>
+</div>
+<a id="a548ea9be45d12d548ebcf66fd3ff4a35" name="a548ea9be45d12d548ebcf66fd3ff4a35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a548ea9be45d12d548ebcf66fd3ff4a35">&#9670;&#160;</a></span>getSkeleton()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> * eve::animation::MotionDatabase::getSkeleton </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the skeleton. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a11363d1e49c27895ed084feb84cc348e">eve::animation::MotionMatcher::MotionMatcher()</a>.</p>
+
+</div>
+</div>
+<a id="a5d3099f439078e45e47a31c3239beb00" name="a5d3099f439078e45e47a31c3239beb00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d3099f439078e45e47a31c3239beb00">&#9670;&#160;</a></span>hasFeatureLayout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::animation::MotionDatabase::hasFeatureLayout </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether this database uses an explicitly configured variable layout. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>, <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a5101ec09ce8be0eed2bac54a5fe6c4c2">eve::animation::MotionMatcher::setQueryPose()</a>, and <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#aa75f1d70bc9b065e206dee4921ef9ba7">eve::animation::MotionMatcher::setTrajectory()</a>.</p>
+
+</div>
+</div>
+<a id="ac8aa7e16a481e23cacf965abf06e71f2" name="ac8aa7e16a481e23cacf965abf06e71f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8aa7e16a481e23cacf965abf06e71f2">&#9670;&#160;</a></span>hasLocomotionFeatures()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::animation::MotionDatabase::hasLocomotionFeatures </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether this database uses the 30-dimensional locomotion layout. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>, <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a02924aa1d6fc0be68d1e400cdc64fe38">eve::animation::MotionMatcher::search()</a>, <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a6c456dd9a626a7a0bca046ea87e77597">eve::animation::MotionMatcher::setLocomotionQuery()</a>, <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a5101ec09ce8be0eed2bac54a5fe6c4c2">eve::animation::MotionMatcher::setQueryPose()</a>, and <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#aa75f1d70bc9b065e206dee4921ef9ba7">eve::animation::MotionMatcher::setTrajectory()</a>.</p>
+
+</div>
+</div>
+<a id="a6f25390f7ea3290d45c4470b2321aa40" name="a6f25390f7ea3290d45c4470b2321aa40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f25390f7ea3290d45c4470b2321aa40">&#9670;&#160;</a></span>isBaked()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::animation::MotionDatabase::isBaked </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when baked. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>, <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a02924aa1d6fc0be68d1e400cdc64fe38">eve::animation::MotionMatcher::search()</a>, <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a5a22ef876d349a8af90e19061242eb83">eve::animation::MotionMatcher::setCandidateRanges()</a>, and <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a146be0cb99f6a0fe3ccbbf87eaf5c650">eve::animation::MotionMatcher::setFeatureQuery()</a>.</p>
+
+</div>
+</div>
+<a id="a51e8acdf802ca3722f1bbef334e412cf" name="a51e8acdf802ca3722f1bbef334e412cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51e8acdf802ca3722f1bbef334e412cf">&#9670;&#160;</a></span>normalizeFeature()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::MotionDatabase::normalizeFeature </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; float &gt; &amp;&#160;</td>
+          <td class="paramname"><em>feature</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Normalize a query with statistics computed by <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#ac65330fd021464b5205a871f5bf60056" title="Bake all clips into searchable frames. Call after addClip / feature bones.">bake()</a>. </p>
+
+<p class="reference">References <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#ac65330fd021464b5205a871f5bf60056">bake()</a>, and <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a146be0cb99f6a0fe3ccbbf87eaf5c650">eve::animation::MotionMatcher::setFeatureQuery()</a>.</p>
+
+</div>
+</div>
+<a id="a9d6d30a61787357b121ed75975f1a6e6" name="a9d6d30a61787357b121ed75975f1a6e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d6d30a61787357b121ed75975f1a6e6">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1MotionDatabase.html">MotionDatabase</a> &amp; eve::animation::MotionDatabase::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html">MotionDatabase</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad13a63a1cb61f2dbbdab34b56835fad8" name="ad13a63a1cb61f2dbbdab34b56835fad8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad13a63a1cb61f2dbbdab34b56835fad8">&#9670;&#160;</a></span>setFeatureCurves()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::animation::MotionDatabase::setFeatureCurves </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const std::byte &gt;&#160;</td>
+          <td class="paramname"><em>bytes</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const std::string &gt;&#160;</td>
+          <td class="paramname"><em>sources</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically copy scalar source curves for the configured layout. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bytes</td><td>Borrowed EVFC/1 bytes for this synchronous call only; decoded data is owned. </td></tr>
+    <tr><td class="paramname">sources</td><td>Borrowed source names in exact database clip order; names are copied. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Applied, or InvalidArgument preserving the previous curve data.</dd></dl>
+<p>Call after adding all clips and configuring the layout, before bake. Every clip must resolve to a source record; absent channels evaluate to zero. Clips and skeleton remain caller-owned. No callbacks or retained input pointers. @thread Owner thread, outside bake/search; not reentrant. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="OceanSprayBindings_8cpp.html#ad6dfd92ccf0feac258295f908b682fdf">sources</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>.</p>
+
+</div>
+</div>
+<a id="aa13f5c10fe058b066f5fcf68f3bf43bf" name="aa13f5c10fe058b066f5fcf68f3bf43bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa13f5c10fe058b066f5fcf68f3bf43bf">&#9670;&#160;</a></span>setFeatureLayout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::animation::MotionDatabase::setFeatureLayout </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1animation_1_1MotionFeatureLayout.html">MotionFeatureLayout</a> &amp;&#160;</td>
+          <td class="paramname"><em>layout</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically configure an owning variable feature layout before bake. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">layout</td><td>Borrowed only for this call; all channels and strings are copied. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Applied, or InvalidArgument preserving the previous configuration.</dd></dl>
+<p>Rejects invalid bones, axes, weights, times and unsupported pose offsets. Skeleton and clips remain borrowed, immutable and caller-owned throughout bake and matching. Configure before constructing any matcher. Reconfiguration after bake is rejected. No callbacks or retained input pointers. @thread Owner thread, outside bake/search; not reentrant. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve_1_1animation.html#a32b8a2d521fd3b2246975be77a5eb0cea76a40e4f974fd895a0a2598c1cee28b4">eve::animation::Character</a>, <a class="el" href="namespaceeve_1_1animation.html#a32b8a2d521fd3b2246975be77a5eb0cea481c481246e60dab7fec4c802d56fee9">eve::animation::Continuing</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="namespaceeve_1_1animation.html#a2bb8f1b2a8247164df8df1b64307c624a2cb4d4a3f8dacd623fa045a44febd476">eve::animation::Curve</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html#a44d26194685931ff9c09672982daddba">eve::animation::AnimSkeleton::getBoneCount()</a>, <a class="el" href="StandardAbilities_8cpp.html#a7b41888e3725e9b18cbb88bc14e557ff">group</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="FloorTextures_8cpp.html#accc3e5dba688a899c37c57e53edddb7f">layout</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="namespaceeve_1_1animation.html#a55e3f647e7082b3008003958776ac33aa8109c9c9d6a2ca3bec3e006fe51a5f3e">eve::animation::Pose</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="namespaceeve_1_1animation.html#a55e3f647e7082b3008003958776ac33aa2c1f43c429c5e00feaef7ba3327375dc">eve::animation::Trajectory</a>, and <a class="el" href="namespaceeve_1_1animation.html#a2bb8f1b2a8247164df8df1b64307c624a88156d46910a2d733443c339a9231d12">eve::animation::Velocity</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a233d59743d0a6fc2a0483d63557bd239" name="a233d59743d0a6fc2a0483d63557bd239"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a233d59743d0a6fc2a0483d63557bd239">&#9670;&#160;</a></span>setFeatureNormalizationRanges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt; eve::animation::MotionDatabase::setFeatureNormalizationRanges </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1animation_1_1MotionNormalizationRange.html">MotionNormalizationRange</a> &gt;&#160;</td>
+          <td class="paramname"><em>ranges</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically select weighted source ranges used to normalize a variable feature layout. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ranges</td><td>Borrowed only for this call and copied in order. Duplicate and overlapping ranges deliberately contribute again, matching multiple source database entries. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Number of sampled feature rows that will contribute, or InvalidArgument while preserving the previous configuration.</dd></dl>
+<p>Requires a configured unbaked variable layout and existing clips. Each finite nonnegative inclusive interval must address a clip and contain at least one layout-rate sample. Empty input, more than 100000 ranges or more than 100 million contributing rows reject. Omit this call to normalize over every baked frame once. Inputs are owned after copy; the borrowed clips and skeleton remain caller-owned and immutable through bake/matching. @thread Owner thread before bake; synchronous, no callbacks or reentrancy. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="GraphicsVirtualGeometry_8cpp.html#a30a948bc4ba3defbec563e070a66fbc6">clip</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Glitch_8cpp.html#a72e27dee31b1c4c6a504fbed29542d97">last</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="LanguageIndex_8cpp.html#ad73a08b362d03aef0cbf46e78c9c0631">range</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a0b872fb569a8d6ca3c6e55e3d7182e57">rate</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>.</p>
+
+</div>
+</div>
+<a id="ad223fb277d995b21e7f6bac1661bdb00" name="ad223fb277d995b21e7f6bac1661bdb00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad223fb277d995b21e7f6bac1661bdb00">&#9670;&#160;</a></span>setLocomotionFeatures()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::animation::MotionDatabase::setLocomotionFeatures </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>leftFoot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>rightFoot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>pelvis</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configure the locomotion layout before baking or creating matchers. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">leftFoot</td><td>Left foot bone index. </td></tr>
+    <tr><td class="paramname">rightFoot</td><td>Right foot bone index. </td></tr>
+    <tr><td class="paramname">pelvis</td><td>Pelvis bone index; local +Z is its heading axis (Y-up assets). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Applied, or InvalidArgument without changing the database.</dd></dl>
+<p>Uses relative feet position, character-space feet velocities, pelvis heading, and trajectory at -0.05, 0, 0.35, 0.7, 1 seconds. Selects channel-wise mean-deviation normalization with a shared feet-velocity group. Bone IDs must be distinct and valid. Reconfiguration after bake is rejected. Borrowed skeleton/clips remain caller-owned and immutable during bake and playback. @thread Owner thread; no callbacks, reentrancy or retained input pointers. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a58fb98effd5fe6180e79cd9cfc3fd6de">bones</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html#a44d26194685931ff9c09672982daddba">eve::animation::AnimSkeleton::getBoneCount()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>.</p>
+
+</div>
+</div>
+<a id="ad7c79ad639da9fd2aed13fba31f1343b" name="ad7c79ad639da9fd2aed13fba31f1343b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7c79ad639da9fd2aed13fba31f1343b">&#9670;&#160;</a></span>setRootBone()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::MotionDatabase::setRootBone </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>boneIndex</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bone used for trajectory / velocity features (default 0). Mixamo clips typically want hips (<code>mixamorig:Hips</code>). </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html#a44d26194685931ff9c09672982daddba">eve::animation::AnimSkeleton::getBoneCount()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>, and <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#a062a12025e27d153037d1969fb91f8bd">setRootBoneByName()</a>.</p>
+
+</div>
+</div>
+<a id="a062a12025e27d153037d1969fb91f8bd" name="a062a12025e27d153037d1969fb91f8bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a062a12025e27d153037d1969fb91f8bd">&#9670;&#160;</a></span>setRootBoneByName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::MotionDatabase::setRootBoneByName </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the root bone by name. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html#af18ed708e13e9f78c16631f3bfacbde0">eve::animation::AnimSkeleton::findBone()</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, and <a class="el" href="classeve_1_1animation_1_1MotionDatabase.html#ad7c79ad639da9fd2aed13fba31f1343b">setRootBone()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ace3e52a48b7d547becad847314c7a503">eve::animation::exposeMotionMatcherBindings()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="ac8fa69e40e8bbc1c58ab62dfb409be81" name="ac8fa69e40e8bbc1c58ab62dfb409be81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8fa69e40e8bbc1c58ab62dfb409be81">&#9670;&#160;</a></span>MotionMatcher</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html">MotionMatcher</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/animation/<a class="el" href="MotionDatabase_8h.html">MotionDatabase.h</a></li>
+<li>src/modules/animation/<a class="el" href="MotionBuilder_8cpp.html">MotionBuilder.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

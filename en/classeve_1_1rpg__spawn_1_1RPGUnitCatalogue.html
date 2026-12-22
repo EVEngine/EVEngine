@@ -1,0 +1,384 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rpg_spawn::RPGUnitCatalogue Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rpg__spawn.html">rpg_spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue.html">RPGUnitCatalogue</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rpg_spawn::RPGUnitCatalogue Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Strict RPG unit codec over the existing shared Definitions registry. @ownership Registry is genuinely shared with the content host; no second mutable recipe catalogue. @thread Content/simulation owner thread; no script or user callbacks.  
+ <a href="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue.html#details">More...</a></p>
+
+<p><code>#include &lt;RPGUnitCatalogue.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::rpg_spawn::RPGUnitCatalogue:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue.png" usemap="#eve::rpg_5Fspawn::RPGUnitCatalogue_map" alt=""/>
+  <map id="eve::rpg_5Fspawn::RPGUnitCatalogue_map" name="eve::rpg_5Fspawn::RPGUnitCatalogue_map">
+<area href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html" title="Domain-owned synchronous reference validator used only during compilation. @ownership Borrowed for co..." alt="eve::spawn::IUnitDefinitionResolver" shape="rect" coords="0,0,210,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:abc29d285c98ce4ee9c628afdb12f1a52" id="r_abc29d285c98ce4ee9c628afdb12f1a52"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue.html#abc29d285c98ce4ee9c628afdb12f1a52">RPGUnitCatalogue</a> (std::shared_ptr&lt; <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html">definitions::DefinitionRegistry</a> &gt; <a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>)</td></tr>
+<tr class="memdesc:abc29d285c98ce4ee9c628afdb12f1a52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind the canonical content registry; a null registry makes operations fail explicitly.  <br /></td></tr>
+<tr class="separator:abc29d285c98ce4ee9c628afdb12f1a52"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94c421994bc2727f08bd17164e7f14a3" id="r_a94c421994bc2727f08bd17164e7f14a3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue.html#a94c421994bc2727f08bd17164e7f14a3">publish</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)</td></tr>
+<tr class="memdesc:a94c421994bc2727f08bd17164e7f14a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate eve.rpg.unit/v1 and atomically publish its canonical source.  <br /></td></tr>
+<tr class="separator:a94c421994bc2727f08bd17164e7f14a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d65418d0d6b880f8850d95e2cb5e3eb" id="r_a7d65418d0d6b880f8850d95e2cb5e3eb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rpg__spawn_1_1UnitRecipe.html">UnitRecipe</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue.html#a7d65418d0d6b880f8850d95e2cb5e3eb">resolve</a> (const <a class="el" href="classeve_1_1DefinitionRef.html">DefinitionRef</a> &amp;<a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>) const</td></tr>
+<tr class="memdesc:a7d65418d0d6b880f8850d95e2cb5e3eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve a generation-qualified owning unit recipe without creating an actor.  <br /></td></tr>
+<tr class="separator:a7d65418d0d6b880f8850d95e2cb5e3eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7863a19b89ecf915701438f12d7d0471" id="r_a7863a19b89ecf915701438f12d7d0471"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue.html#a7863a19b89ecf915701438f12d7d0471">validate</a> (const <a class="el" href="classeve_1_1DefinitionRef.html">DefinitionRef</a> &amp;<a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>) const override</td></tr>
+<tr class="memdesc:a7863a19b89ecf915701438f12d7d0471"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate the referenced unit without retaining a registry borrow. @cost Linear recipe parsing and skill lookup, paid at content/map admission.  <br /></td></tr>
+<tr class="separator:a7863a19b89ecf915701438f12d7d0471"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1spawn_1_1IUnitDefinitionResolver"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1spawn_1_1IUnitDefinitionResolver')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html">eve::spawn::IUnitDefinitionResolver</a></td></tr>
+<tr class="memitem:a5c0f0025f494077b4de4bb12104550ef inherit pub_methods_classeve_1_1spawn_1_1IUnitDefinitionResolver" id="r_a5c0f0025f494077b4de4bb12104550ef"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html#a5c0f0025f494077b4de4bb12104550ef">~IUnitDefinitionResolver</a> ()=default</td></tr>
+<tr class="memdesc:a5c0f0025f494077b4de4bb12104550ef inherit pub_methods_classeve_1_1spawn_1_1IUnitDefinitionResolver"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release the resolver interface.  <br /></td></tr>
+<tr class="separator:a5c0f0025f494077b4de4bb12104550ef inherit pub_methods_classeve_1_1spawn_1_1IUnitDefinitionResolver"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a6db77a738948ca9b8d66e17c670ba6e1" id="r_a6db77a738948ca9b8d66e17c670ba6e1"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rpg__spawn_1_1UnitRecipe.html">UnitRecipe</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue.html#a6db77a738948ca9b8d66e17c670ba6e1">prepareCaptured</a> (const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)</td></tr>
+<tr class="memdesc:a6db77a738948ca9b8d66e17c670ba6e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compile an exact archived eve.rpg.unit/v1 record without accessing or publishing a unit registry.  <br /></td></tr>
+<tr class="separator:a6db77a738948ca9b8d66e17c670ba6e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a12c8d630c480d1aa511a69a39413b653" id="r_a12c8d630c480d1aa511a69a39413b653"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rpg__spawn_1_1UnitRecipe.html">UnitRecipe</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue.html#a12c8d630c480d1aa511a69a39413b653">prepareCaptured</a> (const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, const <a class="el" href="classeve_1_1rpg_1_1SkillContent.html">rpg::SkillContent</a> &amp;<a class="el" href="RPGBalance_8cpp.html#a3109130c87e89ed528619efb5a0d876a">skills</a>)</td></tr>
+<tr class="memdesc:a12c8d630c480d1aa511a69a39413b653"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admit an exact unit revision against archived skill facts, without accessing live registries. @ownership Borrows source/content synchronously and returns owning immutable recipe facts. @thread Content owner thread, no callbacks or publication; other metadata/unknown-field rules match prepareCaptured.  <br /></td></tr>
+<tr class="separator:a12c8d630c480d1aa511a69a39413b653"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Strict RPG unit codec over the existing shared Definitions registry. @ownership Registry is genuinely shared with the content host; no second mutable recipe catalogue. @thread Content/simulation owner thread; no script or user callbacks. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="abc29d285c98ce4ee9c628afdb12f1a52" name="abc29d285c98ce4ee9c628afdb12f1a52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc29d285c98ce4ee9c628afdb12f1a52">&#9670;&#160;</a></span>RPGUnitCatalogue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg_spawn::RPGUnitCatalogue::RPGUnitCatalogue </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html">definitions::DefinitionRegistry</a> &gt;&#160;</td>
+          <td class="paramname"><em>registry</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bind the canonical content registry; a null registry makes operations fail explicitly. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a6db77a738948ca9b8d66e17c670ba6e1" name="a6db77a738948ca9b8d66e17c670ba6e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6db77a738948ca9b8d66e17c670ba6e1">&#9670;&#160;</a></span>prepareCaptured() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rpg__spawn_1_1UnitRecipe.html">UnitRecipe</a> &gt; eve::rpg_spawn::RPGUnitCatalogue::prepareCaptured </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compile an exact archived eve.rpg.unit/v1 record without accessing or publishing a unit registry. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">source</td><td>Borrowed immutable archive record; type/key/version/generation and JSON must agree. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Owning recipe with archived provenance, not proof that its handle is current in any live registry. @ownership Retains copied canonical source and compiled member only; no registry or record references. @thread Content owner thread; the joint save's RPG skill content must already be admitted and stable. No callbacks or entity/capability publication. Missing skills fail rather than substituting another skill. @cost Full strict parse, canonical encoding and recipe allocation per archived revision; share the result. </dd></dl>
+
+<p class="reference">References <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue.html#a7d65418d0d6b880f8850d95e2cb5e3eb">resolve()</a>.</p>
+
+</div>
+</div>
+<a id="a12c8d630c480d1aa511a69a39413b653" name="a12c8d630c480d1aa511a69a39413b653"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12c8d630c480d1aa511a69a39413b653">&#9670;&#160;</a></span>prepareCaptured() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rpg__spawn_1_1UnitRecipe.html">UnitRecipe</a> &gt; eve::rpg_spawn::RPGUnitCatalogue::prepareCaptured </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg_1_1SkillContent.html">rpg::SkillContent</a> &amp;&#160;</td>
+          <td class="paramname"><em>skills</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Admit an exact unit revision against archived skill facts, without accessing live registries. @ownership Borrows source/content synchronously and returns owning immutable recipe facts. @thread Content owner thread, no callbacks or publication; other metadata/unknown-field rules match prepareCaptured. </p>
+<dl class="section return"><dt>Returns</dt><dd>Canonical recipe or schema/reference failure, with no current-content fallback. @cost Full unit parse and canonical member validation per archived revision; share admitted results. </dd></dl>
+
+<p class="reference">References <a class="el" href="RPGBalance_8cpp.html#a3109130c87e89ed528619efb5a0d876a">skills</a>, and <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>.</p>
+
+</div>
+</div>
+<a id="a94c421994bc2727f08bd17164e7f14a3" name="a94c421994bc2727f08bd17164e7f14a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94c421994bc2727f08bd17164e7f14a3">&#9670;&#160;</a></span>publish()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rpg_spawn::RPGUnitCatalogue::publish </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate eve.rpg.unit/v1 and atomically publish its canonical source. </p>
+<dl class="section return"><dt>Returns</dt><dd>Success or failure preserving the previous definition. @cost Linear in source fields plus skill lookup, once per asset publication. </dd></dl>
+
+<p class="reference">References <a class="el" href="PluginProject_8cpp.html#a626fbf21737ffee7b3c1dbc7af729378">diagnostic</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="TiledSpawnImport_8cpp.html#a121f5baa8b18e4788f879d4eb687e731">existing</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="ParticleBakeRecording_8cpp.html#ab641a5e13bdc1be37aacbc14c3d4235a">recipe</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a7d65418d0d6b880f8850d95e2cb5e3eb" name="a7d65418d0d6b880f8850d95e2cb5e3eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d65418d0d6b880f8850d95e2cb5e3eb">&#9670;&#160;</a></span>resolve()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rpg__spawn_1_1UnitRecipe.html">UnitRecipe</a> &gt; eve::rpg_spawn::RPGUnitCatalogue::resolve </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1DefinitionRef.html">DefinitionRef</a> &amp;&#160;</td>
+          <td class="paramname"><em>reference</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolve a generation-qualified owning unit recipe without creating an actor. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning recipe or structured schema/reference failure. @cost Linear in recipe data, amortized once per prepared spawn batch member. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue.html#a6db77a738948ca9b8d66e17c670ba6e1">prepareCaptured()</a>, <a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a2782c4707c245684aa95545098e1b70b">eve::TypeMismatch</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue.html#a7863a19b89ecf915701438f12d7d0471">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a7863a19b89ecf915701438f12d7d0471" name="a7863a19b89ecf915701438f12d7d0471"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7863a19b89ecf915701438f12d7d0471">&#9670;&#160;</a></span>validate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rpg_spawn::RPGUnitCatalogue::validate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1DefinitionRef.html">DefinitionRef</a> &amp;&#160;</td>
+          <td class="paramname"><em>reference</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Validate the referenced unit without retaining a registry borrow. @cost Linear recipe parsing and skill lookup, paid at content/map admission. </p>
+
+<p>Implements <a class="el" href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html#aad02ba5dedbfe153ff5a67d723c1cfd8">eve::spawn::IUnitDefinitionResolver</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue.html#a7d65418d0d6b880f8850d95e2cb5e3eb">resolve()</a>, <a class="el" href="RoadPresetDocument_8cpp.html#a81c8a7a43eff63cf5a8f8bd49bfb2617">resolved</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/rpg/spawn/<a class="el" href="RPGUnitCatalogue_8h.html">RPGUnitCatalogue.h</a></li>
+<li>src/modules/rpg/spawn/<a class="el" href="RPGUnitCatalogue_8cpp.html">RPGUnitCatalogue.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

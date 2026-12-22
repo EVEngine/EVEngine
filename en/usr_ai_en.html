@@ -1,0 +1,177 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: AI and MCP</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">AI and MCP</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1>AI and MCP: Getting Started</h1>
+<p><a class="el" href="usr_guide_en.html">User guide</a> · <a class="el" href="usr_examples_en.html">Examples</a> · <a class="el" href="usr_faq_en.html">FAQ</a></p>
+<p>EVEngine has two desktop MCP entry points: a running game, and a native host that can create editor windows. Use the API catalog supplied with your engine version; ask <code>eve_api_search</code> / <code>eve_api_get</code> before assuming a script method exists. The full <a href="https://github.com/EVEngine/EVEngine/blob/dev/docs/dev/AI与MCP支持.md">protocol design</a> remains available in Chinese.</p>
+<h2>Connect to a running game</h2>
+<p>Start a game with its MCP service enabled. From the SDK directory, using the bundled reference game:</p>
+<div class="fragment"><div class="line">bin/eve run --debug --mcp-port=7529 share/eve/examples/basic</div>
+</div><!-- fragment --><p>On Windows use <code>bin\eve.exe</code>. For repository examples, use their repository paths with a matching runtime. Keep this game process running while the client connects.</p>
+<p>A client that launches MCP servers over standard input/output can use the shipped Node bridge. The SDK installs it at <code>share/eve/ai/eve-mcp/server.js</code>; the source tree has <code>tools/eve-mcp/server.js</code>. Install Node.js when using this bridge. For clients accepting an <code>mcpServers</code> configuration, adapt this example with an absolute bridge path:</p>
+<div class="fragment"><div class="line">{</div>
+<div class="line">  &quot;mcpServers&quot;: {</div>
+<div class="line">    &quot;evengine&quot;: {</div>
+<div class="line">      &quot;command&quot;: &quot;node&quot;,</div>
+<div class="line">      &quot;args&quot;: [&quot;/absolute/path/to/sdk/share/eve/ai/eve-mcp/server.js&quot;],</div>
+<div class="line">      &quot;env&quot;: {</div>
+<div class="line">        &quot;EVE_MCP_HOST&quot;: &quot;127.0.0.1&quot;,</div>
+<div class="line">        &quot;EVE_MCP_PORT&quot;: &quot;7529&quot;</div>
+<div class="line">      }</div>
+<div class="line">    }</div>
+<div class="line">  }</div>
+<div class="line">}</div>
+</div><!-- fragment --><p>Use your client's own settings format if it differs. Windows paths in JSON need doubled backslashes or forward slashes. Read the <a href="https://github.com/EVEngine/EVEngine/blob/dev/tools/eve-mcp/README.md">bridge README</a> for connection options and tools.</p>
+<p>Start with <code>eve_status</code> and error inspection. Debug tools can pause, evaluate scripts and capture development snapshots. For structured gameplay, follow <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/ai-game/README.en.md">AI Game</a>: its <code>eve_play</code> requests use declared operations and observations rather than arbitrary evaluation. Call <code>tools/list</code> to discover what this engine/session actually exposes.</p>
+<p>Before generating card or visual-novel artwork, call <code>eve_asset_kit_list</code> / <code>eve_asset_kit_get</code> / <code>eve_asset_kit_resolve</code> (or read <code>share/eve/ai/asset-kits/</code> / <code>python3 scripts/asset_kits.py</code>) for engine-owned pixel sizes, aspect ratios, alpha rules and path templates — do not invent Unity/Godot texture dimensions. Internal pipelines should follow <code>share/eve/ai/asset-kits/INTEGRATION.md</code>.</p>
+<h2>Launch a native editor host</h2>
+<p>The engine can serve MCP directly, without the Node bridge or a running game:</p>
+<div class="fragment"><div class="line">eve mcp --root /absolute/path/to/project</div>
+</div><!-- fragment --><p>Configure your client's server command as the absolute <code>eve</code> executable and arguments <code>mcp</code>, <code>--root</code>, and your project path. Standard output carries the MCP protocol; diagnostics belong on standard error. For a TCP client, use:</p>
+<div class="fragment"><div class="line">eve mcp --port 7531 --root examples/ai-editor</div>
+</div><!-- fragment --><p>The host starts without a window. Its <code>eve_host_*</code> tools can create windows, apply JSON editor views, register Squirrel view models, inspect interaction events, capture images and save editors in the project. Creating/rendering windows requires a desktop display and graphics driver. This host path is not supported on Android, iOS or the browser.</p>
+<p>Follow <a href="https://github.com/EVEngine/EVEngine/blob/dev/examples/ai-editor/README.en.md">AI Editor</a> for a reproducible Discover → Modify → Run → Observe → Verify loop. Its Python driver exercises the host without an LLM. A script-level assertion alone does not prove that rendering or user interaction worked; inspect the corresponding capture and events.</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><b>Executable not found:</b> use absolute engine and bridge paths; GUI clients may have a different <code>PATH</code> from your terminal.</li>
+<li><b>Connection refused:</b> start the game first and match <code>--mcp-port</code> to <code>EVE_MCP_PORT</code>. The native standard-I/O host needs no TCP bridge.</li>
+<li><b>Unknown tool or method:</b> check <code>tools/list</code>, the matching SDK catalog and the example's source revision.</li>
+<li><b>Missing files:</b> pass the correct game directory or host <code>--root</code>; most examples are not bundled in the SDK.</li>
+<li><b>No image:</b> verify the desktop graphics environment. A host starting without a window is expected; window creation is a separate operation.</li>
+<li><b>Unexpected restored state:</b> checkpoints and debug snapshots have explicit state boundaries. Read <a class="el" href="usr_save_en.html">saving games</a> and the chosen example's limitations before using them as player saves. </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

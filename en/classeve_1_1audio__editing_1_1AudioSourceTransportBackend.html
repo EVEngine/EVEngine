@@ -1,0 +1,479 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::audio_editing::AudioSourceTransportBackend Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1audio__editing.html">audio_editing</a></li><li class="navelem"><a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTransportBackend.html">AudioSourceTransportBackend</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1audio__editing_1_1AudioSourceTransportBackend-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::audio_editing::AudioSourceTransportBackend Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Non-owning transport backend for a live OpenAL-backed audio Source.  
+ <a href="classeve_1_1audio__editing_1_1AudioSourceTransportBackend.html#details">More...</a></p>
+
+<p><code>#include &lt;AudioTransport.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::audio_editing::AudioSourceTransportBackend:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1audio__editing_1_1AudioSourceTransportBackend.png" usemap="#eve::audio_5Fediting::AudioSourceTransportBackend_map" alt=""/>
+  <map id="eve::audio_5Fediting::AudioSourceTransportBackend_map" name="eve::audio_5Fediting::AudioSourceTransportBackend_map">
+<area href="classeve_1_1audio__editing_1_1IAudioTransportBackend.html" title="Minimal playback backend boundary used by the deterministic transport controller." alt="eve::audio_editing::IAudioTransportBackend" shape="rect" coords="0,0,297,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ad4ddccdcab92ebc8ff6063fdd2007267" id="r_ad4ddccdcab92ebc8ff6063fdd2007267"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTransportBackend.html#ad4ddccdcab92ebc8ff6063fdd2007267">AudioSourceTransportBackend</a> (<a class="el" href="classeve_1_1audio_1_1Source.html">audio::Source</a> *<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)</td></tr>
+<tr class="memdesc:ad4ddccdcab92ebc8ff6063fdd2007267"><td class="mdescLeft">&#160;</td><td class="mdescRight">Audio source transport backend.  <br /></td></tr>
+<tr class="separator:ad4ddccdcab92ebc8ff6063fdd2007267"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51f96b7d247d5bc3e84f5047a581cb13" id="r_a51f96b7d247d5bc3e84f5047a581cb13"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTransportBackend.html#a51f96b7d247d5bc3e84f5047a581cb13">play</a> () override</td></tr>
+<tr class="memdesc:a51f96b7d247d5bc3e84f5047a581cb13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Play.  <br /></td></tr>
+<tr class="separator:a51f96b7d247d5bc3e84f5047a581cb13"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36782cc64d7592eedd04cf0b960aa2d1" id="r_a36782cc64d7592eedd04cf0b960aa2d1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTransportBackend.html#a36782cc64d7592eedd04cf0b960aa2d1">pause</a> () override</td></tr>
+<tr class="memdesc:a36782cc64d7592eedd04cf0b960aa2d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pause.  <br /></td></tr>
+<tr class="separator:a36782cc64d7592eedd04cf0b960aa2d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25a047bd37613b8bf5bec20e985433d8" id="r_a25a047bd37613b8bf5bec20e985433d8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTransportBackend.html#a25a047bd37613b8bf5bec20e985433d8">stop</a> () override</td></tr>
+<tr class="memdesc:a25a047bd37613b8bf5bec20e985433d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stops .  <br /></td></tr>
+<tr class="separator:a25a047bd37613b8bf5bec20e985433d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae158724b7e028afe0107c56fbf443516" id="r_ae158724b7e028afe0107c56fbf443516"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTransportBackend.html#ae158724b7e028afe0107c56fbf443516">seek</a> (double seconds) override</td></tr>
+<tr class="memdesc:ae158724b7e028afe0107c56fbf443516"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seeks .  <br /></td></tr>
+<tr class="separator:ae158724b7e028afe0107c56fbf443516"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a474ad7cb9df2cd6167094b2dacee269f" id="r_a474ad7cb9df2cd6167094b2dacee269f"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTransportBackend.html#a474ad7cb9df2cd6167094b2dacee269f">tell</a> () const override</td></tr>
+<tr class="memdesc:a474ad7cb9df2cd6167094b2dacee269f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tell.  <br /></td></tr>
+<tr class="separator:a474ad7cb9df2cd6167094b2dacee269f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a31ecdaa8e956416c14da0d7759fdea00" id="r_a31ecdaa8e956416c14da0d7759fdea00"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTransportBackend.html#a31ecdaa8e956416c14da0d7759fdea00">duration</a> () const override</td></tr>
+<tr class="memdesc:a31ecdaa8e956416c14da0d7759fdea00"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Duration.html" title="Signed, fixed-resolution simulation duration in nanoseconds.">Duration</a>.  <br /></td></tr>
+<tr class="separator:a31ecdaa8e956416c14da0d7759fdea00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa98e63ae888b9db216eae775799ecc9e" id="r_aa98e63ae888b9db216eae775799ecc9e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTransportBackend.html#aa98e63ae888b9db216eae775799ecc9e">playing</a> () const override</td></tr>
+<tr class="memdesc:aa98e63ae888b9db216eae775799ecc9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Playing.  <br /></td></tr>
+<tr class="separator:aa98e63ae888b9db216eae775799ecc9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea7d8a9cad443f63f3de17f86e89c980" id="r_aea7d8a9cad443f63f3de17f86e89c980"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editing_1_1AudioSourceTransportBackend.html#aea7d8a9cad443f63f3de17f86e89c980">setNativeLooping</a> (bool <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>) override</td></tr>
+<tr class="memdesc:aea7d8a9cad443f63f3de17f86e89c980"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the native looping.  <br /></td></tr>
+<tr class="separator:aea7d8a9cad443f63f3de17f86e89c980"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1audio__editing_1_1IAudioTransportBackend"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1audio__editing_1_1IAudioTransportBackend')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1audio__editing_1_1IAudioTransportBackend.html">eve::audio_editing::IAudioTransportBackend</a></td></tr>
+<tr class="memitem:addbafc50b897006968a68e69c9516448 inherit pub_methods_classeve_1_1audio__editing_1_1IAudioTransportBackend" id="r_addbafc50b897006968a68e69c9516448"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1audio__editing_1_1IAudioTransportBackend.html#addbafc50b897006968a68e69c9516448">~IAudioTransportBackend</a> ()=default</td></tr>
+<tr class="memdesc:addbafc50b897006968a68e69c9516448 inherit pub_methods_classeve_1_1audio__editing_1_1IAudioTransportBackend"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1audio__editing_1_1IAudioTransportBackend.html" title="Minimal playback backend boundary used by the deterministic transport controller.">IAudioTransportBackend</a> resources.  <br /></td></tr>
+<tr class="separator:addbafc50b897006968a68e69c9516448 inherit pub_methods_classeve_1_1audio__editing_1_1IAudioTransportBackend"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Non-owning transport backend for a live OpenAL-backed audio Source. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ad4ddccdcab92ebc8ff6063fdd2007267" name="ad4ddccdcab92ebc8ff6063fdd2007267"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4ddccdcab92ebc8ff6063fdd2007267">&#9670;&#160;</a></span>AudioSourceTransportBackend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::audio_editing::AudioSourceTransportBackend::AudioSourceTransportBackend </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1audio_1_1Source.html">audio::Source</a> *&#160;</td>
+          <td class="paramname"><em>source</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Audio source transport backend. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a31ecdaa8e956416c14da0d7759fdea00" name="a31ecdaa8e956416c14da0d7759fdea00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31ecdaa8e956416c14da0d7759fdea00">&#9670;&#160;</a></span>duration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::audio_editing::AudioSourceTransportBackend::duration </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1Duration.html" title="Signed, fixed-resolution simulation duration in nanoseconds.">Duration</a>. </p>
+
+<p>Implements <a class="el" href="classeve_1_1audio__editing_1_1IAudioTransportBackend.html#a6e64b52094591d21ce9c2f188f097693">eve::audio_editing::IAudioTransportBackend</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio_1_1Source.html#aaedcc8b30b58f7eecc716a14f5e717da">eve::audio::Source::getDuration()</a>.</p>
+
+</div>
+</div>
+<a id="a36782cc64d7592eedd04cf0b960aa2d1" name="a36782cc64d7592eedd04cf0b960aa2d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36782cc64d7592eedd04cf0b960aa2d1">&#9670;&#160;</a></span>pause()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::audio_editing::AudioSourceTransportBackend::pause </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pause. </p>
+
+<p>Implements <a class="el" href="classeve_1_1audio__editing_1_1IAudioTransportBackend.html#a8c6a44feab034fcc7ec0b609873b91b3">eve::audio_editing::IAudioTransportBackend</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio_1_1Source.html#a27ae36ab2b728a7c081d7ee6106b1998">eve::audio::Source::pause()</a>.</p>
+
+</div>
+</div>
+<a id="a51f96b7d247d5bc3e84f5047a581cb13" name="a51f96b7d247d5bc3e84f5047a581cb13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51f96b7d247d5bc3e84f5047a581cb13">&#9670;&#160;</a></span>play()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::audio_editing::AudioSourceTransportBackend::play </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Play. </p>
+
+<p>Implements <a class="el" href="classeve_1_1audio__editing_1_1IAudioTransportBackend.html#a039e125c4ab99349e1a1e974db63c773">eve::audio_editing::IAudioTransportBackend</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio_1_1Source.html#a0eaa9c696e0e22a002aaca19b30e062f">eve::audio::Source::play()</a>.</p>
+
+</div>
+</div>
+<a id="aa98e63ae888b9db216eae775799ecc9e" name="aa98e63ae888b9db216eae775799ecc9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa98e63ae888b9db216eae775799ecc9e">&#9670;&#160;</a></span>playing()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::audio_editing::AudioSourceTransportBackend::playing </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Playing. </p>
+
+<p>Implements <a class="el" href="classeve_1_1audio__editing_1_1IAudioTransportBackend.html#ac05bb021690461f4f3f08cf60f57c35c">eve::audio_editing::IAudioTransportBackend</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio_1_1Source.html#a683e67912deeec0d9a0a173ec3b0fc8f">eve::audio::Source::isPlaying()</a>.</p>
+
+</div>
+</div>
+<a id="ae158724b7e028afe0107c56fbf443516" name="ae158724b7e028afe0107c56fbf443516"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae158724b7e028afe0107c56fbf443516">&#9670;&#160;</a></span>seek()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::audio_editing::AudioSourceTransportBackend::seek </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>seconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Seeks . </p>
+
+<p>Implements <a class="el" href="classeve_1_1audio__editing_1_1IAudioTransportBackend.html#a8fbcc7078653556a794d44d88db48bcf">eve::audio_editing::IAudioTransportBackend</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio_1_1Source.html#ad5388b1e80f0c2849cde1c029f4b08c2">eve::audio::Source::seek()</a>.</p>
+
+</div>
+</div>
+<a id="aea7d8a9cad443f63f3de17f86e89c980" name="aea7d8a9cad443f63f3de17f86e89c980"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea7d8a9cad443f63f3de17f86e89c980">&#9670;&#160;</a></span>setNativeLooping()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::audio_editing::AudioSourceTransportBackend::setNativeLooping </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>enabled</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the native looping. </p>
+
+<p>Implements <a class="el" href="classeve_1_1audio__editing_1_1IAudioTransportBackend.html#a01eb8075dff391ce2ddd127f2efe2fde">eve::audio_editing::IAudioTransportBackend</a>.</p>
+
+<p class="reference">References <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>, and <a class="el" href="classeve_1_1audio_1_1Source.html#adf5fd5c4a6a69319df05ddebfa7fad0a">eve::audio::Source::setLooping()</a>.</p>
+
+</div>
+</div>
+<a id="a25a047bd37613b8bf5bec20e985433d8" name="a25a047bd37613b8bf5bec20e985433d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25a047bd37613b8bf5bec20e985433d8">&#9670;&#160;</a></span>stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::audio_editing::AudioSourceTransportBackend::stop </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stops . </p>
+
+<p>Implements <a class="el" href="classeve_1_1audio__editing_1_1IAudioTransportBackend.html#a9889f072bdf161ca4a223431e8aa9a0b">eve::audio_editing::IAudioTransportBackend</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio_1_1Source.html#a934d18b2e9e82ddc6b5d90ddb1fb4e8c">eve::audio::Source::stop()</a>.</p>
+
+</div>
+</div>
+<a id="a474ad7cb9df2cd6167094b2dacee269f" name="a474ad7cb9df2cd6167094b2dacee269f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a474ad7cb9df2cd6167094b2dacee269f">&#9670;&#160;</a></span>tell()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::audio_editing::AudioSourceTransportBackend::tell </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tell. </p>
+
+<p>Implements <a class="el" href="classeve_1_1audio__editing_1_1IAudioTransportBackend.html#af89a392d74b9438f0888e4e2e6f29d1a">eve::audio_editing::IAudioTransportBackend</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1audio_1_1Source.html#ab3113e0de07e3ffbb21e4ca88d362253">eve::audio::Source::tell()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/audio/editing/<a class="el" href="AudioTransport_8h.html">AudioTransport.h</a></li>
+<li>src/modules/audio/editing/<a class="el" href="AudioTransportRuntime_8cpp.html">AudioTransportRuntime.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

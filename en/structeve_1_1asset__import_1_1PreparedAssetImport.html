@@ -1,0 +1,231 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::asset_import::PreparedAssetImport Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1asset__import.html">asset_import</a></li><li class="navelem"><a class="el" href="structeve_1_1asset__import_1_1PreparedAssetImport.html">PreparedAssetImport</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1asset__import_1_1PreparedAssetImport-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::asset_import::PreparedAssetImport Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning, validated source archive candidate not yet published to disk/database.  
+ <a href="structeve_1_1asset__import_1_1PreparedAssetImport.html#details">More...</a></p>
+
+<p><code>#include &lt;AssetImporter.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:aeddce8f0834c8d92053aba5626111384" id="r_aeddce8f0834c8d92053aba5626111384"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1asset_1_1EvaManifest.html">asset::EvaManifest</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__import_1_1PreparedAssetImport.html#aeddce8f0834c8d92053aba5626111384">manifest</a></td></tr>
+<tr class="separator:aeddce8f0834c8d92053aba5626111384"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9af2cb9938debf77c33b2c1500a16176" id="r_a9af2cb9938debf77c33b2c1500a16176"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1asset_1_1EvaArchiveEntry.html">asset::EvaArchiveEntry</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__import_1_1PreparedAssetImport.html#a9af2cb9938debf77c33b2c1500a16176">entries</a></td></tr>
+<tr class="separator:a9af2cb9938debf77c33b2c1500a16176"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2043884956db259535f8c6c5ea6f1a78" id="r_a2043884956db259535f8c6c5ea6f1a78"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1asset__import_1_1ImportFinding.html">ImportFinding</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__import_1_1PreparedAssetImport.html#a2043884956db259535f8c6c5ea6f1a78">findings</a></td></tr>
+<tr class="separator:a2043884956db259535f8c6c5ea6f1a78"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:accdf34eab9c8575b892d4a15378dc2b6" id="r_accdf34eab9c8575b892d4a15378dc2b6"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1asset__import_1_1ImportSourceMapping.html">ImportSourceMapping</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__import_1_1PreparedAssetImport.html#accdf34eab9c8575b892d4a15378dc2b6">sourceMappings</a></td></tr>
+<tr class="separator:accdf34eab9c8575b892d4a15378dc2b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning, validated source archive candidate not yet published to disk/database. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a9af2cb9938debf77c33b2c1500a16176" name="a9af2cb9938debf77c33b2c1500a16176"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9af2cb9938debf77c33b2c1500a16176">&#9670;&#160;</a></span>entries</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1asset_1_1EvaArchiveEntry.html">asset::EvaArchiveEntry</a>&gt; eve::asset_import::PreparedAssetImport::entries</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1asset__import.html#a671bd71e5e773f7f6182a25f4677b86d">eve::asset_import::prepareUnityVegetationConversionBatch()</a>.</p>
+
+</div>
+</div>
+<a id="a2043884956db259535f8c6c5ea6f1a78" name="a2043884956db259535f8c6c5ea6f1a78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2043884956db259535f8c6c5ea6f1a78">&#9670;&#160;</a></span>findings</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1asset__import_1_1ImportFinding.html">ImportFinding</a>&gt; eve::asset_import::PreparedAssetImport::findings</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1asset__import.html#a671bd71e5e773f7f6182a25f4677b86d">eve::asset_import::prepareUnityVegetationConversionBatch()</a>.</p>
+
+</div>
+</div>
+<a id="aeddce8f0834c8d92053aba5626111384" name="aeddce8f0834c8d92053aba5626111384"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeddce8f0834c8d92053aba5626111384">&#9670;&#160;</a></span>manifest</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1asset_1_1EvaManifest.html">asset::EvaManifest</a> eve::asset_import::PreparedAssetImport::manifest</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1asset__import_1_1structured__detail.html#a4de3b581579417a263e390258ba3f0c2">eve::asset_import::structured_detail::packageModel()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a060f62191e8cc80146c4abb3012d378d">eve::asset_import::prepareCanonicalTerrainImport()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#aec8cb4ae4eddbd7ea13dadc73c2073be">eve::asset_import::prepareGltfImport()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#adce1b9dcc49c61d13207726c9a864ce0">eve::asset_import::prepareImageImport()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a15aaeaab7a8df646cf251fba1feaaf45">eve::asset_import::prepareLegacyAnimationImport()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a708ba1dcd62baed17ce4f16a02edd8b7">eve::asset_import::prepareShaderImport()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a3ea7d82853e26908e952538857d0c5e3">eve::asset_import::prepareUnityCollection()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#ac3f5c56ea67970e7b44449094e041e04">eve::asset_import::prepareUnityFbx()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a6b918e52edb90035e63c9348b2d1a297">eve::asset_import::prepareUnityNativeVolumeTexture()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a3a906b503ebb526cdc16e79041d22bd8">eve::asset_import::prepareUnityPrefab()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#abe589a2b04b5134a02cee8ca1f665647">eve::asset_import::prepareUnitySpriteAnimation()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a671bd71e5e773f7f6182a25f4677b86d">eve::asset_import::prepareUnityVegetationConversionBatch()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a3be42ed6a8b55b716ea7d456c6263337">eve::asset_import::prepareUnityVegetationConversionImport()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a81df5ee8aaf006c2f939ad10d13730d0">eve::asset_import::prepareUnityVegetationMaterial()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a7c5abb0b03747110415cbce823b67ad9">eve::asset_import::prepareUnityVegetationPreset()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a692fb5ef1d52852d6320ec0244976a6c">eve::asset_import::prepareUnityVegetationScene()</a>, and <a class="el" href="namespaceeve_1_1asset__import.html#ae46f06c76302928f599aeea5f7357f6a">eve::asset_import::prepareUnrealM4Import()</a>.</p>
+
+</div>
+</div>
+<a id="accdf34eab9c8575b892d4a15378dc2b6" name="accdf34eab9c8575b892d4a15378dc2b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accdf34eab9c8575b892d4a15378dc2b6">&#9670;&#160;</a></span>sourceMappings</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1asset__import_1_1ImportSourceMapping.html">ImportSourceMapping</a>&gt; eve::asset_import::PreparedAssetImport::sourceMappings</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1asset__import.html#a671bd71e5e773f7f6182a25f4677b86d">eve::asset_import::prepareUnityVegetationConversionBatch()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/asset/import/<a class="el" href="AssetImporter_8h.html">AssetImporter.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

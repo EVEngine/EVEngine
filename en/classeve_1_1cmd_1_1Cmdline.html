@@ -1,0 +1,985 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::cmd::Cmdline Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1cmd.html">cmd</a></li><li class="navelem"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html">Cmdline</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="#pro-methods">Protected Member Functions</a> &#124;
+<a href="#pro-static-methods">Static Protected Member Functions</a> &#124;
+<a href="#pro-attribs">Protected Attributes</a> &#124;
+<a href="classeve_1_1cmd_1_1Cmdline-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::cmd::Cmdline Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>命令行模块（eve.cmd）：run / build / package / test / zip / dev-server 等子命令入口。  
+ <a href="classeve_1_1cmd_1_1Cmdline.html#details">More...</a></p>
+
+<p><code>#include &lt;cmdline.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::cmd::Cmdline:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1cmd_1_1Cmdline.png" usemap="#eve::cmd::Cmdline_map" alt=""/>
+  <map id="eve::cmd::Cmdline_map" name="eve::cmd::Cmdline_map">
+<area href="classeve_1_1Module.html" title="EVENGINE_API_FOUNDATION public API." alt="eve::Module" shape="rect" coords="0,0,113,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a62535dfec65ff51ae639c8229d24b519" id="r_a62535dfec65ff51ae639c8229d24b519"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a62535dfec65ff51ae639c8229d24b519">Module_REG</a> (<a class="el" href="classeve_1_1cmd_1_1Cmdline.html">Cmdline</a>)</td></tr>
+<tr class="separator:a62535dfec65ff51ae639c8229d24b519"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af2375d459a537e9f61de6afa8472327f" id="r_af2375d459a537e9f61de6afa8472327f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#af2375d459a537e9f61de6afa8472327f">Run</a> (std::string <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, std::string <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, bool debug=false, int dapPort=0, int mcpPort=0, std::string devServer=&quot;&quot;)</td></tr>
+<tr class="memdesc:af2375d459a537e9f61de6afa8472327f"><td class="mdescLeft">&#160;</td><td class="mdescRight">运行游戏（debug 时附加 DAP/MCP 端口）。  <br /></td></tr>
+<tr class="separator:af2375d459a537e9f61de6afa8472327f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a80b61ce2628bcc727c2f4cb010d0b3f1" id="r_a80b61ce2628bcc727c2f4cb010d0b3f1"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a80b61ce2628bcc727c2f4cb010d0b3f1">Build</a> (std::string <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, std::string <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, std::string platform, std::string sdkRoot=&quot;&quot;, bool debug=false)</td></tr>
+<tr class="memdesc:a80b61ce2628bcc727c2f4cb010d0b3f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assemble a game using installed Android or Apple SDK tooling.  <br /></td></tr>
+<tr class="separator:a80b61ce2628bcc727c2f4cb010d0b3f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a906c300510fa3be254f8f17212ff7170" id="r_a906c300510fa3be254f8f17212ff7170"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a906c300510fa3be254f8f17212ff7170">Package</a> (std::string <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, std::string <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, std::string sdk)</td></tr>
+<tr class="memdesc:a906c300510fa3be254f8f17212ff7170"><td class="mdescLeft">&#160;</td><td class="mdescRight">把游戏打包为单个可执行文件 / APK。  <br /></td></tr>
+<tr class="separator:a906c300510fa3be254f8f17212ff7170"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe4a219c8d27aa47e8e7e60f4bba4c50" id="r_abe4a219c8d27aa47e8e7e60f4bba4c50"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#abe4a219c8d27aa47e8e7e60f4bba4c50">Test</a> (std::string <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>)</td></tr>
+<tr class="memdesc:abe4a219c8d27aa47e8e7e60f4bba4c50"><td class="mdescLeft">&#160;</td><td class="mdescRight">运行项目测试。  <br /></td></tr>
+<tr class="separator:abe4a219c8d27aa47e8e7e60f4bba4c50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f61e1535d02b69bf41122afc5dfed0b" id="r_a6f61e1535d02b69bf41122afc5dfed0b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a6f61e1535d02b69bf41122afc5dfed0b">McpHost</a> (std::string <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, int port)</td></tr>
+<tr class="memdesc:a6f61e1535d02b69bf41122afc5dfed0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">无头 MCP 宿主：stdio（默认）或 TCP，供 AI 代理驱动。  <br /></td></tr>
+<tr class="separator:a6f61e1535d02b69bf41122afc5dfed0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a00a677538406aea8f34ef4f84b06f004" id="r_a00a677538406aea8f34ef4f84b06f004"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a00a677538406aea8f34ef4f84b06f004">LanguageServer</a> (std::string <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>)</td></tr>
+<tr class="memdesc:a00a677538406aea8f34ef4f84b06f004"><td class="mdescLeft">&#160;</td><td class="mdescRight">EveScript Language Server Protocol stdio host (devtools LanguageServer).  <br /></td></tr>
+<tr class="separator:a00a677538406aea8f34ef4f84b06f004"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e40939ef63fc63c58bd80a0aabf355c" id="r_a6e40939ef63fc63c58bd80a0aabf355c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a6e40939ef63fc63c58bd80a0aabf355c">Zip</a> (std::string <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>)</td></tr>
+<tr class="memdesc:a6e40939ef63fc63c58bd80a0aabf355c"><td class="mdescLeft">&#160;</td><td class="mdescRight">把当前目录打成 .eve 压缩包。  <br /></td></tr>
+<tr class="separator:a6e40939ef63fc63c58bd80a0aabf355c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2ce6d97c8a6243e2318f0772edc2d667" id="r_a2ce6d97c8a6243e2318f0772edc2d667"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a2ce6d97c8a6243e2318f0772edc2d667">DevServer</a> (std::string <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, int port=8765)</td></tr>
+<tr class="memdesc:a2ce6d97c8a6243e2318f0772edc2d667"><td class="mdescLeft">&#160;</td><td class="mdescRight">启动热重载开发服务器。  <br /></td></tr>
+<tr class="separator:a2ce6d97c8a6243e2318f0772edc2d667"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57e27bc79e77bbb976342c9c81e9b058" id="r_a57e27bc79e77bbb976342c9c81e9b058"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a57e27bc79e77bbb976342c9c81e9b058">Get</a> (std::string url)</td></tr>
+<tr class="memdesc:a57e27bc79e77bbb976342c9c81e9b058"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取第三方源码。  <br /></td></tr>
+<tr class="separator:a57e27bc79e77bbb976342c9c81e9b058"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f65988c6b923ea5379a4bf496e0add5" id="r_a1f65988c6b923ea5379a4bf496e0add5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a1f65988c6b923ea5379a4bf496e0add5">Clean</a> (std::string <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>)</td></tr>
+<tr class="memdesc:a1f65988c6b923ea5379a4bf496e0add5"><td class="mdescLeft">&#160;</td><td class="mdescRight">清理项目并移除内部产物。  <br /></td></tr>
+<tr class="separator:a1f65988c6b923ea5379a4bf496e0add5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a02325a0f0a721b30b3f61d4800d52616" id="r_a02325a0f0a721b30b3f61d4800d52616"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a02325a0f0a721b30b3f61d4800d52616">Doc</a> (std::string <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, bool noOpen=false)</td></tr>
+<tr class="memdesc:a02325a0f0a721b30b3f61d4800d52616"><td class="mdescLeft">&#160;</td><td class="mdescRight">显示模块/函数/类型的文档。  <br /></td></tr>
+<tr class="separator:a02325a0f0a721b30b3f61d4800d52616"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30d4b82f2b00988b17fda27167023e5b" id="r_a30d4b82f2b00988b17fda27167023e5b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a30d4b82f2b00988b17fda27167023e5b">Create</a> (std::string <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, std::string <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a30d4b82f2b00988b17fda27167023e5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建新项目。  <br /></td></tr>
+<tr class="separator:a30d4b82f2b00988b17fda27167023e5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a932d5c96989544f21122bb372cba76e2" id="r_a932d5c96989544f21122bb372cba76e2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a932d5c96989544f21122bb372cba76e2">runArgs</a> (unsigned argcIn, char **argvIn)</td></tr>
+<tr class="memdesc:a932d5c96989544f21122bb372cba76e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析并执行传入的 argv。  <br /></td></tr>
+<tr class="separator:a932d5c96989544f21122bb372cba76e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7fcb75e583939ea0a3a273bc8292084a" id="r_a7fcb75e583939ea0a3a273bc8292084a"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a7fcb75e583939ea0a3a273bc8292084a">getArgv</a> (unsigned <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>)</td></tr>
+<tr class="memdesc:a7fcb75e583939ea0a3a273bc8292084a"><td class="mdescLeft">&#160;</td><td class="mdescRight">第 i 个原始 argv（physfs 文件系统用）。  <br /></td></tr>
+<tr class="separator:a7fcb75e583939ea0a3a273bc8292084a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a4175b21e1dc828a78da69878e88985" id="r_a1a4175b21e1dc828a78da69878e88985"><td class="memItemLeft" align="right" valign="top">unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a1a4175b21e1dc828a78da69878e88985">getArgc</a> ()</td></tr>
+<tr class="memdesc:a1a4175b21e1dc828a78da69878e88985"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the argc.  <br /></td></tr>
+<tr class="separator:a1a4175b21e1dc828a78da69878e88985"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1Module"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1Module')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1Module.html">eve::Module</a></td></tr>
+<tr class="memitem:ab848c8cbc6dab360eb5d37945c8b0111 inherit pub_methods_classeve_1_1Module" id="r_ab848c8cbc6dab360eb5d37945c8b0111"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Module.html#ab848c8cbc6dab360eb5d37945c8b0111">~Module</a> ()</td></tr>
+<tr class="memdesc:ab848c8cbc6dab360eb5d37945c8b0111 inherit pub_methods_classeve_1_1Module"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Module.html" title="EVENGINE_API_FOUNDATION public API.">Module</a>.  <br /></td></tr>
+<tr class="separator:ab848c8cbc6dab360eb5d37945c8b0111 inherit pub_methods_classeve_1_1Module"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae00d561f21eef86f21d032b53ca84da0 inherit pub_methods_classeve_1_1Module" id="r_ae00d561f21eef86f21d032b53ca84da0"><td class="memItemLeft" align="right" valign="top">virtual std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Module.html#ae00d561f21eef86f21d032b53ca84da0">getName</a> () const =0</td></tr>
+<tr class="memdesc:ae00d561f21eef86f21d032b53ca84da0 inherit pub_methods_classeve_1_1Module"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the name.  <br /></td></tr>
+<tr class="separator:ae00d561f21eef86f21d032b53ca84da0 inherit pub_methods_classeve_1_1Module"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a16f8f059af1df4763f83d5bb6be11fe8" id="r_a16f8f059af1df4763f83d5bb6be11fe8"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a16f8f059af1df4763f83d5bb6be11fe8">get_remaining</a> (CLI::App *<a class="el" href="Achievement_8cpp.html#a020c193a82d20482db5e835758dbdd9c">sub</a>, std::string default_path=&quot;.&quot;)</td></tr>
+<tr class="memdesc:a16f8f059af1df4763f83d5bb6be11fe8"><td class="mdescLeft">&#160;</td><td class="mdescRight">子命令剩余位置参数。  <br /></td></tr>
+<tr class="separator:a16f8f059af1df4763f83d5bb6be11fe8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a6cae1e161340cfee592f343d29a4204a" id="r_a6cae1e161340cfee592f343d29a4204a"><td class="memItemLeft" align="right" valign="top">friend&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a6cae1e161340cfee592f343d29a4204a">Register</a></td></tr>
+<tr class="separator:a6cae1e161340cfee592f343d29a4204a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Protected Member Functions</h2></td></tr>
+<tr class="memitem:acee281fcc6ca0d624ed2a4d1333b2dda" id="r_acee281fcc6ca0d624ed2a4d1333b2dda"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#acee281fcc6ca0d624ed2a4d1333b2dda">Cmdline</a> ()</td></tr>
+<tr class="memdesc:acee281fcc6ca0d624ed2a4d1333b2dda"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html" title="命令行模块（eve.cmd）：run / build / package / test / zip / dev-server 等子命令入口。">Cmdline</a>.  <br /></td></tr>
+<tr class="separator:acee281fcc6ca0d624ed2a4d1333b2dda"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-static-methods" name="pro-static-methods"></a>
+Static Protected Member Functions</h2></td></tr>
+<tr class="memitem:aa652d7be03a13bd327701aee5680671a" id="r_aa652d7be03a13bd327701aee5680671a"><td class="memItemLeft" align="right" valign="top">static std::vector&lt; std::function&lt; <a class="el" href="structeve_1_1cmd_1_1Handler.html">Handler</a> *()&gt; &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#aa652d7be03a13bd327701aee5680671a">handers</a> ()</td></tr>
+<tr class="separator:aa652d7be03a13bd327701aee5680671a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc070b6a407654c21d8b2309405a4279" id="r_abc070b6a407654c21d8b2309405a4279"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#abc070b6a407654c21d8b2309405a4279">registerCmd</a> (std::function&lt; <a class="el" href="structeve_1_1cmd_1_1Handler.html">Handler</a> *()&gt; <a class="el" href="McpScriptTools_8cpp.html#a7a3867dc9cbde6b5fbe3e46574df9627">handler</a>)</td></tr>
+<tr class="memdesc:abc070b6a407654c21d8b2309405a4279"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers cmd.  <br /></td></tr>
+<tr class="separator:abc070b6a407654c21d8b2309405a4279"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
+Protected Attributes</h2></td></tr>
+<tr class="memitem:a3fa2b1004bd2d7ea2e26b82eadb84497" id="r_a3fa2b1004bd2d7ea2e26b82eadb84497"><td class="memItemLeft" align="right" valign="top">unsigned&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a3fa2b1004bd2d7ea2e26b82eadb84497">argc</a></td></tr>
+<tr class="separator:a3fa2b1004bd2d7ea2e26b82eadb84497"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab86618669edd39a54d06db609aa499f6" id="r_ab86618669edd39a54d06db609aa499f6"><td class="memItemLeft" align="right" valign="top">char **&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html#ab86618669edd39a54d06db609aa499f6">argv</a></td></tr>
+<tr class="separator:ab86618669edd39a54d06db609aa499f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>命令行模块（eve.cmd）：run / build / package / test / zip / dev-server 等子命令入口。 </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="acee281fcc6ca0d624ed2a4d1333b2dda" name="acee281fcc6ca0d624ed2a4d1333b2dda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acee281fcc6ca0d624ed2a4d1333b2dda">&#9670;&#160;</a></span>Cmdline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::cmd::Cmdline::Cmdline </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1cmd_1_1Cmdline.html" title="命令行模块（eve.cmd）：run / build / package / test / zip / dev-server 等子命令入口。">Cmdline</a>. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a80b61ce2628bcc727c2f4cb010d0b3f1" name="a80b61ce2628bcc727c2f4cb010d0b3f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80b61ce2628bcc727c2f4cb010d0b3f1">&#9670;&#160;</a></span>Build()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::cmd::Cmdline::Build </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>output</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>platform</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>sdkRoot</em> = <code>&quot;&quot;</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>debug</em> = <code>false</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Assemble a game using installed Android or Apple SDK tooling. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>Owning game-directory path; requires config.nut and main.nut. </td></tr>
+    <tr><td class="paramname">output</td><td>Owning output path; Apple output must be new and outside both inputs. </td></tr>
+    <tr><td class="paramname">platform</td><td>Target platform name (android, macos or ios). </td></tr>
+    <tr><td class="paramname">sdkRoot</td><td>Owning SDK path; empty selects the host/installed target SDK. </td></tr>
+    <tr><td class="paramname">debug</td><td>Android build variant; Apple configuration comes from its SDK. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="namespaceCLI.html">CLI</a> exit status: zero on success, nonzero with a diagnostic on failure. @ownership Inputs are passed by value and retained only during this synchronous call. @thread Caller thread; external packaging processes finish before this call returns. @cost Disk work scales with game and SDK runtime size; amortize per packaged build. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Apple signing options are supplied through the build subcommand's <a class="el" href="namespaceCLI.html">CLI</a> handler. </dd></dl>
+
+<p class="reference">References <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="Confetti_8cpp.html#ac0c69854be0f25918d8cfaaa932feda9">fs</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="Plugin_8cpp.html#a9f336c6b43e35d6e9d086bdf41cb1cc7">sdk</a>, and <a class="el" href="BuildingFx_8cpp.html#afd32ff0f48ffc545efb12df727dce08d">variant</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1cmd_1_1BuildArgs.html#a6f88960342b3b1d081c882bd88ecb217">eve::cmd::BuildArgs::parse()</a>.</p>
+
+</div>
+</div>
+<a id="a1f65988c6b923ea5379a4bf496e0add5" name="a1f65988c6b923ea5379a4bf496e0add5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f65988c6b923ea5379a4bf496e0add5">&#9670;&#160;</a></span>Clean()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::cmd::Cmdline::Clean </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>清理项目并移除内部产物。 </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1cmd_1_1CleanArgs.html#ab8f37da831874cec1247ccccac0d4278">eve::cmd::CleanArgs::parse()</a>.</p>
+
+</div>
+</div>
+<a id="a30d4b82f2b00988b17fda27167023e5b" name="a30d4b82f2b00988b17fda27167023e5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30d4b82f2b00988b17fda27167023e5b">&#9670;&#160;</a></span>Create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::cmd::Cmdline::Create </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>创建新项目。 </p>
+
+<p class="reference">References <a class="el" href="TreeMesh_8cpp.html#ad8763533b7c9fc0f7c4dd1918d79df84">dir</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#aefc35c7944eed319c89bc1b399f0eb67">file</a>, <a class="el" href="BigExplosion_8cpp.html#abdc0ed79982200fe114771223781e640">main</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, and <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1cmd_1_1CreateArgs.html#a1812c379fa5bf769cea1963e7335bd27">eve::cmd::CreateArgs::parse()</a>.</p>
+
+</div>
+</div>
+<a id="a2ce6d97c8a6243e2318f0772edc2d667" name="a2ce6d97c8a6243e2318f0772edc2d667"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ce6d97c8a6243e2318f0772edc2d667">&#9670;&#160;</a></span>DevServer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::cmd::Cmdline::DevServer </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>port</em> = <code>8765</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>启动热重载开发服务器。 </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#ac92982379801b37a18b5ef8cccba0e6b">m</a>, and <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1cmd_1_1DevServerArgs.html#a375b3aa2ef34ae4f723e52a71b9bb3dc">eve::cmd::DevServerArgs::parse()</a>.</p>
+
+</div>
+</div>
+<a id="a02325a0f0a721b30b3f61d4800d52616" name="a02325a0f0a721b30b3f61d4800d52616"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02325a0f0a721b30b3f61d4800d52616">&#9670;&#160;</a></span>Doc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::cmd::Cmdline::Doc </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>noOpen</em> = <code>false</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>显示模块/函数/类型的文档。 </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1cmd_1_1DocArgs.html#ad782d801bf705fea4709e8a7acd82a98">eve::cmd::DocArgs::parse()</a>.</p>
+
+</div>
+</div>
+<a id="a57e27bc79e77bbb976342c9c81e9b058" name="a57e27bc79e77bbb976342c9c81e9b058"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57e27bc79e77bbb976342c9c81e9b058">&#9670;&#160;</a></span>Get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::cmd::Cmdline::Get </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>url</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>获取第三方源码。 </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="Plugin_8cpp.html#a9f336c6b43e35d6e9d086bdf41cb1cc7">sdk</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1cmd_1_1GetArgs.html#a57bf5dd35d7cc6b9fd8df6e5f8841439">eve::cmd::GetArgs::parse()</a>.</p>
+
+</div>
+</div>
+<a id="a16f8f059af1df4763f83d5bb6be11fe8" name="a16f8f059af1df4763f83d5bb6be11fe8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16f8f059af1df4763f83d5bb6be11fe8">&#9670;&#160;</a></span>get_remaining()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::cmd::Cmdline::get_remaining </td>
+          <td>(</td>
+          <td class="paramtype">CLI::App *&#160;</td>
+          <td class="paramname"><em>sub</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>default_path</em> = <code>&quot;.&quot;</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>子命令剩余位置参数。 </p>
+
+<p class="reference">References <a class="el" href="McpFrameCapture_8cpp.html#a9bd16292e28e1c15f51c4bd82f74e5ef">paths</a>, and <a class="el" href="Achievement_8cpp.html#a020c193a82d20482db5e835758dbdd9c">sub</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1cmd_1_1CleanArgs.html#ab8f37da831874cec1247ccccac0d4278">eve::cmd::CleanArgs::parse()</a>, <a class="el" href="structeve_1_1cmd_1_1CreateArgs.html#a1812c379fa5bf769cea1963e7335bd27">eve::cmd::CreateArgs::parse()</a>, <a class="el" href="structeve_1_1cmd_1_1DevServerArgs.html#a375b3aa2ef34ae4f723e52a71b9bb3dc">eve::cmd::DevServerArgs::parse()</a>, <a class="el" href="structeve_1_1cmd_1_1DocArgs.html#ad782d801bf705fea4709e8a7acd82a98">eve::cmd::DocArgs::parse()</a>, <a class="el" href="structeve_1_1cmd_1_1GetArgs.html#a57bf5dd35d7cc6b9fd8df6e5f8841439">eve::cmd::GetArgs::parse()</a>, <a class="el" href="structeve_1_1cmd_1_1McpArgs.html#a75c5774cfe362322dda1032cecf7ad87">eve::cmd::McpArgs::parse()</a>, <a class="el" href="structeve_1_1cmd_1_1PackageArgs.html#a702a69615f9ed8222d17e9572c192e18">eve::cmd::PackageArgs::parse()</a>, <a class="el" href="structeve_1_1cmd_1_1RunArgs.html#accafcd29b5aa01076e75dc595069ed62">eve::cmd::RunArgs::parse()</a>, <a class="el" href="structeve_1_1cmd_1_1TestArgs.html#acb228060fbefbe94ccf96418b4f95b62">eve::cmd::TestArgs::parse()</a>, and <a class="el" href="structeve_1_1cmd_1_1ZipArgs.html#a28f1e05cd4cd2f8eb6eb2948ac197d0d">eve::cmd::ZipArgs::parse()</a>.</p>
+
+</div>
+</div>
+<a id="a1a4175b21e1dc828a78da69878e88985" name="a1a4175b21e1dc828a78da69878e88985"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a4175b21e1dc828a78da69878e88985">&#9670;&#160;</a></span>getArgc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned eve::cmd::Cmdline::getArgc </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the argc. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1cmd_1_1RunArgs.html#accafcd29b5aa01076e75dc595069ed62">eve::cmd::RunArgs::parse()</a>.</p>
+
+</div>
+</div>
+<a id="a7fcb75e583939ea0a3a273bc8292084a" name="a7fcb75e583939ea0a3a273bc8292084a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7fcb75e583939ea0a3a273bc8292084a">&#9670;&#160;</a></span>getArgv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::cmd::Cmdline::getArgv </td>
+          <td>(</td>
+          <td class="paramtype">unsigned&#160;</td>
+          <td class="paramname"><em>i</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>第 i 个原始 argv（physfs 文件系统用）。 </p>
+
+<p class="reference">References <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>.</p>
+
+</div>
+</div>
+<a id="aa652d7be03a13bd327701aee5680671a" name="aa652d7be03a13bd327701aee5680671a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa652d7be03a13bd327701aee5680671a">&#9670;&#160;</a></span>handers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::function&lt; <a class="el" href="structeve_1_1cmd_1_1Handler.html">Handler</a> *()&gt; &gt; &amp; eve::cmd::Cmdline::handers </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1cmd_1_1Cmdline.html#abc070b6a407654c21d8b2309405a4279">registerCmd()</a>, and <a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a932d5c96989544f21122bb372cba76e2">runArgs()</a>.</p>
+
+</div>
+</div>
+<a id="a00a677538406aea8f34ef4f84b06f004" name="a00a677538406aea8f34ef4f84b06f004"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00a677538406aea8f34ef4f84b06f004">&#9670;&#160;</a></span>LanguageServer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::cmd::Cmdline::LanguageServer </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>EveScript Language Server Protocol stdio host (devtools LanguageServer). </p>
+
+<p class="reference">References <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, and <a class="el" href="classeve_1_1dev_1_1LanguageServer.html#aa61d678d6365d9ff1e63ad4cbeea61bd">eve::dev::LanguageServer::runStdio()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1cmd_1_1LanguageServerArgs.html#a1393b6df2bcba6b03f3fe77b55e76fb3">eve::cmd::LanguageServerArgs::parse()</a>.</p>
+
+</div>
+</div>
+<a id="a6f61e1535d02b69bf41122afc5dfed0b" name="a6f61e1535d02b69bf41122afc5dfed0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f61e1535d02b69bf41122afc5dfed0b">&#9670;&#160;</a></span>McpHost()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::cmd::Cmdline::McpHost </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>port</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>无头 MCP 宿主：stdio（默认）或 TCP，供 AI 代理驱动。 </p>
+
+<p class="reference">References <a class="el" href="Coupling3DStep_8cpp.html#a1e97de47a8a461255d7e9130c8fcdee2">changed</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="classeve_1_1filesystem_1_1Filesystem.html#abfe140d3ce9fd3454286724a406dd56f">eve::filesystem::Filesystem::getLastWatchPath()</a>, <a class="el" href="UIAutomationCapabilities_8cpp.html#a746317fdab8614a8048746f94bdacdab">host</a>, <a class="el" href="BlackHole_8cpp.html#afbb7d4e6705286ade6f96c8e99a4f45b">hot</a>, <a class="el" href="namespaceeve_1_1filesystem_1_1physfs.html#a1e509ef9498f3c4d9733005f56c97981">eve::filesystem::physfs::installScriptFileApi()</a>, <a class="el" href="classeve_1_1dev_1_1DevTool.html#ad8c6a691ea8e9f9d99b58cbd8a56ebc3">eve::dev::DevTool::instance()</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="namespaceeve.html#a736a683bf3975b310f884f8a257b67b5">eve::module_list_content</a>, <a class="el" href="classeve_1_1filesystem_1_1HotReload.html#af862fe5d31e38fb879797969951ff692">eve::filesystem::HotReload::normalizePath()</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="classeve_1_1filesystem_1_1Filesystem.html#a9f888b15c14aa5980aef9f3a43388a86">eve::filesystem::Filesystem::pollWatch()</a>, <a class="el" href="classeve_1_1ModuleManager.html#a2234fd60717efde345dd334d754c3915">eve::ModuleManager::requireAll()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1filesystem_1_1Filesystem.html#a560ab2f2dbe17f7cb9987a705d754af1">eve::filesystem::Filesystem::setSource()</a>, <a class="el" href="classeve_1_1dev_1_1McpServer.html#a81d04e2b60c83d7fadab926b27a87975af9f805b30fdb6c23233caaae223ccfaa">eve::dev::McpServer::Stdio</a>, and <a class="el" href="EditorHostHotReload_8cpp.html#ae22f1d83b4469bf1f726833764aa2f16">watchCount</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1cmd_1_1McpArgs.html#a75c5774cfe362322dda1032cecf7ad87">eve::cmd::McpArgs::parse()</a>.</p>
+
+</div>
+</div>
+<a id="a62535dfec65ff51ae639c8229d24b519" name="a62535dfec65ff51ae639c8229d24b519"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62535dfec65ff51ae639c8229d24b519">&#9670;&#160;</a></span>Module_REG()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::cmd::Cmdline::Module_REG </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1cmd_1_1Cmdline.html">Cmdline</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a906c300510fa3be254f8f17212ff7170" name="a906c300510fa3be254f8f17212ff7170"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a906c300510fa3be254f8f17212ff7170">&#9670;&#160;</a></span>Package()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::cmd::Cmdline::Package </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>output</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>sdk</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>把游戏打包为单个可执行文件 / APK。 </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="OnnxGpgpu_8cpp.html#a90fb29238b3761db70cfbff3bc865e75">buffer</a>, <a class="el" href="namespaceeve_1_1cmdline.html#a3e0ea5b93203ce7727d729aacd36b5a2">eve::cmdline::createGameArchive()</a>, <a class="el" href="McpFrameCapture_8cpp.html#a0406a4145be7bccc8bc4396e782afdbd">deadline</a>, <a class="el" href="BakedAssetFile_8cpp.html#ae62b61b88ecdd32256d335fa853edc41">directory</a>, <a class="el" href="McpRuntimeTools_8cpp.html#a6e480061dc5ecc1f85a71989a6352dfc">exists</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#aefc35c7944eed319c89bc1b399f0eb67">file</a>, <a class="el" href="classeve_1_1cmd_1_1sdk_1_1detail_1_1Sha256.html#acb7a360238a9018c70e77f9722733676">eve::cmd::sdk::detail::Sha256::finish()</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#a1a46f22bd207e0ea5fcf0df20bf77fd1">eve::cmd::plugin::prepareRuntimePlugins()</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="ECS_8cpp.html#a91ff65d2f46d256d56ba9b7f09e93e0b">record</a>, <a class="el" href="Plugin_8cpp.html#a9f336c6b43e35d6e9d086bdf41cb1cc7">sdk</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, <a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#a2f9a46060d9e1229c300365dbbddaa93">eve::cmd::plugin::stageRuntimePlugins()</a>, <a class="el" href="Achievement_8cpp.html#a020c193a82d20482db5e835758dbdd9c">sub</a>, <a class="el" href="classeve_1_1cmd_1_1sdk_1_1detail_1_1Sha256.html#aefe840ac3fd4b7493c14ec4426f41958">eve::cmd::sdk::detail::Sha256::update()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1cmd_1_1PackageArgs.html#a702a69615f9ed8222d17e9572c192e18">eve::cmd::PackageArgs::parse()</a>.</p>
+
+</div>
+</div>
+<a id="abc070b6a407654c21d8b2309405a4279" name="abc070b6a407654c21d8b2309405a4279"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc070b6a407654c21d8b2309405a4279">&#9670;&#160;</a></span>registerCmd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::cmd::Cmdline::registerCmd </td>
+          <td>(</td>
+          <td class="paramtype">std::function&lt; <a class="el" href="structeve_1_1cmd_1_1Handler.html">Handler</a> *()&gt;&#160;</td>
+          <td class="paramname"><em>handler</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Registers cmd. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1cmd_1_1Cmdline.html#aa652d7be03a13bd327701aee5680671a">handers()</a>, and <a class="el" href="McpScriptTools_8cpp.html#a7a3867dc9cbde6b5fbe3e46574df9627">handler</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1cmd_1_1Register.html#a4f879a3450ff68bb1bda078385f8b163">eve::cmd::Register::Register()</a>.</p>
+
+</div>
+</div>
+<a id="af2375d459a537e9f61de6afa8472327f" name="af2375d459a537e9f61de6afa8472327f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2375d459a537e9f61de6afa8472327f">&#9670;&#160;</a></span>Run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::cmd::Cmdline::Run </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>root</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>debug</em> = <code>false</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>dapPort</em> = <code>0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>mcpPort</em> = <code>0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>devServer</em> = <code>&quot;&quot;</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>运行游戏（debug 时附加 DAP/MCP 端口）。 </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#ac8e25eb2fd24c8dd161b57f4ba0ee50eac9507c7cad0443597fe4bd0b657905b2">eve::Acceptance</a>, <a class="el" href="namespaceeve.html#a46eecd0b3a07068f619c081d0a7b99bb">eve::async_content</a>, <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="classeve_1_1script_1_1ScriptModuleResolver.html#aeaef2fc951b7fba017cedc7e9078eb00">eve::script::ScriptModuleResolver::canonicalize()</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a624c24d3973e790d23212b57f13e894b">closed</a>, <a class="el" href="namespaceeve.html#ad57a04b0484d11f7b3cb3ec6179064bd">eve::demo_content</a>, <a class="el" href="classeve_1_1dev_1_1DevTool.html#a75bca794b35b8bea4a74e60c6b910622">eve::dev::DevTool::detach()</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="Run_8cpp.html#ab19b45ace7ceb295044afd8362d822da">EVE_ANDROID_LOGE</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a17b7c0affce9da0865d6d7f77210a03c">eve::cmd::sdk::executablePath()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a941664e2d349974faf6190a1c5bc52ac">eve::cmd::sdk::fileSha256()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a2fc3ad4542ec27ceedfe428ef3e0e902">eve::cmd::sdk::findSdkRoot()</a>, <a class="el" href="Confetti_8cpp.html#ac0c69854be0f25918d8cfaaa932feda9">fs</a>, <a class="el" href="namespaceeve.html#ac8e25eb2fd24c8dd161b57f4ba0ee50ea63d72051e901c069f8aa1b32aa0c43bb">eve::Game</a>, <a class="el" href="OnnxGpgpu_8cpp.html#a0b967b1604fa104ab290c01193f8f3d9">gp</a>, <a class="el" href="UIAutomationCapabilities_8cpp.html#a746317fdab8614a8048746f94bdacdab">host</a>, <a class="el" href="namespaceeve_1_1filesystem_1_1physfs.html#a1e509ef9498f3c4d9733005f56c97981">eve::filesystem::physfs::installScriptFileApi()</a>, <a class="el" href="classeve_1_1dev_1_1DevTool.html#ad8c6a691ea8e9f9d99b58cbd8a56ebc3">eve::dev::DevTool::instance()</a>, <a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a>, <a class="el" href="namespaceeve.html#a736a683bf3975b310f884f8a257b67b5">eve::module_list_content</a>, <a class="el" href="classeve_1_1dev_1_1DevTool.html#a8afed80153b50dbba927de73cc345e98">eve::dev::DevTool::notifyError()</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#a1a46f22bd207e0ea5fcf0df20bf77fd1">eve::cmd::plugin::prepareRuntimePlugins()</a>, <a class="el" href="namespaceeve_1_1script.html#ac3b6f94120aaac0606b048042b94ec36">eve::script::projectResult()</a>, <a class="el" href="RTSCrowdCapture_8cpp.html#a4cc937e1e63ea7c6ec13209b57fa04f1">pumped</a>, <a class="el" href="namespaceeve.html#a95dc41bb89b83bd8c794a4769752f935">eve::recordLogEvent()</a>, <a class="el" href="AnimClip_8cpp.html#a53f27a3f1c01ff9b1949c52d887c92a5">report</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="namespaceeve.html#a8ac75cda875b82d0f827f52e9dc7dd32">eve::scene_director_content</a>, <a class="el" href="namespaceeve_1_1cmd_1_1plugin.html#aa4e9d856a7be61d28f7205bafd3d014b">eve::cmd::plugin::startProjectPlugins()</a>, <a class="el" href="namespaceeve_1_1boot.html#ae804cbcb5ab917fb6b45aab84205a8d8">eve::boot::startVulkanInstanceWarmup()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1cmd_1_1RunArgs.html#accafcd29b5aa01076e75dc595069ed62">eve::cmd::RunArgs::parse()</a>.</p>
+
+</div>
+</div>
+<a id="a932d5c96989544f21122bb372cba76e2" name="a932d5c96989544f21122bb372cba76e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a932d5c96989544f21122bb372cba76e2">&#9670;&#160;</a></span>runArgs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::cmd::Cmdline::runArgs </td>
+          <td>(</td>
+          <td class="paramtype">unsigned&#160;</td>
+          <td class="paramname"><em>argcIn</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **&#160;</td>
+          <td class="paramname"><em>argvIn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>解析并执行传入的 argv。 </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a3fa2b1004bd2d7ea2e26b82eadb84497">argc</a>, <a class="el" href="classeve_1_1cmd_1_1Cmdline.html#ab86618669edd39a54d06db609aa499f6">argv</a>, <a class="el" href="namespaceeve.html#a58a952ce859c4ee12fa9f9cffd2688f2">eve::buildInfo()</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="classeve_1_1cmd_1_1Cmdline.html#aa652d7be03a13bd327701aee5680671a">handers()</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, and <a class="el" href="PluginProject_8cpp.html#a728b969e374aba4020e39aea7e02e64f">version</a>.</p>
+
+</div>
+</div>
+<a id="abe4a219c8d27aa47e8e7e60f4bba4c50" name="abe4a219c8d27aa47e8e7e60f4bba4c50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe4a219c8d27aa47e8e7e60f4bba4c50">&#9670;&#160;</a></span>Test()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::cmd::Cmdline::Test </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>运行项目测试。 </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1cmd_1_1TestArgs.html#acb228060fbefbe94ccf96418b4f95b62">eve::cmd::TestArgs::parse()</a>.</p>
+
+</div>
+</div>
+<a id="a6e40939ef63fc63c58bd80a0aabf355c" name="a6e40939ef63fc63c58bd80a0aabf355c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e40939ef63fc63c58bd80a0aabf355c">&#9670;&#160;</a></span>Zip()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::cmd::Cmdline::Zip </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>把当前目录打成 .eve 压缩包。 </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1cmdline.html#a3e0ea5b93203ce7727d729aacd36b5a2">eve::cmdline::createGameArchive()</a>, and <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1cmd_1_1ZipArgs.html#a28f1e05cd4cd2f8eb6eb2948ac197d0d">eve::cmd::ZipArgs::parse()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a3fa2b1004bd2d7ea2e26b82eadb84497" name="a3fa2b1004bd2d7ea2e26b82eadb84497"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fa2b1004bd2d7ea2e26b82eadb84497">&#9670;&#160;</a></span>argc</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned eve::cmd::Cmdline::argc</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a932d5c96989544f21122bb372cba76e2">runArgs()</a>.</p>
+
+</div>
+</div>
+<a id="ab86618669edd39a54d06db609aa499f6" name="ab86618669edd39a54d06db609aa499f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab86618669edd39a54d06db609aa499f6">&#9670;&#160;</a></span>argv</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">char** eve::cmd::Cmdline::argv</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1cmd_1_1Cmdline.html#a932d5c96989544f21122bb372cba76e2">runArgs()</a>.</p>
+
+</div>
+</div>
+<a id="a6cae1e161340cfee592f343d29a4204a" name="a6cae1e161340cfee592f343d29a4204a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cae1e161340cfee592f343d29a4204a">&#9670;&#160;</a></span>Register</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend eve::cmd::Cmdline::Register</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/engine/cmdline/<a class="el" href="cmdline_8h.html">cmdline.h</a></li>
+<li>src/engine/cmdline/<a class="el" href="Build_8cpp.html">Build.cpp</a></li>
+<li>src/engine/cmdline/<a class="el" href="Clean_8cpp.html">Clean.cpp</a></li>
+<li>src/engine/cmdline/<a class="el" href="cmdline_8cpp.html">cmdline.cpp</a></li>
+<li>src/engine/cmdline/<a class="el" href="Create_8cpp.html">Create.cpp</a></li>
+<li>src/engine/cmdline/<a class="el" href="DevServer_8cpp.html">DevServer.cpp</a></li>
+<li>src/engine/cmdline/<a class="el" href="Doc_8cpp.html">Doc.cpp</a></li>
+<li>src/engine/cmdline/<a class="el" href="Get_8cpp.html">Get.cpp</a></li>
+<li>src/engine/cmdline/<a class="el" href="cmdline_2LanguageServer_8cpp.html">LanguageServer.cpp</a></li>
+<li>src/engine/cmdline/<a class="el" href="Mcp_8cpp.html">Mcp.cpp</a></li>
+<li>src/engine/cmdline/<a class="el" href="Package_8cpp.html">Package.cpp</a></li>
+<li>src/engine/cmdline/<a class="el" href="Run_8cpp.html">Run.cpp</a></li>
+<li>src/engine/cmdline/<a class="el" href="Test_8cpp.html">Test.cpp</a></li>
+<li>src/engine/cmdline/<a class="el" href="Zip_8cpp.html">Zip.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,1075 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::RenderSystem3D类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html">RenderSystem3D</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public 类型</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="classeve_1_1graphics_1_1RenderSystem3D-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::RenderSystem3D类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>EVENGINE_API_BACKENDS public API.  
+ <a href="classeve_1_1graphics_1_1RenderSystem3D.html#details">更多...</a></p>
+
+<p><code>#include &lt;RenderSystem3D.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:abf6d31bb04f4d8cbf782c8e981b92d1d" id="r_abf6d31bb04f4d8cbf782c8e981b92d1d"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#abf6d31bb04f4d8cbf782c8e981b92d1d">CaptureExtraDrawer</a> = std::function&lt; void(<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;gfx, const <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html">Camera3D::Data</a> &amp;cam, const glm::mat4 &amp;<a class="el" href="RenderSystem3D_8cpp.html#ac41dbdc48ce0f5da3bc8c2dbbfc4f5f6">viewProj</a>, float aspect, uint32_t reflectionCaptureMask)&gt;</td></tr>
+<tr class="memdesc:abf6d31bb04f4d8cbf782c8e981b92d1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw custom forward geometry into reflection-probe and preview captures.  <br /></td></tr>
+<tr class="separator:abf6d31bb04f4d8cbf782c8e981b92d1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4d894439da7d735ea18c10f935b0266" id="r_ad4d894439da7d735ea18c10f935b0266"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#ad4d894439da7d735ea18c10f935b0266">ForwardExtraDrawer</a> = std::function&lt; void(<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;gfx, const <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html">Camera3D::Data</a> &amp;cam, const glm::mat4 &amp;<a class="el" href="RenderSystem3D_8cpp.html#ac41dbdc48ce0f5da3bc8c2dbbfc4f5f6">viewProj</a>, float aspect)&gt;</td></tr>
+<tr class="memdesc:ad4d894439da7d735ea18c10f935b0266"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw custom opaque geometry after the main scene pass is open. @thread Register, unregister and invoke on the graphics thread. @reentrancy The callback must not mutate this contributor registry.  <br /></td></tr>
+<tr class="separator:ad4d894439da7d735ea18c10f935b0266"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a42888fbe3a22850c087e81440ea4bcf6" id="r_a42888fbe3a22850c087e81440ea4bcf6"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a42888fbe3a22850c087e81440ea4bcf6">GpuOpaqueCollector</a> = std::function&lt; void(<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;gfx, const <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html">Camera3D::Data</a> &amp;cam, const glm::mat4 &amp;<a class="el" href="RenderSystem3D_8cpp.html#ac41dbdc48ce0f5da3bc8c2dbbfc4f5f6">viewProj</a>, float aspect, std::vector&lt; <a class="el" href="structeve_1_1graphics_1_1GpuInstance.html">GpuInstance</a> &gt; &amp;<a class="el" href="TiledSpawnImport_8cpp.html#a2ba9297e0fec8b6e4ab405d7184b218f">instances</a>)&gt;</td></tr>
+<tr class="memdesc:a42888fbe3a22850c087e81440ea4bcf6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Collect non-ECS geometry for the normal GPU-driven opaque submission.  <br /></td></tr>
+<tr class="separator:a42888fbe3a22850c087e81440ea4bcf6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef9e91c965435231c27304f029cdc232" id="r_aef9e91c965435231c27304f029cdc232"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aef9e91c965435231c27304f029cdc232">GBufferExtraDrawer</a> = std::function&lt; void(<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;gfx, const <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html">Camera3D::Data</a> &amp;cam, const glm::mat4 &amp;<a class="el" href="RenderSystem3D_8cpp.html#ac41dbdc48ce0f5da3bc8c2dbbfc4f5f6">viewProj</a>, float aspect)&gt;</td></tr>
+<tr class="memdesc:aef9e91c965435231c27304f029cdc232"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register a callback that fills the G-buffer (depth/normal/albedo) for geometry outside the <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html" title="EVENGINE_API_BACKENDS public API.">Renderable3D</a> ECS (e.g. sprite-stack slices). Called inside the <a class="el" href="classeve_1_1graphics_1_1GBuffer.html" title="Screen-space buffers for mid/post effects and Hybrid deferred lighting.">GBuffer</a> pass after opaque meshes, before endGBufferPass. The camera data and view-projection match the pass camera.  <br /></td></tr>
+<tr class="separator:aef9e91c965435231c27304f029cdc232"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef17b66262ea0d3729654deb6004f10d" id="r_aef17b66262ea0d3729654deb6004f10d"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aef17b66262ea0d3729654deb6004f10d">DecalExtraDrawer</a> = std::function&lt; void(<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;gfx, const <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html">Camera3D::Data</a> &amp;cam, const glm::mat4 &amp;<a class="el" href="RenderSystem3D_8cpp.html#ac41dbdc48ce0f5da3bc8c2dbbfc4f5f6">viewProj</a>, float aspect)&gt;</td></tr>
+<tr class="memdesc:aef17b66262ea0d3729654deb6004f10d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register a callback that draws screen-space decals (box-projected volumes writing the DecalLayer) after the G-buffer fill and before the forward pass. Invoked between gfx.beginDecalPass / endDecalPass; call gfx.drawDecal(...) there (optionally gfx.setDecalCamera first).  <br /></td></tr>
+<tr class="separator:aef17b66262ea0d3729654deb6004f10d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0b5d5fb6e26247d9c26ec95e659b715f" id="r_a0b5d5fb6e26247d9c26ec95e659b715f"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a0b5d5fb6e26247d9c26ec95e659b715f">DecalReceiverLookup</a> = std::function&lt; <a class="el" href="structeve_1_1graphics_1_1DecalReceiverView.html">DecalReceiverView</a>(<a class="el" href="classeve_1_1graphics_1_1Renderable3D.html">Renderable3D</a> &amp;)&gt;</td></tr>
+<tr class="memdesc:a0b5d5fb6e26247d9c26ec95e659b715f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolves a model to its receiver index in the current G-buffer, or zero when unavailable.  <br /></td></tr>
+<tr class="separator:a0b5d5fb6e26247d9c26ec95e659b715f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34c9837e1012ce3346a86998c87bfcd3" id="r_a34c9837e1012ce3346a86998c87bfcd3"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a34c9837e1012ce3346a86998c87bfcd3">TargetedDecalDrawer</a> = std::function&lt; void(<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;, const <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html">Camera3D::Data</a> &amp;, const glm::mat4 &amp;, float, const <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a0b5d5fb6e26247d9c26ec95e659b715f">DecalReceiverLookup</a> &amp;)&gt;</td></tr>
+<tr class="memdesc:a34c9837e1012ce3346a86998c87bfcd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decal drawer with access to G-buffer receiver indices for this view.  <br /></td></tr>
+<tr class="separator:a34c9837e1012ce3346a86998c87bfcd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0d75711c25b29ad8eb468f5d5817336" id="r_ac0d75711c25b29ad8eb468f5d5817336"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#ac0d75711c25b29ad8eb468f5d5817336">ShadowExtraDrawer</a> = std::function&lt; void(<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;gfx, const glm::mat4 &amp;<a class="el" href="Shadow_8cpp.html#a6ae17a7864cf0b40731948d9367a2cef">lightVP</a>, const <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html">Camera3D::Data</a> &amp;cam)&gt;</td></tr>
+<tr class="memdesc:ac0d75711c25b29ad8eb468f5d5817336"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register a callback that casts shadows for geometry outside the <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html" title="EVENGINE_API_BACKENDS public API.">Renderable3D</a> ECS (e.g. sprite-stack slices). Invoked inside each CSM cascade pass with that cascade's light-view-projection; call gfx.drawMeshShadowAlpha(...) / drawMeshShadow(...) there. When no <a class="el" href="classeve_1_1graphics_1_1Light3D.html" title="Declarative 3D light. Collected by RenderSystem3D (max 8 per frame). type: &quot;point&quot; | &quot;dir&quot; | &quot;spot&quot; (...">Light3D</a> casts shadows but drawers are registered, the legacy directional light is used as the shadow source.  <br /></td></tr>
+<tr class="separator:ac0d75711c25b29ad8eb468f5d5817336"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:aa013d51c66825c9ded728bdb912a1fab" id="r_aa013d51c66825c9ded728bdb912a1fab"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aa013d51c66825c9ded728bdb912a1fab">render</a> (<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;gfx)</td></tr>
+<tr class="memdesc:aa013d51c66825c9ded728bdb912a1fab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Renders .  <br /></td></tr>
+<tr class="separator:aa013d51c66825c9ded728bdb912a1fab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6da53fedb85b2e2206eb625d4a0cf863" id="r_a6da53fedb85b2e2206eb625d4a0cf863"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a6da53fedb85b2e2206eb625d4a0cf863">renderToCanvas</a> (<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;gfx, <a class="el" href="classeve_1_1graphics_1_1Canvas.html">Canvas</a> *<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="classeve_1_1graphics_1_1Camera3D.html">Camera3D</a> *camera, uint32_t reflectionCaptureMask=0xffffffffu, float lodDistanceScale=1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, bool includeTransparent=true, bool useClusteredLighting=true, <a class="el" href="classeve_1_1graphics_1_1Texture.html">Texture</a> *skyFaceTexture=nullptr, <a class="el" href="classeve_1_1graphics_1_1Mesh.html">Mesh</a> *skyQuad=nullptr, float skyFaceTextureScale=1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, bool includePrimitives=false)</td></tr>
+<tr class="memdesc:a6da53fedb85b2e2206eb625d4a0cf863"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forward 3D pass into an offscreen canvas using multipart materials, LOD, masked surfaces and sorted transparency. Shadow/G-buffer/AO remain disabled for incremental probe and editor-preview budgets.  <br /></td></tr>
+<tr class="separator:a6da53fedb85b2e2206eb625d4a0cf863"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bde30f053a30679c311d3e7de28880b" id="r_a1bde30f053a30679c311d3e7de28880b"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a1bde30f053a30679c311d3e7de28880b">renderWithShadowsToCanvas</a> (<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;gfx, <a class="el" href="classeve_1_1graphics_1_1Canvas.html">Canvas</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="classeve_1_1graphics_1_1Camera3D.html">Camera3D</a> &amp;camera)</td></tr>
+<tr class="memdesc:a1bde30f053a30679c311d3e7de28880b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render an editor preview with directional cascaded shadows before forward shading. @ownership Target and camera are borrowed for this synchronous call only. @thread <a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> thread; does not retain arguments or invoke shadow contributor callbacks. @cost Adds three shadow-map submissions per preview frame relative to renderToCanvas.  <br /></td></tr>
+<tr class="separator:a1bde30f053a30679c311d3e7de28880b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6cf67457132c6f99b79ba3dd35fab1d1" id="r_a6cf67457132c6f99b79ba3dd35fab1d1"><td class="memItemLeft" align="right" valign="top">static uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a6cf67457132c6f99b79ba3dd35fab1d1">addCaptureExtraDrawer</a> (uint32_t reflectionCaptureMask, <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#abf6d31bb04f4d8cbf782c8e981b92d1d">CaptureExtraDrawer</a> <a class="el" href="RenderSystem3D_8cpp.html#a240e73fec6eab929d6b20e5c5e624af7">drawer</a>)</td></tr>
+<tr class="memdesc:a6cf67457132c6f99b79ba3dd35fab1d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register custom forward geometry for offscreen captures.  <br /></td></tr>
+<tr class="separator:a6cf67457132c6f99b79ba3dd35fab1d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a572dd95e90d47f2486abdb9dca1e5d9d" id="r_a572dd95e90d47f2486abdb9dca1e5d9d"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a572dd95e90d47f2486abdb9dca1e5d9d">removeCaptureExtraDrawer</a> (uint64_t <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>)</td></tr>
+<tr class="memdesc:a572dd95e90d47f2486abdb9dca1e5d9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregister an offscreen capture contributor.  <br /></td></tr>
+<tr class="separator:a572dd95e90d47f2486abdb9dca1e5d9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab32199547cbd91af60c15b018e98ecb6" id="r_ab32199547cbd91af60c15b018e98ecb6"><td class="memItemLeft" align="right" valign="top">static uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#ab32199547cbd91af60c15b018e98ecb6">addForwardExtraDrawer</a> (<a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#ad4d894439da7d735ea18c10f935b0266">ForwardExtraDrawer</a> <a class="el" href="RenderSystem3D_8cpp.html#a240e73fec6eab929d6b20e5c5e624af7">drawer</a>)</td></tr>
+<tr class="memdesc:ab32199547cbd91af60c15b018e98ecb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register a main forward-pass contributor.  <br /></td></tr>
+<tr class="separator:ab32199547cbd91af60c15b018e98ecb6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30de903625060db70872a973ddc6f6bc" id="r_a30de903625060db70872a973ddc6f6bc"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a30de903625060db70872a973ddc6f6bc">removeForwardExtraDrawer</a> (uint64_t <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>)</td></tr>
+<tr class="memdesc:a30de903625060db70872a973ddc6f6bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregister a main forward-pass contributor.  <br /></td></tr>
+<tr class="separator:a30de903625060db70872a973ddc6f6bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9b161ba8de8c98921092e2e2cab2f71" id="r_ae9b161ba8de8c98921092e2e2cab2f71"><td class="memItemLeft" align="right" valign="top">static uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#ae9b161ba8de8c98921092e2e2cab2f71">addGpuOpaqueCollector</a> (<a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a42888fbe3a22850c087e81440ea4bcf6">GpuOpaqueCollector</a> <a class="el" href="RenderSystem3D_8cpp.html#a4a505becb4dda0f5c73020c603988599">collector</a>)</td></tr>
+<tr class="memdesc:ae9b161ba8de8c98921092e2e2cab2f71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register a GPU-driven opaque contributor.  <br /></td></tr>
+<tr class="separator:ae9b161ba8de8c98921092e2e2cab2f71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae181ff7a0ffba5aa7b2b98716efbcf94" id="r_ae181ff7a0ffba5aa7b2b98716efbcf94"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#ae181ff7a0ffba5aa7b2b98716efbcf94">removeGpuOpaqueCollector</a> (uint64_t <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>)</td></tr>
+<tr class="memdesc:ae181ff7a0ffba5aa7b2b98716efbcf94"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregister a GPU-driven opaque contributor.  <br /></td></tr>
+<tr class="separator:ae181ff7a0ffba5aa7b2b98716efbcf94"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66fe577317c55e366919a50cc6b1020d" id="r_a66fe577317c55e366919a50cc6b1020d"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a66fe577317c55e366919a50cc6b1020d">addGBufferExtraDrawer</a> (<a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aef9e91c965435231c27304f029cdc232">GBufferExtraDrawer</a> <a class="el" href="RenderSystem3D_8cpp.html#a240e73fec6eab929d6b20e5c5e624af7">drawer</a>)</td></tr>
+<tr class="memdesc:a66fe577317c55e366919a50cc6b1020d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds g buffer extra drawer.  <br /></td></tr>
+<tr class="separator:a66fe577317c55e366919a50cc6b1020d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a399f51fb910ccbc4da7e8fadd0a8d226" id="r_a399f51fb910ccbc4da7e8fadd0a8d226"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a399f51fb910ccbc4da7e8fadd0a8d226">addDecalExtraDrawer</a> (<a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aef17b66262ea0d3729654deb6004f10d">DecalExtraDrawer</a> <a class="el" href="RenderSystem3D_8cpp.html#a240e73fec6eab929d6b20e5c5e624af7">drawer</a>)</td></tr>
+<tr class="memdesc:a399f51fb910ccbc4da7e8fadd0a8d226"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds decal extra drawer.  <br /></td></tr>
+<tr class="separator:a399f51fb910ccbc4da7e8fadd0a8d226"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5c9a962aa9a01637840ff1a24d3c42d" id="r_ae5c9a962aa9a01637840ff1a24d3c42d"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#ae5c9a962aa9a01637840ff1a24d3c42d">addTargetedDecalDrawer</a> (<a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a34c9837e1012ce3346a86998c87bfcd3">TargetedDecalDrawer</a> <a class="el" href="RenderSystem3D_8cpp.html#a240e73fec6eab929d6b20e5c5e624af7">drawer</a>)</td></tr>
+<tr class="memdesc:ae5c9a962aa9a01637840ff1a24d3c42d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register a drawer for targeted projections.  <br /></td></tr>
+<tr class="separator:ae5c9a962aa9a01637840ff1a24d3c42d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4fd7d1c42fe999f748c7151979882cd7" id="r_a4fd7d1c42fe999f748c7151979882cd7"><td class="memItemLeft" align="right" valign="top">static uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a4fd7d1c42fe999f748c7151979882cd7">addShadowExtraDrawer</a> (<a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#ac0d75711c25b29ad8eb468f5d5817336">ShadowExtraDrawer</a> <a class="el" href="RenderSystem3D_8cpp.html#a240e73fec6eab929d6b20e5c5e624af7">drawer</a>)</td></tr>
+<tr class="memdesc:a4fd7d1c42fe999f748c7151979882cd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds shadow extra drawer.  <br /></td></tr>
+<tr class="separator:a4fd7d1c42fe999f748c7151979882cd7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b54c51579cadb75b3372cf3612517f7" id="r_a2b54c51579cadb75b3372cf3612517f7"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a2b54c51579cadb75b3372cf3612517f7">removeShadowExtraDrawer</a> (uint64_t <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>)</td></tr>
+<tr class="memdesc:a2b54c51579cadb75b3372cf3612517f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove one shadow callback before destroying its captured state.  <br /></td></tr>
+<tr class="separator:a2b54c51579cadb75b3372cf3612517f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16f369caac1239a6e67d9fe0818afd14" id="r_a16f369caac1239a6e67d9fe0818afd14"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a16f369caac1239a6e67d9fe0818afd14">setDirectionalLight</a> (float <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, float <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, float <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, float <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, float <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, float <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>)</td></tr>
+<tr class="memdesc:a16f369caac1239a6e67d9fe0818afd14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Legacy single directional light used when no enabled <a class="el" href="classeve_1_1graphics_1_1Light3D.html" title="Declarative 3D light. Collected by RenderSystem3D (max 8 per frame). type: &quot;point&quot; | &quot;dir&quot; | &quot;spot&quot; (...">Light3D</a> exists.  <br /></td></tr>
+<tr class="separator:a16f369caac1239a6e67d9fe0818afd14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>EVENGINE_API_BACKENDS public API. </p>
+</div><h2 class="groupheader">成员类型定义说明</h2>
+<a id="abf6d31bb04f4d8cbf782c8e981b92d1d" name="abf6d31bb04f4d8cbf782c8e981b92d1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf6d31bb04f4d8cbf782c8e981b92d1d">&#9670;&#160;</a></span>CaptureExtraDrawer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#abf6d31bb04f4d8cbf782c8e981b92d1d">eve::graphics::RenderSystem3D::CaptureExtraDrawer</a> =  std::function&lt;void(<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a>&amp; gfx, const <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html">Camera3D::Data</a>&amp; cam, const glm::mat4&amp; <a class="el" href="RenderSystem3D_8cpp.html#ac41dbdc48ce0f5da3bc8c2dbbfc4f5f6">viewProj</a>, float aspect, uint32_t reflectionCaptureMask)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Draw custom forward geometry into reflection-probe and preview captures. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">gfx</td><td><a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> backend receiving draw submissions. </td></tr>
+    <tr><td class="paramname">cam</td><td>Capture camera and its independent environment-lighting snapshot. </td></tr>
+    <tr><td class="paramname">viewProj</td><td>Capture view-projection matrix. </td></tr>
+    <tr><td class="paramname">aspect</td><td>Destination aspect ratio. </td></tr>
+    <tr><td class="paramname">reflectionCaptureMask</td><td>Active capture-layer mask. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aef17b66262ea0d3729654deb6004f10d" name="aef17b66262ea0d3729654deb6004f10d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef17b66262ea0d3729654deb6004f10d">&#9670;&#160;</a></span>DecalExtraDrawer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aef17b66262ea0d3729654deb6004f10d">eve::graphics::RenderSystem3D::DecalExtraDrawer</a> =  std::function&lt;void(<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a>&amp; gfx, const <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html">Camera3D::Data</a>&amp; cam, const glm::mat4&amp; <a class="el" href="RenderSystem3D_8cpp.html#ac41dbdc48ce0f5da3bc8c2dbbfc4f5f6">viewProj</a>, float aspect)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Register a callback that draws screen-space decals (box-projected volumes writing the DecalLayer) after the G-buffer fill and before the forward pass. Invoked between gfx.beginDecalPass / endDecalPass; call gfx.drawDecal(...) there (optionally gfx.setDecalCamera first). </p>
+
+</div>
+</div>
+<a id="a0b5d5fb6e26247d9c26ec95e659b715f" name="a0b5d5fb6e26247d9c26ec95e659b715f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b5d5fb6e26247d9c26ec95e659b715f">&#9670;&#160;</a></span>DecalReceiverLookup</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a0b5d5fb6e26247d9c26ec95e659b715f">eve::graphics::RenderSystem3D::DecalReceiverLookup</a> =  std::function&lt;<a class="el" href="structeve_1_1graphics_1_1DecalReceiverView.html">DecalReceiverView</a>(<a class="el" href="classeve_1_1graphics_1_1Renderable3D.html">Renderable3D</a>&amp;)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolves a model to its receiver index in the current G-buffer, or zero when unavailable. </p>
+
+</div>
+</div>
+<a id="ad4d894439da7d735ea18c10f935b0266" name="ad4d894439da7d735ea18c10f935b0266"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4d894439da7d735ea18c10f935b0266">&#9670;&#160;</a></span>ForwardExtraDrawer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#ad4d894439da7d735ea18c10f935b0266">eve::graphics::RenderSystem3D::ForwardExtraDrawer</a> =  std::function&lt;void(<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a>&amp; gfx, const <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html">Camera3D::Data</a>&amp; cam, const glm::mat4&amp; <a class="el" href="RenderSystem3D_8cpp.html#ac41dbdc48ce0f5da3bc8c2dbbfc4f5f6">viewProj</a>, float aspect)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Draw custom opaque geometry after the main scene pass is open. @thread Register, unregister and invoke on the graphics thread. @reentrancy The callback must not mutate this contributor registry. </p>
+
+</div>
+</div>
+<a id="aef9e91c965435231c27304f029cdc232" name="aef9e91c965435231c27304f029cdc232"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef9e91c965435231c27304f029cdc232">&#9670;&#160;</a></span>GBufferExtraDrawer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aef9e91c965435231c27304f029cdc232">eve::graphics::RenderSystem3D::GBufferExtraDrawer</a> =  std::function&lt;void(<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a>&amp; gfx, const <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html">Camera3D::Data</a>&amp; cam, const glm::mat4&amp; <a class="el" href="RenderSystem3D_8cpp.html#ac41dbdc48ce0f5da3bc8c2dbbfc4f5f6">viewProj</a>, float aspect)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Register a callback that fills the G-buffer (depth/normal/albedo) for geometry outside the <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html" title="EVENGINE_API_BACKENDS public API.">Renderable3D</a> ECS (e.g. sprite-stack slices). Called inside the <a class="el" href="classeve_1_1graphics_1_1GBuffer.html" title="Screen-space buffers for mid/post effects and Hybrid deferred lighting.">GBuffer</a> pass after opaque meshes, before endGBufferPass. The camera data and view-projection match the pass camera. </p>
+
+</div>
+</div>
+<a id="a42888fbe3a22850c087e81440ea4bcf6" name="a42888fbe3a22850c087e81440ea4bcf6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42888fbe3a22850c087e81440ea4bcf6">&#9670;&#160;</a></span>GpuOpaqueCollector</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a42888fbe3a22850c087e81440ea4bcf6">eve::graphics::RenderSystem3D::GpuOpaqueCollector</a> =  std::function&lt;void(<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a>&amp; gfx, const <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html">Camera3D::Data</a>&amp; cam, const glm::mat4&amp; <a class="el" href="RenderSystem3D_8cpp.html#ac41dbdc48ce0f5da3bc8c2dbbfc4f5f6">viewProj</a>, float aspect, std::vector&lt;<a class="el" href="structeve_1_1graphics_1_1GpuInstance.html">GpuInstance</a>&gt;&amp; <a class="el" href="TiledSpawnImport_8cpp.html#a2ba9297e0fec8b6e4ab405d7184b218f">instances</a>)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Collect non-ECS geometry for the normal GPU-driven opaque submission. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">gfx</td><td><a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> backend receiving the eventual instance batch. </td></tr>
+    <tr><td class="paramname">cam</td><td>Active default camera; borrowed for this callback only. </td></tr>
+    <tr><td class="paramname">viewProj</td><td>Active camera view-projection matrix. </td></tr>
+    <tr><td class="paramname">aspect</td><td>Active render-target aspect ratio. </td></tr>
+    <tr><td class="paramname">instances</td><td>Frame-local destination; appended records are copied by the backend. @thread Register, unregister and invoke on the graphics thread. @reentrancy The callback must not mutate this contributor registry. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac0d75711c25b29ad8eb468f5d5817336" name="ac0d75711c25b29ad8eb468f5d5817336"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0d75711c25b29ad8eb468f5d5817336">&#9670;&#160;</a></span>ShadowExtraDrawer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#ac0d75711c25b29ad8eb468f5d5817336">eve::graphics::RenderSystem3D::ShadowExtraDrawer</a> =  std::function&lt;void(<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;gfx, const glm::mat4 &amp;<a class="el" href="Shadow_8cpp.html#a6ae17a7864cf0b40731948d9367a2cef">lightVP</a>, const <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html">Camera3D::Data</a> &amp;cam)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Register a callback that casts shadows for geometry outside the <a class="el" href="classeve_1_1graphics_1_1Renderable3D.html" title="EVENGINE_API_BACKENDS public API.">Renderable3D</a> ECS (e.g. sprite-stack slices). Invoked inside each CSM cascade pass with that cascade's light-view-projection; call gfx.drawMeshShadowAlpha(...) / drawMeshShadow(...) there. When no <a class="el" href="classeve_1_1graphics_1_1Light3D.html" title="Declarative 3D light. Collected by RenderSystem3D (max 8 per frame). type: &quot;point&quot; | &quot;dir&quot; | &quot;spot&quot; (...">Light3D</a> casts shadows but drawers are registered, the legacy directional light is used as the shadow source. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">drawer</td><td>Render-thread callback retained until its token is removed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Non-zero owner token, or zero when drawer is empty.</dd></dl>
+<p>Render-thread affine. The callback must not add/remove shadow drawers or reenter <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html" title="EVENGINE_API_BACKENDS public API.">RenderSystem3D</a>. Keep the token and remove it before destroying any state captured by the callback. Registration performs no per-frame allocation. </p>
+
+</div>
+</div>
+<a id="a34c9837e1012ce3346a86998c87bfcd3" name="a34c9837e1012ce3346a86998c87bfcd3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34c9837e1012ce3346a86998c87bfcd3">&#9670;&#160;</a></span>TargetedDecalDrawer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a34c9837e1012ce3346a86998c87bfcd3">eve::graphics::RenderSystem3D::TargetedDecalDrawer</a> =  std::function&lt;void(<a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a>&amp;, const <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html">Camera3D::Data</a>&amp;, const glm::mat4&amp;, float, const <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a0b5d5fb6e26247d9c26ec95e659b715f">DecalReceiverLookup</a>&amp;)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decal drawer with access to G-buffer receiver indices for this view. </p>
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a6cf67457132c6f99b79ba3dd35fab1d1" name="a6cf67457132c6f99b79ba3dd35fab1d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cf67457132c6f99b79ba3dd35fab1d1">&#9670;&#160;</a></span>addCaptureExtraDrawer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::graphics::RenderSystem3D::addCaptureExtraDrawer </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>reflectionCaptureMask</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#abf6d31bb04f4d8cbf782c8e981b92d1d">CaptureExtraDrawer</a>&#160;</td>
+          <td class="paramname"><em>drawer</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Register custom forward geometry for offscreen captures. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reflectionCaptureMask</td><td>Layers in which the contributor is visible. </td></tr>
+    <tr><td class="paramname">drawer</td><td>Callback invoked before the offscreen forward pass ends. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Non-zero token accepted by removeCaptureExtraDrawer. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="RenderSystem3D_8cpp.html#a240e73fec6eab929d6b20e5c5e624af7">drawer</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a> , 以及 <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1SkyAtmospherePass.html#add25b5b31985e1bb6890f1c215093c90">eve::graphics::SkyAtmospherePass::attach()</a>, <a class="el" href="classeve_1_1graphics_1_1GrassField.html#aeda2fb4e8e0417890a65cba153c22693">eve::graphics::GrassField::GrassField()</a>, <a class="el" href="classeve_1_1graphics_1_1Water.html#a4a4c303d4fd42fb9d460217806a2bb95">eve::graphics::Water::Water()</a> , 以及 <a class="el" href="classeve_1_1graphics_1_1Waterfall.html#a9b663b441062af498c23ce8c583e9938">eve::graphics::Waterfall::Waterfall()</a>.</p>
+
+</div>
+</div>
+<a id="a399f51fb910ccbc4da7e8fadd0a8d226" name="a399f51fb910ccbc4da7e8fadd0a8d226"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a399f51fb910ccbc4da7e8fadd0a8d226">&#9670;&#160;</a></span>addDecalExtraDrawer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::RenderSystem3D::addDecalExtraDrawer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aef17b66262ea0d3729654deb6004f10d">DecalExtraDrawer</a>&#160;</td>
+          <td class="paramname"><em>drawer</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds decal extra drawer. </p>
+
+<p class="reference">引用了 <a class="el" href="GraphicsParticles_8cpp.html#a1468de14d9d902d332a919bb846dc8f2">camera</a> , 以及 <a class="el" href="RenderSystem3D_8cpp.html#a240e73fec6eab929d6b20e5c5e624af7">drawer</a>.</p>
+
+</div>
+</div>
+<a id="ab32199547cbd91af60c15b018e98ecb6" name="ab32199547cbd91af60c15b018e98ecb6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab32199547cbd91af60c15b018e98ecb6">&#9670;&#160;</a></span>addForwardExtraDrawer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::graphics::RenderSystem3D::addForwardExtraDrawer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#ad4d894439da7d735ea18c10f935b0266">ForwardExtraDrawer</a>&#160;</td>
+          <td class="paramname"><em>drawer</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Register a main forward-pass contributor. </p>
+<dl class="section return"><dt>返回</dt><dd>Non-zero removal token, or zero when empty. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="RenderSystem3D_8cpp.html#a240e73fec6eab929d6b20e5c5e624af7">drawer</a> , 以及 <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1SkyAtmospherePass.html#add25b5b31985e1bb6890f1c215093c90">eve::graphics::SkyAtmospherePass::attach()</a>.</p>
+
+</div>
+</div>
+<a id="a66fe577317c55e366919a50cc6b1020d" name="a66fe577317c55e366919a50cc6b1020d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66fe577317c55e366919a50cc6b1020d">&#9670;&#160;</a></span>addGBufferExtraDrawer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::RenderSystem3D::addGBufferExtraDrawer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aef9e91c965435231c27304f029cdc232">GBufferExtraDrawer</a>&#160;</td>
+          <td class="paramname"><em>drawer</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds g buffer extra drawer. </p>
+
+<p class="reference">引用了 <a class="el" href="RenderSystem3D_8cpp.html#a240e73fec6eab929d6b20e5c5e624af7">drawer</a>.</p>
+
+</div>
+</div>
+<a id="ae9b161ba8de8c98921092e2e2cab2f71" name="ae9b161ba8de8c98921092e2e2cab2f71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9b161ba8de8c98921092e2e2cab2f71">&#9670;&#160;</a></span>addGpuOpaqueCollector()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::graphics::RenderSystem3D::addGpuOpaqueCollector </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a42888fbe3a22850c087e81440ea4bcf6">GpuOpaqueCollector</a>&#160;</td>
+          <td class="paramname"><em>collector</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Register a GPU-driven opaque contributor. </p>
+<dl class="section return"><dt>返回</dt><dd>Non-zero removal token, or zero for an empty callback. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="RenderSystem3D_8cpp.html#a4a505becb4dda0f5c73020c603988599">collector</a> , 以及 <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1asset__procgen_1_1TerrainVegetationRenderer.html#a18cf5d1f24ea447adba1d90a8a201223">eve::asset_procgen::TerrainVegetationRenderer::TerrainVegetationRenderer()</a>.</p>
+
+</div>
+</div>
+<a id="a4fd7d1c42fe999f748c7151979882cd7" name="a4fd7d1c42fe999f748c7151979882cd7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fd7d1c42fe999f748c7151979882cd7">&#9670;&#160;</a></span>addShadowExtraDrawer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::graphics::RenderSystem3D::addShadowExtraDrawer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#ac0d75711c25b29ad8eb468f5d5817336">ShadowExtraDrawer</a>&#160;</td>
+          <td class="paramname"><em>drawer</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Adds shadow extra drawer. </p>
+
+<p class="reference">引用了 <a class="el" href="RenderSystem3D_8cpp.html#a240e73fec6eab929d6b20e5c5e624af7">drawer</a> , 以及 <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1asset__procgen_1_1TerrainVegetationRenderer.html#a18cf5d1f24ea447adba1d90a8a201223">eve::asset_procgen::TerrainVegetationRenderer::TerrainVegetationRenderer()</a> , 以及 <a class="el" href="classeve_1_1fluids_1_1VolumeFluidShadowCaster.html#a2404344937a756833e31bfc86d849b99">eve::fluids::VolumeFluidShadowCaster::update()</a>.</p>
+
+</div>
+</div>
+<a id="ae5c9a962aa9a01637840ff1a24d3c42d" name="ae5c9a962aa9a01637840ff1a24d3c42d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5c9a962aa9a01637840ff1a24d3c42d">&#9670;&#160;</a></span>addTargetedDecalDrawer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::RenderSystem3D::addTargetedDecalDrawer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#a34c9837e1012ce3346a86998c87bfcd3">TargetedDecalDrawer</a>&#160;</td>
+          <td class="paramname"><em>drawer</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Register a drawer for targeted projections. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">drawer</td><td>Callback owned by <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html" title="EVENGINE_API_BACKENDS public API.">RenderSystem3D</a>; the receiver lookup is borrowed only during the call. @thread Register and invoke on the render/world owner thread. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="RenderSystem3D_8cpp.html#a240e73fec6eab929d6b20e5c5e624af7">drawer</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1decal_1_1Decal.html#a029607db046dd811004e8928eaa364fa">eve::decal::Decal::Decal()</a>.</p>
+
+</div>
+</div>
+<a id="a572dd95e90d47f2486abdb9dca1e5d9d" name="a572dd95e90d47f2486abdb9dca1e5d9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a572dd95e90d47f2486abdb9dca1e5d9d">&#9670;&#160;</a></span>removeCaptureExtraDrawer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::RenderSystem3D::removeCaptureExtraDrawer </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>token</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Unregister an offscreen capture contributor. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">token</td><td>Token returned by addCaptureExtraDrawer. Zero is ignored. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1SkyAtmospherePass.html#adbd400cf562815f11b8b0c1abbcdd883">eve::graphics::SkyAtmospherePass::detach()</a>, <a class="el" href="classeve_1_1graphics_1_1GrassField.html#a22ef4ce316d6c6a7bf310163ae8d02c3">eve::graphics::GrassField::~GrassField()</a>, <a class="el" href="classeve_1_1graphics_1_1Water.html#ad0a19867a620bc2f03000af54acf7889">eve::graphics::Water::~Water()</a> , 以及 <a class="el" href="classeve_1_1graphics_1_1Waterfall.html#ac73bcb47d2b05661e3a402166ceb9a08">eve::graphics::Waterfall::~Waterfall()</a>.</p>
+
+</div>
+</div>
+<a id="a30de903625060db70872a973ddc6f6bc" name="a30de903625060db70872a973ddc6f6bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30de903625060db70872a973ddc6f6bc">&#9670;&#160;</a></span>removeForwardExtraDrawer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::RenderSystem3D::removeForwardExtraDrawer </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>token</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Unregister a main forward-pass contributor. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">token</td><td>Token returned by addForwardExtraDrawer. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1SkyAtmospherePass.html#adbd400cf562815f11b8b0c1abbcdd883">eve::graphics::SkyAtmospherePass::detach()</a> , 以及 <a class="el" href="classeve_1_1physics_1_1GeometryCollectionRenderer.html#aaaaec419d746391eaf85bb537bb44951">eve::physics::GeometryCollectionRenderer::~GeometryCollectionRenderer()</a>.</p>
+
+</div>
+</div>
+<a id="ae181ff7a0ffba5aa7b2b98716efbcf94" name="ae181ff7a0ffba5aa7b2b98716efbcf94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae181ff7a0ffba5aa7b2b98716efbcf94">&#9670;&#160;</a></span>removeGpuOpaqueCollector()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::RenderSystem3D::removeGpuOpaqueCollector </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>token</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Unregister a GPU-driven opaque contributor. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">token</td><td>Token returned by addGpuOpaqueCollector. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1asset__procgen_1_1TerrainVegetationRenderer.html#aa2b5f0100cfb056195bb6aaa4ecd97ef">eve::asset_procgen::TerrainVegetationRenderer::~TerrainVegetationRenderer()</a>.</p>
+
+</div>
+</div>
+<a id="a2b54c51579cadb75b3372cf3612517f7" name="a2b54c51579cadb75b3372cf3612517f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b54c51579cadb75b3372cf3612517f7">&#9670;&#160;</a></span>removeShadowExtraDrawer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::RenderSystem3D::removeShadowExtraDrawer </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>token</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Remove one shadow callback before destroying its captured state. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">token</td><td>Token returned by addShadowExtraDrawer; zero/missing tokens are ignored.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Render-thread affine and must not be called from a shadow callback. </p>
+
+<p class="reference">引用了 <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1physics_1_1GeometryCollectionRenderer.html#aaaaec419d746391eaf85bb537bb44951">eve::physics::GeometryCollectionRenderer::~GeometryCollectionRenderer()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1TerrainVegetationRenderer.html#aa2b5f0100cfb056195bb6aaa4ecd97ef">eve::asset_procgen::TerrainVegetationRenderer::~TerrainVegetationRenderer()</a> , 以及 <a class="el" href="classeve_1_1fluids_1_1VolumeFluidShadowCaster.html#add1d3a47b7367c10563af4de08786eef">eve::fluids::VolumeFluidShadowCaster::~VolumeFluidShadowCaster()</a>.</p>
+
+</div>
+</div>
+<a id="aa013d51c66825c9ded728bdb912a1fab" name="aa013d51c66825c9ded728bdb912a1fab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa013d51c66825c9ded728bdb912a1fab">&#9670;&#160;</a></span>render()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::RenderSystem3D::render </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;&#160;</td>
+          <td class="paramname"><em>gfx</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Renders . </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="structeve_1_1graphics_1_1ClusteredLightingUpload.html#a7bb51aa582d15889e44e2d9c0ef04dd1">eve::graphics::ClusteredLightingUpload::active</a>, <a class="el" href="namespaceeve_1_1graphics.html#ac5377c036d174fff925494ea8137273ea4d3d769b812b6faa6b76e1a8abaece2d">eve::graphics::Active</a>, <a class="el" href="structeve_1_1graphics_1_1ShadowUpload.html#a558327eb86fd65dad60aa632930321eb">eve::graphics::ShadowUpload::active</a>, <a class="el" href="namespaceeve.html#a94b084122b6234e8c62af43363840980a3f7b3d8ee7bf0d542bd50821c083888f">eve::Additive</a>, <a class="el" href="DecalAttackVfx_8cpp.html#a899871882586e1cb83f5b303c42f2b98">albedo</a>, <a class="el" href="namespaceeve.html#a94b084122b6234e8c62af43363840980a6132295fcf5570fb8b0a944ef322a598">eve::Alpha</a>, <a class="el" href="BuiltinTextures_8cpp.html#aca507ba81530dbefe708ee3e936880a3">ao</a>, <a class="el" href="Coupling3DStep_8cpp.html#abcdfbe97af1ae63e815a492500972673">applied</a>, <a class="el" href="classeve_1_1graphics_1_1Outline.html#ab45aa6fe2712cff69159e75e06522ac5">eve::graphics::Outline::apply()</a>, <a class="el" href="classeve_1_1graphics_1_1ContactShadow.html#a78beae580d3a2441f76a71e1f6cde909">eve::graphics::ContactShadow::applyFromGBuffer()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#a1efa9dc95a9dfc94e7b7a25575a979ab">eve::graphics::GlobalIllumination::applyFromSceneTo()</a>, <a class="el" href="classeve_1_1graphics_1_1ScreenSpaceReflection.html#a0d751bf2606c7153e3fb58ddae77a4fa">eve::graphics::ScreenSpaceReflection::applyFromSceneTo()</a>, <a class="el" href="classeve_1_1graphics_1_1RenderControl.html#ab2b2bf57e77dff77ea1daab019162dd8a06b9281e396db002010bde1de57262eb">eve::graphics::RenderControl::Auto</a>, <a class="el" href="classeve_1_1graphics_1_1RenderControl.html#a2195876e184564dea9a488332ee9525c">eve::graphics::RenderControl::autoInstancingPath()</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ab90d457316aeda32ad076611fdf2e3bc">eve::graphics::Graphics::begin3DFrame()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a5d5de6cc37ca98f1a63ce9ed90ee437e">eve::graphics::Graphics::beginDecalPass()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a6db73496584ffa4a04618e261cb8b1dc">eve::graphics::Graphics::beginGBufferPass()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a04bf998d267ea9cf8ca0b236ec5ecf31">eve::graphics::Graphics::beginShadowPass()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#ab709ccce5e563e2f79ca0e66f1541575">eve::graphics::Material::bind()</a>, <a class="el" href="classeve_1_1graphics_1_1Mesh.html#a507804eccbf9e53ffea7f7c4f39f7246">eve::graphics::Mesh::boundsCx</a>, <a class="el" href="classeve_1_1graphics_1_1Mesh.html#a74150482f73207f1b4f1efce8e006cbf">eve::graphics::Mesh::boundsCy</a>, <a class="el" href="classeve_1_1graphics_1_1Mesh.html#a6b584df42325a3f61bce3ed160533d3d">eve::graphics::Mesh::boundsCz</a>, <a class="el" href="classeve_1_1graphics_1_1Mesh.html#ad01386bced1365ed37c833d9cd45c3bb">eve::graphics::Mesh::boundsRadius</a>, <a class="el" href="classeve_1_1graphics_1_1DepthPyramid.html#acd298a774f29bf5e42b8249bf561236f">eve::graphics::DepthPyramid::build()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a394a2df5a78049772609bd61ac43867d">eve::graphics::buildDirectionalCSM()</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="GraphicsParticles_8cpp.html#a1468de14d9d902d332a919bb846dc8f2">camera</a>, <a class="el" href="namespaceeve_1_1graphics.html#a2fc10ad5921e54fc8466aa345c620f2b">eve::graphics::cameraProjectionVulkanRH_ZO()</a>, <a class="el" href="RenderSystem3D_8cpp.html#a89959001acb8532f4556f294d06eadc4">camIdx</a>, <a class="el" href="OceanRenderBindings_8cpp.html#af66d3611fb0f892ae16c305d1c161642">center</a>, <a class="el" href="classeve_1_1graphics_1_1GBuffer.html#abdea9d84a1d24fac0bec45ff9181cfee">eve::graphics::GBuffer::clear()</a>, <a class="el" href="RenderSystem3D_8cpp.html#a07409a4f4526f9d192b974201240e423">clustered</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a71cb884510dfc6ffdeb4a43b68e86804">eve::graphics::Graphics::clusteredViewUploads_</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#a5d85565cceb9fe6f99d26c27a5b80811">eve::graphics::PrimitiveSceneCanvas3D::commands()</a>, <a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>, <a class="el" href="structeve_1_1graphics_1_1Lighting3DPack.html#ae09e9680e883d16a13760e3e177b7bed">eve::graphics::Lighting3DPack::count</a>, <a class="el" href="structeve_1_1graphics_1_1ReflectionProbeUpload.html#a17474d5dbf154bd3c0b559ad794156e7">eve::graphics::ReflectionProbeUpload::count</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#a80b41f54d74726825e817c74cbd53d8b">counts</a>, <a class="el" href="RenderSystem3D_8cpp.html#a15d5507412037dbf0345c3ff8d044acf">cullViewProj</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a>, <a class="el" href="structeve_1_1graphics_1_1Lighting3DPack.html#af9aa004ccba729ab9c1b570ba615310f">eve::graphics::Lighting3DPack::diffuseProbeSh</a>, <a class="el" href="TreeMesh_8cpp.html#ad8763533b7c9fc0f7c4dd1918d79df84">dir</a>, <a class="el" href="namespaceeve_1_1graphics.html#ac5377c036d174fff925494ea8137273eab9f5c797ebbf55adccdd8539a65a0241">eve::graphics::Disabled</a>, <a class="el" href="RenderSystem3D_8cpp.html#ad0f34fed3d8176a07d292e273b46a9b7">distSq</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#adc02d762fd92d817289d9ad0d45c8177">eve::graphics::Graphics::drawDeferredLighting()</a>, <a class="el" href="RenderSystem3D_8cpp.html#a240e73fec6eab929d6b20e5c5e624af7">drawer</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a50b5dc29b9546cb24becf6fb41458482">eve::graphics::Graphics::drawMeshGBuffer()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a84ba0263a0c77b993055f64ccd7af892">eve::graphics::Graphics::drawMeshGBufferAlpha()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a8591287b188ea33f73485eedeeac8e99">eve::graphics::Graphics::drawMeshInstances()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#acbd057ac365c66502742391d4aa42807">eve::graphics::Graphics::drawMeshShader()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a9e395171dcac12e8e27e2946bfdddd65">eve::graphics::Graphics::drawMeshShaderInstances()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a39050eb7fdf509c1e8150a0f9e924215">eve::graphics::Graphics::drawMeshShadow()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a3b9a7eb91f03cc1bab6e4fc5f8c74db5">eve::graphics::Graphics::drawMeshShadowAlpha()</a>, <a class="el" href="classeve_1_1graphics_1_1IGraphics3D.html#a5c63423379de3396d19ac922d7a3268e">eve::graphics::IGraphics3D::drawPrimitiveScene()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a33a135bee19f60052f90549a4d3ac74a">eve::graphics::Graphics::drawTexturedRectShaderUV()</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#aff726d9ad41dd66cfa6fd1482d2f3fbd">eve::graphics::Light3D::Data::dx</a>, <a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#a6374ea9013753485856840d5368a2bcd">eve::graphics::Light3D::Data::dy</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#a50a8d8ad99909602b21da9158daea88f">eve::graphics::Light3D::Data::dz</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#ad536a53f33108c62bcb6385f9c44e7ec">eve::graphics::Material::effectiveShader()</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ad3c05d3711dda87132517accf663e68f">eve::graphics::Graphics::endDecalPass()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a1fcb42878889ec6e6487a7215b48553e">eve::graphics::Graphics::endGBufferPass()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a48510513b327cd8748a8823e11599b8e">eve::graphics::Graphics::endShadowPass()</a>, <a class="el" href="classeve_1_1graphics_1_1RenderControl.html#a0132fad04effed4ada195fabb0c53c82">eve::graphics::RenderControl::ensureCompiled()</a>, <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html#ae8fd56b01113260ac20676efa23039d6">eve::graphics::Camera3D::Data::envIntensity</a>, <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html#a3299274988761fb1f2359bddbe9b9dd9">eve::graphics::Camera3D::Data::envMap</a>, <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html#aa1c2d5504b4190d6f1d3911d679f24c4">eve::graphics::Camera3D::Data::envProbeCenter</a>, <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html#a7e90e3d748648b13793cd563f06e1d34">eve::graphics::Camera3D::Data::envProbeExtent</a>, <a class="el" href="Profile_8h.html#afb1a021433a7506983dc37028cab99cf">EV_PROFILE_MODULE</a>, <a class="el" href="structeve_1_1graphics_1_1PathTraceView.html#a1bb7259d8d9387d82e12fe5fb2f1a87a">eve::graphics::PathTraceView::eye</a>, <a class="el" href="RenderSystem3D_8cpp.html#a420d8d8ece65c00c51be184d896cdca9">eye</a>, <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html#a1e8e639fd458a045c9e1e8605ee79dfb">eve::graphics::Camera3D::Data::farZ</a>, <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="RenderSystem3D_8cpp.html#a50043cf1fdbab38c49458e349507584b">fovRad</a>, <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html#a80264905c1a156db8d0e9c2c98731f33">eve::graphics::Camera3D::Data::fovYDeg</a>, <a class="el" href="CoinCollect_8cpp.html#aa7e88347476ef454086e7c3cd9865460">fx</a>, <a class="el" href="classeve_1_1graphics_1_1Mesh.html#a2ee4309197d7fcc78e3743b7c9c1cb78">eve::graphics::Mesh::geometryGeneration()</a>, <a class="el" href="classeve_1_1graphics_1_1GBuffer.html#a65f4e514b38b58e69e9c87be58361c50">eve::graphics::GBuffer::getAlbedoTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#a22f30d1363921ae5f5c1fb43f56203af">eve::graphics::Material::getAlbedoTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a11112fd49bc952f7c50a710e5abad6c7">eve::graphics::Graphics::getBackendName()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a5f434930471a7de7991d7f9ae586b7dd">eve::graphics::Graphics::getCanvas()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#aba1ee5ebf469ad821318a22118c5158c">eve::graphics::Material::getCastShadow()</a>, <a class="el" href="classeve_1_1graphics_1_1GBuffer.html#ab0ea031b6277691a44c224e55d44b259">eve::graphics::GBuffer::getDepthTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#a7c4e3d21f70a77b438c25b964b4be2f0">eve::graphics::Material::getDoubleSided()</a>, <a class="el" href="classeve_1_1graphics_1_1RenderControl.html#acfd394a1fd56cadac1bdca70e7fc7b54">eve::graphics::RenderControl::getGBuffer()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#aec5d1735567305b330f5c1c6f86ae676">eve::graphics::Graphics::getHeight()</a>, <a class="el" href="classeve_1_1graphics_1_1Canvas.html#ac72d6748ee3c3ca0263fc0b47c93e1b3">eve::graphics::Canvas::getHeight()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#af0ef953b07d723d0cf63d0682a8c6f26">eve::graphics::Material::getHeightTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1GBuffer.html#acb171a540df3bf8fd876240c34236ef0">eve::graphics::GBuffer::getHwDepthTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1DepthPyramid.html#a34478db0a891183007f2682c04232660">eve::graphics::DepthPyramid::getLevelCount()</a>, <a class="el" href="classeve_1_1graphics_1_1GBuffer.html#a67e788fb5cb1eb6b4f91030b7ee0d05a">eve::graphics::GBuffer::getNormalTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#a0b7f67e6527f2a63bbc89b8f8fd9a6c3">eve::graphics::Material::getParallaxScale()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a11bd8ef74786138943781b9632dae0b6">eve::graphics::Graphics::getPixelHeight()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#adf516bcbcc6f5fb069f77455005b9e7c">eve::graphics::Graphics::getPixelWidth()</a>, <a class="el" href="classeve_1_1graphics_1_1RenderControl.html#aae8bb41d1dbe1c197b2b0ed18c457293">eve::graphics::RenderControl::getPostProcessQuality()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a8034816f643c501a6ee50ddafc999cfa">eve::graphics::Graphics::getPrimitiveScene()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#a5547fc172056cff3e2d8af349e301d25">eve::graphics::GlobalIllumination::getQuality()</a>, <a class="el" href="classeve_1_1graphics_1_1ScreenSpaceReflection.html#a04e20b62d5b99d27af200d06850230d0">eve::graphics::ScreenSpaceReflection::getQuality()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#acc7cde31761e3d6f684f611d0e651ff8">eve::graphics::Material::getReceiveLight()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#a60d2da1611eb354c0ad1d92e728b0c0c">eve::graphics::Material::getReceiveShadow()</a>, <a class="el" href="classeve_1_1graphics_1_1ScreenSpaceReflection.html#a8dcf122565da41dda021348ab360ec78">eve::graphics::ScreenSpaceReflection::getReflectionCanvas()</a>, <a class="el" href="classeve_1_1graphics_1_1RenderControl.html#a82303b90e05eb5281c96b306dde29cb0">eve::graphics::RenderControl::getReflectionQuality()</a>, <a class="el" href="classeve_1_1graphics_1_1ScreenSpaceReflection.html#a46b0ee721076c31a0cf30513f9eec22e">eve::graphics::ScreenSpaceReflection::getReflectionTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#accce7f92f1108d391b8ba6c9b77529ec">eve::graphics::Graphics::getRenderControl()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#acb936184590f4f6589a74d6729698dfd">eve::graphics::Graphics::getSceneColorTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#aa1a6b4ee5a8da3a39ae6d4cf6d67a6cb">eve::graphics::Material::getShadingModel()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#a26cc096baa013b62f78739c771afe769">eve::graphics::Material::getTexCellBombStrength()</a>, <a class="el" href="classeve_1_1graphics_1_1Canvas.html#ab6f3d14796e2e6ed6fcf2e0127bfc976">eve::graphics::Canvas::getTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#a7780bdd04988f58c676dc3fcc1d5911d">eve::graphics::Material::getTintA()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#aa59b7df65cd1ad58093fd51cfe1f4703">eve::graphics::Material::getTintB()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#ac205055ee6df7f239ccee8fa170ee6cb">eve::graphics::Material::getTintG()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#a330113255c2e2068257e60976f9a8525">eve::graphics::Material::getTintR()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a291839c5e3c20797ebac64507156872f">eve::graphics::Graphics::getWidth()</a>, <a class="el" href="classeve_1_1graphics_1_1Canvas.html#a36b54ae2371f612291a02c5f08f0e2ea">eve::graphics::Canvas::getWidth()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#a09607621a9472b9e587975ee8a9e4ce2">eve::graphics::GlobalIllumination::getWorkingCanvas()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#a3d57865503c98424975c5e4c0eff9445">eve::graphics::GlobalIllumination::getWorkingTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#af958f44c552fae164aaf05fd4865919a">eve::graphics::Graphics::gpuDrivenCullBegin()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ac883527884c6b9c24fcd941e1942d36d">eve::graphics::Graphics::gpuDrivenCullEmit()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a1ae76cea01b5481da8be082686a03f14">eve::graphics::Graphics::gpuDrivenCullEnabled()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#acaa5455288c54f52627a90fe1bfdc08d">eve::graphics::Graphics::gpuDrivenDrawOpaque()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ab1f2460206a2f6efe388f7b8d23607e2">eve::graphics::Graphics::gpuDrivenMaterialRecord()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a595f5fb0283963a62f8925e1fb52b2af">eve::graphics::Graphics::gpuDrivenMaterialUsable()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a43078985e4a0e9515534b9363960d170">eve::graphics::Graphics::gpuDrivenMeshRecord()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a2160f9939aacecfedb54853b39439f4a">eve::graphics::Graphics::gpuDrivenOpenScenePass()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ab4edeb28a7cc7fb1dfa9f9ca3511d1ed">eve::graphics::Graphics::gpuDrivenRecordVisPass()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#abd749bfbae4f78e8b14c037f99e9f719">eve::graphics::Graphics::gpuDrivenReflectionProbeSlot()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a891f11805e4a7ce91c2c21f95ef157d0">eve::graphics::Graphics::gpuDrivenResolve()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ab4a15a1f1ed03e9322ffd7775b0d8412">eve::graphics::Graphics::gpuDrivenResolveWanted()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a88846da5b30d3df4b0f8a8f9f9f182ac">eve::graphics::Graphics::gpuDrivenScenePassPending()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#aaca7b4df6ee507549a2e245417f847fd">eve::graphics::Graphics::gpuDrivenSetEnabled()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a104605b12a9f9f98fdc0ad3c22931a24">eve::graphics::Graphics::gpuDrivenSubmitOpaque()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a311903d6ed587338b2a9475bf755a7ed">eve::graphics::Graphics::gpuDrivenVgAssetId()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ad213618d944e715362a917d32aa7c2f4">eve::graphics::Graphics::gpuDrivenVgComputeSection()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a284de130b88b97368c10c05dafefe892">eve::graphics::Graphics::gpuDrivenVgSetInstance()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a9ac2148d2e3faec428ade2b466e69262">eve::graphics::Graphics::had3DThisFrame()</a>, <a class="el" href="classeve_1_1graphics_1_1Mesh.html#a79c1e9b884eebd5dd1febc0a1f1abfb6">eve::graphics::Mesh::hasBounds()</a>, <a class="el" href="classeve_1_1graphics_1_1RenderControl.html#ad39c18313274719766678a7516753f92">eve::graphics::RenderControl::hasPass()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#a189c3e58fe59305d61f68d974abf0c59">eve::graphics::Material::hasPbrSurface()</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="classeve_1_1graphics_1_1DiffuseLightProbeRegistry.html#abdec0ca308b1dde559fa7c859294dc7b">eve::graphics::DiffuseLightProbeRegistry::instance()</a>, <a class="el" href="TiledSpawnImport_8cpp.html#a2ba9297e0fec8b6e4ab405d7184b218f">instances</a>, <a class="el" href="classeve_1_1graphics_1_1RenderControl.html#ac281857a1cfb33f163970c48257675b2">eve::graphics::RenderControl::isEnabled()</a>, <a class="el" href="classeve_1_1graphics_1_1RenderControl.html#ae7f014224710eaa4ac7e25a8f37dda7b">eve::graphics::RenderControl::isPathTracingRequested()</a>, <a class="el" href="classeve_1_1graphics_1_1Material.html#a75235bf7d886528143954ff1560551bb">eve::graphics::Material::isTransparentHair()</a>, <a class="el" href="classeve_1_1graphics_1_1GBuffer.html#afedbbc64c8bb254e335cd90c2ba4f86c">eve::graphics::GBuffer::isValid()</a>, <a class="el" href="structeve_1_1graphics_1_1ShadowConfig.html#a55ee4e7c8425560c6970116f5cda3ed2">eve::graphics::ShadowConfig::kCascades</a>, <a class="el" href="namespaceeve_1_1graphics.html#af22473c16045c05ed5af1a4824ac017c">eve::graphics::kDisabledDecalReceiverLayer</a>, <a class="el" href="namespaceeve_1_1graphics.html#a9ec544d01912754ed851d4d0a0aa97a9">eve::graphics::kInvalidGpuDrivenSlot</a>, <a class="el" href="namespaceeve_1_1graphics.html#ac0c1be02943a1ac3e3d96e045314efaa">eve::graphics::kMaxDecalReceiverIndex</a>, <a class="el" href="structeve_1_1graphics_1_1Lighting3DPack.html#a382d3635a118f7a07296b9ddd59aa427">eve::graphics::Lighting3DPack::kMaxLights</a>, <a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a>, <a class="el" href="webgpu_2GraphicsDeferredLighting_8cpp.html#a5c1ba42a2425ee119b707f90769face3">lightDir</a>, <a class="el" href="RenderSystem3D_8cpp.html#aca19a5737361a1d9d610c1ca0936eda9">lighting</a>, <a class="el" href="structeve_1_1graphics_1_1LocalShadowSlot.html#a5326e7e95490c40af86ab2ea81a2819f">eve::graphics::LocalShadowSlot::lightVP</a>, <a class="el" href="Freeze_8cpp.html#a639ac857fceb50a9cc69a8c138943b6e">lit</a>, <a class="el" href="RenderSystem3D_8cpp.html#a06bad526956dd0987ded87a3516aad14">lodFadeReverse</a>, <a class="el" href="RenderSystem3D_8cpp.html#a5f804297d441e753f7d4ef25af27c99a">lodLevel</a>, <a class="el" href="RenderSystem3D_8cpp.html#a7b4402dae729374aa09250e9ad8c002f">lodWeight</a>, <a class="el" href="namespaceeve_1_1graphics.html#a1ed008c4466bcb1a89c2ea28db52518fa6864311f985d160ad4bd46a9fbe4a4d4">eve::graphics::Masked</a>, <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a55139a87ffac9b4f63e8c424b9d090b1">mesh</a>, <a class="el" href="namespaceeve_1_1graphics.html#a00fdbc18a301afc57f69b39378ae2061">eve::graphics::meshInstanceRangeVisible()</a>, <a class="el" href="ModelRenderer_8cpp.html#abf199fccc6834e86bd7ca4693eba27bb">metallic</a>, <a class="el" href="structeve_1_1graphics_1_1GpuInstance.html#a9e24157b6fab69d0452171ad1119646b">eve::graphics::GpuInstance::model</a>, <a class="el" href="RenderSystem3D_8cpp.html#ade56622421c713a8290c025626759118">model</a>, <a class="el" href="RenderSystem3D_8cpp.html#a36e5cf87735a845c3dce5817abf63e69">mr</a>, <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html#ae0c64ab70bd351a201730375f1bcab81">eve::graphics::Camera3D::Data::nearZ</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa60832e2e4bbebccf26555b9ba658bad5">eve::NoOp</a>, <a class="el" href="GlitchWipe_8cpp.html#a348186c87fd8e36f1be6117710cfd185">off</a>, <a class="el" href="namespaceeve.html#a94b084122b6234e8c62af43363840980afaa90538de35640e4b1e31ccf35b6eb5">eve::Opaque</a>, <a class="el" href="namespaceeve_1_1graphics.html#a1ed008c4466bcb1a89c2ea28db52518fafaa90538de35640e4b1e31ccf35b6eb5">eve::graphics::Opaque</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#aac6c9547e38ae0d0898d7280198aa6bc">eve::graphics::Graphics::pipelineAmbientOcclusion()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#aa9887442ab33249975d41d6a09827672">eve::graphics::Graphics::pipelineAntiAliasing()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#aa6e2fc774656fe517ebb8d0050b0fb4c">eve::graphics::Graphics::pipelineContactShadow()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ac61b9ae80845e86ab33b04a736a69a6a">eve::graphics::Graphics::pipelineDepthPyramid()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a515cc88a634ce14e287f69094f4403fa">eve::graphics::Graphics::pipelineGlobalIllumination()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a780fb3bc5f4749cd33277fc1e91d8277">eve::graphics::Graphics::pipelineOutline()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#af2eeb77be7c201934965859dfe18f6cf">eve::graphics::Graphics::pipelineReflectionComposite()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a03a95b7444f325ff37d4d8751367a200">eve::graphics::Graphics::pipelineScreenSpaceReflection()</a>, <a class="el" href="structeve_1_1graphics_1_1Light3DGpu.html#af421eeb3d7849919dc20652266e549e3">eve::graphics::Light3DGpu::posRadius</a>, <a class="el" href="namespaceeve.html#a94b084122b6234e8c62af43363840980a39a960b9c0fdfe58f8963d9ee2399459">eve::Premultiplied</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>, <a class="el" href="classeve_1_1graphics_1_1AntiAliasing.html#a1fd348c72654351a81500183a2bb6c9f">eve::graphics::AntiAliasing::prepareTemporalJitter()</a>, <a class="el" href="classeve_1_1graphics_1_1AntiAliasing.html#a106366318381faf53a88505e294dbe37">eve::graphics::AntiAliasing::prepareTemporalSurfaceMotion()</a>, <a class="el" href="namespaceeve_1_1graphics_1_1detail.html#a0028ea1972e69be8a3480d1991ba0682">eve::graphics::detail::prepareViewResources()</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a88f8e2b30961aaf97899c26be0988e9e">primitives</a>, <a class="el" href="structeve_1_1graphics_1_1ReflectionProbeUpload.html#a4d478a7156c28062c4b1338bfe82f547">eve::graphics::ReflectionProbeUpload::probes</a>, <a class="el" href="ScriptLinks_8cpp.html#a5d842a6f5624813bbf240ce6655aa1af">provider</a>, <a class="el" href="LanguageIndex_8cpp.html#ad73a08b362d03aef0cbf46e78c9c0631">range</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a455b085423c32459ab58827bce5cb35a">eve::graphics::Graphics::rayTracingService()</a>, <a class="el" href="ModelRenderer_8cpp.html#a2c76422d3e436164284a7dba0b8a9cc4">roughness</a>, <a class="el" href="namespaceeve_1_1debug.html#a0e4f9b64bb3b4b9e7b42b44a8952b383">eve::debug::rtBind()</a>, <a class="el" href="namespaceeve_1_1debug.html#ac3c4af2bdb399697e520d059215b87bb">eve::debug::rtDraw()</a>, <a class="el" href="namespaceeve_1_1debug.html#a93c9ad9107f66aef97bd010c9f2780ff">eve::debug::rtFrameBegin()</a>, <a class="el" href="namespaceeve_1_1debug.html#a8b8732ca91db1fae264d1318e0b6af7d">eve::debug::rtPassBegin()</a>, <a class="el" href="namespaceeve_1_1debug.html#aca5f5221ff03f67344a3255b2d5f416d">eve::debug::rtPassEnd()</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="classeve_1_1graphics_1_1DiffuseLightProbeRegistry.html#ad5630fc49bc3dfde0a2ef68201a56f5e">eve::graphics::DiffuseLightProbeRegistry::sample()</a>, <a class="el" href="PrimitivePath_8cpp.html#a5b83fac640501a116489fd013eab82db">scene</a>, <a class="el" href="namespaceeve_1_1graphics.html#ac5377c036d174fff925494ea8137273ea9dccc8454d5815c7761568e96e440147">eve::graphics::SceneRejected</a>, <a class="el" href="HexTerrain_8cpp.html#a79f57348b1438a168edfda4b1336f0ec">secondary</a>, <a class="el" href="classeve_1_1graphics_1_1AntiAliasing.html#ac87f9dcd2a80509659c334a375cfdd0c">eve::graphics::AntiAliasing::selectTemporalCamera()</a>, <a class="el" href="classeve_1_1graphics_1_1DiffuseLightProbeRegistry.html#aca6f0398117901bc82ac34d5bcca3e15">eve::graphics::DiffuseLightProbeRegistry::selectVolume()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#aec9ac936948f8f46832a6171c623aa14">eve::graphics::GlobalIllumination::setAlbedoTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a97f5ab4a9dfc44c1ca2ee873edc9fe7c">eve::graphics::Graphics::setCanvas()</a>, <a class="el" href="classeve_1_1graphics_1_1Outline.html#aaf4d6a53b3f9684749e6a9172c1c8758">eve::graphics::Outline::setClip()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a9f1ac2a430988882596e840c6c2cd801">eve::graphics::Graphics::setDecalCamera()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#aa3b6ad3d78d224ddc2ed5445fe0a321d">eve::graphics::GlobalIllumination::setDepthPyramid()</a>, <a class="el" href="classeve_1_1graphics_1_1ScreenSpaceReflection.html#ae408d3f4f017ae95cfa55064e9fbb214">eve::graphics::ScreenSpaceReflection::setDepthPyramid()</a>, <a class="el" href="classeve_1_1graphics_1_1ScreenSpaceReflection.html#a6b7f7212f650805eddbccbab08f137be">eve::graphics::ScreenSpaceReflection::setEnabled()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ab9787acebac4e13e74d93c8c9835ada2">eve::graphics::Graphics::setFinalSceneTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1ContactShadow.html#a0f2c8fcd65ee3c3e0f002c7a3b7ae765">eve::graphics::ContactShadow::setInvViewProj()</a>, <a class="el" href="classeve_1_1graphics_1_1ContactShadow.html#aac682921d73af508e7ece0fa922cc051">eve::graphics::ContactShadow::setLightDirection()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a3f803b32e9b4d8d0d95a82fc356ca4e5">eve::graphics::Graphics::setMesh3DCameraPos()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a20b691b056cf3040b427475b1410670f">eve::graphics::Graphics::setMesh3DClip()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a51772688a6071fc78c6ecb2e8bf6d0ff">eve::graphics::Graphics::setMesh3DClusteredActive()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a7087b445be329ce70f7a393937b5c07b">eve::graphics::Graphics::setMesh3DClusteredLighting()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a55b9dc52456ebbc4984370ee570312ae">eve::graphics::Graphics::setMesh3DEnv()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a076a4c335c4ed6c7fbe514858adeb0f3">eve::graphics::Graphics::setMesh3DEnvProbe()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#af9c1ca97bea9213efbc805d80eb246bc">eve::graphics::Graphics::setMesh3DHeightTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#afcb915811cb2d5ffc49bdae2aaea8e51">eve::graphics::Graphics::setMesh3DLighting()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a2735c2dcecfae69597340587107d8b36">eve::graphics::Graphics::setMesh3DMaterial()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#af93faa3335e8cbadb2d918019b143e5e">eve::graphics::Graphics::setMesh3DNormalTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a4d0ef9b4b40186c7a6f8bcfc5a886989">eve::graphics::Graphics::setMesh3DPackedNormalMask()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a70a28d9dd750bb96f072640f4e187183">eve::graphics::Graphics::setMesh3DParallax()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a3e8e79fc366fde890130612d91483cb0">eve::graphics::Graphics::setMesh3DPbrSurface()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a0a66d58b8f95ea1821a93e8164bf0c6e">eve::graphics::Graphics::setMesh3DReflectionProbes()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#aac20f72459290693dd24561b820504b2">eve::graphics::Graphics::setMesh3DSceneDepth()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ab626e95d30b4f3d5cf02318569f0d14b">eve::graphics::Graphics::setMesh3DShadowReceive()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a1b6b65be8539f75c1807fea5099a28f7">eve::graphics::Graphics::setMesh3DShadows()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ab42a11e3a8918e578986b29de818d6b9">eve::graphics::Graphics::setMesh3DSkinInfluenceLimit()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#aa1030ad3d6e019b2afcd665d5c37842b">eve::graphics::Graphics::setMesh3DSurface()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a59b3e5abff6e1d28b926b81dcafd8b7e">eve::graphics::Graphics::setMesh3DTexCellBomb()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a82b2a6de2f7f9359a9b93fbe4a99d301">eve::graphics::Graphics::setMesh3DView()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a34470db3183c3e69ffab389a291e2f61">eve::graphics::Graphics::setMesh3DViewProj()</a>, <a class="el" href="classeve_1_1graphics_1_1AmbientOcclusion.html#adc3dec698ab372e21ee0af08a807dc32">eve::graphics::AmbientOcclusion::setQuality()</a>, <a class="el" href="classeve_1_1graphics_1_1ContactShadow.html#a2a97b32c688b89f4df8b7d30f1ac6d53">eve::graphics::ContactShadow::setQuality()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#a504f39adac5d341c722f0d798d08678c">eve::graphics::GlobalIllumination::setQuality()</a>, <a class="el" href="classeve_1_1graphics_1_1ScreenSpaceReflection.html#a205a2fcdb632cbce29e8e945e899c0c8">eve::graphics::ScreenSpaceReflection::setQuality()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#aa61ccfeadebb713964332a424bdef47c">eve::graphics::Graphics::setSceneAutoExposure()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a734f7eaa1a4ed8978cfd5503dcff36cd">eve::graphics::Graphics::setSceneBloom()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#acd630cabf431d41b2acbcb18e18c209f">eve::graphics::Graphics::setSceneDepthOfField()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a6261c17a172e035f306df4024ac3c86f">eve::graphics::Graphics::setSceneExposure()</a>, <a class="el" href="classeve_1_1graphics_1_1AntiAliasing.html#a02a42c8d16f3b756ff29793ea8c895c0">eve::graphics::AntiAliasing::setTemporalCamera()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#a1c2b02027dd2e47e0ed51b03aab8ee82">eve::graphics::GlobalIllumination::setTemporalMotionTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1ScreenSpaceReflection.html#af740ed1069b94ca4cf00539383872432">eve::graphics::ScreenSpaceReflection::setTemporalMotionTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1AntiAliasing.html#ab132e46372ed7dac3d961b6f582f901d">eve::graphics::AntiAliasing::setTemporalViewProjection()</a>, <a class="el" href="classeve_1_1graphics_1_1GlobalIllumination.html#ab69c04956b54ec2fcb2a4004971d35b9">eve::graphics::GlobalIllumination::setWorldNormalTexture()</a>, <a class="el" href="RenderSystem3D_8cpp.html#ac7373354f9cc35f76804c73d4c98781c">shader</a>, <a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#abf2f259cf72b3d75d0d166eb36c0b436">eve::graphics::Light3D::Data::shadowBias</a>, <a class="el" href="structeve_1_1graphics_1_1Camera3D_1_1Data.html#a2a7f572b02be862c2298935b2197f5f4">eve::graphics::Camera3D::Data::shadowLayerCullDistances</a>, <a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#af66d63a6be775669148e2c1ec5f56915">eve::graphics::Light3D::Data::shadowStrength</a>, <a class="el" href="Shadow_8cpp.html#a0c5ebf0fa855738bc1da2fafd22d1504">shadowStrength</a>, <a class="el" href="RenderSystem3D_8cpp.html#afead0d9df824e4ca0d35c203104c7057">skinInfluenceLimit</a>, <a class="el" href="classeve_1_1graphics_1_1Mesh.html#ab0a8cde4a867051288b9719e3ab39cdc">eve::graphics::Mesh::skinPalette()</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, <a class="el" href="namespaceeve_1_1graphics.html#a234e24440027f92320eccea8fe4b42bea33d7f1ec5fe18e7ba799474138e71504">eve::graphics::Spatial</a>, <a class="el" href="namespaceeve_1_1graphics_1_1detail.html#ab8fc9da8f19f8992a9d918020b491b09">eve::graphics::detail::sphereStretch()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ae5ce26ce960301d6f281a6c32792dfdf">eve::graphics::Graphics::supportsDecal()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ab63ba94093fdeefb6dfb58eda734410a">eve::graphics::Graphics::supportsGBufferPost()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#abd3ea9eb74bce9f7af753b8ac16e8bf0">eve::graphics::Graphics::supportsGpuDriven3D()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#adcce608d941294ad8b23004fbeddbb16">eve::graphics::Graphics::supportsMeshInstancing()</a>, <a class="el" href="GodRays_8cpp.html#a01532e7129a85741abd6c93ef0e225d4">sw</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="ModelRenderer_8cpp.html#a3a397b4495287360ab2bac7dd3042cbc">tb</a>, <a class="el" href="namespaceeve_1_1graphics.html#a234e24440027f92320eccea8fe4b42bea19e45fa0a4406497759dbf0dd423cc83">eve::graphics::Temporal</a>, <a class="el" href="ModelRenderer_8cpp.html#a96c66ecd344c0867e1f7ddf84c8c0fe9">tg</a>, <a class="el" href="GraphicsVirtualGeometry_8cpp.html#a7675542847a16d47375ee96d007f8999">tint</a>, <a class="el" href="ModelRenderer_8cpp.html#a6af87187b494e66b82de2561eaa5f93a">tr</a>, <a class="el" href="namespaceeve_1_1graphics.html#a1ed008c4466bcb1a89c2ea28db52518fa3d971943089a3388c01fb297a32d9ba7">eve::graphics::Transparent</a>, <a class="el" href="classeve_1_1graphics_1_1PrimitiveSceneCanvas3D.html#a197cc1864dec88fa7da0ac3132f98d7f">eve::graphics::PrimitiveSceneCanvas3D::triangles()</a>, <a class="el" href="namespaceeve_1_1graphics.html#ac5377c036d174fff925494ea8137273ea453e6aa38d87b28ccae545967c53004f">eve::graphics::Unavailable</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="namespaceeve_1_1graphics_1_1detail.html#a57685818e214e6b3dc2684b414564b2a">eve::graphics::detail::validateInstancedRenderable()</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a20f7a01c65e0cec1613314b7c3e174f2">view</a>, <a class="el" href="structeve_1_1graphics_1_1SceneDrawContext.html#a06db8cb764b6fdfa9c97f478b7fc34c1">eve::graphics::SceneDrawContext::view</a>, <a class="el" href="RenderSystem3D_8cpp.html#ac41dbdc48ce0f5da3bc8c2dbbfc4f5f6">viewProj</a>, <a class="el" href="AudioCapabilities_8cpp.html#a8eb3ef4958b442309868039dbab6f0bf">volume</a> , 以及 <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1Graphics.html#aae782a88e9ecebc3dde7635a9b749985">eve::graphics::Graphics::render3D()</a>.</p>
+
+</div>
+</div>
+<a id="a6da53fedb85b2e2206eb625d4a0cf863" name="a6da53fedb85b2e2206eb625d4a0cf863"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6da53fedb85b2e2206eb625d4a0cf863">&#9670;&#160;</a></span>renderToCanvas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::RenderSystem3D::renderToCanvas </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;&#160;</td>
+          <td class="paramname"><em>gfx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Canvas.html">Canvas</a> *&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Camera3D.html">Camera3D</a> *&#160;</td>
+          <td class="paramname"><em>camera</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>reflectionCaptureMask</em> = <code>0xffffffffu</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>lodDistanceScale</em> = <code>1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>includeTransparent</em> = <code>true</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>useClusteredLighting</em> = <code>true</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Texture.html">Texture</a> *&#160;</td>
+          <td class="paramname"><em>skyFaceTexture</em> = <code>nullptr</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Mesh.html">Mesh</a> *&#160;</td>
+          <td class="paramname"><em>skyQuad</em> = <code>nullptr</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>skyFaceTextureScale</em> = <code>1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>includePrimitives</em> = <code>false</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Forward 3D pass into an offscreen canvas using multipart materials, LOD, masked surfaces and sorted transparency. Shadow/G-buffer/AO remain disabled for incremental probe and editor-preview budgets. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">gfx</td><td><a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> backend receiving draw submissions. </td></tr>
+    <tr><td class="paramname">target</td><td>Destination <a class="el" href="classeve_1_1graphics_1_1Canvas.html" title="Canvas public API.">Canvas</a>. </td></tr>
+    <tr><td class="paramname">camera</td><td><a class="el" href="classeve_1_1graphics_1_1Camera.html" title="2D/3D 摄像机基类：持有变换栈并暴露投影矩阵。">Camera</a> used for view, lighting and environment state. </td></tr>
+    <tr><td class="paramname">reflectionCaptureMask</td><td>Object-layer inclusion mask. </td></tr>
+    <tr><td class="paramname">lodDistanceScale</td><td>Multiplier applied before selecting mesh LOD. </td></tr>
+    <tr><td class="paramname">includeTransparent</td><td>Whether transparent and hair surfaces are submitted. </td></tr>
+    <tr><td class="paramname">useClusteredLighting</td><td>Whether lights beyond the legacy pack use clustered shading. </td></tr>
+    <tr><td class="paramname">includePrimitives</td><td>Draw persistent scene primitives for interactive viewports; false for probe/material captures so editor handles never enter baked lighting. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="GraphicsParticles_8cpp.html#a1468de14d9d902d332a919bb846dc8f2">camera</a> , 以及 <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a5f09ae41d27f780eb205d5a6cdc5bbc2">eve::graphics::Graphics::renderScene3DToCanvas()</a>.</p>
+
+</div>
+</div>
+<a id="a1bde30f053a30679c311d3e7de28880b" name="a1bde30f053a30679c311d3e7de28880b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bde30f053a30679c311d3e7de28880b">&#9670;&#160;</a></span>renderWithShadowsToCanvas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::RenderSystem3D::renderWithShadowsToCanvas </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> &amp;&#160;</td>
+          <td class="paramname"><em>gfx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Canvas.html">Canvas</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Camera3D.html">Camera3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>camera</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Render an editor preview with directional cascaded shadows before forward shading. @ownership Target and camera are borrowed for this synchronous call only. @thread <a class="el" href="classeve_1_1graphics_1_1Graphics.html">Graphics</a> thread; does not retain arguments or invoke shadow contributor callbacks. @cost Adds three shadow-map submissions per preview frame relative to renderToCanvas. </p>
+
+<p class="reference">引用了 <a class="el" href="GraphicsParticles_8cpp.html#a1468de14d9d902d332a919bb846dc8f2">camera</a> , 以及 <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a9630cac509b7ce7807a515933df32242">eve::graphics::Graphics::renderScene3DWithShadowsToCanvas()</a>.</p>
+
+</div>
+</div>
+<a id="a16f369caac1239a6e67d9fe0818afd14" name="a16f369caac1239a6e67d9fe0818afd14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16f369caac1239a6e67d9fe0818afd14">&#9670;&#160;</a></span>setDirectionalLight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::RenderSystem3D::setDirectionalLight </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dz</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>r</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>g</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Legacy single directional light used when no enabled <a class="el" href="classeve_1_1graphics_1_1Light3D.html" title="Declarative 3D light. Collected by RenderSystem3D (max 8 per frame). type: &quot;point&quot; | &quot;dir&quot; | &quot;spot&quot; (...">Light3D</a> exists. </p>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a> , 以及 <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a1384c69f1f426ded8d4237525a52ea01">eve::graphics::Graphics::setDirectionalLight()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/graphics/<a class="el" href="RenderSystem3D_8h.html">RenderSystem3D.h</a></li>
+<li>src/modules/graphics/<a class="el" href="RenderSystem3D_8cpp.html">RenderSystem3D.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

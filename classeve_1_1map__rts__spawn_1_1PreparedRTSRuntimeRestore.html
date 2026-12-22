@@ -1,0 +1,448 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::map_rts_spawn::PreparedRTSRuntimeRestore类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1map__rts__spawn.html">map_rts_spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html">PreparedRTSRuntimeRestore</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::map_rts_spawn::PreparedRTSRuntimeRestore类 参考<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Own authority-free checkpoint admission for a later synchronous isolated-world construction. @ownership Pins immutable native facts and compiled core, never source/target worlds, services or hash callbacks. @thread Simulation/content owner thread outside Views; methods reject token reentry.  
+ <a href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html#details">更多...</a></p>
+
+<p><code>#include &lt;RTSRuntimeRestore.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a4d2d588f93632d234b303998d726990f" id="r_a4d2d588f93632d234b303998d726990f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html#a4d2d588f93632d234b303998d726990f">~PreparedRTSRuntimeRestore</a> ()</td></tr>
+<tr class="memdesc:a4d2d588f93632d234b303998d726990f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Discard CPU facts only; does not affect any game.  <br /></td></tr>
+<tr class="separator:a4d2d588f93632d234b303998d726990f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad71bc9b9c51d170e2dcab54fed109a3c" id="r_ad71bc9b9c51d170e2dcab54fed109a3c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html#ad71bc9b9c51d170e2dcab54fed109a3c">PreparedRTSRuntimeRestore</a> (<a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html">PreparedRTSRuntimeRestore</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:ad71bc9b9c51d170e2dcab54fed109a3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer CPU candidate.  <br /></td></tr>
+<tr class="separator:ad71bc9b9c51d170e2dcab54fed109a3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5cded571badc94d70c098de26f193ada" id="r_a5cded571badc94d70c098de26f193ada"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html">PreparedRTSRuntimeRestore</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html#a5cded571badc94d70c098de26f193ada">operator=</a> (<a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html">PreparedRTSRuntimeRestore</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a5cded571badc94d70c098de26f193ada"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace CPU candidate.  <br /></td></tr>
+<tr class="separator:a5cded571badc94d70c098de26f193ada"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a634850f8620f697f9e7838c9facc4784" id="r_a634850f8620f697f9e7838c9facc4784"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html#a634850f8620f697f9e7838c9facc4784">PreparedRTSRuntimeRestore</a> (const <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html">PreparedRTSRuntimeRestore</a> &amp;)=delete</td></tr>
+<tr class="separator:a634850f8620f697f9e7838c9facc4784"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a38dc6db3e03339e6c2b367cfa1775f37" id="r_a38dc6db3e03339e6c2b367cfa1775f37"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html">PreparedRTSRuntimeRestore</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html#a38dc6db3e03339e6c2b367cfa1775f37">operator=</a> (const <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html">PreparedRTSRuntimeRestore</a> &amp;)=delete</td></tr>
+<tr class="separator:a38dc6db3e03339e6c2b367cfa1775f37"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c1dbade3277f9e569e235ba9ba25e16" id="r_a4c1dbade3277f9e569e235ba9ba25e16"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html#a4c1dbade3277f9e569e235ba9ba25e16">commit</a> (std::unique_ptr&lt; <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapRuntime.html">RTSMapRuntime</a> &gt; &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>)</td></tr>
+<tr class="memdesc:a4c1dbade3277f9e569e235ba9ba25e16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Materialize all native participants in one hidden world, then replace the entire game owner.  <br /></td></tr>
+<tr class="separator:a4c1dbade3277f9e569e235ba9ba25e16"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a3d2aee1b99864924111d5b08dcd44a3c" id="r_a3d2aee1b99864924111d5b08dcd44a3c"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html">PreparedRTSRuntimeRestore</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html#a3d2aee1b99864924111d5b08dcd44a3c">prepare</a> (std::shared_ptr&lt; const <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint.html">RTSRuntimeCheckpoint</a> &gt; <a class="el" href="RTSRuntimePersistence_8cpp.html#ab63eba71edf4278df6c1f8de3daa796f">saved</a>, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;hashProvider)</td></tr>
+<tr class="memdesc:a3d2aee1b99864924111d5b08dcd44a3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admit native context, participant identities and clocks, then compile exact frozen core content.  <br /></td></tr>
+<tr class="separator:a3d2aee1b99864924111d5b08dcd44a3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Own authority-free checkpoint admission for a later synchronous isolated-world construction. @ownership Pins immutable native facts and compiled core, never source/target worlds, services or hash callbacks. @thread Simulation/content owner thread outside Views; methods reject token reentry. </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a4d2d588f93632d234b303998d726990f" name="a4d2d588f93632d234b303998d726990f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d2d588f93632d234b303998d726990f">&#9670;&#160;</a></span>~PreparedRTSRuntimeRestore()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rts_spawn::PreparedRTSRuntimeRestore::~PreparedRTSRuntimeRestore </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Discard CPU facts only; does not affect any game. </p>
+
+</div>
+</div>
+<a id="ad71bc9b9c51d170e2dcab54fed109a3c" name="ad71bc9b9c51d170e2dcab54fed109a3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad71bc9b9c51d170e2dcab54fed109a3c">&#9670;&#160;</a></span>PreparedRTSRuntimeRestore() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rts_spawn::PreparedRTSRuntimeRestore::PreparedRTSRuntimeRestore </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html">PreparedRTSRuntimeRestore</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer CPU candidate. </p>
+
+</div>
+</div>
+<a id="a634850f8620f697f9e7838c9facc4784" name="a634850f8620f697f9e7838c9facc4784"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a634850f8620f697f9e7838c9facc4784">&#9670;&#160;</a></span>PreparedRTSRuntimeRestore() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rts_spawn::PreparedRTSRuntimeRestore::PreparedRTSRuntimeRestore </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html">PreparedRTSRuntimeRestore</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a4c1dbade3277f9e569e235ba9ba25e16" name="a4c1dbade3277f9e569e235ba9ba25e16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c1dbade3277f9e569e235ba9ba25e16">&#9670;&#160;</a></span>commit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::map_rts_spawn::PreparedRTSRuntimeRestore::commit </td>
+          <td>(</td>
+          <td class="paramtype">std::unique_ptr&lt; <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapRuntime.html">RTSMapRuntime</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>owner</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Materialize all native participants in one hidden world, then replace the entire game owner. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">owner</td><td>Exclusive game slot, possibly empty; any old owner must be idle in the same closed native context. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Applied and consume token, or failure preserving token and the complete old game/capabilities. @ownership Owns the new Table/map/roots/weapons/pools/Crowd/services/session; old world retires after publication. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>No digest, live asset read, external callback, simulation step or historical-event replay. Captured Ready/SpawnPending clock responsibility is restored exactly. Accepts native facts or file-parsed facts after the same joint admission. @thread Simulation owner, outside Views and callbacks; provider dispatch must be quiescent during replacement. @cost Full native world copying/materialization and old-world teardown per explicit commit attempt. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Hidden candidate discarded; same token may retry and old game remains available. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="PlayHost_8cpp.html#af6fd42a42168a245b67c5cc7fa032925">actions</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="namespaceeve_1_1rts.html#abf9e7032ee7c78f0b3783ab4f734a8d5a41f0e4643baa1a38c319cb96c9deaa99">eve::rts::Attached</a>, <a class="el" href="RPGBalance_8cpp.html#a057f2bae3086952dc56d02503f96199e">attributes</a>, <a class="el" href="classeve_1_1cap_1_1ListenerStaging.html#a329b9d64158da879f9ad37c5b8df12df">eve::cap::ListenerStaging::begin()</a>, <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="PhysicsBakeGraphics_8cpp.html#ac375d0a1084ffbf7c3556ced958281f8">bindings</a>, <a class="el" href="classeve_1_1IGameplayControlProvider.html#aee803ca0d14eadea63f8788e13d10c2b">eve::IGameplayControlProvider::capabilityName</a>, <a class="el" href="classeve_1_1IGameplayInstanceCatalog.html#a72dfe28b80c4a188421ea78db075a7fe">eve::IGameplayInstanceCatalog::capabilityName</a>, <a class="el" href="classeve_1_1state_1_1IStateQuery.html#a96318be37ede68c4ffb6906640f57bbe">eve::state::IStateQuery::capabilityName</a>, <a class="el" href="classeve_1_1state_1_1IStateMutation.html#add6345301ce191322fc62816cd3943db">eve::state::IStateMutation::capabilityName</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1RTSMapRuntime_1_1Impl.html#a3cd5cb792178a61613c7461c7c8aedaca03f4a47830f97377a35321051685071e">eve::map_rts_spawn::RTSMapRuntime::Impl::Closed</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>, <a class="el" href="classeve_1_1map__spawn_1_1MapSpawnBinding.html#a00706b59164f20265f5a75c693b1a9ed">eve::map_spawn::MapSpawnBinding::decode()</a>, <a class="el" href="namespaceeve_1_1rts.html#abf9e7032ee7c78f0b3783ab4f734a8d5a41cc07ca5bb4a5988322245a665a16f8">eve::rts::Detached</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="MapSpawnLoad_8cpp.html#a5344150ace96973a3df4603c2cbaebbf">navigation</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>, <a class="el" href="BarrelExplosion_8cpp.html#a910d83b5570c00dd109cf0b389d883a7">pools</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="classeve_1_1rts_1_1PreparedRTSActionRestore.html#a9cd75a592015f2fdffced520ddf291d9">eve::rts::PreparedRTSActionRestore::prepare()</a>, <a class="el" href="classeve_1_1rts_1_1PreparedRTSFrameRestore.html#a5f001a0168b85c403f4aaecae4c6d98d">eve::rts::PreparedRTSFrameRestore::prepare()</a>, <a class="el" href="classeve_1_1rts_1_1PreparedRTSCombatRestore.html#aa7c253c0d1c2689eca666c8764c47d18">eve::rts::PreparedRTSCombatRestore::prepare()</a>, <a class="el" href="classeve_1_1rts_1_1PreparedRTSCrowdRestore.html#ad9fb32c7b9cb9b1be6700ac2cbecda6e">eve::rts::PreparedRTSCrowdRestore::prepare()</a>, <a class="el" href="classeve_1_1rts_1_1PreparedRTSUnitAttributeRestore.html#ab124780071d892779fd94198d4128224">eve::rts::PreparedRTSUnitAttributeRestore::prepare()</a>, <a class="el" href="classeve_1_1rts_1_1PreparedRTSWeaponRestore.html#af1a359efec09ad5c02f9cc622af78ff5">eve::rts::PreparedRTSWeaponRestore::prepare()</a>, <a class="el" href="classeve_1_1combat_1_1DamageRuntime.html#a3cc5ae0f0b2ab79b5e60b453be033886">eve::combat::DamageRuntime::prepareRestored()</a>, <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a4822705ee68e54d646d94b4a97d7da42">eve::definitions::DefinitionRegistry::prepareRestored()</a>, <a class="el" href="classeve_1_1map_1_1Pathfinder.html#a848d00bc8b30b08fa58c7ad3c899519d">eve::map::Pathfinder::prepareRestored()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html#a7837573611ce9e17b56573e853079300">eve::map_rts_spawn::PreparedRTSMapSession::prepareRestored()</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1RTSMapRuntime_1_1Impl.html#a3cd5cb792178a61613c7461c7c8aedacae7d31fc0602fb2ede144d18cdffd816b">eve::map_rts_spawn::RTSMapRuntime::Impl::Ready</a>, <a class="el" href="namespaceeve_1_1map__rts__spawn.html#afd0cc1d960b56f68d487b58a828ac32eae7d31fc0602fb2ede144d18cdffd816b">eve::map_rts_spawn::Ready</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>, <a class="el" href="ClimbingServices_8cpp.html#a7a610afa9ba24ee93c89fb822536d7de">retired</a>, <a class="el" href="RootSnare_8cpp.html#a6315c5caf8478e2ebde5eb805f5a1976">roots</a>, <a class="el" href="RTSRuntimePersistence_8cpp.html#ab63eba71edf4278df6c1f8de3daa796f">saved</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, <a class="el" href="PixelFxActBindings_8cpp.html#a3913bdacdb94004a5d2f2f5bc3d64451">session</a>, <a class="el" href="structeve_1_1map__rts__spawn_1_1RTSMapRuntime_1_1Impl.html#a3cd5cb792178a61613c7461c7c8aedaca7b0c55b02494231364f408ba10c0534e">eve::map_rts_spawn::RTSMapRuntime::Impl::SpawnPending</a>, <a class="el" href="RTSMapRuntime_8cpp.html#a112fdef4077123b280ad5484583f0cda">staging</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a38dc6db3e03339e6c2b367cfa1775f37" name="a38dc6db3e03339e6c2b367cfa1775f37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38dc6db3e03339e6c2b367cfa1775f37">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html">PreparedRTSRuntimeRestore</a> &amp; eve::map_rts_spawn::PreparedRTSRuntimeRestore::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html">PreparedRTSRuntimeRestore</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5cded571badc94d70c098de26f193ada" name="a5cded571badc94d70c098de26f193ada"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cded571badc94d70c098de26f193ada">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html">PreparedRTSRuntimeRestore</a> &amp; eve::map_rts_spawn::PreparedRTSRuntimeRestore::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html">PreparedRTSRuntimeRestore</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replace CPU candidate. </p>
+
+</div>
+</div>
+<a id="a3d2aee1b99864924111d5b08dcd44a3c" name="a3d2aee1b99864924111d5b08dcd44a3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d2aee1b99864924111d5b08dcd44a3c">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html">PreparedRTSRuntimeRestore</a> &gt; eve::map_rts_spawn::PreparedRTSRuntimeRestore::prepare </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint.html">RTSRuntimeCheckpoint</a> &gt;&#160;</td>
+          <td class="paramname"><em>saved</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hashProvider</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Admit native context, participant identities and clocks, then compile exact frozen core content. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">saved</td><td>Immutable owning checkpoint, pinned before any digest callback. </td></tr>
+    <tr><td class="paramname">hashProvider</td><td>Explicit digest borrowed only during this call, never retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>CPU token or moved/incomplete/unadmitted/mismatched native facts or digest failure. @ownership Source game may already be gone. No target world, actor, service or listener is constructed. @cost Whole core sealing/compilation and participant coordination per explicit restore admission. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>No game state or capabilities changed. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="TacticsPersistence_8cpp.html#a6fadcdd4a0e09de09ca6655720918281">boundary</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapRestoreState.html#ac46458e8af50b895fa72f69d15a61be8">eve::map_rts_spawn::RTSMapRestoreState::prepare()</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="RTSRuntimePersistence_8cpp.html#ab63eba71edf4278df6c1f8de3daa796f">saved</a> , 以及 <a class="el" href="namespaceeve_1_1map__rts__spawn.html#a4c22a6bd1de9451d30d89dcda4fc49d7">eve::map_rts_spawn::validateRTSRuntimeBoundary()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1map__rts__spawn_1_1MapRTSSpawn_1_1Impl.html#afd26713a9f1663fb738dce9950e540cc">eve::map_rts_spawn::MapRTSSpawn::Impl::prepareRuntimeRestore()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/map/rts_spawn/<a class="el" href="RTSRuntimeRestore_8h.html">RTSRuntimeRestore.h</a></li>
+<li>src/modules/map/rts_spawn/<a class="el" href="RTSRuntimeRestore_8cpp.html">RTSRuntimeRestore.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

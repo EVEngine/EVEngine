@@ -1,0 +1,592 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::TerrainMeshChunk Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="classeve_1_1procgen_1_1TerrainMeshChunk.html">TerrainMeshChunk</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1procgen_1_1TerrainMeshChunk-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::TerrainMeshChunk Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>One renderable heightfield chunk plus four ecological material weights.  
+ <a href="classeve_1_1procgen_1_1TerrainMeshChunk.html#details">More...</a></p>
+
+<p><code>#include &lt;TerrainMesh.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a3032be7e598bc10c4eb7f0ba187d20e9" id="r_a3032be7e598bc10c4eb7f0ba187d20e9"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainMeshChunk.html#a3032be7e598bc10c4eb7f0ba187d20e9">mesh</a> () const</td></tr>
+<tr class="memdesc:a3032be7e598bc10c4eb7f0ba187d20e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mesh.  <br /></td></tr>
+<tr class="separator:a3032be7e598bc10c4eb7f0ba187d20e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78fb2d2b7b1595e447f8e9220beb35c3" id="r_a78fb2d2b7b1595e447f8e9220beb35c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainMeshChunk.html#a78fb2d2b7b1595e447f8e9220beb35c3">mesh</a> ()</td></tr>
+<tr class="memdesc:a78fb2d2b7b1595e447f8e9220beb35c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mesh.  <br /></td></tr>
+<tr class="separator:a78fb2d2b7b1595e447f8e9220beb35c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aede12aefc6f6446c816228d3d2c2fd48" id="r_aede12aefc6f6446c816228d3d2c2fd48"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainMeshChunk.html#aede12aefc6f6446c816228d3d2c2fd48">getVertexCount</a> () const</td></tr>
+<tr class="memdesc:aede12aefc6f6446c816228d3d2c2fd48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the vertex count.  <br /></td></tr>
+<tr class="separator:aede12aefc6f6446c816228d3d2c2fd48"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad357f5d8745842fbe68042ff7e94478b" id="r_ad357f5d8745842fbe68042ff7e94478b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainMeshChunk.html#ad357f5d8745842fbe68042ff7e94478b">getIndexCount</a> () const</td></tr>
+<tr class="memdesc:ad357f5d8745842fbe68042ff7e94478b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the index count.  <br /></td></tr>
+<tr class="separator:ad357f5d8745842fbe68042ff7e94478b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa291a64905e5ccabcd84e8fc28a04090" id="r_aa291a64905e5ccabcd84e8fc28a04090"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainMeshChunk.html#aa291a64905e5ccabcd84e8fc28a04090">getBaseVertexCount</a> () const</td></tr>
+<tr class="memdesc:aa291a64905e5ccabcd84e8fc28a04090"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the base vertex count.  <br /></td></tr>
+<tr class="separator:aa291a64905e5ccabcd84e8fc28a04090"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a33effa56e994e7ce4aba162a01216d75" id="r_a33effa56e994e7ce4aba162a01216d75"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainMeshChunk.html#a33effa56e994e7ce4aba162a01216d75">getLodStep</a> () const</td></tr>
+<tr class="memdesc:a33effa56e994e7ce4aba162a01216d75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the lod step.  <br /></td></tr>
+<tr class="separator:a33effa56e994e7ce4aba162a01216d75"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8f32cd20109e31a842fdb6fd2b5e9e36" id="r_a8f32cd20109e31a842fdb6fd2b5e9e36"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainMeshChunk.html#a8f32cd20109e31a842fdb6fd2b5e9e36">getOriginX</a> () const</td></tr>
+<tr class="memdesc:a8f32cd20109e31a842fdb6fd2b5e9e36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the origin x.  <br /></td></tr>
+<tr class="separator:a8f32cd20109e31a842fdb6fd2b5e9e36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7fac2c6a12dc20389f09e2b115463dcf" id="r_a7fac2c6a12dc20389f09e2b115463dcf"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainMeshChunk.html#a7fac2c6a12dc20389f09e2b115463dcf">getOriginY</a> () const</td></tr>
+<tr class="memdesc:a7fac2c6a12dc20389f09e2b115463dcf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the origin y.  <br /></td></tr>
+<tr class="separator:a7fac2c6a12dc20389f09e2b115463dcf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a74eeef011d2bd4b217e4205c42e16064" id="r_a74eeef011d2bd4b217e4205c42e16064"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainMeshChunk.html#a74eeef011d2bd4b217e4205c42e16064">getSplatWidth</a> () const</td></tr>
+<tr class="memdesc:a74eeef011d2bd4b217e4205c42e16064"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the splat width.  <br /></td></tr>
+<tr class="separator:a74eeef011d2bd4b217e4205c42e16064"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a034b77edcccb9e1632a8ed598970a245" id="r_a034b77edcccb9e1632a8ed598970a245"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainMeshChunk.html#a034b77edcccb9e1632a8ed598970a245">getSplatHeight</a> () const</td></tr>
+<tr class="memdesc:a034b77edcccb9e1632a8ed598970a245"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the splat height.  <br /></td></tr>
+<tr class="separator:a034b77edcccb9e1632a8ed598970a245"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c9e9ae490f11115b9afca14504be160" id="r_a0c9e9ae490f11115b9afca14504be160"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainMeshChunk.html#a0c9e9ae490f11115b9afca14504be160">getGeometricError</a> () const</td></tr>
+<tr class="memdesc:a0c9e9ae490f11115b9afca14504be160"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the geometric error.  <br /></td></tr>
+<tr class="separator:a0c9e9ae490f11115b9afca14504be160"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a288b5b16cc1bd880a7d4838b70354a85" id="r_a288b5b16cc1bd880a7d4838b70354a85"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainMeshChunk.html#a288b5b16cc1bd880a7d4838b70354a85">getBiome</a> (int vertex) const</td></tr>
+<tr class="memdesc:a288b5b16cc1bd880a7d4838b70354a85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the biome id stored for one mesh vertex, or -1 when out of range.  <br /></td></tr>
+<tr class="separator:a288b5b16cc1bd880a7d4838b70354a85"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d1fc69e45ae86d7a68100728f84bb50" id="r_a4d1fc69e45ae86d7a68100728f84bb50"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainMeshChunk.html#a4d1fc69e45ae86d7a68100728f84bb50">getMaterialWeight</a> (int vertex, int channel) const</td></tr>
+<tr class="memdesc:a4d1fc69e45ae86d7a68100728f84bb50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the material weight.  <br /></td></tr>
+<tr class="separator:a4d1fc69e45ae86d7a68100728f84bb50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a4ad44a8656e27611ae7df8bc6af8d9ca" id="r_a4ad44a8656e27611ae7df8bc6af8d9ca"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1TerrainMeshChunk.html#a4ad44a8656e27611ae7df8bc6af8d9ca">TerrainMeshBuilder</a></td></tr>
+<tr class="separator:a4ad44a8656e27611ae7df8bc6af8d9ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>One renderable heightfield chunk plus four ecological material weights. </p>
+<p>Weight channels are sand, vegetation, rock, and snow. The base grid comes first; optional crack-hiding skirt vertices follow it. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="aa291a64905e5ccabcd84e8fc28a04090" name="aa291a64905e5ccabcd84e8fc28a04090"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa291a64905e5ccabcd84e8fc28a04090">&#9670;&#160;</a></span>getBaseVertexCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::TerrainMeshChunk::getBaseVertexCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the base vertex count. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a4a687664e7dbf3fb21bcf51d1447dbd8">eve::procgen::Procgen::generateTerrainAlbedoMap()</a>, and <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a6861b9702a895711f7585fee893608d1">eve::procgen::Procgen::generateTerrainSplatMap()</a>.</p>
+
+</div>
+</div>
+<a id="a288b5b16cc1bd880a7d4838b70354a85" name="a288b5b16cc1bd880a7d4838b70354a85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a288b5b16cc1bd880a7d4838b70354a85">&#9670;&#160;</a></span>getBiome()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::TerrainMeshChunk::getBiome </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>vertex</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the biome id stored for one mesh vertex, or -1 when out of range. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a4a687664e7dbf3fb21bcf51d1447dbd8">eve::procgen::Procgen::generateTerrainAlbedoMap()</a>.</p>
+
+</div>
+</div>
+<a id="a0c9e9ae490f11115b9afca14504be160" name="a0c9e9ae490f11115b9afca14504be160"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c9e9ae490f11115b9afca14504be160">&#9670;&#160;</a></span>getGeometricError()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::TerrainMeshChunk::getGeometricError </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the geometric error. </p>
+
+</div>
+</div>
+<a id="ad357f5d8745842fbe68042ff7e94478b" name="ad357f5d8745842fbe68042ff7e94478b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad357f5d8745842fbe68042ff7e94478b">&#9670;&#160;</a></span>getIndexCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::TerrainMeshChunk::getIndexCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the index count. </p>
+
+</div>
+</div>
+<a id="a33effa56e994e7ce4aba162a01216d75" name="a33effa56e994e7ce4aba162a01216d75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33effa56e994e7ce4aba162a01216d75">&#9670;&#160;</a></span>getLodStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::TerrainMeshChunk::getLodStep </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the lod step. </p>
+
+</div>
+</div>
+<a id="a4d1fc69e45ae86d7a68100728f84bb50" name="a4d1fc69e45ae86d7a68100728f84bb50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d1fc69e45ae86d7a68100728f84bb50">&#9670;&#160;</a></span>getMaterialWeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::TerrainMeshChunk::getMaterialWeight </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>vertex</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>channel</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the material weight. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1procgen_1_1TerrainMeshChunk.html#aede12aefc6f6446c816228d3d2c2fd48">getVertexCount()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a4a687664e7dbf3fb21bcf51d1447dbd8">eve::procgen::Procgen::generateTerrainAlbedoMap()</a>, and <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a6861b9702a895711f7585fee893608d1">eve::procgen::Procgen::generateTerrainSplatMap()</a>.</p>
+
+</div>
+</div>
+<a id="a8f32cd20109e31a842fdb6fd2b5e9e36" name="a8f32cd20109e31a842fdb6fd2b5e9e36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f32cd20109e31a842fdb6fd2b5e9e36">&#9670;&#160;</a></span>getOriginX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::TerrainMeshChunk::getOriginX </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the origin x. </p>
+
+</div>
+</div>
+<a id="a7fac2c6a12dc20389f09e2b115463dcf" name="a7fac2c6a12dc20389f09e2b115463dcf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7fac2c6a12dc20389f09e2b115463dcf">&#9670;&#160;</a></span>getOriginY()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::TerrainMeshChunk::getOriginY </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the origin y. </p>
+
+</div>
+</div>
+<a id="a034b77edcccb9e1632a8ed598970a245" name="a034b77edcccb9e1632a8ed598970a245"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a034b77edcccb9e1632a8ed598970a245">&#9670;&#160;</a></span>getSplatHeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::TerrainMeshChunk::getSplatHeight </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the splat height. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a4a687664e7dbf3fb21bcf51d1447dbd8">eve::procgen::Procgen::generateTerrainAlbedoMap()</a>, and <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a6861b9702a895711f7585fee893608d1">eve::procgen::Procgen::generateTerrainSplatMap()</a>.</p>
+
+</div>
+</div>
+<a id="a74eeef011d2bd4b217e4205c42e16064" name="a74eeef011d2bd4b217e4205c42e16064"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74eeef011d2bd4b217e4205c42e16064">&#9670;&#160;</a></span>getSplatWidth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::TerrainMeshChunk::getSplatWidth </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the splat width. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a4a687664e7dbf3fb21bcf51d1447dbd8">eve::procgen::Procgen::generateTerrainAlbedoMap()</a>, and <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a6861b9702a895711f7585fee893608d1">eve::procgen::Procgen::generateTerrainSplatMap()</a>.</p>
+
+</div>
+</div>
+<a id="aede12aefc6f6446c816228d3d2c2fd48" name="aede12aefc6f6446c816228d3d2c2fd48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aede12aefc6f6446c816228d3d2c2fd48">&#9670;&#160;</a></span>getVertexCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::TerrainMeshChunk::getVertexCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the vertex count. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1TerrainMeshChunk.html#a4d1fc69e45ae86d7a68100728f84bb50">getMaterialWeight()</a>.</p>
+
+</div>
+</div>
+<a id="a78fb2d2b7b1595e447f8e9220beb35c3" name="a78fb2d2b7b1595e447f8e9220beb35c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78fb2d2b7b1595e447f8e9220beb35c3">&#9670;&#160;</a></span>mesh() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp; eve::procgen::TerrainMeshChunk::mesh </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mesh. </p>
+
+</div>
+</div>
+<a id="a3032be7e598bc10c4eb7f0ba187d20e9" name="a3032be7e598bc10c4eb7f0ba187d20e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3032be7e598bc10c4eb7f0ba187d20e9">&#9670;&#160;</a></span>mesh() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp; eve::procgen::TerrainMeshChunk::mesh </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mesh. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a505c79efc1e10436b942bfbfeefb0ef3">eve::procgen::Procgen::generateTerrainChunkMesh()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a4ad44a8656e27611ae7df8bc6af8d9ca" name="a4ad44a8656e27611ae7df8bc6af8d9ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ad44a8656e27611ae7df8bc6af8d9ca">&#9670;&#160;</a></span>TerrainMeshBuilder</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1procgen_1_1TerrainMeshBuilder.html">TerrainMeshBuilder</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/procgen/heightmap/<a class="el" href="TerrainMesh_8h.html">TerrainMesh.h</a></li>
+<li>src/modules/procgen/heightmap/<a class="el" href="TerrainSurface_8cpp.html">TerrainSurface.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

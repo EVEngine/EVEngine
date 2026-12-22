@@ -1,0 +1,702 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rts_spawn::RTSSpawnFactory类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rts__spawn.html">rts_spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html">RTSSpawnFactory</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="classeve_1_1rts__spawn_1_1RTSSpawnFactory-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::rts_spawn::RTSSpawnFactory类 参考<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Real RTS/Crowd factory with bounded latest-operation receipts. @ownership Weakly observes RTS/Table; retains content and owning recipe revisions, never unit pointers. @thread Simulation owner thread outside Views. @reentrancy No nested factory operations or callbacks. @lifetime RTS and its provider lifecycle contracts must remain valid for calls. Tokens weakly observe the factory.  
+ <a href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#details">更多...</a></p>
+
+<p><code>#include &lt;RTSSpawnFactory.h&gt;</code></p>
+<div class="dynheader">
+类 eve::rts_spawn::RTSSpawnFactory 继承关系图:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1rts__spawn_1_1RTSSpawnFactory.png" usemap="#eve::rts_5Fspawn::RTSSpawnFactory_map" alt=""/>
+  <map id="eve::rts_5Fspawn::RTSSpawnFactory_map" name="eve::rts_5Fspawn::RTSSpawnFactory_map">
+<area href="classeve_1_1spawn_1_1ISpawnFactory.html" title="Domain-owned hidden creation service with a lifetime-scoped read-only composition identity." alt="eve::spawn::ISpawnFactory" shape="rect" coords="0,0,208,24"/>
+<area href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html" title="Domain-owned synchronous reference validator used only during compilation. @ownership Borrowed for co..." alt="eve::spawn::IUnitDefinitionResolver" shape="rect" coords="218,0,426,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a9c363fb9770377b2150bc58c0b8cbf14" id="r_a9c363fb9770377b2150bc58c0b8cbf14"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#a9c363fb9770377b2150bc58c0b8cbf14">RTSSpawnFactory</a> (<a class="el" href="classeve_1_1rts_1_1RTS.html">rts::RTS</a> &amp;<a class="el" href="QuestGeneration_8cpp.html#a22d28998e6b1ab632c64a0d0c563e6a6">domain</a>, <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> faction, std::shared_ptr&lt; <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html">definitions::DefinitionRegistry</a> &gt; <a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>, std::shared_ptr&lt; const <a class="el" href="structeve_1_1rts_1_1CommandSpec.html">rts::CommandSpec</a> &gt; initialCommand={})</td></tr>
+<tr class="memdesc:a9c363fb9770377b2150bc58c0b8cbf14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind one domain/faction and content authority; copy the optional canonical initial command.  <br /></td></tr>
+<tr class="separator:a9c363fb9770377b2150bc58c0b8cbf14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1023000662eedeefe1b0ac64ecc2943" id="r_af1023000662eedeefe1b0ac64ecc2943"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1LifecycleInput.html">spawn::LifecycleInput</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#af1023000662eedeefe1b0ac64ecc2943">restoreSources</a> (const <a class="el" href="classeve_1_1spawn_1_1SpawnWorld.html">spawn::SpawnWorld</a> &amp;<a class="el" href="FireworkBurst_8cpp.html#a97ca34e6974f66d594be51b7070d3774">core</a>, std::span&lt; const <a class="el" href="structeve_1_1spawn_1_1SavedLifecycleInput.html">spawn::SavedLifecycleInput</a> &gt; <a class="el" href="RPGMapRuntime_8cpp.html#a1dc9a436abd54baca15824359de55d16">pending</a>, std::span&lt; const <a class="el" href="structeve_1_1rts_1_1RTSFrameDamageEvent.html">rts::RTSFrameDamageEvent</a> &gt; damage)</td></tr>
+<tr class="memdesc:af1023000662eedeefe1b0ac64ecc2943"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind existing staged roots to actual restored core sources, receipts and retired operation floors.  <br /></td></tr>
+<tr class="separator:af1023000662eedeefe1b0ac64ecc2943"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a92fa6ab34bd825726c96fa6988de8228" id="r_a92fa6ab34bd825726c96fa6988de8228"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#a92fa6ab34bd825726c96fa6988de8228">~RTSSpawnFactory</a> () override</td></tr>
+<tr class="memdesc:a92fa6ab34bd825726c96fa6988de8228"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release derived indexes; units remain owned by RTS.  <br /></td></tr>
+<tr class="separator:a92fa6ab34bd825726c96fa6988de8228"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a466741bfd07b9282f5172727003a5f5e" id="r_a466741bfd07b9282f5172727003a5f5e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#a466741bfd07b9282f5172727003a5f5e">RTSSpawnFactory</a> (const <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html">RTSSpawnFactory</a> &amp;)=delete</td></tr>
+<tr class="separator:a466741bfd07b9282f5172727003a5f5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a55a8ec29148f139696b07b2db9b4fef2" id="r_a55a8ec29148f139696b07b2db9b4fef2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html">RTSSpawnFactory</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#a55a8ec29148f139696b07b2db9b4fef2">operator=</a> (const <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html">RTSSpawnFactory</a> &amp;)=delete</td></tr>
+<tr class="separator:a55a8ec29148f139696b07b2db9b4fef2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9e6f8757b1e4b517c850bf8d2318709b" id="r_a9e6f8757b1e4b517c850bf8d2318709b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#a9e6f8757b1e4b517c850bf8d2318709b">validateDomain</a> () const</td></tr>
+<tr class="memdesc:a9e6f8757b1e4b517c850bf8d2318709b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate actual domain/faction, live Crowd availability and the copied initial command.  <br /></td></tr>
+<tr class="separator:a9e6f8757b1e4b517c850bf8d2318709b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a981066e367bc893ce1dbccad8d606fe3" id="r_a981066e367bc893ce1dbccad8d606fe3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnCapture.html">RTSSpawnCapture</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#a981066e367bc893ce1dbccad8d606fe3">capture</a> (<a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> saveEpoch, std::span&lt; const <a class="el" href="classeve_1_1DefinitionRef.html">DefinitionRef</a> &gt; futureUnits) const</td></tr>
+<tr class="memdesc:a981066e367bc893ce1dbccad8d606fe3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Freeze provenance, exact recipes, live weapon facts, latest receipts and lifecycle sequence.  <br /></td></tr>
+<tr class="separator:a981066e367bc893ce1dbccad8d606fe3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a413cb9a5df17a2c150ab1ceeebb48660" id="r_a413cb9a5df17a2c150ab1ceeebb48660"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#a413cb9a5df17a2c150ab1ceeebb48660">validate</a> (const <a class="el" href="classeve_1_1DefinitionRef.html">DefinitionRef</a> &amp;<a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>) const override</td></tr>
+<tr class="memdesc:a413cb9a5df17a2c150ab1ceeebb48660"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate canonical RTS unit content without creating roots. @cost Canonical recipe parsing per content/map admission; no domain mutation.  <br /></td></tr>
+<tr class="separator:a413cb9a5df17a2c150ab1ceeebb48660"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed417842bcd71cff9e31f9b449c2fee7" id="r_aed417842bcd71cff9e31f9b449c2fee7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1spawn.html#a35d73a8ec74f31eef2648b5a5b07a3a2">spawn::PrepareOutcome</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#aed417842bcd71cff9e31f9b449c2fee7">prepare</a> (const <a class="el" href="structeve_1_1spawn_1_1BatchRequest.html">spawn::BatchRequest</a> &amp;<a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, std::span&lt; const <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> &gt; <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>) override</td></tr>
+<tr class="memdesc:aed417842bcd71cff9e31f9b449c2fee7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate canonical identities, pin recipes and prepare the native atomic batch.  <br /></td></tr>
+<tr class="separator:aed417842bcd71cff9e31f9b449c2fee7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a862360f241b694bfd0fa374606c12ff8" id="r_a862360f241b694bfd0fa374606c12ff8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1RemovalReceipt.html">spawn::RemovalReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#a862360f241b694bfd0fa374606c12ff8">remove</a> (const <a class="el" href="structeve_1_1spawn_1_1RemovalRequest.html">spawn::RemovalRequest</a> &amp;<a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>) override</td></tr>
+<tr class="memdesc:a862360f241b694bfd0fa374606c12ff8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically destroy source-owned units or release origin; repeated removal is idempotent. @cost Index validation and one canonical RTS reference sweep per removal batch.  <br /></td></tr>
+<tr class="separator:a862360f241b694bfd0fa374606c12ff8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae44f62e146958446b4990a9199ef2fb1" id="r_ae44f62e146958446b4990a9199ef2fb1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rts__spawn_1_1UnitSnapshot.html">UnitSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#ae44f62e146958446b4990a9199ef2fb1">inspect</a> (<a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>) const</td></tr>
+<tr class="memdesc:ae44f62e146958446b4990a9199ef2fb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy live domain state; no raw pointers escape.  <br /></td></tr>
+<tr class="separator:ae44f62e146958446b4990a9199ef2fb1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d6ff7d137c31c6be27fe08fe9474d3d" id="r_a6d6ff7d137c31c6be27fe08fe9474d3d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1LifecycleInput.html">spawn::LifecycleInput</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#a6d6ff7d137c31c6be27fe08fe9474d3d">collectLifecycle</a> (std::span&lt; const <a class="el" href="structeve_1_1rts_1_1RTSFrameDamageEvent.html">rts::RTSFrameDamageEvent</a> &gt; <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>)</td></tr>
+<tr class="memdesc:a6d6ff7d137c31c6be27fe08fe9474d3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Translate shared damage facts and actual death/stale roots without polling domain queues. @cost Linear tracked-unit scan and bounded damage indexing per simulation step.  <br /></td></tr>
+<tr class="separator:a6d6ff7d137c31c6be27fe08fe9474d3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1spawn_1_1ISpawnFactory')"><img src="closed.png" alt="-"/>&#160;Public 成员函数 继承自 <a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html">eve::spawn::ISpawnFactory</a></td></tr>
+<tr class="memitem:a6551d92ec0b3929e72d6aaf9e168dd0d inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory" id="r_a6551d92ec0b3929e72d6aaf9e168dd0d"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html#a6551d92ec0b3929e72d6aaf9e168dd0d">~ISpawnFactory</a> ()=default</td></tr>
+<tr class="memdesc:a6551d92ec0b3929e72d6aaf9e168dd0d inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release the provider.  <br /></td></tr>
+<tr class="separator:a6551d92ec0b3929e72d6aaf9e168dd0d inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a747edf7ad3ca886b4ac9d8fbf46155f8 inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory" id="r_a747edf7ad3ca886b4ac9d8fbf46155f8"><td class="memItemLeft" align="right" valign="top">virtual const <a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html">ISpawnFactory</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html#a747edf7ad3ca886b4ac9d8fbf46155f8">domainFactory</a> () const noexcept</td></tr>
+<tr class="memdesc:a747edf7ad3ca886b4ac9d8fbf46155f8 inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the actual domain factory through synchronous admission decorators. @ownership Non-null borrow valid while this factory owner is retained; decorators retain their delegate.  <br /></td></tr>
+<tr class="separator:a747edf7ad3ca886b4ac9d8fbf46155f8 inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a418fc45ee1fb4d35fe5a58c90259fa2e inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory" id="r_a418fc45ee1fb4d35fe5a58c90259fa2e"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1spawn.html#a35d73a8ec74f31eef2648b5a5b07a3a2">PrepareOutcome</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html#a418fc45ee1fb4d35fe5a58c90259fa2e">prepare</a> (const <a class="el" href="structeve_1_1spawn_1_1BatchRequest.html">BatchRequest</a> &amp;<a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, std::span&lt; const <a class="el" href="structeve_1_1spawn_1_1Point.html">Point</a> &gt; <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>)=0</td></tr>
+<tr class="memdesc:a418fc45ee1fb4d35fe5a58c90259fa2e inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare hidden entities and projection storage; validate final spatial ownership. @cost Linear in batch size plus backend preparation, amortized per scheduled batch.  <br /></td></tr>
+<tr class="separator:a418fc45ee1fb4d35fe5a58c90259fa2e inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1spawn_1_1IUnitDefinitionResolver"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1spawn_1_1IUnitDefinitionResolver')"><img src="closed.png" alt="-"/>&#160;Public 成员函数 继承自 <a class="el" href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html">eve::spawn::IUnitDefinitionResolver</a></td></tr>
+<tr class="memitem:a5c0f0025f494077b4de4bb12104550ef inherit pub_methods_classeve_1_1spawn_1_1IUnitDefinitionResolver" id="r_a5c0f0025f494077b4de4bb12104550ef"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html#a5c0f0025f494077b4de4bb12104550ef">~IUnitDefinitionResolver</a> ()=default</td></tr>
+<tr class="memdesc:a5c0f0025f494077b4de4bb12104550ef inherit pub_methods_classeve_1_1spawn_1_1IUnitDefinitionResolver"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release the resolver interface.  <br /></td></tr>
+<tr class="separator:a5c0f0025f494077b4de4bb12104550ef inherit pub_methods_classeve_1_1spawn_1_1IUnitDefinitionResolver"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a2b69565283943001cf09bb2269cd1586" id="r_a2b69565283943001cf09bb2269cd1586"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html">RTSSpawnFactory</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#a2b69565283943001cf09bb2269cd1586">prepareRestored</a> (<a class="el" href="classeve_1_1rts_1_1RTS.html">rts::RTS</a> &amp;<a class="el" href="QuestGeneration_8cpp.html#a22d28998e6b1ab632c64a0d0c563e6a6">domain</a>, std::shared_ptr&lt; const <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnCapture.html">RTSSpawnCapture</a> &gt; captured)</td></tr>
+<tr class="memdesc:a2b69565283943001cf09bb2269cd1586"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare a pristine native restore factory using only exact saved future recipes and initial command.  <br /></td></tr>
+<tr class="separator:a2b69565283943001cf09bb2269cd1586"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Real RTS/Crowd factory with bounded latest-operation receipts. @ownership Weakly observes RTS/Table; retains content and owning recipe revisions, never unit pointers. @thread Simulation owner thread outside Views. @reentrancy No nested factory operations or callbacks. @lifetime RTS and its provider lifecycle contracts must remain valid for calls. Tokens weakly observe the factory. </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a9c363fb9770377b2150bc58c0b8cbf14" name="a9c363fb9770377b2150bc58c0b8cbf14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c363fb9770377b2150bc58c0b8cbf14">&#9670;&#160;</a></span>RTSSpawnFactory() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rts_spawn::RTSSpawnFactory::RTSSpawnFactory </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1RTS.html">rts::RTS</a> &amp;&#160;</td>
+          <td class="paramname"><em>domain</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td>
+          <td class="paramname"><em>faction</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html">definitions::DefinitionRegistry</a> &gt;&#160;</td>
+          <td class="paramname"><em>registry</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="structeve_1_1rts_1_1CommandSpec.html">rts::CommandSpec</a> &gt;&#160;</td>
+          <td class="paramname"><em>initialCommand</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bind one domain/faction and content authority; copy the optional canonical initial command. </p>
+
+<p class="reference">引用了 <a class="el" href="QuestGeneration_8cpp.html#a22d28998e6b1ab632c64a0d0c563e6a6">domain</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="a92fa6ab34bd825726c96fa6988de8228" name="a92fa6ab34bd825726c96fa6988de8228"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92fa6ab34bd825726c96fa6988de8228">&#9670;&#160;</a></span>~RTSSpawnFactory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rts_spawn::RTSSpawnFactory::~RTSSpawnFactory </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release derived indexes; units remain owned by RTS. </p>
+
+</div>
+</div>
+<a id="a466741bfd07b9282f5172727003a5f5e" name="a466741bfd07b9282f5172727003a5f5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a466741bfd07b9282f5172727003a5f5e">&#9670;&#160;</a></span>RTSSpawnFactory() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rts_spawn::RTSSpawnFactory::RTSSpawnFactory </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html">RTSSpawnFactory</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a981066e367bc893ce1dbccad8d606fe3" name="a981066e367bc893ce1dbccad8d606fe3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a981066e367bc893ce1dbccad8d606fe3">&#9670;&#160;</a></span>capture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnCapture.html">RTSSpawnCapture</a> &gt; eve::rts_spawn::RTSSpawnFactory::capture </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>saveEpoch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="classeve_1_1DefinitionRef.html">DefinitionRef</a> &gt;&#160;</td>
+          <td class="paramname"><em>futureUnits</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Freeze provenance, exact recipes, live weapon facts, latest receipts and lifecycle sequence. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">saveEpoch</td><td>Nonnil joint save identity, not a source epoch or world incarnation. </td></tr>
+    <tr><td class="paramname">futureUnits</td><td>Core checkpoint's unit references; resolved once at this same quiescent boundary. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Detached participant or stale owner/source/target, missing recipe or invalid reference failure. @ownership Input span is borrowed synchronously; no RTS/Table/registry/lease survives in the result. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Joins live WeaponCapture; native unit/Crowd/action state and retained events still need the coordinator. Does not consume lifecycle events. Expired source leases reject: reconcile or explicitly release those origins before saving. Missing bodies remain explicit Absent facts for coordinator validation, never implicit deaths. No source/index or receipt mutation on failure. @thread Domain owner thread outside Views and concurrent content changes; rejects factory reentry. @cost Linear provenance/receipt and live weapon/attribute copies plus distinct future recipe compilation per save boundary. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Local allocation failed without factory or domain mutation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1rts__spawn.html#a0587e65c461c1da10b1478a02fba60daae384f071109188762a0f4349e8a38a88">eve::rts_spawn::Absent</a>, <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="ProcgenPrefabSceneSink_8cpp.html#a733c888a6836a715ceb585561bcf1f37">busy</a>, <a class="el" href="classeve_1_1weapon_1_1WeaponPoolBindings.html#a03157169db97e8e59e3231110bc8d442">eve::weapon::WeaponPoolBindings::capture()</a>, <a class="el" href="classeve_1_1weapon_1_1WeaponCapture.html#ad22110d85558e922bcf3b790ddfd2a70">eve::weapon::WeaponCapture::capture()</a>, <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="QuestGeneration_8cpp.html#a22d28998e6b1ab632c64a0d0c563e6a6">domain</a>, <a class="el" href="classeve_1_1SubjectRef.html#a5fd377bc8433d080ceabad1bd5166fd6">eve::SubjectRef::fromPersistentId()</a>, <a class="el" href="TimeStop_8cpp.html#a9ec42de702ac1fcf2d7307c5a2415b94">frozen</a>, <a class="el" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad5577819bdd3dadf2ce8cd0c265ff6b5">eve::InvariantViolation</a>, <a class="el" href="classeve_1_1detail_1_1Id128.html#a58004ac8af7d8af2511c04500d7b4862">eve::detail::Id128&lt; Tag &gt;::isNil()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="BarrelExplosion_8cpp.html#a910d83b5570c00dd109cf0b389d883a7">pools</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="namespaceeve_1_1rts__spawn.html#a0587e65c461c1da10b1478a02fba60daadd058df87f5c88e3285a28ad7406a3c6">eve::rts_spawn::Present</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="ParticleBakeRecording_8cpp.html#ab641a5e13bdc1be37aacbc14c3d4235a">recipe</a>, <a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="namespaceeve_1_1rts_1_1snapshot__internal.html#a79a49d6619f58f982b4def58da141424">eve::rts::snapshot_internal::subjectOf()</a>, <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="AnimFullBodyIK_8cpp.html#a2827044fc17d4978ea1418c5b7c8c1d2">targets</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a> , 以及 <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#a9e6f8757b1e4b517c850bf8d2318709b">validateDomain()</a>.</p>
+
+</div>
+</div>
+<a id="a6d6ff7d137c31c6be27fe08fe9474d3d" name="a6d6ff7d137c31c6be27fe08fe9474d3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d6ff7d137c31c6be27fe08fe9474d3d">&#9670;&#160;</a></span>collectLifecycle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1LifecycleInput.html">spawn::LifecycleInput</a> &gt; &gt; eve::rts_spawn::RTSSpawnFactory::collectLifecycle </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1rts_1_1RTSFrameDamageEvent.html">rts::RTSFrameDamageEvent</a> &gt;&#160;</td>
+          <td class="paramname"><em>events</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Translate shared damage facts and actual death/stale roots without polling domain queues. @cost Linear tracked-unit scan and bounded damage indexing per simulation step. </p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1spawn.html#ab0e7336af73ab0e122142a192766d0ada9ef15415f400d1d1a7b2c4d3e8879124">eve::spawn::Administrative</a>, <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="namespaceeve_1_1spawn.html#ab0e7336af73ab0e122142a192766d0ada6097f89e3092d4ccd249c9d479785c1f">eve::spawn::Death</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>, <a class="el" href="classeve_1_1SubjectRef.html#a5fd377bc8433d080ceabad1bd5166fd6">eve::SubjectRef::fromPersistentId()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="ChargeUp_8cpp.html#a91c2547547fac2e62cda07211affbde7">released</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="ClimbingServices_8cpp.html#a7a610afa9ba24ee93c89fb822536d7de">retired</a>, <a class="el" href="RTSCrowdCapture_8cpp.html#a3541d1aa6893bead641309a163e45e6d">sequence</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a> , 以及 <a class="el" href="namespaceeve_1_1spawn.html#ab0e7336af73ab0e122142a192766d0adaa5ae20aa7fda5bd38bf0dce98e65bd2d">eve::spawn::Unloaded</a>.</p>
+
+</div>
+</div>
+<a id="ae44f62e146958446b4990a9199ef2fb1" name="ae44f62e146958446b4990a9199ef2fb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae44f62e146958446b4990a9199ef2fb1">&#9670;&#160;</a></span>inspect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rts__spawn_1_1UnitSnapshot.html">UnitSnapshot</a> &gt; eve::rts_spawn::RTSSpawnFactory::inspect </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td>
+          <td class="paramname"><em>subject</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy live domain state; no raw pointers escape. </p>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad5577819bdd3dadf2ce8cd0c265ff6b5">eve::InvariantViolation</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a> , 以及 <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>.</p>
+
+</div>
+</div>
+<a id="a55a8ec29148f139696b07b2db9b4fef2" name="a55a8ec29148f139696b07b2db9b4fef2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55a8ec29148f139696b07b2db9b4fef2">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html">RTSSpawnFactory</a> &amp; eve::rts_spawn::RTSSpawnFactory::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html">RTSSpawnFactory</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aed417842bcd71cff9e31f9b449c2fee7" name="aed417842bcd71cff9e31f9b449c2fee7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed417842bcd71cff9e31f9b449c2fee7">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1spawn.html#a35d73a8ec74f31eef2648b5a5b07a3a2">spawn::PrepareOutcome</a> &gt; eve::rts_spawn::RTSSpawnFactory::prepare </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1spawn_1_1BatchRequest.html">spawn::BatchRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> &gt;&#160;</td>
+          <td class="paramname"><em>positions</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Validate canonical identities, pin recipes and prepare the native atomic batch. </p>
+<dl class="section return"><dt>返回</dt><dd>Hidden token or structured failure. Identical latest receipts replay; old ordinals reject. @cost Bounded identity checks, definition parsing and native preparation per batch, amortized across its units. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Operation.html#a1c862bbed858b384cc669d225509c565">eve::rts_spawn::RTSSpawnFactory::Impl::Operation::positions</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="ParticleBakeRecording_8cpp.html#ab641a5e13bdc1be37aacbc14c3d4235a">recipe</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>, <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#aba36c5007a945a7f9081ad071a7928ec">units</a> , 以及 <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a2b69565283943001cf09bb2269cd1586" name="a2b69565283943001cf09bb2269cd1586"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b69565283943001cf09bb2269cd1586">&#9670;&#160;</a></span>prepareRestored()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html">RTSSpawnFactory</a> &gt; &gt; eve::rts_spawn::RTSSpawnFactory::prepareRestored </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1RTS.html">rts::RTS</a> &amp;&#160;</td>
+          <td class="paramname"><em>domain</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnCapture.html">RTSSpawnCapture</a> &gt;&#160;</td>
+          <td class="paramname"><em>captured</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare a pristine native restore factory using only exact saved future recipes and initial command. </p>
+<dl class="section return"><dt>返回</dt><dd>Unpublished factory or moved capture, missing faction/command target, borrowed/busy world/provider error. @ownership Shares immutable capture; weakly observes actual target RTS/Table. No live content registry retained. @thread Owner thread outside Views/callbacks; creates no roots, agents, source leases or origin indexes. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Target native roots and providers must already be staged. validate can admit core templates before restoreSources; gameplay/capture operations reject until source binding succeeds. Not joint world publication. @cost Copies command and prepares factory ownership once per isolated restore attempt. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>No source, target or running session was changed. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="QuestGeneration_8cpp.html#a22d28998e6b1ab632c64a0d0c563e6a6">domain</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="RTSRuntimePersistence_8cpp.html#ab63eba71edf4278df6c1f8de3daa796f">saved</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html#a7837573611ce9e17b56573e853079300">eve::map_rts_spawn::PreparedRTSMapSession::prepareRestored()</a>.</p>
+
+</div>
+</div>
+<a id="a862360f241b694bfd0fa374606c12ff8" name="a862360f241b694bfd0fa374606c12ff8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a862360f241b694bfd0fa374606c12ff8">&#9670;&#160;</a></span>remove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1RemovalReceipt.html">spawn::RemovalReceipt</a> &gt; eve::rts_spawn::RTSSpawnFactory::remove </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1spawn_1_1RemovalRequest.html">spawn::RemovalRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Atomically destroy source-owned units or release origin; repeated removal is idempotent. @cost Index validation and one canonical RTS reference sweep per removal batch. </p>
+
+<p>实现了 <a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html#aee98808c5a3d8f1d766764fd557f5584">eve::spawn::ISpawnFactory</a>.</p>
+
+<p class="reference">引用了 <a class="el" href="ProcgenPrefabSceneSink_8cpp.html#a733c888a6836a715ceb585561bcf1f37">busy</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1spawn.html#a70b1b5ad6fdf4dc7861d21b36063ec39a3ef0104bf9ac1cfa8be9e2e075597293">eve::spawn::KeepUnits</a>, <a class="el" href="ClimbingServices_8cpp.html#a7a4b77771014f8d8727fe84f51158bca">live</a>, <a class="el" href="AudioCapabilities_8cpp.html#a374e8573581fe9b64dadaf512dc7ddda">owned</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="SceneCapabilities_8cpp.html#aa72a7853b4a4529a809c8ecd8b06ce9b">removed</a>, <a class="el" href="namespaceeve_1_1spawn.html#a70b1b5ad6fdf4dc7861d21b36063ec39ac21d99bf28a62c6b56bad0951356c636">eve::spawn::RemoveUnits</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="af1023000662eedeefe1b0ac64ecc2943" name="af1023000662eedeefe1b0ac64ecc2943"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1023000662eedeefe1b0ac64ecc2943">&#9670;&#160;</a></span>restoreSources()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1LifecycleInput.html">spawn::LifecycleInput</a> &gt; &gt; eve::rts_spawn::RTSSpawnFactory::restoreSources </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1spawn_1_1SpawnWorld.html">spawn::SpawnWorld</a> &amp;&#160;</td>
+          <td class="paramname"><em>core</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1spawn_1_1SavedLifecycleInput.html">spawn::SavedLifecycleInput</a> &gt;&#160;</td>
+          <td class="paramname"><em>pending</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1rts_1_1RTSFrameDamageEvent.html">rts::RTSFrameDamageEvent</a> &gt;&#160;</td>
+          <td class="paramname"><em>damage</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bind existing staged roots to actual restored core sources, receipts and retired operation floors. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning remapped translated lifecycle inputs, or failure preserving factory/core/domain for retry. @ownership Requires a pristine restore factory and the actual core execution factory (including decorators). Inputs borrowed synchronously; result owns events, source leases weakly observe the new core only. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Reuses canonical source/body/handoff relation admission; never infers deaths, recreates members, advances time or changes native roots. Raw damage remains the coordinator's retained input responsibility. Bodies/weapons/Crowd/content/clocks and persistent integrity still need whole-session coordination. @thread Owner thread outside Views/callbacks; rejects reentry. No gameplay callbacks or locks. @cost Copies/indexes all provenance, native roots, core bindings and receipts once per restore attempt; successful final index publication allocates nothing. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Local staging failed without publication; the same factory can retry. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="PhysicsBakeGraphics_8cpp.html#ac375d0a1084ffbf7c3556ced958281f8">bindings</a>, <a class="el" href="ProcgenPrefabSceneSink_8cpp.html#a733c888a6836a715ceb585561bcf1f37">busy</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="FireworkBurst_8cpp.html#a97ca34e6974f66d594be51b7070d3774">core</a>, <a class="el" href="Freeze_8cpp.html#af65dfb764f1f675c93f027fa5fb27f3d">floor</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#ac1e879ba858768ec5f3c8454d722a29b">lease</a>, <a class="el" href="Rig_8cpp.html#a570dacd6ea00e9e4e72df92a449c0138">member</a>, <a class="el" href="structeve_1_1spawn_1_1BatchRequest.html#aac3740db20eba30d11dfbe2b5ccb118b">eve::spawn::BatchRequest::operation</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a1dc9a436abd54baca15824359de55d16">pending</a>, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Operation.html#a1c862bbed858b384cc669d225509c565">eve::rts_spawn::RTSSpawnFactory::Impl::Operation::positions</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="RootSnare_8cpp.html#a6315c5caf8478e2ebde5eb805f5a1976">roots</a>, <a class="el" href="namespaceeve_1_1spawn.html#a704a848d4cec6abf7839a3acaaa83efb">eve::spawn::savedSpawnerKey()</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, <a class="el" href="HexSphereTopology_8cpp.html#a1d0c825b660865150899766db0ec7361">second</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#aba36c5007a945a7f9081ad071a7928ec">units</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#a9e6f8757b1e4b517c850bf8d2318709b">validateDomain()</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="a413cb9a5df17a2c150ab1ceeebb48660" name="a413cb9a5df17a2c150ab1ceeebb48660"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a413cb9a5df17a2c150ab1ceeebb48660">&#9670;&#160;</a></span>validate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rts_spawn::RTSSpawnFactory::validate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1DefinitionRef.html">DefinitionRef</a> &amp;&#160;</td>
+          <td class="paramname"><em>reference</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Validate canonical RTS unit content without creating roots. @cost Canonical recipe parsing per content/map admission; no domain mutation. </p>
+
+<p>实现了 <a class="el" href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html#aad02ba5dedbfe153ff5a67d723c1cfd8">eve::spawn::IUnitDefinitionResolver</a>.</p>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ParticleBakeRecording_8cpp.html#ab641a5e13bdc1be37aacbc14c3d4235a">recipe</a>, <a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a9e6f8757b1e4b517c850bf8d2318709b" name="a9e6f8757b1e4b517c850bf8d2318709b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e6f8757b1e4b517c850bf8d2318709b">&#9670;&#160;</a></span>validateDomain()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rts_spawn::RTSSpawnFactory::validateDomain </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate actual domain/faction, live Crowd availability and the copied initial command. </p>
+<dl class="section return"><dt>返回</dt><dd>Missing/stale/unsupported service or command error without mutation or callbacks. @thread Owner thread outside Views; later batch prepare/commit still revalidate their live inputs. @cost Faction/command admission per explicit composition check; no unit or navigation snapshot is captured. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a> , 以及 <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#a981066e367bc893ce1dbccad8d606fe3">capture()</a> , 以及 <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#af1023000662eedeefe1b0ac64ecc2943">restoreSources()</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/rts/spawn/<a class="el" href="RTSSpawnFactory_8h.html">RTSSpawnFactory.h</a></li>
+<li>src/modules/rts/spawn/<a class="el" href="RTSSpawnFactory_8cpp.html">RTSSpawnFactory.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

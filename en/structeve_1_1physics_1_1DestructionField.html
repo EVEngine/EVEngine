@@ -1,0 +1,323 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::physics::DestructionField Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics.html">physics</a></li><li class="navelem"><a class="el" href="structeve_1_1physics_1_1DestructionField.html">DestructionField</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1physics_1_1DestructionField-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::physics::DestructionField Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>One volumetric influence applied to a geometry-collection instance.  
+ <a href="structeve_1_1physics_1_1DestructionField.html#details">More...</a></p>
+
+<p><code>#include &lt;DestructionField.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ae091853ddc59af43a47fe5b3e53c087d" id="r_ae091853ddc59af43a47fe5b3e53c087d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1physics.html#a5efec3a28cbcfdf53cbc6c27971ae253">DestructionFieldKind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1DestructionField.html#ae091853ddc59af43a47fe5b3e53c087d">kind</a> = <a class="el" href="namespaceeve_1_1physics.html#a5efec3a28cbcfdf53cbc6c27971ae253a1ed8ac857097c4fbbbc15cd373ef96bc">DestructionFieldKind::Strain</a></td></tr>
+<tr class="separator:ae091853ddc59af43a47fe5b3e53c087d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d092862553a1eed31c7a10e441af76d" id="r_a2d092862553a1eed31c7a10e441af76d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1physics.html#a4f3173629da762b0002d815acb841c4e">DestructionFieldFalloff</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1DestructionField.html#a2d092862553a1eed31c7a10e441af76d">falloff</a> = <a class="el" href="namespaceeve_1_1physics.html#a4f3173629da762b0002d815acb841c4ea32a843da6ea40ab3b17a3421ccdf671b">DestructionFieldFalloff::Linear</a></td></tr>
+<tr class="separator:a2d092862553a1eed31c7a10e441af76d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae91805ea654e6169214861fd3da799a1" id="r_ae91805ea654e6169214861fd3da799a1"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1DestructionField.html#ae91805ea654e6169214861fd3da799a1">centerX</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ae91805ea654e6169214861fd3da799a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e02c99e606ba7d9dcd6f601320298f4" id="r_a8e02c99e606ba7d9dcd6f601320298f4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1DestructionField.html#a8e02c99e606ba7d9dcd6f601320298f4">centerY</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a8e02c99e606ba7d9dcd6f601320298f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adcef86c45f00686655531ab95d9cbe24" id="r_adcef86c45f00686655531ab95d9cbe24"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1DestructionField.html#adcef86c45f00686655531ab95d9cbe24">centerZ</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:adcef86c45f00686655531ab95d9cbe24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a895d9e743e60f4adaa810aa9ee08610e" id="r_a895d9e743e60f4adaa810aa9ee08610e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1DestructionField.html#a895d9e743e60f4adaa810aa9ee08610e">radius</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a895d9e743e60f4adaa810aa9ee08610e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b561cb046034e33ed3aba004e603993" id="r_a8b561cb046034e33ed3aba004e603993"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1DestructionField.html#a8b561cb046034e33ed3aba004e603993">magnitude</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a8b561cb046034e33ed3aba004e603993"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae98e1f0387c57c9f407e1ba7160c8f9" id="r_aae98e1f0387c57c9f407e1ba7160c8f9"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1DestructionField.html#aae98e1f0387c57c9f407e1ba7160c8f9">dirX</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:aae98e1f0387c57c9f407e1ba7160c8f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Impulse direction (used only when kind == Impulse); zero uses +Y.  <br /></td></tr>
+<tr class="separator:aae98e1f0387c57c9f407e1ba7160c8f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afade4edf587de3d362124fa6cd136123" id="r_afade4edf587de3d362124fa6cd136123"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1DestructionField.html#afade4edf587de3d362124fa6cd136123">dirY</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:afade4edf587de3d362124fa6cd136123"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a38a03b1c8bf56d0d743a3ebdc5f83514" id="r_a38a03b1c8bf56d0d743a3ebdc5f83514"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1DestructionField.html#a38a03b1c8bf56d0d743a3ebdc5f83514">dirZ</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a38a03b1c8bf56d0d743a3ebdc5f83514"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>One volumetric influence applied to a geometry-collection instance. </p>
+<p>Fields do not own instances. Strain accumulates on edges; Anchor pins bones; Impulse hits detached dynamic bones; Sleep requests static settlement. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="ae91805ea654e6169214861fd3da799a1" name="ae91805ea654e6169214861fd3da799a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae91805ea654e6169214861fd3da799a1">&#9670;&#160;</a></span>centerX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::DestructionField::centerX = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8e02c99e606ba7d9dcd6f601320298f4" name="a8e02c99e606ba7d9dcd6f601320298f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e02c99e606ba7d9dcd6f601320298f4">&#9670;&#160;</a></span>centerY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::DestructionField::centerY = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adcef86c45f00686655531ab95d9cbe24" name="adcef86c45f00686655531ab95d9cbe24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adcef86c45f00686655531ab95d9cbe24">&#9670;&#160;</a></span>centerZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::DestructionField::centerZ = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aae98e1f0387c57c9f407e1ba7160c8f9" name="aae98e1f0387c57c9f407e1ba7160c8f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae98e1f0387c57c9f407e1ba7160c8f9">&#9670;&#160;</a></span>dirX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::DestructionField::dirX = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Impulse direction (used only when kind == Impulse); zero uses +Y. </p>
+
+</div>
+</div>
+<a id="afade4edf587de3d362124fa6cd136123" name="afade4edf587de3d362124fa6cd136123"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afade4edf587de3d362124fa6cd136123">&#9670;&#160;</a></span>dirY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::DestructionField::dirY = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a38a03b1c8bf56d0d743a3ebdc5f83514" name="a38a03b1c8bf56d0d743a3ebdc5f83514"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38a03b1c8bf56d0d743a3ebdc5f83514">&#9670;&#160;</a></span>dirZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::DestructionField::dirZ = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2d092862553a1eed31c7a10e441af76d" name="a2d092862553a1eed31c7a10e441af76d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d092862553a1eed31c7a10e441af76d">&#9670;&#160;</a></span>falloff</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1physics.html#a4f3173629da762b0002d815acb841c4e">DestructionFieldFalloff</a> eve::physics::DestructionField::falloff = <a class="el" href="namespaceeve_1_1physics.html#a4f3173629da762b0002d815acb841c4ea32a843da6ea40ab3b17a3421ccdf671b">DestructionFieldFalloff::Linear</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae091853ddc59af43a47fe5b3e53c087d" name="ae091853ddc59af43a47fe5b3e53c087d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae091853ddc59af43a47fe5b3e53c087d">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1physics.html#a5efec3a28cbcfdf53cbc6c27971ae253">DestructionFieldKind</a> eve::physics::DestructionField::kind = <a class="el" href="namespaceeve_1_1physics.html#a5efec3a28cbcfdf53cbc6c27971ae253a1ed8ac857097c4fbbbc15cd373ef96bc">DestructionFieldKind::Strain</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8b561cb046034e33ed3aba004e603993" name="a8b561cb046034e33ed3aba004e603993"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b561cb046034e33ed3aba004e603993">&#9670;&#160;</a></span>magnitude</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::DestructionField::magnitude = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a895d9e743e60f4adaa810aa9ee08610e" name="a895d9e743e60f4adaa810aa9ee08610e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a895d9e743e60f4adaa810aa9ee08610e">&#9670;&#160;</a></span>radius</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::DestructionField::radius = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/physics/destruction/<a class="el" href="DestructionField_8h.html">DestructionField.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

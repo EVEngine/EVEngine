@@ -1,0 +1,199 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/procgen/algorithms/CastleMesh.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_b9cecc0e175b6763f5f5f897464db2c3.html">procgen</a></li><li class="navelem"><a class="el" href="dir_4303500d72443b0a50b666855101537d.html">algorithms</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">CastleMesh.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="CastleMesh_8h.html">procgen/algorithms/CastleMesh.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="MarchingCubes_8h.html">procgen/algorithms/MarchingCubes.h</a>&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;random&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1procgen" id="r_namespaceeve_1_1procgen"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html">eve::procgen</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a52f4af256db05a0b7f712736955e7142" id="r_a52f4af256db05a0b7f712736955e7142"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a52f4af256db05a0b7f712736955e7142">eve::procgen::generateCastleMesh</a> (const <a class="el" href="classeve_1_1procgen_1_1Params.html">Params</a> &amp;<a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, std::string &amp;<a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>)</td></tr>
+<tr class="memdesc:a52f4af256db05a0b7f712736955e7142"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build a complete, walkable, multi-ring medieval castle.  <br /></td></tr>
+<tr class="separator:a52f4af256db05a0b7f712736955e7142"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a296fc5e50bacf88a6379a23d95b42bee" id="r_a296fc5e50bacf88a6379a23d95b42bee"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a296fc5e50bacf88a6379a23d95b42bee">eve::procgen::registerCastleMeshRecipe</a> (<a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html">MeshRecipeRegistry</a> &amp;<a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>)</td></tr>
+<tr class="memdesc:a296fc5e50bacf88a6379a23d95b42bee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register mesh.castle in the built-in mesh recipe registry.  <br /></td></tr>
+<tr class="separator:a296fc5e50bacf88a6379a23d95b42bee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="aa6d16a7a564a24f8cd6bccc92b0d4e4a" name="aa6d16a7a564a24f8cd6bccc92b0d4e4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6d16a7a564a24f8cd6bccc92b0d4e4a">&#9670;&#160;</a></span>mesh</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">MeshBuild&amp; mesh</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9272fcc3fe7f225339248d1fae889f26" name="a9272fcc3fe7f225339248d1fae889f26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9272fcc3fe7f225339248d1fae889f26">&#9670;&#160;</a></span>uv</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float uv = 0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1AnimSkin.html#a1373509b8b760d9f2c622a66ba43ce2b">eve::animation::AnimSkin::applyToMesh()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a30584de6af68f401ddb10c0931b80649">eve::graphics::vulkan::Graphics::bakeMeshMorph()</a>, <a class="el" href="namespaceeve_1_1asset__graphics.html#a2687fa8ebbad3d4f32dfaa610811e764">eve::asset_graphics::bakeVegetationSceneChannel()</a>, <a class="el" href="classeve_1_1fluids_1_1OceanRendererBuilder.html#a2f0e39014d6d5457844d59dad62412ff">eve::fluids::OceanRendererBuilder::build()</a>, <a class="el" href="classeve_1_1fluids_1_1OceanSprayRendererBuilder.html#aef6697658d6bd3dca2fae93a61274343">eve::fluids::OceanSprayRendererBuilder::build()</a>, <a class="el" href="classeve_1_1editor_1_1SurfaceFluidPreviewService.html#aa6979e53a1d842ac96cc4b74473a4d3a">eve::editor::SurfaceFluidPreviewService::build()</a>, <a class="el" href="classeve_1_1hd2d_1_1TileMap3D.html#a3e3abd2d80529fec2e9d2a6a5ac75fe6">eve::hd2d::TileMap3D::buildMesh()</a>, <a class="el" href="classeve_1_1graphics_1_1Waterfall.html#a2c1dc31f7e63127c060ca468fb2f53c8">eve::graphics::Waterfall::createCurvedSheet()</a>, <a class="el" href="classeve_1_1graphics_1_1Water.html#a7242a1034016a78735d9d41ba1c62d85">eve::graphics::Water::createPlane()</a>, <a class="el" href="classeve_1_1graphics_1_1Water.html#a3e3a2c71f36a370e991895cb29d7e306">eve::graphics::Water::createProceduralMesh()</a>, <a class="el" href="classeve_1_1physics_1_1Cloth3D.html#a44d926c7da4eeb2de69b69d64177ebfb">eve::physics::Cloth3D::draw()</a>, <a class="el" href="classeve_1_1physics_1_1SoftBody3DRenderer.html#a40da0c1e91ed04ae2de141d11db37a81">eve::physics::SoftBody3DRenderer::draw()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a98658123c2897c8baa01ee2c517587e3">eve::procgen::generatePrototypePiece()</a>, <a class="el" href="classeve_1_1physics_1_1DeformTrack.html#abde75a75cc5164746cf03964717f2a5b">eve::physics::DeformTrack::load()</a>, <a class="el" href="classeve_1_1asset__graphics_1_1EvpackGraphicsLoader.html#ada86d16f510281c7036b7d287c5c331e">eve::asset_graphics::EvpackGraphicsLoader::loadMesh()</a>, <a class="el" href="classeve_1_1card_1_1CardPlaneMapper.html#a807951f9945e732c227a337433985e20">eve::card::CardPlaneMapper::mapRay()</a>, <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a670c280e2292b5b12821eda906dd5f1d">eve::graphics::Graphics::newMeshCube()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a8308bf7c77abe8c0f93bf15469505e10">eve::graphics::webgpu::Graphics::newMeshCylinder()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a8a3bda58a38e16bb6b69b2c2ee7a82d7">eve::graphics::webgpu::Graphics::newMeshFromAssimp()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a1e433b63954829a6ef1106eef571d5e7">eve::graphics::webgpu::Graphics::newMeshSphere()</a>, <a class="el" href="classeve_1_1procgen_1_1DynamicMeshUvPaintSession.html#a6f04ce731702fde719d6fa68b3edebf1">eve::procgen::DynamicMeshUvPaintSession::paintSurfacePointResult()</a>, <a class="el" href="classeve_1_1graphics_1_1raytracing_1_1VulkanRayTracing.html#a024735bab333c3b3fd2b0063f9282270">eve::graphics::raytracing::VulkanRayTracing::preparePathScene()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a81df5ee8aaf006c2f939ad10d13730d0">eve::asset_import::prepareUnityVegetationMaterial()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ada11bb10fa26916beff278e51c5cce96">eve::procgen::projectMeshUvResult()</a>, <a class="el" href="classeve_1_1decal__editing_1_1DecalRuntimeBinding.html#a30227be78736959ea255d2cad8ec98b7">eve::decal_editing::DecalRuntimeBinding::publish()</a>, <a class="el" href="classeve_1_1fluids_1_1OceanWake.html#abf881c4505014bb9ebfb92afab3397e3">eve::fluids::OceanWake::sample()</a>, <a class="el" href="classeve_1_1gpuagents_1_1SurfaceField.html#a2ab3044d8167011e240ea439ab6dc5fa">eve::gpuagents::SurfaceField::sampleHeight()</a>, <a class="el" href="classeve_1_1gpuagents_1_1SurfaceField.html#ae3b429cc163d94238b568d8640e92173">eve::gpuagents::SurfaceField::sampleLife()</a>, <a class="el" href="classeve_1_1gpuagents_1_1SurfaceField.html#a06f78181fa468e656596b1342bda952b">eve::gpuagents::SurfaceField::sampleNormal()</a>, <a class="el" href="classeve_1_1physics_1_1DeformTrack.html#ad9e9fda30f14fb4617d3b39f632ea4e8">eve::physics::DeformTrack::save()</a>, <a class="el" href="classeve_1_1gpuagents_1_1SurfaceField.html#a23176760d4c4111b68bd37a71d283de8">eve::gpuagents::SurfaceField::stepLife()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a9ad211502260935f0ad3ad9f6c81f84e">eve::graphics::updateVegetationMesh()</a>, and <a class="el" href="classeve_1_1decal__editing_1_1DecalDocumentTarget.html#af802287097037bc50c0135b49639c69e">eve::decal_editing::DecalDocumentTarget::validate()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

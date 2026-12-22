@@ -1,0 +1,657 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::TextureSampler Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html">TextureSampler</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1graphics_1_1TextureSampler-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::TextureSampler Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Sampler state for a <a class="el" href="classeve_1_1graphics_1_1Texture.html" title="GPU texture created via Graphics::newTexture. Owns GPU resources through an opaque backend handle.">Texture</a> (filter, wrap, mip LOD, anisotropy). Defaults match historical engine behaviour: linear, clamp, no mips, no aniso.  
+ <a href="structeve_1_1graphics_1_1TextureSampler.html#details">More...</a></p>
+
+<p><code>#include &lt;TextureSampler.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a808c744c138478527a24e717bf22a7d4" id="r_a808c744c138478527a24e717bf22a7d4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a808c744c138478527a24e717bf22a7d4">operator==</a> (const <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html">TextureSampler</a> &amp;) const =default</td></tr>
+<tr class="memdesc:a808c744c138478527a24e717bf22a7d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare requested state without creating a backend sampler.  <br /></td></tr>
+<tr class="separator:a808c744c138478527a24e717bf22a7d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a78638c51bd5a3e7ccf28df02963ee279" id="r_a78638c51bd5a3e7ccf28df02963ee279"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html">TextureSampler</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a78638c51bd5a3e7ccf28df02963ee279">nearest</a> ()</td></tr>
+<tr class="memdesc:a78638c51bd5a3e7ccf28df02963ee279"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nearest.  <br /></td></tr>
+<tr class="separator:a78638c51bd5a3e7ccf28df02963ee279"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8301c5c52839fb1e2ef7ef5463639b12" id="r_a8301c5c52839fb1e2ef7ef5463639b12"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html">TextureSampler</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a8301c5c52839fb1e2ef7ef5463639b12">linear</a> ()</td></tr>
+<tr class="memdesc:a8301c5c52839fb1e2ef7ef5463639b12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linear.  <br /></td></tr>
+<tr class="separator:a8301c5c52839fb1e2ef7ef5463639b12"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1080a81e5545d7a2436ae398a11ba57" id="r_ad1080a81e5545d7a2436ae398a11ba57"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html">TextureSampler</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#ad1080a81e5545d7a2436ae398a11ba57">linearMipmap</a> ()</td></tr>
+<tr class="memdesc:ad1080a81e5545d7a2436ae398a11ba57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trilinear (linear + linear mips). Caller should create the texture with generateMipmaps.  <br /></td></tr>
+<tr class="separator:ad1080a81e5545d7a2436ae398a11ba57"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5caaf1ed0c0b778acf8d5ca4382a2933" id="r_a5caaf1ed0c0b778acf8d5ca4382a2933"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html">TextureSampler</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a5caaf1ed0c0b778acf8d5ca4382a2933">anisotropic</a> (float maxAniso=16.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>)</td></tr>
+<tr class="memdesc:a5caaf1ed0c0b778acf8d5ca4382a2933"><td class="mdescLeft">&#160;</td><td class="mdescRight">Trilinear + anisotropic filtering (capped by device limits at bind time).  <br /></td></tr>
+<tr class="separator:a5caaf1ed0c0b778acf8d5ca4382a2933"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7a4804b8e5f6c852d8999e99f3d872a" id="r_ae7a4804b8e5f6c852d8999e99f3d872a"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="Export_8h.html#a74b09fdcf18b26aea79409bf319c562c">EVENGINE_API_BACKENDS</a> <a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855">FilterMode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#ae7a4804b8e5f6c852d8999e99f3d872a">parseFilter</a> (const char *<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:ae7a4804b8e5f6c852d8999e99f3d872a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse a filter name (<code>nearest</code> / <code>linear</code>, case-insensitive).  <br /></td></tr>
+<tr class="separator:ae7a4804b8e5f6c852d8999e99f3d872a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad9882c5a6f3c1263bdc38546cc6772a6" id="r_ad9882c5a6f3c1263bdc38546cc6772a6"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="Export_8h.html#a74b09fdcf18b26aea79409bf319c562c">EVENGINE_API_BACKENDS</a> <a class="el" href="namespaceeve_1_1graphics.html#a5bd6bbb7f652cb64fc0927c04f8b6c4b">MipmapMode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#ad9882c5a6f3c1263bdc38546cc6772a6">parseMipmap</a> (const char *<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:ad9882c5a6f3c1263bdc38546cc6772a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse a mipmap name (<code>none</code> / <code>nearest</code> / <code>linear</code>, case-insensitive).  <br /></td></tr>
+<tr class="separator:ad9882c5a6f3c1263bdc38546cc6772a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac20afe0d855372cab8b6759baa7ee9c1" id="r_ac20afe0d855372cab8b6759baa7ee9c1"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#ac20afe0d855372cab8b6759baa7ee9c1">filterName</a> (<a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855">FilterMode</a> <a class="el" href="ActionGuidePack_8cpp.html#ac92982379801b37a18b5ef8cccba0e6b">m</a>)</td></tr>
+<tr class="memdesc:ac20afe0d855372cab8b6759baa7ee9c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable filter spelling for logs and script bindings.  <br /></td></tr>
+<tr class="separator:ac20afe0d855372cab8b6759baa7ee9c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8dbdf9a8460fd8f953944798dc9e1257" id="r_a8dbdf9a8460fd8f953944798dc9e1257"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a8dbdf9a8460fd8f953944798dc9e1257">mipmapName</a> (<a class="el" href="namespaceeve_1_1graphics.html#a5bd6bbb7f652cb64fc0927c04f8b6c4b">MipmapMode</a> <a class="el" href="ActionGuidePack_8cpp.html#ac92982379801b37a18b5ef8cccba0e6b">m</a>)</td></tr>
+<tr class="memdesc:a8dbdf9a8460fd8f953944798dc9e1257"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable mipmap-mode spelling for logs and script bindings.  <br /></td></tr>
+<tr class="separator:a8dbdf9a8460fd8f953944798dc9e1257"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a09f27cd4381e13fa29a5c7694ab65341" id="r_a09f27cd4381e13fa29a5c7694ab65341"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855">FilterMode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a09f27cd4381e13fa29a5c7694ab65341">min</a> = <a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855a32a843da6ea40ab3b17a3421ccdf671b">FilterMode::Linear</a></td></tr>
+<tr class="separator:a09f27cd4381e13fa29a5c7694ab65341"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaaa57f2a6716e3cc57874f5a1cff6386" id="r_aaaa57f2a6716e3cc57874f5a1cff6386"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855">FilterMode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#aaaa57f2a6716e3cc57874f5a1cff6386">mag</a> = <a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855a32a843da6ea40ab3b17a3421ccdf671b">FilterMode::Linear</a></td></tr>
+<tr class="separator:aaaa57f2a6716e3cc57874f5a1cff6386"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f0ebb71d1c196d8821b77b48cd8c40a" id="r_a6f0ebb71d1c196d8821b77b48cd8c40a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1graphics.html#a5bd6bbb7f652cb64fc0927c04f8b6c4b">MipmapMode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a6f0ebb71d1c196d8821b77b48cd8c40a">mipmap</a> = <a class="el" href="namespaceeve_1_1graphics.html#a5bd6bbb7f652cb64fc0927c04f8b6c4bab9f5c797ebbf55adccdd8539a65a0241">MipmapMode::Disabled</a></td></tr>
+<tr class="separator:a6f0ebb71d1c196d8821b77b48cd8c40a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1192d3984205fc47d56c7f24242d468a" id="r_a1192d3984205fc47d56c7f24242d468a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a1192d3984205fc47d56c7f24242d468a">repeatU</a> = false</td></tr>
+<tr class="separator:a1192d3984205fc47d56c7f24242d468a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5ddbb7c817007b6dbe5b81ebd4b7c85" id="r_ab5ddbb7c817007b6dbe5b81ebd4b7c85"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#ab5ddbb7c817007b6dbe5b81ebd4b7c85">repeatV</a> = false</td></tr>
+<tr class="separator:ab5ddbb7c817007b6dbe5b81ebd4b7c85"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25a093ae770656a211e41121c0ee0a15" id="r_a25a093ae770656a211e41121c0ee0a15"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a25a093ae770656a211e41121c0ee0a15">repeatW</a> = false</td></tr>
+<tr class="separator:a25a093ae770656a211e41121c0ee0a15"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9cf5353eeb1cb2c3a47e56155f97074a" id="r_a9cf5353eeb1cb2c3a47e56155f97074a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a9cf5353eeb1cb2c3a47e56155f97074a">maxAnisotropy</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:a9cf5353eeb1cb2c3a47e56155f97074a"><td class="mdescLeft">&#160;</td><td class="mdescRight">1 = off; values &gt;1 enable anisotropic filtering when the device supports it.  <br /></td></tr>
+<tr class="separator:a9cf5353eeb1cb2c3a47e56155f97074a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60074d9ef704c25a87233361e8da5d04" id="r_a60074d9ef704c25a87233361e8da5d04"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a60074d9ef704c25a87233361e8da5d04">lodBias</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a60074d9ef704c25a87233361e8da5d04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06e2778df48fef1d97865bf6226964d3" id="r_a06e2778df48fef1d97865bf6226964d3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a06e2778df48fef1d97865bf6226964d3">minLod</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a06e2778df48fef1d97865bf6226964d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aecfa60d26c4165257c369b8871e5e074" id="r_aecfa60d26c4165257c369b8871e5e074"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#aecfa60d26c4165257c369b8871e5e074">maxLod</a> = 1000.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:aecfa60d26c4165257c369b8871e5e074"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inclusive upper LOD clamp. Large values mean "use all available mips".  <br /></td></tr>
+<tr class="separator:aecfa60d26c4165257c369b8871e5e074"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Sampler state for a <a class="el" href="classeve_1_1graphics_1_1Texture.html" title="GPU texture created via Graphics::newTexture. Owns GPU resources through an opaque backend handle.">Texture</a> (filter, wrap, mip LOD, anisotropy). Defaults match historical engine behaviour: linear, clamp, no mips, no aniso. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a5caaf1ed0c0b778acf8d5ca4382a2933" name="a5caaf1ed0c0b778acf8d5ca4382a2933"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5caaf1ed0c0b778acf8d5ca4382a2933">&#9670;&#160;</a></span>anisotropic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html">TextureSampler</a> eve::graphics::TextureSampler::anisotropic </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxAniso</em> = <code>16.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Trilinear + anisotropic filtering (capped by device limits at bind time). </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#ad1080a81e5545d7a2436ae398a11ba57">linearMipmap()</a>, and <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1TextureCreateInfo.html#a5e58c19db4f70b09bb8fa25f10ab56c6">eve::graphics::TextureCreateInfo::withMipmaps()</a>.</p>
+
+</div>
+</div>
+<a id="ac20afe0d855372cab8b6759baa7ee9c1" name="ac20afe0d855372cab8b6759baa7ee9c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac20afe0d855372cab8b6759baa7ee9c1">&#9670;&#160;</a></span>filterName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const char * eve::graphics::TextureSampler::filterName </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855">FilterMode</a>&#160;</td>
+          <td class="paramname"><em>m</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stable filter spelling for logs and script bindings. </p>
+<dl class="section return"><dt>Returns</dt><dd>Static non-owning <code>"nearest"</code> or <code>"linear"</code>; never null. @ownership Borrowed static storage; valid for the process lifetime. @lifetime Stable indefinitely. </dd></dl>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#ac92982379801b37a18b5ef8cccba0e6b">m</a>, and <a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855a60494f02d440f316319dd0fad40ad007">eve::graphics::Nearest</a>.</p>
+
+</div>
+</div>
+<a id="a8301c5c52839fb1e2ef7ef5463639b12" name="a8301c5c52839fb1e2ef7ef5463639b12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8301c5c52839fb1e2ef7ef5463639b12">&#9670;&#160;</a></span>linear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html">TextureSampler</a> eve::graphics::TextureSampler::linear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Linear. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1graphics.html#a5bd6bbb7f652cb64fc0927c04f8b6c4bab9f5c797ebbf55adccdd8539a65a0241">eve::graphics::Disabled</a>, <a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855a32a843da6ea40ab3b17a3421ccdf671b">eve::graphics::Linear</a>, <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a09f27cd4381e13fa29a5c7694ab65341">min</a>, and <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics_1_1grass.html#a2ad7f8829944aba2288ba424d12f1282">eve::graphics::grass::createSwayAtlasFromFiles()</a>, <a class="el" href="namespaceeve_1_1daynight.html#af167cd47dfdb173fb08c7b0cf90c0563">eve::daynight::exposeSkyScriptBindings()</a>, <a class="el" href="classeve_1_1graphics_1_1SkyWispsAsset.html#a26fe16d01bd9185f3e092576aea8e057">eve::graphics::SkyWispsAsset::generate()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#ae4b01e116d2c05f3531461874c4489cf">eve::graphics::webgpu::Graphics::newHDRCubemap()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#aeafba4bfa846072a83c5b10823f1aeb4">eve::graphics::vulkan::Graphics::newTexture3DRgba8()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a74f28a75d54cb5222c587408aa56ae48">eve::graphics::webgpu::Graphics::newTexture3DRgba8()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a41ae95a5b338314865d760161410fd23">eve::graphics::vulkan::Graphics::newTextureArrayRgba16f()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a12fffaad5c40ff350c3c5959e36cf061">eve::graphics::webgpu::Graphics::newTextureArrayRgba16f()</a>, and <a class="el" href="classeve_1_1graphics_1_1SkyAtmospherePass.html#ab1bfb05b31a022c6fe71c2ab468a0c02">eve::graphics::SkyAtmospherePass::prepare()</a>.</p>
+
+</div>
+</div>
+<a id="ad1080a81e5545d7a2436ae398a11ba57" name="ad1080a81e5545d7a2436ae398a11ba57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1080a81e5545d7a2436ae398a11ba57">&#9670;&#160;</a></span>linearMipmap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html">TextureSampler</a> eve::graphics::TextureSampler::linearMipmap </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Trilinear (linear + linear mips). Caller should create the texture with generateMipmaps. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855a32a843da6ea40ab3b17a3421ccdf671b">eve::graphics::Linear</a>, <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a09f27cd4381e13fa29a5c7694ab65341">min</a>, and <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a5caaf1ed0c0b778acf8d5ca4382a2933">anisotropic()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a79b555e77326d1d415d3a30849ac7fad">eve::graphics::vulkan::Graphics::newHDRCubemap()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a851caeb12b1bf70c0abea1f6acc4d07f">eve::graphics::vulkan::Graphics::newTextureMipChain()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#ada2ad8e1d386bf5f0afacb45c36c46a1">eve::graphics::webgpu::Graphics::newTextureMipChain()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1OffscreenCanvas.html#aba8184c131c620bb5461ec7fe80bcfcc">eve::graphics::webgpu::OffscreenCanvas::OffscreenCanvas()</a>, and <a class="el" href="structeve_1_1graphics_1_1TextureCreateInfo.html#a5e58c19db4f70b09bb8fa25f10ab56c6">eve::graphics::TextureCreateInfo::withMipmaps()</a>.</p>
+
+</div>
+</div>
+<a id="a8dbdf9a8460fd8f953944798dc9e1257" name="a8dbdf9a8460fd8f953944798dc9e1257"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8dbdf9a8460fd8f953944798dc9e1257">&#9670;&#160;</a></span>mipmapName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const char * eve::graphics::TextureSampler::mipmapName </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1graphics.html#a5bd6bbb7f652cb64fc0927c04f8b6c4b">MipmapMode</a>&#160;</td>
+          <td class="paramname"><em>m</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stable mipmap-mode spelling for logs and script bindings. </p>
+<dl class="section return"><dt>Returns</dt><dd>Static non-owning <code>"none"</code>, <code>"nearest"</code>, or <code>"linear"</code>; never null. @ownership Borrowed static storage; valid for the process lifetime. @lifetime Stable indefinitely. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1graphics.html#a5bd6bbb7f652cb64fc0927c04f8b6c4bab9f5c797ebbf55adccdd8539a65a0241">eve::graphics::Disabled</a>, <a class="el" href="ActionGuidePack_8cpp.html#ac92982379801b37a18b5ef8cccba0e6b">m</a>, and <a class="el" href="namespaceeve_1_1graphics.html#a5bd6bbb7f652cb64fc0927c04f8b6c4ba60494f02d440f316319dd0fad40ad007">eve::graphics::Nearest</a>.</p>
+
+</div>
+</div>
+<a id="a78638c51bd5a3e7ccf28df02963ee279" name="a78638c51bd5a3e7ccf28df02963ee279"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78638c51bd5a3e7ccf28df02963ee279">&#9670;&#160;</a></span>nearest()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html">TextureSampler</a> eve::graphics::TextureSampler::nearest </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Nearest. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1graphics.html#a5bd6bbb7f652cb64fc0927c04f8b6c4bab9f5c797ebbf55adccdd8539a65a0241">eve::graphics::Disabled</a>, <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a09f27cd4381e13fa29a5c7694ab65341">min</a>, <a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855a60494f02d440f316319dd0fad40ad007">eve::graphics::Nearest</a>, and <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics_1_1grass.html#a7d94ccde3a9e7960867289c2533e0190">eve::graphics::grass::createSwayAtlas()</a>, <a class="el" href="classeve_1_1fluids_1_1OceanGpuRenderFrameBuilder.html#aa78443551ecc6ef951b59e23d64f8ae4">eve::fluids::OceanGpuRenderFrameBuilder::publish()</a>, and <a class="el" href="classeve_1_1fluids_1_1OceanHullMaskPublication.html#a906849c1f2c7a0f57aef3df08005d84a">eve::fluids::OceanHullMaskPublication::publish()</a>.</p>
+
+</div>
+</div>
+<a id="a808c744c138478527a24e717bf22a7d4" name="a808c744c138478527a24e717bf22a7d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a808c744c138478527a24e717bf22a7d4">&#9670;&#160;</a></span>operator==()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::TextureSampler::operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html">TextureSampler</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compare requested state without creating a backend sampler. </p>
+
+</div>
+</div>
+<a id="ae7a4804b8e5f6c852d8999e99f3d872a" name="ae7a4804b8e5f6c852d8999e99f3d872a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7a4804b8e5f6c852d8999e99f3d872a">&#9670;&#160;</a></span>parseFilter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855">FilterMode</a> eve::graphics::TextureSampler::parseFilter </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Parse a filter name (<code>nearest</code> / <code>linear</code>, case-insensitive). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>Borrowed NUL-terminated spelling; nullptr treated as linear. @ownership Not retained; caller keeps ownership of the buffer. @lifetime Valid only for this call. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855a32a843da6ea40ab3b17a3421ccdf671b">eve::graphics::Linear</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, and <a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855a60494f02d440f316319dd0fad40ad007">eve::graphics::Nearest</a>.</p>
+
+</div>
+</div>
+<a id="ad9882c5a6f3c1263bdc38546cc6772a6" name="ad9882c5a6f3c1263bdc38546cc6772a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9882c5a6f3c1263bdc38546cc6772a6">&#9670;&#160;</a></span>parseMipmap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1graphics.html#a5bd6bbb7f652cb64fc0927c04f8b6c4b">MipmapMode</a> eve::graphics::TextureSampler::parseMipmap </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Parse a mipmap name (<code>none</code> / <code>nearest</code> / <code>linear</code>, case-insensitive). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>Borrowed NUL-terminated spelling; nullptr/empty means Disabled. @ownership Not retained; caller keeps ownership of the buffer. @lifetime Valid only for this call. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1graphics.html#a5bd6bbb7f652cb64fc0927c04f8b6c4bab9f5c797ebbf55adccdd8539a65a0241">eve::graphics::Disabled</a>, <a class="el" href="namespaceeve_1_1graphics.html#a5bd6bbb7f652cb64fc0927c04f8b6c4ba32a843da6ea40ab3b17a3421ccdf671b">eve::graphics::Linear</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, and <a class="el" href="namespaceeve_1_1graphics.html#a5bd6bbb7f652cb64fc0927c04f8b6c4ba60494f02d440f316319dd0fad40ad007">eve::graphics::Nearest</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a60074d9ef704c25a87233361e8da5d04" name="a60074d9ef704c25a87233361e8da5d04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60074d9ef704c25a87233361e8da5d04">&#9670;&#160;</a></span>lodBias</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::TextureSampler::lodBias = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaaa57f2a6716e3cc57874f5a1cff6386" name="aaaa57f2a6716e3cc57874f5a1cff6386"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaaa57f2a6716e3cc57874f5a1cff6386">&#9670;&#160;</a></span>mag</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855">FilterMode</a> eve::graphics::TextureSampler::mag = <a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855a32a843da6ea40ab3b17a3421ccdf671b">FilterMode::Linear</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9cf5353eeb1cb2c3a47e56155f97074a" name="a9cf5353eeb1cb2c3a47e56155f97074a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9cf5353eeb1cb2c3a47e56155f97074a">&#9670;&#160;</a></span>maxAnisotropy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::TextureSampler::maxAnisotropy = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>1 = off; values &gt;1 enable anisotropic filtering when the device supports it. </p>
+
+</div>
+</div>
+<a id="aecfa60d26c4165257c369b8871e5e074" name="aecfa60d26c4165257c369b8871e5e074"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecfa60d26c4165257c369b8871e5e074">&#9670;&#160;</a></span>maxLod</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::TextureSampler::maxLod = 1000.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inclusive upper LOD clamp. Large values mean "use all available mips". </p>
+
+</div>
+</div>
+<a id="a09f27cd4381e13fa29a5c7694ab65341" name="a09f27cd4381e13fa29a5c7694ab65341"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09f27cd4381e13fa29a5c7694ab65341">&#9670;&#160;</a></span>min</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855">FilterMode</a> eve::graphics::TextureSampler::min = <a class="el" href="namespaceeve_1_1graphics.html#a1101bde6b430dcbf0bbc96839a5b4855a32a843da6ea40ab3b17a3421ccdf671b">FilterMode::Linear</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a8301c5c52839fb1e2ef7ef5463639b12">linear()</a>, <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#ad1080a81e5545d7a2436ae398a11ba57">linearMipmap()</a>, <a class="el" href="structeve_1_1graphics_1_1TextureSampler.html#a78638c51bd5a3e7ccf28df02963ee279">nearest()</a>, and <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a51f8b1a3a0d537120561aa3a1c19e792">eve::graphics::Graphics::setTextureSampler()</a>.</p>
+
+</div>
+</div>
+<a id="a06e2778df48fef1d97865bf6226964d3" name="a06e2778df48fef1d97865bf6226964d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06e2778df48fef1d97865bf6226964d3">&#9670;&#160;</a></span>minLod</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::TextureSampler::minLod = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6f0ebb71d1c196d8821b77b48cd8c40a" name="a6f0ebb71d1c196d8821b77b48cd8c40a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f0ebb71d1c196d8821b77b48cd8c40a">&#9670;&#160;</a></span>mipmap</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1graphics.html#a5bd6bbb7f652cb64fc0927c04f8b6c4b">MipmapMode</a> eve::graphics::TextureSampler::mipmap = <a class="el" href="namespaceeve_1_1graphics.html#a5bd6bbb7f652cb64fc0927c04f8b6c4bab9f5c797ebbf55adccdd8539a65a0241">MipmapMode::Disabled</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a58773ce4dad5727c2040a277e678013c">eve::graphics::webgpu::Graphics::newCubemap()</a>, and <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a493102364087c2c4e8579f5c833b024e">eve::graphics::webgpu::Graphics::newTexture()</a>.</p>
+
+</div>
+</div>
+<a id="a1192d3984205fc47d56c7f24242d468a" name="a1192d3984205fc47d56c7f24242d468a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1192d3984205fc47d56c7f24242d468a">&#9670;&#160;</a></span>repeatU</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::TextureSampler::repeatU = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1daynight.html#af167cd47dfdb173fb08c7b0cf90c0563">eve::daynight::exposeSkyScriptBindings()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#aeae5d5185f73e0f656fbdf04e04a0c46">eve::graphics::vulkan::Graphics::newTexture()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a684fb94c63f7d877ccc6a56557e25dd5">eve::graphics::webgpu::Graphics::newTexture()</a>, and <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a9403086b93ed0794c14fa1d324bba85f">eve::graphics::Graphics::newTextureFromImageData()</a>.</p>
+
+</div>
+</div>
+<a id="ab5ddbb7c817007b6dbe5b81ebd4b7c85" name="ab5ddbb7c817007b6dbe5b81ebd4b7c85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5ddbb7c817007b6dbe5b81ebd4b7c85">&#9670;&#160;</a></span>repeatV</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::TextureSampler::repeatV = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1daynight.html#af167cd47dfdb173fb08c7b0cf90c0563">eve::daynight::exposeSkyScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a25a093ae770656a211e41121c0ee0a15" name="a25a093ae770656a211e41121c0ee0a15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25a093ae770656a211e41121c0ee0a15">&#9670;&#160;</a></span>repeatW</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::TextureSampler::repeatW = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/graphics/<a class="el" href="TextureSampler_8h.html">TextureSampler.h</a></li>
+<li>src/modules/graphics/<a class="el" href="TextureSampler_8cpp.html">TextureSampler.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

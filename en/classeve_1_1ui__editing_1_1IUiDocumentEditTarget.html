@@ -1,0 +1,582 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::ui_editing::IUiDocumentEditTarget Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1ui__editing.html">ui_editing</a></li><li class="navelem"><a class="el" href="classeve_1_1ui__editing_1_1IUiDocumentEditTarget.html">IUiDocumentEditTarget</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1ui__editing_1_1IUiDocumentEditTarget-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::ui_editing::IUiDocumentEditTarget Class Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Hierarchy/layout capability consumed by UI tree and canvas tools.  
+ <a href="classeve_1_1ui__editing_1_1IUiDocumentEditTarget.html#details">More...</a></p>
+
+<p><code>#include &lt;UiDocument.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::ui_editing::IUiDocumentEditTarget:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1ui__editing_1_1IUiDocumentEditTarget.png" usemap="#eve::ui_5Fediting::IUiDocumentEditTarget_map" alt=""/>
+  <map id="eve::ui_5Fediting::IUiDocumentEditTarget_map" name="eve::ui_5Fediting::IUiDocumentEditTarget_map">
+<area href="classeve_1_1ui__editing_1_1UiDocumentTarget.html" title="Serializable UI authoring document with hierarchy and inspector capabilities." alt="eve::ui_editing::UiDocumentTarget" shape="rect" coords="0,56,226,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a64ea27b3f441f982f41d39e29d782e92" id="r_a64ea27b3f441f982f41d39e29d782e92"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editing_1_1IUiDocumentEditTarget.html#a64ea27b3f441f982f41d39e29d782e92">~IUiDocumentEditTarget</a> ()=default</td></tr>
+<tr class="memdesc:a64ea27b3f441f982f41d39e29d782e92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1ui__editing_1_1IUiDocumentEditTarget.html" title="Hierarchy/layout capability consumed by UI tree and canvas tools.">IUiDocumentEditTarget</a> resources.  <br /></td></tr>
+<tr class="separator:a64ea27b3f441f982f41d39e29d782e92"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a331828e99b9c572a88774c4b31ab0de9" id="r_a331828e99b9c572a88774c4b31ab0de9"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1ui__editing_1_1UiWidgetSnapshot.html">UiWidgetSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editing_1_1IUiDocumentEditTarget.html#a331828e99b9c572a88774c4b31ab0de9">widget</a> (const ObjectId &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const =0</td></tr>
+<tr class="memdesc:a331828e99b9c572a88774c4b31ab0de9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Widget.  <br /></td></tr>
+<tr class="separator:a331828e99b9c572a88774c4b31ab0de9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab45bf6beb785f0cdd2981d3a3014044a" id="r_ab45bf6beb785f0cdd2981d3a3014044a"><td class="memItemLeft" align="right" valign="top">virtual std::vector&lt; ObjectId &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editing_1_1IUiDocumentEditTarget.html#ab45bf6beb785f0cdd2981d3a3014044a">children</a> (const ObjectId &amp;<a class="el" href="LDrawImporter_8cpp.html#aa77d8b2654f3ab520ecdff679da7f8c4">parent</a>) const =0</td></tr>
+<tr class="memdesc:ab45bf6beb785f0cdd2981d3a3014044a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Children.  <br /></td></tr>
+<tr class="separator:ab45bf6beb785f0cdd2981d3a3014044a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8274a1fd7d9ae8610c5c3fdf1ee81c31" id="r_a8274a1fd7d9ae8610c5c3fdf1ee81c31"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">DomainOperation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editing_1_1IUiDocumentEditTarget.html#a8274a1fd7d9ae8610c5c3fdf1ee81c31">makeCreate</a> (const <a class="el" href="structeve_1_1ui__editing_1_1CreateUiWidgetRequest.html">CreateUiWidgetRequest</a> &amp;<a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>) const =0</td></tr>
+<tr class="memdesc:a8274a1fd7d9ae8610c5c3fdf1ee81c31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make create.  <br /></td></tr>
+<tr class="separator:a8274a1fd7d9ae8610c5c3fdf1ee81c31"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70fb3e418c0bf97a591284aeff11f06b" id="r_a70fb3e418c0bf97a591284aeff11f06b"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">DomainOperation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editing_1_1IUiDocumentEditTarget.html#a70fb3e418c0bf97a591284aeff11f06b">makeDelete</a> (const ObjectId &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const =0</td></tr>
+<tr class="memdesc:a70fb3e418c0bf97a591284aeff11f06b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make delete.  <br /></td></tr>
+<tr class="separator:a70fb3e418c0bf97a591284aeff11f06b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60dbf6b14f38fab62f58a01cabcc6853" id="r_a60dbf6b14f38fab62f58a01cabcc6853"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">DomainOperation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editing_1_1IUiDocumentEditTarget.html#a60dbf6b14f38fab62f58a01cabcc6853">makeRename</a> (const ObjectId &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const =0</td></tr>
+<tr class="memdesc:a60dbf6b14f38fab62f58a01cabcc6853"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make rename.  <br /></td></tr>
+<tr class="separator:a60dbf6b14f38fab62f58a01cabcc6853"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa13fa896a140a58bbfd2261fa8397d0c" id="r_aa13fa896a140a58bbfd2261fa8397d0c"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">DomainOperation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editing_1_1IUiDocumentEditTarget.html#aa13fa896a140a58bbfd2261fa8397d0c">makeReparent</a> (const ObjectId &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, const ObjectId &amp;<a class="el" href="LDrawImporter_8cpp.html#aa77d8b2654f3ab520ecdff679da7f8c4">parent</a>) const =0</td></tr>
+<tr class="memdesc:aa13fa896a140a58bbfd2261fa8397d0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make reparent.  <br /></td></tr>
+<tr class="separator:aa13fa896a140a58bbfd2261fa8397d0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b7975c53da0adbbabfd442e58308d8e" id="r_a9b7975c53da0adbbabfd442e58308d8e"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">DomainOperation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editing_1_1IUiDocumentEditTarget.html#a9b7975c53da0adbbabfd442e58308d8e">makeSetLayout</a> (const ObjectId &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, const <a class="el" href="structeve_1_1ui__editing_1_1UiLayoutValue.html">UiLayoutValue</a> &amp;<a class="el" href="FloorTextures_8cpp.html#accc3e5dba688a899c37c57e53edddb7f">layout</a>) const =0</td></tr>
+<tr class="memdesc:a9b7975c53da0adbbabfd442e58308d8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make set layout.  <br /></td></tr>
+<tr class="separator:a9b7975c53da0adbbabfd442e58308d8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a54475c0f7a98dd9cce675354759c0565" id="r_a54475c0f7a98dd9cce675354759c0565"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">DomainOperation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editing_1_1IUiDocumentEditTarget.html#a54475c0f7a98dd9cce675354759c0565">makeSetStyle</a> (const ObjectId &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, const <a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html">UiStyleValue</a> &amp;style) const =0</td></tr>
+<tr class="memdesc:a54475c0f7a98dd9cce675354759c0565"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plan replacement of renderer-neutral widget style.  <br /></td></tr>
+<tr class="separator:a54475c0f7a98dd9cce675354759c0565"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94bd26362766acf9c3508e33dd470d79" id="r_a94bd26362766acf9c3508e33dd470d79"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">DomainOperation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editing_1_1IUiDocumentEditTarget.html#a94bd26362766acf9c3508e33dd470d79">makeSetContent</a> (const ObjectId &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, const <a class="el" href="structeve_1_1ui__editing_1_1UiContentValue.html">UiContentValue</a> &amp;content) const =0</td></tr>
+<tr class="memdesc:a94bd26362766acf9c3508e33dd470d79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plan replacement of text/font/texture content skin.  <br /></td></tr>
+<tr class="separator:a94bd26362766acf9c3508e33dd470d79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:ace66fe36740618adcced25a4019ff938" id="r_ace66fe36740618adcced25a4019ff938"><td class="memItemLeft" align="right" valign="top">static CapabilityId&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editing_1_1IUiDocumentEditTarget.html#ace66fe36740618adcced25a4019ff938">editorCapabilityId</a> ()</td></tr>
+<tr class="memdesc:ace66fe36740618adcced25a4019ff938"><td class="mdescLeft">&#160;</td><td class="mdescRight">Editor capability id.  <br /></td></tr>
+<tr class="separator:ace66fe36740618adcced25a4019ff938"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Hierarchy/layout capability consumed by UI tree and canvas tools. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a64ea27b3f441f982f41d39e29d782e92" name="a64ea27b3f441f982f41d39e29d782e92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64ea27b3f441f982f41d39e29d782e92">&#9670;&#160;</a></span>~IUiDocumentEditTarget()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual eve::ui_editing::IUiDocumentEditTarget::~IUiDocumentEditTarget </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Releases <a class="el" href="classeve_1_1ui__editing_1_1IUiDocumentEditTarget.html" title="Hierarchy/layout capability consumed by UI tree and canvas tools.">IUiDocumentEditTarget</a> resources. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ab45bf6beb785f0cdd2981d3a3014044a" name="ab45bf6beb785f0cdd2981d3a3014044a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab45bf6beb785f0cdd2981d3a3014044a">&#9670;&#160;</a></span>children()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::vector&lt; ObjectId &gt; eve::ui_editing::IUiDocumentEditTarget::children </td>
+          <td>(</td>
+          <td class="paramtype">const ObjectId &amp;&#160;</td>
+          <td class="paramname"><em>parent</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Children. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#a4eb02fdd5b45016dbe1fb9705f2a298c">eve::ui_editing::UiDocumentTarget</a>.</p>
+
+</div>
+</div>
+<a id="ace66fe36740618adcced25a4019ff938" name="ace66fe36740618adcced25a4019ff938"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace66fe36740618adcced25a4019ff938">&#9670;&#160;</a></span>editorCapabilityId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static CapabilityId eve::ui_editing::IUiDocumentEditTarget::editorCapabilityId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Editor capability id. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ab3207a5938d5468d288a2ad389499669">eve::ui_editing::UiDocumentTarget::describe()</a>, and <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#aacf1d01fe23af279bf2ae7ac8a8ed578">eve::ui_editing::UiDocumentTarget::queryCapability()</a>.</p>
+
+</div>
+</div>
+<a id="a8274a1fd7d9ae8610c5c3fdf1ee81c31" name="a8274a1fd7d9ae8610c5c3fdf1ee81c31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8274a1fd7d9ae8610c5c3fdf1ee81c31">&#9670;&#160;</a></span>makeCreate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">DomainOperation</a> &gt; eve::ui_editing::IUiDocumentEditTarget::makeCreate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1ui__editing_1_1CreateUiWidgetRequest.html">CreateUiWidgetRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Make create. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#a164ce1bdf59e802f681db68dd126860e">eve::ui_editing::UiDocumentTarget</a>.</p>
+
+</div>
+</div>
+<a id="a70fb3e418c0bf97a591284aeff11f06b" name="a70fb3e418c0bf97a591284aeff11f06b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70fb3e418c0bf97a591284aeff11f06b">&#9670;&#160;</a></span>makeDelete()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">DomainOperation</a> &gt; eve::ui_editing::IUiDocumentEditTarget::makeDelete </td>
+          <td>(</td>
+          <td class="paramtype">const ObjectId &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Make delete. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#afb0863494874d2652684db0dc05bac42">eve::ui_editing::UiDocumentTarget</a>.</p>
+
+</div>
+</div>
+<a id="a60dbf6b14f38fab62f58a01cabcc6853" name="a60dbf6b14f38fab62f58a01cabcc6853"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60dbf6b14f38fab62f58a01cabcc6853">&#9670;&#160;</a></span>makeRename()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">DomainOperation</a> &gt; eve::ui_editing::IUiDocumentEditTarget::makeRename </td>
+          <td>(</td>
+          <td class="paramtype">const ObjectId &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Make rename. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#aa2bb7ee39dca2dc35ee87fb36eba9420">eve::ui_editing::UiDocumentTarget</a>.</p>
+
+</div>
+</div>
+<a id="aa13fa896a140a58bbfd2261fa8397d0c" name="aa13fa896a140a58bbfd2261fa8397d0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa13fa896a140a58bbfd2261fa8397d0c">&#9670;&#160;</a></span>makeReparent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">DomainOperation</a> &gt; eve::ui_editing::IUiDocumentEditTarget::makeReparent </td>
+          <td>(</td>
+          <td class="paramtype">const ObjectId &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ObjectId &amp;&#160;</td>
+          <td class="paramname"><em>parent</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Make reparent. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#a50aff53a0b6b4f5d79738d008db7ce41">eve::ui_editing::UiDocumentTarget</a>.</p>
+
+</div>
+</div>
+<a id="a94bd26362766acf9c3508e33dd470d79" name="a94bd26362766acf9c3508e33dd470d79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94bd26362766acf9c3508e33dd470d79">&#9670;&#160;</a></span>makeSetContent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">DomainOperation</a> &gt; eve::ui_editing::IUiDocumentEditTarget::makeSetContent </td>
+          <td>(</td>
+          <td class="paramtype">const ObjectId &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1ui__editing_1_1UiContentValue.html">UiContentValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>content</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Plan replacement of text/font/texture content skin. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#a12bdef84c830b1cc173ea36cfb28b9a8">eve::ui_editing::UiDocumentTarget</a>.</p>
+
+</div>
+</div>
+<a id="a9b7975c53da0adbbabfd442e58308d8e" name="a9b7975c53da0adbbabfd442e58308d8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b7975c53da0adbbabfd442e58308d8e">&#9670;&#160;</a></span>makeSetLayout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">DomainOperation</a> &gt; eve::ui_editing::IUiDocumentEditTarget::makeSetLayout </td>
+          <td>(</td>
+          <td class="paramtype">const ObjectId &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1ui__editing_1_1UiLayoutValue.html">UiLayoutValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>layout</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Make set layout. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ab991bf08b110582661c58adfe7bf06cc">eve::ui_editing::UiDocumentTarget</a>.</p>
+
+</div>
+</div>
+<a id="a54475c0f7a98dd9cce675354759c0565" name="a54475c0f7a98dd9cce675354759c0565"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54475c0f7a98dd9cce675354759c0565">&#9670;&#160;</a></span>makeSetStyle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">DomainOperation</a> &gt; eve::ui_editing::IUiDocumentEditTarget::makeSetStyle </td>
+          <td>(</td>
+          <td class="paramtype">const ObjectId &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html">UiStyleValue</a> &amp;&#160;</td>
+          <td class="paramname"><em>style</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Plan replacement of renderer-neutral widget style. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget</a>.</p>
+
+</div>
+</div>
+<a id="a331828e99b9c572a88774c4b31ab0de9" name="a331828e99b9c572a88774c4b31ab0de9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a331828e99b9c572a88774c4b31ab0de9">&#9670;&#160;</a></span>widget()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1ui__editing_1_1UiWidgetSnapshot.html">UiWidgetSnapshot</a> &gt; eve::ui_editing::IUiDocumentEditTarget::widget </td>
+          <td>(</td>
+          <td class="paramtype">const ObjectId &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Widget. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ad47969d2475a0f1e2e688c0d57e38302">eve::ui_editing::UiDocumentTarget</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/modules/ui/editing/<a class="el" href="UiDocument_8h.html">UiDocument.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

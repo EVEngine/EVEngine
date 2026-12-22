@@ -1,0 +1,367 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::animation::Mat4 Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation.html">animation</a></li><li class="navelem"><a class="el" href="structeve_1_1animation_1_1Mat4.html">Mat4</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1animation_1_1Mat4-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::animation::Mat4 Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Column-major 4x4 matrix (OpenGL / glTF / Assimp-compatible layout). Elements: m[col * 4 + row].  
+ <a href="structeve_1_1animation_1_1Mat4.html#details">More...</a></p>
+
+<p><code>#include &lt;AnimMath.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a9e6735a2a958572215f28991c628ad4b" id="r_a9e6735a2a958572215f28991c628ad4b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1Mat4.html#a9e6735a2a958572215f28991c628ad4b">transformPoint</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, float &amp;<a class="el" href="UrbanCrossField_8cpp.html#afc4e3a3e65efe3b49e37f2168bc9295d">ox</a>, float &amp;<a class="el" href="UrbanCrossField_8cpp.html#a19a570f18d48a461a6e612b886dd2925">oy</a>, float &amp;oz) const</td></tr>
+<tr class="memdesc:a9e6735a2a958572215f28991c628ad4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transform point.  <br /></td></tr>
+<tr class="separator:a9e6735a2a958572215f28991c628ad4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:aaa416a8d97f04f4eface5ef63c650d52" id="r_aaa416a8d97f04f4eface5ef63c650d52"><td class="memItemLeft" align="right" valign="top">static constexpr <a class="el" href="structeve_1_1animation_1_1Mat4.html">Mat4</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1Mat4.html#aaa416a8d97f04f4eface5ef63c650d52">identity</a> () noexcept</td></tr>
+<tr class="memdesc:aaa416a8d97f04f4eface5ef63c650d52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identity.  <br /></td></tr>
+<tr class="separator:aaa416a8d97f04f4eface5ef63c650d52"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad146c8f5918bfd9cd50b766878ad34a5" id="r_ad146c8f5918bfd9cd50b766878ad34a5"><td class="memItemLeft" align="right" valign="top">static constexpr <a class="el" href="structeve_1_1animation_1_1Mat4.html">Mat4</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1Mat4.html#ad146c8f5918bfd9cd50b766878ad34a5">fromTRS</a> (const <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &amp;<a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>) noexcept</td></tr>
+<tr class="memdesc:ad146c8f5918bfd9cd50b766878ad34a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">From trs.  <br /></td></tr>
+<tr class="separator:ad146c8f5918bfd9cd50b766878ad34a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1b780215fcedb4e81a9d1fb12f66a02" id="r_ae1b780215fcedb4e81a9d1fb12f66a02"><td class="memItemLeft" align="right" valign="top">static constexpr <a class="el" href="structeve_1_1animation_1_1Mat4.html">Mat4</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1Mat4.html#ae1b780215fcedb4e81a9d1fb12f66a02">mul</a> (const <a class="el" href="structeve_1_1animation_1_1Mat4.html">Mat4</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1animation_1_1Mat4.html">Mat4</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>) noexcept</td></tr>
+<tr class="memdesc:ae1b780215fcedb4e81a9d1fb12f66a02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mul.  <br /></td></tr>
+<tr class="separator:ae1b780215fcedb4e81a9d1fb12f66a02"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a6495c966f5561d852f41096142719410" id="r_a6495c966f5561d852f41096142719410"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1animation_1_1Mat4.html#a6495c966f5561d852f41096142719410">m</a> [16] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1}</td></tr>
+<tr class="separator:a6495c966f5561d852f41096142719410"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Column-major 4x4 matrix (OpenGL / glTF / Assimp-compatible layout). Elements: m[col * 4 + row]. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="ad146c8f5918bfd9cd50b766878ad34a5" name="ad146c8f5918bfd9cd50b766878ad34a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad146c8f5918bfd9cd50b766878ad34a5">&#9670;&#160;</a></span>fromTRS()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static constexpr <a class="el" href="structeve_1_1animation_1_1Mat4.html">Mat4</a> eve::animation::Mat4::fromTRS </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1animation_1_1TransformTRS.html">TransformTRS</a> &amp;&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>From trs. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1animation_1_1Mat4.html#a6495c966f5561d852f41096142719410">m</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a40083d5d71ff675499a8d392ff75f401">wx</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#ae05e525eb10e278f769ff1bc049eec10">wy</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a3cc50c2a8b1ca44e2cd5c4ed748c610a">wz</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1AnimPose.html#ae3d8c08bb57a54267b62c9da02c4258b">eve::animation::AnimPose::aimBone()</a>, <a class="el" href="classeve_1_1animation_1_1AnimInspectionBuilder.html#a85b880b3b876e6526dec0179a04829b6">eve::animation::AnimInspectionBuilder::build()</a>, <a class="el" href="classeve_1_1animation_1_1AnimPose.html#a925de8c73f9c6be9a761f6edccb2df74">eve::animation::AnimPose::getWorldMatrix()</a>, <a class="el" href="classeve_1_1animation_1_1AnimPose.html#a47dafb91db937babf87bc50d37932f66">eve::animation::AnimPose::getWorldMatrixElement()</a>, <a class="el" href="namespaceeve_1_1animation.html#ab0407d0d8aa7f3ef2a0529127d8b6332">eve::animation::solveFullBodyIK()</a>, <a class="el" href="classeve_1_1animation_1_1AnimSkin.html#a3a5bc870fae7c64e0d870ebfed1e7971">eve::animation::AnimSkin::updateMatrixPalette()</a>, and <a class="el" href="classeve_1_1animation_1_1AnimSkin.html#a72d09ac1c6ee068b0bdf5d0af2237368">eve::animation::AnimSkin::updateSkinnedNormals()</a>.</p>
+
+</div>
+</div>
+<a id="aaa416a8d97f04f4eface5ef63c650d52" name="aaa416a8d97f04f4eface5ef63c650d52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa416a8d97f04f4eface5ef63c650d52">&#9670;&#160;</a></span>identity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static constexpr <a class="el" href="structeve_1_1animation_1_1Mat4.html">Mat4</a> eve::animation::Mat4::identity </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Identity. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1AnimInspectionBuilder.html#a85b880b3b876e6526dec0179a04829b6">eve::animation::AnimInspectionBuilder::build()</a>.</p>
+
+</div>
+</div>
+<a id="ae1b780215fcedb4e81a9d1fb12f66a02" name="ae1b780215fcedb4e81a9d1fb12f66a02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1b780215fcedb4e81a9d1fb12f66a02">&#9670;&#160;</a></span>mul()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static constexpr <a class="el" href="structeve_1_1animation_1_1Mat4.html">Mat4</a> eve::animation::Mat4::mul </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1animation_1_1Mat4.html">Mat4</a> &amp;&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1animation_1_1Mat4.html">Mat4</a> &amp;&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mul. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="Blizzard_8cpp.html#a46dc68d3ad0ce52b079edf24b466ed58">col</a>, <a class="el" href="structeve_1_1animation_1_1Mat4.html#a6495c966f5561d852f41096142719410">m</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, and <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1AnimInspectionBuilder.html#a85b880b3b876e6526dec0179a04829b6">eve::animation::AnimInspectionBuilder::build()</a>, <a class="el" href="classeve_1_1animation_1_1AnimSkin.html#a3a5bc870fae7c64e0d870ebfed1e7971">eve::animation::AnimSkin::updateMatrixPalette()</a>, and <a class="el" href="classeve_1_1animation_1_1AnimSkin.html#a72d09ac1c6ee068b0bdf5d0af2237368">eve::animation::AnimSkin::updateSkinnedNormals()</a>.</p>
+
+</div>
+</div>
+<a id="a9e6735a2a958572215f28991c628ad4b" name="a9e6735a2a958572215f28991c628ad4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e6735a2a958572215f28991c628ad4b">&#9670;&#160;</a></span>transformPoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::Mat4::transformPoint </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>ox</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>oy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>oz</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transform point. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1animation_1_1Mat4.html#a6495c966f5561d852f41096142719410">m</a>, <a class="el" href="UrbanCrossField_8cpp.html#afc4e3a3e65efe3b49e37f2168bc9295d">ox</a>, <a class="el" href="UrbanCrossField_8cpp.html#a19a570f18d48a461a6e612b886dd2925">oy</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1animation.html#ab0407d0d8aa7f3ef2a0529127d8b6332">eve::animation::solveFullBodyIK()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a6495c966f5561d852f41096142719410" name="a6495c966f5561d852f41096142719410"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6495c966f5561d852f41096142719410">&#9670;&#160;</a></span>m</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::Mat4::m[16] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1AnimPose.html#ae3d8c08bb57a54267b62c9da02c4258b">eve::animation::AnimPose::aimBone()</a>, <a class="el" href="structeve_1_1animation_1_1Mat4.html#ad146c8f5918bfd9cd50b766878ad34a5">fromTRS()</a>, <a class="el" href="classeve_1_1animation_1_1AnimPose.html#a925de8c73f9c6be9a761f6edccb2df74">eve::animation::AnimPose::getWorldMatrix()</a>, <a class="el" href="classeve_1_1animation_1_1AnimPose.html#a47dafb91db937babf87bc50d37932f66">eve::animation::AnimPose::getWorldMatrixElement()</a>, <a class="el" href="structeve_1_1animation_1_1Mat4.html#ae1b780215fcedb4e81a9d1fb12f66a02">mul()</a>, and <a class="el" href="structeve_1_1animation_1_1Mat4.html#a9e6735a2a958572215f28991c628ad4b">transformPoint()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/animation/<a class="el" href="AnimMath_8h.html">AnimMath.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

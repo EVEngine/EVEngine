@@ -1,0 +1,349 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::dialogue_editing::DialogueGraphDomain Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1dialogue__editing.html">dialogue_editing</a></li><li class="navelem"><a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html">DialogueGraphDomain</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::dialogue_editing::DialogueGraphDomain Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>dialogue.conversation</code> domain for line, choice, branch and action flow.  
+ <a href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#details">More...</a></p>
+
+<p><code>#include &lt;DialogueGraph.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::dialogue_editing::DialogueGraphDomain:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.png" usemap="#eve::dialogue_5Fediting::DialogueGraphDomain_map" alt=""/>
+  <map id="eve::dialogue_5Fediting::DialogueGraphDomain_map" name="eve::dialogue_5Fediting::DialogueGraphDomain_map">
+<area href="classeve_1_1editing_1_1IGraphDomainProvider.html" title="Domain-owned typed connection policy." alt="eve::editing::IGraphDomainProvider" shape="rect" coords="0,0,264,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a5fd083f4dcdceb92f7dbf0292157e001" id="r_a5fd083f4dcdceb92f7dbf0292157e001"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a5fd083f4dcdceb92f7dbf0292157e001">domain</a> () const override</td></tr>
+<tr class="memdesc:a5fd083f4dcdceb92f7dbf0292157e001"><td class="mdescLeft">&#160;</td><td class="mdescRight">Domain.  <br /></td></tr>
+<tr class="separator:a5fd083f4dcdceb92f7dbf0292157e001"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a265c5065ef70c595d70e36ff4e7b6b5d" id="r_a265c5065ef70c595d70e36ff4e7b6b5d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1editing_1_1GraphConnectionDecision.html">GraphConnectionDecision</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a265c5065ef70c595d70e36ff4e7b6b5d">canConnect</a> (const <a class="el" href="structeve_1_1editing_1_1GraphPinRecord.html">GraphPinRecord</a> &amp;<a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, const <a class="el" href="structeve_1_1editing_1_1GraphPinRecord.html">GraphPinRecord</a> &amp;<a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>) const override</td></tr>
+<tr class="memdesc:a265c5065ef70c595d70e36ff4e7b6b5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Can connect.  <br /></td></tr>
+<tr class="separator:a265c5065ef70c595d70e36ff4e7b6b5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1629ff3f3834ff28bdfe6af414cd2209" id="r_a1629ff3f3834ff28bdfe6af414cd2209"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1GraphNodeRecord.html">GraphNodeRecord</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a1629ff3f3834ff28bdfe6af414cd2209">makeNode</a> (const GraphNodeId &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, const std::string &amp;<a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>) const</td></tr>
+<tr class="memdesc:a1629ff3f3834ff28bdfe6af414cd2209"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a line, branch, choice, call, command, wait, or end node.  <br /></td></tr>
+<tr class="separator:a1629ff3f3834ff28bdfe6af414cd2209"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41f0861cfcffd5cb090174c219f93183" id="r_a41f0861cfcffd5cb090174c219f93183"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1GraphNodeRecord.html">GraphNodeRecord</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a41f0861cfcffd5cb090174c219f93183">makeRouteNode</a> (const GraphNodeId &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, const std::string &amp;<a class="el" href="McpArchitectureTools_8cpp.html#a1dd28f5ea7b5b0780013e960944ddaa0">label</a>={}) const</td></tr>
+<tr class="memdesc:a41f0861cfcffd5cb090174c219f93183"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct one stable labelled route for a branch or choice node.  <br /></td></tr>
+<tr class="separator:a41f0861cfcffd5cb090174c219f93183"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a975f0ff45af1a807c86059d783729711" id="r_a975f0ff45af1a807c86059d783729711"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1dialogue__editing_1_1DialogueGraphCompileResult.html">DialogueGraphCompileResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a975f0ff45af1a807c86059d783729711">compile</a> (const <a class="el" href="structeve_1_1editing_1_1GraphDocumentData.html">GraphDocumentData</a> &amp;<a class="el" href="Package_8cpp.html#a8d10a8def83a0e25fb0e6300bc085eab">graph</a>) const</td></tr>
+<tr class="memdesc:a975f0ff45af1a807c86059d783729711"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate and compile the graph into a deterministic value definition.  <br /></td></tr>
+<tr class="separator:a975f0ff45af1a807c86059d783729711"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1editing_1_1IGraphDomainProvider"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1editing_1_1IGraphDomainProvider')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1editing_1_1IGraphDomainProvider.html">eve::editing::IGraphDomainProvider</a></td></tr>
+<tr class="memitem:a93e9722dc346f927854cf2a8eb8bbc25 inherit pub_methods_classeve_1_1editing_1_1IGraphDomainProvider" id="r_a93e9722dc346f927854cf2a8eb8bbc25"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IGraphDomainProvider.html#a93e9722dc346f927854cf2a8eb8bbc25">~IGraphDomainProvider</a> ()=default</td></tr>
+<tr class="memdesc:a93e9722dc346f927854cf2a8eb8bbc25 inherit pub_methods_classeve_1_1editing_1_1IGraphDomainProvider"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1editing_1_1IGraphDomainProvider.html" title="Domain-owned typed connection policy.">IGraphDomainProvider</a> resources.  <br /></td></tr>
+<tr class="separator:a93e9722dc346f927854cf2a8eb8bbc25 inherit pub_methods_classeve_1_1editing_1_1IGraphDomainProvider"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><code>dialogue.conversation</code> domain for line, choice, branch and action flow. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a265c5065ef70c595d70e36ff4e7b6b5d" name="a265c5065ef70c595d70e36ff4e7b6b5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a265c5065ef70c595d70e36ff4e7b6b5d">&#9670;&#160;</a></span>canConnect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1editing_1_1GraphConnectionDecision.html">GraphConnectionDecision</a> eve::dialogue_editing::DialogueGraphDomain::canConnect </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editing_1_1GraphPinRecord.html">GraphPinRecord</a> &amp;&#160;</td>
+          <td class="paramname"><em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editing_1_1GraphPinRecord.html">GraphPinRecord</a> &amp;&#160;</td>
+          <td class="paramname"><em>to</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Can connect. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IGraphDomainProvider.html#ab948d421c547534a0708c1ce47923f4d">eve::editing::IGraphDomainProvider</a>.</p>
+
+<p class="reference">References <a class="el" href="structeve_1_1editing_1_1GraphConnectionDecision.html#a57aac18d1a7635d0a60a795bba5fb50b">eve::editing::GraphConnectionDecision::allowed</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a99d77d9dc4b9f80f014f532c3800672a">decision</a>, <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="namespaceeve_1_1editing.html#abe147b990ec88e4155971b7836bad852">eve::editing::ruleDiagnostic()</a>, and <a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a975f0ff45af1a807c86059d783729711">compile()</a>.</p>
+
+</div>
+</div>
+<a id="a975f0ff45af1a807c86059d783729711" name="a975f0ff45af1a807c86059d783729711"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a975f0ff45af1a807c86059d783729711">&#9670;&#160;</a></span>compile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1dialogue__editing_1_1DialogueGraphCompileResult.html">DialogueGraphCompileResult</a> eve::dialogue_editing::DialogueGraphDomain::compile </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editing_1_1GraphDocumentData.html">GraphDocumentData</a> &amp;&#160;</td>
+          <td class="paramname"><em>graph</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate and compile the graph into a deterministic value definition. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1editing_1_1GraphConnectionDecision.html#a57aac18d1a7635d0a60a795bba5fb50b">eve::editing::GraphConnectionDecision::allowed</a>, <a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a265c5065ef70c595d70e36ff4e7b6b5d">canConnect()</a>, <a class="el" href="PluginProject_8cpp.html#a626fbf21737ffee7b3c1dbc7af729378">diagnostic</a>, <a class="el" href="structeve_1_1dialogue__editing_1_1DialogueGraphCompileResult.html#a85ec4312fc5882f919518cf336db7332">eve::dialogue_editing::DialogueGraphCompileResult::documentRevision</a>, <a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a5fd083f4dcdceb92f7dbf0292157e001">domain()</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, <a class="el" href="FlyingSkull_8cpp.html#a163881df13d825e76b41029d27b7a412">front</a>, <a class="el" href="classeve_1_1editing_1_1Value.html#af38afcaa2d6048edb43ecc098158a3f2">eve::editing::Value::getIf()</a>, <a class="el" href="Package_8cpp.html#a8d10a8def83a0e25fb0e6300bc085eab">graph</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a1dd28f5ea7b5b0780013e960944ddaa0">label</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, <a class="el" href="McpArchitectureTools_8cpp.html#ac544da480f9b8ec5f4ffb7cd59d1717a">nodes</a>, <a class="el" href="RPGBalance_8cpp.html#a87357fc793f22ba01a78f0037cb06555">parameter</a>, <a class="el" href="PathSceneCapture_8cpp.html#aa4484673c30efa0d7e8501cb938f84bc">parameters</a>, <a class="el" href="BurnAway_8cpp.html#a5ecaed00826adc80ead8b27592c808f1">pin</a>, <a class="el" href="MapObjectContract_8cpp.html#a40e5a3359abf90a92f01ea7be31f0178">properties</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="PluginProject_8cpp.html#a728b969e374aba4020e39aea7e02e64f">version</a>.</p>
+
+</div>
+</div>
+<a id="a5fd083f4dcdceb92f7dbf0292157e001" name="a5fd083f4dcdceb92f7dbf0292157e001"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fd083f4dcdceb92f7dbf0292157e001">&#9670;&#160;</a></span>domain()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::dialogue_editing::DialogueGraphDomain::domain </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Domain. </p>
+
+<p>Implements <a class="el" href="classeve_1_1editing_1_1IGraphDomainProvider.html#ae057c0ef4047a3fe46c377ab8cea6eba">eve::editing::IGraphDomainProvider</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a975f0ff45af1a807c86059d783729711">compile()</a>.</p>
+
+</div>
+</div>
+<a id="a1629ff3f3834ff28bdfe6af414cd2209" name="a1629ff3f3834ff28bdfe6af414cd2209"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1629ff3f3834ff28bdfe6af414cd2209">&#9670;&#160;</a></span>makeNode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1GraphNodeRecord.html">GraphNodeRecord</a> &gt; eve::dialogue_editing::DialogueGraphDomain::makeNode </td>
+          <td>(</td>
+          <td class="paramtype">const GraphNodeId &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>kind</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Construct a line, branch, choice, call, command, wait, or end node. </p>
+
+<p class="reference">References <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="structeve_1_1editing_1_1GraphNodeRecord.html#a119c867928020899b337ddce7a9b4ade">eve::editing::GraphNodeRecord::id</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a41f0861cfcffd5cb090174c219f93183" name="a41f0861cfcffd5cb090174c219f93183"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41f0861cfcffd5cb090174c219f93183">&#9670;&#160;</a></span>makeRouteNode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editing_1_1GraphNodeRecord.html">GraphNodeRecord</a> &gt; eve::dialogue_editing::DialogueGraphDomain::makeRouteNode </td>
+          <td>(</td>
+          <td class="paramtype">const GraphNodeId &amp;&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>label</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Construct one stable labelled route for a branch or choice node. </p>
+
+<p class="reference">References <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="structeve_1_1editing_1_1GraphNodeRecord.html#a119c867928020899b337ddce7a9b4ade">eve::editing::GraphNodeRecord::id</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a1dd28f5ea7b5b0780013e960944ddaa0">label</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/dialogue/editing/<a class="el" href="DialogueGraph_8h.html">DialogueGraph.h</a></li>
+<li>src/modules/dialogue/editing/<a class="el" href="DialogueGraph_8cpp.html">DialogueGraph.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

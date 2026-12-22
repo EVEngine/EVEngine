@@ -1,0 +1,471 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::Path2D Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="classeve_1_1graphics_1_1Path2D.html">Path2D</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1graphics_1_1Path2D-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::Path2D Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning backend-neutral 2D vector path.  
+ <a href="classeve_1_1graphics_1_1Path2D.html#details">More...</a></p>
+
+<p><code>#include &lt;PrimitivePath.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a4f07bf362e3c1af45c2a0a84b27216d1" id="r_a4f07bf362e3c1af45c2a0a84b27216d1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1Path2D.html">Path2D</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Path2D.html#a4f07bf362e3c1af45c2a0a84b27216d1">moveTo</a> (glm::vec2 point)</td></tr>
+<tr class="memdesc:a4f07bf362e3c1af45c2a0a84b27216d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts a new contour at point.  <br /></td></tr>
+<tr class="separator:a4f07bf362e3c1af45c2a0a84b27216d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ba0c72df7ff070954b23c20e11ad4f5" id="r_a4ba0c72df7ff070954b23c20e11ad4f5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1Path2D.html">Path2D</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Path2D.html#a4ba0c72df7ff070954b23c20e11ad4f5">lineTo</a> (glm::vec2 point)</td></tr>
+<tr class="memdesc:a4ba0c72df7ff070954b23c20e11ad4f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a straight segment to point.  <br /></td></tr>
+<tr class="separator:a4ba0c72df7ff070954b23c20e11ad4f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f31f82b79d8c127de577083a72f1b2b" id="r_a7f31f82b79d8c127de577083a72f1b2b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1Path2D.html">Path2D</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Path2D.html#a7f31f82b79d8c127de577083a72f1b2b">quadTo</a> (glm::vec2 control, glm::vec2 point)</td></tr>
+<tr class="memdesc:a7f31f82b79d8c127de577083a72f1b2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a quadratic Bezier segment.  <br /></td></tr>
+<tr class="separator:a7f31f82b79d8c127de577083a72f1b2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa52e893f27122896645d9618d1384aa6" id="r_aa52e893f27122896645d9618d1384aa6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1Path2D.html">Path2D</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Path2D.html#aa52e893f27122896645d9618d1384aa6">cubicTo</a> (glm::vec2 control1, glm::vec2 control2, glm::vec2 point)</td></tr>
+<tr class="memdesc:aa52e893f27122896645d9618d1384aa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a cubic Bezier segment.  <br /></td></tr>
+<tr class="separator:aa52e893f27122896645d9618d1384aa6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3c9ae5ea89e39929fbebc29398e10c4" id="r_ab3c9ae5ea89e39929fbebc29398e10c4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1Path2D.html">Path2D</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Path2D.html#ab3c9ae5ea89e39929fbebc29398e10c4">close</a> ()</td></tr>
+<tr class="memdesc:ab3c9ae5ea89e39929fbebc29398e10c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes the current contour.  <br /></td></tr>
+<tr class="separator:ab3c9ae5ea89e39929fbebc29398e10c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adb688196615e7399b9d40ceedf5334f2" id="r_adb688196615e7399b9d40ceedf5334f2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Path2D.html#adb688196615e7399b9d40ceedf5334f2">clear</a> () noexcept</td></tr>
+<tr class="memdesc:adb688196615e7399b9d40ceedf5334f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes all verbs and points while retaining capacity.  <br /></td></tr>
+<tr class="separator:adb688196615e7399b9d40ceedf5334f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd5ae027d3949b1387bd8f1218ca0c55" id="r_abd5ae027d3949b1387bd8f1218ca0c55"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1graphics_1_1FlattenedContour2D.html">FlattenedContour2D</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Path2D.html#abd5ae027d3949b1387bd8f1218ca0c55">flatten</a> (float tolerance=0.25<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, std::uint32_t maxDepth=12) const</td></tr>
+<tr class="memdesc:abd5ae027d3949b1387bd8f1218ca0c55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flattens curves into owning line contours.  <br /></td></tr>
+<tr class="separator:abd5ae027d3949b1387bd8f1218ca0c55"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43b73d194ed45f33f8ee316c3c07c578" id="r_a43b73d194ed45f33f8ee316c3c07c578"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Path2D.html#a43b73d194ed45f33f8ee316c3c07c578">setFillRule</a> (<a class="el" href="namespaceeve_1_1graphics.html#a8c64588bdf3d569311b7cb0bece52838">PathFillRule</a> rule) noexcept</td></tr>
+<tr class="separator:a43b73d194ed45f33f8ee316c3c07c578"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b88ca737aaaa5842243af79b74ec3ba" id="r_a5b88ca737aaaa5842243af79b74ec3ba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1graphics.html#a8c64588bdf3d569311b7cb0bece52838">PathFillRule</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Path2D.html#a5b88ca737aaaa5842243af79b74ec3ba">fillRule</a> () const noexcept</td></tr>
+<tr class="memdesc:a5b88ca737aaaa5842243af79b74ec3ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill rule.  <br /></td></tr>
+<tr class="separator:a5b88ca737aaaa5842243af79b74ec3ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7cdd49a12ab3be4f83c71ba2cb53acaf" id="r_a7cdd49a12ab3be4f83c71ba2cb53acaf"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1Path2D.html#a7cdd49a12ab3be4f83c71ba2cb53acaf">empty</a> () const noexcept</td></tr>
+<tr class="memdesc:a7cdd49a12ab3be4f83c71ba2cb53acaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Empty.  <br /></td></tr>
+<tr class="separator:a7cdd49a12ab3be4f83c71ba2cb53acaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning backend-neutral 2D vector path. </p>
+<p>Path mutation and flattening are CPU-only and thread-compatible when each instance has one owner. The object retains no <a class="el" href="classeve_1_1graphics_1_1Canvas.html" title="Canvas public API.">Canvas</a> or backend pointers. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="adb688196615e7399b9d40ceedf5334f2" name="adb688196615e7399b9d40ceedf5334f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb688196615e7399b9d40ceedf5334f2">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::Path2D::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Removes all verbs and points while retaining capacity. </p>
+
+</div>
+</div>
+<a id="ab3c9ae5ea89e39929fbebc29398e10c4" name="ab3c9ae5ea89e39929fbebc29398e10c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3c9ae5ea89e39929fbebc29398e10c4">&#9670;&#160;</a></span>close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1Path2D.html">Path2D</a> &amp; eve::graphics::Path2D::close </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Closes the current contour. </p>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#aea3f8f4629b6e05814f9228e022d10fd">EV_PARAM_CHECK</a>.</p>
+
+</div>
+</div>
+<a id="aa52e893f27122896645d9618d1384aa6" name="aa52e893f27122896645d9618d1384aa6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa52e893f27122896645d9618d1384aa6">&#9670;&#160;</a></span>cubicTo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1Path2D.html">Path2D</a> &amp; eve::graphics::Path2D::cubicTo </td>
+          <td>(</td>
+          <td class="paramtype">glm::vec2&#160;</td>
+          <td class="paramname"><em>control1</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec2&#160;</td>
+          <td class="paramname"><em>control2</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec2&#160;</td>
+          <td class="paramname"><em>point</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adds a cubic Bezier segment. </p>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#aea3f8f4629b6e05814f9228e022d10fd">EV_PARAM_CHECK</a>, and <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>.</p>
+
+</div>
+</div>
+<a id="a7cdd49a12ab3be4f83c71ba2cb53acaf" name="a7cdd49a12ab3be4f83c71ba2cb53acaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7cdd49a12ab3be4f83c71ba2cb53acaf">&#9670;&#160;</a></span>empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::Path2D::empty </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Empty. </p>
+
+</div>
+</div>
+<a id="a5b88ca737aaaa5842243af79b74ec3ba" name="a5b88ca737aaaa5842243af79b74ec3ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b88ca737aaaa5842243af79b74ec3ba">&#9670;&#160;</a></span>fillRule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1graphics.html#a8c64588bdf3d569311b7cb0bece52838">PathFillRule</a> eve::graphics::Path2D::fillRule </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Fill rule. </p>
+
+</div>
+</div>
+<a id="abd5ae027d3949b1387bd8f1218ca0c55" name="abd5ae027d3949b1387bd8f1218ca0c55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd5ae027d3949b1387bd8f1218ca0c55">&#9670;&#160;</a></span>flatten()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1graphics_1_1FlattenedContour2D.html">FlattenedContour2D</a> &gt; eve::graphics::Path2D::flatten </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>tolerance</em> = <code>0.25<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>maxDepth</em> = <code>12</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Flattens curves into owning line contours. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">tolerance</td><td>Maximum control-point deviation in path units; positive and finite. </td></tr>
+    <tr><td class="paramname">maxDepth</td><td>Hard recursion bound used for adversarial curves. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="Assert_8h.html#aea3f8f4629b6e05814f9228e022d10fd">EV_PARAM_CHECK</a>, and <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<a id="a4ba0c72df7ff070954b23c20e11ad4f5" name="a4ba0c72df7ff070954b23c20e11ad4f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ba0c72df7ff070954b23c20e11ad4f5">&#9670;&#160;</a></span>lineTo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1Path2D.html">Path2D</a> &amp; eve::graphics::Path2D::lineTo </td>
+          <td>(</td>
+          <td class="paramtype">glm::vec2&#160;</td>
+          <td class="paramname"><em>point</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adds a straight segment to point. </p>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#aea3f8f4629b6e05814f9228e022d10fd">EV_PARAM_CHECK</a>, and <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>.</p>
+
+</div>
+</div>
+<a id="a4f07bf362e3c1af45c2a0a84b27216d1" name="a4f07bf362e3c1af45c2a0a84b27216d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f07bf362e3c1af45c2a0a84b27216d1">&#9670;&#160;</a></span>moveTo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1Path2D.html">Path2D</a> &amp; eve::graphics::Path2D::moveTo </td>
+          <td>(</td>
+          <td class="paramtype">glm::vec2&#160;</td>
+          <td class="paramname"><em>point</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Starts a new contour at point. </p>
+
+<p class="reference">References <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>.</p>
+
+</div>
+</div>
+<a id="a7f31f82b79d8c127de577083a72f1b2b" name="a7f31f82b79d8c127de577083a72f1b2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f31f82b79d8c127de577083a72f1b2b">&#9670;&#160;</a></span>quadTo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1Path2D.html">Path2D</a> &amp; eve::graphics::Path2D::quadTo </td>
+          <td>(</td>
+          <td class="paramtype">glm::vec2&#160;</td>
+          <td class="paramname"><em>control</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec2&#160;</td>
+          <td class="paramname"><em>point</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adds a quadratic Bezier segment. </p>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#aea3f8f4629b6e05814f9228e022d10fd">EV_PARAM_CHECK</a>, and <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>.</p>
+
+</div>
+</div>
+<a id="a43b73d194ed45f33f8ee316c3c07c578" name="a43b73d194ed45f33f8ee316c3c07c578"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43b73d194ed45f33f8ee316c3c07c578">&#9670;&#160;</a></span>setFillRule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::Path2D::setFillRule </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1graphics.html#a8c64588bdf3d569311b7cb0bece52838">PathFillRule</a>&#160;</td>
+          <td class="paramname"><em>rule</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/graphics/<a class="el" href="PrimitivePath_8h.html">PrimitivePath.h</a></li>
+<li>src/modules/graphics/<a class="el" href="PrimitivePath_8cpp.html">PrimitivePath.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

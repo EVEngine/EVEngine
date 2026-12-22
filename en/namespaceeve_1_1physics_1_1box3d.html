@@ -1,0 +1,520 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::physics::box3d Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics.html">physics</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics_1_1box3d.html">box3d</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::physics::box3d Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1box3d_1_1Access.html">Access</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Private bridge used exclusively by Box3D composition and native query code.  <a href="structeve_1_1physics_1_1box3d_1_1Access.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1box3d_1_1WorldBackend.html">WorldBackend</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a5bfbfa7dd77138a1ef18e16199ccd6df" id="r_a5bfbfa7dd77138a1ef18e16199ccd6df"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1IBodyBackend3D.html">IBodyBackend3D</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1box3d.html#a5bfbfa7dd77138a1ef18e16199ccd6df">adoptBody</a> (b3BodyId <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:a5bfbfa7dd77138a1ef18e16199ccd6df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Internal native ABI adoption boundary; transfers sole body ownership, simulation thread only.  <br /></td></tr>
+<tr class="separator:a5bfbfa7dd77138a1ef18e16199ccd6df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8592ce3086ca1a1de4892394e09f7391" id="r_a8592ce3086ca1a1de4892394e09f7391"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1IJointBackend3D.html">IJointBackend3D</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1box3d.html#a8592ce3086ca1a1de4892394e09f7391">adoptJoint</a> (b3JointId <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="namespaceeve_1_1physics.html#afd233582abf17207b98d5ee6bc1b2f05">JointKind3D</a> <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>)</td></tr>
+<tr class="memdesc:a8592ce3086ca1a1de4892394e09f7391"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adopts a live Box3D constraint; internal native composition boundary, simulation thread only.  <br /></td></tr>
+<tr class="separator:a8592ce3086ca1a1de4892394e09f7391"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a155f7b726bbbde6255b56f0228a9eb10" id="r_a155f7b726bbbde6255b56f0228a9eb10"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1IShapeBackend3D.html">IShapeBackend3D</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1box3d.html#a155f7b726bbbde6255b56f0228a9eb10">makeShape</a> (b3BodyId <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, const <a class="el" href="structeve_1_1physics_1_1ShapeGeometry3D.html">ShapeGeometry3D</a> &amp;<a class="el" href="MapSpawnLoad_8cpp.html#ae8531217a689c2601f981ebdc6af6b36">geometry</a>, float <a class="el" href="ForceBindings_8cpp.html#af5d1a3cc4fffecd94d9cb9eb0096b071">density</a>, float <a class="el" href="ForceBindings_8cpp.html#a585bd15db005143bac988d78710e4e93">friction</a>, float <a class="el" href="SpellFragmentCompiler_8cpp.html#a72a46b81dede0dfa3663da21d29d7933">restitution</a>)</td></tr>
+<tr class="memdesc:a155f7b726bbbde6255b56f0228a9eb10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Internal native shape factory; transfers native/cooked ownership on success. @cost Cooks the supplied geometry once at creation, on the simulation thread.  <br /></td></tr>
+<tr class="separator:a155f7b726bbbde6255b56f0228a9eb10"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea382d98b96475990c78a7a97f2422e3" id="r_aea382d98b96475990c78a7a97f2422e3"><td class="memItemLeft" align="right" valign="top">b3HullData *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1box3d.html#aea382d98b96475990c78a7a97f2422e3">createCheckedHull</a> (const std::vector&lt; float &gt; &amp;<a class="el" href="TiledSpawnImport_8cpp.html#aeddd5dd3d53543294c9e0b15d98d33b3">vertices</a>, int maxVertices, const char *<a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>)</td></tr>
+<tr class="memdesc:aea382d98b96475990c78a7a97f2422e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validates and cooks native geometry; throws on invalid input. @ownership Transfers native allocation to caller; release with b3DestroyHull. Simulation thread only. @cost Geometry-sized allocation and preprocessing per topology edit; retain cooked geometry across frames.  <br /></td></tr>
+<tr class="separator:aea382d98b96475990c78a7a97f2422e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d48d8f54bf181720948d23dc98f5791" id="r_a4d48d8f54bf181720948d23dc98f5791"><td class="memItemLeft" align="right" valign="top">b3MeshData *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1box3d.html#a4d48d8f54bf181720948d23dc98f5791">createCheckedMesh</a> (const std::vector&lt; float &gt; &amp;<a class="el" href="TiledSpawnImport_8cpp.html#aeddd5dd3d53543294c9e0b15d98d33b3">vertices</a>, const std::vector&lt; int32_t &gt; &amp;<a class="el" href="HeightmapMesh_8cpp.html#a1c05ae841a0f4a10fbccd8a5438951a8">indices</a>, bool weldVertices, float weldTolerance, bool identifyEdges, bool useMedianSplit, b3Transform <a class="el" href="SpawnEditorWorkspace_8cpp.html#a62d3ec5b37cb8287b054662430aee4c2">transform</a>, const std::vector&lt; uint8_t &gt; *materialIndices, const char *<a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>)</td></tr>
+<tr class="memdesc:a4d48d8f54bf181720948d23dc98f5791"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validates and cooks native geometry; throws on invalid input. @ownership Transfers native allocation to caller; release with b3DestroyMesh. Simulation thread only. @cost Geometry-sized allocation and preprocessing per topology edit; retain cooked geometry across frames.  <br /></td></tr>
+<tr class="separator:a4d48d8f54bf181720948d23dc98f5791"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93452d9999c90c968b5734ce8d1a6f27" id="r_a93452d9999c90c968b5734ce8d1a6f27"><td class="memItemLeft" align="right" valign="top">b3HeightFieldData *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1box3d.html#a93452d9999c90c968b5734ce8d1a6f27">createCheckedHeightField</a> (int countX, int countZ, float cellSizeX, float cellSizeZ, const std::vector&lt; float &gt; &amp;heights, float globalMin, float globalMax, bool clockwiseWinding, const char *<a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>)</td></tr>
+<tr class="memdesc:a93452d9999c90c968b5734ce8d1a6f27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validates and cooks native geometry; throws on invalid input. @ownership Transfers native allocation to caller; release with b3DestroyHeightField. Simulation thread only. @cost Geometry-sized allocation and preprocessing per topology edit; retain cooked geometry across frames.  <br /></td></tr>
+<tr class="separator:a93452d9999c90c968b5734ce8d1a6f27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9cc10dd51d5b587648803ea73fab9ee8" id="r_a9cc10dd51d5b587648803ea73fab9ee8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1IWorldBackend3D.html">IWorldBackend3D</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1box3d.html#a9cc10dd51d5b587648803ea73fab9ee8">makeWorld</a> (<a class="el" href="classeve_1_1physics_1_1World3D.html">World3D</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>, float <a class="el" href="PixelDissolve_8cpp.html#a1ec39668f933c3372d80623e2779d10f">gx</a>, float <a class="el" href="PixelDissolve_8cpp.html#adfb25a27904dcce30a1448ddf10c9d88">gy</a>, float gz, bool sleep)</td></tr>
+<tr class="memdesc:a9cc10dd51d5b587648803ea73fab9ee8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Native-world composition boundary; returns exclusive ownership or a structured failure. @cost One solver-world allocation per world creation; simulation thread, no callbacks.  <br /></td></tr>
+<tr class="separator:a9cc10dd51d5b587648803ea73fab9ee8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="a5bfbfa7dd77138a1ef18e16199ccd6df" name="a5bfbfa7dd77138a1ef18e16199ccd6df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bfbfa7dd77138a1ef18e16199ccd6df">&#9670;&#160;</a></span>adoptBody()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1IBodyBackend3D.html">IBodyBackend3D</a> &gt; eve::physics::box3d::adoptBody </td>
+          <td>(</td>
+          <td class="paramtype">b3BodyId&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Internal native ABI adoption boundary; transfers sole body ownership, simulation thread only. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1box3d_1_1WorldBackend.html#a76898736404502580dd2b541a841ecca">eve::physics::box3d::WorldBackend::createBody()</a>.</p>
+
+</div>
+</div>
+<a id="a8592ce3086ca1a1de4892394e09f7391" name="a8592ce3086ca1a1de4892394e09f7391"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8592ce3086ca1a1de4892394e09f7391">&#9670;&#160;</a></span>adoptJoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1IJointBackend3D.html">IJointBackend3D</a> &gt; eve::physics::box3d::adoptJoint </td>
+          <td>(</td>
+          <td class="paramtype">b3JointId&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1physics.html#afd233582abf17207b98d5ee6bc1b2f05">JointKind3D</a>&#160;</td>
+          <td class="paramname"><em>kind</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adopts a live Box3D constraint; internal native composition boundary, simulation thread only. </p>
+
+<p class="reference">References <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1box3d_1_1WorldBackend.html#a44560d2a595860cdfeff4b69922f46cb">eve::physics::box3d::WorldBackend::newDistanceJoint()</a>, <a class="el" href="classeve_1_1physics_1_1box3d_1_1WorldBackend.html#a4f7c207f1a3eaad3979370f820a97830">eve::physics::box3d::WorldBackend::newFilterJoint()</a>, <a class="el" href="classeve_1_1physics_1_1box3d_1_1WorldBackend.html#ae8827a1c1b15583637ed0ec79f058280">eve::physics::box3d::WorldBackend::newMotorJoint()</a>, <a class="el" href="classeve_1_1physics_1_1box3d_1_1WorldBackend.html#a6fa4ba6a889197caecad8e44a9d2e43b">eve::physics::box3d::WorldBackend::newParallelJoint()</a>, <a class="el" href="classeve_1_1physics_1_1box3d_1_1WorldBackend.html#a1f72781cdeecfe1e07b32518ab5178a7">eve::physics::box3d::WorldBackend::newPrismaticJoint()</a>, <a class="el" href="classeve_1_1physics_1_1box3d_1_1WorldBackend.html#ae23751acf1f28b0bb4e7762bd6d7d574">eve::physics::box3d::WorldBackend::newRevoluteJoint()</a>, <a class="el" href="classeve_1_1physics_1_1box3d_1_1WorldBackend.html#a18983acc5ffcfa21fd7bb8adabc83690">eve::physics::box3d::WorldBackend::newSphericalJoint()</a>, <a class="el" href="classeve_1_1physics_1_1box3d_1_1WorldBackend.html#a0f78c8d2c0ff0463a1593662d70709da">eve::physics::box3d::WorldBackend::newWeldJoint()</a>, and <a class="el" href="classeve_1_1physics_1_1box3d_1_1WorldBackend.html#ae75039ad143a158ddbe6e0237e804ef9">eve::physics::box3d::WorldBackend::newWheelJoint()</a>.</p>
+
+</div>
+</div>
+<a id="a93452d9999c90c968b5734ce8d1a6f27" name="a93452d9999c90c968b5734ce8d1a6f27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93452d9999c90c968b5734ce8d1a6f27">&#9670;&#160;</a></span>createCheckedHeightField()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">b3HeightFieldData * eve::physics::box3d::createCheckedHeightField </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>countX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>countZ</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>cellSizeX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>cellSizeZ</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; float &gt; &amp;&#160;</td>
+          <td class="paramname"><em>heights</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>globalMin</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>globalMax</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>clockwiseWinding</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>operation</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validates and cooks native geometry; throws on invalid input. @ownership Transfers native allocation to caller; release with b3DestroyHeightField. Simulation thread only. @cost Geometry-sized allocation and preprocessing per topology edit; retain cooked geometry across frames. </p>
+
+<p class="reference">References <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>.</p>
+
+</div>
+</div>
+<a id="aea382d98b96475990c78a7a97f2422e3" name="aea382d98b96475990c78a7a97f2422e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea382d98b96475990c78a7a97f2422e3">&#9670;&#160;</a></span>createCheckedHull()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">b3HullData * eve::physics::box3d::createCheckedHull </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; float &gt; &amp;&#160;</td>
+          <td class="paramname"><em>vertices</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>maxVertices</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>operation</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validates and cooks native geometry; throws on invalid input. @ownership Transfers native allocation to caller; release with b3DestroyHull. Simulation thread only. @cost Geometry-sized allocation and preprocessing per topology edit; retain cooked geometry across frames. </p>
+
+<p class="reference">References <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a294aae2204c93b7ba3628b25f45967cd">points</a>, and <a class="el" href="TiledSpawnImport_8cpp.html#aeddd5dd3d53543294c9e0b15d98d33b3">vertices</a>.</p>
+
+</div>
+</div>
+<a id="a4d48d8f54bf181720948d23dc98f5791" name="a4d48d8f54bf181720948d23dc98f5791"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d48d8f54bf181720948d23dc98f5791">&#9670;&#160;</a></span>createCheckedMesh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">b3MeshData * eve::physics::box3d::createCheckedMesh </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; float &gt; &amp;&#160;</td>
+          <td class="paramname"><em>vertices</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; int32_t &gt; &amp;&#160;</td>
+          <td class="paramname"><em>indices</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>weldVertices</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>weldTolerance</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>identifyEdges</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>useMedianSplit</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">b3Transform&#160;</td>
+          <td class="paramname"><em>transform</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; uint8_t &gt; *&#160;</td>
+          <td class="paramname"><em>materialIndices</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>operation</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validates and cooks native geometry; throws on invalid input. @ownership Transfers native allocation to caller; release with b3DestroyMesh. Simulation thread only. @cost Geometry-sized allocation and preprocessing per topology edit; retain cooked geometry across frames. </p>
+
+<p class="reference">References <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="HeightmapMesh_8cpp.html#a1c05ae841a0f4a10fbccd8a5438951a8">indices</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a55139a87ffac9b4f63e8c424b9d090b1">mesh</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a294aae2204c93b7ba3628b25f45967cd">points</a>, <a class="el" href="SpawnEditorWorkspace_8cpp.html#a62d3ec5b37cb8287b054662430aee4c2">transform</a>, and <a class="el" href="TiledSpawnImport_8cpp.html#aeddd5dd3d53543294c9e0b15d98d33b3">vertices</a>.</p>
+
+</div>
+</div>
+<a id="a155f7b726bbbde6255b56f0228a9eb10" name="a155f7b726bbbde6255b56f0228a9eb10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a155f7b726bbbde6255b56f0228a9eb10">&#9670;&#160;</a></span>makeShape()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1IShapeBackend3D.html">IShapeBackend3D</a> &gt; &gt; eve::physics::box3d::makeShape </td>
+          <td>(</td>
+          <td class="paramtype">b3BodyId&#160;</td>
+          <td class="paramname"><em>body</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1physics_1_1ShapeGeometry3D.html">ShapeGeometry3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>geometry</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>density</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>friction</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>restitution</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Internal native shape factory; transfers native/cooked ownership on success. @cost Cooks the supplied geometry once at creation, on the simulation thread. </p>
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="ForceBindings_8cpp.html#af5d1a3cc4fffecd94d9cb9eb0096b071">density</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="ForceBindings_8cpp.html#a585bd15db005143bac988d78710e4e93">friction</a>, <a class="el" href="MapSpawnLoad_8cpp.html#ae8531217a689c2601f981ebdc6af6b36">geometry</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="SpellFragmentCompiler_8cpp.html#a72a46b81dede0dfa3663da21d29d7933">restitution</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="GraphicsShaderResources_8cpp.html#ac49da6a9b4532c873ea3cd746ab99862">shape</a>.</p>
+
+</div>
+</div>
+<a id="a9cc10dd51d5b587648803ea73fab9ee8" name="a9cc10dd51d5b587648803ea73fab9ee8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9cc10dd51d5b587648803ea73fab9ee8">&#9670;&#160;</a></span>makeWorld()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1physics_1_1IWorldBackend3D.html">IWorldBackend3D</a> &gt; &gt; eve::physics::box3d::makeWorld </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>owner</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>gx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>gy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>gz</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>sleep</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Native-world composition boundary; returns exclusive ownership or a structured failure. @cost One solver-world allocation per world creation; simulation thread, no callbacks. </p>
+
+<p class="reference">References <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="PixelDissolve_8cpp.html#a1ec39668f933c3372d80623e2779d10f">gx</a>, <a class="el" href="PixelDissolve_8cpp.html#adfb25a27904dcce30a1448ddf10c9d88">gy</a>, and <a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

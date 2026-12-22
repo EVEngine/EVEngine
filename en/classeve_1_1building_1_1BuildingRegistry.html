@@ -1,0 +1,376 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::building::BuildingRegistry Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1building.html">building</a></li><li class="navelem"><a class="el" href="classeve_1_1building_1_1BuildingRegistry.html">BuildingRegistry</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1building_1_1BuildingRegistry-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::building::BuildingRegistry Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>EVENGINE_API_WORLD public API.  
+ <a href="classeve_1_1building_1_1BuildingRegistry.html#details">More...</a></p>
+
+<p><code>#include &lt;BuildingDef.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a8f4432de202119951da4ad914251c31f" id="r_a8f4432de202119951da4ad914251c31f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1building_1_1BuildingRegistry.html#a8f4432de202119951da4ad914251c31f">registerBuilding</a> (const <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html">BuildingDefinition</a> &amp;def)</td></tr>
+<tr class="memdesc:a8f4432de202119951da4ad914251c31f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers building.  <br /></td></tr>
+<tr class="separator:a8f4432de202119951da4ad914251c31f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab61a5718c757ced678d401c94b6d38c6" id="r_ab61a5718c757ced678d401c94b6d38c6"><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html">BuildingDefinition</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1building_1_1BuildingRegistry.html#ab61a5718c757ced678d401c94b6d38c6">find</a> (const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:ab61a5718c757ced678d401c94b6d38c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds .  <br /></td></tr>
+<tr class="separator:ab61a5718c757ced678d401c94b6d38c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af9396ad7554c473f681d708cc0c0caf2" id="r_af9396ad7554c473f681d708cc0c0caf2"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1building_1_1BuildingRegistry.html#af9396ad7554c473f681d708cc0c0caf2">remove</a> (const std::string &amp;<a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:af9396ad7554c473f681d708cc0c0caf2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes .  <br /></td></tr>
+<tr class="separator:af9396ad7554c473f681d708cc0c0caf2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a03f1f40d148742b60033e2ff3da00b58" id="r_a03f1f40d148742b60033e2ff3da00b58"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1building_1_1BuildingRegistry.html#a03f1f40d148742b60033e2ff3da00b58">clear</a> ()</td></tr>
+<tr class="memdesc:a03f1f40d148742b60033e2ff3da00b58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears .  <br /></td></tr>
+<tr class="separator:a03f1f40d148742b60033e2ff3da00b58"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34c3fe2bfbc93529715e48d3afb15a7e" id="r_a34c3fe2bfbc93529715e48d3afb15a7e"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1building_1_1BuildingRegistry.html#a34c3fe2bfbc93529715e48d3afb15a7e">count</a> ()</td></tr>
+<tr class="memdesc:a34c3fe2bfbc93529715e48d3afb15a7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the number of .  <br /></td></tr>
+<tr class="separator:a34c3fe2bfbc93529715e48d3afb15a7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a96ce20993c05b18dcc9f7e79c62308aa" id="r_a96ce20993c05b18dcc9f7e79c62308aa"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1building_1_1BuildingRegistry.html#a96ce20993c05b18dcc9f7e79c62308aa">loadFromJson</a> (const std::string &amp;json, std::string *<a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>=nullptr)</td></tr>
+<tr class="memdesc:a96ce20993c05b18dcc9f7e79c62308aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">从 JSON 数组或单对象批量注册，返回成功数量。 元素形如： { "id": "house.wood", "displayName": "木屋", "category": "housing", "footprintW": 2, "footprintH": 2, "freeFootprintWidthCells": 2.0, "freeFootprintHeightCells": 0.75, "freeFootprintVertices": [-1,0, 0,-0.5, 1,0, 0,0.5], "snapMode": "grid", "rotationMode": "cardinal", "validateRule": "default", "tags": ["house"], "requireTerrain": [1], "forbidTerrain": [2], "requireAdjacentTag": "road", "requireAdjacentTerrain": -1, "cost": {"wood": 20, "gold": 5}, "footprintMask": [1,1,1,0], "extra": {"mesh": "models/house.glb"} }  <br /></td></tr>
+<tr class="separator:a96ce20993c05b18dcc9f7e79c62308aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>EVENGINE_API_WORLD public API. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a03f1f40d148742b60033e2ff3da00b58" name="a03f1f40d148742b60033e2ff3da00b58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03f1f40d148742b60033e2ff3da00b58">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::building::BuildingRegistry::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clears . </p>
+
+<p class="reference">References <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building_1_1Building.html#a70bcb79e725821e56a94ff2ff5839c65">eve::building::Building::clearBuildingDefinitions()</a>.</p>
+
+</div>
+</div>
+<a id="a34c3fe2bfbc93529715e48d3afb15a7e" name="a34c3fe2bfbc93529715e48d3afb15a7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34c3fe2bfbc93529715e48d3afb15a7e">&#9670;&#160;</a></span>count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::building::BuildingRegistry::count </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the number of . </p>
+
+<p class="reference">References <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, and <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building_1_1Building.html#adef4c6a7204dc842bf0cdf256e5b5fa8">eve::building::Building::getBuildingDefinitionCount()</a>.</p>
+
+</div>
+</div>
+<a id="ab61a5718c757ced678d401c94b6d38c6" name="ab61a5718c757ced678d401c94b6d38c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab61a5718c757ced678d401c94b6d38c6">&#9670;&#160;</a></span>find()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html">BuildingDefinition</a> * eve::building::BuildingRegistry::find </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Finds . </p>
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, and <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#a9d00983316fd546a6b6c18de3d014172">eve::building_editing::BuildingPlacementTarget::applyDomainOperation()</a>, <a class="el" href="namespaceeve_1_1building__editing_1_1target__detail.html#a6d4c25c73dd5fee248d63a9f2c3d29af">eve::building_editing::target_detail::areaOperation()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSession.html#ad44e5abf975d91bd6dc57cad858f4506">eve::building::PlacementSession::beginEdgePath()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#a76d11f97f4118498cef7c7aa4ac92b21">eve::building::Building::buildingHasTag()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ab3cc6d55b15cda7a93f5097118836efb">eve::building::PlacementSystem::canPlaceCorner()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#affa785d9c52440131109d4a1cfb4f29c">eve::building::PlacementSystem::canPlaceEdge()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a9186d4ffcc8feb2655646bea75563081">eve::building::PlacementSystem::canPlaceFree()</a>, <a class="el" href="namespaceeve_1_1building_1_1assembly__detail.html#a8367ec960f8154961425843ce943dc6a">eve::building::assembly_detail::checkDefinitions()</a>, <a class="el" href="namespaceeve_1_1building_1_1assembly__detail.html#a322c6d04a7393be856db7391cb26d5b7">eve::building::assembly_detail::definitionsFor()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ace41b50b6b45945b5ce0833e82cc9fcc">eve::building::PlacementSystem::edgeConnectionMask()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a8c7254a109d2a20c2b480006215178e6">eve::building::PlacementSystem::ensureBuiltins()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSession.html#aabc295b4a7dd34cf7f9730e42a9108f2">eve::building::PlacementSession::execute()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#a8443cd762d61efe9a47cccfc3dcfc364">eve::building::Building::getBuildingCategory()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#a8be1335858661df1812dd70539ddf2fe">eve::building::Building::getBuildingChannel()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#a133913d6bb22b5945fc6e370311bfb8b">eve::building::Building::getBuildingConnectionGroup()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#a7a8d396e842ba21058b9c87c4bd5030b">eve::building::Building::getBuildingCost()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#a0da683e6303b84840643ec5fec97e750">eve::building::Building::getBuildingDisplayName()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#a761ea1e96eb9ad6b5f40970bd47289d0">eve::building::Building::getBuildingExtra()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#a98ba04c2232c3f676f2b522ccc00dee3">eve::building::Building::getBuildingFootprintH()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#a4ce7c4c6ad864502f2ca9ee650a77eca">eve::building::Building::getBuildingFootprintW()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#adf2b9e0962312c7fe829a49b5b93c118">eve::building::Building::getBuildingPlacementKind()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#aaff7abf75bcc51f452d30caaa3422c8c">eve::building::Building::getBuildingRenderMode()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#a00a940b11e8f28ac932b95df9db2cd52">eve::building::Building::getBuildingRotationMode()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#a7399ae0f7c17affc9e6648031defba58">eve::building::Building::getBuildingSnapMode()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#accc841e15b452407afc2a98e9fc5855d">eve::building::Building::getBuildingValidateRule()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#a99a6e751b724bdaf713953687ac544ba">eve::building::Building::getBuildingVisual2d()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#a1f50558beaf659626f9fb60a93c0d1bc">eve::building::Building::getBuildingVisual3d()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#ad9e2e94960ad5009cc037e0f210987a2">eve::building::Building::hasBuildingDefinition()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#a9b0d763358f758ee0eace4c58803afbe">eve::building_editing::BuildingPlacementTarget::makeReplace()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#aeb61c5634a4617af0e3e9b278839eadc">eve::building::PlacementSystem::moveBuildingResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a82291df1dd647a396b61376d201f54e9">eve::building::PlacementSystem::moveCornerResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ab188fc191b31cfcc9c386ff7f012b324">eve::building::PlacementSystem::moveEdgeResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a4c5c6dd6d086f3aa0a378dc5811b2a64">eve::building::PlacementSystem::moveFreeSurfaceResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a9bf0fe3d81c8af2977b71958b92e3ce9">eve::building::PlacementSystem::normalizeRotation()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ace7190462ffc9af6417d89e7266a0c1d">eve::building::PlacementSystem::placeCornerResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#aea038523f16830dbd45b3b35c1336217">eve::building::PlacementSystem::placeEdge()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#aab59af31ee79cabcf7f368dfb7720049">eve::building::PlacementSystem::placeFreeResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a44b5ba538a86c730c2998f8a3fc00541">eve::building::PlacementSystem::placeFreeSurfaceResult()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#ac5df69eafa2cdad25cf18af8a962769c">eve::building_editing::BuildingPlacementTarget::preview()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a42a57a7c6742cfbdce5e35f7eab79cac">eve::building::PlacementSystem::previewEdgePath()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ac61c6e8e2a21fa63248317df11427f64">eve::building::PlacementSystem::rebuildStructuralLinksResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#aaeec549357ae29957becc78f00c6d5b3">eve::building::PlacementSystem::replaceBuildingResult()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a4b242d1f9c87fd75f3118e7a1d64f654">eve::building::PlacementSystem::restoreExact()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ab508ad798c82f1579e2097a5b5cb3ef2">eve::building::PlacementSystem::sampleSurfacePatch()</a>, <a class="el" href="classeve_1_1building_1_1Ghost.html#af27f119f66382d754b0d4dceac00d8ff">eve::building::Ghost::setFromSurface()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a06975edb41abf054f1c0d29346b41b4a">eve::building::PlacementSystem::snap()</a>, <a class="el" href="classeve_1_1buildingfx_1_1BuildingFx.html#aef8db391726ed623a46987404df6c33e">eve::buildingfx::BuildingFx::sync()</a>, <a class="el" href="namespaceeve_1_1building_1_1assembly__detail.html#abf336fe3f11a55207f22e828aa3e1026">eve::building::assembly_detail::transformPart()</a>, <a class="el" href="classeve_1_1buildingfx_1_1BuildingFx.html#a9ed2119d6fdab2bae13c46755eeb1c89">eve::buildingfx::BuildingFx::updateEdgeCurvePreview()</a>, <a class="el" href="classeve_1_1buildingfx_1_1BuildingFx.html#a12611aa9291d18d54059d74962b5c1e8">eve::buildingfx::BuildingFx::updateEdgeCurveSurfacePreview()</a>, <a class="el" href="classeve_1_1buildingfx_1_1BuildingFx.html#ad1f28be496cb7efbe5b1b9fa4f4199c8">eve::buildingfx::BuildingFx::updateGhost()</a>, and <a class="el" href="classeve_1_1building_1_1Ghost.html#a586af914011f2d5329c658e15c63d2ae">eve::building::Ghost::validate()</a>.</p>
+
+</div>
+</div>
+<a id="a96ce20993c05b18dcc9f7e79c62308aa" name="a96ce20993c05b18dcc9f7e79c62308aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96ce20993c05b18dcc9f7e79c62308aa">&#9670;&#160;</a></span>loadFromJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::building::BuildingRegistry::loadFromJson </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>json</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string *&#160;</td>
+          <td class="paramname"><em>error</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>从 JSON 数组或单对象批量注册，返回成功数量。 元素形如： { "id": "house.wood", "displayName": "木屋", "category": "housing", "footprintW": 2, "footprintH": 2, "freeFootprintWidthCells": 2.0, "freeFootprintHeightCells": 0.75, "freeFootprintVertices": [-1,0, 0,-0.5, 1,0, 0,0.5], "snapMode": "grid", "rotationMode": "cardinal", "validateRule": "default", "tags": ["house"], "requireTerrain": [1], "forbidTerrain": [2], "requireAdjacentTag": "road", "requireAdjacentTerrain": -1, "cost": {"wood": 20, "gold": 5}, "footprintMask": [1,1,1,0], "extra": {"mesh": "models/house.glb"} } </p>
+
+<p class="reference">References <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#acb619acc35e6708fb4d14d7a56605bc6">eve::building::BuildingDefinition::id</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="classeve_1_1json_1_1Document.html#acdc53c6204e9e091bdff29afd52e8da2">eve::json::Document::parse()</a>, <a class="el" href="classeve_1_1building_1_1BuildingRegistry.html#a8f4432de202119951da4ad914251c31f">registerBuilding()</a>, <a class="el" href="classeve_1_1json_1_1Document.html#afdd3eec39a97293ceb9bd1499d46c08e">eve::json::Document::root()</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, and <a class="el" href="classeve_1_1json_1_1Document.html#a0b9fa2a18dbb8cae05b8740958710af6">eve::json::Document::valid()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building_1_1Building.html#a0160aa11be14dfb5f31a329245e0a97c">eve::building::Building::registerBuildingsFromJson()</a>.</p>
+
+</div>
+</div>
+<a id="a8f4432de202119951da4ad914251c31f" name="a8f4432de202119951da4ad914251c31f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f4432de202119951da4ad914251c31f">&#9670;&#160;</a></span>registerBuilding()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::building::BuildingRegistry::registerBuilding </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html">BuildingDefinition</a> &amp;&#160;</td>
+          <td class="paramname"><em>def</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Registers building. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#ada60c50a38463fa0ec13a773318cf478">eve::building::BuildingDefinition::displayName</a>, <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#af0bf5816c76e27042cb6521f2f9d5c6b">eve::building::BuildingDefinition::edgeThicknessCells</a>, <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#a8e4229b3f8364478e2a2b597ce6f343f">eve::building::BuildingDefinition::footprintH</a>, <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#ad4f8b1746348fff0e96ae00556f0a2c6">eve::building::BuildingDefinition::footprintMask</a>, <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#a8423ac95a0e92d0e64ac377ab09c33c2">eve::building::BuildingDefinition::footprintW</a>, <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#a2f2f4976dd442e09117ca74fca588218">eve::building::BuildingDefinition::freeFootprintHeightCells</a>, <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#a0b68ad8794db21313d80bd860eaf6bbb">eve::building::BuildingDefinition::freeFootprintVertices</a>, <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#af1bcfeb063ba9e15baf91d1ca58263d9">eve::building::BuildingDefinition::freeFootprintWidthCells</a>, <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#ae42b212e7d104c003ed7c3afb32b1b57">eve::building::BuildingDefinition::freeRadiusCells</a>, <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#acb619acc35e6708fb4d14d7a56605bc6">eve::building::BuildingDefinition::id</a>, <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#aa9bc2341a066a69af38579cf0d69d9f7">eve::building::BuildingDefinition::maxSurfaceSlopeDegrees</a>, <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#a04d2b8e72569377cfe3b0eb572d26593">eve::building::BuildingDefinition::placementKind</a>, <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#a6babaccbde71dcd20f391780e8ea9a5d">eve::building::BuildingDefinition::rotationMode</a>, <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#ab3285f756b521bd3f7e24d85608b1432">eve::building::BuildingDefinition::snapMode</a>, <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#a2f1aabeb25052cbe25777692f3558845">eve::building::BuildingDefinition::supportMode</a>, <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, and <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#a93e8745cb2013652322962e50b4cf530">eve::building::BuildingDefinition::validateRule</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1building_1_1BuildingRegistry.html#a96ce20993c05b18dcc9f7e79c62308aa">loadFromJson()</a>.</p>
+
+</div>
+</div>
+<a id="af9396ad7554c473f681d708cc0c0caf2" name="af9396ad7554c473f681d708cc0c0caf2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9396ad7554c473f681d708cc0c0caf2">&#9670;&#160;</a></span>remove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::building::BuildingRegistry::remove </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Removes . </p>
+
+<p class="reference">References <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/building/<a class="el" href="BuildingDef_8h.html">BuildingDef.h</a></li>
+<li>src/modules/building/<a class="el" href="Building_8cpp.html">Building.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::Light3D::Data Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="classeve_1_1graphics_1_1Light3D.html">Light3D</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html">Data</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1graphics_1_1Light3D_1_1Data-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::Light3D::Data Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html" title="Data public API.">Data</a> public API.  
+ <a href="structeve_1_1graphics_1_1Light3D_1_1Data.html#details">More...</a></p>
+
+<p><code>#include &lt;Light.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:add84929c720a67ebc2514f63ec2f2a2e" id="r_add84929c720a67ebc2514f63ec2f2a2e"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#add84929c720a67ebc2514f63ec2f2a2e">type</a> = &quot;point&quot;</td></tr>
+<tr class="separator:add84929c720a67ebc2514f63ec2f2a2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09df2d7c64c42c81b7ab92742b98069d" id="r_a09df2d7c64c42c81b7ab92742b98069d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#a09df2d7c64c42c81b7ab92742b98069d">x</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a09df2d7c64c42c81b7ab92742b98069d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c83fe31b20cceaaf64c2539a2e1b9cb" id="r_a7c83fe31b20cceaaf64c2539a2e1b9cb"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#a7c83fe31b20cceaaf64c2539a2e1b9cb">y</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a7c83fe31b20cceaaf64c2539a2e1b9cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee8e300b1e76edb3583d82fc7aba44fd" id="r_aee8e300b1e76edb3583d82fc7aba44fd"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#aee8e300b1e76edb3583d82fc7aba44fd">z</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:aee8e300b1e76edb3583d82fc7aba44fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff726d9ad41dd66cfa6fd1482d2f3fbd" id="r_aff726d9ad41dd66cfa6fd1482d2f3fbd"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#aff726d9ad41dd66cfa6fd1482d2f3fbd">dx</a> = 0.4<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:aff726d9ad41dd66cfa6fd1482d2f3fbd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6374ea9013753485856840d5368a2bcd" id="r_a6374ea9013753485856840d5368a2bcd"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#a6374ea9013753485856840d5368a2bcd">dy</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a6374ea9013753485856840d5368a2bcd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a50a8d8ad99909602b21da9158daea88f" id="r_a50a8d8ad99909602b21da9158daea88f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#a50a8d8ad99909602b21da9158daea88f">dz</a> = 0.3<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a50a8d8ad99909602b21da9158daea88f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae20f3b6efefb64ea7cbdd1cd25c55882" id="r_ae20f3b6efefb64ea7cbdd1cd25c55882"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#ae20f3b6efefb64ea7cbdd1cd25c55882">r</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ae20f3b6efefb64ea7cbdd1cd25c55882"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aced3dd2f3e3430f6898336a5af248e67" id="r_aced3dd2f3e3430f6898336a5af248e67"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#aced3dd2f3e3430f6898336a5af248e67">g</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:aced3dd2f3e3430f6898336a5af248e67"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f3f451eed9e3bb160c2ae263e6c1f7d" id="r_a3f3f451eed9e3bb160c2ae263e6c1f7d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#a3f3f451eed9e3bb160c2ae263e6c1f7d">b</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a3f3f451eed9e3bb160c2ae263e6c1f7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a520dc0eed681ca0af5811366ad1c0683" id="r_a520dc0eed681ca0af5811366ad1c0683"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#a520dc0eed681ca0af5811366ad1c0683">intensity</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a520dc0eed681ca0af5811366ad1c0683"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adee51db753ae160115c3d85c4a778c00" id="r_adee51db753ae160115c3d85c4a778c00"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#adee51db753ae160115c3d85c4a778c00">radius</a> = 8.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:adee51db753ae160115c3d85c4a778c00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a65745e0a64a225c1dbd67c4e1914a91c" id="r_a65745e0a64a225c1dbd67c4e1914a91c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#a65745e0a64a225c1dbd67c4e1914a91c">spotAngleDeg</a> = 30.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:a65745e0a64a225c1dbd67c4e1914a91c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spot outer half-angle in degrees (ignored for point/dir).  <br /></td></tr>
+<tr class="separator:a65745e0a64a225c1dbd67c4e1914a91c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34d5727c8ced44fc355a489d5b1adc11" id="r_a34d5727c8ced44fc355a489d5b1adc11"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#a34d5727c8ced44fc355a489d5b1adc11">spotSoftness</a> = 0.35<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:a34d5727c8ced44fc355a489d5b1adc11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spot penumbra in [0, 1] (ignored for point/dir).  <br /></td></tr>
+<tr class="separator:a34d5727c8ced44fc355a489d5b1adc11"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a752e8c2ffaaef2e9d8fde9edd9193827" id="r_a752e8c2ffaaef2e9d8fde9edd9193827"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#a752e8c2ffaaef2e9d8fde9edd9193827">enabled</a> = true</td></tr>
+<tr class="separator:a752e8c2ffaaef2e9d8fde9edd9193827"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a80f15143b655d183b41f2bd6e9f9b054" id="r_a80f15143b655d183b41f2bd6e9f9b054"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#a80f15143b655d183b41f2bd6e9f9b054">castShadow</a> = false</td></tr>
+<tr class="separator:a80f15143b655d183b41f2bd6e9f9b054"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae975d3440c4df6ea8545c45559952208" id="r_ae975d3440c4df6ea8545c45559952208"><td class="memItemLeft" align="right" valign="top">std::uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#ae975d3440c4df6ea8545c45559952208">shadowMethod</a> = 0</td></tr>
+<tr class="memdesc:ae975d3440c4df6ea8545c45559952208"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shadow technique request. Stored as uint8_t to avoid pulling Shadow.h into every Light consumer; values match ShadowMethod. 0 = Auto, 1 = None, 2 = CascadedDirectional, 3 = PerspectiveSpot, 4 = CubePoint.  <br /></td></tr>
+<tr class="separator:ae975d3440c4df6ea8545c45559952208"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafe393f46cbc5600e8bac7d7f5d80fd1" id="r_aafe393f46cbc5600e8bac7d7f5d80fd1"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#aafe393f46cbc5600e8bac7d7f5d80fd1">shadowLocalSlot</a> = -1</td></tr>
+<tr class="memdesc:aafe393f46cbc5600e8bac7d7f5d80fd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frame-transient local shadow atlas slot (0..kLocalSlots-1), or -1. Written by selectShadowCasters; packed into <a class="el" href="structeve_1_1graphics_1_1Light3DGpu.html" title="GPU light packing for mesh3d / PBR (std140-friendly).">Light3DGpu</a> beam length for shaders. Not authored / serialized.  <br /></td></tr>
+<tr class="separator:aafe393f46cbc5600e8bac7d7f5d80fd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abf2f259cf72b3d75d0d166eb36c0b436" id="r_abf2f259cf72b3d75d0d166eb36c0b436"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#abf2f259cf72b3d75d0d166eb36c0b436">shadowBias</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:abf2f259cf72b3d75d0d166eb36c0b436"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af66d63a6be775669148e2c1ec5f56915" id="r_af66d63a6be775669148e2c1ec5f56915"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#af66d63a6be775669148e2c1ec5f56915">shadowStrength</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:af66d63a6be775669148e2c1ec5f56915"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1eb3b71a6eb73a274cab1fa5ea217705" id="r_a1eb3b71a6eb73a274cab1fa5ea217705"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#a1eb3b71a6eb73a274cab1fa5ea217705">volumetric</a> = false</td></tr>
+<tr class="separator:a1eb3b71a6eb73a274cab1fa5ea217705"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a627b39610c4f0e2814ba908efc6cafd4" id="r_a627b39610c4f0e2814ba908efc6cafd4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#a627b39610c4f0e2814ba908efc6cafd4">volumetricIntensity</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a627b39610c4f0e2814ba908efc6cafd4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac08d53043d59fe4bc4a8d41a54278eeb" id="r_ac08d53043d59fe4bc4a8d41a54278eeb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#ac08d53043d59fe4bc4a8d41a54278eeb">volumetricOnly</a> = false</td></tr>
+<tr class="memdesc:ac08d53043d59fe4bc4a8d41a54278eeb"><td class="mdescLeft">&#160;</td><td class="mdescRight">When true with volumetric, skip mesh/PBR surface lighting and only contribute to volumetric shafts / froxel media (emissive prop proxy).  <br /></td></tr>
+<tr class="separator:ac08d53043d59fe4bc4a8d41a54278eeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a016f315a2ec3ebd2931bbe1f3f577008" id="r_a016f315a2ec3ebd2931bbe1f3f577008"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1Light3D.html">Light3D</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html#a016f315a2ec3ebd2931bbe1f3f577008">entity</a> = nullptr</td></tr>
+<tr class="separator:a016f315a2ec3ebd2931bbe1f3f577008"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="structeve_1_1graphics_1_1Light3D_1_1Data.html" title="Data public API.">Data</a> public API. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a3f3f451eed9e3bb160c2ae263e6c1f7d" name="a3f3f451eed9e3bb160c2ae263e6c1f7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f3f451eed9e3bb160c2ae263e6c1f7d">&#9670;&#160;</a></span>b</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::Light3D::Data::b = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>.</p>
+
+</div>
+</div>
+<a id="a80f15143b655d183b41f2bd6e9f9b054" name="a80f15143b655d183b41f2bd6e9f9b054"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80f15143b655d183b41f2bd6e9f9b054">&#9670;&#160;</a></span>castShadow</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::Light3D::Data::castShadow = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aff726d9ad41dd66cfa6fd1482d2f3fbd" name="aff726d9ad41dd66cfa6fd1482d2f3fbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff726d9ad41dd66cfa6fd1482d2f3fbd">&#9670;&#160;</a></span>dx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::Light3D::Data::dx = 0.4<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>, and <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aa013d51c66825c9ded728bdb912a1fab">eve::graphics::RenderSystem3D::render()</a>.</p>
+
+</div>
+</div>
+<a id="a6374ea9013753485856840d5368a2bcd" name="a6374ea9013753485856840d5368a2bcd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6374ea9013753485856840d5368a2bcd">&#9670;&#160;</a></span>dy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::Light3D::Data::dy = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>, and <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aa013d51c66825c9ded728bdb912a1fab">eve::graphics::RenderSystem3D::render()</a>.</p>
+
+</div>
+</div>
+<a id="a50a8d8ad99909602b21da9158daea88f" name="a50a8d8ad99909602b21da9158daea88f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50a8d8ad99909602b21da9158daea88f">&#9670;&#160;</a></span>dz</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::Light3D::Data::dz = 0.3<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>, and <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aa013d51c66825c9ded728bdb912a1fab">eve::graphics::RenderSystem3D::render()</a>.</p>
+
+</div>
+</div>
+<a id="a752e8c2ffaaef2e9d8fde9edd9193827" name="a752e8c2ffaaef2e9d8fde9edd9193827"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a752e8c2ffaaef2e9d8fde9edd9193827">&#9670;&#160;</a></span>enabled</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::Light3D::Data::enabled = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>.</p>
+
+</div>
+</div>
+<a id="a016f315a2ec3ebd2931bbe1f3f577008" name="a016f315a2ec3ebd2931bbe1f3f577008"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a016f315a2ec3ebd2931bbe1f3f577008">&#9670;&#160;</a></span>entity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1Light3D.html">Light3D</a>* eve::graphics::Light3D::Data::entity = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aced3dd2f3e3430f6898336a5af248e67" name="aced3dd2f3e3430f6898336a5af248e67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aced3dd2f3e3430f6898336a5af248e67">&#9670;&#160;</a></span>g</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::Light3D::Data::g = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>.</p>
+
+</div>
+</div>
+<a id="a520dc0eed681ca0af5811366ad1c0683" name="a520dc0eed681ca0af5811366ad1c0683"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a520dc0eed681ca0af5811366ad1c0683">&#9670;&#160;</a></span>intensity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::Light3D::Data::intensity = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>, and <a class="el" href="namespaceeve_1_1graphics.html#a542646ee8afef9d53ffcf4a6cbccac8f">eve::graphics::scoreSpotShadowCandidate()</a>.</p>
+
+</div>
+</div>
+<a id="ae20f3b6efefb64ea7cbdd1cd25c55882" name="ae20f3b6efefb64ea7cbdd1cd25c55882"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae20f3b6efefb64ea7cbdd1cd25c55882">&#9670;&#160;</a></span>r</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::Light3D::Data::r = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>.</p>
+
+</div>
+</div>
+<a id="adee51db753ae160115c3d85c4a778c00" name="adee51db753ae160115c3d85c4a778c00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adee51db753ae160115c3d85c4a778c00">&#9670;&#160;</a></span>radius</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::Light3D::Data::radius = 8.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#a542646ee8afef9d53ffcf4a6cbccac8f">eve::graphics::scoreSpotShadowCandidate()</a>.</p>
+
+</div>
+</div>
+<a id="abf2f259cf72b3d75d0d166eb36c0b436" name="abf2f259cf72b3d75d0d166eb36c0b436"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf2f259cf72b3d75d0d166eb36c0b436">&#9670;&#160;</a></span>shadowBias</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::Light3D::Data::shadowBias = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aa013d51c66825c9ded728bdb912a1fab">eve::graphics::RenderSystem3D::render()</a>, and <a class="el" href="namespaceeve_1_1graphics.html#a1102a2321a861119603f4f3893c3b014">eve::graphics::selectShadowCasters()</a>.</p>
+
+</div>
+</div>
+<a id="aafe393f46cbc5600e8bac7d7f5d80fd1" name="aafe393f46cbc5600e8bac7d7f5d80fd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafe393f46cbc5600e8bac7d7f5d80fd1">&#9670;&#160;</a></span>shadowLocalSlot</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::Light3D::Data::shadowLocalSlot = -1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Frame-transient local shadow atlas slot (0..kLocalSlots-1), or -1. Written by selectShadowCasters; packed into <a class="el" href="structeve_1_1graphics_1_1Light3DGpu.html" title="GPU light packing for mesh3d / PBR (std140-friendly).">Light3DGpu</a> beam length for shaders. Not authored / serialized. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#a1102a2321a861119603f4f3893c3b014">eve::graphics::selectShadowCasters()</a>.</p>
+
+</div>
+</div>
+<a id="ae975d3440c4df6ea8545c45559952208" name="ae975d3440c4df6ea8545c45559952208"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae975d3440c4df6ea8545c45559952208">&#9670;&#160;</a></span>shadowMethod</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint8_t eve::graphics::Light3D::Data::shadowMethod = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Shadow technique request. Stored as uint8_t to avoid pulling Shadow.h into every Light consumer; values match ShadowMethod. 0 = Auto, 1 = None, 2 = CascadedDirectional, 3 = PerspectiveSpot, 4 = CubePoint. </p>
+
+</div>
+</div>
+<a id="af66d63a6be775669148e2c1ec5f56915" name="af66d63a6be775669148e2c1ec5f56915"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af66d63a6be775669148e2c1ec5f56915">&#9670;&#160;</a></span>shadowStrength</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::Light3D::Data::shadowStrength = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aa013d51c66825c9ded728bdb912a1fab">eve::graphics::RenderSystem3D::render()</a>.</p>
+
+</div>
+</div>
+<a id="a65745e0a64a225c1dbd67c4e1914a91c" name="a65745e0a64a225c1dbd67c4e1914a91c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65745e0a64a225c1dbd67c4e1914a91c">&#9670;&#160;</a></span>spotAngleDeg</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::Light3D::Data::spotAngleDeg = 30.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Spot outer half-angle in degrees (ignored for point/dir). </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>.</p>
+
+</div>
+</div>
+<a id="a34d5727c8ced44fc355a489d5b1adc11" name="a34d5727c8ced44fc355a489d5b1adc11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34d5727c8ced44fc355a489d5b1adc11">&#9670;&#160;</a></span>spotSoftness</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::Light3D::Data::spotSoftness = 0.35<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Spot penumbra in [0, 1] (ignored for point/dir). </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>.</p>
+
+</div>
+</div>
+<a id="add84929c720a67ebc2514f63ec2f2a2e" name="add84929c720a67ebc2514f63ec2f2a2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add84929c720a67ebc2514f63ec2f2a2e">&#9670;&#160;</a></span>type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::graphics::Light3D::Data::type = &quot;point&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>.</p>
+
+</div>
+</div>
+<a id="a1eb3b71a6eb73a274cab1fa5ea217705" name="a1eb3b71a6eb73a274cab1fa5ea217705"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1eb3b71a6eb73a274cab1fa5ea217705">&#9670;&#160;</a></span>volumetric</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::Light3D::Data::volumetric = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>.</p>
+
+</div>
+</div>
+<a id="a627b39610c4f0e2814ba908efc6cafd4" name="a627b39610c4f0e2814ba908efc6cafd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a627b39610c4f0e2814ba908efc6cafd4">&#9670;&#160;</a></span>volumetricIntensity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::Light3D::Data::volumetricIntensity = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac08d53043d59fe4bc4a8d41a54278eeb" name="ac08d53043d59fe4bc4a8d41a54278eeb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac08d53043d59fe4bc4a8d41a54278eeb">&#9670;&#160;</a></span>volumetricOnly</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::Light3D::Data::volumetricOnly = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>When true with volumetric, skip mesh/PBR surface lighting and only contribute to volumetric shafts / froxel media (emissive prop proxy). </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>.</p>
+
+</div>
+</div>
+<a id="a09df2d7c64c42c81b7ab92742b98069d" name="a09df2d7c64c42c81b7ab92742b98069d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09df2d7c64c42c81b7ab92742b98069d">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::Light3D::Data::x = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>, and <a class="el" href="namespaceeve_1_1graphics.html#a542646ee8afef9d53ffcf4a6cbccac8f">eve::graphics::scoreSpotShadowCandidate()</a>.</p>
+
+</div>
+</div>
+<a id="a7c83fe31b20cceaaf64c2539a2e1b9cb" name="a7c83fe31b20cceaaf64c2539a2e1b9cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c83fe31b20cceaaf64c2539a2e1b9cb">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::Light3D::Data::y = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>, and <a class="el" href="namespaceeve_1_1graphics.html#a542646ee8afef9d53ffcf4a6cbccac8f">eve::graphics::scoreSpotShadowCandidate()</a>.</p>
+
+</div>
+</div>
+<a id="aee8e300b1e76edb3583d82fc7aba44fd" name="aee8e300b1e76edb3583d82fc7aba44fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee8e300b1e76edb3583d82fc7aba44fd">&#9670;&#160;</a></span>z</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::Light3D::Data::z = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>, and <a class="el" href="namespaceeve_1_1graphics.html#a542646ee8afef9d53ffcf4a6cbccac8f">eve::graphics::scoreSpotShadowCandidate()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/graphics/<a class="el" href="Light_8h.html">Light.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

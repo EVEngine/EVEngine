@@ -1,0 +1,675 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::spawn_editor::SpawnEditorWorkspace Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1spawn__editor.html">spawn_editor</a></li><li class="navelem"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html">SpawnEditorWorkspace</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::spawn_editor::SpawnEditorWorkspace Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning configuration editor composition; independent from runtime world/save authority. @ownership Shares the actual form, owns its panel/controls/selected viewport, copies the explicit map transform. Component references expire at destruction; control callbacks retain safe state and reject a closed workspace. No Map, renderer, runtime provider or ECS pointer is retained. Host owns hit-testing, background and panel mounting. @thread UI/authoring owner thread; workspace selection/frame/input mutations reject renderer/commit callback reentry. Independent form edits invalidate gestures through existing revision checks. Do not destroy an active workspace from callbacks. Recreate after map identity or binding replacement.  
+ <a href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#details">More...</a></p>
+
+<p><code>#include &lt;SpawnEditorWorkspace.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn__editor_1_1SpawnEditorWorkspace_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a45d7cc4e590f868aa29eb84b596ac6d3" id="r_a45d7cc4e590f868aa29eb84b596ac6d3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#a45d7cc4e590f868aa29eb84b596ac6d3">~SpawnEditorWorkspace</a> ()</td></tr>
+<tr class="memdesc:a45d7cc4e590f868aa29eb84b596ac6d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregister local tools and detach UI observation before releasing owned state; no runtime cleanup.  <br /></td></tr>
+<tr class="separator:a45d7cc4e590f868aa29eb84b596ac6d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9de9e1c53524363d903f82b58bc3e60" id="r_ac9de9e1c53524363d903f82b58bc3e60"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#ac9de9e1c53524363d903f82b58bc3e60">SpawnEditorWorkspace</a> (const <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html">SpawnEditorWorkspace</a> &amp;)=delete</td></tr>
+<tr class="separator:ac9de9e1c53524363d903f82b58bc3e60"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca30916027af9587224e50dcbd3514f9" id="r_aca30916027af9587224e50dcbd3514f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html">SpawnEditorWorkspace</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#aca30916027af9587224e50dcbd3514f9">operator=</a> (const <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html">SpawnEditorWorkspace</a> &amp;)=delete</td></tr>
+<tr class="separator:aca30916027af9587224e50dcbd3514f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0b935fddac4af1c318565d1562fb266" id="r_aa0b935fddac4af1c318565d1562fb266"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1ui_1_1Component.html">ui::Component</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#aa0b935fddac4af1c318565d1562fb266">controlsPanel</a> () noexcept</td></tr>
+<tr class="memdesc:aa0b935fddac4af1c318565d1562fb266"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow instance/shape/frame controls until workspace destruction.  <br /></td></tr>
+<tr class="separator:aa0b935fddac4af1c318565d1562fb266"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a079bafda09e015e5581e5bbc9defa2ab" id="r_a079bafda09e015e5581e5bbc9defa2ab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1ui_1_1Component.html">ui::Component</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#a079bafda09e015e5581e5bbc9defa2ab">formPanel</a> () noexcept</td></tr>
+<tr class="memdesc:a079bafda09e015e5581e5bbc9defa2ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the actual source form component until workspace destruction.  <br /></td></tr>
+<tr class="separator:a079bafda09e015e5581e5bbc9defa2ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a89ae7533fe53cdd149c1139c167105cf" id="r_a89ae7533fe53cdd149c1139c167105cf"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#a89ae7533fe53cdd149c1139c167105cf">form</a> () const noexcept</td></tr>
+<tr class="memdesc:a89ae7533fe53cdd149c1139c167105cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Share the authoritative source form; runtime diagnostics remain a separate read-only participant.  <br /></td></tr>
+<tr class="separator:a89ae7533fe53cdd149c1139c167105cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada63ed59a9ba1db564a36c9016262a79" id="r_ada63ed59a9ba1db564a36c9016262a79"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html">MapViewportFrame</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#ada63ed59a9ba1db564a36c9016262a79">frame</a> () const noexcept</td></tr>
+<tr class="memdesc:ada63ed59a9ba1db564a36c9016262a79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the single frame used for selected viewport input/overlay and host map-background drawing.  <br /></td></tr>
+<tr class="separator:ada63ed59a9ba1db564a36c9016262a79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0d558e5442e2ac3f8a01ca7b3620548b" id="r_a0d558e5442e2ac3f8a01ca7b3620548b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1map__spawn_1_1PixelTransform.html">map_spawn::PixelTransform</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#a0d558e5442e2ac3f8a01ca7b3620548b">pixelTransform</a> () const noexcept</td></tr>
+<tr class="memdesc:a0d558e5442e2ac3f8a01ca7b3620548b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the bound immutable pixel transform; no callbacks or rebuild.  <br /></td></tr>
+<tr class="separator:a0d558e5442e2ac3f8a01ca7b3620548b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afe19baa5972e45fc150e1fafd27c14cd" id="r_afe19baa5972e45fc150e1fafd27c14cd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#afe19baa5972e45fc150e1fafd27c14cd">setFrame</a> (<a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html">MapViewportFrame</a> <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#ada63ed59a9ba1db564a36c9016262a79">frame</a>)</td></tr>
+<tr class="memdesc:afe19baa5972e45fc150e1fafd27c14cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate and publish a frame, cancelling a selected gesture without altering the source.  <br /></td></tr>
+<tr class="separator:afe19baa5972e45fc150e1fafd27c14cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae07ffc1c89baf6f8316f6cbb0efcb801" id="r_ae07ffc1c89baf6f8316f6cbb0efcb801"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1ToolResponse.html">editor::ToolResponse</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#ae07ffc1c89baf6f8316f6cbb0efcb801">pointerEvent</a> (const <a class="el" href="structeve_1_1editor_1_1EditorPointerEvent.html">editor::EditorPointerEvent</a> &amp;event)</td></tr>
+<tr class="memdesc:ae07ffc1c89baf6f8316f6cbb0efcb801"><td class="mdescLeft">&#160;</td><td class="mdescRight">Route host-hit-tested canvas input to the selected actual viewport.  <br /></td></tr>
+<tr class="separator:ae07ffc1c89baf6f8316f6cbb0efcb801"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae3a47c8bfe44d6e0ad1189bbd7f440a8" id="r_ae3a47c8bfe44d6e0ad1189bbd7f440a8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1ToolResponse.html">editor::ToolResponse</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#ae3a47c8bfe44d6e0ad1189bbd7f440a8">keyEvent</a> (const <a class="el" href="structeve_1_1editor_1_1EditorKeyEvent.html">editor::EditorKeyEvent</a> &amp;event)</td></tr>
+<tr class="memdesc:ae3a47c8bfe44d6e0ad1189bbd7f440a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Route canvas-focused keyboard interaction to the selected actual viewport or return a structured selection error.  <br /></td></tr>
+<tr class="separator:ae3a47c8bfe44d6e0ad1189bbd7f440a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa46a0e67bc9d462879350755cfabf0b4" id="r_aa46a0e67bc9d462879350755cfabf0b4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1ToolResponse.html">editor::ToolResponse</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#aa46a0e67bc9d462879350755cfabf0b4">cancelInteraction</a> ()</td></tr>
+<tr class="memdesc:aa46a0e67bc9d462879350755cfabf0b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel the actual gesture/tool interaction, including polygon drafts; no selection is a no-op.  <br /></td></tr>
+<tr class="separator:aa46a0e67bc9d462879350755cfabf0b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8a1901f8eb69db354ca1bf7b84a69d48" id="r_a8a1901f8eb69db354ca1bf7b84a69d48"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#a8a1901f8eb69db354ca1bf7b84a69d48">drawOverlay</a> (<a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html">editor::IEditorOverlay</a> &amp;overlay)</td></tr>
+<tr class="memdesc:a8a1901f8eb69db354ca1bf7b84a69d48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw all committed typed regions in cyan, then selected tool feedback in screen space.  <br /></td></tr>
+<tr class="separator:a8a1901f8eb69db354ca1bf7b84a69d48"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0be1984b32b3c9686212a7822740474f" id="r_a0be1984b32b3c9686212a7822740474f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#a0be1984b32b3c9686212a7822740474f">hasPointerCapture</a> () const noexcept</td></tr>
+<tr class="memdesc:a0be1984b32b3c9686212a7822740474f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read actual selected-session pointer capture, false when no instance is selected.  <br /></td></tr>
+<tr class="separator:a0be1984b32b3c9686212a7822740474f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a258c158ce991e105728393bd032fe959" id="r_a258c158ce991e105728393bd032fe959"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#a258c158ce991e105728393bd032fe959">hasStructureDraft</a> () const noexcept</td></tr>
+<tr class="memdesc:a258c158ce991e105728393bd032fe959"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the actual form panel's explicit structure draft fact; no source copy or duplicate dirty flag.  <br /></td></tr>
+<tr class="separator:a258c158ce991e105728393bd032fe959"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd6d73d2a2742529fa2087a96ca19b23" id="r_afd6d73d2a2742529fa2087a96ca19b23"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classeve_1_1Diagnostic.html">Diagnostic</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#afd6d73d2a2742529fa2087a96ca19b23">diagnostics</a> () const</td></tr>
+<tr class="memdesc:afd6d73d2a2742529fa2087a96ca19b23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy visible configuration/viewport interaction diagnostics. @cost Owning diagnostic copy per host refresh, amortized per interaction.  <br /></td></tr>
+<tr class="separator:afd6d73d2a2742529fa2087a96ca19b23"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a8cb83f02cf7eba96230e897ec2ee59f4" id="r_a8cb83f02cf7eba96230e897ec2ee59f4"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html">SpawnEditorWorkspace</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#a8cb83f02cf7eba96230e897ec2ee59f4">create</a> (std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &gt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#a89ae7533fe53cdd149c1139c167105cf">form</a>, const <a class="el" href="structeve_1_1map__spawn_1_1PixelTransform.html">map_spawn::PixelTransform</a> &amp;<a class="el" href="SpawnEditorWorkspace_8cpp.html#a62d3ec5b37cb8287b054662430aee4c2">transform</a>, <a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html">MapViewportFrame</a> <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#ada63ed59a9ba1db564a36c9016262a79">frame</a>)</td></tr>
+<tr class="memdesc:a8cb83f02cf7eba96230e897ec2ee59f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare a form panel and controls without requiring any spawn instance or selecting one implicitly.  <br /></td></tr>
+<tr class="separator:a8cb83f02cf7eba96230e897ec2ee59f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning configuration editor composition; independent from runtime world/save authority. @ownership Shares the actual form, owns its panel/controls/selected viewport, copies the explicit map transform. Component references expire at destruction; control callbacks retain safe state and reject a closed workspace. No Map, renderer, runtime provider or ECS pointer is retained. Host owns hit-testing, background and panel mounting. @thread UI/authoring owner thread; workspace selection/frame/input mutations reject renderer/commit callback reentry. Independent form edits invalidate gestures through existing revision checks. Do not destroy an active workspace from callbacks. Recreate after map identity or binding replacement. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a45d7cc4e590f868aa29eb84b596ac6d3" name="a45d7cc4e590f868aa29eb84b596ac6d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45d7cc4e590f868aa29eb84b596ac6d3">&#9670;&#160;</a></span>~SpawnEditorWorkspace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::spawn_editor::SpawnEditorWorkspace::~SpawnEditorWorkspace </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Unregister local tools and detach UI observation before releasing owned state; no runtime cleanup. </p>
+
+</div>
+</div>
+<a id="ac9de9e1c53524363d903f82b58bc3e60" name="ac9de9e1c53524363d903f82b58bc3e60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9de9e1c53524363d903f82b58bc3e60">&#9670;&#160;</a></span>SpawnEditorWorkspace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::spawn_editor::SpawnEditorWorkspace::SpawnEditorWorkspace </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html">SpawnEditorWorkspace</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="aa46a0e67bc9d462879350755cfabf0b4" name="aa46a0e67bc9d462879350755cfabf0b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa46a0e67bc9d462879350755cfabf0b4">&#9670;&#160;</a></span>cancelInteraction()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1ToolResponse.html">editor::ToolResponse</a> &gt; eve::spawn_editor::SpawnEditorWorkspace::cancelInteraction </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cancel the actual gesture/tool interaction, including polygon drafts; no selection is a no-op. </p>
+<dl class="section return"><dt>Returns</dt><dd>Existing Escape response/capture release hint, or reentry/cancellation failure without source commit. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1editor_1_1ToolResponse.html#a6d307e3c779a389c1d35d774cc349bd6">eve::editor::ToolResponse::ignored()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#ae3a47c8bfe44d6e0ad1189bbd7f440a8">keyEvent()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="aa0b935fddac4af1c318565d1562fb266" name="aa0b935fddac4af1c318565d1562fb266"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0b935fddac4af1c318565d1562fb266">&#9670;&#160;</a></span>controlsPanel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1ui_1_1Component.html">ui::Component</a> &amp; eve::spawn_editor::SpawnEditorWorkspace::controlsPanel </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow instance/shape/frame controls until workspace destruction. </p>
+
+</div>
+</div>
+<a id="a8cb83f02cf7eba96230e897ec2ee59f4" name="a8cb83f02cf7eba96230e897ec2ee59f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cb83f02cf7eba96230e897ec2ee59f4">&#9670;&#160;</a></span>create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html">SpawnEditorWorkspace</a> &gt; &gt; eve::spawn_editor::SpawnEditorWorkspace::create </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &gt;&#160;</td>
+          <td class="paramname"><em>form</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1map__spawn_1_1PixelTransform.html">map_spawn::PixelTransform</a> &amp;&#160;</td>
+          <td class="paramname"><em>transform</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html">MapViewportFrame</a>&#160;</td>
+          <td class="paramname"><em>frame</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare a form panel and controls without requiring any spawn instance or selecting one implicitly. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning composition or invalid form/map binding/frame error; does not mount or mutate configuration. @cost Full form property snapshot plus UI owner allocation per workspace creation; source selection prepares its viewport through the existing explicit <a class="el" href="classeve_1_1spawn__editor_1_1SpawnMapViewport.html" title="Own the existing editor session and all three World2D tools behind an explicit map viewport transform...">SpawnMapViewport</a> builder only when the user selects an instance. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1spawn__editor.html#a6fa395664f90512d62c1d93850d82a13">eve::spawn_editor::createSpawnFormPanel()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#a89ae7533fe53cdd149c1139c167105cf">form()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#ada63ed59a9ba1db564a36c9016262a79">frame()</a>, <a class="el" href="Capability_8cpp.html#ad55031c6556322124ec04be72e3244de">impl</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#ade18eb9009fc889d77a70c613765a147">panel</a>, <a class="el" href="namespaceeve_1_1map__spawn.html#a87044de405b957d517b636bb87546ad8">eve::map_spawn::pixelToWorld()</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="SpawnEditorWorkspace_8cpp.html#a62d3ec5b37cb8287b054662430aee4c2">transform</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, and <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a21ab5a3b9f1de4a532eb734c6224d432">eve::spawn_editor::detail::validateViewportFrame()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorHost.html#aee423e5a0131739a391e864dd1d90ad1">eve::spawn_editor::SpawnEditorHost::create()</a>.</p>
+
+</div>
+</div>
+<a id="afd6d73d2a2742529fa2087a96ca19b23" name="afd6d73d2a2742529fa2087a96ca19b23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd6d73d2a2742529fa2087a96ca19b23">&#9670;&#160;</a></span>diagnostics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="classeve_1_1Diagnostic.html">Diagnostic</a> &gt; eve::spawn_editor::SpawnEditorWorkspace::diagnostics </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy visible configuration/viewport interaction diagnostics. @cost Owning diagnostic copy per host refresh, amortized per interaction. </p>
+
+</div>
+</div>
+<a id="a8a1901f8eb69db354ca1bf7b84a69d48" name="a8a1901f8eb69db354ca1bf7b84a69d48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a1901f8eb69db354ca1bf7b84a69d48">&#9670;&#160;</a></span>drawOverlay()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::spawn_editor::SpawnEditorWorkspace::drawOverlay </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html">editor::IEditorOverlay</a> &amp;&#160;</td>
+          <td class="paramname"><em>overlay</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Draw all committed typed regions in cyan, then selected tool feedback in screen space. </p>
+<dl class="section return"><dt>Returns</dt><dd>Viewport projection/callback result; never changes runtime or configured units. @cost Linear in committed region vertices and gesture samples per frame; constant immutable owner acquisition, no JSON parsing or resolver callbacks. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1editor_1_1OverlayStyle.html#abd67842feaa9bd405770345328a1fc9b">eve::editor::OverlayStyle::color</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#afca67973031132cc8de9a742a5b81fcd">eve::spawn_editor::detail::drawRegions()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a89ae7533fe53cdd149c1139c167105cf" name="a89ae7533fe53cdd149c1139c167105cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89ae7533fe53cdd149c1139c167105cf">&#9670;&#160;</a></span>form()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnForm.html">SpawnForm</a> &gt; eve::spawn_editor::SpawnEditorWorkspace::form </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Share the authoritative source form; runtime diagnostics remain a separate read-only participant. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#a8cb83f02cf7eba96230e897ec2ee59f4">create()</a>.</p>
+
+</div>
+</div>
+<a id="a079bafda09e015e5581e5bbc9defa2ab" name="a079bafda09e015e5581e5bbc9defa2ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a079bafda09e015e5581e5bbc9defa2ab">&#9670;&#160;</a></span>formPanel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1ui_1_1Component.html">ui::Component</a> &amp; eve::spawn_editor::SpawnEditorWorkspace::formPanel </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the actual source form component until workspace destruction. </p>
+
+</div>
+</div>
+<a id="ada63ed59a9ba1db564a36c9016262a79" name="ada63ed59a9ba1db564a36c9016262a79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada63ed59a9ba1db564a36c9016262a79">&#9670;&#160;</a></span>frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html">MapViewportFrame</a> eve::spawn_editor::SpawnEditorWorkspace::frame </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy the single frame used for selected viewport input/overlay and host map-background drawing. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#a8cb83f02cf7eba96230e897ec2ee59f4">create()</a>, and <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#afe19baa5972e45fc150e1fafd27c14cd">setFrame()</a>.</p>
+
+</div>
+</div>
+<a id="a0be1984b32b3c9686212a7822740474f" name="a0be1984b32b3c9686212a7822740474f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0be1984b32b3c9686212a7822740474f">&#9670;&#160;</a></span>hasPointerCapture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::spawn_editor::SpawnEditorWorkspace::hasPointerCapture </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Read actual selected-session pointer capture, false when no instance is selected. </p>
+
+</div>
+</div>
+<a id="a258c158ce991e105728393bd032fe959" name="a258c158ce991e105728393bd032fe959"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a258c158ce991e105728393bd032fe959">&#9670;&#160;</a></span>hasStructureDraft()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::spawn_editor::SpawnEditorWorkspace::hasStructureDraft </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Read the actual form panel's explicit structure draft fact; no source copy or duplicate dirty flag. </p>
+
+</div>
+</div>
+<a id="ae3a47c8bfe44d6e0ad1189bbd7f440a8" name="ae3a47c8bfe44d6e0ad1189bbd7f440a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3a47c8bfe44d6e0ad1189bbd7f440a8">&#9670;&#160;</a></span>keyEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1ToolResponse.html">editor::ToolResponse</a> &gt; eve::spawn_editor::SpawnEditorWorkspace::keyEvent </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1EditorKeyEvent.html">editor::EditorKeyEvent</a> &amp;&#160;</td>
+          <td class="paramname"><em>event</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Route canvas-focused keyboard interaction to the selected actual viewport or return a structured selection error. </p>
+
+<p class="reference">References <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#aa46a0e67bc9d462879350755cfabf0b4">cancelInteraction()</a>.</p>
+
+</div>
+</div>
+<a id="aca30916027af9587224e50dcbd3514f9" name="aca30916027af9587224e50dcbd3514f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca30916027af9587224e50dcbd3514f9">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html">SpawnEditorWorkspace</a> &amp; eve::spawn_editor::SpawnEditorWorkspace::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html">SpawnEditorWorkspace</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0d558e5442e2ac3f8a01ca7b3620548b" name="a0d558e5442e2ac3f8a01ca7b3620548b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d558e5442e2ac3f8a01ca7b3620548b">&#9670;&#160;</a></span>pixelTransform()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1map__spawn_1_1PixelTransform.html">map_spawn::PixelTransform</a> eve::spawn_editor::SpawnEditorWorkspace::pixelTransform </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy the bound immutable pixel transform; no callbacks or rebuild. </p>
+
+</div>
+</div>
+<a id="ae07ffc1c89baf6f8316f6cbb0efcb801" name="ae07ffc1c89baf6f8316f6cbb0efcb801"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae07ffc1c89baf6f8316f6cbb0efcb801">&#9670;&#160;</a></span>pointerEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1ToolResponse.html">editor::ToolResponse</a> &gt; eve::spawn_editor::SpawnEditorWorkspace::pointerEvent </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1EditorPointerEvent.html">editor::EditorPointerEvent</a> &amp;&#160;</td>
+          <td class="paramname"><em>event</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Route host-hit-tested canvas input to the selected actual viewport. </p>
+<dl class="section return"><dt>Returns</dt><dd>Unselected moves are ignored; edit input requires selection. Projection/reentry failures and interaction diagnostics remain visible. @cost Constant routing plus the existing tool start/commit costs; moves perform no source lookup here. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1editor_1_1ToolResponse.html#a6d307e3c779a389c1d35d774cc349bd6">eve::editor::ToolResponse::ignored()</a>, <a class="el" href="structeve_1_1editor_1_1EditorPointerEvent.html#a1d35d5f23b4edb59a1a2d2a1c85fa516a6bc362dbf494c61ea117fe3c71ca48a5">eve::editor::EditorPointerEvent::Move</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="structeve_1_1editor_1_1EditorPointerEvent.html#a48dd5c607a1d2e22130b80a94503f15b">eve::editor::EditorPointerEvent::phase</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="afe19baa5972e45fc150e1fafd27c14cd" name="afe19baa5972e45fc150e1fafd27c14cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe19baa5972e45fc150e1fafd27c14cd">&#9670;&#160;</a></span>setFrame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::spawn_editor::SpawnEditorWorkspace::setFrame </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html">MapViewportFrame</a>&#160;</td>
+          <td class="paramname"><em>frame</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate and publish a frame, cancelling a selected gesture without altering the source. </p>
+<dl class="section return"><dt>Returns</dt><dd>Success or stale binding/invalid frame/reentry failure preserving previous frame. @cost Constant frame admission plus retirement of an active gesture's owning source/vertices per change. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#ada63ed59a9ba1db564a36c9016262a79">frame()</a>, and <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/map/spawn/editor/<a class="el" href="SpawnEditorWorkspace_8h.html">SpawnEditorWorkspace.h</a></li>
+<li>src/modules/map/spawn/editor/<a class="el" href="SpawnEditorWorkspace_8cpp.html">SpawnEditorWorkspace.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

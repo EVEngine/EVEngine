@@ -1,0 +1,369 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::weapon::ProjectileState Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1weapon.html">weapon</a></li><li class="navelem"><a class="el" href="structeve_1_1weapon_1_1ProjectileState.html">ProjectileState</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1weapon_1_1ProjectileState-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::weapon::ProjectileState Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning observable state for one live projectile.  
+ <a href="structeve_1_1weapon_1_1ProjectileState.html#details">More...</a></p>
+
+<p><code>#include &lt;ProjectileRuntime.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a38f58446204794680a886b2e5abdf56e" id="r_a38f58446204794680a886b2e5abdf56e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#afb52228b1e5307ee220679412a790429">EVENGINE_API_WORLD</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a38f58446204794680a886b2e5abdf56e">validateTrajectory</a> () const</td></tr>
+<tr class="memdesc:a38f58446204794680a886b2e5abdf56e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate portable trajectory facts without resolving or requiring a process-local homing target.  <br /></td></tr>
+<tr class="separator:a38f58446204794680a886b2e5abdf56e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:af23b440b7aa939cb223ffe9e825a9539" id="r_af23b440b7aa939cb223ffe9e825a9539"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1weapon_1_1ProjectileHandle.html">ProjectileHandle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#af23b440b7aa939cb223ffe9e825a9539">handle</a></td></tr>
+<tr class="separator:af23b440b7aa939cb223ffe9e825a9539"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac5b04657a2e0b0db42211b9e53a1af19" id="r_ac5b04657a2e0b0db42211b9e53a1af19"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1LogicalId.html">LogicalId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#ac5b04657a2e0b0db42211b9e53a1af19">definitionId</a></td></tr>
+<tr class="separator:ac5b04657a2e0b0db42211b9e53a1af19"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39cf263a917ff0c252d32c6ff1ddce3c" id="r_a39cf263a917ff0c252d32c6ff1ddce3c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1weapon.html#a2c9ea9ad3b18de459ab76952321492c3">ProjectileMode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a39cf263a917ff0c252d32c6ff1ddce3c">mode</a> = <a class="el" href="namespaceeve_1_1weapon.html#a2c9ea9ad3b18de459ab76952321492c3a32a843da6ea40ab3b17a3421ccdf671b">ProjectileMode::Linear</a></td></tr>
+<tr class="separator:a39cf263a917ff0c252d32c6ff1ddce3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98123dcf52f99720601e3390c467c64f" id="r_a98123dcf52f99720601e3390c467c64f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1weapon_1_1ProjectilePoint.html">ProjectilePoint</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a98123dcf52f99720601e3390c467c64f">position</a></td></tr>
+<tr class="separator:a98123dcf52f99720601e3390c467c64f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a88ec361177e669374213bd885a8c7081" id="r_a88ec361177e669374213bd885a8c7081"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1weapon_1_1ProjectileVector.html">ProjectileVector</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a88ec361177e669374213bd885a8c7081">velocity</a></td></tr>
+<tr class="separator:a88ec361177e669374213bd885a8c7081"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a701210108954b08729de0645c4ed5c33" id="r_a701210108954b08729de0645c4ed5c33"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a701210108954b08729de0645c4ed5c33">gravity</a> = 0.0</td></tr>
+<tr class="separator:a701210108954b08729de0645c4ed5c33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10c4c5fd7c29e7e026927fce8a8f4b82" id="r_a10c4c5fd7c29e7e026927fce8a8f4b82"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a10c4c5fd7c29e7e026927fce8a8f4b82">maxTurnRateDegrees</a> = 0.0</td></tr>
+<tr class="separator:a10c4c5fd7c29e7e026927fce8a8f4b82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99820241768b105e98e06b0d4c2b8e41" id="r_a99820241768b105e98e06b0d4c2b8e41"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a99820241768b105e98e06b0d4c2b8e41">age</a></td></tr>
+<tr class="separator:a99820241768b105e98e06b0d4c2b8e41"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49c281e5bbe39ac437ee692d34a40579" id="r_a49c281e5bbe39ac437ee692d34a40579"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a49c281e5bbe39ac437ee692d34a40579">lifetime</a></td></tr>
+<tr class="separator:a49c281e5bbe39ac437ee692d34a40579"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6550927feb9a635220c63e48abe318e2" id="r_a6550927feb9a635220c63e48abe318e2"><td class="memItemLeft" align="right" valign="top">std::optional&lt; ecs::EntityHandle &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a6550927feb9a635220c63e48abe318e2">target</a></td></tr>
+<tr class="separator:a6550927feb9a635220c63e48abe318e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning observable state for one live projectile. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a38f58446204794680a886b2e5abdf56e" name="a38f58446204794680a886b2e5abdf56e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38f58446204794680a886b2e5abdf56e">&#9670;&#160;</a></span>validateTrajectory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::weapon::ProjectileState::validateTrajectory </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate portable trajectory facts without resolving or requiring a process-local homing target. </p>
+<dl class="section return"><dt>Returns</dt><dd>Invalid mode, id/handle generation, nonfinite transform/parameters or age/lifetime diagnostics. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>The owning adapter separately admits stable relationships and binds native homing targets. @thread Read-only owner-thread inspection; no callbacks, services or mutations. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a99820241768b105e98e06b0d4c2b8e41">age</a>, <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#ac5b04657a2e0b0db42211b9e53a1af19">definitionId</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OnnxQuant_8cpp.html#a17baa4f903ac9966a0197d7067d9b425">finite</a>, <a class="el" href="structeve_1_1weapon_1_1ProjectileHandle.html#a00b702b1cbef1912a0116a1152cc3866">eve::weapon::ProjectileHandle::generation</a>, <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a701210108954b08729de0645c4ed5c33">gravity</a>, <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#af23b440b7aa939cb223ffe9e825a9539">handle</a>, <a class="el" href="namespaceeve_1_1weapon.html#a2c9ea9ad3b18de459ab76952321492c3a8dea110caafe3b2e7d6bd20b11ee4138">eve::weapon::Homing</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1LogicalId.html#ab7ae520145a31b265000d6d930682ad2">eve::LogicalId::isValid()</a>, <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a49c281e5bbe39ac437ee692d34a40579">lifetime</a>, <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a10c4c5fd7c29e7e026927fce8a8f4b82">maxTurnRateDegrees</a>, <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a39cf263a917ff0c252d32c6ff1ddce3c">mode</a>, <a class="el" href="classeve_1_1Duration.html#a02d5084448d69f89a9855498af98c43c">eve::Duration::nanoseconds()</a>, <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a98123dcf52f99720601e3390c467c64f">position</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a88ec361177e669374213bd885a8c7081">velocity</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a99820241768b105e98e06b0d4c2b8e41" name="a99820241768b105e98e06b0d4c2b8e41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99820241768b105e98e06b0d4c2b8e41">&#9670;&#160;</a></span>age</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Duration.html">Duration</a> eve::weapon::ProjectileState::age</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a38f58446204794680a886b2e5abdf56e">validateTrajectory()</a>.</p>
+
+</div>
+</div>
+<a id="ac5b04657a2e0b0db42211b9e53a1af19" name="ac5b04657a2e0b0db42211b9e53a1af19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5b04657a2e0b0db42211b9e53a1af19">&#9670;&#160;</a></span>definitionId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> eve::weapon::ProjectileState::definitionId</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a38f58446204794680a886b2e5abdf56e">validateTrajectory()</a>.</p>
+
+</div>
+</div>
+<a id="a701210108954b08729de0645c4ed5c33" name="a701210108954b08729de0645c4ed5c33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a701210108954b08729de0645c4ed5c33">&#9670;&#160;</a></span>gravity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::weapon::ProjectileState::gravity = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a38f58446204794680a886b2e5abdf56e">validateTrajectory()</a>.</p>
+
+</div>
+</div>
+<a id="af23b440b7aa939cb223ffe9e825a9539" name="af23b440b7aa939cb223ffe9e825a9539"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af23b440b7aa939cb223ffe9e825a9539">&#9670;&#160;</a></span>handle</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1weapon_1_1ProjectileHandle.html">ProjectileHandle</a> eve::weapon::ProjectileState::handle</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a38f58446204794680a886b2e5abdf56e">validateTrajectory()</a>.</p>
+
+</div>
+</div>
+<a id="a49c281e5bbe39ac437ee692d34a40579" name="a49c281e5bbe39ac437ee692d34a40579"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49c281e5bbe39ac437ee692d34a40579">&#9670;&#160;</a></span>lifetime</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Duration.html">Duration</a> eve::weapon::ProjectileState::lifetime</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a38f58446204794680a886b2e5abdf56e">validateTrajectory()</a>.</p>
+
+</div>
+</div>
+<a id="a10c4c5fd7c29e7e026927fce8a8f4b82" name="a10c4c5fd7c29e7e026927fce8a8f4b82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10c4c5fd7c29e7e026927fce8a8f4b82">&#9670;&#160;</a></span>maxTurnRateDegrees</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::weapon::ProjectileState::maxTurnRateDegrees = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a38f58446204794680a886b2e5abdf56e">validateTrajectory()</a>.</p>
+
+</div>
+</div>
+<a id="a39cf263a917ff0c252d32c6ff1ddce3c" name="a39cf263a917ff0c252d32c6ff1ddce3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39cf263a917ff0c252d32c6ff1ddce3c">&#9670;&#160;</a></span>mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1weapon.html#a2c9ea9ad3b18de459ab76952321492c3">ProjectileMode</a> eve::weapon::ProjectileState::mode = <a class="el" href="namespaceeve_1_1weapon.html#a2c9ea9ad3b18de459ab76952321492c3a32a843da6ea40ab3b17a3421ccdf671b">ProjectileMode::Linear</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a38f58446204794680a886b2e5abdf56e">validateTrajectory()</a>.</p>
+
+</div>
+</div>
+<a id="a98123dcf52f99720601e3390c467c64f" name="a98123dcf52f99720601e3390c467c64f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98123dcf52f99720601e3390c467c64f">&#9670;&#160;</a></span>position</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1weapon_1_1ProjectilePoint.html">ProjectilePoint</a> eve::weapon::ProjectileState::position</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a38f58446204794680a886b2e5abdf56e">validateTrajectory()</a>.</p>
+
+</div>
+</div>
+<a id="a6550927feb9a635220c63e48abe318e2" name="a6550927feb9a635220c63e48abe318e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6550927feb9a635220c63e48abe318e2">&#9670;&#160;</a></span>target</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;ecs::EntityHandle&gt; eve::weapon::ProjectileState::target</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a88ec361177e669374213bd885a8c7081" name="a88ec361177e669374213bd885a8c7081"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88ec361177e669374213bd885a8c7081">&#9670;&#160;</a></span>velocity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1weapon_1_1ProjectileVector.html">ProjectileVector</a> eve::weapon::ProjectileState::velocity</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a38f58446204794680a886b2e5abdf56e">validateTrajectory()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/weapon/<a class="el" href="ProjectileRuntime_8h.html">ProjectileRuntime.h</a></li>
+<li>src/modules/weapon/<a class="el" href="ProjectileRuntime_8cpp.html">ProjectileRuntime.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

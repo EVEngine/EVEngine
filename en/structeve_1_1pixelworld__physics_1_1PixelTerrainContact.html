@@ -1,0 +1,327 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::pixelworld_physics::PixelTerrainContact Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1pixelworld__physics.html">pixelworld_physics</a></li><li class="navelem"><a class="el" href="structeve_1_1pixelworld__physics_1_1PixelTerrainContact.html">PixelTerrainContact</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1pixelworld__physics_1_1PixelTerrainContact-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::pixelworld_physics::PixelTerrainContact Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Deterministic contact returned by an authoritative terrain probe or sweep.  
+ <a href="structeve_1_1pixelworld__physics_1_1PixelTerrainContact.html#details">More...</a></p>
+
+<p><code>#include &lt;PixelWorldPhysics.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a634b7759601bc9419a8251e0beea7504" id="r_a634b7759601bc9419a8251e0beea7504"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld__physics_1_1PixelTerrainContact.html#a634b7759601bc9419a8251e0beea7504">hit</a> = false</td></tr>
+<tr class="separator:a634b7759601bc9419a8251e0beea7504"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a33a1c2c79751b8267a86ad8909061c80" id="r_a33a1c2c79751b8267a86ad8909061c80"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1pixelworld.html#a8b8abc02d6a85d724e8fb19fc6514270">eve::pixelworld::MaterialId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld__physics_1_1PixelTerrainContact.html#a33a1c2c79751b8267a86ad8909061c80">material</a> = <a class="el" href="namespaceeve_1_1pixelworld.html#a8b8abc02d6a85d724e8fb19fc6514270a71c546fa61f3964d72bdf25223b78669">eve::pixelworld::MaterialId::Air</a></td></tr>
+<tr class="separator:a33a1c2c79751b8267a86ad8909061c80"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8d8d8ba9c0e20d00fe6e81e9f195b8ed" id="r_a8d8d8ba9c0e20d00fe6e81e9f195b8ed"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld__physics_1_1PixelTerrainContact.html#a8d8d8ba9c0e20d00fe6e81e9f195b8ed">cellX</a> = 0</td></tr>
+<tr class="separator:a8d8d8ba9c0e20d00fe6e81e9f195b8ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e1b7c258156a5b6f88a85fe6973270a" id="r_a1e1b7c258156a5b6f88a85fe6973270a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld__physics_1_1PixelTerrainContact.html#a1e1b7c258156a5b6f88a85fe6973270a">cellY</a> = 0</td></tr>
+<tr class="separator:a1e1b7c258156a5b6f88a85fe6973270a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff6f1c8dbbe2aa63685e8d945b0133f8" id="r_aff6f1c8dbbe2aa63685e8d945b0133f8"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld__physics_1_1PixelTerrainContact.html#aff6f1c8dbbe2aa63685e8d945b0133f8">pointX</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:aff6f1c8dbbe2aa63685e8d945b0133f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a226397d96923c51c971bc4ad8e413f5f" id="r_a226397d96923c51c971bc4ad8e413f5f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld__physics_1_1PixelTerrainContact.html#a226397d96923c51c971bc4ad8e413f5f">pointY</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a226397d96923c51c971bc4ad8e413f5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93a1ef8e258cd936fe8710f3124af5c6" id="r_a93a1ef8e258cd936fe8710f3124af5c6"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld__physics_1_1PixelTerrainContact.html#a93a1ef8e258cd936fe8710f3124af5c6">normalX</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a93a1ef8e258cd936fe8710f3124af5c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6eaf61153025a7d4d09ef7301c465c6a" id="r_a6eaf61153025a7d4d09ef7301c465c6a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld__physics_1_1PixelTerrainContact.html#a6eaf61153025a7d4d09ef7301c465c6a">normalY</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a6eaf61153025a7d4d09ef7301c465c6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac200b3f963531ab4df3be51363d84397" id="r_ac200b3f963531ab4df3be51363d84397"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld__physics_1_1PixelTerrainContact.html#ac200b3f963531ab4df3be51363d84397">depth</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:ac200b3f963531ab4df3be51363d84397"><td class="mdescLeft">&#160;</td><td class="mdescRight">Probe penetration depth, or zero for a non-overlapping sweep hit.  <br /></td></tr>
+<tr class="separator:ac200b3f963531ab4df3be51363d84397"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7babf58bd489371cc2fc70bd8af030f3" id="r_a7babf58bd489371cc2fc70bd8af030f3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1pixelworld__physics_1_1PixelTerrainContact.html#a7babf58bd489371cc2fc70bd8af030f3">fraction</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:a7babf58bd489371cc2fc70bd8af030f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sweep time in [0,1], or zero for a probe.  <br /></td></tr>
+<tr class="separator:a7babf58bd489371cc2fc70bd8af030f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Deterministic contact returned by an authoritative terrain probe or sweep. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a8d8d8ba9c0e20d00fe6e81e9f195b8ed" name="a8d8d8ba9c0e20d00fe6e81e9f195b8ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d8d8ba9c0e20d00fe6e81e9f195b8ed">&#9670;&#160;</a></span>cellX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::pixelworld_physics::PixelTerrainContact::cellX = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1e1b7c258156a5b6f88a85fe6973270a" name="a1e1b7c258156a5b6f88a85fe6973270a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e1b7c258156a5b6f88a85fe6973270a">&#9670;&#160;</a></span>cellY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::pixelworld_physics::PixelTerrainContact::cellY = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac200b3f963531ab4df3be51363d84397" name="ac200b3f963531ab4df3be51363d84397"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac200b3f963531ab4df3be51363d84397">&#9670;&#160;</a></span>depth</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::pixelworld_physics::PixelTerrainContact::depth = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Probe penetration depth, or zero for a non-overlapping sweep hit. </p>
+
+</div>
+</div>
+<a id="a7babf58bd489371cc2fc70bd8af030f3" name="a7babf58bd489371cc2fc70bd8af030f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7babf58bd489371cc2fc70bd8af030f3">&#9670;&#160;</a></span>fraction</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::pixelworld_physics::PixelTerrainContact::fraction = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sweep time in [0,1], or zero for a probe. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1pixelworld__physics.html#a0bedc6f21f385457a35e6b0d8968e7c0">eve::pixelworld_physics::sweepTerrainCircle()</a>.</p>
+
+</div>
+</div>
+<a id="a634b7759601bc9419a8251e0beea7504" name="a634b7759601bc9419a8251e0beea7504"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a634b7759601bc9419a8251e0beea7504">&#9670;&#160;</a></span>hit</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::pixelworld_physics::PixelTerrainContact::hit = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a33a1c2c79751b8267a86ad8909061c80" name="a33a1c2c79751b8267a86ad8909061c80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33a1c2c79751b8267a86ad8909061c80">&#9670;&#160;</a></span>material</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1pixelworld.html#a8b8abc02d6a85d724e8fb19fc6514270">eve::pixelworld::MaterialId</a> eve::pixelworld_physics::PixelTerrainContact::material = <a class="el" href="namespaceeve_1_1pixelworld.html#a8b8abc02d6a85d724e8fb19fc6514270a71c546fa61f3964d72bdf25223b78669">eve::pixelworld::MaterialId::Air</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a93a1ef8e258cd936fe8710f3124af5c6" name="a93a1ef8e258cd936fe8710f3124af5c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93a1ef8e258cd936fe8710f3124af5c6">&#9670;&#160;</a></span>normalX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::pixelworld_physics::PixelTerrainContact::normalX = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6eaf61153025a7d4d09ef7301c465c6a" name="a6eaf61153025a7d4d09ef7301c465c6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6eaf61153025a7d4d09ef7301c465c6a">&#9670;&#160;</a></span>normalY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::pixelworld_physics::PixelTerrainContact::normalY = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aff6f1c8dbbe2aa63685e8d945b0133f8" name="aff6f1c8dbbe2aa63685e8d945b0133f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff6f1c8dbbe2aa63685e8d945b0133f8">&#9670;&#160;</a></span>pointX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::pixelworld_physics::PixelTerrainContact::pointX = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a226397d96923c51c971bc4ad8e413f5f" name="a226397d96923c51c971bc4ad8e413f5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a226397d96923c51c971bc4ad8e413f5f">&#9670;&#160;</a></span>pointY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::pixelworld_physics::PixelTerrainContact::pointY = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/pixelworld/physics/<a class="el" href="PixelWorldPhysics_8h.html">PixelWorldPhysics.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

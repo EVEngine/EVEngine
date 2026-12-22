@@ -1,0 +1,1632 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rpg::StatusSystem类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rpg.html">rpg</a></li><li class="navelem"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html">StatusSystem</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-types">Public 类型</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="classeve_1_1rpg_1_1StatusSystem-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::rpg::StatusSystem类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>EVENGINE_API_PLATFORM public API.  
+ <a href="classeve_1_1rpg_1_1StatusSystem.html#details">更多...</a></p>
+
+<p><code>#include &lt;StatusSystem.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public 类型</h2></td></tr>
+<tr class="memitem:a1b30afc839160c4891b2f1d92b76c812" id="r_a1b30afc839160c4891b2f1d92b76c812"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a1b30afc839160c4891b2f1d92b76c812">ApplyCondition</a> = std::function&lt; bool(<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const <a class="el" href="structeve_1_1rpg_1_1EffectDefinition.html">EffectDefinition</a> &amp;def, const std::string &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, std::string &amp;outReason)&gt;</td></tr>
+<tr class="memdesc:a1b30afc839160c4891b2f1d92b76c812"><td class="mdescLeft">&#160;</td><td class="mdescRight">施加前条件：返回 false 表示拒绝施加。 全部已注册条件按注册表遍历（AND）；任一失败则 apply 返回 -1 并产生 action="reject" 事件。  <br /></td></tr>
+<tr class="separator:a1b30afc839160c4891b2f1d92b76c812"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a219d4e009f864be545a33bf764e6cdcc" id="r_a219d4e009f864be545a33bf764e6cdcc"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a219d4e009f864be545a33bf764e6cdcc">StackPolicyFn</a> = std::function&lt; int(<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="structeve_1_1rpg_1_1StatusInstance.html">StatusInstance</a> &amp;<a class="el" href="TiledSpawnImport_8cpp.html#a121f5baa8b18e4788f879d4eb687e731">existing</a>, const <a class="el" href="structeve_1_1rpg_1_1EffectDefinition.html">EffectDefinition</a> &amp;def, const std::string &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)&gt;</td></tr>
+<tr class="memdesc:a219d4e009f864be545a33bf764e6cdcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">自定义叠加策略：在已有效果的临时 <a class="el" href="structeve_1_1rpg_1_1StatusInstance.html" title="Legacy RPG projection of one effects::EffectInstance.">StatusInstance</a> projection 上运行。  <br /></td></tr>
+<tr class="separator:a219d4e009f864be545a33bf764e6cdcc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad43f8003cfd71256798f8dae013478b7" id="r_ad43f8003cfd71256798f8dae013478b7"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#ad43f8003cfd71256798f8dae013478b7">LifecycleHook</a> = std::function&lt; void(const <a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html">StatusChangeEvent</a> &amp;ev)&gt;</td></tr>
+<tr class="memdesc:ad43f8003cfd71256798f8dae013478b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Invoke lifecycle hooks synchronously after enqueueing a change fact. @ownership The event owns its values and a weak <a class="el" href="classeve_1_1rpg_1_1ActorEventRef.html" title="Copyable event reference; never retains an actor or its Table. @ownership Holds an inert generation h...">ActorEventRef</a>; it never retains the actor/world. @reentrancy Earlier hooks may retire/reuse the actor; each consumer resolves again before accessing it. A retired actor does not discard the historical event or skip later hooks. No View/lock spans a hook.  <br /></td></tr>
+<tr class="separator:ad43f8003cfd71256798f8dae013478b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:acdc26668f526658acbb067bb40087e55" id="r_acdc26668f526658acbb067bb40087e55"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#acdc26668f526658acbb067bb40087e55">validatePersistenceContext</a> ()</td></tr>
+<tr class="memdesc:acdc26668f526658acbb067bb40087e55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reject global apply/lifecycle callbacks without an admitted persistence contract.  <br /></td></tr>
+<tr class="separator:acdc26668f526658acbb067bb40087e55"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7af41c75eccb10abe1b8203009a8b622" id="r_a7af41c75eccb10abe1b8203009a8b622"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a7af41c75eccb10abe1b8203009a8b622">registerApplyCondition</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a1b30afc839160c4891b2f1d92b76c812">ApplyCondition</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:a7af41c75eccb10abe1b8203009a8b622"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers apply condition.  <br /></td></tr>
+<tr class="separator:a7af41c75eccb10abe1b8203009a8b622"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a474670b910b6403d6af355ba6abcbbad" id="r_a474670b910b6403d6af355ba6abcbbad"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a474670b910b6403d6af355ba6abcbbad">unregisterApplyCondition</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a474670b910b6403d6af355ba6abcbbad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregisters apply condition.  <br /></td></tr>
+<tr class="separator:a474670b910b6403d6af355ba6abcbbad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24c9c9ee45e5f20caca8502ea0292e3f" id="r_a24c9c9ee45e5f20caca8502ea0292e3f"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a24c9c9ee45e5f20caca8502ea0292e3f">hasApplyCondition</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a24c9c9ee45e5f20caca8502ea0292e3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when apply condition.  <br /></td></tr>
+<tr class="separator:a24c9c9ee45e5f20caca8502ea0292e3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5878a7cc1e580f33db0d725eae647ab" id="r_ab5878a7cc1e580f33db0d725eae647ab"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#ab5878a7cc1e580f33db0d725eae647ab">clearApplyConditions</a> ()</td></tr>
+<tr class="memdesc:ab5878a7cc1e580f33db0d725eae647ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears apply conditions.  <br /></td></tr>
+<tr class="separator:ab5878a7cc1e580f33db0d725eae647ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b09b4309c9d1701e755bacc82b2c381" id="r_a8b09b4309c9d1701e755bacc82b2c381"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a8b09b4309c9d1701e755bacc82b2c381">registerStackPolicy</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a219d4e009f864be545a33bf764e6cdcc">StackPolicyFn</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:a8b09b4309c9d1701e755bacc82b2c381"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers stack policy.  <br /></td></tr>
+<tr class="separator:a8b09b4309c9d1701e755bacc82b2c381"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a041dea27f800d0146446766ff6d696eb" id="r_a041dea27f800d0146446766ff6d696eb"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a041dea27f800d0146446766ff6d696eb">registerVersionedStackPolicy</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, std::string <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a219d4e009f864be545a33bf764e6cdcc">StackPolicyFn</a> <a class="el" href="SchemaRegistry_8cpp.html#a2048e73eae4842e77700dd84f3aef92c">function</a>)</td></tr>
+<tr class="memdesc:a041dea27f800d0146446766ff6d696eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically register a custom executable stack policy and its publisher-declared revision.  <br /></td></tr>
+<tr class="separator:a041dea27f800d0146446766ff6d696eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5bfb50d6aa92e689412b097a71fcd763" id="r_a5bfb50d6aa92e689412b097a71fcd763"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a5bfb50d6aa92e689412b097a71fcd763">stackPolicyRevision</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a5bfb50d6aa92e689412b097a71fcd763"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the actual installed policy revision without invoking callbacks.  <br /></td></tr>
+<tr class="separator:a5bfb50d6aa92e689412b097a71fcd763"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4ed9b142dfacb408575ef266e1b8fcf" id="r_ab4ed9b142dfacb408575ef266e1b8fcf"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#ab4ed9b142dfacb408575ef266e1b8fcf">unregisterStackPolicy</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:ab4ed9b142dfacb408575ef266e1b8fcf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregisters stack policy and its revision.  <br /></td></tr>
+<tr class="separator:ab4ed9b142dfacb408575ef266e1b8fcf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a252c0dc9aa58ca7f4657d6c52a1224e8" id="r_a252c0dc9aa58ca7f4657d6c52a1224e8"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a252c0dc9aa58ca7f4657d6c52a1224e8">hasStackPolicy</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a252c0dc9aa58ca7f4657d6c52a1224e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when stack policy.  <br /></td></tr>
+<tr class="separator:a252c0dc9aa58ca7f4657d6c52a1224e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e3618cda95ffdee0bbfcb019f551363" id="r_a0e3618cda95ffdee0bbfcb019f551363"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a0e3618cda95ffdee0bbfcb019f551363">clearStackPolicies</a> ()</td></tr>
+<tr class="memdesc:a0e3618cda95ffdee0bbfcb019f551363"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears stack policies.  <br /></td></tr>
+<tr class="separator:a0e3618cda95ffdee0bbfcb019f551363"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa2addbee8ffdbf9d33ae547d4f091fd" id="r_aaa2addbee8ffdbf9d33ae547d4f091fd"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#aaa2addbee8ffdbf9d33ae547d4f091fd">registerLifecycleHook</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#ad43f8003cfd71256798f8dae013478b7">LifecycleHook</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:aaa2addbee8ffdbf9d33ae547d4f091fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers lifecycle hook.  <br /></td></tr>
+<tr class="separator:aaa2addbee8ffdbf9d33ae547d4f091fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a194e3e0de484bbb76f997ef08b45a381" id="r_a194e3e0de484bbb76f997ef08b45a381"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a194e3e0de484bbb76f997ef08b45a381">unregisterLifecycleHook</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a194e3e0de484bbb76f997ef08b45a381"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregisters lifecycle hook.  <br /></td></tr>
+<tr class="separator:a194e3e0de484bbb76f997ef08b45a381"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f2019725137a0deec0993970d21d989" id="r_a2f2019725137a0deec0993970d21d989"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a2f2019725137a0deec0993970d21d989">hasLifecycleHook</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a2f2019725137a0deec0993970d21d989"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when lifecycle hook.  <br /></td></tr>
+<tr class="separator:a2f2019725137a0deec0993970d21d989"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a483b91e944e80380a6e6dc80ff93f7c3" id="r_a483b91e944e80380a6e6dc80ff93f7c3"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a483b91e944e80380a6e6dc80ff93f7c3">clearLifecycleHooks</a> ()</td></tr>
+<tr class="memdesc:a483b91e944e80380a6e6dc80ff93f7c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears lifecycle hooks.  <br /></td></tr>
+<tr class="separator:a483b91e944e80380a6e6dc80ff93f7c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4499cbc9cc31d8219a3a5794bea053e" id="r_af4499cbc9cc31d8219a3a5794bea053e"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#af4499cbc9cc31d8219a3a5794bea053e">apply</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const std::string &amp;effectId, const std::string &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>=&quot;&quot;)</td></tr>
+<tr class="memdesc:af4499cbc9cc31d8219a3a5794bea053e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Status.html" title="Structured status and zero or more diagnostics for an operation.">Status</a> application backed by the generic EffectContainer.  <br /></td></tr>
+<tr class="separator:af4499cbc9cc31d8219a3a5794bea053e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ac2d62e8bab246d86e4b498dd18efea" id="r_a1ac2d62e8bab246d86e4b498dd18efea"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a1ac2d62e8bab246d86e4b498dd18efea">remove</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, int <a class="el" href="EquipmentUpgrade_8cpp.html#a9c5c9e76be01f674256a46aacab950d0">instanceId</a>)</td></tr>
+<tr class="memdesc:a1ac2d62e8bab246d86e4b498dd18efea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removal of one status by its legacy adapter id.  <br /></td></tr>
+<tr class="separator:a1ac2d62e8bab246d86e4b498dd18efea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaef2376f9a9405951599dfe39c71da66" id="r_aaef2376f9a9405951599dfe39c71da66"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#aaef2376f9a9405951599dfe39c71da66">removeByEffect</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const std::string &amp;effectId)</td></tr>
+<tr class="memdesc:aaef2376f9a9405951599dfe39c71da66"><td class="mdescLeft">&#160;</td><td class="mdescRight">移除该 actor 身上所有 effectId 匹配的实例；返回移除数量。  <br /></td></tr>
+<tr class="separator:aaef2376f9a9405951599dfe39c71da66"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5cacdee43abea3f6c0e87d00cef0a41e" id="r_a5cacdee43abea3f6c0e87d00cef0a41e"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a5cacdee43abea3f6c0e87d00cef0a41e">removeBySource</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const std::string &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)</td></tr>
+<tr class="memdesc:a5cacdee43abea3f6c0e87d00cef0a41e"><td class="mdescLeft">&#160;</td><td class="mdescRight">移除该 actor 身上所有 source 匹配的实例；返回移除数量。  <br /></td></tr>
+<tr class="separator:a5cacdee43abea3f6c0e87d00cef0a41e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae51781bcded2c249469b8cdab0dcae99" id="r_ae51781bcded2c249469b8cdab0dcae99"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#ae51781bcded2c249469b8cdab0dcae99">removeByTag</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const std::string &amp;<a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>)</td></tr>
+<tr class="memdesc:ae51781bcded2c249469b8cdab0dcae99"><td class="mdescLeft">&#160;</td><td class="mdescRight">移除该 actor 身上所有 tag 匹配（效果定义带该 tag）的实例；返回移除数量。  <br /></td></tr>
+<tr class="separator:ae51781bcded2c249469b8cdab0dcae99"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e0bf7e8182ef7c01ccd9fc1921fa51e" id="r_a3e0bf7e8182ef7c01ccd9fc1921fa51e"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a3e0bf7e8182ef7c01ccd9fc1921fa51e">hasEffect</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const std::string &amp;effectId)</td></tr>
+<tr class="memdesc:a3e0bf7e8182ef7c01ccd9fc1921fa51e"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when effect.  <br /></td></tr>
+<tr class="separator:a3e0bf7e8182ef7c01ccd9fc1921fa51e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5be4569d451967e2496fba5da40fad88" id="r_a5be4569d451967e2496fba5da40fad88"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a5be4569d451967e2496fba5da40fad88">hasTag</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const std::string &amp;<a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>)</td></tr>
+<tr class="memdesc:a5be4569d451967e2496fba5da40fad88"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否存在任一效果定义带有该 tag 的活动实例。  <br /></td></tr>
+<tr class="separator:a5be4569d451967e2496fba5da40fad88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d4fecffa1cf6e536e4232b0294d9314" id="r_a9d4fecffa1cf6e536e4232b0294d9314"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a9d4fecffa1cf6e536e4232b0294d9314">getActiveCount</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>)</td></tr>
+<tr class="memdesc:a9d4fecffa1cf6e536e4232b0294d9314"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the active count.  <br /></td></tr>
+<tr class="separator:a9d4fecffa1cf6e536e4232b0294d9314"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af410849d5f9db98b1726f9144267fba3" id="r_af410849d5f9db98b1726f9144267fba3"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#af410849d5f9db98b1726f9144267fba3">getActiveEffectId</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>)</td></tr>
+<tr class="memdesc:af410849d5f9db98b1726f9144267fba3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the active effect id.  <br /></td></tr>
+<tr class="separator:af410849d5f9db98b1726f9144267fba3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2419b10e8afdcd6d51630da0fa19cdbd" id="r_a2419b10e8afdcd6d51630da0fa19cdbd"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a2419b10e8afdcd6d51630da0fa19cdbd">getActiveStacks</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>)</td></tr>
+<tr class="memdesc:a2419b10e8afdcd6d51630da0fa19cdbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the active stacks.  <br /></td></tr>
+<tr class="separator:a2419b10e8afdcd6d51630da0fa19cdbd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afe8725afeaa08da847043987cce38586" id="r_afe8725afeaa08da847043987cce38586"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#afe8725afeaa08da847043987cce38586">getActiveRemaining</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>)</td></tr>
+<tr class="memdesc:afe8725afeaa08da847043987cce38586"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the active remaining.  <br /></td></tr>
+<tr class="separator:afe8725afeaa08da847043987cce38586"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3682d447aaedce2896d658d185e766b0" id="r_a3682d447aaedce2896d658d185e766b0"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a3682d447aaedce2896d658d185e766b0">getActiveInstanceId</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>)</td></tr>
+<tr class="memdesc:a3682d447aaedce2896d658d185e766b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the active instance id.  <br /></td></tr>
+<tr class="separator:a3682d447aaedce2896d658d185e766b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1040aeb69d7e8123938fa40437426f61" id="r_a1040aeb69d7e8123938fa40437426f61"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a1040aeb69d7e8123938fa40437426f61">getActiveSource</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>)</td></tr>
+<tr class="memdesc:a1040aeb69d7e8123938fa40437426f61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the active source.  <br /></td></tr>
+<tr class="separator:a1040aeb69d7e8123938fa40437426f61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9da8f6284575c25fe109461c7604d966" id="r_a9da8f6284575c25fe109461c7604d966"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a9da8f6284575c25fe109461c7604d966">getProp</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, int <a class="el" href="EquipmentUpgrade_8cpp.html#a9c5c9e76be01f674256a46aacab950d0">instanceId</a>, const std::string &amp;<a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, const std::string &amp;fallback={})</td></tr>
+<tr class="memdesc:a9da8f6284575c25fe109461c7604d966"><td class="mdescLeft">&#160;</td><td class="mdescRight">按实例 id 读写 props；找不到实例时 get 返回 fallback，set 返回 false。  <br /></td></tr>
+<tr class="separator:a9da8f6284575c25fe109461c7604d966"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a055ae90b1b2510749ae379105ab76f2f" id="r_a055ae90b1b2510749ae379105ab76f2f"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a055ae90b1b2510749ae379105ab76f2f">setProp</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, int <a class="el" href="EquipmentUpgrade_8cpp.html#a9c5c9e76be01f674256a46aacab950d0">instanceId</a>, const std::string &amp;<a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, const std::string &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a055ae90b1b2510749ae379105ab76f2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the prop.  <br /></td></tr>
+<tr class="separator:a055ae90b1b2510749ae379105ab76f2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1ddbf3e3383561aa63fa846d4e92b3b" id="r_ab1ddbf3e3383561aa63fa846d4e92b3b"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1rpg_1_1StatusUpdateSummary.html">StatusUpdateSummary</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#ab1ddbf3e3383561aa63fa846d4e92b3b">update</a> (double <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>)</td></tr>
+<tr class="memdesc:ab1ddbf3e3383561aa63fa846d4e92b3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance the phase's frozen, generation-checked roster in <a class="el" href="structeve_1_1rpg_1_1ActorExecutionOrder.html" title="Hot authoritative persistent RPG phase order; no entity, world or service reference.">ActorExecutionOrder</a>.  <br /></td></tr>
+<tr class="separator:ab1ddbf3e3383561aa63fa846d4e92b3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b6e8e74af88653031625ae815434224" id="r_a5b6e8e74af88653031625ae815434224"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a5b6e8e74af88653031625ae815434224">pollTicks</a> (std::vector&lt; <a class="el" href="structeve_1_1rpg_1_1StatusTickEvent.html">StatusTickEvent</a> &gt; &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:a5b6e8e74af88653031625ae815434224"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append queued ticks to out and drain the active simulation queue; self-output is a no-op.  <br /></td></tr>
+<tr class="separator:a5b6e8e74af88653031625ae815434224"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2ac81a1ef4c434209048e62ed3db3775" id="r_a2ac81a1ef4c434209048e62ed3db3775"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a2ac81a1ef4c434209048e62ed3db3775">pollChanges</a> (std::vector&lt; <a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html">StatusChangeEvent</a> &gt; &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:a2ac81a1ef4c434209048e62ed3db3775"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append queued changes to out and drain the active simulation queue; self-output is a no-op.  <br /></td></tr>
+<tr class="separator:a2ac81a1ef4c434209048e62ed3db3775"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>EVENGINE_API_PLATFORM public API. </p>
+</div><h2 class="groupheader">成员类型定义说明</h2>
+<a id="a1b30afc839160c4891b2f1d92b76c812" name="a1b30afc839160c4891b2f1d92b76c812"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b30afc839160c4891b2f1d92b76c812">&#9670;&#160;</a></span>ApplyCondition</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a1b30afc839160c4891b2f1d92b76c812">eve::rpg::StatusSystem::ApplyCondition</a> =  std::function&lt;bool(<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const <a class="el" href="structeve_1_1rpg_1_1EffectDefinition.html">EffectDefinition</a> &amp;def, const std::string &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, std::string &amp;outReason)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>施加前条件：返回 false 表示拒绝施加。 全部已注册条件按注册表遍历（AND）；任一失败则 apply 返回 -1 并产生 action="reject" 事件。 </p>
+
+</div>
+</div>
+<a id="ad43f8003cfd71256798f8dae013478b7" name="ad43f8003cfd71256798f8dae013478b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad43f8003cfd71256798f8dae013478b7">&#9670;&#160;</a></span>LifecycleHook</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#ad43f8003cfd71256798f8dae013478b7">eve::rpg::StatusSystem::LifecycleHook</a> =  std::function&lt;void(const <a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html">StatusChangeEvent</a> &amp;ev)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Invoke lifecycle hooks synchronously after enqueueing a change fact. @ownership The event owns its values and a weak <a class="el" href="classeve_1_1rpg_1_1ActorEventRef.html" title="Copyable event reference; never retains an actor or its Table. @ownership Holds an inert generation h...">ActorEventRef</a>; it never retains the actor/world. @reentrancy Earlier hooks may retire/reuse the actor; each consumer resolves again before accessing it. A retired actor does not discard the historical event or skip later hooks. No View/lock spans a hook. </p>
+
+</div>
+</div>
+<a id="a219d4e009f864be545a33bf764e6cdcc" name="a219d4e009f864be545a33bf764e6cdcc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a219d4e009f864be545a33bf764e6cdcc">&#9670;&#160;</a></span>StackPolicyFn</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a219d4e009f864be545a33bf764e6cdcc">eve::rpg::StatusSystem::StackPolicyFn</a> =  std::function&lt;int(<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="structeve_1_1rpg_1_1StatusInstance.html">StatusInstance</a> &amp;<a class="el" href="TiledSpawnImport_8cpp.html#a121f5baa8b18e4788f879d4eb687e731">existing</a>, const <a class="el" href="structeve_1_1rpg_1_1EffectDefinition.html">EffectDefinition</a> &amp;def, const std::string &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>自定义叠加策略：在已有效果的临时 <a class="el" href="structeve_1_1rpg_1_1StatusInstance.html" title="Legacy RPG projection of one effects::EffectInstance.">StatusInstance</a> projection 上运行。 </p>
+<p>返回值约定与 <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#af4499cbc9cc31d8219a3a5794bea053e" title="Status application backed by the generic EffectContainer.">apply()</a> 相同（成功返回 adapter-owned 实例 id）。传入的 <code>existing</code> 永远是候选副本；策略不得通过 actor 直接修改状态或属性。 只有回调成功且候选数据通过校验后，StatusSystem 才会一次性提交 EffectContainer、AttributeSet 和 executor metadata。 </p>
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="af4499cbc9cc31d8219a3a5794bea053e" name="af4499cbc9cc31d8219a3a5794bea053e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4499cbc9cc31d8219a3a5794bea053e">&#9670;&#160;</a></span>apply()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; int &gt; eve::rpg::StatusSystem::apply </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>effectId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>source</em> = <code>&quot;&quot;</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1Status.html" title="Structured status and zero or more diagnostics for an operation.">Status</a> application backed by the generic EffectContainer. </p>
+<dl class="section return"><dt>返回</dt><dd>Success with the adapter-owned legacy integer id (zero for an instant effect), or a structured rejection. The string EffectInstance id remains the lifecycle identity. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="PlayHost_8cpp.html#a057699cf114942bd42087102f39351f4">action</a>, <a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html#ab5327c4da0dbffc9e2384ffe72c7e07d">eve::rpg::StatusChangeEvent::actor</a>, <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="Coupling3DStep_8cpp.html#abcdfbe97af1ae63e815a492500972673">applied</a>, <a class="el" href="PhysicsBakeGraphics_8cpp.html#ac375d0a1084ffbf7c3556ced958281f8">bindings</a>, <a class="el" href="namespaceeve_1_1effects.html#a57d88872cda516c33342a1b1cd94bbf0a08825280e3f8137556325061ba67ff8c">eve::effects::Clamp</a>, <a class="el" href="DnutCompiler_8cpp.html#ad4c6a723381ba033447c592a25f1e50f">condition</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="SceneCapabilities_8cpp.html#a368c5f76ae2a22edbe18b4d087195a3e">created</a>, <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="structeve_1_1rpg_1_1RPGActor_1_1Statuses.html#acc936a2c24288e73b8432b443c97e670">eve::rpg::RPGActor::Statuses::effectByLegacyId</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="TiledSpawnImport_8cpp.html#a121f5baa8b18e4788f879d4eb687e731">existing</a>, <a class="el" href="namespaceeve_1_1effects.html#abb48c180dc4b386bd9c1ab58895a2017a3bc026b815790a05493fa56fc4b8d8bd">eve::effects::Extend</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1rpg_1_1EffectRegistry.html#a86619abf29ca6fdaa4a41402eaad47f8">eve::rpg::EffectRegistry::find()</a>, <a class="el" href="namespaceeve_1_1effects.html#abcc23f6d83c7f64aec1044765da823a6a6f15bdfa71aa83b0d197cad75757d580">eve::effects::Increment</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad5577819bdd3dadf2ce8cd0c265ff6b5">eve::InvariantViolation</a>, <a class="el" href="namespaceeve_1_1rpg.html#afcadb62080100df9fc22dce5f43762ae">eve::rpg::isBuiltinEffectStackPolicy()</a>, <a class="el" href="namespaceeve_1_1effects.html#abcc23f6d83c7f64aec1044765da823a6a02bce93bff905887ad2233110bf9c49e">eve::effects::Keep</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="structeve_1_1rpg_1_1RPGActor_1_1Statuses.html#ab2753252d069001e05c386d5ae5d24b8">eve::rpg::RPGActor::Statuses::nextInstanceId</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa60832e2e4bbebccf26555b9ba658bad5">eve::NoOp</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="structeve_1_1rpg_1_1StatusInstance.html#ae84d7c0cd4e1698b875a2199b92ca310">eve::rpg::StatusInstance::periodAccum</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="Plugin_8cpp.html#a0beb5a616dccf234ff41a06032de062f">project</a>, <a class="el" href="structeve_1_1rpg_1_1StatusInstance.html#a8b31a5c56b590e873e06557db596717e">eve::rpg::StatusInstance::props</a>, <a class="el" href="namespaceeve_1_1effects.html#a57d88872cda516c33342a1b1cd94bbf0ad98ac12774fca5c3cbaffe276840c55f">eve::effects::Reject</a>, <a class="el" href="structeve_1_1rpg_1_1StatusInstance.html#a166a4a74a58140b0d92504f3e43e903b">eve::rpg::StatusInstance::remaining</a>, <a class="el" href="namespaceeve_1_1effects.html#abb48c180dc4b386bd9c1ab58895a2017a0ebe6df8a3ac338e0512acc741823fdb">eve::effects::Replace</a>, <a class="el" href="namespaceeve_1_1effects.html#a44b661c171c2de124c1a279f9c8e54a0ae5c303d82e8b702ccaba9f2b4bbe4c80">eve::effects::Reuse</a>, <a class="el" href="namespaceeve_1_1effects.html#abcc23f6d83c7f64aec1044765da823a6a5d5b78699e57104f2fa03bbdf7b9197b">eve::effects::Set</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="structeve_1_1rpg_1_1StatusInstance.html#a4ffbc7a959ca4bda2d28990b23413324">eve::rpg::StatusInstance::source</a>, <a class="el" href="structeve_1_1rpg_1_1StatusInstance.html#ab01069fe89f545563c2e715998b32a29">eve::rpg::StatusInstance::stacks</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="PixelWorld_8cpp.html#a0908fbd3c52646ce62d3b26bfe7e72b5">updated</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#adef24e7aafd1d17e4c7271a6314bfabd">eve::rpg::RPGActor::applyEffect()</a>.</p>
+
+</div>
+</div>
+<a id="ab5878a7cc1e580f33db0d725eae647ab" name="ab5878a7cc1e580f33db0d725eae647ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5878a7cc1e580f33db0d725eae647ab">&#9670;&#160;</a></span>clearApplyConditions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::StatusSystem::clearApplyConditions </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clears apply conditions. </p>
+
+</div>
+</div>
+<a id="a483b91e944e80380a6e6dc80ff93f7c3" name="a483b91e944e80380a6e6dc80ff93f7c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a483b91e944e80380a6e6dc80ff93f7c3">&#9670;&#160;</a></span>clearLifecycleHooks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::StatusSystem::clearLifecycleHooks </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clears lifecycle hooks. </p>
+
+</div>
+</div>
+<a id="a0e3618cda95ffdee0bbfcb019f551363" name="a0e3618cda95ffdee0bbfcb019f551363"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e3618cda95ffdee0bbfcb019f551363">&#9670;&#160;</a></span>clearStackPolicies()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::StatusSystem::clearStackPolicies </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clears stack policies. </p>
+
+</div>
+</div>
+<a id="a9d4fecffa1cf6e536e4232b0294d9314" name="a9d4fecffa1cf6e536e4232b0294d9314"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d4fecffa1cf6e536e4232b0294d9314">&#9670;&#160;</a></span>getActiveCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rpg::StatusSystem::getActiveCount </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the active count. </p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#aa213b7544640ca11cc409acfd37346d8">eve::rpg::RPGActor::getStatusCount()</a>.</p>
+
+</div>
+</div>
+<a id="af410849d5f9db98b1726f9144267fba3" name="af410849d5f9db98b1726f9144267fba3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af410849d5f9db98b1726f9144267fba3">&#9670;&#160;</a></span>getActiveEffectId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rpg::StatusSystem::getActiveEffectId </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the active effect id. </p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a> , 以及 <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a3d53fbf46869f85d30e60f3f1ab9825f">eve::rpg::RPGActor::getStatusEffectId()</a>.</p>
+
+</div>
+</div>
+<a id="a3682d447aaedce2896d658d185e766b0" name="a3682d447aaedce2896d658d185e766b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3682d447aaedce2896d658d185e766b0">&#9670;&#160;</a></span>getActiveInstanceId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rpg::StatusSystem::getActiveInstanceId </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the active instance id. </p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a> , 以及 <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#ac3a85883db91c565dcf6aa067b4489f8">eve::rpg::RPGActor::getStatusInstanceId()</a>.</p>
+
+</div>
+</div>
+<a id="afe8725afeaa08da847043987cce38586" name="afe8725afeaa08da847043987cce38586"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe8725afeaa08da847043987cce38586">&#9670;&#160;</a></span>getActiveRemaining()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rpg::StatusSystem::getActiveRemaining </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the active remaining. </p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a> , 以及 <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#addeefc52c986e817d8817d6fa7b07392">eve::rpg::RPGActor::getStatusRemaining()</a>.</p>
+
+</div>
+</div>
+<a id="a1040aeb69d7e8123938fa40437426f61" name="a1040aeb69d7e8123938fa40437426f61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1040aeb69d7e8123938fa40437426f61">&#9670;&#160;</a></span>getActiveSource()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rpg::StatusSystem::getActiveSource </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the active source. </p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a> , 以及 <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#ac9d0e7d2f07eb1e6c76a0ab8167d45cf">eve::rpg::RPGActor::getStatusSource()</a>.</p>
+
+</div>
+</div>
+<a id="a2419b10e8afdcd6d51630da0fa19cdbd" name="a2419b10e8afdcd6d51630da0fa19cdbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2419b10e8afdcd6d51630da0fa19cdbd">&#9670;&#160;</a></span>getActiveStacks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rpg::StatusSystem::getActiveStacks </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the active stacks. </p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a> , 以及 <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a9a3d4245248c28a5e44c7c1224db041c">eve::rpg::RPGActor::getStatusStacks()</a>.</p>
+
+</div>
+</div>
+<a id="a9da8f6284575c25fe109461c7604d966" name="a9da8f6284575c25fe109461c7604d966"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9da8f6284575c25fe109461c7604d966">&#9670;&#160;</a></span>getProp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rpg::StatusSystem::getProp </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>instanceId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>fallback</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>按实例 id 读写 props；找不到实例时 get 返回 fallback，set 返回 false。 </p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a>, <a class="el" href="EquipmentUpgrade_8cpp.html#a9c5c9e76be01f674256a46aacab950d0">instanceId</a> , 以及 <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#ad7bf02b0ab972c8d8f0cda7520392786">eve::rpg::RPGActor::getStatusProp()</a>.</p>
+
+</div>
+</div>
+<a id="a24c9c9ee45e5f20caca8502ea0292e3f" name="a24c9c9ee45e5f20caca8502ea0292e3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24c9c9ee45e5f20caca8502ea0292e3f">&#9670;&#160;</a></span>hasApplyCondition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::StatusSystem::hasApplyCondition </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when apply condition. </p>
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a3e0bf7e8182ef7c01ccd9fc1921fa51e" name="a3e0bf7e8182ef7c01ccd9fc1921fa51e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e0bf7e8182ef7c01ccd9fc1921fa51e">&#9670;&#160;</a></span>hasEffect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::StatusSystem::hasEffect </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>effectId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when effect. </p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#ae3f9e39c6be1e8f37ad39064cd33338f">eve::rpg::RPGActor::hasEffect()</a>.</p>
+
+</div>
+</div>
+<a id="a2f2019725137a0deec0993970d21d989" name="a2f2019725137a0deec0993970d21d989"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f2019725137a0deec0993970d21d989">&#9670;&#160;</a></span>hasLifecycleHook()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::StatusSystem::hasLifecycleHook </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when lifecycle hook. </p>
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a252c0dc9aa58ca7f4657d6c52a1224e8" name="a252c0dc9aa58ca7f4657d6c52a1224e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a252c0dc9aa58ca7f4657d6c52a1224e8">&#9670;&#160;</a></span>hasStackPolicy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::StatusSystem::hasStackPolicy </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when stack policy. </p>
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a5be4569d451967e2496fba5da40fad88" name="a5be4569d451967e2496fba5da40fad88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5be4569d451967e2496fba5da40fad88">&#9670;&#160;</a></span>hasTag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::StatusSystem::hasTag </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>tag</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>是否存在任一效果定义带有该 tag 的活动实例。 </p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a> , 以及 <a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#aaef2855ec9b56d7ebc8d997548f8cb98">eve::rpg::RPGActor::hasStatusTag()</a>.</p>
+
+</div>
+</div>
+<a id="a2ac81a1ef4c434209048e62ed3db3775" name="a2ac81a1ef4c434209048e62ed3db3775"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ac81a1ef4c434209048e62ed3db3775">&#9670;&#160;</a></span>pollChanges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::StatusSystem::pollChanges </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html">StatusChangeEvent</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>out</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Append queued changes to out and drain the active simulation queue; self-output is a no-op. </p>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>or std::length_error Before either vector's event facts change. @cost One move per queued event; output growth is amortized over the caller-owned vector. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="GraphicsParticles_8cpp.html#ac6929dd676d28e30e74a1624a9324cc7">capacity</a>, <a class="el" href="Frozen_8cpp.html#a75505bb0f467bf191950d86818e77bf4">growth</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a> , 以及 <a class="el" href="MapObjectContract_8cpp.html#a89ebe0265f74c9919a622df7dccbfe5c">required</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPG.html#af100e51893ecb07140f89541ac94cb95">eve::rpg::RPG::update()</a>.</p>
+
+</div>
+</div>
+<a id="a5b6e8e74af88653031625ae815434224" name="a5b6e8e74af88653031625ae815434224"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b6e8e74af88653031625ae815434224">&#9670;&#160;</a></span>pollTicks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::StatusSystem::pollTicks </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1rpg_1_1StatusTickEvent.html">StatusTickEvent</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>out</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Append queued ticks to out and drain the active simulation queue; self-output is a no-op. </p>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>or std::length_error Before either vector's event facts change. @cost One move per queued event; output growth is amortized over the caller-owned vector. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="GraphicsParticles_8cpp.html#ac6929dd676d28e30e74a1624a9324cc7">capacity</a>, <a class="el" href="Frozen_8cpp.html#a75505bb0f467bf191950d86818e77bf4">growth</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a> , 以及 <a class="el" href="MapObjectContract_8cpp.html#a89ebe0265f74c9919a622df7dccbfe5c">required</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPG.html#af100e51893ecb07140f89541ac94cb95">eve::rpg::RPG::update()</a>.</p>
+
+</div>
+</div>
+<a id="a7af41c75eccb10abe1b8203009a8b622" name="a7af41c75eccb10abe1b8203009a8b622"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7af41c75eccb10abe1b8203009a8b622">&#9670;&#160;</a></span>registerApplyCondition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::StatusSystem::registerApplyCondition </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a1b30afc839160c4891b2f1d92b76c812">ApplyCondition</a>&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Registers apply condition. </p>
+
+<p class="reference">引用了 <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a> , 以及 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="aaa2addbee8ffdbf9d33ae547d4f091fd" name="aaa2addbee8ffdbf9d33ae547d4f091fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa2addbee8ffdbf9d33ae547d4f091fd">&#9670;&#160;</a></span>registerLifecycleHook()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::StatusSystem::registerLifecycleHook </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#ad43f8003cfd71256798f8dae013478b7">LifecycleHook</a>&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Registers lifecycle hook. </p>
+
+<p class="reference">引用了 <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a> , 以及 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a8b09b4309c9d1701e755bacc82b2c381" name="a8b09b4309c9d1701e755bacc82b2c381"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b09b4309c9d1701e755bacc82b2c381">&#9670;&#160;</a></span>registerStackPolicy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::StatusSystem::registerStackPolicy </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a219d4e009f864be545a33bf764e6cdcc">StackPolicyFn</a>&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Registers stack policy. </p>
+
+<p class="reference">引用了 <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a> , 以及 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a041dea27f800d0146446766ff6d696eb" name="a041dea27f800d0146446766ff6d696eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a041dea27f800d0146446766ff6d696eb">&#9670;&#160;</a></span>registerVersionedStackPolicy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rpg::StatusSystem::registerVersionedStackPolicy </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>revision</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a219d4e009f864be545a33bf764e6cdcc">StackPolicyFn</a>&#160;</td>
+          <td class="paramname"><em>function</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Atomically register a custom executable stack policy and its publisher-declared revision. </p>
+<dl class="section return"><dt>返回</dt><dd>InvalidArgument for empty name/revision/callback or a built-in policy name; otherwise success. @ownership Owns callback and revision in the same entry; no separate metadata registry. @thread Owner thread only; callbacks must not mutate the stack registry during application. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Publisher must change the stable revision when code behavior changes. Registration invokes no callback. Legacy registerStackPolicy replacement clears revision identity. Failure preserves the previous entry. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Allocation failed without replacing the previous entry. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="SchemaRegistry_8cpp.html#a2048e73eae4842e77700dd84f3aef92c">function</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1rpg.html#afcadb62080100df9fc22dce5f43762ae">eve::rpg::isBuiltinEffectStackPolicy()</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a1ac2d62e8bab246d86e4b498dd18efea" name="a1ac2d62e8bab246d86e4b498dd18efea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ac2d62e8bab246d86e4b498dd18efea">&#9670;&#160;</a></span>remove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::rpg::StatusSystem::remove </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>instanceId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Removal of one status by its legacy adapter id. </p>
+<dl class="section return"><dt>返回</dt><dd>Applied when removed, or NotFound/Rejected with diagnostics. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html#ab5327c4da0dbffc9e2384ffe72c7e07d">eve::rpg::StatusChangeEvent::actor</a>, <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a>, <a class="el" href="structeve_1_1rpg_1_1StatusInstance.html#a7fdc582e7447d6dece700576f67e2ce6">eve::rpg::StatusInstance::effectId</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="EquipmentUpgrade_8cpp.html#a9c5c9e76be01f674256a46aacab950d0">instanceId</a>, <a class="el" href="structeve_1_1rpg_1_1StatusInstance.html#a913a9a77b8f5916808ebf413b4791073">eve::rpg::StatusInstance::instanceId</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad5577819bdd3dadf2ce8cd0c265ff6b5">eve::InvariantViolation</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="Plugin_8cpp.html#a0beb5a616dccf234ff41a06032de062f">project</a>, <a class="el" href="SceneCapabilities_8cpp.html#aa72a7853b4a4529a809c8ecd8b06ce9b">removed</a>, <a class="el" href="structeve_1_1rpg_1_1StatusInstance.html#a4ffbc7a959ca4bda2d28990b23413324">eve::rpg::StatusInstance::source</a>, <a class="el" href="structeve_1_1rpg_1_1StatusInstance.html#ab01069fe89f545563c2e715998b32a29">eve::rpg::StatusInstance::stacks</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1rpg.html#ac982941a172a4e2608a4affec7544123">eve::rpg::removeMatching()</a> , 以及 <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a1d4e2d3ae0e6ae570d0acee6324f19ad">eve::rpg::RPGActor::removeStatus()</a>.</p>
+
+</div>
+</div>
+<a id="aaef2376f9a9405951599dfe39c71da66" name="aaef2376f9a9405951599dfe39c71da66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaef2376f9a9405951599dfe39c71da66">&#9670;&#160;</a></span>removeByEffect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rpg::StatusSystem::removeByEffect </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>effectId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移除该 actor 身上所有 effectId 匹配的实例；返回移除数量。 </p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a7d0eed72cfcad01584d5826f98ff249d">ids</a>, <a class="el" href="namespaceeve_1_1rpg.html#abc291b763fb9bec472728cda8236c7e7">eve::rpg::matchingIds()</a> , 以及 <a class="el" href="namespaceeve_1_1rpg.html#ac982941a172a4e2608a4affec7544123">eve::rpg::removeMatching()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#ab324a96129ed27f66340c49071df2ea0">eve::rpg::RPGActor::removeStatusByEffect()</a>.</p>
+
+</div>
+</div>
+<a id="a5cacdee43abea3f6c0e87d00cef0a41e" name="a5cacdee43abea3f6c0e87d00cef0a41e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cacdee43abea3f6c0e87d00cef0a41e">&#9670;&#160;</a></span>removeBySource()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rpg::StatusSystem::removeBySource </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>source</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移除该 actor 身上所有 source 匹配的实例；返回移除数量。 </p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a7d0eed72cfcad01584d5826f98ff249d">ids</a>, <a class="el" href="namespaceeve_1_1rpg.html#abc291b763fb9bec472728cda8236c7e7">eve::rpg::matchingIds()</a>, <a class="el" href="namespaceeve_1_1rpg.html#ac982941a172a4e2608a4affec7544123">eve::rpg::removeMatching()</a> , 以及 <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a6321dcc8a75beead11b385d0213964f4">eve::rpg::RPGActor::removeStatusBySource()</a>.</p>
+
+</div>
+</div>
+<a id="ae51781bcded2c249469b8cdab0dcae99" name="ae51781bcded2c249469b8cdab0dcae99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae51781bcded2c249469b8cdab0dcae99">&#9670;&#160;</a></span>removeByTag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rpg::StatusSystem::removeByTag </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>tag</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>移除该 actor 身上所有 tag 匹配（效果定义带该 tag）的实例；返回移除数量。 </p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a7d0eed72cfcad01584d5826f98ff249d">ids</a>, <a class="el" href="namespaceeve_1_1rpg.html#abc291b763fb9bec472728cda8236c7e7">eve::rpg::matchingIds()</a>, <a class="el" href="namespaceeve_1_1rpg.html#ac982941a172a4e2608a4affec7544123">eve::rpg::removeMatching()</a> , 以及 <a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a5f3b73e1b645ee8bae8606bb48b02eb8">eve::rpg::RPGActor::removeStatusByTag()</a>.</p>
+
+</div>
+</div>
+<a id="a055ae90b1b2510749ae379105ab76f2f" name="a055ae90b1b2510749ae379105ab76f2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a055ae90b1b2510749ae379105ab76f2f">&#9670;&#160;</a></span>setProp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::StatusSystem::setProp </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>instanceId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the prop. </p>
+
+<p class="reference">引用了 <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a>, <a class="el" href="EquipmentUpgrade_8cpp.html#a9c5c9e76be01f674256a46aacab950d0">instanceId</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#ac78810aca4fb6050a115c3536bc020cc">eve::rpg::RPGActor::setStatusProp()</a>.</p>
+
+</div>
+</div>
+<a id="a5bfb50d6aa92e689412b097a71fcd763" name="a5bfb50d6aa92e689412b097a71fcd763"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bfb50d6aa92e689412b097a71fcd763">&#9670;&#160;</a></span>stackPolicyRevision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::rpg::StatusSystem::stackPolicyRevision </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy the actual installed policy revision without invoking callbacks. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning revision, NotFound if absent, or Unsupported for an unversioned entry. @ownership Returned text survives replacement/removal; registry access is owner-thread only. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Output allocation failed; live state is unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1rpg.html#ae0cbf428afe6890641a8b266fc179836">eve::rpg::currentImplementationRevision()</a>.</p>
+
+</div>
+</div>
+<a id="a474670b910b6403d6af355ba6abcbbad" name="a474670b910b6403d6af355ba6abcbbad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a474670b910b6403d6af355ba6abcbbad">&#9670;&#160;</a></span>unregisterApplyCondition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::StatusSystem::unregisterApplyCondition </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Unregisters apply condition. </p>
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a194e3e0de484bbb76f997ef08b45a381" name="a194e3e0de484bbb76f997ef08b45a381"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a194e3e0de484bbb76f997ef08b45a381">&#9670;&#160;</a></span>unregisterLifecycleHook()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::StatusSystem::unregisterLifecycleHook </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Unregisters lifecycle hook. </p>
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="ab4ed9b142dfacb408575ef266e1b8fcf" name="ab4ed9b142dfacb408575ef266e1b8fcf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4ed9b142dfacb408575ef266e1b8fcf">&#9670;&#160;</a></span>unregisterStackPolicy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::StatusSystem::unregisterStackPolicy </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Unregisters stack policy and its revision. </p>
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="ab1ddbf3e3383561aa63fa846d4e92b3b" name="ab1ddbf3e3383561aa63fa846d4e92b3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1ddbf3e3383561aa63fa846d4e92b3b">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1rpg_1_1StatusUpdateSummary.html">StatusUpdateSummary</a> &gt; eve::rpg::StatusSystem::update </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>dt</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Advance the phase's frozen, generation-checked roster in <a class="el" href="structeve_1_1rpg_1_1ActorExecutionOrder.html" title="Hot authoritative persistent RPG phase order; no entity, world or service reference.">ActorExecutionOrder</a>. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dt</td><td>Finite nonnegative simulation seconds. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Expiry/tick summary; invalid deltas leave all actors unchanged. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Expiry hooks run after this actor's state commit. Retired/reused later actors are skipped; replacement actors enter a later phase. No borrowed View or mutable roster spans a hook. @cost Scan N actors, order K keyed actors in O(K log K), and copy active effect/attribute facts per actor. @thread Current simulation Table's owner thread; dt is supplied simulation time, with no wall clock/RNG reads. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">Propagates</td><td>allocation/hook exceptions; previously committed actors remain applied. This is a phase traversal, not an atomic world transaction. Emitted ActorEventRefs detect entity/world retirement; event values retain their normal queue lifetime. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html#a23a20d18f1352a0dd42582417ae8f4d9">eve::rpg::StatusChangeEvent::action</a>, <a class="el" href="structeve_1_1rpg_1_1StatusTickEvent.html#aecf8973a7d356cd42e03d2a543972a02">eve::rpg::StatusTickEvent::actor</a>, <a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html#ab5327c4da0dbffc9e2384ffe72c7e07d">eve::rpg::StatusChangeEvent::actor</a>, <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="structeve_1_1rpg_1_1RPGActor_1_1Statuses.html#a39bdde53922388929af3fcb32cff2878">eve::rpg::RPGActor::Statuses::container</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a>, <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#a657dc2f190ba59f21360d0acfe4ddddc">eve::effects::EffectContainer::effectAt()</a>, <a class="el" href="structeve_1_1rpg_1_1RPGActor_1_1Statuses.html#acc936a2c24288e73b8432b443c97e670">eve::rpg::RPGActor::Statuses::effectByLegacyId</a>, <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#a84787f5493140451d4f65f4dbfee5438">eve::effects::EffectContainer::effectCount()</a>, <a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html#aae20d0df5c6e8888049a5f7e245efad1">eve::rpg::StatusChangeEvent::effectId</a>, <a class="el" href="structeve_1_1rpg_1_1StatusUpdateSummary.html#a5e66dd9b5758486437d96a829ed353a1">eve::rpg::StatusUpdateSummary::elapsedSeconds</a>, <a class="el" href="structeve_1_1rpg_1_1StatusUpdateSummary.html#a82bec0f3eb0fc354c46026e4eb83f796">eve::rpg::StatusUpdateSummary::expired</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#a6d9504726c4eabe35f4a0767f8498b30">eve::effects::EffectContainer::find()</a>, <a class="el" href="classeve_1_1rpg_1_1EffectRegistry.html#a86619abf29ca6fdaa4a41402eaad47f8">eve::rpg::EffectRegistry::find()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html#a68c32bc4a611c76f13723aae57ea507d">eve::rpg::StatusChangeEvent::instanceId</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad5577819bdd3dadf2ce8cd0c265ff6b5">eve::InvariantViolation</a>, <a class="el" href="structeve_1_1rpg_1_1RPGActor_1_1Statuses.html#a219ef8eb001a435f21332f1975f7a2b4">eve::rpg::RPGActor::Statuses::legacyIdByEffect</a>, <a class="el" href="ClimbingServices_8cpp.html#a7a4b77771014f8d8727fe84f51158bca">live</a>, <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a1fa37e0232f2132dd6a780b781420bf7">eve::rpg::RPGActor::liveActors()</a>, <a class="el" href="structeve_1_1rpg_1_1RPGActor_1_1Statuses.html#a3dda24e2ea660648edd8c08ff68aa491">eve::rpg::RPGActor::Statuses::metadata</a>, <a class="el" href="structeve_1_1rpg_1_1RPGActor_1_1Statuses.html#ab2753252d069001e05c386d5ae5d24b8">eve::rpg::RPGActor::Statuses::nextInstanceId</a>, <a class="el" href="Frozen_8cpp.html#ac24a8310d12d77b897ec6fccf423cea2">period</a>, <a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html#a699065dc81381d8324347b5b488d5426">eve::rpg::StatusChangeEvent::source</a>, <a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html#ab4e70b13fa501a55c4a9b46d235ee35f">eve::rpg::StatusChangeEvent::stacks</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="classeve_1_1Result.html#a1a7447fa48f625dd70197f3c260617a4">eve::Result&lt; T &gt;::takeValue()</a>, <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a> , 以及 <a class="el" href="structeve_1_1rpg_1_1StatusUpdateSummary.html#aa5110c6c2b26724e71c141a680cdaf12">eve::rpg::StatusUpdateSummary::ticks</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rpg_1_1RPG.html#af100e51893ecb07140f89541ac94cb95">eve::rpg::RPG::update()</a>.</p>
+
+</div>
+</div>
+<a id="acdc26668f526658acbb067bb40087e55" name="acdc26668f526658acbb067bb40087e55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdc26668f526658acbb067bb40087e55">&#9670;&#160;</a></span>validatePersistenceContext()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rpg::StatusSystem::validatePersistenceContext </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reject global apply/lifecycle callbacks without an admitted persistence contract. </p>
+<dl class="section return"><dt>返回</dt><dd>Applied only when both registries are empty, otherwise Unsupported. No execution or mutation. @thread <a class="el" href="classeve_1_1rpg_1_1RPG.html" title="RPG 模块（eve.RPG）：Actor 工厂 + 定义注册 + 帧调度 + 事件缓存。">RPG</a> owner thread; check at capture/admission and before publication. Versioned custom stack policies keep their separate canonical implementation-binding contract. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/rpg/<a class="el" href="StatusSystem_8h.html">StatusSystem.h</a></li>
+<li>src/modules/rpg/<a class="el" href="StatusSystem_8cpp.html">StatusSystem.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

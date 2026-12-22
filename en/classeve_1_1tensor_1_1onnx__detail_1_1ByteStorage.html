@@ -1,0 +1,774 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::tensor::onnx_detail::ByteStorage Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1tensor.html">tensor</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html">onnx_detail</a></li><li class="navelem"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html">ByteStorage</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::tensor::onnx_detail::ByteStorage Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html" title="ByteStorage public API.">ByteStorage</a> public API.  
+ <a href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#details">More...</a></p>
+
+<p><code>#include &lt;OnnxByteStorage.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a9e952828aea5befa91f51e9414feed77" id="r_a9e952828aea5befa91f51e9414feed77"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#a9e952828aea5befa91f51e9414feed77">ByteStorage</a> ()</td></tr>
+<tr class="memdesc:a9e952828aea5befa91f51e9414feed77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html" title="ByteStorage public API.">ByteStorage</a>.  <br /></td></tr>
+<tr class="separator:a9e952828aea5befa91f51e9414feed77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa11ff30eb7aebbc1121a5b123c3f0fdd" id="r_aa11ff30eb7aebbc1121a5b123c3f0fdd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#aa11ff30eb7aebbc1121a5b123c3f0fdd">ByteStorage</a> (std::vector&lt; uint8_t &gt; <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="memdesc:aa11ff30eb7aebbc1121a5b123c3f0fdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html" title="ByteStorage public API.">ByteStorage</a>.  <br /></td></tr>
+<tr class="separator:aa11ff30eb7aebbc1121a5b123c3f0fdd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a77f4c584e4e391978ec64e0ae38074a5" id="r_a77f4c584e4e391978ec64e0ae38074a5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#a77f4c584e4e391978ec64e0ae38074a5">ByteStorage</a> (<a class="el" href="structeve_1_1tensor_1_1OnnxBuffer.html">OnnxBuffer</a> <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>)</td></tr>
+<tr class="memdesc:a77f4c584e4e391978ec64e0ae38074a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html" title="ByteStorage public API.">ByteStorage</a>.  <br /></td></tr>
+<tr class="separator:a77f4c584e4e391978ec64e0ae38074a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb09dabb666386ccd896d1c5dbf4d93a" id="r_abb09dabb666386ccd896d1c5dbf4d93a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#abb09dabb666386ccd896d1c5dbf4d93a">retainAcrossRuns</a> ()</td></tr>
+<tr class="memdesc:abb09dabb666386ccd896d1c5dbf4d93a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retain across runs.  <br /></td></tr>
+<tr class="separator:abb09dabb666386ccd896d1c5dbf4d93a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a03796fc11a91cc3bf3ddb4b117f6dbe6" id="r_a03796fc11a91cc3bf3ddb4b117f6dbe6"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1tensor_1_1OnnxBuffer.html">OnnxBuffer</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#a03796fc11a91cc3bf3ddb4b117f6dbe6">buffer</a> () const</td></tr>
+<tr class="memdesc:a03796fc11a91cc3bf3ddb4b117f6dbe6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Buffer.  <br /></td></tr>
+<tr class="separator:a03796fc11a91cc3bf3ddb4b117f6dbe6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a50c76a01b9c64adfbe8790b35fa4c7c8" id="r_a50c76a01b9c64adfbe8790b35fa4c7c8"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#a50c76a01b9c64adfbe8790b35fa4c7c8">size</a> () const</td></tr>
+<tr class="memdesc:a50c76a01b9c64adfbe8790b35fa4c7c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the size of size.  <br /></td></tr>
+<tr class="separator:a50c76a01b9c64adfbe8790b35fa4c7c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a211500377cfbec1d39d24e66a054cc22" id="r_a211500377cfbec1d39d24e66a054cc22"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#a211500377cfbec1d39d24e66a054cc22">empty</a> () const</td></tr>
+<tr class="memdesc:a211500377cfbec1d39d24e66a054cc22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Empty.  <br /></td></tr>
+<tr class="separator:a211500377cfbec1d39d24e66a054cc22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae67f284b3f3073b9be63fbda11134ea0" id="r_ae67f284b3f3073b9be63fbda11134ea0"><td class="memItemLeft" align="right" valign="top">const uint8_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#ae67f284b3f3073b9be63fbda11134ea0">data</a> () const</td></tr>
+<tr class="memdesc:ae67f284b3f3073b9be63fbda11134ea0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow CPU data until this storage is mutated or destroyed; device-thread only for lazy data. @lifetime Borrowed until mutation or destruction; use the provider thread for GPU readback.  <br /></td></tr>
+<tr class="separator:ae67f284b3f3073b9be63fbda11134ea0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a45a051d1ccd64be02ecf8f43a69da62b" id="r_a45a051d1ccd64be02ecf8f43a69da62b"><td class="memItemLeft" align="right" valign="top">uint8_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#a45a051d1ccd64be02ecf8f43a69da62b">data</a> ()</td></tr>
+<tr class="memdesc:a45a051d1ccd64be02ecf8f43a69da62b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow mutable CPU data until mutation/destruction; detaches graph aliases before writing. @lifetime Borrowed until mutation or destruction; use the provider thread for GPU readback.  <br /></td></tr>
+<tr class="separator:a45a051d1ccd64be02ecf8f43a69da62b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73a2681dd2220d58ad3124cd3a95e249" id="r_a73a2681dd2220d58ad3124cd3a95e249"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#a73a2681dd2220d58ad3124cd3a95e249">operator[]</a> (size_t <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>) const</td></tr>
+<tr class="memdesc:a73a2681dd2220d58ad3124cd3a95e249"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator [].  <br /></td></tr>
+<tr class="separator:a73a2681dd2220d58ad3124cd3a95e249"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f924f3003acf23fb7a195c9ed0c6926" id="r_a1f924f3003acf23fb7a195c9ed0c6926"><td class="memItemLeft" align="right" valign="top">uint8_t &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#a1f924f3003acf23fb7a195c9ed0c6926">operator[]</a> (size_t <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>)</td></tr>
+<tr class="memdesc:a1f924f3003acf23fb7a195c9ed0c6926"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator [].  <br /></td></tr>
+<tr class="separator:a1f924f3003acf23fb7a195c9ed0c6926"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a793b8a5f6c8cba539a6dce6d3df0d73d" id="r_a793b8a5f6c8cba539a6dce6d3df0d73d"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#a793b8a5f6c8cba539a6dce6d3df0d73d">begin</a> ()</td></tr>
+<tr class="memdesc:a793b8a5f6c8cba539a6dce6d3df0d73d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Begins begin.  <br /></td></tr>
+<tr class="separator:a793b8a5f6c8cba539a6dce6d3df0d73d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a231c0dea7eb63853d1f786b9fea07062" id="r_a231c0dea7eb63853d1f786b9fea07062"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#a231c0dea7eb63853d1f786b9fea07062">end</a> ()</td></tr>
+<tr class="memdesc:a231c0dea7eb63853d1f786b9fea07062"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ends end.  <br /></td></tr>
+<tr class="separator:a231c0dea7eb63853d1f786b9fea07062"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85e8ca5fcdc0108294df5e5a0ec88ee2" id="r_a85e8ca5fcdc0108294df5e5a0ec88ee2"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#a85e8ca5fcdc0108294df5e5a0ec88ee2">begin</a> () const</td></tr>
+<tr class="memdesc:a85e8ca5fcdc0108294df5e5a0ec88ee2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Begins begin.  <br /></td></tr>
+<tr class="separator:a85e8ca5fcdc0108294df5e5a0ec88ee2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23906885686cab0e4f7510c71dfb4d83" id="r_a23906885686cab0e4f7510c71dfb4d83"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#a23906885686cab0e4f7510c71dfb4d83">end</a> () const</td></tr>
+<tr class="memdesc:a23906885686cab0e4f7510c71dfb4d83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ends end.  <br /></td></tr>
+<tr class="separator:a23906885686cab0e4f7510c71dfb4d83"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1edd26f819833c36933637a4ecef9bfb" id="r_a1edd26f819833c36933637a4ecef9bfb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#a1edd26f819833c36933637a4ecef9bfb">resize</a> (size_t <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>)</td></tr>
+<tr class="memdesc:a1edd26f819833c36933637a4ecef9bfb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resize.  <br /></td></tr>
+<tr class="separator:a1edd26f819833c36933637a4ecef9bfb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4491630b1b40caed5a44dca6ff33ad8a" id="r_a4491630b1b40caed5a44dca6ff33ad8a"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="Aurora_8cpp.html#aa03c90807d886e587da9289deaf9b7b7">I</a> &gt; </td></tr>
+<tr class="memitem:a4491630b1b40caed5a44dca6ff33ad8a"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#a4491630b1b40caed5a44dca6ff33ad8a">assign</a> (<a class="el" href="Aurora_8cpp.html#aa03c90807d886e587da9289deaf9b7b7">I</a> <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="Aurora_8cpp.html#aa03c90807d886e587da9289deaf9b7b7">I</a> <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>)</td></tr>
+<tr class="memdesc:a4491630b1b40caed5a44dca6ff33ad8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy borrowed iterators into owning CPU storage. @lifetime <a class="el" href="structeve_1_1tensor_1_1onnx__detail_1_1Input.html" title="Input public API.">Input</a> iterators are borrowed only for this call; all prior data pointers are invalidated.  <br /></td></tr>
+<tr class="separator:a4491630b1b40caed5a44dca6ff33ad8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2daae13a272a2391f3d15308b0093b4a" id="r_a2daae13a272a2391f3d15308b0093b4a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#a2daae13a272a2391f3d15308b0093b4a">operator std::span&lt; const uint8_t &gt;</a> () const</td></tr>
+<tr class="separator:a2daae13a272a2391f3d15308b0093b4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba87f3fa4d688d7fafdf98667ab1467c" id="r_aba87f3fa4d688d7fafdf98667ab1467c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html#aba87f3fa4d688d7fafdf98667ab1467c">operator std::vector&lt; uint8_t &gt;</a> () const</td></tr>
+<tr class="separator:aba87f3fa4d688d7fafdf98667ab1467c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html" title="ByteStorage public API.">ByteStorage</a> public API. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a9e952828aea5befa91f51e9414feed77" name="a9e952828aea5befa91f51e9414feed77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e952828aea5befa91f51e9414feed77">&#9670;&#160;</a></span>ByteStorage() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::tensor::onnx_detail::ByteStorage::ByteStorage </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a <a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html" title="ByteStorage public API.">ByteStorage</a>. </p>
+
+</div>
+</div>
+<a id="aa11ff30eb7aebbc1121a5b123c3f0fdd" name="aa11ff30eb7aebbc1121a5b123c3f0fdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa11ff30eb7aebbc1121a5b123c3f0fdd">&#9670;&#160;</a></span>ByteStorage() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::tensor::onnx_detail::ByteStorage::ByteStorage </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; uint8_t &gt;&#160;</td>
+          <td class="paramname"><em>v</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a <a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html" title="ByteStorage public API.">ByteStorage</a>. </p>
+
+</div>
+</div>
+<a id="a77f4c584e4e391978ec64e0ae38074a5" name="a77f4c584e4e391978ec64e0ae38074a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77f4c584e4e391978ec64e0ae38074a5">&#9670;&#160;</a></span>ByteStorage() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::tensor::onnx_detail::ByteStorage::ByteStorage </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1tensor_1_1OnnxBuffer.html">OnnxBuffer</a>&#160;</td>
+          <td class="paramname"><em>b</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a <a class="el" href="classeve_1_1tensor_1_1onnx__detail_1_1ByteStorage.html" title="ByteStorage public API.">ByteStorage</a>. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a4491630b1b40caed5a44dca6ff33ad8a" name="a4491630b1b40caed5a44dca6ff33ad8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4491630b1b40caed5a44dca6ff33ad8a">&#9670;&#160;</a></span>assign()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class <a class="el" href="Aurora_8cpp.html#aa03c90807d886e587da9289deaf9b7b7">I</a> &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::onnx_detail::ByteStorage::assign </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="Aurora_8cpp.html#aa03c90807d886e587da9289deaf9b7b7">I</a>&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="Aurora_8cpp.html#aa03c90807d886e587da9289deaf9b7b7">I</a>&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy borrowed iterators into owning CPU storage. @lifetime <a class="el" href="structeve_1_1tensor_1_1onnx__detail_1_1Input.html" title="Input public API.">Input</a> iterators are borrowed only for this call; all prior data pointers are invalidated. </p>
+<p>Assign. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, and <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>.</p>
+
+</div>
+</div>
+<a id="a793b8a5f6c8cba539a6dce6d3df0d73d" name="a793b8a5f6c8cba539a6dce6d3df0d73d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a793b8a5f6c8cba539a6dce6d3df0d73d">&#9670;&#160;</a></span>begin() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto eve::tensor::onnx_detail::ByteStorage::begin </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Begins begin. </p>
+
+<p class="reference">References <a class="el" href="Joint3DParameters_8cpp.html#a2089d60f6abd322a352489f9969dfbfd">write</a>.</p>
+
+</div>
+</div>
+<a id="a85e8ca5fcdc0108294df5e5a0ec88ee2" name="a85e8ca5fcdc0108294df5e5a0ec88ee2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85e8ca5fcdc0108294df5e5a0ec88ee2">&#9670;&#160;</a></span>begin() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto eve::tensor::onnx_detail::ByteStorage::begin </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Begins begin. </p>
+
+</div>
+</div>
+<a id="a03796fc11a91cc3bf3ddb4b117f6dbe6" name="a03796fc11a91cc3bf3ddb4b117f6dbe6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03796fc11a91cc3bf3ddb4b117f6dbe6">&#9670;&#160;</a></span>buffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1tensor_1_1OnnxBuffer.html">OnnxBuffer</a> &amp; eve::tensor::onnx_detail::ByteStorage::buffer </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Buffer. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#a61d2a219a1a84bb45b09d4d4c86f962e">eve::tensor::onnx_detail::executeQuant()</a>.</p>
+
+</div>
+</div>
+<a id="a45a051d1ccd64be02ecf8f43a69da62b" name="a45a051d1ccd64be02ecf8f43a69da62b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45a051d1ccd64be02ecf8f43a69da62b">&#9670;&#160;</a></span>data() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t * eve::tensor::onnx_detail::ByteStorage::data </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow mutable CPU data until mutation/destruction; detaches graph aliases before writing. @lifetime Borrowed until mutation or destruction; use the provider thread for GPU readback. </p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>On readback failure. Internal executor converts this to <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="Joint3DParameters_8cpp.html#a2089d60f6abd322a352489f9969dfbfd">write</a>.</p>
+
+</div>
+</div>
+<a id="ae67f284b3f3073b9be63fbda11134ea0" name="ae67f284b3f3073b9be63fbda11134ea0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae67f284b3f3073b9be63fbda11134ea0">&#9670;&#160;</a></span>data() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const uint8_t * eve::tensor::onnx_detail::ByteStorage::data </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow CPU data until this storage is mutated or destroyed; device-thread only for lazy data. @lifetime Borrowed until mutation or destruction; use the provider thread for GPU readback. </p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>On readback failure. Internal executor converts this to <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a211500377cfbec1d39d24e66a054cc22" name="a211500377cfbec1d39d24e66a054cc22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a211500377cfbec1d39d24e66a054cc22">&#9670;&#160;</a></span>empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::tensor::onnx_detail::ByteStorage::empty </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Empty. </p>
+
+<p class="reference">References <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>.</p>
+
+</div>
+</div>
+<a id="a231c0dea7eb63853d1f786b9fea07062" name="a231c0dea7eb63853d1f786b9fea07062"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a231c0dea7eb63853d1f786b9fea07062">&#9670;&#160;</a></span>end() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto eve::tensor::onnx_detail::ByteStorage::end </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Ends end. </p>
+
+<p class="reference">References <a class="el" href="Joint3DParameters_8cpp.html#a2089d60f6abd322a352489f9969dfbfd">write</a>.</p>
+
+</div>
+</div>
+<a id="a23906885686cab0e4f7510c71dfb4d83" name="a23906885686cab0e4f7510c71dfb4d83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23906885686cab0e4f7510c71dfb4d83">&#9670;&#160;</a></span>end() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto eve::tensor::onnx_detail::ByteStorage::end </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Ends end. </p>
+
+</div>
+</div>
+<a id="a2daae13a272a2391f3d15308b0093b4a" name="a2daae13a272a2391f3d15308b0093b4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2daae13a272a2391f3d15308b0093b4a">&#9670;&#160;</a></span>operator std::span&lt; const uint8_t &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::tensor::onnx_detail::ByteStorage::operator std::span&lt; const uint8_t &gt; </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aba87f3fa4d688d7fafdf98667ab1467c" name="aba87f3fa4d688d7fafdf98667ab1467c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba87f3fa4d688d7fafdf98667ab1467c">&#9670;&#160;</a></span>operator std::vector&lt; uint8_t &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::tensor::onnx_detail::ByteStorage::operator std::vector&lt; uint8_t &gt; </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1f924f3003acf23fb7a195c9ed0c6926" name="a1f924f3003acf23fb7a195c9ed0c6926"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f924f3003acf23fb7a195c9ed0c6926">&#9670;&#160;</a></span>operator[]() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t &amp; eve::tensor::onnx_detail::ByteStorage::operator[] </td>
+          <td>(</td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>i</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator []. </p>
+
+<p class="reference">References <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, and <a class="el" href="Joint3DParameters_8cpp.html#a2089d60f6abd322a352489f9969dfbfd">write</a>.</p>
+
+</div>
+</div>
+<a id="a73a2681dd2220d58ad3124cd3a95e249" name="a73a2681dd2220d58ad3124cd3a95e249"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73a2681dd2220d58ad3124cd3a95e249">&#9670;&#160;</a></span>operator[]() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t eve::tensor::onnx_detail::ByteStorage::operator[] </td>
+          <td>(</td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>i</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator []. </p>
+
+<p class="reference">References <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>.</p>
+
+</div>
+</div>
+<a id="a1edd26f819833c36933637a4ecef9bfb" name="a1edd26f819833c36933637a4ecef9bfb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1edd26f819833c36933637a4ecef9bfb">&#9670;&#160;</a></span>resize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::onnx_detail::ByteStorage::resize </td>
+          <td>(</td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>n</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Resize. </p>
+
+<p class="reference">References <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, and <a class="el" href="Joint3DParameters_8cpp.html#a2089d60f6abd322a352489f9969dfbfd">write</a>.</p>
+
+</div>
+</div>
+<a id="abb09dabb666386ccd896d1c5dbf4d93a" name="abb09dabb666386ccd896d1c5dbf4d93a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb09dabb666386ccd896d1c5dbf4d93a">&#9670;&#160;</a></span>retainAcrossRuns()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::tensor::onnx_detail::ByteStorage::retainAcrossRuns </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Retain across runs. </p>
+
+</div>
+</div>
+<a id="a50c76a01b9c64adfbe8790b35fa4c7c8" name="a50c76a01b9c64adfbe8790b35fa4c7c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50c76a01b9c64adfbe8790b35fa4c7c8">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t eve::tensor::onnx_detail::ByteStorage::size </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the size of size. </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/modules/tensor/<a class="el" href="OnnxByteStorage_8h.html">OnnxByteStorage.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

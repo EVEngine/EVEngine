@@ -1,0 +1,551 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::animation::MotionColorBuilder Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation.html">animation</a></li><li class="navelem"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html">MotionColorBuilder</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1animation_1_1MotionColorBuilder-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::animation::MotionColorBuilder Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Color fluent builder (<a class="el" href="classeve_1_1animation_1_1Tween.html" title="Property tween — interpolates named float properties from → to over time.">Tween</a> / lerp only).  
+ <a href="classeve_1_1animation_1_1MotionColorBuilder.html#details">More...</a></p>
+
+<p><code>#include &lt;MotionBuilder.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a2dd7fb4024af6b484b3e96f41e54bbec" id="r_a2dd7fb4024af6b484b3e96f41e54bbec"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#a2dd7fb4024af6b484b3e96f41e54bbec">MotionColorBuilder</a> (<a class="el" href="classeve_1_1animation_1_1MotionRuntime.html">MotionRuntime</a> &amp;<a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#a26678925b1d16bd9e502584ede784a71">runtime</a>, <a class="el" href="structeve_1_1animation_1_1MotionColor.html">MotionColor</a> <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, <a class="el" href="structeve_1_1animation_1_1MotionColor.html">MotionColor</a> <a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#ae6372dde755ec78aeb46aa1da6d85ca1">to</a>, float <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>)</td></tr>
+<tr class="memdesc:a2dd7fb4024af6b484b3e96f41e54bbec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Motion color builder.  <br /></td></tr>
+<tr class="separator:a2dd7fb4024af6b484b3e96f41e54bbec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af12c848518d6faf505f793d7c2809571" id="r_af12c848518d6faf505f793d7c2809571"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html">MotionColorBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#af12c848518d6faf505f793d7c2809571">ease</a> (std::string <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>)</td></tr>
+<tr class="memdesc:af12c848518d6faf505f793d7c2809571"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ease.  <br /></td></tr>
+<tr class="separator:af12c848518d6faf505f793d7c2809571"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3126ff1c21fbfa5e902288bca53f7b93" id="r_a3126ff1c21fbfa5e902288bca53f7b93"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html">MotionColorBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#a3126ff1c21fbfa5e902288bca53f7b93">delay</a> (float seconds)</td></tr>
+<tr class="memdesc:a3126ff1c21fbfa5e902288bca53f7b93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delay.  <br /></td></tr>
+<tr class="separator:a3126ff1c21fbfa5e902288bca53f7b93"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb35994e43b7c8f96044663e6f6fd929" id="r_aeb35994e43b7c8f96044663e6f6fd929"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html">MotionColorBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#aeb35994e43b7c8f96044663e6f6fd929">loops</a> (int <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="namespaceeve_1_1animation.html#a6fd515fc95cd748eb3f654b678938c38">MotionLoopMode</a> <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>=<a class="el" href="namespaceeve_1_1animation.html#a6fd515fc95cd748eb3f654b678938c38a51cfbcff36da74a9fc47f3a5140f99f2">MotionLoopMode::Restart</a>)</td></tr>
+<tr class="memdesc:aeb35994e43b7c8f96044663e6f6fd929"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loops.  <br /></td></tr>
+<tr class="separator:aeb35994e43b7c8f96044663e6f6fd929"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ade29af858d16baa63e3addb470a7fd2d" id="r_ade29af858d16baa63e3addb470a7fd2d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html">MotionColorBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#ade29af858d16baa63e3addb470a7fd2d">onUpdate</a> (<a class="el" href="classeve_1_1animation_1_1MotionRuntime.html#a1796f4070d298851d470ba70e67f4202">MotionRuntime::ColorCallback</a> cb)</td></tr>
+<tr class="memdesc:ade29af858d16baa63e3addb470a7fd2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">On update.  <br /></td></tr>
+<tr class="separator:ade29af858d16baa63e3addb470a7fd2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a965a232d0b59ef14f841796b2bef481d" id="r_a965a232d0b59ef14f841796b2bef481d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html">MotionColorBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#a965a232d0b59ef14f841796b2bef481d">onComplete</a> (<a class="el" href="classeve_1_1animation_1_1MotionRuntime.html#ab4f5f3b0c07bf199bd96e93f6e0ce9d4">MotionRuntime::VoidCallback</a> cb)</td></tr>
+<tr class="memdesc:a965a232d0b59ef14f841796b2bef481d"><td class="mdescLeft">&#160;</td><td class="mdescRight">On complete.  <br /></td></tr>
+<tr class="separator:a965a232d0b59ef14f841796b2bef481d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1e0abcfe5472224474e501a2aa2e1f9" id="r_af1e0abcfe5472224474e501a2aa2e1f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html">MotionColorBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#af1e0abcfe5472224474e501a2aa2e1f9">onCancel</a> (<a class="el" href="classeve_1_1animation_1_1MotionRuntime.html#ab4f5f3b0c07bf199bd96e93f6e0ce9d4">MotionRuntime::VoidCallback</a> cb)</td></tr>
+<tr class="memdesc:af1e0abcfe5472224474e501a2aa2e1f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">On cancel.  <br /></td></tr>
+<tr class="separator:af1e0abcfe5472224474e501a2aa2e1f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b8ea8fee1c98de021c90a9ed11e9b75" id="r_a9b8ea8fee1c98de021c90a9ed11e9b75"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html">MotionColorBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#a9b8ea8fee1c98de021c90a9ed11e9b75">cancelOnError</a> (bool <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>)</td></tr>
+<tr class="memdesc:a9b8ea8fee1c98de021c90a9ed11e9b75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel on error.  <br /></td></tr>
+<tr class="separator:a9b8ea8fee1c98de021c90a9ed11e9b75"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae6372dde755ec78aeb46aa1da6d85ca1" id="r_ae6372dde755ec78aeb46aa1da6d85ca1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html">MotionColorBuilder</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#ae6372dde755ec78aeb46aa1da6d85ca1">to</a> (<a class="el" href="classeve_1_1animation_1_1IMotionColorSink.html">IMotionColorSink</a> &amp;<a class="el" href="Thorns_8cpp.html#a01cc1d590ed8676ab3a5baf653402724">sink</a>)</td></tr>
+<tr class="memdesc:ae6372dde755ec78aeb46aa1da6d85ca1"><td class="mdescLeft">&#160;</td><td class="mdescRight">To.  <br /></td></tr>
+<tr class="separator:ae6372dde755ec78aeb46aa1da6d85ca1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a602ea7bccea546f7e8ef99442c2a32bb" id="r_a602ea7bccea546f7e8ef99442c2a32bb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1animation_1_1MotionHandle.html">MotionHandle</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#a602ea7bccea546f7e8ef99442c2a32bb">run</a> ()</td></tr>
+<tr class="memdesc:a602ea7bccea546f7e8ef99442c2a32bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run.  <br /></td></tr>
+<tr class="separator:a602ea7bccea546f7e8ef99442c2a32bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1d189d517781bf1bcce612eca002c04" id="r_af1d189d517781bf1bcce612eca002c04"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1animation_1_1MotionHandle.html">MotionHandle</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#af1d189d517781bf1bcce612eca002c04">bind</a> (<a class="el" href="classeve_1_1animation_1_1IMotionColorSink.html">IMotionColorSink</a> &amp;<a class="el" href="Thorns_8cpp.html#a01cc1d590ed8676ab3a5baf653402724">sink</a>)</td></tr>
+<tr class="memdesc:af1d189d517781bf1bcce612eca002c04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Binds .  <br /></td></tr>
+<tr class="separator:af1d189d517781bf1bcce612eca002c04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a26678925b1d16bd9e502584ede784a71" id="r_a26678925b1d16bd9e502584ede784a71"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1MotionRuntime.html">MotionRuntime</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#a26678925b1d16bd9e502584ede784a71">runtime</a> () noexcept</td></tr>
+<tr class="memdesc:a26678925b1d16bd9e502584ede784a71"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a>.  <br /></td></tr>
+<tr class="separator:a26678925b1d16bd9e502584ede784a71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa879c3f48030741410e65592ce8018c5" id="r_aa879c3f48030741410e65592ce8018c5"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1animation_1_1MotionRuntime.html">MotionRuntime</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#aa879c3f48030741410e65592ce8018c5">runtime</a> () const noexcept</td></tr>
+<tr class="memdesc:aa879c3f48030741410e65592ce8018c5"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a>.  <br /></td></tr>
+<tr class="separator:aa879c3f48030741410e65592ce8018c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7aff65bf651e455db8e700634160d63b" id="r_a7aff65bf651e455db8e700634160d63b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1animation_1_1MotionRuntime_1_1ColorDesc.html">MotionRuntime::ColorDesc</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html#a7aff65bf651e455db8e700634160d63b">takeDesc</a> ()</td></tr>
+<tr class="memdesc:a7aff65bf651e455db8e700634160d63b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Take desc.  <br /></td></tr>
+<tr class="separator:a7aff65bf651e455db8e700634160d63b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Color fluent builder (<a class="el" href="classeve_1_1animation_1_1Tween.html" title="Property tween — interpolates named float properties from → to over time.">Tween</a> / lerp only). </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a2dd7fb4024af6b484b3e96f41e54bbec" name="a2dd7fb4024af6b484b3e96f41e54bbec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2dd7fb4024af6b484b3e96f41e54bbec">&#9670;&#160;</a></span>MotionColorBuilder()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::animation::MotionColorBuilder::MotionColorBuilder </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1MotionRuntime.html">MotionRuntime</a> &amp;&#160;</td>
+          <td class="paramname"><em>runtime</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1animation_1_1MotionColor.html">MotionColor</a>&#160;</td>
+          <td class="paramname"><em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1animation_1_1MotionColor.html">MotionColor</a>&#160;</td>
+          <td class="paramname"><em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>duration</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Motion color builder. </p>
+
+<p class="reference">References <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>, <a class="el" href="structeve_1_1animation_1_1MotionRuntime_1_1ColorDesc.html#a794ec46c982036e995b742c7b5537288">eve::animation::MotionRuntime::ColorDesc::duration</a>, <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, <a class="el" href="structeve_1_1animation_1_1MotionRuntime_1_1ColorDesc.html#aff0f6d686a72f04f4c3764dd28709dfb">eve::animation::MotionRuntime::ColorDesc::from</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>, and <a class="el" href="structeve_1_1animation_1_1MotionRuntime_1_1ColorDesc.html#a8d3d3e17158a96315e216146ee4853ed">eve::animation::MotionRuntime::ColorDesc::to</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="af1d189d517781bf1bcce612eca002c04" name="af1d189d517781bf1bcce612eca002c04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1d189d517781bf1bcce612eca002c04">&#9670;&#160;</a></span>bind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1animation_1_1MotionHandle.html">MotionHandle</a> &gt; eve::animation::MotionColorBuilder::bind </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1IMotionColorSink.html">IMotionColorSink</a> &amp;&#160;</td>
+          <td class="paramname"><em>sink</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Binds . </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1animation_1_1MotionRuntime_1_1ColorDesc.html#a3d95cd0d9ff37b98e009ad6174ccb830">eve::animation::MotionRuntime::ColorDesc::sink</a>, <a class="el" href="Thorns_8cpp.html#a01cc1d590ed8676ab3a5baf653402724">sink</a>, and <a class="el" href="classeve_1_1animation_1_1MotionRuntime.html#a37db4f9adf6fce8f18287438141a7c8e">eve::animation::MotionRuntime::spawnColor()</a>.</p>
+
+</div>
+</div>
+<a id="a9b8ea8fee1c98de021c90a9ed11e9b75" name="a9b8ea8fee1c98de021c90a9ed11e9b75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b8ea8fee1c98de021c90a9ed11e9b75">&#9670;&#160;</a></span>cancelOnError()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html">MotionColorBuilder</a> &amp; eve::animation::MotionColorBuilder::cancelOnError </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>enabled</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cancel on error. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1animation_1_1MotionRuntime_1_1ColorDesc.html#ac150a403b8fcc59ae3c81a43c2d93d09">eve::animation::MotionRuntime::ColorDesc::cancelOnError</a>, and <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>.</p>
+
+</div>
+</div>
+<a id="a3126ff1c21fbfa5e902288bca53f7b93" name="a3126ff1c21fbfa5e902288bca53f7b93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3126ff1c21fbfa5e902288bca53f7b93">&#9670;&#160;</a></span>delay()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html">MotionColorBuilder</a> &amp; eve::animation::MotionColorBuilder::delay </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>seconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Delay. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1animation_1_1MotionRuntime_1_1ColorDesc.html#a3e2f4bb8d4c101546c503e75820ba8a5">eve::animation::MotionRuntime::ColorDesc::delay</a>.</p>
+
+</div>
+</div>
+<a id="af12c848518d6faf505f793d7c2809571" name="af12c848518d6faf505f793d7c2809571"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af12c848518d6faf505f793d7c2809571">&#9670;&#160;</a></span>ease()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html">MotionColorBuilder</a> &amp; eve::animation::MotionColorBuilder::ease </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>kind</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ease. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1animation_1_1MotionRuntime_1_1ColorDesc.html#a26c9822647541f52cb5c05400af9f1ac">eve::animation::MotionRuntime::ColorDesc::ease</a>, and <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>.</p>
+
+</div>
+</div>
+<a id="aeb35994e43b7c8f96044663e6f6fd929" name="aeb35994e43b7c8f96044663e6f6fd929"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb35994e43b7c8f96044663e6f6fd929">&#9670;&#160;</a></span>loops()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html">MotionColorBuilder</a> &amp; eve::animation::MotionColorBuilder::loops </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1animation.html#a6fd515fc95cd748eb3f654b678938c38">MotionLoopMode</a>&#160;</td>
+          <td class="paramname"><em>mode</em> = <code><a class="el" href="namespaceeve_1_1animation.html#a6fd515fc95cd748eb3f654b678938c38a51cfbcff36da74a9fc47f3a5140f99f2">MotionLoopMode::Restart</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Loops. </p>
+
+<p class="reference">References <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="structeve_1_1animation_1_1MotionRuntime_1_1ColorDesc.html#a230703baa8dfd5a6f49e667c1707fa39">eve::animation::MotionRuntime::ColorDesc::loopMode</a>, <a class="el" href="structeve_1_1animation_1_1MotionRuntime_1_1ColorDesc.html#a9e1691166f6a5168c7514e3ccd23697b">eve::animation::MotionRuntime::ColorDesc::loops</a>, and <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>.</p>
+
+</div>
+</div>
+<a id="af1e0abcfe5472224474e501a2aa2e1f9" name="af1e0abcfe5472224474e501a2aa2e1f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1e0abcfe5472224474e501a2aa2e1f9">&#9670;&#160;</a></span>onCancel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html">MotionColorBuilder</a> &amp; eve::animation::MotionColorBuilder::onCancel </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1MotionRuntime.html#ab4f5f3b0c07bf199bd96e93f6e0ce9d4">MotionRuntime::VoidCallback</a>&#160;</td>
+          <td class="paramname"><em>cb</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>On cancel. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1animation_1_1MotionRuntime_1_1ColorDesc.html#a86c34a1877d8d248ce1dfdc9d07cb92a">eve::animation::MotionRuntime::ColorDesc::onCancel</a>.</p>
+
+</div>
+</div>
+<a id="a965a232d0b59ef14f841796b2bef481d" name="a965a232d0b59ef14f841796b2bef481d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a965a232d0b59ef14f841796b2bef481d">&#9670;&#160;</a></span>onComplete()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html">MotionColorBuilder</a> &amp; eve::animation::MotionColorBuilder::onComplete </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1MotionRuntime.html#ab4f5f3b0c07bf199bd96e93f6e0ce9d4">MotionRuntime::VoidCallback</a>&#160;</td>
+          <td class="paramname"><em>cb</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>On complete. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1animation_1_1MotionRuntime_1_1ColorDesc.html#af4d21e39fcb16e54b8af8a24c8f6679d">eve::animation::MotionRuntime::ColorDesc::onComplete</a>.</p>
+
+</div>
+</div>
+<a id="ade29af858d16baa63e3addb470a7fd2d" name="ade29af858d16baa63e3addb470a7fd2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade29af858d16baa63e3addb470a7fd2d">&#9670;&#160;</a></span>onUpdate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html">MotionColorBuilder</a> &amp; eve::animation::MotionColorBuilder::onUpdate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1MotionRuntime.html#a1796f4070d298851d470ba70e67f4202">MotionRuntime::ColorCallback</a>&#160;</td>
+          <td class="paramname"><em>cb</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>On update. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1animation_1_1MotionRuntime_1_1ColorDesc.html#a02cec2449490c39e8a62abb162b261fa">eve::animation::MotionRuntime::ColorDesc::onUpdate</a>.</p>
+
+</div>
+</div>
+<a id="a602ea7bccea546f7e8ef99442c2a32bb" name="a602ea7bccea546f7e8ef99442c2a32bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a602ea7bccea546f7e8ef99442c2a32bb">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1animation_1_1MotionHandle.html">MotionHandle</a> &gt; eve::animation::MotionColorBuilder::run </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1animation_1_1MotionRuntime_1_1ColorDesc.html#a3d95cd0d9ff37b98e009ad6174ccb830">eve::animation::MotionRuntime::ColorDesc::sink</a>, and <a class="el" href="classeve_1_1animation_1_1MotionRuntime.html#a37db4f9adf6fce8f18287438141a7c8e">eve::animation::MotionRuntime::spawnColor()</a>.</p>
+
+</div>
+</div>
+<a id="aa879c3f48030741410e65592ce8018c5" name="aa879c3f48030741410e65592ce8018c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa879c3f48030741410e65592ce8018c5">&#9670;&#160;</a></span>runtime() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1animation_1_1MotionRuntime.html">MotionRuntime</a> &amp; eve::animation::MotionColorBuilder::runtime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a>. </p>
+
+</div>
+</div>
+<a id="a26678925b1d16bd9e502584ede784a71" name="a26678925b1d16bd9e502584ede784a71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26678925b1d16bd9e502584ede784a71">&#9670;&#160;</a></span>runtime() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1MotionRuntime.html">MotionRuntime</a> &amp; eve::animation::MotionColorBuilder::runtime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a>. </p>
+
+</div>
+</div>
+<a id="a7aff65bf651e455db8e700634160d63b" name="a7aff65bf651e455db8e700634160d63b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7aff65bf651e455db8e700634160d63b">&#9670;&#160;</a></span>takeDesc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1animation_1_1MotionRuntime_1_1ColorDesc.html">MotionRuntime::ColorDesc</a> &gt; eve::animation::MotionColorBuilder::takeDesc </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Take desc. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ae6372dde755ec78aeb46aa1da6d85ca1" name="ae6372dde755ec78aeb46aa1da6d85ca1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6372dde755ec78aeb46aa1da6d85ca1">&#9670;&#160;</a></span>to()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1MotionColorBuilder.html">MotionColorBuilder</a> &amp; eve::animation::MotionColorBuilder::to </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1IMotionColorSink.html">IMotionColorSink</a> &amp;&#160;</td>
+          <td class="paramname"><em>sink</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>To. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1animation_1_1MotionRuntime_1_1ColorDesc.html#a3d95cd0d9ff37b98e009ad6174ccb830">eve::animation::MotionRuntime::ColorDesc::sink</a>, and <a class="el" href="Thorns_8cpp.html#a01cc1d590ed8676ab3a5baf653402724">sink</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/animation/<a class="el" href="MotionBuilder_8h.html">MotionBuilder.h</a></li>
+<li>src/modules/animation/<a class="el" href="MotionBuilder_8cpp.html">MotionBuilder.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::detail::StrongUint64&lt; Tag &gt; Class Template Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1detail.html">detail</a></li><li class="navelem"><a class="el" href="classeve_1_1detail_1_1StrongUint64.html">StrongUint64</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1detail_1_1StrongUint64-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::detail::StrongUint64&lt; Tag &gt; Class Template Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="classeve_1_1detail_1_1StrongUint64.html" title="StrongUint64 public API.">StrongUint64</a> public API.  
+ <a href="classeve_1_1detail_1_1StrongUint64.html#details">More...</a></p>
+
+<p><code>#include &lt;StrongUint64.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a7dd65ca6c3587b4f24261c22f6fd50f6" id="r_a7dd65ca6c3587b4f24261c22f6fd50f6"><td class="memItemLeft" align="right" valign="top">constexpr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1StrongUint64.html#a7dd65ca6c3587b4f24261c22f6fd50f6">StrongUint64</a> () noexcept=default</td></tr>
+<tr class="memdesc:a7dd65ca6c3587b4f24261c22f6fd50f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs the zero value.  <br /></td></tr>
+<tr class="separator:a7dd65ca6c3587b4f24261c22f6fd50f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9bd38f6ac670bc1a83f913f2c807bfd1" id="r_a9bd38f6ac670bc1a83f913f2c807bfd1"><td class="memItemLeft" align="right" valign="top">constexpr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1StrongUint64.html#a9bd38f6ac670bc1a83f913f2c807bfd1">StrongUint64</a> (std::uint64_t <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#a4e1ffb51e8e6387410884ff57360300d">value</a>) noexcept</td></tr>
+<tr class="memdesc:a9bd38f6ac670bc1a83f913f2c807bfd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a value explicitly from its underlying integer.  <br /></td></tr>
+<tr class="separator:a9bd38f6ac670bc1a83f913f2c807bfd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e1ffb51e8e6387410884ff57360300d" id="r_a4e1ffb51e8e6387410884ff57360300d"><td class="memItemLeft" align="right" valign="top">constexpr std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1StrongUint64.html#a4e1ffb51e8e6387410884ff57360300d">value</a> () const noexcept</td></tr>
+<tr class="memdesc:a4e1ffb51e8e6387410884ff57360300d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the underlying value at an explicit protocol boundary.  <br /></td></tr>
+<tr class="separator:a4e1ffb51e8e6387410884ff57360300d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac462d732a1c94f60944b884ac9fdc83d" id="r_ac462d732a1c94f60944b884ac9fdc83d"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1StrongUint64.html#ac462d732a1c94f60944b884ac9fdc83d">isZero</a> () const noexcept</td></tr>
+<tr class="memdesc:ac462d732a1c94f60944b884ac9fdc83d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether this value is zero.  <br /></td></tr>
+<tr class="separator:ac462d732a1c94f60944b884ac9fdc83d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a146bfedd1addbdfca60e1cfc9ba562e3" id="r_a146bfedd1addbdfca60e1cfc9ba562e3"><td class="memItemLeft" align="right" valign="top">constexpr std::optional&lt; <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">StrongUint64</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1StrongUint64.html#a146bfedd1addbdfca60e1cfc9ba562e3">incremented</a> () const noexcept</td></tr>
+<tr class="memdesc:a146bfedd1addbdfca60e1cfc9ba562e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the next value, or empty instead of unsigned wraparound.  <br /></td></tr>
+<tr class="separator:a146bfedd1addbdfca60e1cfc9ba562e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:aa0953a6ce6374a85a399e06ef11db5ce" id="r_aa0953a6ce6374a85a399e06ef11db5ce"><td class="memItemLeft" align="right" valign="top">static constexpr <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">StrongUint64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1StrongUint64.html#aa0953a6ce6374a85a399e06ef11db5ce">zero</a> () noexcept</td></tr>
+<tr class="memdesc:aa0953a6ce6374a85a399e06ef11db5ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the zero value for this strong type.  <br /></td></tr>
+<tr class="separator:aa0953a6ce6374a85a399e06ef11db5ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a17f66c421da7e3a0ea56d04229a61b7c" id="r_a17f66c421da7e3a0ea56d04229a61b7c"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1StrongUint64.html#a17f66c421da7e3a0ea56d04229a61b7c">operator==</a> (const <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">StrongUint64</a> &amp;, const <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">StrongUint64</a> &amp;) noexcept=default</td></tr>
+<tr class="memdesc:a17f66c421da7e3a0ea56d04229a61b7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator ==.  <br /></td></tr>
+<tr class="separator:a17f66c421da7e3a0ea56d04229a61b7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8912eab3d4373d770d9a0802cc1486a1" id="r_a8912eab3d4373d770d9a0802cc1486a1"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1detail_1_1StrongUint64.html#a8912eab3d4373d770d9a0802cc1486a1">operator&lt;=&gt;</a> (const <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">StrongUint64</a> &amp;, const <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">StrongUint64</a> &amp;) noexcept=default</td></tr>
+<tr class="memdesc:a8912eab3d4373d770d9a0802cc1486a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator &lt;=&gt;.  <br /></td></tr>
+<tr class="separator:a8912eab3d4373d770d9a0802cc1486a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename Tag&gt;<br />
+class eve::detail::StrongUint64&lt; Tag &gt;</div><p><a class="el" href="classeve_1_1detail_1_1StrongUint64.html" title="StrongUint64 public API.">StrongUint64</a> public API. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a7dd65ca6c3587b4f24261c22f6fd50f6" name="a7dd65ca6c3587b4f24261c22f6fd50f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7dd65ca6c3587b4f24261c22f6fd50f6">&#9670;&#160;</a></span>StrongUint64() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">eve::detail::StrongUint64</a>&lt; Tag &gt;::StrongUint64 </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs the zero value. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#a146bfedd1addbdfca60e1cfc9ba562e3">eve::detail::StrongUint64&lt; Tag &gt;::incremented()</a>.</p>
+
+</div>
+</div>
+<a id="a9bd38f6ac670bc1a83f913f2c807bfd1" name="a9bd38f6ac670bc1a83f913f2c807bfd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9bd38f6ac670bc1a83f913f2c807bfd1">&#9670;&#160;</a></span>StrongUint64() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">eve::detail::StrongUint64</a>&lt; Tag &gt;::StrongUint64 </td>
+          <td>(</td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a value explicitly from its underlying integer. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a146bfedd1addbdfca60e1cfc9ba562e3" name="a146bfedd1addbdfca60e1cfc9ba562e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a146bfedd1addbdfca60e1cfc9ba562e3">&#9670;&#160;</a></span>incremented()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::optional&lt; <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">StrongUint64</a> &gt; <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">eve::detail::StrongUint64</a>&lt; Tag &gt;::incremented </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the next value, or empty instead of unsigned wraparound. </p>
+<p>Constructs a <a class="el" href="classeve_1_1detail_1_1StrongUint64.html" title="StrongUint64 public API.">StrongUint64</a>.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#a7dd65ca6c3587b4f24261c22f6fd50f6">eve::detail::StrongUint64&lt; Tag &gt;::StrongUint64()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1SimulationClock.html#aa0752096ce2e6aca7c67f482d1eb28e0">eve::SimulationClock::advance()</a>, <a class="el" href="classeve_1_1game__event_1_1GameEventLog.html#a69b438fb6fd349d328d294158f167d60">eve::game_event::GameEventLog::append()</a>, <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a3b8006f38c7571926474ee21fe01c1b8">eve::definitions::DefinitionRegistry::clearEvents()</a>, <a class="el" href="classeve_1_1policyregistry_1_1PolicyRegistry.html#a9c1a957db983bbffcaa932847077bcf4">eve::policyregistry::PolicyRegistry::clearEvents()</a>, <a class="el" href="classeve_1_1policyregistry_1_1PolicyRegistry.html#a6b24e65326a6fdc4664cfcea1ad5927a">eve::policyregistry::PolicyRegistry::enable()</a>, <a class="el" href="classeve_1_1policyregistry_1_1PolicyRegistry.html#a9b555a31c4f5bc7fdcbecf903a1301c9">eve::policyregistry::PolicyRegistry::insert()</a>, <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a1fcbe8a37fb186068fc0cd9dbfd897fb">eve::definitions::DefinitionRegistry::insert()</a>, <a class="el" href="namespaceeve_1_1animation_1_1detail.html#a3330f88eed4274b65cef6225d9d62da2">eve::animation::detail::legacyStep()</a>, <a class="el" href="classeve_1_1building_1_1BuildingGarrisonContainerAdapter.html#ab1a6a5c16a27cbdb922464ec5bafd456">eve::building::BuildingGarrisonContainerAdapter::prepare()</a>, <a class="el" href="classeve_1_1card_1_1CardContainerAdapter.html#acb00cd71cfc58971b137da5d5cd1e65d">eve::card::CardContainerAdapter::prepare()</a>, <a class="el" href="classeve_1_1inventory_1_1InventoryContainerAdapter.html#a30cfec69571c95b5bf9cb97f0eb4e788">eve::inventory::InventoryContainerAdapter::prepare()</a>, <a class="el" href="classeve_1_1vehicle_1_1VehicleSeatContainerAdapter.html#a3ba606c9af7911a5599b3cad24dad240">eve::vehicle::VehicleSeatContainerAdapter::prepare()</a>, <a class="el" href="classeve_1_1policyregistry_1_1PolicyRegistry.html#ac16d3f4c487a2d822c9d8ed1ecfbf211">eve::policyregistry::PolicyRegistry::remove()</a>, <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a6d8c8b365f9a2af1bf5091502412bd97">eve::definitions::DefinitionRegistry::remove()</a>, <a class="el" href="classeve_1_1policyregistry_1_1PolicyRegistry.html#a31a79d13d1217105fe4b575eba633b8e">eve::policyregistry::PolicyRegistry::replace()</a>, <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html#a63011fb434c0c76c986ec1654f74bc71">eve::definitions::DefinitionRegistry::replace()</a>, <a class="el" href="classeve_1_1container_1_1TransferService.html#abc91b360528970029482ed770d06416b">eve::container::TransferService::transfer()</a>, <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#a853f45fb7342276c3cc034d6694f5aca">eve::effects::EffectContainer::update()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#a49522edddf682de4c7ade640c58462a4">eve::animation::Animation::update()</a>, <a class="el" href="classeve_1_1animation_1_1AnimPlayer.html#a5b36951ee92ed42666f993fc157805ca">eve::animation::AnimPlayer::update()</a>, and <a class="el" href="classeve_1_1animation_1_1AnimStateMachine.html#a3c858d2a120764faec211054e03f1605">eve::animation::AnimStateMachine::update()</a>.</p>
+
+</div>
+</div>
+<a id="ac462d732a1c94f60944b884ac9fdc83d" name="ac462d732a1c94f60944b884ac9fdc83d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac462d732a1c94f60944b884ac9fdc83d">&#9670;&#160;</a></span>isZero()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr bool <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">eve::detail::StrongUint64</a>&lt; Tag &gt;::isZero </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns whether this value is zero. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1detail_1_1EventLogValidator.html#acf22bab2986c472f0b95a74e498abc06">eve::detail::EventLogValidator::accept()</a>, <a class="el" href="classeve_1_1game__event_1_1GameEventLog.html#a69b438fb6fd349d328d294158f167d60">eve::game_event::GameEventLog::append()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeHandoff.html#a1ae27ddae6a1c83637447478b997aee5">eve::map_rts_spawn::RTSRuntimeHandoff::capture()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnWorld.html#a6ebf4950dcc2c586e0d6812e2c7ff5b1">eve::spawn::SpawnWorld::capture()</a>, <a class="el" href="classeve_1_1rts_1_1RTSCombatArchive.html#a1102c2daefca340f126e0244f2474381">eve::rts::RTSCombatArchive::capture()</a>, <a class="el" href="classeve_1_1rts_1_1RTSFrameArchive.html#a77b951a035ccc8f2b2f9a258df73a7b7">eve::rts::RTSFrameArchive::capture()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingInputSystem.html#ac1cd7dd550cda7077060b357e9e21234">eve::climbing::ClimbingInputSystem::consume()</a>, <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#ad009c1ee9989e5491b4d6a8a91e2f250">eve::definition::InstanceIdentity::create()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a1c4be8638fbddf583db252ac2967c9f9">eve::climbing::driveClimbingGraph()</a>, <a class="el" href="classeve_1_1action_1_1PlayerAbilityIntentQueue.html#a1530e15903bf5bc6d8d070df1222f34e">eve::action::PlayerAbilityIntentQueue::enqueue()</a>, <a class="el" href="classeve_1_1detail_1_1EventLogValidator.html#ae6586f0911e2186403c73f3368028166">eve::detail::EventLogValidator::finish()</a>, <a class="el" href="structeve_1_1definition_1_1DefinitionHandle.html#a2b2acb7923f7c519373421d6505eb719">eve::definition::DefinitionHandle::isValid()</a>, <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#a72b9c0a8379a914016cff613fb16c5ae">eve::definition::InstanceIdentity::isValid()</a>, <a class="el" href="structeve_1_1VersionedRegistry_1_1Handle.html#ae7e3a6f3bc6966a7be95726b58d23c0f">eve::VersionedRegistry&lt; Key, Value, EventData, Compare &gt;::Handle::isValid()</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#a0954585dd09318bb8f826e4d8dddcc60">eve::spawn::SpawnWorld::Impl::isValid()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#aa7f73a7a5556963cc43bed3841351e1f">eve::animation::MontagePlayer::play()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#aee1b8bdd59aa28c43e051376b9db3e00">eve::animation::MontagePlayer::rebindExecution()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#abc2c2e4c23116690b3e978e6e5074d9a">eve::climbing::ClimbingAnchorGraphInstance::releaseOccupant()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#aa97f3b4200a61a826a04f5767654cd91">eve::climbing::ClimbingAnchorGraphInstance::reserve()</a>, <a class="el" href="classeve_1_1policyregistry_1_1PolicyRegistry.html#a74a10c7aa2e001d10921ffb841873be2">eve::policyregistry::PolicyRegistry::restoreJson()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#ae97eedbd83531fd73aec2da393ca90ca">eve::climbing::ClimbingAnchorGraphInstance::restoreReservation()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a62277560b5cedff4db28dbe424d9a894">eve::climbing::ClimbingRuntime::tryBeginAnchor()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingServiceSelectionSystem.html#af1fe296cdc366a120763265c99bce526">eve::climbing::ClimbingServiceSelectionSystem::tryStart()</a>, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl.html#aafcbfda60fc95390d45d823eea7cef5e">eve::rts_spawn::RTSSpawnFactory::Impl::validate()</a>, and <a class="el" href="namespaceeve_1_1detail.html#ac8b39de1953caa99534202fb3bc9bbe2">eve::detail::validateRegistryNextSequence()</a>.</p>
+
+</div>
+</div>
+<a id="a4e1ffb51e8e6387410884ff57360300d" name="a4e1ffb51e8e6387410884ff57360300d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e1ffb51e8e6387410884ff57360300d">&#9670;&#160;</a></span>value()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::uint64_t <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">eve::detail::StrongUint64</a>&lt; Tag &gt;::value </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the underlying value at an explicit protocol boundary. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#a286810802396bc13a48ba178c886e7db">eve::action::AbilityRuntime::activate()</a>, <a class="el" href="classeve_1_1combat_1_1CombatCharacterRuntime.html#a7837f89cd35687ee15c5d67801055a0d">eve::combat::CombatCharacterRuntime::advance()</a>, <a class="el" href="classeve_1_1combat_1_1HitFeelRuntime.html#a670289ee6b97bc8b7d8560d41a34e8aa">eve::combat::HitFeelRuntime::advance()</a>, <a class="el" href="classeve_1_1logistics_1_1Logistics.html#aa07a0e58625cf3f40871110016984914">eve::logistics::Logistics::advance()</a>, <a class="el" href="classeve_1_1SimulationClock.html#aa0752096ce2e6aca7c67f482d1eb28e0">eve::SimulationClock::advance()</a>, <a class="el" href="classeve_1_1logistics_1_1Logistics.html#a307434d249025bfa735f2a2945490e75">eve::logistics::Logistics::advance()</a>, <a class="el" href="classeve_1_1combat_1_1MeleeHitRuntime.html#ac71fc5bc6ad8007eec5a9c078a4e4109">eve::combat::MeleeHitRuntime::advance()</a>, <a class="el" href="classeve_1_1physics_1_1trajectory_1_1TrajectoryCollisionRuntime.html#a4149b0b86609a869777df2a038416cf8">eve::physics::trajectory::TrajectoryCollisionRuntime::advance()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#a2db69e37acdbebe4147e6eae62981e79">eve::production::WorkQueue::advanceTo()</a>, <a class="el" href="classeve_1_1pixelworld__replay_1_1PixelReplayLog.html#a7fc5c993ccc6e384cb7aa55c20a2674d">eve::pixelworld_replay::PixelReplayLog::append()</a>, <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a8df79739a3821ea7502a28af1605ea4e">eve::pixelworld::PixelWorld::applyChunkBatch()</a>, <a class="el" href="classeve_1_1scene__editor_1_1ScriptComponentOperationTarget.html#a2ddcc7846797898a840d280c6cf9b3a2">eve::scene_editor::ScriptComponentOperationTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1editor_1_1EditorPropertyModel.html#a65b52176c3517a83c3aca9d0f79c34e7">eve::editor::EditorPropertyModel::beginTransaction()</a>, <a class="el" href="namespaceeve_1_1asset.html#a27b5a30023e699c4aa19341a4f59abb0">eve::asset::buildEvpack()</a>, <a class="el" href="classeve_1_1animation_1_1AnimStateMachine.html#a3a4c6935f390e036daa7dabfa74870f4">eve::animation::AnimStateMachine::captureState()</a>, <a class="el" href="classeve_1_1game__event_1_1GameEventLog.html#a57cdd5a3ece69dc1f1e6d78ec435dba9">eve::game_event::GameEventLog::clearBefore()</a>, <a class="el" href="namespaceeve_1_1climbing.html#adafd0fba63f97e395ba89537761c5b3a">eve::climbing::climbingEventValue()</a>, <a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl_1_1Prepared.html#a39aa44edfeb4a6746df2696a3104a116">eve::rpg_spawn::RPGSpawnFactory::Impl::Prepared::commit()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeSetResourceAccount.html#a729836605deceab27e211df551adfc1b">eve::attributes::AttributeSetResourceAccount::commit()</a>, <a class="el" href="classeve_1_1economy_1_1EconomyLedgerResourceAccount.html#aef76e704b0bf4e42bf887fabab89e172">eve::economy::EconomyLedgerResourceAccount::commit()</a>, <a class="el" href="classeve_1_1inventory_1_1InventoryResourceAccount.html#a8f69984af682e75a5a60919eb2bb1080">eve::inventory::InventoryResourceAccount::commit()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeSetResourceAccount.html#a7942110444fe9f81d97d0ab1dc859c2b">eve::attributes::AttributeSetResourceAccount::credit()</a>, <a class="el" href="classeve_1_1economy_1_1EconomyLedgerResourceAccount.html#acb27a78e27b3a105e5b62f12a8b3c183">eve::economy::EconomyLedgerResourceAccount::credit()</a>, <a class="el" href="classeve_1_1inventory_1_1InventoryResourceAccount.html#a5df5dfa128a150b2c81afe3bc691b3cb">eve::inventory::InventoryResourceAccount::credit()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeSetResourceAccount.html#ada2f03a85813a73da2100a22022c2919">eve::attributes::AttributeSetResourceAccount::debit()</a>, <a class="el" href="classeve_1_1economy_1_1EconomyLedgerResourceAccount.html#a2767d526932c3a943fbef5e84ef707ab">eve::economy::EconomyLedgerResourceAccount::debit()</a>, <a class="el" href="classeve_1_1inventory_1_1InventoryResourceAccount.html#a21a6e8927abd76f366ff235e22dc48b6">eve::inventory::InventoryResourceAccount::debit()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#ad405298d2eb9446778f047788ae36616">eve::production::WorkQueue::diagnose()</a>, <a class="el" href="classeve_1_1particles__graphics__editing_1_1ParticleEmitterOffscreenPresenter.html#a0855b598956b48102d52f69b5cd9f28e">eve::particles_graphics_editing::ParticleEmitterOffscreenPresenter::draw()</a>, <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#a0e337e7c920712e8556d982ba39cbe2d">eve::effects::EffectContainer::encodeState()</a>, <a class="el" href="classeve_1_1action_1_1input_1_1ActionInputBuffer.html#a40d81737d075ba150eeeeab96c41a61d">eve::action::input::ActionInputBuffer::expire()</a>, <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#acf13be28c15046ae96036af51af729f2">eve::action::AbilityRuntime::grant()</a>, <a class="el" href="classeve_1_1SnapshotMigrationChain.html#a4dfc47637722bd1ba390f828dd09eb83">eve::SnapshotMigrationChain::migrate()</a>, <a class="el" href="classeve_1_1game__event_1_1GameEventLog.html#aabeb132dbb9191ae404d23dc3153f8f3">eve::game_event::GameEventLog::querySequence()</a>, <a class="el" href="classeve_1_1rts_1_1RTSCommandLog.html#ad2dfbb3a1d96477886611f349315d073">eve::rts::RTSCommandLog::queue()</a>, <a class="el" href="classeve_1_1pixelworld__replay_1_1PixelReplayLog.html#aff8ddb8e11d1130021ed742e3e6fc3f4">eve::pixelworld_replay::PixelReplayLog::replay()</a>, <a class="el" href="classeve_1_1attributes_1_1AttributeSetResourceAccount.html#ab90ea5c712ec792a57c4d1cd46c9cbd2">eve::attributes::AttributeSetResourceAccount::reserve()</a>, <a class="el" href="classeve_1_1economy_1_1EconomyLedgerResourceAccount.html#ae51386d98ee1a86e6c137d98d4918d9e">eve::economy::EconomyLedgerResourceAccount::reserve()</a>, <a class="el" href="classeve_1_1inventory_1_1InventoryResourceAccount.html#a0c9ade406adfb29dad7a5676a47cc3df">eve::inventory::InventoryResourceAccount::reserve()</a>, <a class="el" href="classeve_1_1physics_1_1World.html#a8e2101588809df071df0929a441e02c7">eve::physics::World::restore()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a468942dd864cd64469e49809aa671f6d">eve::physics::World3D::restore()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#abbd32a7427d69e05b2bf4ce201d59191">eve::climbing::ClimbingRuntime::restore()</a>, <a class="el" href="classeve_1_1policyregistry_1_1PolicyRegistry.html#a74a10c7aa2e001d10921ffb841873be2">eve::policyregistry::PolicyRegistry::restoreJson()</a>, <a class="el" href="namespaceeve.html#a5efbcc1ad7cbdae3a3b570fc48afa51e">eve::restoreScriptComponents()</a>, <a class="el" href="classeve_1_1game__event_1_1GameEventLog.html#aa02bcfccd13a69df83f965a28a8532b1">eve::game_event::GameEventLog::restoreSnapshot()</a>, <a class="el" href="classeve_1_1pixelworld__replay_1_1PixelReplayLog.html#af7ac63c58e1c38760210bc4a9b82f9a9">eve::pixelworld_replay::PixelReplayLog::restoreSnapshot()</a>, <a class="el" href="classeve_1_1game__event_1_1EventConsumer.html#a2c7710cf02360ac80075e85aa412dc99">eve::game_event::EventConsumer::seek()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#a0f9a9cafef6172984b3ae9f776674f5d">eve::production::WorkQueue::snapshot()</a>, <a class="el" href="classeve_1_1game__event_1_1GameEventLog.html#a7d0a61733ff5d5d2a4747a0b1f8a55c6">eve::game_event::GameEventLog::snapshotJson()</a>, <a class="el" href="classeve_1_1rts_1_1RTSLockstep.html#a36e5601616b8322619b4f9429d3c0cb5">eve::rts::RTSLockstep::step()</a>, <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#ab806b1858bb07beaf74ee460a0b9fe06">eve::action::AbilityRuntime::step()</a>, <a class="el" href="classeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend.html#aa5c5450944d9b26f63a19dfb657109f4">eve::scene_editor::ScenePhysicsPlacementBackend::step()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingInputSystem.html#a798542b057cbe420a13e7e0b53c9f534">eve::climbing::ClimbingInputSystem::submit()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a62277560b5cedff4db28dbe424d9a894">eve::climbing::ClimbingRuntime::tryBeginAnchor()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#acf0f8ecd6ea47fd6942c3f606d90e9a4">eve::climbing::ClimbingRuntime::tryBeginPredicted()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingServiceSelectionSystem.html#af1fe296cdc366a120763265c99bce526">eve::climbing::ClimbingServiceSelectionSystem::tryStart()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a538586303a3c77aa9422b8449e228fd0">eve::action::ActionTimeline::validate()</a>, and <a class="el" href="classeve_1_1editor_1_1EditorPropertyModel.html#aeaa33ab1f0019f8047bbd1a9b7a805ad">eve::editor::EditorPropertyModel::write()</a>.</p>
+
+</div>
+</div>
+<a id="aa0953a6ce6374a85a399e06ef11db5ce" name="aa0953a6ce6374a85a399e06ef11db5ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0953a6ce6374a85a399e06ef11db5ce">&#9670;&#160;</a></span>zero()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static constexpr <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">StrongUint64</a> <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">eve::detail::StrongUint64</a>&lt; Tag &gt;::zero </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the zero value for this strong type. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1climbing_1_1ClimbingServiceSelectionSystem.html#af1fe296cdc366a120763265c99bce526">eve::climbing::ClimbingServiceSelectionSystem::tryStart()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a8912eab3d4373d770d9a0802cc1486a1" name="a8912eab3d4373d770d9a0802cc1486a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8912eab3d4373d770d9a0802cc1486a1">&#9670;&#160;</a></span>operator&lt;=&gt;</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr auto operator&lt;=&gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">StrongUint64</a>&lt; Tag &gt; &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">StrongUint64</a>&lt; Tag &gt; &amp;&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator &lt;=&gt;. </p>
+
+</div>
+</div>
+<a id="a17f66c421da7e3a0ea56d04229a61b7c" name="a17f66c421da7e3a0ea56d04229a61b7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17f66c421da7e3a0ea56d04229a61b7c">&#9670;&#160;</a></span>operator==</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Tag &gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr bool operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">StrongUint64</a>&lt; Tag &gt; &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">StrongUint64</a>&lt; Tag &gt; &amp;&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator ==. </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/engine/common/<a class="el" href="StrongUint64_8h.html">StrongUint64.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

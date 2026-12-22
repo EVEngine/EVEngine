@@ -1,0 +1,203 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editor::UiSkinPreviewPlanner Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editor.html">editor</a></li><li class="navelem"><a class="el" href="classeve_1_1editor_1_1UiSkinPreviewPlanner.html">UiSkinPreviewPlanner</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1editor_1_1UiSkinPreviewPlanner-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editor::UiSkinPreviewPlanner Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Builds deterministic text/texture commands without touching runtime graphics.  
+ <a href="classeve_1_1editor_1_1UiSkinPreviewPlanner.html#details">More...</a></p>
+
+<p><code>#include &lt;EditorUiSkinPreview.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aa24b7745b10cf1019b0ff7ee8b0fe2c3" id="r_aa24b7745b10cf1019b0ff7ee8b0fe2c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1editor_1_1UiSkinDrawPlan.html">UiSkinDrawPlan</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1UiSkinPreviewPlanner.html#aa24b7745b10cf1019b0ff7ee8b0fe2c3">build</a> (const <a class="el" href="namespaceeve_1_1editor.html#a2ba7bc866e2475e1152019ee07ac1feb">UiDocumentTarget</a> &amp;<a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, const <a class="el" href="namespaceeve_1_1editor.html#a2f1fed06f9657b6ef61ba51ef981baba">UiPreviewSnapshot</a> &amp;preview, const <a class="el" href="classeve_1_1editor_1_1IUiSkinAssetResolver.html">IUiSkinAssetResolver</a> &amp;assets) const</td></tr>
+<tr class="memdesc:aa24b7745b10cf1019b0ff7ee8b0fe2c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve assets and fit/clamp widget content against a layout preview.  <br /></td></tr>
+<tr class="separator:aa24b7745b10cf1019b0ff7ee8b0fe2c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Builds deterministic text/texture commands without touching runtime graphics. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="aa24b7745b10cf1019b0ff7ee8b0fe2c3" name="aa24b7745b10cf1019b0ff7ee8b0fe2c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa24b7745b10cf1019b0ff7ee8b0fe2c3">&#9670;&#160;</a></span>build()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1editor_1_1UiSkinDrawPlan.html">UiSkinDrawPlan</a> eve::editor::UiSkinPreviewPlanner::build </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editor.html#a2ba7bc866e2475e1152019ee07ac1feb">UiDocumentTarget</a> &amp;&#160;</td>
+          <td class="paramname"><em>document</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editor.html#a2f1fed06f9657b6ef61ba51ef981baba">UiPreviewSnapshot</a> &amp;&#160;</td>
+          <td class="paramname"><em>preview</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1editor_1_1IUiSkinAssetResolver.html">IUiSkinAssetResolver</a> &amp;&#160;</td>
+          <td class="paramname"><em>assets</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolve assets and fit/clamp widget content against a layout preview. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#a4381edda634156ead0236fde6ec95c53">eve::editor::UiSkinDrawCommand::a</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#a36c82893219a65a5b0cc9a70e7d88573">eve::editor::UiSkinDrawCommand::asset</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#ade7c71a1712d4314d3be95f7f51ee869">eve::editor::UiSkinDrawCommand::b</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#ac4dfc96ce0b52c167f1beb596c8d1d81">eve::editor::UiSkinDrawCommand::clipHeight</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#a353f2ee510cc11c5619130ee37ced573">eve::editor::UiSkinDrawCommand::clipWidth</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#a39a633b2635defa51553ecb095ce76ef">eve::editor::UiSkinDrawCommand::clipX</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#a989beb334318f811a6303f66ecf02ddc">eve::editor::UiSkinDrawCommand::clipY</a>, <a class="el" href="PluginProject_8cpp.html#a626fbf21737ffee7b3c1dbc7af729378">diagnostic</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawPlan.html#a66e17b0e2fc1d7c8ec156d398ef6741a">eve::editor::UiSkinDrawPlan::diagnostics</a>, <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, <a class="el" href="structeve_1_1ui__editing_1_1UiPreviewSnapshot.html#ab0ddfa3efe675db6cb6ce9d1e3a211d6">eve::ui_editing::UiPreviewSnapshot::documentRevision</a>, <a class="el" href="classeve_1_1UuidIdAdapter.html#a82d79968b13fa397d4d5b950b4bc8db9">eve::UuidIdAdapter&lt; Tag &gt;::empty()</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1editor_1_1IUiSkinAssetResolver.html#aa59b781bbe540af80fe7eea5c2ee4f9c">eve::editor::IUiSkinAssetResolver::font()</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#a45d076920db437a3b1841ffa5699bcb9">eve::editor::UiSkinDrawCommand::fontSize</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#a815a7426e04d690fb329dcc8b25b7e39">eve::editor::UiSkinDrawCommand::g</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#aea5dcc84b7fd304f842ccf0936086c99">eve::editor::UiSkinDrawCommand::height</a>, <a class="el" href="namespaceeve_1_1editor.html#ad73c66d26a307aca0b7a76dc0c12e020abe53a0541a6d36f6ecb879fa2c584b08">eve::editor::Image</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#ae2a07a46a4796b55904ed95ae51373da">eve::editor::UiSkinDrawCommand::kind</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#a271a3782a9e53d20ee017f07e00dd727">eve::ui_editing::UiStyleValue::paddingLeft</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#a6ba488aeef45fe1a9cd799b8d8be54c0">eve::editor::UiSkinDrawCommand::r</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="namespaceeve_1_1editing.html#abe147b990ec88e4155971b7836bad852">eve::editing::ruleDiagnostic()</a>, <a class="el" href="structeve_1_1ui__editing_1_1UiPreviewSnapshot.html#ad1f1228956ff953dc3a82c4d5279ca77">eve::ui_editing::UiPreviewSnapshot::status</a>, <a class="el" href="structeve_1_1ui__editing_1_1UiWidgetSnapshot.html#ad1c162d45957a15e48c97a6a5ab99515">eve::ui_editing::UiWidgetSnapshot::style</a>, <a class="el" href="namespaceeve_1_1editor.html#ad73c66d26a307aca0b7a76dc0c12e020a9dffbf69ffba8bc38bc4e01abf4b1675">eve::editor::Text</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#aa1e9761005f0871b03235738f4b53873">eve::editor::UiSkinDrawCommand::text</a>, <a class="el" href="classeve_1_1editor_1_1IUiSkinAssetResolver.html#affa5c14dff68cc5e1dafc9bd68f78c8c">eve::editor::IUiSkinAssetResolver::texture()</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#a81f0e7a944a8fe4e04beba8aa3ea1a5b">eve::editor::UiSkinDrawCommand::u0</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#ad782fcc61c08ca358f2444d2e98d45d9">eve::editor::UiSkinDrawCommand::u1</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#a8f11286b485e846f9cf73587aaea37a7">eve::editor::UiSkinDrawCommand::v0</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#a52877629279fd03983dae458aa2138f4">eve::editor::UiSkinDrawCommand::v1</a>, <a class="el" href="classeve_1_1UuidIdAdapter.html#a454c688b892e6145fcad80d0a26a9018">eve::UuidIdAdapter&lt; Tag &gt;::value()</a>, <a class="el" href="TileConfig_8cpp.html#aa54a57ae048476d840caf6d4d2c47aa3">visible</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#a84f81e1b25427f8415890a222ec48b30">eve::editor::UiSkinDrawCommand::widget</a>, <a class="el" href="ui_2EditorHost_8cpp.html#a4b9905e37d3ddd8f7162d819b21f8555">widget</a>, <a class="el" href="structeve_1_1ui__editing_1_1UiPreviewSnapshot.html#a19751f613bbc3f9adc94d37fcd80c307">eve::ui_editing::UiPreviewSnapshot::widgets</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#aad82c0eabf7844dd5dc4bfa2f0753c38">eve::editor::UiSkinDrawCommand::width</a>, <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#af123a8e55f39d4e54ab85d41e0247e18">eve::editor::UiSkinDrawCommand::x</a>, and <a class="el" href="structeve_1_1editor_1_1UiSkinDrawCommand.html#a0a800ff37233dfc7c6093e5c5b34a441">eve::editor::UiSkinDrawCommand::y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1UiOffscreenPreviewRenderer.html#a4b25b09d77971483b87711c24fc06b95">eve::editor::UiOffscreenPreviewRenderer::render()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/ui/editor/<a class="el" href="EditorUiSkinPreview_8h.html">EditorUiSkinPreview.h</a></li>
+<li>src/modules/ui/editor/<a class="el" href="EditorUiSkinPreview_8cpp.html">EditorUiSkinPreview.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/procgen/road/RoadBakeFacilityLinks.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_b9cecc0e175b6763f5f5f897464db2c3.html">procgen</a></li><li class="navelem"><a class="el" href="dir_eae28a20e025a9c7686e9c0b6d57b77b.html">road</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">RoadBakeFacilityLinks.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="RoadAuthoringInternal_8h.html">procgen/road/RoadAuthoringInternal.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="RoadBakeInternal_8h.html">procgen/road/RoadBakeInternal.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="RoadConnectionInternal_8h.html">procgen/road/RoadConnectionInternal.h</a>&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;optional&gt;</code><br />
+<code>#include &lt;set&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1procgen" id="r_namespaceeve_1_1procgen"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html">eve::procgen</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1procgen_1_1road" id="r_namespaceeve_1_1procgen_1_1road"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1road.html">eve::procgen::road</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1procgen_1_1road_1_1detail" id="r_namespaceeve_1_1procgen_1_1road_1_1detail"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html">eve::procgen::road::detail</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a991b63b9a183a7df29e0fdc8088ebebd" id="r_a991b63b9a183a7df29e0fdc8088ebebd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a991b63b9a183a7df29e0fdc8088ebebd">eve::procgen::road::detail::validateFacilityRoutes</a> (const <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html">RoadNetwork</a> &amp;network, const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadNode.html">RoadNode</a> &amp;<a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>)</td></tr>
+<tr class="memdesc:a991b63b9a183a7df29e0fdc8088ebebd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate explicit one-to-one routes, compatible sections and live incident endpoint ownership.  <br /></td></tr>
+<tr class="separator:a991b63b9a183a7df29e0fdc8088ebebd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5690ab103af1ea512aeef47c68c4868" id="r_ab5690ab103af1ea512aeef47c68c4868"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#ab5690ab103af1ea512aeef47c68c4868">eve::procgen::road::detail::isFacilityContinued</a> (const <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html">RoadNetwork</a> &amp;network, std::uint32_t <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadEdge.html">RoadEdge</a> &amp;<a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadContinuousFacility.html">RoadContinuousFacility</a> &amp;<a class="el" href="RoadBakeFacilityLinks_8cpp.html#a9ae02dc300d73b30aefad9514dc7c18c">facility</a>)</td></tr>
+<tr class="memdesc:ab5690ab103af1ea512aeef47c68c4868"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query compatible degree-two facility continuation; no retained peer pointer.  <br /></td></tr>
+<tr class="separator:ab5690ab103af1ea512aeef47c68c4868"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a544392cf97e0c2928ff49ec4f007a9cc" id="r_a544392cf97e0c2928ff49ec4f007a9cc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a544392cf97e0c2928ff49ec4f007a9cc">eve::procgen::road::detail::bakeFacilityContinuations</a> (<a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a55139a87ffac9b4f63e8c424b9d090b1">mesh</a>, const <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html">RoadNetwork</a> &amp;network, const <a class="el" href="structeve_1_1procgen_1_1road_1_1RoadBakeOptions.html">RoadBakeOptions</a> &amp;<a class="el" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>, const std::unordered_set&lt; std::uint32_t &gt; &amp;activeNodes)</td></tr>
+<tr class="memdesc:a544392cf97e0c2928ff49ec4f007a9cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill compatible continuous-facility gaps across active degree-two junction sockets.  <br /></td></tr>
+<tr class="separator:a544392cf97e0c2928ff49ec4f007a9cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="adda0ba751e9c4d6c1129871ea6259f54" name="adda0ba751e9c4d6c1129871ea6259f54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adda0ba751e9c4d6c1129871ea6259f54">&#9670;&#160;</a></span>edge</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const RoadEdge* edge</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1combat_1_1ComboGraph.html#a1c3d4d164fd19c0905d460a8b96c19ad">eve::combat::ComboGraph::addEdge()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#a8df1eb7f9bc72d18945e84b66b521ce5">eve::procgen::road::RoadNetwork::addEdge()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a98233045ad3591cb8bacd4b67a9ad38f">eve::procgen::road::detail::addLaneMarkings()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a4d78ee7e714533007d3ce7e4d1d65873">eve::graphics::allocateAdaptiveCascadeResolutions()</a>, <a class="el" href="structeve_1_1building_1_1PlacementSystem_1_1PatternPreview.html#a1f97d3906c88db494823ea71ea466f0a">eve::building::PlacementSystem::PatternPreview::anchorCount()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a66f18fce84c432d9f0e556a102719415">eve::procgen_editing::RoadNetworkEditTarget::applyDomainOperation()</a>, <a class="el" href="classeve_1_1physics_1_1GeometryCollectionInstance.html#a12f752b23951c1953ca39e574d68e181">eve::physics::GeometryCollectionInstance::applyField()</a>, <a class="el" href="namespaceeve_1_1procgen__editing.html#a2fa874afabb74dd7feca0c28c3773f46">eve::procgen_editing::applyHeightmapBrush()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#ae14224ed8e4c1ea3bc6f84d9983a4322">eve::procgen::road::applyRailwayRoadType()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a1bcee8bb3654fd5cd9c6e46c5d1de1e8">eve::procgen::road::detail::asphaltHalfWidth()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a5e855ea877e5fd12ccc0b1f49afe4555">eve::procgen::road::detail::authoredOutwardDirection()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#ac038b21e0e262b4ac9050a93998f8c9f">eve::procgen::road::detail::bakeContinuousFacilities()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#aa22be4b1638bddbabf50394a540d6c27">eve::procgen::road::detail::bakeEdgeGeometry()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a544392cf97e0c2928ff49ec4f007a9cc">eve::procgen::road::detail::bakeFacilityContinuations()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a4b7cdbae54ceca6e85ef5d7fd8655e00">eve::procgen::road::detail::bakeJunction()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#ab85f3ed2c50685b1ab8be6e0c8675ac7">eve::procgen::road::detail::bakePlacementPoints()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a6ab9c6afb968cb8c472d65718ab4c067">eve::procgen::road::bakeRoadNetwork()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#ad9fb14050c5c3f0e267566d5621e9b09">eve::procgen::road::bakeRoadNetworkRecipe()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a0fe1b6ea3503210011a0858a0dacdba1">eve::procgen::road::detail::bakeStructuralGeometry()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#aaab865f5ee04268e801bee2021b932ff">eve::procgen::road::detail::bakeTrafficControlPoints()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a522e735ab7369a4e5e5f214d31650f3a">eve::procgen::road::detail::bakeTurnOverlays()</a>, <a class="el" href="namespaceeve_1_1asset__graphics.html#a2687fa8ebbad3d4f32dfaa610811e764">eve::asset_graphics::bakeVegetationSceneChannel()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1spawn.html#a18288882ca01373f06b5f5c48615100d">eve::stylize::pixelfx::spawn::bodyOf()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#af744c01c316e54cfbbad001ff17fb5d8">eve::stylize::pixelfx::brazier()</a>, <a class="el" href="classeve_1_1fluids_1_1SurfaceWetnessField.html#ae45600cf85670c25b01bc7b3b3d162e9">eve::fluids::SurfaceWetnessField::build()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationStateGraphRuntimeBuilder.html#ac3caee7759cb2594af54cecebed920f1">eve::animation_editing::AnimationStateGraphRuntimeBuilder::build()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainLakeMeshBuilder.html#a1a5772b25e131ab9d05aa61665424f5c">eve::procgen::TerrainLakeMeshBuilder::build()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainMeshBuilder.html#a0992ecb955b7a593e95b853b5754a535">eve::procgen::TerrainMeshBuilder::build()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#af6b9e7355333aef3621191a4d19dba46">eve::building::PlacementSystem::canonicalEdge()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#affa785d9c52440131109d4a1cfb4f29c">eve::building::PlacementSystem::canPlaceEdge()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a1e6910fe839c91ccacb70e395c6dde7d">eve::procgen::road::captureRoadNetwork()</a>, <a class="el" href="classeve_1_1physics_1_1GeometryCollectionInstance.html#ac65d20b4d281947e6dbc697446da6528">eve::physics::GeometryCollectionInstance::captureSnapshot()</a>, <a class="el" href="classeve_1_1physics_1_1Rope3D.html#a908e52726417841077c09da7f16b4b50">eve::physics::Rope3D::changeLength()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationStateGraphDomain.html#a8763c1c4cfbd0b1238b0fdd6ccfff694">eve::animation_editing::AnimationStateGraphDomain::compile()</a>, <a class="el" href="classeve_1_1dialogue__editing_1_1DialogueGraphDomain.html#a975f0ff45af1a807c86059d783729711">eve::dialogue_editing::DialogueGraphDomain::compile()</a>, <a class="el" href="classeve_1_1npc__ai__editing_1_1BehaviorGraphDomain.html#a2e75a4dd561f4753c0e0688a75ea23af">eve::npc_ai_editing::BehaviorGraphDomain::compile()</a>, <a class="el" href="classeve_1_1particles__editing_1_1ParticleGraphDomain.html#ad7f1ba70bf9159ad318ede328347a663">eve::particles_editing::ParticleGraphDomain::compile()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1PcgPointGraphDomain.html#a972af39b7665897c7fb0c52bd96329b1">eve::procgen_editing::PcgPointGraphDomain::compile()</a>, <a class="el" href="classeve_1_1editing_1_1GraphDocument.html#a0687a4b0ffb85ecdf0680247099f6c8a">eve::editing::GraphDocument::connect()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#afa3d94a1016505ba7796685051e82b40">eve::procgen::road::detail::connectionSocketDistance()</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a8eb61c055066a5b5dd7b35ac5b9341d2">eve::physics::jolt::cook()</a>, <a class="el" href="namespaceeve_1_1asset.html#aa5a77bae021b110fa79a7119fb676344">eve::asset::cookCanonicalPcgGraph()</a>, <a class="el" href="namespaceeve_1_1physics_1_1destruction__cook.html#a99844900bbc10670f01bd7771758ee34">eve::physics::destruction_cook::cookVoronoiAssembly()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a3c7c150e3e22583ab3c0d53ff6674b1d">eve::climbing::decodeClimbingAnchorGraphDefinition()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8819a2080e6c06a36ea666ddbebad957">eve::procgen_editing::detail::decodeUnmergeNodes()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a8e3fb2f9ea0f5ed9838d18e1bcc8a3fd">eve::procgen_editing::detail::decodeUnsplit()</a>, <a class="el" href="classeve_1_1editing_1_1GraphDocument.html#a9b3d4e69c6e07fbc52c86d8d0649f9dd">eve::editing::GraphDocument::deleteNode()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#a632c149dd0daf2ca4038da68b658112d">eve::procgen::road::RoadNetwork::detachEdgeEndpoint()</a>, <a class="el" href="classeve_1_1editing_1_1GraphDocument.html#a4f90501501df15e5119f9e6b2723764d">eve::editing::GraphDocument::disconnect()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1shadow_1_1Puffs.html#a66bd0269d959eb11e82c68d3631c9cde">eve::stylize::pixelfx::shadow::Puffs::draw()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html#abdf8efd4134b53c7a840e02eb4d581e3">eve::stylize::pixelfx::nature::drawRock()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ace41b50b6b45945b5ce0833e82cc9fcc">eve::building::PlacementSystem::edgeConnectionMask()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a347af6503c6d46931cf9e728a146cfc6">eve::climbing::ClimbingAnchorGraphInstance::edgesFrom()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#ab60b752115f2383af690289afb226c62">eve::procgen::road::detail::edgeSplineForBake()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a71a8651f5e761018e7bb11f5e660ced0">eve::procgen::road::detail::edgeToSpline()</a>, <a class="el" href="namespaceeve_1_1climbing.html#acb005058106cff42bb87285307d8d5c0">eve::climbing::encodeClimbingAnchorGraphDefinition()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#a40f135d5b74790037e329e75f990e0a9">eve::procgen_editing::detail::encodeUnmergeNodes()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#aae51d845b5b832bebaa0123e4aca2a67">eve::procgen_editing::detail::encodeUnsplit()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a2d9ffee678870c9d606cd92f65a2eb1e">eve::procgen::TerrainPipeline::erodeFluvialDetailed()</a>, <a class="el" href="classeve_1_1fluids_1_1FluidSurfaceBinding.html#a6d164423e5f7e27be813ef0cf24bd4d8">eve::fluids::FluidSurfaceBinding::evaluate()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#a1f5c4c4f1b2c630935f6a6783af3366d">eve::stylize::pixelfx::holy::feather()</a>, <a class="el" href="namespaceeve_1_1procgen__editing_1_1detail.html#ae799f3c87390b7c62c7e9c2f755a8f21">eve::procgen_editing::detail::findUniqueInteriorIntersection()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aaaa504041e6608d57429557be12fbb55">eve::stylize::pixelfx::fireBreath()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a4f5c0578b8dc6482d5aaef49184686a2">eve::stylize::pixelfx::fireTornado()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a9eda6c99d656a63a7d97d50afa4ae81a">eve::procgen::road::detail::fitJunctionPlane()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a669fc260e65d7da36c34ca54d63277b8">eve::physics::snapshot_detail::fixtureTopologyValue()</a>, <a class="el" href="namespaceeve_1_1ui.html#a0f7b5efbdb71a7a9e9615807e193c01e">eve::ui::flexArrangeSingleLine()</a>, <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a66cdf7ed5067fc1085a991ce5673b842">eve::dev::CallGraph::formatErrorReport()</a>, <a class="el" href="classeve_1_1physics_1_1ClothModel.html#a77dd5145a56a66ce672ee8092ec71ec4">eve::physics::ClothModel::fromTriangles()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a5cfcb908d59d3f6d766b68e055f8d501">eve::physics::GeometryCollectionAsset::fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionInstanceSnapshot.html#adb5bbe8d139aec576f550978dbf992d1">eve::physics::GeometryCollectionInstanceSnapshot::fromValue()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1impact.html#aeb5bc8b586de223d52b967c95c39809c">eve::stylize::pixelfx::impact::frontCrescent()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3f63f4cf82973fd2f2d95d6db756b3b2">eve::procgen::generateHexTerrainMesh()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a75d26eb5719d118e963c5d5d644334d1">eve::procgen::urban::generateUrbanMesh()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1egg_1_1Geometry.html#a648431ebca4ac3948afbd522aba61c6b">eve::stylize::pixelfx::egg::Geometry::Geometry()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#a98194cebcfdd2dbd9651d7caf255a412">eve::building::PlacementWorld::getEdgeOccupantAtLevel()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#aa5038e4342894b5544ecfa0c294de3a7">eve::procgen_editing::RoadNetworkEditTarget::gizmo()</a>, <a class="el" href="classeve_1_1animation__editing_1_1ControlRigDocument.html#a9908fb4fb81578db95cc439f2d01351b">eve::animation_editing::ControlRigDocument::graph()</a>, <a class="el" href="namespaceeve_1_1building_1_1placement__detail.html#ab3d7a6702cc61ff7826a212e966357e1">eve::building::placement_detail::hasFreeEdgeOverlap()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#ab5690ab103af1ea512aeef47c68c4868">eve::procgen::road::detail::isFacilityContinued()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a8987501082f2ef0ba6c2aebb78697e2e">eve::procgen::road::detail::junctionSocketDistance()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a8e5743d4f2086bf3008f2d3e0ba03a67">eve::procgen::road::detail::junctionSocketDistanceForBake()</a>, <a class="el" href="classeve_1_1physics_1_1LayeredClothGPU.html#a3fd4c74643fe573d6860f82ca09162ac">eve::physics::LayeredClothGPU::LayeredClothGPU()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a229430539d645bd139ccbb7444c6c994">eve::procgen_editing::RoadNetworkEditTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a8acab4b3571b30dc10747b21e9e7e594">eve::procgen_editing::RoadNetworkEditTarget::makeAddEdge()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ab7362af059d3cef1391d04c6694207c6">eve::procgen_editing::RoadNetworkEditTarget::makeAddEdgeAndConnect()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#a6819ae19dd296fc91a7e72da1a504ff5">eve::procgen::road::RoadNetwork::makeBridge()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a9aedfb41547c1528318249cd7131d043">eve::physics::GeometryCollectionAsset::makeClusterPillarFixture()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#ad79a5913a81cbeab4c22c9b4fb5c794e">eve::procgen::road::RoadNetwork::makeCurve()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#ada0b5bc88cc7d041c2aaa307e2b49b87">eve::procgen_editing::RoadNetworkEditTarget::makeDetachEdgeEndpoint()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#ab075cee45e5515ad2632ba762d7b2105">eve::procgen::road::RoadNetwork::makeFan()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#a645af0dc38b509318f7741ea8647b58e">eve::procgen::road::RoadNetwork::makeInterchange()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a1cf92699e512253a9da4694c0202bb24">eve::procgen_editing::RoadNetworkEditTarget::makeReconnectEdgeEndpoint()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#aaff58dd96a86d7cb4307c2ee28ba3a6b">eve::procgen_editing::RoadNetworkEditTarget::makeRemoveEdge()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#a9e36fdda4f9d1d7bb5bc7ff1480b332f">eve::procgen::road::RoadNetwork::makeRoundabout()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a8bd368036f476d0dae8dc4fdeefdbee6">eve::procgen_editing::RoadNetworkEditTarget::makeSetEdgeControlPoints()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a16777a68f7549e69663a4cb6f853a273">eve::procgen_editing::RoadNetworkEditTarget::makeSetEdgeLaneCounts()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a6a078de09717d2a8ea7650052f288ebc">eve::procgen_editing::RoadNetworkEditTarget::makeSetEdgeStyle()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a7953231c448d60a7acd7cc92bd3a29fb">eve::procgen_editing::RoadNetworkEditTarget::makeSnapEdgeEndpoint()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#a51122ea7f2dc18dca65e1771dedd7986">eve::procgen::road::RoadNetwork::makeStraight()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#acfd15be53b15a158ac90852f96ec0f5c">eve::procgen::road::RoadNetwork::makeTee()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a8ff5d4ed6ab5dac465db71505d3fcf45">eve::physics::GeometryCollectionAsset::makeWeldedBoxesFixture()</a>, <a class="el" href="classeve_1_1combat_1_1ComboGraph.html#a037a394a2a7fc2c421a0d48f46831b65">eve::combat::ComboGraph::match()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#aa113565806b09bea01a9613e53bc2199">eve::procgen::road::detail::maximumAsphaltHalfWidth()</a>, <a class="el" href="classeve_1_1rpg_1_1balance_1_1RPGBalanceSuite.html#a0f28bb172ed83b72669aed786e256ca4">eve::rpg::balance::RPGBalanceSuite::measure()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#af1dd7c3544c3a65e0316ce24fbd19270">eve::procgen::road::RoadNetwork::mergeNodes()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1PcgPointGraphDomain.html#a14201d4fc844a7e273099d5c140e3dc1">eve::procgen_editing::PcgPointGraphDomain::migrate()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#aea038523f16830dbd45b3b35c1336217">eve::building::PlacementSystem::placeEdge()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadTerrainPlan.html#ae81213b000ca83607589cace89f2748d">eve::procgen::road::RoadTerrainPlan::prepare()</a>, <a class="el" href="structeve_1_1crowd_1_1Crowd_1_1Impl.html#ac25a9fbc9270eca6f9919a518480eaf9">eve::crowd::Crowd::Impl::preparePreferredVelocities()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#acd71bb4a9a151887ad9c4651c4a702fa">eve::procgen::road::detail::prepareRoadFrames()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a42a57a7c6742cfbdce5e35f7eab79cac">eve::building::PlacementSystem::previewEdgePath()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a06acdde5865d08e7ddc732d400904295">eve::building::PlacementSystem::previewPattern()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#a1dff0399e928d94fba98bedfec6e6c3a">eve::procgen::road::RoadNetwork::reconnectEdgeEndpoint()</a>, <a class="el" href="structeve_1_1script_1_1ScriptModuleResolver_1_1Impl.html#abfc1088917b4f66561e10e7c0741f9ec">eve::script::ScriptModuleResolver::Impl::reloadAffected()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#a3c6d5cf24eb351c33913ffb01eceb927">eve::procgen::road::RoadNetwork::removeNode()</a>, <a class="el" href="classeve_1_1animation__editing_1_1ControlRigDocument.html#a1a40b0c2340d3d49278a3bc6b0f47505">eve::animation_editing::ControlRigDocument::replaceGraph()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#ad95c5401715f257caad8cacd6b06d777">eve::procgen::road::RoadNetwork::restoreEdge()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road.html#a82cb2448d9385de4af28d394c3fc91e6">eve::procgen::road::restoreRoadNetwork()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#a79d4fd52a1d7b30c53fd50a0f734ac87">eve::procgen::road::RoadNetwork::reverseEdge()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a8f3559dda0c4d2d993d93cfbf27d3883">eve::procgen::road::detail::sampleRoadFrames()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#aef367c3d1aabb8e6b1d3e96c1dbe348e">eve::procgen::road::detail::sampleRoadParametricFrames()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a542646ee8afef9d53ffcf4a6cbccac8f">eve::graphics::scoreSpotShadowCandidate()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#abc15a3644772a8fd76fba808328162a6">eve::procgen::road::RoadNetwork::setEdgeControlPoints()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#ae141775902df49e4959222ab44a61c5a">eve::procgen::road::RoadNetwork::setEdgeLaneCounts()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#a972fe071d99545f265db6a3d952932dd">eve::procgen::road::RoadNetwork::setNodePosition()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#a3d33d3ee37cae2176e921e93ea991f85">eve::stylize::pixelfx::arcane::sigil()</a>, <a class="el" href="namespaceeve_1_1graphics.html#ac9c9758229f15c7987056ce19b47ece1">eve::graphics::silPomCoverageSoft()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a35d70dd8be0c82ae3e85da39bea258c9">eve::procgen::simplifyGtsMesh()</a>, <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a243cfbefd8a6a4cfb7e1fb12423f45b1">eve::dev::CallGraph::sliceBackward()</a>, <a class="el" href="classeve_1_1editing_1_1GraphDocument.html#a52b9caa193b9f5e5611fc9e8ca88cb68">eve::editing::GraphDocument::snapshot()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1RoadNetworkEditTarget.html#a8875b198c5ce265cb453bac6b30598ee">eve::procgen_editing::RoadNetworkEditTarget::snapshotValue()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#a22344e3c883df2be6e8e6174ef2928e9">eve::procgen::road::RoadNetwork::splitEdgeAtPosition()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#afbf951c5df3be9982a5956420e4a2647">eve::procgen::road::detail::splitRoadAuthoring()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1arcane.html#a90b48b86419cc536a995f7246905bc97">eve::stylize::pixelfx::arcane::squeezed()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#a335363773aa05ff49cd78946417e4271">eve::math::Math::step()</a>, <a class="el" href="classeve_1_1physics_1_1GeometryCollectionInstance.html#a7437c56538a0e9d11e5afd165112d494">eve::physics::GeometryCollectionInstance::step()</a>, <a class="el" href="classeve_1_1gpuagents_1_1PetalSolver.html#aea268b3e49da1eb56ae39ee11b3edc72">eve::gpuagents::PetalSolver::step()</a>, <a class="el" href="classeve_1_1rpg_1_1balance_1_1RPGBalanceSuite.html#a16ade91deeb3d2b282307c08dfda5f65">eve::rpg::balance::RPGBalanceSuite::targets()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a1b4d420d451460ef5b99bcdbe508226d">eve::physics::GeometryCollectionAsset::toValue()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionInstanceSnapshot.html#a5ee18f5ee9e97bb7c333e67b21b2de75">eve::physics::GeometryCollectionInstanceSnapshot::toValue()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a0a2cb3416e332b9f59d5fc12b214b6d2">eve::climbing::ClimbingRuntime::transitionAnchor()</a>, <a class="el" href="structeve_1_1physics_1_1FractureGeometry.html#a04841370015246f46de1a372974c1a53">eve::physics::FractureGeometry::validate()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#aad763b1052cb6847c0447ade145616f7">eve::physics::GeometryCollectionAsset::validate()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionInstanceSnapshot.html#abb9099b6764505863cdcea5a43fbd22e">eve::physics::GeometryCollectionInstanceSnapshot::validate()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#a7b29ad4eaed8c1d20d5eb359922edf02">eve::procgen::road::RoadNetwork::validate()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a69a698d51a87b7850bd52833191c883a">eve::climbing::validateClimbingAnchorGraphDefinition()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a66c67230e4de1bda34d0d73de4814f90">eve::procgen::road::detail::validateConnectionBindings()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#ae0aab9aa15de2850566e002d34a34ed3">eve::procgen::road::detail::validateConnectionSeams()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a991b63b9a183a7df29e0fdc8088ebebd">eve::procgen::road::detail::validateFacilityRoutes()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#af46cc91bfb2ffd1ef7d0d4ef6295972f">eve::procgen::road::detail::validateJunctionGeometry()</a>.</p>
+
+</div>
+</div>
+<a id="a9ae02dc300d73b30aefad9514dc7c18c" name="a9ae02dc300d73b30aefad9514dc7c18c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ae02dc300d73b30aefad9514dc7c18c">&#9670;&#160;</a></span>facility</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const RoadContinuousFacility* facility</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#ac038b21e0e262b4ac9050a93998f8c9f">eve::procgen::road::detail::bakeContinuousFacilities()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a544392cf97e0c2928ff49ec4f007a9cc">eve::procgen::road::detail::bakeFacilityContinuations()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#ab5690ab103af1ea512aeef47c68c4868">eve::procgen::road::detail::isFacilityContinued()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

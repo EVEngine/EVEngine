@@ -1,0 +1,402 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::status::Shape Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1status.html">status</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html">Shape</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::status::Shape Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning mask-space geometry prepared once for a validated actor snapshot.  
+ <a href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#details">More...</a></p>
+
+<p><code>#include &lt;StatusShape.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a7640c8035dfb77bc75f89f5efa71c77b" id="r_a7640c8035dfb77bc75f89f5efa71c77b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a7640c8035dfb77bc75f89f5efa71c77b">isOccupied</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) const</td></tr>
+<tr class="memdesc:a7640c8035dfb77bc75f89f5efa71c77b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query the immutable source silhouette; coordinates outside the mask are empty.  <br /></td></tr>
+<tr class="separator:a7640c8035dfb77bc75f89f5efa71c77b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a737fab20952f8151a025ad87b7a5ffa4" id="r_a737fab20952f8151a025ad87b7a5ffa4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a737fab20952f8151a025ad87b7a5ffa4">Shape</a> (const <a class="el" href="structeve_1_1stylize_1_1PixelFxActor.html">PixelFxActor</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>)</td></tr>
+<tr class="memdesc:a737fab20952f8151a025ad87b7a5ffa4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy validated actor occupancy and derive source-ordered lists without retaining the actor. @cost Linear bounded-mask preparation and allocation, amortized over all instance draws and seeks.  <br /></td></tr>
+<tr class="separator:a737fab20952f8151a025ad87b7a5ffa4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a0323bd6229bb27b23caec1fe28ee9d45" id="r_a0323bd6229bb27b23caec1fe28ee9d45"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a0323bd6229bb27b23caec1fe28ee9d45">width</a></td></tr>
+<tr class="separator:a0323bd6229bb27b23caec1fe28ee9d45"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57b1be7ca07906d85cd9d9677e04a7c6" id="r_a57b1be7ca07906d85cd9d9677e04a7c6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a57b1be7ca07906d85cd9d9677e04a7c6">height</a></td></tr>
+<tr class="separator:a57b1be7ca07906d85cd9d9677e04a7c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9004b72b08b2e375b02848689e039b97" id="r_a9004b72b08b2e375b02848689e039b97"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a9004b72b08b2e375b02848689e039b97">mask</a></td></tr>
+<tr class="separator:a9004b72b08b2e375b02848689e039b97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1469bd0fb8544cfb34ffebee09a7bfc" id="r_aa1469bd0fb8544cfb34ffebee09a7bfc"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::array&lt; int, 2 &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#aa1469bd0fb8544cfb34ffebee09a7bfc">body</a></td></tr>
+<tr class="separator:aa1469bd0fb8544cfb34ffebee09a7bfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a72b2666ab35d31c54664dad91bc27257" id="r_a72b2666ab35d31c54664dad91bc27257"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::array&lt; int, 2 &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a72b2666ab35d31c54664dad91bc27257">up</a></td></tr>
+<tr class="separator:a72b2666ab35d31c54664dad91bc27257"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6571af71df659ecfb13b9e4f31847b7" id="r_aa6571af71df659ecfb13b9e4f31847b7"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::array&lt; int, 2 &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#aa6571af71df659ecfb13b9e4f31847b7">rows</a></td></tr>
+<tr class="separator:aa6571af71df659ecfb13b9e4f31847b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1af8f0ab59e2aae414dd56d4143ba89c" id="r_a1af8f0ab59e2aae414dd56d4143ba89c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::array&lt; int, 3 &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a1af8f0ab59e2aae414dd56d4143ba89c">side</a></td></tr>
+<tr class="separator:a1af8f0ab59e2aae414dd56d4143ba89c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49ce00a416493cff0103b18d4b10eb2b" id="r_a49ce00a416493cff0103b18d4b10eb2b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::array&lt; double, 4 &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a49ce00a416493cff0103b18d4b10eb2b">outline</a></td></tr>
+<tr class="separator:a49ce00a416493cff0103b18d4b10eb2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a940c59626bafda5d2b1a6ad6a36b97ef" id="r_a940c59626bafda5d2b1a6ad6a36b97ef"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a940c59626bafda5d2b1a6ad6a36b97ef">top</a></td></tr>
+<tr class="separator:a940c59626bafda5d2b1a6ad6a36b97ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning mask-space geometry prepared once for a validated actor snapshot. </p>
+<dl class="section note"><dt>Note</dt><dd>Caller-thread affine; no input pointers, callbacks or process-global mutable caches. @cost Linear bounded-mask scan and allocation once per configuration, amortized across draws. </dd></dl>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a737fab20952f8151a025ad87b7a5ffa4" name="a737fab20952f8151a025ad87b7a5ffa4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a737fab20952f8151a025ad87b7a5ffa4">&#9670;&#160;</a></span>Shape()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::pixelfx::status::Shape::Shape </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1PixelFxActor.html">PixelFxActor</a> &amp;&#160;</td>
+          <td class="paramname"><em>a</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy validated actor occupancy and derive source-ordered lists without retaining the actor. @cost Linear bounded-mask preparation and allocation, amortized over all instance draws and seeks. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#aa1469bd0fb8544cfb34ffebee09a7bfc">body</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a57b1be7ca07906d85cd9d9677e04a7c6">height</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a7640c8035dfb77bc75f89f5efa71c77b">isOccupied()</a>, <a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, <a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a1af8f0ab59e2aae414dd56d4143ba89c">side</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a940c59626bafda5d2b1a6ad6a36b97ef">top</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a72b2666ab35d31c54664dad91bc27257">up</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a0323bd6229bb27b23caec1fe28ee9d45">width</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a7640c8035dfb77bc75f89f5efa71c77b" name="a7640c8035dfb77bc75f89f5efa71c77b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7640c8035dfb77bc75f89f5efa71c77b">&#9670;&#160;</a></span>isOccupied()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::stylize::pixelfx::status::Shape::isOccupied </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Query the immutable source silhouette; coordinates outside the mask are empty. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a57b1be7ca07906d85cd9d9677e04a7c6">height</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a9004b72b08b2e375b02848689e039b97">mask</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a0323bd6229bb27b23caec1fe28ee9d45">width</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a737fab20952f8151a025ad87b7a5ffa4">Shape()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="aa1469bd0fb8544cfb34ffebee09a7bfc" name="aa1469bd0fb8544cfb34ffebee09a7bfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1469bd0fb8544cfb34ffebee09a7bfc">&#9670;&#160;</a></span>body</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::array&lt;int, 2&gt; &gt; eve::stylize::pixelfx::status::Shape::body</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a737fab20952f8151a025ad87b7a5ffa4">Shape()</a>.</p>
+
+</div>
+</div>
+<a id="a57b1be7ca07906d85cd9d9677e04a7c6" name="a57b1be7ca07906d85cd9d9677e04a7c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57b1be7ca07906d85cd9d9677e04a7c6">&#9670;&#160;</a></span>height</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::stylize::pixelfx::status::Shape::height</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a7640c8035dfb77bc75f89f5efa71c77b">isOccupied()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a737fab20952f8151a025ad87b7a5ffa4">Shape()</a>.</p>
+
+</div>
+</div>
+<a id="a9004b72b08b2e375b02848689e039b97" name="a9004b72b08b2e375b02848689e039b97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9004b72b08b2e375b02848689e039b97">&#9670;&#160;</a></span>mask</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;uint8_t&gt; eve::stylize::pixelfx::status::Shape::mask</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a7640c8035dfb77bc75f89f5efa71c77b">isOccupied()</a>.</p>
+
+</div>
+</div>
+<a id="a49ce00a416493cff0103b18d4b10eb2b" name="a49ce00a416493cff0103b18d4b10eb2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49ce00a416493cff0103b18d4b10eb2b">&#9670;&#160;</a></span>outline</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::array&lt;double, 4&gt; &gt; eve::stylize::pixelfx::status::Shape::outline</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa6571af71df659ecfb13b9e4f31847b7" name="aa6571af71df659ecfb13b9e4f31847b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6571af71df659ecfb13b9e4f31847b7">&#9670;&#160;</a></span>rows</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::array&lt;int, 2&gt; &gt; eve::stylize::pixelfx::status::Shape::rows</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1af8f0ab59e2aae414dd56d4143ba89c" name="a1af8f0ab59e2aae414dd56d4143ba89c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1af8f0ab59e2aae414dd56d4143ba89c">&#9670;&#160;</a></span>side</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::array&lt;int, 3&gt; &gt; eve::stylize::pixelfx::status::Shape::side</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a737fab20952f8151a025ad87b7a5ffa4">Shape()</a>.</p>
+
+</div>
+</div>
+<a id="a940c59626bafda5d2b1a6ad6a36b97ef" name="a940c59626bafda5d2b1a6ad6a36b97ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a940c59626bafda5d2b1a6ad6a36b97ef">&#9670;&#160;</a></span>top</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;int&gt; eve::stylize::pixelfx::status::Shape::top</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a737fab20952f8151a025ad87b7a5ffa4">Shape()</a>.</p>
+
+</div>
+</div>
+<a id="a72b2666ab35d31c54664dad91bc27257" name="a72b2666ab35d31c54664dad91bc27257"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72b2666ab35d31c54664dad91bc27257">&#9670;&#160;</a></span>up</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::array&lt;int, 2&gt; &gt; eve::stylize::pixelfx::status::Shape::up</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a737fab20952f8151a025ad87b7a5ffa4">Shape()</a>.</p>
+
+</div>
+</div>
+<a id="a0323bd6229bb27b23caec1fe28ee9d45" name="a0323bd6229bb27b23caec1fe28ee9d45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0323bd6229bb27b23caec1fe28ee9d45">&#9670;&#160;</a></span>width</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::stylize::pixelfx::status::Shape::width</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a7640c8035dfb77bc75f89f5efa71c77b">isOccupied()</a>, and <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1status_1_1Shape.html#a737fab20952f8151a025ad87b7a5ffa4">Shape()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/stylize/pixelfx/<a class="el" href="StatusShape_8h.html">StatusShape.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

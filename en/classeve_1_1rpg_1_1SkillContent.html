@@ -1,0 +1,659 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rpg::SkillContent Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rpg.html">rpg</a></li><li class="navelem"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html">SkillContent</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1rpg_1_1SkillContent-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rpg::SkillContent Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning canonical skill archive used to validate detached member/checkpoint references. @ownership Owns source records and compiled skill/effect facts; shared const instances may serve an entire restore batch. @thread Owner-thread preparation; immutable queries invoke no callbacks or registry lookups.  
+ <a href="classeve_1_1rpg_1_1SkillContent.html#details">More...</a></p>
+
+<p><code>#include &lt;SkillContent.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg_1_1SkillContent_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ac3b4f4085774ac9ab4a4c48fbbe6d3cd" id="r_ac3b4f4085774ac9ab4a4c48fbbe6d3cd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html#ac3b4f4085774ac9ab4a4c48fbbe6d3cd">~SkillContent</a> ()</td></tr>
+<tr class="memdesc:ac3b4f4085774ac9ab4a4c48fbbe6d3cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release immutable facts.  <br /></td></tr>
+<tr class="separator:ac3b4f4085774ac9ab4a4c48fbbe6d3cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9791fe63c57e42201d3b9dead4534fab" id="r_a9791fe63c57e42201d3b9dead4534fab"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html#a9791fe63c57e42201d3b9dead4534fab">SkillContent</a> (<a class="el" href="classeve_1_1rpg_1_1SkillContent.html">SkillContent</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a9791fe63c57e42201d3b9dead4534fab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer facts.  <br /></td></tr>
+<tr class="separator:a9791fe63c57e42201d3b9dead4534fab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9aa047fd7fbda7a19bb52cf56685a0b7" id="r_a9aa047fd7fbda7a19bb52cf56685a0b7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html">SkillContent</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html#a9aa047fd7fbda7a19bb52cf56685a0b7">operator=</a> (<a class="el" href="classeve_1_1rpg_1_1SkillContent.html">SkillContent</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a9aa047fd7fbda7a19bb52cf56685a0b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release previous facts and transfer ownership.  <br /></td></tr>
+<tr class="separator:a9aa047fd7fbda7a19bb52cf56685a0b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afe2b0dcd82109cecb78ac177235678df" id="r_afe2b0dcd82109cecb78ac177235678df"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html#afe2b0dcd82109cecb78ac177235678df">SkillContent</a> (const <a class="el" href="classeve_1_1rpg_1_1SkillContent.html">SkillContent</a> &amp;)=delete</td></tr>
+<tr class="separator:afe2b0dcd82109cecb78ac177235678df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1c926cec9505fa1d8b17d1615100c62" id="r_af1c926cec9505fa1d8b17d1615100c62"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html">SkillContent</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html#af1c926cec9505fa1d8b17d1615100c62">operator=</a> (const <a class="el" href="classeve_1_1rpg_1_1SkillContent.html">SkillContent</a> &amp;)=delete</td></tr>
+<tr class="separator:af1c926cec9505fa1d8b17d1615100c62"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b91903b4e79e93cc12e24bb2c08ec77" id="r_a8b91903b4e79e93cc12e24bb2c08ec77"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a510aff326252c231bf92f85e6d687fc9">ResultRef</a>&lt; const <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html">SkillDefinition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html#a8b91903b4e79e93cc12e24bb2c08ec77">definition</a> (std::string_view <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const</td></tr>
+<tr class="memdesc:a8b91903b4e79e93cc12e24bb2c08ec77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow compiled skill facts until this content is moved or destroyed; NotFound for absent IDs.  <br /></td></tr>
+<tr class="separator:a8b91903b4e79e93cc12e24bb2c08ec77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a53dd93e3d2fd6af4a3765ef8e4eb05df" id="r_a53dd93e3d2fd6af4a3765ef8e4eb05df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a510aff326252c231bf92f85e6d687fc9">ResultRef</a>&lt; const <a class="el" href="structeve_1_1rpg_1_1EffectDefinition.html">EffectDefinition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html#a53dd93e3d2fd6af4a3765ef8e4eb05df">effect</a> (std::string_view <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const</td></tr>
+<tr class="memdesc:a53dd93e3d2fd6af4a3765ef8e4eb05df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow exact effect fields until move/destruction, or NotFound; no live lookup.  <br /></td></tr>
+<tr class="separator:a53dd93e3d2fd6af4a3765ef8e4eb05df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafb4d4a8fe8d5513f44760545221ae1a" id="r_aafb4d4a8fe8d5513f44760545221ae1a"><td class="memItemLeft" align="right" valign="top">std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1ImplementationRequirement.html">ImplementationRequirement</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html#aafb4d4a8fe8d5513f44760545221ae1a">implementationRequirements</a> () const noexcept</td></tr>
+<tr class="memdesc:aafb4d4a8fe8d5513f44760545221ae1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow sorted external implementation requirements until this content is moved or destroyed.  <br /></td></tr>
+<tr class="separator:aafb4d4a8fe8d5513f44760545221ae1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae87f9444e837516e0758383a39c65abd" id="r_ae87f9444e837516e0758383a39c65abd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html#ae87f9444e837516e0758383a39c65abd">implementationClosure</a> () const</td></tr>
+<tr class="memdesc:ae87f9444e837516e0758383a39c65abd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Require exactly one saved nonempty revision per derived external implementation requirement.  <br /></td></tr>
+<tr class="separator:ae87f9444e837516e0758383a39c65abd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abaa60aa7b3703e444ed95616a88f51bf" id="r_abaa60aa7b3703e444ed95616a88f51bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html#abaa60aa7b3703e444ed95616a88f51bf">validateImplementationBindings</a> (const <a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">SkillConditionBindings</a> *conditions=nullptr) const</td></tr>
+<tr class="memdesc:abaa60aa7b3703e444ed95616a88f51bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check saved closure and current actual executable registration revisions before materialization.  <br /></td></tr>
+<tr class="separator:abaa60aa7b3703e444ed95616a88f51bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61edb909e61026a1a2358d6382579158" id="r_a61edb909e61026a1a2358d6382579158"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html#a61edb909e61026a1a2358d6382579158">contains</a> (std::string_view <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const noexcept</td></tr>
+<tr class="memdesc:a61edb909e61026a1a2358d6382579158"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the admitted archive contains this skill; no allocation or external lookup.  <br /></td></tr>
+<tr class="separator:a61edb909e61026a1a2358d6382579158"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1eaf4550913a6f2b9c2a904782fadf46" id="r_a1eaf4550913a6f2b9c2a904782fadf46"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a510aff326252c231bf92f85e6d687fc9">ResultRef</a>&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html#a1eaf4550913a6f2b9c2a904782fadf46">source</a> (std::string_view <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const</td></tr>
+<tr class="memdesc:a1eaf4550913a6f2b9c2a904782fadf46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow an exact source until this content is moved/destroyed; NotFound for an absent ID.  <br /></td></tr>
+<tr class="separator:a1eaf4550913a6f2b9c2a904782fadf46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab960ad1c9c839220a0b1967ead33e810" id="r_ab960ad1c9c839220a0b1967ead33e810"><td class="memItemLeft" align="right" valign="top">std::span&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html#ab960ad1c9c839220a0b1967ead33e810">records</a> () const noexcept</td></tr>
+<tr class="memdesc:ab960ad1c9c839220a0b1967ead33e810"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow sorted immutable records until this content is moved or destroyed.  <br /></td></tr>
+<tr class="separator:ab960ad1c9c839220a0b1967ead33e810"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a82081b9b08717fdbf86393a6f3521346" id="r_a82081b9b08717fdbf86393a6f3521346"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rpg_1_1SkillContent.html">SkillContent</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html#a82081b9b08717fdbf86393a6f3521346">prepare</a> (std::span&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &gt; <a class="el" href="classeve_1_1rpg_1_1SkillContent.html#ab960ad1c9c839220a0b1967ead33e810">records</a>)</td></tr>
+<tr class="memdesc:a82081b9b08717fdbf86393a6f3521346"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admit exact rpg.skill/v1 records using the canonical typed skill codec; duplicate IDs fail.  <br /></td></tr>
+<tr class="separator:a82081b9b08717fdbf86393a6f3521346"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a02941409105504afa22f309589ce83ec" id="r_a02941409105504afa22f309589ce83ec"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rpg_1_1SkillContent.html">SkillContent</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html#a02941409105504afa22f309589ce83ec">prepareWithEffects</a> (std::span&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &gt; <a class="el" href="classeve_1_1rpg_1_1SkillContent.html#ab960ad1c9c839220a0b1967ead33e810">records</a>, std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1EffectDefinition.html">EffectDefinition</a> &gt; effects, std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1ImplementationIdentity.html">ImplementationIdentity</a> &gt; <a class="el" href="ProjectIndexAutomatic_8cpp.html#a817e9fc65e0dac60c421c836584c201d">identities</a>={})</td></tr>
+<tr class="memdesc:a02941409105504afa22f309589ce83ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admit skill records and exact effect facts, requiring every directly granted effect to be present. @ownership Copies/compiles all borrowed input; no live registry access or fallback.  <br /></td></tr>
+<tr class="separator:a02941409105504afa22f309589ce83ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning canonical skill archive used to validate detached member/checkpoint references. @ownership Owns source records and compiled skill/effect facts; shared const instances may serve an entire restore batch. @thread Owner-thread preparation; immutable queries invoke no callbacks or registry lookups. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ac3b4f4085774ac9ab4a4c48fbbe6d3cd" name="ac3b4f4085774ac9ab4a4c48fbbe6d3cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3b4f4085774ac9ab4a4c48fbbe6d3cd">&#9670;&#160;</a></span>~SkillContent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg::SkillContent::~SkillContent </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release immutable facts. </p>
+
+</div>
+</div>
+<a id="a9791fe63c57e42201d3b9dead4534fab" name="a9791fe63c57e42201d3b9dead4534fab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9791fe63c57e42201d3b9dead4534fab">&#9670;&#160;</a></span>SkillContent() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg::SkillContent::SkillContent </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html">SkillContent</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer facts. </p>
+
+</div>
+</div>
+<a id="afe2b0dcd82109cecb78ac177235678df" name="afe2b0dcd82109cecb78ac177235678df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe2b0dcd82109cecb78ac177235678df">&#9670;&#160;</a></span>SkillContent() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg::SkillContent::SkillContent </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg_1_1SkillContent.html">SkillContent</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a61edb909e61026a1a2358d6382579158" name="a61edb909e61026a1a2358d6382579158"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61edb909e61026a1a2358d6382579158">&#9670;&#160;</a></span>contains()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::SkillContent::contains </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether the admitted archive contains this skill; no allocation or external lookup. </p>
+
+</div>
+</div>
+<a id="a8b91903b4e79e93cc12e24bb2c08ec77" name="a8b91903b4e79e93cc12e24bb2c08ec77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b91903b4e79e93cc12e24bb2c08ec77">&#9670;&#160;</a></span>definition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a510aff326252c231bf92f85e6d687fc9">ResultRef</a>&lt; const <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html">SkillDefinition</a> &gt; eve::rpg::SkillContent::definition </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrow compiled skill facts until this content is moved or destroyed; NotFound for absent IDs. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a53dd93e3d2fd6af4a3765ef8e4eb05df" name="a53dd93e3d2fd6af4a3765ef8e4eb05df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53dd93e3d2fd6af4a3765ef8e4eb05df">&#9670;&#160;</a></span>effect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a510aff326252c231bf92f85e6d687fc9">ResultRef</a>&lt; const <a class="el" href="structeve_1_1rpg_1_1EffectDefinition.html">EffectDefinition</a> &gt; eve::rpg::SkillContent::effect </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrow exact effect fields until move/destruction, or NotFound; no live lookup. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ae87f9444e837516e0758383a39c65abd" name="ae87f9444e837516e0758383a39c65abd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae87f9444e837516e0758383a39c65abd">&#9670;&#160;</a></span>implementationClosure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rpg::SkillContent::implementationClosure </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Require exactly one saved nonempty revision per derived external implementation requirement. </p>
+<dl class="section return"><dt>Returns</dt><dd>Success or explicit missing/invalid identity failure; never queries live bindings or invokes callbacks. @cost Linear comparison of sorted immutable requirement and identity records per restore candidate. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillContent.html#abaa60aa7b3703e444ed95616a88f51bf">validateImplementationBindings()</a>.</p>
+
+</div>
+</div>
+<a id="aafb4d4a8fe8d5513f44760545221ae1a" name="aafb4d4a8fe8d5513f44760545221ae1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafb4d4a8fe8d5513f44760545221ae1a">&#9670;&#160;</a></span>implementationRequirements()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1ImplementationRequirement.html">ImplementationRequirement</a> &gt; eve::rpg::SkillContent::implementationRequirements </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow sorted external implementation requirements until this content is moved or destroyed. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Derived from canonical skill conditions and effects, retaining all source uses and declarations. No provider lookup or execution occurs. This is not proof that implementations exist or match saved code. </dd></dl>
+
+</div>
+</div>
+<a id="af1c926cec9505fa1d8b17d1615100c62" name="af1c926cec9505fa1d8b17d1615100c62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1c926cec9505fa1d8b17d1615100c62">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html">SkillContent</a> &amp; eve::rpg::SkillContent::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg_1_1SkillContent.html">SkillContent</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9aa047fd7fbda7a19bb52cf56685a0b7" name="a9aa047fd7fbda7a19bb52cf56685a0b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9aa047fd7fbda7a19bb52cf56685a0b7">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html">SkillContent</a> &amp; eve::rpg::SkillContent::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1SkillContent.html">SkillContent</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release previous facts and transfer ownership. </p>
+
+</div>
+</div>
+<a id="a82081b9b08717fdbf86393a6f3521346" name="a82081b9b08717fdbf86393a6f3521346"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82081b9b08717fdbf86393a6f3521346">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rpg_1_1SkillContent.html">SkillContent</a> &gt; eve::rpg::SkillContent::prepare </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &gt;&#160;</td>
+          <td class="paramname"><em>records</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Admit exact rpg.skill/v1 records using the canonical typed skill codec; duplicate IDs fail. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">records</td><td>Synchronous borrow, copied completely; no latest-content fallback or registry mutation. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Owning immutable facts or failure without entities, capabilities or source changes. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>This validates skills, not their external effect/condition-policy reference closure. @cost Full record copying and canonical skill compilation per archived skill, amortized across a restore batch. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Local allocation failed without publication. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a9a7fdd9d5e0f1dec6f475cea0df81766">eve::rpg::SkillDefinitionRuntime::prepareCaptured()</a>, <a class="el" href="ECS_8cpp.html#a91ff65d2f46d256d56ba9b7f09e93e0b">record</a>, <a class="el" href="classeve_1_1rpg_1_1SkillContent.html#ab960ad1c9c839220a0b1967ead33e810">records()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillContent.html#a02941409105504afa22f309589ce83ec">prepareWithEffects()</a>.</p>
+
+</div>
+</div>
+<a id="a02941409105504afa22f309589ce83ec" name="a02941409105504afa22f309589ce83ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02941409105504afa22f309589ce83ec">&#9670;&#160;</a></span>prepareWithEffects()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rpg_1_1SkillContent.html">SkillContent</a> &gt; eve::rpg::SkillContent::prepareWithEffects </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &gt;&#160;</td>
+          <td class="paramname"><em>records</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1EffectDefinition.html">EffectDefinition</a> &gt;&#160;</td>
+          <td class="paramname"><em>effects</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1rpg_1_1ImplementationIdentity.html">ImplementationIdentity</a> &gt;&#160;</td>
+          <td class="paramname"><em>identities</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Admit skill records and exact effect facts, requiring every directly granted effect to be present. @ownership Copies/compiles all borrowed input; no live registry access or fallback. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning immutable content or duplicate/invalid/missing-reference failure without publication. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">identities</td><td>Optional owning-copy source of saved implementation revisions, never current bindings. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Validates supplied identity keys against derived requirements; missing identities remain unresolved. Restore must check implementationClosure before materialization; an empty list does not certify custom code. @cost Full skill/effect admission plus direct reference validation per archived content batch. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Local allocation failed without publication. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="ParticlesAttackVfx_8cpp.html#adc346585d48aa2c1d39f47e79df30f27">effect</a>, <a class="el" href="SimulationEventArchive_8cpp.html#afdc0efb0b9755d240d04da72c0506345">effects</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#a817e9fc65e0dac60c421c836584c201d">identities</a>, <a class="el" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="classeve_1_1rpg_1_1SkillContent.html#a82081b9b08717fdbf86393a6f3521346">prepare()</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="classeve_1_1rpg_1_1SkillContent.html#ab960ad1c9c839220a0b1967ead33e810">records()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="namespaceeve_1_1rpg.html#a1d3af932bf020365bc12e8f983533f8d">eve::rpg::validateEffectDefinition()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="ab960ad1c9c839220a0b1967ead33e810" name="ab960ad1c9c839220a0b1967ead33e810"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab960ad1c9c839220a0b1967ead33e810">&#9670;&#160;</a></span>records()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &gt; eve::rpg::SkillContent::records </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow sorted immutable records until this content is moved or destroyed. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillContent.html#a82081b9b08717fdbf86393a6f3521346">prepare()</a>, and <a class="el" href="classeve_1_1rpg_1_1SkillContent.html#a02941409105504afa22f309589ce83ec">prepareWithEffects()</a>.</p>
+
+</div>
+</div>
+<a id="a1eaf4550913a6f2b9c2a904782fadf46" name="a1eaf4550913a6f2b9c2a904782fadf46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1eaf4550913a6f2b9c2a904782fadf46">&#9670;&#160;</a></span>source()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a510aff326252c231bf92f85e6d687fc9">ResultRef</a>&lt; const <a class="el" href="structeve_1_1definitions_1_1Definition.html">definitions::Definition</a> &gt; eve::rpg::SkillContent::source </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrow an exact source until this content is moved/destroyed; NotFound for an absent ID. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="abaa60aa7b3703e444ed95616a88f51bf" name="abaa60aa7b3703e444ed95616a88f51bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abaa60aa7b3703e444ed95616a88f51bf">&#9670;&#160;</a></span>validateImplementationBindings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rpg::SkillContent::validateImplementationBindings </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">SkillConditionBindings</a> *&#160;</td>
+          <td class="paramname"><em>conditions</em> = <code>nullptr</code></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check saved closure and current actual executable registration revisions before materialization. </p>
+<dl class="section return"><dt>Returns</dt><dd>Success or absence/unversioned/mismatch/unsupported binding failure, without publication or callbacks. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">conditions</td><td>Actual actor/call-site policy owner, borrowed only during this call; no callbacks are invoked. @thread Simulation owner thread; bindings must remain stable through synchronous materialization. @cost Linear owner revision queries and owning string copies per creation attempt; no code is executed. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="RPGSpawnEditor_8cpp.html#a624c24d3973e790d23212b57f13e894b">closed</a>, <a class="el" href="namespaceeve_1_1rpg.html#a247160a903094d576006c7ee84386f61abf787825afe47273323cbbecdb56e3e5">eve::rpg::ConditionPolicy</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="namespaceeve_1_1rpg.html#ae0cbf428afe6890641a8b266fc179836">eve::rpg::currentImplementationRevision()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>, <a class="el" href="classeve_1_1rpg_1_1SkillContent.html#ae87f9444e837516e0758383a39c65abd">implementationClosure()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, and <a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html#ac6cf4635ea0325db9f38bbaa4b8f5d6e">eve::rpg::SkillConditionBindings::validateDeclaration()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/rpg/<a class="el" href="SkillContent_8h.html">SkillContent.h</a></li>
+<li>src/modules/rpg/<a class="el" href="SkillContent_8cpp.html">SkillContent.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

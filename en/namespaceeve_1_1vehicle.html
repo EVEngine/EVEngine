@@ -1,0 +1,616 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::vehicle Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1vehicle.html">vehicle</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::vehicle Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>驾驶者接口与玩家控制状态。  
+<a href="namespaceeve_1_1vehicle.html#details">More...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve_1_1vehicle_1_1tire__detail" id="r_namespaceeve_1_1vehicle_1_1tire__detail"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle_1_1tire__detail.html">tire_detail</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1ArmorZone.html">ArmorZone</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">装甲区（Phase 4 伤害管线使用；Phase 2 仅作为定义数据保留）。  <a href="structeve_1_1vehicle_1_1ArmorZone.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1vehicle_1_1IVehicleDamageModifier.html">IVehicleDamageModifier</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">伤害修饰器（游戏侧注册，多重监听，按优先级调用）。  <a href="classeve_1_1vehicle_1_1IVehicleDamageModifier.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1vehicle_1_1IVehicleDriver.html">IVehicleDriver</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">驾驶者：把某乘客的控制转成载具输入。  <a href="classeve_1_1vehicle_1_1IVehicleDriver.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1vehicle_1_1IVehicleMobility.html">IVehicleMobility</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">移动模型：读输入、更新运动状态。  <a href="classeve_1_1vehicle_1_1IVehicleMobility.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1MountDef.html">MountDef</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">武器挂点声明（载具模板的一部分）。  <a href="structeve_1_1vehicle_1_1MountDef.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1PlayerControl.html">PlayerControl</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">一名玩家的原始控制（归一化，游戏侧填充）。角度为度。  <a href="structeve_1_1vehicle_1_1PlayerControl.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1SeatDef.html">SeatDef</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">座位声明（载具模板的一部分，FPS 面）。  <a href="structeve_1_1vehicle_1_1SeatDef.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1SuspensionConfig.html">SuspensionConfig</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Suspension and tire parameters owned by the immutable vehicle definition.  <a href="structeve_1_1vehicle_1_1SuspensionConfig.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html">SuspensionWheel</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wheel mount for 3D ray suspension or 2D top-down tire contact.  <a href="structeve_1_1vehicle_1_1SuspensionWheel.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1vehicle_1_1Vehicle.html">Vehicle</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">载具模块（eve.Vehicle）。  <a href="classeve_1_1vehicle_1_1Vehicle.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1vehicle_1_1VehicleAttributeAdapter.html">VehicleAttributeAdapter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adapts <a class="el" href="classeve_1_1vehicle_1_1VehicleEntity.html" title="载具实体：数据全部在组件里，行为在 VehicleSystem。">VehicleEntity</a> health and armor to the common attribute core.  <a href="classeve_1_1vehicle_1_1VehicleAttributeAdapter.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1VehicleDefinition.html">VehicleDefinition</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">载具模板（registerVehiclesFromJson 注册，进程级注册表）。  <a href="structeve_1_1vehicle_1_1VehicleDefinition.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1vehicle_1_1VehicleDefinitionRuntime.html">VehicleDefinitionRuntime</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Binds a <a class="el" href="structeve_1_1vehicle_1_1VehicleDefinition.html" title="载具模板（registerVehiclesFromJson 注册，进程级注册表）。">VehicleDefinition</a> to a <a class="el" href="classeve_1_1vehicle_1_1VehicleEntity.html" title="载具实体：数据全部在组件里，行为在 VehicleSystem。">VehicleEntity</a> without a new root type.  <a href="classeve_1_1vehicle_1_1VehicleDefinitionRuntime.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1vehicle_1_1VehicleEffectAdapter.html">VehicleEffectAdapter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1vehicle_1_1Vehicle.html" title="载具模块（eve.Vehicle）。">Vehicle</a> adapter with one common container and one typed executor.  <a href="classeve_1_1vehicle_1_1VehicleEffectAdapter.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1VehicleEffectDefinition.html">VehicleEffectDefinition</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Strong vehicle definition projected into the common lifecycle.  <a href="structeve_1_1vehicle_1_1VehicleEffectDefinition.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1vehicle_1_1VehicleEffectExecutor.html">VehicleEffectExecutor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1vehicle_1_1Vehicle.html" title="载具模块（eve.Vehicle）。">Vehicle</a> executor applying armor-zone and disable strategies.  <a href="classeve_1_1vehicle_1_1VehicleEffectExecutor.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1VehicleEffectSnapshot.html">VehicleEffectSnapshot</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">In-memory vehicle effect snapshot.  <a href="structeve_1_1vehicle_1_1VehicleEffectSnapshot.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1VehicleEffectTarget.html">VehicleEffectTarget</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mutable vehicle state changed by the effect executor.  <a href="structeve_1_1vehicle_1_1VehicleEffectTarget.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1VehicleEffectUpdate.html">VehicleEffectUpdate</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a> of one vehicle lifecycle step and armor settlement.  <a href="structeve_1_1vehicle_1_1VehicleEffectUpdate.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1vehicle_1_1VehicleEntity.html">VehicleEntity</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">载具实体：数据全部在组件里，行为在 VehicleSystem。  <a href="classeve_1_1vehicle_1_1VehicleEntity.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1VehicleEvent.html">VehicleEvent</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">载具事件（帧缓存，脚本轮询）。  <a href="structeve_1_1vehicle_1_1VehicleEvent.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1VehicleInput.html">VehicleInput</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">每帧驾驶输入（由 PlayerDriver / OrderSystem / 脚本写入）。  <a href="structeve_1_1vehicle_1_1VehicleInput.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1VehicleOrder.html">VehicleOrder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">一条 <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html" title="载具模块（eve.Vehicle）。">Vehicle</a> 领域命令（生命周期由 <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html" title="载具模块（eve.Vehicle）。">Vehicle</a> order adapter 执行）。  <a href="structeve_1_1vehicle_1_1VehicleOrder.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1vehicle_1_1VehicleOrderQueueAdapter.html">VehicleOrderQueueAdapter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps <a class="el" href="structeve_1_1vehicle_1_1VehicleOrder.html" title="一条 Vehicle 领域命令（生命周期由 Vehicle order adapter 执行）。">VehicleOrder</a> domain payloads onto an <a class="el" href="classeve_1_1orders_1_1CommandQueue.html" title="Generic priority order queue with no gameplay or entity semantics.">orders::CommandQueue</a>.  <a href="classeve_1_1vehicle_1_1VehicleOrderQueueAdapter.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1vehicle_1_1VehiclePhysics.html">VehiclePhysics</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1vehicle_1_1VehiclePhysics.html" title="VehiclePhysics public API.">VehiclePhysics</a> public API.  <a href="classeve_1_1vehicle_1_1VehiclePhysics.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1vehicle_1_1VehiclePhysicsBinding.html">VehiclePhysicsBinding</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1VehicleRuntimeState.html">VehicleRuntimeState</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mutable state owned by one typed vehicle runtime instance.  <a href="structeve_1_1vehicle_1_1VehicleRuntimeState.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1vehicle_1_1VehicleSeatContainerAdapter.html">VehicleSeatContainerAdapter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transactional adapter over one <a class="el" href="structeve_1_1vehicle_1_1VehicleEntity_1_1Seats.html" title="座位列表（FPS 面）。">VehicleEntity::Seats</a> component.  <a href="classeve_1_1vehicle_1_1VehicleSeatContainerAdapter.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1VehicleSeatContainerObject.html">VehicleSeatContainerObject</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning snapshot payload for a vehicle occupant membership.  <a href="structeve_1_1vehicle_1_1VehicleSeatContainerObject.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1vehicle_1_1VehicleSettlementAdapter.html">VehicleSettlementAdapter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settles damage/healing against one <a class="el" href="classeve_1_1vehicle_1_1VehicleEntity.html" title="载具实体：数据全部在组件里，行为在 VehicleSystem。">VehicleEntity</a>.  <a href="classeve_1_1vehicle_1_1VehicleSettlementAdapter.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1vehicle_1_1VehicleSystem.html">VehicleSystem</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">载具系统：移动注册 + 命令处理 + 更新。  <a href="classeve_1_1vehicle_1_1VehicleSystem.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1vehicle_1_1VehicleWheelRuntime.html">VehicleWheelRuntime</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:a89d1258a88e9e27109584a04fd66aae6" id="r_a89d1258a88e9e27109584a04fd66aae6"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle.html#a89d1258a88e9e27109584a04fd66aae6">VehicleEventSink</a> = std::function&lt; void(const <a class="el" href="structeve_1_1vehicle_1_1VehicleEvent.html">VehicleEvent</a> &amp;)&gt;</td></tr>
+<tr class="memdesc:a89d1258a88e9e27109584a04fd66aae6"><td class="mdescLeft">&#160;</td><td class="mdescRight">事件汇：由 <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html" title="载具模块（eve.Vehicle）。">Vehicle</a> 模块（或测试）注册，把事件写入自己的队列。  <br /></td></tr>
+<tr class="separator:a89d1258a88e9e27109584a04fd66aae6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a73a74cc8a348fc6f4ac5b7486867309e" id="r_a73a74cc8a348fc6f4ac5b7486867309e"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle.html#a73a74cc8a348fc6f4ac5b7486867309e">VehicleEffectKind</a> : std::uint8_t { <a class="el" href="namespaceeve_1_1vehicle.html#a73a74cc8a348fc6f4ac5b7486867309eab9f24e83531326204197015b2f43a93f">Damage</a>
+, <a class="el" href="namespaceeve_1_1vehicle.html#a73a74cc8a348fc6f4ac5b7486867309ea0493d27e20d11e356e53e0a730b0ad08">Repair</a>
+, <a class="el" href="namespaceeve_1_1vehicle.html#a73a74cc8a348fc6f4ac5b7486867309eabcfaccebf745acfd5e75351095a5394a">Disable</a>
+ }</td></tr>
+<tr class="memdesc:a73a74cc8a348fc6f4ac5b7486867309e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vehicle-specific effect strategy.  <a href="namespaceeve_1_1vehicle.html#a73a74cc8a348fc6f4ac5b7486867309e">More...</a><br /></td></tr>
+<tr class="separator:a73a74cc8a348fc6f4ac5b7486867309e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac22930e428674fe49ed360f136bbe261" id="r_ac22930e428674fe49ed360f136bbe261"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261">VehiclePhysicsStatus</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261a733d43480c8589b1368e5def6b480415">Applied</a>
+, <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261a453e6aa38d87b28ccae545967c53004f">Unavailable</a>
+, <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261a2d13df6f8b5e4c5af9f87e0dc39df69d">Pending</a>
+, <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261aa149e85a44aeec9140e92733d9ed694e">Cancelled</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261ad37b1f6c0512e2118cee17fea015b699">Rejected</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ac22930e428674fe49ed360f136bbe261"><td class="mdescLeft">&#160;</td><td class="mdescRight">Outcome of an optional physics attach, detach, or mobility step.  <a href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261">More...</a><br /></td></tr>
+<tr class="separator:ac22930e428674fe49ed360f136bbe261"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adcc03a0d7f3cdb6e26a164f0b6212c07" id="r_adcc03a0d7f3cdb6e26a164f0b6212c07"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07">VehicleOrderType</a> : uint8_t { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07a6bc362dbf494c61ea117fe3c71ca48a5">Move</a>
+, <a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07a364dce30a8b9b040a3938b09d9932a4a">AttackMove</a>
+, <a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07adcfafcb4323b102c7e204555d313ba0a">Attack</a>
+, <a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07a11a755d598c0c417f9a36758c3da7481">Stop</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07abcd8db575b47c838e5d551e3973db4ac">Hold</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:adcc03a0d7f3cdb6e26a164f0b6212c07"><td class="mdescLeft">&#160;</td><td class="mdescRight">RTS 命令类型。  <a href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07">More...</a><br /></td></tr>
+<tr class="separator:adcc03a0d7f3cdb6e26a164f0b6212c07"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3fce26f7cfe88e1e37d70535f9910298" id="r_a3fce26f7cfe88e1e37d70535f9910298"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle.html#a3fce26f7cfe88e1e37d70535f9910298">VehicleEventType</a> : uint8_t { <a class="el" href="namespaceeve_1_1vehicle.html#a3fce26f7cfe88e1e37d70535f9910298a9a83e3779be67400aa2f0b82b9ca88bd">OrderCompleted</a>
+, <a class="el" href="namespaceeve_1_1vehicle.html#a3fce26f7cfe88e1e37d70535f9910298af7bd791aac4fda53ce6d08edc1a62e01">Damaged</a>
+, <a class="el" href="namespaceeve_1_1vehicle.html#a3fce26f7cfe88e1e37d70535f9910298aaefbd0597f1bc2493bbc18898243513b">Destroyed</a>
+ }</td></tr>
+<tr class="memdesc:a3fce26f7cfe88e1e37d70535f9910298"><td class="mdescLeft">&#160;</td><td class="mdescRight">载具事件类型。  <a href="namespaceeve_1_1vehicle.html#a3fce26f7cfe88e1e37d70535f9910298">More...</a><br /></td></tr>
+<tr class="separator:a3fce26f7cfe88e1e37d70535f9910298"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:af13bec7f629f1a5dc670e0446576a12e" id="r_af13bec7f629f1a5dc670e0446576a12e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle.html#af13bec7f629f1a5dc670e0446576a12e">Module_IMPL</a> (<a class="el" href="classeve_1_1vehicle_1_1Vehicle.html">Vehicle</a>, new <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html">Vehicle</a>())</td></tr>
+<tr class="separator:af13bec7f629f1a5dc670e0446576a12e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a140b1bcfce0c8e87e814fdf77e12cad0" id="r_a140b1bcfce0c8e87e814fdf77e12cad0"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle.html#a140b1bcfce0c8e87e814fdf77e12cad0">vehicleOrderTypeName</a> (<a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07">VehicleOrderType</a> <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>)</td></tr>
+<tr class="memdesc:a140b1bcfce0c8e87e814fdf77e12cad0"><td class="mdescLeft">&#160;</td><td class="mdescRight">命令类型的字符串名（"move" | "attack_move" | ...）。  <br /></td></tr>
+<tr class="separator:a140b1bcfce0c8e87e814fdf77e12cad0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6d666d0e76c0cb6e90bea48b10ba49a" id="r_aa6d666d0e76c0cb6e90bea48b10ba49a"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle.html#aa6d666d0e76c0cb6e90bea48b10ba49a">vehicleEventTypeName</a> (<a class="el" href="namespaceeve_1_1vehicle.html#a3fce26f7cfe88e1e37d70535f9910298">VehicleEventType</a> <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>)</td></tr>
+<tr class="memdesc:aa6d666d0e76c0cb6e90bea48b10ba49a"><td class="mdescLeft">&#160;</td><td class="mdescRight">事件类型的字符串名。  <br /></td></tr>
+<tr class="separator:aa6d666d0e76c0cb6e90bea48b10ba49a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2c511d4a72f691e06dfe3e2ccffab79" id="r_aa2c511d4a72f691e06dfe3e2ccffab79"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1vehicle_1_1VehicleDefinition.html">VehicleDefinition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle.html#aa2c511d4a72f691e06dfe3e2ccffab79">parseVehicleDefinition</a> (const <a class="el" href="structeve_1_1definitions_1_1Definition.html">eve::definitions::Definition</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)</td></tr>
+<tr class="memdesc:aa2c511d4a72f691e06dfe3e2ccffab79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse one canonical registry definition into a short-lived typed projection.  <br /></td></tr>
+<tr class="separator:aa2c511d4a72f691e06dfe3e2ccffab79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a27e73abacfbefee3939b4a22cedd7023" id="r_a27e73abacfbefee3939b4a22cedd7023"><td class="memItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1vehicle.html#a27e73abacfbefee3939b4a22cedd7023">operator&lt;&lt;</a> (std::ostream &amp;stream, <a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07">VehicleOrderType</a> <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>)</td></tr>
+<tr class="memdesc:a27e73abacfbefee3939b4a22cedd7023"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the stable vehicle-order protocol name.  <br /></td></tr>
+<tr class="separator:a27e73abacfbefee3939b4a22cedd7023"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>驾驶者接口与玩家控制状态。 </p>
+<p>载具行为静态系统：移动模型注册表 + 命令队列 + 每帧推进。</p>
+<p>Vehicle-to-orders compatibility adapter.</p>
+<p>载具移动模型接口。</p>
+<p>FPS/直接驾驶面：游戏每帧把玩家输入（键盘/鼠标/手柄）写入 VehicleSystem::setPlayerControls，座位系统把控制路由给驾驶员座位 （移动输入）与武器座位（瞄准/开火）。新增一种驾驶行为（AI 驾驶、 触屏、脚本驾驶）= 实现 <a class="el" href="classeve_1_1vehicle_1_1IVehicleDriver.html" title="驾驶者：把某乘客的控制转成载具输入。">IVehicleDriver</a> 并按名字注册。</p>
+<p>新增一种载具类型（汽车 / 坦克 / 船 / 摩托 / 悬浮 / 直升机）= 实现本接口 并按名字注册到 VehicleSystem（registerMobility），不需要改引擎头文件。 移动模型只做"输入 → 运动"的转换：读 v.input()，写 v.motion() （物理模式下通过 IVehicleBody 操作刚体）。</p>
+<p>The adapter owns the generic order lifecycle while retaining <a class="el" href="structeve_1_1vehicle_1_1VehicleOrder.html" title="一条 Vehicle 领域命令（生命周期由 Vehicle order adapter 执行）。">VehicleOrder</a> as the <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html" title="载具模块（eve.Vehicle）。">Vehicle</a> domain payload. <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html" title="载具模块（eve.Vehicle）。">Vehicle</a> commands must not be added to the generic orders module; the adapter only maps their kind and stable id. </p>
+</div><h2 class="groupheader">Typedef Documentation</h2>
+<a id="a89d1258a88e9e27109584a04fd66aae6" name="a89d1258a88e9e27109584a04fd66aae6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89d1258a88e9e27109584a04fd66aae6">&#9670;&#160;</a></span>VehicleEventSink</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1vehicle.html#a89d1258a88e9e27109584a04fd66aae6">eve::vehicle::VehicleEventSink</a> = typedef std::function&lt;void(const <a class="el" href="structeve_1_1vehicle_1_1VehicleEvent.html">VehicleEvent</a>&amp;)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>事件汇：由 <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html" title="载具模块（eve.Vehicle）。">Vehicle</a> 模块（或测试）注册，把事件写入自己的队列。 </p>
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="a73a74cc8a348fc6f4ac5b7486867309e" name="a73a74cc8a348fc6f4ac5b7486867309e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73a74cc8a348fc6f4ac5b7486867309e">&#9670;&#160;</a></span>VehicleEffectKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1vehicle.html#a73a74cc8a348fc6f4ac5b7486867309e">eve::vehicle::VehicleEffectKind</a> : std::uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Vehicle-specific effect strategy. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a73a74cc8a348fc6f4ac5b7486867309eab9f24e83531326204197015b2f43a93f" name="a73a74cc8a348fc6f4ac5b7486867309eab9f24e83531326204197015b2f43a93f"></a>Damage&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a73a74cc8a348fc6f4ac5b7486867309ea0493d27e20d11e356e53e0a730b0ad08" name="a73a74cc8a348fc6f4ac5b7486867309ea0493d27e20d11e356e53e0a730b0ad08"></a>Repair&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a73a74cc8a348fc6f4ac5b7486867309eabcfaccebf745acfd5e75351095a5394a" name="a73a74cc8a348fc6f4ac5b7486867309eabcfaccebf745acfd5e75351095a5394a"></a>Disable&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a3fce26f7cfe88e1e37d70535f9910298" name="a3fce26f7cfe88e1e37d70535f9910298"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fce26f7cfe88e1e37d70535f9910298">&#9670;&#160;</a></span>VehicleEventType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1vehicle.html#a3fce26f7cfe88e1e37d70535f9910298">eve::vehicle::VehicleEventType</a> : uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>载具事件类型。 </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a3fce26f7cfe88e1e37d70535f9910298a9a83e3779be67400aa2f0b82b9ca88bd" name="a3fce26f7cfe88e1e37d70535f9910298a9a83e3779be67400aa2f0b82b9ca88bd"></a>OrderCompleted&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3fce26f7cfe88e1e37d70535f9910298af7bd791aac4fda53ce6d08edc1a62e01" name="a3fce26f7cfe88e1e37d70535f9910298af7bd791aac4fda53ce6d08edc1a62e01"></a>Damaged&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3fce26f7cfe88e1e37d70535f9910298aaefbd0597f1bc2493bbc18898243513b" name="a3fce26f7cfe88e1e37d70535f9910298aaefbd0597f1bc2493bbc18898243513b"></a>Destroyed&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="adcc03a0d7f3cdb6e26a164f0b6212c07" name="adcc03a0d7f3cdb6e26a164f0b6212c07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adcc03a0d7f3cdb6e26a164f0b6212c07">&#9670;&#160;</a></span>VehicleOrderType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07">eve::vehicle::VehicleOrderType</a> : uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>RTS 命令类型。 </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="adcc03a0d7f3cdb6e26a164f0b6212c07a6bc362dbf494c61ea117fe3c71ca48a5" name="adcc03a0d7f3cdb6e26a164f0b6212c07a6bc362dbf494c61ea117fe3c71ca48a5"></a>Move&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adcc03a0d7f3cdb6e26a164f0b6212c07a364dce30a8b9b040a3938b09d9932a4a" name="adcc03a0d7f3cdb6e26a164f0b6212c07a364dce30a8b9b040a3938b09d9932a4a"></a>AttackMove&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adcc03a0d7f3cdb6e26a164f0b6212c07adcfafcb4323b102c7e204555d313ba0a" name="adcc03a0d7f3cdb6e26a164f0b6212c07adcfafcb4323b102c7e204555d313ba0a"></a>Attack&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adcc03a0d7f3cdb6e26a164f0b6212c07a11a755d598c0c417f9a36758c3da7481" name="adcc03a0d7f3cdb6e26a164f0b6212c07a11a755d598c0c417f9a36758c3da7481"></a>Stop&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adcc03a0d7f3cdb6e26a164f0b6212c07abcd8db575b47c838e5d551e3973db4ac" name="adcc03a0d7f3cdb6e26a164f0b6212c07abcd8db575b47c838e5d551e3973db4ac"></a>Hold&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="ac22930e428674fe49ed360f136bbe261" name="ac22930e428674fe49ed360f136bbe261"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac22930e428674fe49ed360f136bbe261">&#9670;&#160;</a></span>VehiclePhysicsStatus</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1vehicle.html#ac22930e428674fe49ed360f136bbe261">eve::vehicle::VehiclePhysicsStatus</a> : uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Outcome of an optional physics attach, detach, or mobility step. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ac22930e428674fe49ed360f136bbe261a733d43480c8589b1368e5def6b480415" name="ac22930e428674fe49ed360f136bbe261a733d43480c8589b1368e5def6b480415"></a>Applied&#160;</td><td class="fielddoc"><p>Physics handled the request. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ac22930e428674fe49ed360f136bbe261a453e6aa38d87b28ccae545967c53004f" name="ac22930e428674fe49ed360f136bbe261a453e6aa38d87b28ccae545967c53004f"></a>Unavailable&#160;</td><td class="fielddoc"><p>No physics module or no attached body. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ac22930e428674fe49ed360f136bbe261a2d13df6f8b5e4c5af9f87e0dc39df69d" name="ac22930e428674fe49ed360f136bbe261a2d13df6f8b5e4c5af9f87e0dc39df69d"></a>Pending&#160;</td><td class="fielddoc"><p>Forces submitted; the world has not completed their step. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ac22930e428674fe49ed360f136bbe261aa149e85a44aeec9140e92733d9ed694e" name="ac22930e428674fe49ed360f136bbe261aa149e85a44aeec9140e92733d9ed694e"></a>Cancelled&#160;</td><td class="fielddoc"><p>Restore or destruction cancelled a pending step. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ac22930e428674fe49ed360f136bbe261ad37b1f6c0512e2118cee17fea015b699" name="ac22930e428674fe49ed360f136bbe261ad37b1f6c0512e2118cee17fea015b699"></a>Rejected&#160;</td><td class="fielddoc"><p>Compatibility projection of a structured failure; do not fall back to kinematic motion. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="af13bec7f629f1a5dc670e0446576a12e" name="af13bec7f629f1a5dc670e0446576a12e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af13bec7f629f1a5dc670e0446576a12e">&#9670;&#160;</a></span>Module_IMPL()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::vehicle::Module_IMPL </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1vehicle_1_1Vehicle.html">Vehicle</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">new &#160;</td>
+          <td class="paramname"><em>Vehicle</em>()&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a27e73abacfbefee3939b4a22cedd7023" name="a27e73abacfbefee3939b4a22cedd7023"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27e73abacfbefee3939b4a22cedd7023">&#9670;&#160;</a></span>operator&lt;&lt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ostream &amp; eve::vehicle::operator&lt;&lt; </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&#160;</td>
+          <td class="paramname"><em>stream</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07">VehicleOrderType</a>&#160;</td>
+          <td class="paramname"><em>type</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Writes the stable vehicle-order protocol name. </p>
+<p><a class="el" href="classeve_1_1vehicle_1_1Vehicle.html" title="载具模块（eve.Vehicle）。">Vehicle</a> order type name.</p>
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, and <a class="el" href="namespaceeve_1_1vehicle.html#a140b1bcfce0c8e87e814fdf77e12cad0">vehicleOrderTypeName()</a>.</p>
+
+</div>
+</div>
+<a id="aa2c511d4a72f691e06dfe3e2ccffab79" name="aa2c511d4a72f691e06dfe3e2ccffab79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2c511d4a72f691e06dfe3e2ccffab79">&#9670;&#160;</a></span>parseVehicleDefinition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1vehicle_1_1VehicleDefinition.html">VehicleDefinition</a> &gt; eve::vehicle::parseVehicleDefinition </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1definitions_1_1Definition.html">eve::definitions::Definition</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Parse one canonical registry definition into a short-lived typed projection. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">source</td><td>Immutable definition owned by DefinitionRegistry. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A typed projection for one synchronous consumer, or a structured parse failure. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>The returned value is not an additional definition store. Callers that need to retain the projection must own a copy for their runtime instance. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1vehicle_1_1MountDef.html#a2e836cf35a9a3c396f1e425d796d3e8b">eve::vehicle::MountDef::aimMode</a>, <a class="el" href="structeve_1_1vehicle_1_1SeatDef.html#a8abb06fed64999f9f7620a32044e7aa5">eve::vehicle::SeatDef::cameraMode</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#af30f1d235cd33f64700c5cbc3cde67d0">eve::vehicle::SuspensionWheel::damping</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#a77b85dbef14751f7e208bc5ebe2b8b3a">eve::vehicle::SuspensionWheel::drive</a>, <a class="el" href="structeve_1_1vehicle_1_1SeatDef.html#aefd0a5df3f3a5fe604f63b47da22b00f">eve::vehicle::SeatDef::driver</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="structeve_1_1vehicle_1_1MountDef.html#a8b6e7b860771da944754ea63c561b5ad">eve::vehicle::MountDef::firingArc</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="structeve_1_1vehicle_1_1VehicleDefinition.html#a4c97f30285103c403b7b9c49a54619d8">eve::vehicle::VehicleDefinition::id</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="TreeMesh_8cpp.html#a093d9695bc7f56e2e457d8ccf15652c1">limit</a>, <a class="el" href="AnimFullBodyIK_8cpp.html#aeda48b4af1772698a3088b1355e25b13">limits</a>, <a class="el" href="structeve_1_1vehicle_1_1SeatDef.html#afa8fdbbc39eef90565eae9d7b155019e">eve::vehicle::SeatDef::mountIndex</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a2ae7931aaf76d1f5ce104e81fd9772f2">mounts</a>, <a class="el" href="structeve_1_1vehicle_1_1ArmorZone.html#adee0c6891cfe5f7b336cebbc0d19d7cf">eve::vehicle::ArmorZone::mult</a>, <a class="el" href="structeve_1_1vehicle_1_1ArmorZone.html#a813274f968f41c7f623e3d5fca7cc49f">eve::vehicle::ArmorZone::name</a>, <a class="el" href="structeve_1_1vehicle_1_1MountDef.html#a338bc7e0614a3eab84d5883e0b8d6a2e">eve::vehicle::MountDef::name</a>, <a class="el" href="structeve_1_1vehicle_1_1SeatDef.html#afdde914d52499c962ac66878c3c4ffc1">eve::vehicle::SeatDef::name</a>, <a class="el" href="structeve_1_1vehicle_1_1ArmorZone.html#a6aadc60eafeb7e01fc87da5715ba0a24">eve::vehicle::ArmorZone::node</a>, <a class="el" href="RpgDialect_8cpp.html#a01b4671c6b7cc8f831c951c000a37735">number</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="structeve_1_1vehicle_1_1MountDef.html#a1e41445be603cc5a1d73c1aae0d88668">eve::vehicle::MountDef::pitchMax</a>, <a class="el" href="structeve_1_1vehicle_1_1MountDef.html#af42e6b3b7fe011446a5a71d7163ce5e4">eve::vehicle::MountDef::pitchMin</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#af4cf6b10266a865b0eb1c7d0d6ff9bac">eve::vehicle::SuspensionWheel::radius</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#aa63520a1cd47b1770d55f7d2a38dac75">eve::vehicle::SuspensionWheel::restLength</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="structeve_1_1vehicle_1_1MountDef.html#a96dce2b29fe081f994b4206d6240b89f">eve::vehicle::MountDef::rotSpeed</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#a18716e9ad22d016543ba109d9ec64340">eve::vehicle::SuspensionWheel::steer</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#aff7f98a94241a619bd1288f0ea2a458b">eve::vehicle::SuspensionWheel::stiffness</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="McpToolFilter_8cpp.html#abaf8e417bbc492a0a0f19a6fa07565b6">tags</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, <a class="el" href="structeve_1_1vehicle_1_1MountDef.html#a33ee4a6329e9235caaf7633e1352d079">eve::vehicle::MountDef::type</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>, <a class="el" href="structeve_1_1vehicle_1_1MountDef.html#a04376fdd31e4ff272d4ab66a36fc39d0">eve::vehicle::MountDef::weapon</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#ae8464dbc512283c67bdd19b5a7213cba">eve::vehicle::SuspensionWheel::x</a>, <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#aa953a4ec3d2e3f0a8bb45f30fe1d120f">eve::vehicle::SuspensionWheel::y</a>, <a class="el" href="structeve_1_1vehicle_1_1MountDef.html#a02ca4eea266c7a16dc26e404fe12d8f2">eve::vehicle::MountDef::yawMax</a>, <a class="el" href="structeve_1_1vehicle_1_1MountDef.html#ad238c7d4c4484cf84a1f68f6e7ce9eaf">eve::vehicle::MountDef::yawMin</a>, and <a class="el" href="structeve_1_1vehicle_1_1SuspensionWheel.html#a8ee494f2f37aa1c81f225b8d9c115d22">eve::vehicle::SuspensionWheel::z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1vehicle_1_1VehicleDefinitionRuntime.html#a9321c0896dda44cfcdbe1bc44527bca7">eve::vehicle::VehicleDefinitionRuntime::create()</a>, <a class="el" href="classeve_1_1vehicle_1_1VehicleDefinitionRuntime.html#ad8b02f1ac104627857288d9bd780c803">eve::vehicle::VehicleDefinitionRuntime::definition()</a>, <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#ae06e6aaf4a410e60d4b9ec383f80564d">eve::vehicle::Vehicle::registerVehiclesFromJson()</a>, and <a class="el" href="classeve_1_1vehicle_1_1VehicleDefinitionRuntime.html#addd9be8862759a9450b3256417b39af1">eve::vehicle::VehicleDefinitionRuntime::reload()</a>.</p>
+
+</div>
+</div>
+<a id="aa6d666d0e76c0cb6e90bea48b10ba49a" name="aa6d666d0e76c0cb6e90bea48b10ba49a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6d666d0e76c0cb6e90bea48b10ba49a">&#9670;&#160;</a></span>vehicleEventTypeName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * eve::vehicle::vehicleEventTypeName </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1vehicle.html#a3fce26f7cfe88e1e37d70535f9910298">VehicleEventType</a>&#160;</td>
+          <td class="paramname"><em>type</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>事件类型的字符串名。 </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed non-null pointer to immutable process-lifetime storage. @ownership The returned static text is not caller-owned and must not be freed. @lifetime Valid for the lifetime of the process; copy it when storing mutable data. @thread Thread-safe because the characters are immutable. @reentrancy Does not invoke callbacks. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1vehicle.html#a3fce26f7cfe88e1e37d70535f9910298af7bd791aac4fda53ce6d08edc1a62e01">Damaged</a>, <a class="el" href="namespaceeve_1_1vehicle.html#a3fce26f7cfe88e1e37d70535f9910298aaefbd0597f1bc2493bbc18898243513b">Destroyed</a>, <a class="el" href="namespaceeve_1_1vehicle.html#a3fce26f7cfe88e1e37d70535f9910298a9a83e3779be67400aa2f0b82b9ca88bd">OrderCompleted</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#a4ae7e2a117c4b9ee84ff8b9ec1eb07ca">eve::vehicle::Vehicle::getEventType()</a>.</p>
+
+</div>
+</div>
+<a id="a140b1bcfce0c8e87e814fdf77e12cad0" name="a140b1bcfce0c8e87e814fdf77e12cad0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a140b1bcfce0c8e87e814fdf77e12cad0">&#9670;&#160;</a></span>vehicleOrderTypeName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> const char * eve::vehicle::vehicleOrderTypeName </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07">VehicleOrderType</a>&#160;</td>
+          <td class="paramname"><em>type</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>命令类型的字符串名（"move" | "attack_move" | ...）。 </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed non-null pointer to immutable process-lifetime storage. @ownership The returned static text is not caller-owned and must not be freed. @lifetime Valid for the lifetime of the process; copy it when storing mutable data. @thread Thread-safe because the characters are immutable. @reentrancy Does not invoke callbacks. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07adcfafcb4323b102c7e204555d313ba0a">Attack</a>, <a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07a364dce30a8b9b040a3938b09d9932a4a">AttackMove</a>, <a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07abcd8db575b47c838e5d551e3973db4ac">Hold</a>, <a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07a6bc362dbf494c61ea117fe3c71ca48a5">Move</a>, <a class="el" href="namespaceeve_1_1vehicle.html#adcc03a0d7f3cdb6e26a164f0b6212c07a11a755d598c0c417f9a36758c3da7481">Stop</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1vehicle_1_1VehicleOrderQueueAdapter.html#adc64bffd632f01457b2f23481cbf06d2">eve::vehicle::VehicleOrderQueueAdapter::append()</a>, <a class="el" href="classeve_1_1vehicle_1_1Vehicle.html#ac1ac63f0283e60abc9e92ca34ca435cd">eve::vehicle::Vehicle::getCurrentOrderType()</a>, <a class="el" href="classeve_1_1vehicle_1_1VehicleOrderQueueAdapter.html#a36035ddb57686261f8564256730428dc">eve::vehicle::VehicleOrderQueueAdapter::interrupt()</a>, <a class="el" href="namespaceeve_1_1vehicle.html#a27e73abacfbefee3939b4a22cedd7023">operator&lt;&lt;()</a>, and <a class="el" href="classeve_1_1vehicle_1_1VehicleOrderQueueAdapter.html#a3114d12234b5837f3a3475407f717d46">eve::vehicle::VehicleOrderQueueAdapter::replace()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

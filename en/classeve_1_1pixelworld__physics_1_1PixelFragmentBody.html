@@ -1,0 +1,584 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::pixelworld_physics::PixelFragmentBody Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1pixelworld__physics.html">pixelworld_physics</a></li><li class="navelem"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html">PixelFragmentBody</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::pixelworld_physics::PixelFragmentBody Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning detached bitmap plus a non-owning, stale-safe dynamic body link.  
+ <a href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html#details">More...</a></p>
+
+<p><code>#include &lt;PixelWorldPhysics.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ae6b00ef7636e960668e4aed270027c14" id="r_ae6b00ef7636e960668e4aed270027c14"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html#ae6b00ef7636e960668e4aed270027c14">~PixelFragmentBody</a> ()=default</td></tr>
+<tr class="memdesc:ae6b00ef7636e960668e4aed270027c14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pixel fragment body.  <br /></td></tr>
+<tr class="separator:ae6b00ef7636e960668e4aed270027c14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a529fd40f5331b39d4c268b07710aa6a3" id="r_a529fd40f5331b39d4c268b07710aa6a3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html#a529fd40f5331b39d4c268b07710aa6a3">PixelFragmentBody</a> (<a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html">PixelFragmentBody</a> &amp;&amp;) noexcept=default</td></tr>
+<tr class="memdesc:a529fd40f5331b39d4c268b07710aa6a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pixel fragment body.  <br /></td></tr>
+<tr class="separator:a529fd40f5331b39d4c268b07710aa6a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac50a09ef03994f7ca754ed207664e66e" id="r_ac50a09ef03994f7ca754ed207664e66e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html">PixelFragmentBody</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html#ac50a09ef03994f7ca754ed207664e66e">operator=</a> (<a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html">PixelFragmentBody</a> &amp;&amp;) noexcept=default</td></tr>
+<tr class="memdesc:ac50a09ef03994f7ca754ed207664e66e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator =.  <br /></td></tr>
+<tr class="separator:ac50a09ef03994f7ca754ed207664e66e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac55c8b6482f660ee87dc8ff8053bf07b" id="r_ac55c8b6482f660ee87dc8ff8053bf07b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html#ac55c8b6482f660ee87dc8ff8053bf07b">PixelFragmentBody</a> (const <a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html">PixelFragmentBody</a> &amp;)=delete</td></tr>
+<tr class="separator:ac55c8b6482f660ee87dc8ff8053bf07b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b3f11db02480dfab4cab4695f501a06" id="r_a1b3f11db02480dfab4cab4695f501a06"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html">PixelFragmentBody</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html#a1b3f11db02480dfab4cab4695f501a06">operator=</a> (const <a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html">PixelFragmentBody</a> &amp;)=delete</td></tr>
+<tr class="separator:a1b3f11db02480dfab4cab4695f501a06"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a532f2dd91989e0955906ccbc021afec0" id="r_a532f2dd91989e0955906ccbc021afec0"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="structeve_1_1pixelworld__physics_1_1FragmentCollisionRect.html">FragmentCollisionRect</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html#a532f2dd91989e0955906ccbc021afec0">collisionRects</a> () const noexcept</td></tr>
+<tr class="memdesc:a532f2dd91989e0955906ccbc021afec0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow deterministic collision rectangles for diagnostics until adapter mutation/destruction.  <br /></td></tr>
+<tr class="separator:a532f2dd91989e0955906ccbc021afec0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99554039fa45eddeba18ae163c27f919" id="r_a99554039fa45eddeba18ae163c27f919"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html">eve::pixelworld::PixelFragment</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html#a99554039fa45eddeba18ae163c27f919">fragment</a> () const noexcept</td></tr>
+<tr class="memdesc:a99554039fa45eddeba18ae163c27f919"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the immutable detached bitmap for rendering until this adapter is destroyed.  <br /></td></tr>
+<tr class="separator:a99554039fa45eddeba18ae163c27f919"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b1aa8f10435df58a3dcd3a320c636b4" id="r_a9b1aa8f10435df58a3dcd3a320c636b4"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html#a9b1aa8f10435df58a3dcd3a320c636b4">fragmentId</a> () const noexcept</td></tr>
+<tr class="memdesc:a9b1aa8f10435df58a3dcd3a320c636b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detached bitmap id retained by this adapter.  <br /></td></tr>
+<tr class="separator:a9b1aa8f10435df58a3dcd3a320c636b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a26fd647f0bb7eb8d0f52fdd96e140219" id="r_a26fd647f0bb7eb8d0f52fdd96e140219"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1physics_1_1PhysicsLink.html">eve::physics::PhysicsLink</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html#a26fd647f0bb7eb8d0f52fdd96e140219">physicsLink</a> () const noexcept</td></tr>
+<tr class="memdesc:a26fd647f0bb7eb8d0f52fdd96e140219"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process-local physics relationship; resolve it before every use.  <br /></td></tr>
+<tr class="separator:a26fd647f0bb7eb8d0f52fdd96e140219"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a636641547bdabd529d87eb5b401572d4" id="r_a636641547bdabd529d87eb5b401572d4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html#a636641547bdabd529d87eb5b401572d4">isRasterized</a> () const noexcept</td></tr>
+<tr class="memdesc:a636641547bdabd529d87eb5b401572d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the bitmap has already returned to authoritative terrain.  <br /></td></tr>
+<tr class="separator:a636641547bdabd529d87eb5b401572d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a729e6d58c7b8f8c0e34af62b0044b1bc" id="r_a729e6d58c7b8f8c0e34af62b0044b1bc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1pixelworld__physics_1_1FragmentSettleReceipt.html">FragmentSettleReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html#a729e6d58c7b8f8c0e34af62b0044b1bc">settleIfSleeping</a> (<a class="el" href="classeve_1_1physics_1_1World.html">eve::physics::World</a> &amp;physicsWorld, <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html">eve::pixelworld::PixelWorld</a> &amp;pixelWorld)</td></tr>
+<tr class="memdesc:a729e6d58c7b8f8c0e34af62b0044b1bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">If the body sleeps, snap its bitmap to the nearest quarter turn and rasterize it.  <br /></td></tr>
+<tr class="separator:a729e6d58c7b8f8c0e34af62b0044b1bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad74a1344e9313e7bf9b7b3d5d3ca8454" id="r_ad74a1344e9313e7bf9b7b3d5d3ca8454"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html#ad74a1344e9313e7bf9b7b3d5d3ca8454">releasePhysics</a> (<a class="el" href="classeve_1_1physics_1_1World.html">eve::physics::World</a> &amp;physicsWorld)</td></tr>
+<tr class="memdesc:ad74a1344e9313e7bf9b7b3d5d3ca8454"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicitly destroy a still-live physics body without rasterizing its bitmap.  <br /></td></tr>
+<tr class="separator:ad74a1344e9313e7bf9b7b3d5d3ca8454"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a318e6cb2e87c550dabc2b73d28d07d00" id="r_a318e6cb2e87c550dabc2b73d28d07d00"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html">PixelFragmentBody</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html#a318e6cb2e87c550dabc2b73d28d07d00">create</a> (<a class="el" href="classeve_1_1physics_1_1World.html">eve::physics::World</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html">eve::pixelworld::PixelFragment</a> <a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html#a99554039fa45eddeba18ae163c27f919">fragment</a>, <a class="el" href="structeve_1_1pixelworld__physics_1_1FragmentBodyConfig.html">FragmentBodyConfig</a> config={})</td></tr>
+<tr class="memdesc:a318e6cb2e87c550dabc2b73d28d07d00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create one dynamic Box2D body using deterministic greedy rectangle decomposition.  <br /></td></tr>
+<tr class="separator:a318e6cb2e87c550dabc2b73d28d07d00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning detached bitmap plus a non-owning, stale-safe dynamic body link. </p>
+<p>PixelWorld remains the only owner of live terrain. This adapter owns the detached bitmap while Physics World owns the body and fixtures. It stores no World/Body raw pointer across calls; every operation resolves <code>PhysicsLink</code> against a caller-borrowed world on the owning simulation thread. No method invokes scripts or unknown callbacks. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ae6b00ef7636e960668e4aed270027c14" name="ae6b00ef7636e960668e4aed270027c14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6b00ef7636e960668e4aed270027c14">&#9670;&#160;</a></span>~PixelFragmentBody()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::pixelworld_physics::PixelFragmentBody::~PixelFragmentBody </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pixel fragment body. </p>
+
+</div>
+</div>
+<a id="a529fd40f5331b39d4c268b07710aa6a3" name="a529fd40f5331b39d4c268b07710aa6a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a529fd40f5331b39d4c268b07710aa6a3">&#9670;&#160;</a></span>PixelFragmentBody() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::pixelworld_physics::PixelFragmentBody::PixelFragmentBody </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html">PixelFragmentBody</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pixel fragment body. </p>
+
+</div>
+</div>
+<a id="ac55c8b6482f660ee87dc8ff8053bf07b" name="ac55c8b6482f660ee87dc8ff8053bf07b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac55c8b6482f660ee87dc8ff8053bf07b">&#9670;&#160;</a></span>PixelFragmentBody() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::pixelworld_physics::PixelFragmentBody::PixelFragmentBody </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html">PixelFragmentBody</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a532f2dd91989e0955906ccbc021afec0" name="a532f2dd91989e0955906ccbc021afec0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a532f2dd91989e0955906ccbc021afec0">&#9670;&#160;</a></span>collisionRects()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; <a class="el" href="structeve_1_1pixelworld__physics_1_1FragmentCollisionRect.html">FragmentCollisionRect</a> &gt; &amp; eve::pixelworld_physics::PixelFragmentBody::collisionRects </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow deterministic collision rectangles for diagnostics until adapter mutation/destruction. </p>
+
+</div>
+</div>
+<a id="a318e6cb2e87c550dabc2b73d28d07d00" name="a318e6cb2e87c550dabc2b73d28d07d00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a318e6cb2e87c550dabc2b73d28d07d00">&#9670;&#160;</a></span>create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html">PixelFragmentBody</a> &gt; &gt; eve::pixelworld_physics::PixelFragmentBody::create </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World.html">eve::physics::World</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html">eve::pixelworld::PixelFragment</a>&#160;</td>
+          <td class="paramname"><em>fragment</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1pixelworld__physics_1_1FragmentBodyConfig.html">FragmentBodyConfig</a>&#160;</td>
+          <td class="paramname"><em>config</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Create one dynamic Box2D body using deterministic greedy rectangle decomposition. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">world</td><td>Borrowed Physics world; it owns the created body and fixtures. </td></tr>
+    <tr><td class="paramname">fragment</td><td>Owning detached bitmap transferred into the adapter on success. </td></tr>
+    <tr><td class="paramname">config</td><td>Finite fixture properties and a positive fixture budget. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Owning adapter; failure destroys any partially created body. </dd></dl>
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#ac0bf6ea56801092dbf031da1fbfda2a4">eve::pixelworld::PixelFragment::cells</a>, <a class="el" href="structeve_1_1pixelworld__physics_1_1FragmentBodyConfig.html#af63cd851ebb72ffd650d4f7fc6b751a6">eve::pixelworld_physics::FragmentBodyConfig::density</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="structeve_1_1pixelworld__physics_1_1FragmentBodyConfig.html#a529db18d8159f846ca2666b8febbdd38">eve::pixelworld_physics::FragmentBodyConfig::friction</a>, <a class="el" href="structeve_1_1physics_1_1PhysicsLink.html#aa4b04e3dd491dff6dcf7bf2ca4e1e78b">eve::physics::PhysicsLink::fromBody()</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#a8a96c8308cbc45fc1204fd4dff6971f2">eve::pixelworld::PixelFragment::height</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#a589da407a7887ad888dddd874c76e8fd">eve::pixelworld::PixelFragment::id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>, <a class="el" href="structeve_1_1pixelworld__physics_1_1FragmentBodyConfig.html#a4472689deb835b878bbb3b12a7bfabd8">eve::pixelworld_physics::FragmentBodyConfig::maximumFixtures</a>, <a class="el" href="classeve_1_1physics_1_1Body.html#ac5274333f54b6c0f92db5aff7e709c75">eve::physics::Body::newRectangleFixtureAt()</a>, <a class="el" href="TileConfig_8cpp.html#a40e27a95878bc0a443bac4815628f3e2">offsetX</a>, <a class="el" href="TileConfig_8cpp.html#a577cbd3610eed001754028f74db1dd02">offsetY</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#a8627607be256aa7e96bff6ed3c2797d8">eve::pixelworld::PixelFragment::originX</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#aa18eb0a658e488fc3271d3a96e96314c">eve::pixelworld::PixelFragment::originY</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="SpawnEditorHost_8cpp.html#aad434d84bf2eb1e26e14050d95b576e4">rect</a>, <a class="el" href="structeve_1_1pixelworld__physics_1_1FragmentBodyConfig.html#afa8dcf642f3530497491a77bd3d65ae6">eve::pixelworld_physics::FragmentBodyConfig::restitution</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#adb303a95d87fd4102c52d00cd9948102">eve::pixelworld::PixelFragment::width</a>, and <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="a99554039fa45eddeba18ae163c27f919" name="a99554039fa45eddeba18ae163c27f919"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99554039fa45eddeba18ae163c27f919">&#9670;&#160;</a></span>fragment()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html">eve::pixelworld::PixelFragment</a> &amp; eve::pixelworld_physics::PixelFragmentBody::fragment </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the immutable detached bitmap for rendering until this adapter is destroyed. </p>
+
+</div>
+</div>
+<a id="a9b1aa8f10435df58a3dcd3a320c636b4" name="a9b1aa8f10435df58a3dcd3a320c636b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b1aa8f10435df58a3dcd3a320c636b4">&#9670;&#160;</a></span>fragmentId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::pixelworld_physics::PixelFragmentBody::fragmentId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Detached bitmap id retained by this adapter. </p>
+
+</div>
+</div>
+<a id="a636641547bdabd529d87eb5b401572d4" name="a636641547bdabd529d87eb5b401572d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a636641547bdabd529d87eb5b401572d4">&#9670;&#160;</a></span>isRasterized()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::pixelworld_physics::PixelFragmentBody::isRasterized </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether the bitmap has already returned to authoritative terrain. </p>
+
+</div>
+</div>
+<a id="a1b3f11db02480dfab4cab4695f501a06" name="a1b3f11db02480dfab4cab4695f501a06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b3f11db02480dfab4cab4695f501a06">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html">PixelFragmentBody</a> &amp; eve::pixelworld_physics::PixelFragmentBody::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html">PixelFragmentBody</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac50a09ef03994f7ca754ed207664e66e" name="ac50a09ef03994f7ca754ed207664e66e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac50a09ef03994f7ca754ed207664e66e">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html">PixelFragmentBody</a> &amp; eve::pixelworld_physics::PixelFragmentBody::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html">PixelFragmentBody</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator =. </p>
+
+</div>
+</div>
+<a id="a26fd647f0bb7eb8d0f52fdd96e140219" name="a26fd647f0bb7eb8d0f52fdd96e140219"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26fd647f0bb7eb8d0f52fdd96e140219">&#9670;&#160;</a></span>physicsLink()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1physics_1_1PhysicsLink.html">eve::physics::PhysicsLink</a> eve::pixelworld_physics::PixelFragmentBody::physicsLink </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Process-local physics relationship; resolve it before every use. </p>
+
+</div>
+</div>
+<a id="ad74a1344e9313e7bf9b7b3d5d3ca8454" name="ad74a1344e9313e7bf9b7b3d5d3ca8454"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad74a1344e9313e7bf9b7b3d5d3ca8454">&#9670;&#160;</a></span>releasePhysics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::pixelworld_physics::PixelFragmentBody::releasePhysics </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World.html">eve::physics::World</a> &amp;&#160;</td>
+          <td class="paramname"><em>physicsWorld</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Explicitly destroy a still-live physics body without rasterizing its bitmap. </p>
+<dl class="section return"><dt>Returns</dt><dd>Success if already released; stale/foreign world links are reported. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RoadPresetDocument_8cpp.html#a81c8a7a43eff63cf5a8f8bd49bfb2617">resolved</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a729e6d58c7b8f8c0e34af62b0044b1bc" name="a729e6d58c7b8f8c0e34af62b0044b1bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a729e6d58c7b8f8c0e34af62b0044b1bc">&#9670;&#160;</a></span>settleIfSleeping()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1pixelworld__physics_1_1FragmentSettleReceipt.html">FragmentSettleReceipt</a> &gt; eve::pixelworld_physics::PixelFragmentBody::settleIfSleeping </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World.html">eve::physics::World</a> &amp;&#160;</td>
+          <td class="paramname"><em>physicsWorld</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html">eve::pixelworld::PixelWorld</a> &amp;&#160;</td>
+          <td class="paramname"><em>pixelWorld</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>If the body sleeps, snap its bitmap to the nearest quarter turn and rasterize it. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Physics body destruction occurs only after PixelWorld accepts the entire bitmap. A stale physics/world link or terrain conflict returns failure without changing ownership. </dd></dl>
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>, <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a970ba6eacd50c0f4c8fdb872c8ef8eaf">eve::pixelworld::PixelWorld::rasterizeFragment()</a>, <a class="el" href="RoadPresetDocument_8cpp.html#a81c8a7a43eff63cf5a8f8bd49bfb2617">resolved</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="UrbanGenerator_8cpp.html#ae272ffe1bc44f13b1f944fa558ff4c98">turns</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/pixelworld/physics/<a class="el" href="PixelWorldPhysics_8h.html">PixelWorldPhysics.h</a></li>
+<li>src/modules/pixelworld/physics/<a class="el" href="PixelWorldPhysics_8cpp.html">PixelWorldPhysics.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

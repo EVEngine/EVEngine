@@ -1,0 +1,608 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::touch::Touch Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1touch.html">touch</a></li><li class="navelem"><a class="el" href="classeve_1_1touch_1_1Touch.html">Touch</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1touch_1_1Touch-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::touch::Touch Class Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Active touch-point query interface (positions in window pixels).  
+ <a href="classeve_1_1touch_1_1Touch.html#details">More...</a></p>
+
+<p><code>#include &lt;Touch.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::touch::Touch:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1touch_1_1Touch.png" usemap="#eve::touch::Touch_map" alt=""/>
+  <map id="eve::touch::Touch_map" name="eve::touch::Touch_map">
+<area href="classeve_1_1Module.html" title="EVENGINE_API_FOUNDATION public API." alt="eve::Module" shape="rect" coords="0,0,133,24"/>
+<area href="classeve_1_1touch_1_1sdl_1_1Touch.html" title="SDL touch backend; touch state is updated from the event pump." alt="eve::touch::sdl::Touch" shape="rect" coords="0,112,133,136"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1touch_1_1Touch_1_1TouchInfo.html">TouchInfo</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One active contact; id is unique only for the duration of the press.  <a href="structeve_1_1touch_1_1Touch_1_1TouchInfo.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a02d9dc862af6288fb774eed550c3c9cc" id="r_a02d9dc862af6288fb774eed550c3c9cc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1Touch.html#a02d9dc862af6288fb774eed550c3c9cc">Module_REG</a> (<a class="el" href="classeve_1_1touch_1_1Touch.html">Touch</a>)</td></tr>
+<tr class="separator:a02d9dc862af6288fb774eed550c3c9cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a634b5c922cd998c06c1c7db0abbec664" id="r_a634b5c922cd998c06c1c7db0abbec664"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1Touch.html#a634b5c922cd998c06c1c7db0abbec664">~Touch</a> ()</td></tr>
+<tr class="memdesc:a634b5c922cd998c06c1c7db0abbec664"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases touch tracking state.  <br /></td></tr>
+<tr class="separator:a634b5c922cd998c06c1c7db0abbec664"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf2559ebcde3aa84f76701a65bde064f" id="r_acf2559ebcde3aa84f76701a65bde064f"><td class="memItemLeft" align="right" valign="top">virtual const std::vector&lt; <a class="el" href="structeve_1_1touch_1_1Touch_1_1TouchInfo.html">TouchInfo</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1Touch.html#acf2559ebcde3aa84f76701a65bde064f">getTouches</a> () const =0</td></tr>
+<tr class="memdesc:acf2559ebcde3aa84f76701a65bde064f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets all currently active touches.  <br /></td></tr>
+<tr class="separator:acf2559ebcde3aa84f76701a65bde064f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7f71432f8c5803ba6f853883ea6a200" id="r_ae7f71432f8c5803ba6f853883ea6a200"><td class="memItemLeft" align="right" valign="top">virtual const <a class="el" href="structeve_1_1touch_1_1Touch_1_1TouchInfo.html">TouchInfo</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1Touch.html#ae7f71432f8c5803ba6f853883ea6a200">getTouch</a> (int64_t <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const =0</td></tr>
+<tr class="memdesc:ae7f71432f8c5803ba6f853883ea6a200"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a specific touch, using its ID.  <br /></td></tr>
+<tr class="separator:ae7f71432f8c5803ba6f853883ea6a200"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af899f16ec8e30694578432a89a9227c6" id="r_af899f16ec8e30694578432a89a9227c6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1Touch.html#af899f16ec8e30694578432a89a9227c6">getTouchCount</a> () const</td></tr>
+<tr class="memdesc:af899f16ec8e30694578432a89a9227c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of currently active touches.  <br /></td></tr>
+<tr class="separator:af899f16ec8e30694578432a89a9227c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaeb8afb7d5e99c36dc6ca4432de3fdce" id="r_aaeb8afb7d5e99c36dc6ca4432de3fdce"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1Touch.html#aaeb8afb7d5e99c36dc6ca4432de3fdce">getTouchX</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:aaeb8afb7d5e99c36dc6ca4432de3fdce"><td class="mdescLeft">&#160;</td><td class="mdescRight">X pixel position at dense index; throws <a class="el" href="classeve_1_1Exception.html" title="EVENGINE_API_FOUNDATION public API.">Exception</a> if out of range.  <br /></td></tr>
+<tr class="separator:aaeb8afb7d5e99c36dc6ca4432de3fdce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b0e2ca1909f82fa78108087fd83a2a4" id="r_a9b0e2ca1909f82fa78108087fd83a2a4"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1Touch.html#a9b0e2ca1909f82fa78108087fd83a2a4">getTouchY</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a9b0e2ca1909f82fa78108087fd83a2a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Y pixel position at dense index; throws <a class="el" href="classeve_1_1Exception.html" title="EVENGINE_API_FOUNDATION public API.">Exception</a> if out of range.  <br /></td></tr>
+<tr class="separator:a9b0e2ca1909f82fa78108087fd83a2a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73f0816a7cad579d10be389fe75782b2" id="r_a73f0816a7cad579d10be389fe75782b2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html">GestureRecognizer</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1Touch.html#a73f0816a7cad579d10be389fe75782b2">gestures</a> ()</td></tr>
+<tr class="memdesc:a73f0816a7cad579d10be389fe75782b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow recognizer on owner thread; valid until this module is destroyed. No callbacks.  <br /></td></tr>
+<tr class="separator:a73f0816a7cad579d10be389fe75782b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed887ebfc9a6f4d51ac2a336da602847" id="r_aed887ebfc9a6f4d51ac2a336da602847"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1Touch.html#aed887ebfc9a6f4d51ac2a336da602847">updateGestures</a> ()</td></tr>
+<tr class="memdesc:aed887ebfc9a6f4d51ac2a336da602847"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample platform input time and publish owning gesture events for this frame; owner thread only.  <br /></td></tr>
+<tr class="separator:aed887ebfc9a6f4d51ac2a336da602847"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac966af418a34f59a498d750f11ac5d11" id="r_ac966af418a34f59a498d750f11ac5d11"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="structeve_1_1touch_1_1GestureEvent.html">GestureEvent</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1Touch.html#ac966af418a34f59a498d750f11ac5d11">getGestures</a> () const</td></tr>
+<tr class="memdesc:ac966af418a34f59a498d750f11ac5d11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow this frame's event snapshot until next updateGestures; main thread only.  <br /></td></tr>
+<tr class="separator:ac966af418a34f59a498d750f11ac5d11"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a115964f8a97b506a70e7082e6e950aac" id="r_a115964f8a97b506a70e7082e6e950aac"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1Touch.html#a115964f8a97b506a70e7082e6e950aac">cancelGestures</a> ()</td></tr>
+<tr class="memdesc:a115964f8a97b506a70e7082e6e950aac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel contacts and control capture on focus loss; no callbacks.  <br /></td></tr>
+<tr class="separator:a115964f8a97b506a70e7082e6e950aac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a0d7573baef7972bd79da37ebff46ed" id="r_a3a0d7573baef7972bd79da37ebff46ed"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1touch_1_1TouchJoystick.html">TouchJoystick</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1Touch.html#a3a0d7573baef7972bd79da37ebff46ed">joystick</a> ()</td></tr>
+<tr class="memdesc:a3a0d7573baef7972bd79da37ebff46ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the module-owned primary screen joystick until module destruction; owner thread only.  <br /></td></tr>
+<tr class="separator:a3a0d7573baef7972bd79da37ebff46ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6b04f5ba0f9978c875bc32a632753da3" id="r_a6b04f5ba0f9978c875bc32a632753da3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1touch_1_1TouchButton.html">TouchButton</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1Touch.html#a6b04f5ba0f9978c875bc32a632753da3">button</a> ()</td></tr>
+<tr class="memdesc:a6b04f5ba0f9978c875bc32a632753da3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the module-owned primary screen button until module destruction; owner thread only.  <br /></td></tr>
+<tr class="separator:a6b04f5ba0f9978c875bc32a632753da3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8951ee78b8462667858788801baa0a35" id="r_a8951ee78b8462667858788801baa0a35"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9">TouchAdmission</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1Touch.html#a8951ee78b8462667858788801baa0a35">submitContact</a> (const <a class="el" href="structeve_1_1touch_1_1ContactSample.html">ContactSample</a> &amp;sample)</td></tr>
+<tr class="memdesc:a8951ee78b8462667858788801baa0a35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Route a pixel-space sample through enabled controls, then gestures; main thread only.  <br /></td></tr>
+<tr class="separator:a8951ee78b8462667858788801baa0a35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeba0ddc6413ae0594d8de543af4761d6" id="r_aeba0ddc6413ae0594d8de543af4761d6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1Touch.html#aeba0ddc6413ae0594d8de543af4761d6">enableControls</a> (bool <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>)</td></tr>
+<tr class="memdesc:aeba0ddc6413ae0594d8de543af4761d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable or disable primary screen controls; changing mode cancels all active captures.  <br /></td></tr>
+<tr class="separator:aeba0ddc6413ae0594d8de543af4761d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1Module"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1Module')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1Module.html">eve::Module</a></td></tr>
+<tr class="memitem:ab848c8cbc6dab360eb5d37945c8b0111 inherit pub_methods_classeve_1_1Module" id="r_ab848c8cbc6dab360eb5d37945c8b0111"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Module.html#ab848c8cbc6dab360eb5d37945c8b0111">~Module</a> ()</td></tr>
+<tr class="memdesc:ab848c8cbc6dab360eb5d37945c8b0111 inherit pub_methods_classeve_1_1Module"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Module.html" title="EVENGINE_API_FOUNDATION public API.">Module</a>.  <br /></td></tr>
+<tr class="separator:ab848c8cbc6dab360eb5d37945c8b0111 inherit pub_methods_classeve_1_1Module"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae00d561f21eef86f21d032b53ca84da0 inherit pub_methods_classeve_1_1Module" id="r_ae00d561f21eef86f21d032b53ca84da0"><td class="memItemLeft" align="right" valign="top">virtual std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Module.html#ae00d561f21eef86f21d032b53ca84da0">getName</a> () const =0</td></tr>
+<tr class="memdesc:ae00d561f21eef86f21d032b53ca84da0 inherit pub_methods_classeve_1_1Module"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the name.  <br /></td></tr>
+<tr class="separator:ae00d561f21eef86f21d032b53ca84da0 inherit pub_methods_classeve_1_1Module"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Active touch-point query interface (positions in window pixels). </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a634b5c922cd998c06c1c7db0abbec664" name="a634b5c922cd998c06c1c7db0abbec664"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a634b5c922cd998c06c1c7db0abbec664">&#9670;&#160;</a></span>~Touch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual eve::touch::Touch::~Touch </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Releases touch tracking state. </p>
+
+<p>Reimplemented in <a class="el" href="classeve_1_1touch_1_1sdl_1_1Touch.html#a53347ec35758a6f7e37b6d32d16afab1">eve::touch::sdl::Touch</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a6b04f5ba0f9978c875bc32a632753da3" name="a6b04f5ba0f9978c875bc32a632753da3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b04f5ba0f9978c875bc32a632753da3">&#9670;&#160;</a></span>button()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1touch_1_1TouchButton.html">TouchButton</a> &amp; eve::touch::Touch::button </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the module-owned primary screen button until module destruction; owner thread only. </p>
+
+</div>
+</div>
+<a id="a115964f8a97b506a70e7082e6e950aac" name="a115964f8a97b506a70e7082e6e950aac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a115964f8a97b506a70e7082e6e950aac">&#9670;&#160;</a></span>cancelGestures()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::touch::Touch::cancelGestures </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cancel contacts and control capture on focus loss; no callbacks. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1touch_1_1TouchJoystick.html#a37c7547928d266d94e0250fb34b76c2b">eve::touch::TouchJoystick::cancel()</a>, <a class="el" href="classeve_1_1touch_1_1TouchButton.html#ac51f22c85b17b94f38312fc7ac2dfa84">eve::touch::TouchButton::cancel()</a>, and <a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html#af6e56eebed92725c23456234d406eca3">eve::touch::GestureRecognizer::cancel()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1touch_1_1Touch.html#aeba0ddc6413ae0594d8de543af4761d6">enableControls()</a>, and <a class="el" href="classeve_1_1touch_1_1sdl_1_1Touch.html#a0d9c6c1fbf1827b4d0cdfd2a6038a5b0">eve::touch::sdl::Touch::onEvent()</a>.</p>
+
+</div>
+</div>
+<a id="aeba0ddc6413ae0594d8de543af4761d6" name="aeba0ddc6413ae0594d8de543af4761d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeba0ddc6413ae0594d8de543af4761d6">&#9670;&#160;</a></span>enableControls()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::touch::Touch::enableControls </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>enabled</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enable or disable primary screen controls; changing mode cancels all active captures. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1touch_1_1Touch.html#a115964f8a97b506a70e7082e6e950aac">cancelGestures()</a>, and <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>.</p>
+
+</div>
+</div>
+<a id="a73f0816a7cad579d10be389fe75782b2" name="a73f0816a7cad579d10be389fe75782b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73f0816a7cad579d10be389fe75782b2">&#9670;&#160;</a></span>gestures()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html">GestureRecognizer</a> &amp; eve::touch::Touch::gestures </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow recognizer on owner thread; valid until this module is destroyed. No callbacks. </p>
+
+</div>
+</div>
+<a id="ac966af418a34f59a498d750f11ac5d11" name="ac966af418a34f59a498d750f11ac5d11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac966af418a34f59a498d750f11ac5d11">&#9670;&#160;</a></span>getGestures()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; <a class="el" href="structeve_1_1touch_1_1GestureEvent.html">GestureEvent</a> &gt; &amp; eve::touch::Touch::getGestures </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow this frame's event snapshot until next updateGestures; main thread only. </p>
+
+</div>
+</div>
+<a id="ae7f71432f8c5803ba6f853883ea6a200" name="ae7f71432f8c5803ba6f853883ea6a200"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7f71432f8c5803ba6f853883ea6a200">&#9670;&#160;</a></span>getTouch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual const <a class="el" href="structeve_1_1touch_1_1Touch_1_1TouchInfo.html">TouchInfo</a> &amp; eve::touch::Touch::getTouch </td>
+          <td>(</td>
+          <td class="paramtype">int64_t&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gets a specific touch, using its ID. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1touch_1_1sdl_1_1Touch.html#ad96477e0aa70bfec0658ae7a944c0fca">eve::touch::sdl::Touch</a>.</p>
+
+</div>
+</div>
+<a id="af899f16ec8e30694578432a89a9227c6" name="af899f16ec8e30694578432a89a9227c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af899f16ec8e30694578432a89a9227c6">&#9670;&#160;</a></span>getTouchCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::touch::Touch::getTouchCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of currently active touches. </p>
+
+<p class="reference">References <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>.</p>
+
+</div>
+</div>
+<a id="acf2559ebcde3aa84f76701a65bde064f" name="acf2559ebcde3aa84f76701a65bde064f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf2559ebcde3aa84f76701a65bde064f">&#9670;&#160;</a></span>getTouches()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual const std::vector&lt; <a class="el" href="structeve_1_1touch_1_1Touch_1_1TouchInfo.html">TouchInfo</a> &gt; &amp; eve::touch::Touch::getTouches </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gets all currently active touches. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1touch_1_1sdl_1_1Touch.html#ac2f6ab510e33d984eb8d2a1d88cae3d3">eve::touch::sdl::Touch</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1touch_1_1Touch.html#aaeb8afb7d5e99c36dc6ca4432de3fdce">getTouchX()</a>, and <a class="el" href="classeve_1_1touch_1_1Touch.html#a9b0e2ca1909f82fa78108087fd83a2a4">getTouchY()</a>.</p>
+
+</div>
+</div>
+<a id="aaeb8afb7d5e99c36dc6ca4432de3fdce" name="aaeb8afb7d5e99c36dc6ca4432de3fdce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaeb8afb7d5e99c36dc6ca4432de3fdce">&#9670;&#160;</a></span>getTouchX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::touch::Touch::getTouchX </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>X pixel position at dense index; throws <a class="el" href="classeve_1_1Exception.html" title="EVENGINE_API_FOUNDATION public API.">Exception</a> if out of range. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1touch_1_1Touch.html#acf2559ebcde3aa84f76701a65bde064f">getTouches()</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="a9b0e2ca1909f82fa78108087fd83a2a4" name="a9b0e2ca1909f82fa78108087fd83a2a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b0e2ca1909f82fa78108087fd83a2a4">&#9670;&#160;</a></span>getTouchY()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::touch::Touch::getTouchY </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Y pixel position at dense index; throws <a class="el" href="classeve_1_1Exception.html" title="EVENGINE_API_FOUNDATION public API.">Exception</a> if out of range. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1touch_1_1Touch.html#acf2559ebcde3aa84f76701a65bde064f">getTouches()</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="a3a0d7573baef7972bd79da37ebff46ed" name="a3a0d7573baef7972bd79da37ebff46ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a0d7573baef7972bd79da37ebff46ed">&#9670;&#160;</a></span>joystick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1touch_1_1TouchJoystick.html">TouchJoystick</a> &amp; eve::touch::Touch::joystick </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the module-owned primary screen joystick until module destruction; owner thread only. </p>
+
+</div>
+</div>
+<a id="a02d9dc862af6288fb774eed550c3c9cc" name="a02d9dc862af6288fb774eed550c3c9cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02d9dc862af6288fb774eed550c3c9cc">&#9670;&#160;</a></span>Module_REG()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::touch::Touch::Module_REG </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1touch_1_1Touch.html">Touch</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8951ee78b8462667858788801baa0a35" name="a8951ee78b8462667858788801baa0a35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8951ee78b8462667858788801baa0a35">&#9670;&#160;</a></span>submitContact()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9">TouchAdmission</a> eve::touch::Touch::submitContact </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1touch_1_1ContactSample.html">ContactSample</a> &amp;&#160;</td>
+          <td class="paramname"><em>sample</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Route a pixel-space sample through enabled controls, then gestures; main thread only. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a382ab522931673c11e398ead1b7b1678">eve::touch::Accepted</a>, <a class="el" href="namespaceeve_1_1touch.html#ab6af3d5963772da941dca3e3b417e5baad96143ba1b15645919cea00ec9d1be62">eve::touch::Ignored</a>, <a class="el" href="classeve_1_1touch_1_1TouchJoystick.html#a592bba49dd662979696ce1001bf6f4ef">eve::touch::TouchJoystick::submit()</a>, <a class="el" href="classeve_1_1touch_1_1TouchButton.html#a8fb2ea142d612f89838d8f5833f43f0f">eve::touch::TouchButton::submit()</a>, and <a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html#afcb715e56668ce094fc73f56c9ad24fb">eve::touch::GestureRecognizer::submit()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1touch_1_1sdl_1_1Touch.html#a0d9c6c1fbf1827b4d0cdfd2a6038a5b0">eve::touch::sdl::Touch::onEvent()</a>.</p>
+
+</div>
+</div>
+<a id="aed887ebfc9a6f4d51ac2a336da602847" name="aed887ebfc9a6f4d51ac2a336da602847"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed887ebfc9a6f4d51ac2a336da602847">&#9670;&#160;</a></span>updateGestures()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::touch::Touch::updateGestures </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sample platform input time and publish owning gesture events for this frame; owner thread only. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a382ab522931673c11e398ead1b7b1678">eve::touch::Accepted</a>, <a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html#a6c11a5e5c0cce7f70f02c220bf1a09a0">eve::touch::GestureRecognizer::advance()</a>, <a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html#ac80dfbcc1a60785e2ed47945aa548e30">eve::touch::GestureRecognizer::drain()</a>, and <a class="el" href="ActionCapture_8cpp.html#ae29aa2d4ae440022daaed1107eb306b3">status</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/touch/<a class="el" href="Touch_8h.html">Touch.h</a></li>
+<li>src/modules/touch/<a class="el" href="Touch_8cpp.html">Touch.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editor::EditorDock Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editor.html">editor</a></li><li class="navelem"><a class="el" href="classeve_1_1editor_1_1EditorDock.html">EditorDock</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1editor_1_1EditorDock-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editor::EditorDock Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Simple editor chrome regions: left / right / top / bottom / center.  
+ <a href="classeve_1_1editor_1_1EditorDock.html#details">More...</a></p>
+
+<p><code>#include &lt;EditorDock.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a986de601b540a75e3947e700c3c1db2a" id="r_a986de601b540a75e3947e700c3c1db2a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorDock.html#a986de601b540a75e3947e700c3c1db2a">EditorDock</a> ()</td></tr>
+<tr class="memdesc:a986de601b540a75e3947e700c3c1db2a"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1editor_1_1Editor.html" title="Editor building blocks — not a shipped 3D/map editor app. Script: editor &lt;- eve.Editor();">Editor</a> dock.  <br /></td></tr>
+<tr class="separator:a986de601b540a75e3947e700c3c1db2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a53a2e63a4027892c594a32e0d28026ab" id="r_a53a2e63a4027892c594a32e0d28026ab"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorDock.html#a53a2e63a4027892c594a32e0d28026ab">setRegionSize</a> (const std::string &amp;<a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>, float <a class="el" href="PrototypeTextures_8cpp.html#a5e97f2110c1b66c571902dda9b85ab54">pixels</a>)</td></tr>
+<tr class="memdesc:a53a2e63a4027892c594a32e0d28026ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the region size.  <br /></td></tr>
+<tr class="separator:a53a2e63a4027892c594a32e0d28026ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec67631e58986af828b66a459c7c0a1e" id="r_aec67631e58986af828b66a459c7c0a1e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorDock.html#aec67631e58986af828b66a459c7c0a1e">getRegionSize</a> (const std::string &amp;<a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>) const</td></tr>
+<tr class="memdesc:aec67631e58986af828b66a459c7c0a1e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the region size.  <br /></td></tr>
+<tr class="separator:aec67631e58986af828b66a459c7c0a1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac001d27d0688b7a3e974e5f93fceea47" id="r_ac001d27d0688b7a3e974e5f93fceea47"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorDock.html#ac001d27d0688b7a3e974e5f93fceea47">layout</a> (float screenW, float screenH)</td></tr>
+<tr class="memdesc:ac001d27d0688b7a3e974e5f93fceea47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Layout.  <br /></td></tr>
+<tr class="separator:ac001d27d0688b7a3e974e5f93fceea47"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a475399834c2beeb657df7497b04277ea" id="r_a475399834c2beeb657df7497b04277ea"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorDock.html#a475399834c2beeb657df7497b04277ea">getRegionX</a> (const std::string &amp;<a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>) const</td></tr>
+<tr class="memdesc:a475399834c2beeb657df7497b04277ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the region x.  <br /></td></tr>
+<tr class="separator:a475399834c2beeb657df7497b04277ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab22f8eae3cf7568a0ee590180d30e0c6" id="r_ab22f8eae3cf7568a0ee590180d30e0c6"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorDock.html#ab22f8eae3cf7568a0ee590180d30e0c6">getRegionY</a> (const std::string &amp;<a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>) const</td></tr>
+<tr class="memdesc:ab22f8eae3cf7568a0ee590180d30e0c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the region y.  <br /></td></tr>
+<tr class="separator:ab22f8eae3cf7568a0ee590180d30e0c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad23449e7f13e4404c5abcc520b63b84e" id="r_ad23449e7f13e4404c5abcc520b63b84e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorDock.html#ad23449e7f13e4404c5abcc520b63b84e">getRegionW</a> (const std::string &amp;<a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>) const</td></tr>
+<tr class="memdesc:ad23449e7f13e4404c5abcc520b63b84e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the region w.  <br /></td></tr>
+<tr class="separator:ad23449e7f13e4404c5abcc520b63b84e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add6676b4bd08729f7d1aa4a3d73f4b29" id="r_add6676b4bd08729f7d1aa4a3d73f4b29"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1EditorDock.html#add6676b4bd08729f7d1aa4a3d73f4b29">getRegionH</a> (const std::string &amp;<a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>) const</td></tr>
+<tr class="memdesc:add6676b4bd08729f7d1aa4a3d73f4b29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the region h.  <br /></td></tr>
+<tr class="separator:add6676b4bd08729f7d1aa4a3d73f4b29"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Simple editor chrome regions: left / right / top / bottom / center. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a986de601b540a75e3947e700c3c1db2a" name="a986de601b540a75e3947e700c3c1db2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a986de601b540a75e3947e700c3c1db2a">&#9670;&#160;</a></span>EditorDock()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::editor::EditorDock::EditorDock </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1editor_1_1Editor.html" title="Editor building blocks — not a shipped 3D/map editor app. Script: editor &lt;- eve.Editor();">Editor</a> dock. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="add6676b4bd08729f7d1aa4a3d73f4b29" name="add6676b4bd08729f7d1aa4a3d73f4b29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add6676b4bd08729f7d1aa4a3d73f4b29">&#9670;&#160;</a></span>getRegionH()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::editor::EditorDock::getRegionH </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>region</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the region h. </p>
+
+<p class="reference">References <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, and <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#a337549bcf862550244bf586a6c79d9ac">eve::editor::EditorWorkspace::getRegionH()</a>.</p>
+
+</div>
+</div>
+<a id="aec67631e58986af828b66a459c7c0a1e" name="aec67631e58986af828b66a459c7c0a1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec67631e58986af828b66a459c7c0a1e">&#9670;&#160;</a></span>getRegionSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::editor::EditorDock::getRegionSize </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>region</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the region size. </p>
+
+<p class="reference">References <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>.</p>
+
+</div>
+</div>
+<a id="ad23449e7f13e4404c5abcc520b63b84e" name="ad23449e7f13e4404c5abcc520b63b84e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad23449e7f13e4404c5abcc520b63b84e">&#9670;&#160;</a></span>getRegionW()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::editor::EditorDock::getRegionW </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>region</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the region w. </p>
+
+<p class="reference">References <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, and <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#aee7ef2a2f32c4aeec5d4607d876fbade">eve::editor::EditorWorkspace::getRegionW()</a>.</p>
+
+</div>
+</div>
+<a id="a475399834c2beeb657df7497b04277ea" name="a475399834c2beeb657df7497b04277ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a475399834c2beeb657df7497b04277ea">&#9670;&#160;</a></span>getRegionX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::editor::EditorDock::getRegionX </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>region</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the region x. </p>
+
+<p class="reference">References <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, and <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#ade572989b66fefd6e70e213eb26d4da9">eve::editor::EditorWorkspace::getRegionX()</a>.</p>
+
+</div>
+</div>
+<a id="ab22f8eae3cf7568a0ee590180d30e0c6" name="ab22f8eae3cf7568a0ee590180d30e0c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab22f8eae3cf7568a0ee590180d30e0c6">&#9670;&#160;</a></span>getRegionY()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::editor::EditorDock::getRegionY </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>region</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the region y. </p>
+
+<p class="reference">References <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, and <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#a8f94174f07fc55cd71cce458a42dc039">eve::editor::EditorWorkspace::getRegionY()</a>.</p>
+
+</div>
+</div>
+<a id="ac001d27d0688b7a3e974e5f93fceea47" name="ac001d27d0688b7a3e974e5f93fceea47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac001d27d0688b7a3e974e5f93fceea47">&#9670;&#160;</a></span>layout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editor::EditorDock::layout </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>screenW</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>screenH</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Layout. </p>
+
+<p class="reference">References <a class="el" href="WorldAnchorProjection_8cpp.html#a37c03c265e1d827465e655cfcc52976b">bottom</a>, <a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, <a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, and <a class="el" href="devtools_2Snapshot_8cpp.html#a8f53a853d53616e68dce5e5688ea3311">top</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#ac99d832818d59162878559d4639ebcd1">eve::editor::EditorWorkspace::layout()</a>.</p>
+
+</div>
+</div>
+<a id="a53a2e63a4027892c594a32e0d28026ab" name="a53a2e63a4027892c594a32e0d28026ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53a2e63a4027892c594a32e0d28026ab">&#9670;&#160;</a></span>setRegionSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::editor::EditorDock::setRegionSize </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>region</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>pixels</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the region size. </p>
+
+<p class="reference">References <a class="el" href="PrototypeTextures_8cpp.html#a5e97f2110c1b66c571902dda9b85ab54">pixels</a>, and <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#ad95f8e17df17bf753f2500682f1246b8">eve::editor::EditorWorkspace::setRegionSize()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/editor/<a class="el" href="EditorDock_8h.html">EditorDock.h</a></li>
+<li>src/modules/editor/<a class="el" href="EditorAssetDatabase_8cpp.html">EditorAssetDatabase.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

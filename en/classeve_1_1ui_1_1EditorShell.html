@@ -1,0 +1,486 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::ui::EditorShell Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1ui.html">ui</a></li><li class="navelem"><a class="el" href="classeve_1_1ui_1_1EditorShell.html">EditorShell</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1ui_1_1EditorShell-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::ui::EditorShell Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>DevTools editor shell (main menu bar + docked panel layout).  
+ <a href="classeve_1_1ui_1_1EditorShell.html#details">More...</a></p>
+
+<p><code>#include &lt;EditorShell.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aaa2861c988ad3fbdbfef070446c084f3" id="r_aaa2861c988ad3fbdbfef070446c084f3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1EditorShell.html#aaa2861c988ad3fbdbfef070446c084f3">EditorShell</a> ()=default</td></tr>
+<tr class="memdesc:aaa2861c988ad3fbdbfef070446c084f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Editor shell.  <br /></td></tr>
+<tr class="separator:aaa2861c988ad3fbdbfef070446c084f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0719cc3778d227cb79470f73152b2b9e" id="r_a0719cc3778d227cb79470f73152b2b9e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1EditorShell.html#a0719cc3778d227cb79470f73152b2b9e">~EditorShell</a> ()</td></tr>
+<tr class="memdesc:a0719cc3778d227cb79470f73152b2b9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Editor shell.  <br /></td></tr>
+<tr class="separator:a0719cc3778d227cb79470f73152b2b9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f82eb3c58e6b21294050a3d7f4e567c" id="r_a2f82eb3c58e6b21294050a3d7f4e567c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1EditorShell.html#a2f82eb3c58e6b21294050a3d7f4e567c">EditorShell</a> (const <a class="el" href="classeve_1_1ui_1_1EditorShell.html">EditorShell</a> &amp;)=delete</td></tr>
+<tr class="separator:a2f82eb3c58e6b21294050a3d7f4e567c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ca59906f926ed562cfd5e32b7955d71" id="r_a4ca59906f926ed562cfd5e32b7955d71"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1ui_1_1EditorShell.html">EditorShell</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1EditorShell.html#a4ca59906f926ed562cfd5e32b7955d71">operator=</a> (const <a class="el" href="classeve_1_1ui_1_1EditorShell.html">EditorShell</a> &amp;)=delete</td></tr>
+<tr class="separator:a4ca59906f926ed562cfd5e32b7955d71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad6a35e68103d5309a9dd77f430860169" id="r_ad6a35e68103d5309a9dd77f430860169"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1EditorShell.html#ad6a35e68103d5309a9dd77f430860169">open</a> (<a class="el" href="namespaceeve_1_1ui.html#aba4a8024550f0736974b6ffbf2b3ecc7">UIHostHandle</a> inspector, <a class="el" href="namespaceeve_1_1ui.html#aba4a8024550f0736974b6ffbf2b3ecc7">UIHostHandle</a> database, <a class="el" href="namespaceeve_1_1ui.html#aba4a8024550f0736974b6ffbf2b3ecc7">UIHostHandle</a> scene)</td></tr>
+<tr class="memdesc:ad6a35e68103d5309a9dd77f430860169"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mounts the menu bar and docks the given panel hosts.  <br /></td></tr>
+<tr class="separator:ad6a35e68103d5309a9dd77f430860169"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a473f35f207bff0919fb39f90a752451d" id="r_a473f35f207bff0919fb39f90a752451d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1EditorShell.html#a473f35f207bff0919fb39f90a752451d">close</a> ()</td></tr>
+<tr class="memdesc:a473f35f207bff0919fb39f90a752451d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hides the menu bar and every docked panel.  <br /></td></tr>
+<tr class="separator:a473f35f207bff0919fb39f90a752451d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a65a4ea8890ed9a4340cfff51d5cce714" id="r_a65a4ea8890ed9a4340cfff51d5cce714"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1EditorShell.html#a65a4ea8890ed9a4340cfff51d5cce714">isOpen</a> () const</td></tr>
+<tr class="memdesc:a65a4ea8890ed9a4340cfff51d5cce714"><td class="mdescLeft">&#160;</td><td class="mdescRight">True while the shell is mounted and visible.  <br /></td></tr>
+<tr class="separator:a65a4ea8890ed9a4340cfff51d5cce714"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58590063ee75b5f0a957b41f98061380" id="r_a58590063ee75b5f0a957b41f98061380"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1ui.html#aba4a8024550f0736974b6ffbf2b3ecc7">UIHostHandle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1EditorShell.html#a58590063ee75b5f0a957b41f98061380">host</a> () const noexcept</td></tr>
+<tr class="memdesc:a58590063ee75b5f0a957b41f98061380"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the menu-bar host handle, or an empty handle until <a class="el" href="ClawSwipe_8cpp.html#a8c7e45250b1eb6821dd59fb2a9a016d7">open()</a>.  <br /></td></tr>
+<tr class="separator:a58590063ee75b5f0a957b41f98061380"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d56c127c0ce0d57c5fb1e82eda1ac5f" id="r_a3d56c127c0ce0d57c5fb1e82eda1ac5f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1EditorShell.html#a3d56c127c0ce0d57c5fb1e82eda1ac5f">selectPanel</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a3d56c127c0ce0d57c5fb1e82eda1ac5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows one panel and hides the others.  <br /></td></tr>
+<tr class="separator:a3d56c127c0ce0d57c5fb1e82eda1ac5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36e19948c1b39f8c337cdccd4c16dc07" id="r_a36e19948c1b39f8c337cdccd4c16dc07"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1EditorShell.html#a36e19948c1b39f8c337cdccd4c16dc07">togglePanel</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a36e19948c1b39f8c337cdccd4c16dc07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Toggles one panel without hiding the other docked panels.  <br /></td></tr>
+<tr class="separator:a36e19948c1b39f8c337cdccd4c16dc07"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae2b32c010ce320ae9b602e3a3618190a" id="r_ae2b32c010ce320ae9b602e3a3618190a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1ui_1_1WidgetDesc.html">WidgetDesc</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1EditorShell.html#ae2b32c010ce320ae9b602e3a3618190a">build</a> ()</td></tr>
+<tr class="memdesc:ae2b32c010ce320ae9b602e3a3618190a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Declarative tree of the menu bar.  <br /></td></tr>
+<tr class="separator:ae2b32c010ce320ae9b602e3a3618190a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>DevTools editor shell (main menu bar + docked panel layout). </p>
+<p>Owns a compact toolbar host ("eve_editor") with one command per tool panel. Panel windows receive a responsive initial three-column layout, then remain user-movable/resizable so <a class="el" href="namespaceImGui.html">ImGui</a>'s ini persistence restores the workspace. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aaa2861c988ad3fbdbfef070446c084f3" name="aaa2861c988ad3fbdbfef070446c084f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa2861c988ad3fbdbfef070446c084f3">&#9670;&#160;</a></span>EditorShell() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::ui::EditorShell::EditorShell </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Editor shell. </p>
+
+</div>
+</div>
+<a id="a0719cc3778d227cb79470f73152b2b9e" name="a0719cc3778d227cb79470f73152b2b9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0719cc3778d227cb79470f73152b2b9e">&#9670;&#160;</a></span>~EditorShell()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::ui::EditorShell::~EditorShell </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Editor shell. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1ui_1_1EditorShell.html#a58590063ee75b5f0a957b41f98061380">host()</a>, <a class="el" href="classeve_1_1ui_1_1UIHost.html#adc95e606214c703f5715ae14f10e4d29">eve::ui::UIHost::resolve()</a>, and <a class="el" href="namespaceeve_1_1ui.html#a5d7f163d29b8b7997480e2e2ded1a53e">eve::ui::window()</a>.</p>
+
+</div>
+</div>
+<a id="a2f82eb3c58e6b21294050a3d7f4e567c" name="a2f82eb3c58e6b21294050a3d7f4e567c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f82eb3c58e6b21294050a3d7f4e567c">&#9670;&#160;</a></span>EditorShell() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::ui::EditorShell::EditorShell </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1ui_1_1EditorShell.html">EditorShell</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ae2b32c010ce320ae9b602e3a3618190a" name="ae2b32c010ce320ae9b602e3a3618190a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2b32c010ce320ae9b602e3a3618190a">&#9670;&#160;</a></span>build()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1ui_1_1WidgetDesc.html">WidgetDesc</a> eve::ui::EditorShell::build </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Declarative tree of the menu bar. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1ui.html#a1f5a0c92206c69dc92c68068a63c6f1f">eve::ui::badge()</a>, <a class="el" href="VegetationPreset_8cpp.html#a9adc8157fafdeebb0f2a513f628b4f87">commands</a>, <a class="el" href="namespaceeve_1_1ui.html#a2c1e233b117984754f72bd46ba342d92ae8e116822e8676f257d6fd603cf0f040">eve::ui::Cubes</a>, <a class="el" href="namespaceeve_1_1ui.html#a2c1e233b117984754f72bd46ba342d92ae307db07b3975fef922a80d07455ee5e">eve::ui::Database</a>, <a class="el" href="namespaceeve_1_1ui.html#a2c1e233b117984754f72bd46ba342d92a6c2bd0633adc08a7a9062e4bc80d1563">eve::ui::EyeSlash</a>, <a class="el" href="Icons_8cpp.html#afdd3c4da11faf136d323a303a1dcca18">icon</a>, <a class="el" href="namespaceeve_1_1ui.html#a8f7316f4be17a0ce2b396b6f1b5959eb">eve::ui::iconButton()</a>, <a class="el" href="namespaceeve_1_1ui.html#a2c1e233b117984754f72bd46ba342d92a87bfda183c4f851a101e97bbb1bbace7">eve::ui::Layers</a>, <a class="el" href="classeve_1_1ui_1_1EditorShell.html#a3d56c127c0ce0d57c5fb1e82eda1ac5f">selectPanel()</a>, <a class="el" href="namespaceeve_1_1ui.html#a2c1e233b117984754f72bd46ba342d92a9ad46d2d4f10955abfc9ca97565bba87">eve::ui::Sliders</a>, <a class="el" href="namespaceeve_1_1ui.html#a62e00f3c30a647806ee97a8fb05d2b4f">eve::ui::spacer()</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>, <a class="el" href="classeve_1_1ui_1_1EditorShell.html#a36e19948c1b39f8c337cdccd4c16dc07">togglePanel()</a>, <a class="el" href="namespaceeve_1_1ui.html#a74600f8c8c5f66426e31cde5c700fa61">eve::ui::toolbar()</a>, and <a class="el" href="namespaceeve_1_1ui.html#a5d7f163d29b8b7997480e2e2ded1a53e">eve::ui::window()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1EditorShell.html#ad6a35e68103d5309a9dd77f430860169">open()</a>.</p>
+
+</div>
+</div>
+<a id="a473f35f207bff0919fb39f90a752451d" name="a473f35f207bff0919fb39f90a752451d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a473f35f207bff0919fb39f90a752451d">&#9670;&#160;</a></span>close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::ui::EditorShell::close </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Hides the menu bar and every docked panel. </p>
+
+</div>
+</div>
+<a id="a58590063ee75b5f0a957b41f98061380" name="a58590063ee75b5f0a957b41f98061380"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58590063ee75b5f0a957b41f98061380">&#9670;&#160;</a></span>host()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1ui.html#aba4a8024550f0736974b6ffbf2b3ecc7">UIHostHandle</a> eve::ui::EditorShell::host </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the menu-bar host handle, or an empty handle until <a class="el" href="ClawSwipe_8cpp.html#a8c7e45250b1eb6821dd59fb2a9a016d7">open()</a>. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1EditorShell.html#a65a4ea8890ed9a4340cfff51d5cce714">isOpen()</a>, <a class="el" href="classeve_1_1ui_1_1EditorShell.html#ad6a35e68103d5309a9dd77f430860169">open()</a>, <a class="el" href="classeve_1_1ui_1_1EditorShell.html#a3d56c127c0ce0d57c5fb1e82eda1ac5f">selectPanel()</a>, <a class="el" href="classeve_1_1ui_1_1EditorShell.html#a36e19948c1b39f8c337cdccd4c16dc07">togglePanel()</a>, and <a class="el" href="classeve_1_1ui_1_1EditorShell.html#a0719cc3778d227cb79470f73152b2b9e">~EditorShell()</a>.</p>
+
+</div>
+</div>
+<a id="a65a4ea8890ed9a4340cfff51d5cce714" name="a65a4ea8890ed9a4340cfff51d5cce714"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65a4ea8890ed9a4340cfff51d5cce714">&#9670;&#160;</a></span>isOpen()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::ui::EditorShell::isOpen </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True while the shell is mounted and visible. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1ui_1_1EditorShell.html#a58590063ee75b5f0a957b41f98061380">host()</a>, and <a class="el" href="classeve_1_1ui_1_1UIHost.html#adc95e606214c703f5715ae14f10e4d29">eve::ui::UIHost::resolve()</a>.</p>
+
+</div>
+</div>
+<a id="ad6a35e68103d5309a9dd77f430860169" name="ad6a35e68103d5309a9dd77f430860169"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6a35e68103d5309a9dd77f430860169">&#9670;&#160;</a></span>open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::ui::EditorShell::open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1ui.html#aba4a8024550f0736974b6ffbf2b3ecc7">UIHostHandle</a>&#160;</td>
+          <td class="paramname"><em>inspector</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1ui.html#aba4a8024550f0736974b6ffbf2b3ecc7">UIHostHandle</a>&#160;</td>
+          <td class="paramname"><em>database</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1ui.html#aba4a8024550f0736974b6ffbf2b3ecc7">UIHostHandle</a>&#160;</td>
+          <td class="paramname"><em>scene</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Mounts the menu bar and docks the given panel hosts. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">inspector</td><td><a class="el" href="classeve_1_1ui_1_1Inspector.html" title="Reflection-driven property inspector (DevTools phase C, MVVM).">Inspector</a> panel host handle (may be empty). </td></tr>
+    <tr><td class="paramname">database</td><td>Database panel host handle (may be empty). </td></tr>
+    <tr><td class="paramname">scene</td><td>Scene panel host handle (may be empty). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1ui_1_1EditorShell.html#ae2b32c010ce320ae9b602e3a3618190a">build()</a>, <a class="el" href="classeve_1_1ui_1_1UIHost.html#aac02af00d98ac45e2c9a5dae6495517c">eve::ui::UIHost::createHost()</a>, <a class="el" href="classeve_1_1ui_1_1EditorShell.html#a58590063ee75b5f0a957b41f98061380">host()</a>, <a class="el" href="classeve_1_1ui_1_1UIHost.html#adc95e606214c703f5715ae14f10e4d29">eve::ui::UIHost::resolve()</a>, <a class="el" href="PrimitivePath_8cpp.html#a5b83fac640501a116489fd013eab82db">scene</a>, and <a class="el" href="classeve_1_1ui_1_1UIHost.html#a1af705fbdc346728b294f6076f0616d5">eve::ui::UIHost::setTree()</a>.</p>
+
+</div>
+</div>
+<a id="a4ca59906f926ed562cfd5e32b7955d71" name="a4ca59906f926ed562cfd5e32b7955d71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ca59906f926ed562cfd5e32b7955d71">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1ui_1_1EditorShell.html">EditorShell</a> &amp; eve::ui::EditorShell::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1ui_1_1EditorShell.html">EditorShell</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3d56c127c0ce0d57c5fb1e82eda1ac5f" name="a3d56c127c0ce0d57c5fb1e82eda1ac5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d56c127c0ce0d57c5fb1e82eda1ac5f">&#9670;&#160;</a></span>selectPanel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::ui::EditorShell::selectPanel </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Shows one panel and hides the others. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>"inspector" | "database" | "scene" ("" hides all panels). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>False when the name is unknown or the shell is not open. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1ui_1_1EditorShell.html#a58590063ee75b5f0a957b41f98061380">host()</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, and <a class="el" href="classeve_1_1ui_1_1UIHost.html#adc95e606214c703f5715ae14f10e4d29">eve::ui::UIHost::resolve()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1EditorShell.html#ae2b32c010ce320ae9b602e3a3618190a">build()</a>.</p>
+
+</div>
+</div>
+<a id="a36e19948c1b39f8c337cdccd4c16dc07" name="a36e19948c1b39f8c337cdccd4c16dc07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36e19948c1b39f8c337cdccd4c16dc07">&#9670;&#160;</a></span>togglePanel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::ui::EditorShell::togglePanel </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Toggles one panel without hiding the other docked panels. </p>
+
+<p class="reference">References <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="classeve_1_1ui_1_1EditorShell.html#a58590063ee75b5f0a957b41f98061380">host()</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#ade18eb9009fc889d77a70c613765a147">panel</a>, <a class="el" href="classeve_1_1ui_1_1UIHost.html#adc95e606214c703f5715ae14f10e4d29">eve::ui::UIHost::resolve()</a>, and <a class="el" href="classeve_1_1ui_1_1UIHost.html#a6be0d75329db9494dca1d5b985348665">eve::ui::UIHost::setVisible()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1EditorShell.html#ae2b32c010ce320ae9b602e3a3618190a">build()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/ui/<a class="el" href="EditorShell_8h.html">EditorShell.h</a></li>
+<li>src/modules/ui/<a class="el" href="EditorHostCapabilities_8cpp.html">EditorHostCapabilities.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

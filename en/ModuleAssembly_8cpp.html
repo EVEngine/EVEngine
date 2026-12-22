@@ -1,0 +1,262 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/procgen/ModuleAssembly.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_b9cecc0e175b6763f5f5f897464db2c3.html">procgen</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">ModuleAssembly.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="ModuleAssembly_8h.html">procgen/ModuleAssembly.h</a>&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;set&gt;</code><br />
+<code>#include &lt;simplesquirrel/simplesquirrel.hpp&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+<code>#include &quot;<a class="el" href="SquirrelBinding_8h.html">common/SquirrelBinding.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Value_8h.html">common/Value.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ModuleAssemblyScript_8h.html">procgen/ModuleAssemblyScript.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1procgen" id="r_namespaceeve_1_1procgen"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html">eve::procgen</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:af04b395922fe0fb1d7e6e19d30b32b1f" id="r_af04b395922fe0fb1d7e6e19d30b32b1f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#af04b395922fe0fb1d7e6e19d30b32b1f">eve::procgen::exposeModuleAssembly</a> (ssq::Table &amp;<a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>)</td></tr>
+<tr class="memdesc:af04b395922fe0fb1d7e6e19d30b32b1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind the VM-owned assembly planner synchronously on the VM owner thread.  <br /></td></tr>
+<tr class="separator:af04b395922fe0fb1d7e6e19d30b32b1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="a0276099c77ab0e934113d9ca66428e80" name="a0276099c77ab0e934113d9ca66428e80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0276099c77ab0e934113d9ca66428e80">&#9670;&#160;</a></span>accepts</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string* accepts</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1daynight_1_1PcgLightingAmbientPhotoMode.html#a6ee514b9048dcc13717a27b7dd952185">eve::daynight::PcgLightingAmbientPhotoMode::acceptsPhotoModeField()</a>, <a class="el" href="classeve_1_1procgen_1_1ModuleAssemblyPlan.html#a75c9ad72d44446f33a2d0b914ffadadd">eve::procgen::ModuleAssemblyPlan::addConnector()</a>, <a class="el" href="classeve_1_1procgen_1_1ModuleAssemblyPlan.html#ab84a363dfda1d4abf9916cce9d833975">eve::procgen::ModuleAssemblyPlan::addVolumeConnector()</a>, <a class="el" href="classeve_1_1procgen_1_1ModuleAssemblyPlan.html#a3be82bfc4c7ce57da1e3cc4eebd32b03">eve::procgen::ModuleAssemblyPlan::applyConfigJson()</a>, <a class="el" href="classeve_1_1daynight_1_1PcgLightingAmbientPhotoMode.html#abb6b662fc1c28bc76e58b2e19f38d0fd">eve::daynight::PcgLightingAmbientPhotoMode::applyPhotoModeField()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#acd4afad7c397c64c0f367a2c29cddfbc">eve::sensing::SensingWorld::collectCandidates()</a>, <a class="el" href="classeve_1_1ui_1_1PcgTooltipManager.html#a249fe564a4b5afb1745e11cd24a7038d">eve::ui::PcgTooltipManager::enter()</a>, <a class="el" href="classeve_1_1ui_1_1PcgTooltipManager.html#adbeb2dbf78c19c910f6001ea38517d47">eve::ui::PcgTooltipManager::enterText()</a>, <a class="el" href="classeve_1_1ui_1_1PcgTooltipManager.html#a19ccc2d7f6bf234968b0e97c2a6b66ca">eve::ui::PcgTooltipManager::exit()</a>, and <a class="el" href="namespaceeve_1_1procgen.html#af04b395922fe0fb1d7e6e19d30b32b1f">eve::procgen::exposeModuleAssembly()</a>.</p>
+
+</div>
+</div>
+<a id="abc188cec62ba9cb38e9495e86a835bce" name="abc188cec62ba9cb38e9495e86a835bce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc188cec62ba9cb38e9495e86a835bce">&#9670;&#160;</a></span>facing</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ModuleFacing facing</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1ModuleAssemblyPlan.html#a75c9ad72d44446f33a2d0b914ffadadd">eve::procgen::ModuleAssemblyPlan::addConnector()</a>, <a class="el" href="classeve_1_1procgen_1_1ModuleAssemblyPlan.html#ab84a363dfda1d4abf9916cce9d833975">eve::procgen::ModuleAssemblyPlan::addVolumeConnector()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a0fbd5d977783b7261fcda2d035ca6a3e">eve::climbing::advanceClimbingAnimation()</a>, <a class="el" href="classeve_1_1procgen_1_1ModuleAssemblyPlan.html#a3be82bfc4c7ce57da1e3cc4eebd32b03">eve::procgen::ModuleAssemblyPlan::applyConfigJson()</a>, <a class="el" href="namespaceeve_1_1procgen.html#af04b395922fe0fb1d7e6e19d30b32b1f">eve::procgen::exposeModuleAssembly()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a922e0f71b51199f87265ef0e9ef11d94">eve::tactics::BattleSystem::faceUnit()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a6829ab6b02ba65f6ab654e1dfcb0b84e">eve::tactics::BattleSystem::faceUnit()</a>, <a class="el" href="classeve_1_1tactics_1_1Tactics.html#acc6080d23ce2229972ba0af453ba5497">eve::tactics::Tactics::faceUnit()</a>, <a class="el" href="namespaceeve_1_1tactics.html#aa84a12007b58f7f4fb16e019accfedd8">eve::tactics::makeFaceRequest()</a>, <a class="el" href="classeve_1_1procgen_1_1ModuleAssemblyPlan.html#a2128b4ed4483972fabec2074075f0abc">eve::procgen::ModuleAssemblyPlan::place()</a>, <a class="el" href="classeve_1_1tactics_1_1TacticsActionExecutor.html#a8630dbfd47aac013763dd087bffae7fc">eve::tactics::TacticsActionExecutor::prepare()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#ab9dad8f8a73c10c01c58647e2ed691d8">eve::tactics::BattleSystem::previewFace()</a>, <a class="el" href="classeve_1_1tactics_1_1Tactics.html#a5b093069ffacd52d53ae7c1909c83dfb">eve::tactics::Tactics::previewFace()</a>, <a class="el" href="classeve_1_1combat_1_1CombatCharacterRuntime.html#a426bf3e523ae63525f7672b9286ad5b6">eve::combat::CombatCharacterRuntime::setFacing()</a>, and <a class="el" href="classeve_1_1tactics_1_1Tactics.html#a285e869b992cce5c2d1540f9b89de00d">eve::tactics::Tactics::submitGameplay()</a>.</p>
+
+</div>
+</div>
+<a id="acf4d33ee4cff36f69b924471174dcb11" name="acf4d33ee4cff36f69b924471174dcb11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf4d33ee4cff36f69b924471174dcb11">&#9670;&#160;</a></span>level</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int level</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1ConsolePanel.html#a53baaba2d3b3662e3adf8aa0ae54189c">eve::dev::ConsolePanel::addLog()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsTerrainExportSettings.html#ae7d64207409f3c411d70a94266669c7f">eve::procgen::GtsTerrainExportSettings::appendImpostorPreset()</a>, <a class="el" href="classeve_1_1procgen_1_1PcgMeshLodProfile.html#aa1876d1cdc063367746a8f4ccc472ce1">eve::procgen::PcgMeshLodProfile::appendLevel()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsTerrainExportSettings.html#a0e340af8bd74e9c75dffa5c0a11b50a8">eve::procgen::GtsTerrainExportSettings::appendSourcePreset()</a>, <a class="el" href="classeve_1_1procgen_1_1RuntimeGeneration.html#a755310f0bf56258a93a32a2780419dca">eve::procgen::RuntimeGeneration::applyCellUpdate()</a>, <a class="el" href="classeve_1_1procgen_1_1ModuleAssemblyPlan.html#a3be82bfc4c7ce57da1e3cc4eebd32b03">eve::procgen::ModuleAssemblyPlan::applyConfigJson()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa0dbf8829c12ce3aa08a165718e9b635">eve::procgen::applyTerrainStamp()</a>, <a class="el" href="classeve_1_1rts_1_1VeterancySystem.html#ae68a679b74a7d689556b60db192b31af">eve::rts::VeterancySystem::award()</a>, <a class="el" href="namespaceeve_1_1archspace.html#ae82a267b57afbfc92137297e49623517">eve::archspace::bakeGridProjection()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#ae2dda8ed091613bf69ba02ad587de3df">eve::archspace::Document::bakeMesh()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a5923e34961a7ca46ae149de1105afd19">eve::archspace::Document::bootstrap()</a>, <a class="el" href="classeve_1_1virtualgeometry_1_1VirtualGeometryBuilder.html#a06570f8c054cb0d8831b67f31879d78e">eve::virtualgeometry::VirtualGeometryBuilder::build()</a>, <a class="el" href="classeve_1_1graphics_1_1DepthPyramid.html#acd298a774f29bf5e42b8249bf561236f">eve::graphics::DepthPyramid::build()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a17abf3a867199b7494a4f2be3aeee49f">eve::graphics::buildGgxCubemapMipChain()</a>, <a class="el" href="namespaceeve_1_1weather.html#adc5f6c497e77c8f5fff8e7e31fb13e32">eve::weather::buildLightningGeometry()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a92dbd64542926140ad3c74161c9eee58">eve::procgen::buildPcgCombinedMeshLodsInto()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ab3cc6d55b15cda7a93f5097118836efb">eve::building::PlacementSystem::canPlaceCorner()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#affa785d9c52440131109d4a1cfb4f29c">eve::building::PlacementSystem::canPlaceEdge()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#ad316dc75f907536d8d36417a81fc4e66">eve::building::PlacementSystem::canPlaceElev()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a9186d4ffcc8feb2655646bea75563081">eve::building::PlacementSystem::canPlaceFree()</a>, <a class="el" href="namespaceeve_1_1script.html#afdb4e60824b75590f15efff798063669">eve::script::captureScriptError()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#a67fb89ce641f766297ee5d650e4742b7">eve::hexmap::HexMap::cellPosition()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#aea3685504ea37f3a53c4d2d1962c65eb">eve::building::PlacementWorld::channelOccupancy()</a>, <a class="el" href="classeve_1_1rpg_1_1ClassSystem.html#ab1f2df10310463af8bc960a4e0a98618">eve::rpg::ClassSystem::checkLevelSkills()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsTerrainMeshSettings.html#a1acab9f9110dcb34f574d031104a1478">eve::procgen::GtsTerrainMeshSettings::compileLevels()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsTerrainExportSettings.html#a73a8a6368c46c96ec2738eb83ab816d5">eve::procgen::GtsTerrainExportSettings::compileSourceLevels()</a>, <a class="el" href="classeve_1_1data_1_1LZ4Compressor.html#ab0b71ebb8e9205a890138afcec829c24">eve::data::LZ4Compressor::compress()</a>, <a class="el" href="classeve_1_1data_1_1zlibCompressor.html#abc457d6e1ce5a45ea222ec9a6318a304">eve::data::zlibCompressor::compress()</a>, <a class="el" href="namespaceeve_1_1data.html#a088ccd71e60172a653e95c5b81dafa55">eve::data::compress()</a>, <a class="el" href="classeve_1_1graphics_1_1AtmosphereClipmap.html#a305c4bb59e38c7b0fe608b2472852992">eve::graphics::AtmosphereClipmap::configure()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a2fd7568b3996133ca39c35985e65a29a">eve::procgen::Procgen::configureGtsTerrainTileLods()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a511e71ac229d9d2312e86436d398b397">eve::procgen::Procgen::configurePcgMeshLods()</a>, <a class="el" href="namespaceeve_1_1tactics.html#a14c323ea9cdac9a673ff1474e86d0fd7">eve::tactics::coverLevelName()</a>, <a class="el" href="classeve_1_1archspace__editor_1_1ArchSpaceEditorModule_1_1TargetFactory.html#a8e500571b17eda1f7ea0d9b86cddb8c0">eve::archspace_editor::ArchSpaceEditorModule::TargetFactory::create()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a77d18ab46e725c92f2f565e6f989d4c1">eve::archspace::Document::createPortal()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a4252e34aef31bc19b6bdc8c6bd683223">eve::archspace::Document::createRegion()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#aecc0830343c8888a4dbf7975dd2e07e6">eve::archspace::Document::createRoom()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a37eacab296ff628e52d07f5a7eb9e2be">eve::archspace::Document::createWall()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#af961816ef6e4014808e1c32de41b3d31">eve::building_editing::BuildingPlacementTarget::edgeCubicBezierGizmo()</a>, <a class="el" href="classeve_1_1dev_1_1Debugger.html#af3c21f3ec70078e92144a30481e566d8">eve::dev::Debugger::evaluate()</a>, <a class="el" href="namespaceeve_1_1procgen.html#af04b395922fe0fb1d7e6e19d30b32b1f">eve::procgen::exposeModuleAssembly()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#a10bea3db0085867b0e13330e5a9bfa46">eve::hexmap::featureThreshold()</a>, <a class="el" href="classeve_1_1procgen_1_1urban_1_1UrbanGenerator.html#a9155d7fa6ca680de1c1259b6aec66bda">eve::procgen::urban::UrbanGenerator::generate()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a28f6cb029e6125a4a3144d26abf23c0f">eve::procgen::generateHexPlanetMesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa328908cdb7dcd5d553cad7241cfd933">eve::procgen::generateTreeMesh()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#a749a9d9cc532137eaabe4bac280b8871">eve::building::PlacementWorld::getAnyCornerOccupantAtLevel()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#adae24466c4b2b3164b2165e6200c80bd">eve::building::PlacementWorld::getAnyOccupantAtLevel()</a>, <a class="el" href="classeve_1_1procgen_1_1RuntimeGeneration.html#aad07de5e53c55b1478a558bcb99b57c9">eve::procgen::RuntimeGeneration::getCellDelta()</a>, <a class="el" href="classeve_1_1procgen_1_1RuntimeGeneration.html#a89bd027bba4c75517a9a2bf489c6be80">eve::procgen::RuntimeGeneration::getCellOutput()</a>, <a class="el" href="classeve_1_1procgen_1_1RuntimeGeneration.html#a6d04c6ce6ecad182237521acc86b7347">eve::procgen::RuntimeGeneration::getCellRevision()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#aba3d6198b18dd2f1433b7d8d8f80b74b">eve::building::PlacementWorld::getCornerOccupantAtLevel()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#a98194cebcfdd2dbd9651d7caf255a412">eve::building::PlacementWorld::getEdgeOccupantAtLevel()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#a273c3efcb318a90bdb0212dabc7c718b">eve::building::PlacementWorld::getFreeOccupantAtLevel()</a>, <a class="el" href="classeve_1_1graphics_1_1AtmosphereClipmap.html#ab70dd32a341616cebba08ed51cc04d98">eve::graphics::AtmosphereClipmap::getLevel()</a>, <a class="el" href="classeve_1_1graphics_1_1AtmosphereClipmap.html#ad17fd9f14f98dc979b94e827be3025e6">eve::graphics::AtmosphereClipmap::getLevel()</a>, <a class="el" href="classeve_1_1procgen_1_1RuntimeGeneration.html#a33fb9e90e988368a24de7f3fd4af2ee5">eve::procgen::RuntimeGeneration::getLevelCellSize()</a>, <a class="el" href="classeve_1_1procgen_1_1RuntimeGeneration.html#a427ce9d675e75a2768f5b6caadc511de">eve::procgen::RuntimeGeneration::getLevelCleanupRadius()</a>, <a class="el" href="classeve_1_1procgen_1_1RuntimeGeneration.html#a8c26707903d7cb26a255d91a05273898">eve::procgen::RuntimeGeneration::getLevelGenerationRadius()</a>, <a class="el" href="classeve_1_1procgen_1_1PcgMeshLodProfile.html#a27f31d44b3bc684272d837d1ce7e9d2b">eve::procgen::PcgMeshLodProfile::getLevelRendererState()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodSet.html#a22fd40fa9532b1bfa08b048e071749aa">eve::procgen::GtsTerrainLodSet::getLevelSwitchDistance()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#a34f96624dccd6bbf3f7f865a472b30a0">eve::building::PlacementWorld::getOccupantAtLevel()</a>, <a class="el" href="classeve_1_1procgen_1_1ModuleAssemblyPlan.html#a7de6cc6b31dfd7c05bbf158dcc098113">eve::procgen::ModuleAssemblyPlan::getPlacementY()</a>, <a class="el" href="classeve_1_1procgen_1_1PcgMeshLodSet.html#aa929db14cba5fe232088c6bc7356b735">eve::procgen::PcgMeshLodSet::getSwitchDistance()</a>, <a class="el" href="classeve_1_1procgen_1_1RuntimeGeneration.html#a48a2889d7ba875d32394cc9e7102dc2a">eve::procgen::RuntimeGeneration::hasCell()</a>, <a class="el" href="namespaceeve_1_1archspace.html#a6ed1b75663fb95a19782e9243f71dbff">eve::archspace::importCellGrid()</a>, <a class="el" href="classeve_1_1graphics_1_1AtmosphereClipmap.html#aad0443040e46ea0d7f0f9196245ae8f5">eve::graphics::AtmosphereClipmap::levelForPosition()</a>, <a class="el" href="classeve_1_1physics_1_1CollapseAnimation.html#ae4e8ea971bfe111e0ec13b19fea30520">eve::physics::CollapseAnimation::load()</a>, <a class="el" href="classeve_1_1dev_1_1Debugger.html#a68e3fc4bddd4b74be0e532f2120804d0">eve::dev::Debugger::locals()</a>, <a class="el" href="structeve_1_1graphics_1_1Renderable3D_1_1MeshRenderer.html#a1fc50ec0bdf94882dc35f6a75b05f155">eve::graphics::Renderable3D::MeshRenderer::lodBlendForDistance()</a>, <a class="el" href="structeve_1_1graphics_1_1Renderable3D_1_1MeshRenderer.html#a8969e71be00979adf0f0d7383ebe4dc0">eve::graphics::Renderable3D::MeshRenderer::lodLevelForDistance()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a9aedfb41547c1528318249cd7131d043">eve::physics::GeometryCollectionAsset::makeClusterPillarFixture()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a880fdafdd63455a8cc32bfdb22fd0c55">eve::procgen::makeGtsTerrainImpostorLod()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6c8c5f0063d71346ce127888a41484a1">eve::procgen::makeGtsTerrainLowPolyLod()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#ac022698a3e70ee991623adf976c05ac8">eve::stylize::pixelfx::lightning::Ink::mark()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa607a134dcf2ff757ba0b34ba5bfb983">eve::procgen::measureTerrainHeightmap()</a>, <a class="el" href="structeve_1_1graphics_1_1Renderable3D_1_1MeshRenderer.html#ab84026c417f3c9b16ff8f9ad151ac458">eve::graphics::Renderable3D::MeshRenderer::meshForDistance()</a>, <a class="el" href="classeve_1_1procgen_1_1RuntimeGeneration.html#a3c282a8cf5f64500866e3f5dbc151898">eve::procgen::RuntimeGeneration::migrateCellPointIds()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#ada2ad8e1d386bf5f0afacb45c36c46a1">eve::graphics::webgpu::Graphics::newTextureMipChain()</a>, <a class="el" href="namespaceeve_1_1building_1_1codec.html#a0d9a872b3af47aa2f9cbfc832bcb58b3">eve::building::codec::parseEdgeCurve()</a>, <a class="el" href="namespaceeve_1_1building_1_1codec.html#a4f7ccf089847883b8607758e3e734243">eve::building::codec::parseInstance()</a>, <a class="el" href="classeve_1_1archspace_1_1Document.html#a58b7c50c3193dff9ca206c20f4367236">eve::archspace::Document::placeItem()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab827375bd819e2db4edff6f9966b4682">eve::procgen::planGtsTerrainLodAssets()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#a9f946f61eea28f59163958b07acfb9b3">eve::asset_import::prepareUnityNativeTexture()</a>, <a class="el" href="classeve_1_1dev_1_1ConsolePanel.html#acc232aed436548c718dcbed423bb1328">eve::dev::ConsolePanel::read()</a>, <a class="el" href="namespaceeve.html#a95dc41bb89b83bd8c794a4769752f935">eve::recordLogEvent()</a>, <a class="el" href="namespaceeve_1_1archspace__editing.html#a4016a7b07eab9268c27860f69dc660d0">eve::archspace_editing::registerEditingCommands()</a>, <a class="el" href="classeve_1_1graphics_1_1RenderSystem3D.html#aa013d51c66825c9ded728bdb912a1fab">eve::graphics::RenderSystem3D::render()</a>, <a class="el" href="classeve_1_1procgen__physics_1_1GtsTerrainColliderRuntime.html#a188c60ee20fe6201ba0c57825ac7a534">eve::procgen_physics::GtsTerrainColliderRuntime::replace()</a>, <a class="el" href="namespaceeve_1_1ui.html#a4bdf0dc96b24cc7a8231d960b3e10393">eve::ui::resolveWorldAnchorOverlaps()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a49e2127b3e0240c5c27caf6a2b37ca9c">eve::rpg::RPGActor::restoreProgression()</a>, <a class="el" href="classeve_1_1rpg_1_1LevelSystem.html#aa7e9c7f10165086f3ef614c8bb88ac8a">eve::rpg::LevelSystem::restoreProgression()</a>, <a class="el" href="classeve_1_1cmd_1_1Cmdline.html#af2375d459a537e9f61de6afa8472327f">eve::cmd::Cmdline::Run()</a>, <a class="el" href="classeve_1_1graphics_1_1AtmosphereClipmap.html#a3446e35e9eca9defd6df57a724b4e3d2">eve::graphics::AtmosphereClipmap::sample()</a>, <a class="el" href="classeve_1_1dev_1_1Debugger.html#a837b3b04ec6f0e7e124d3720bf9f9c98">eve::dev::Debugger::scriptStackDepth()</a>, <a class="el" href="classeve_1_1procgen_1_1RuntimeGeneration.html#a5d4b76eea06d411abd6c12ce8b8f16f3">eve::procgen::RuntimeGeneration::serializeCell()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#a86f3a2579d06c48029820cb658c29698">eve::building::PlacementWorld::setActiveLevel()</a>, <a class="el" href="classeve_1_1rpg_1_1LevelSystem.html#ad211930e7e97abfd7f986585022c0d54">eve::rpg::LevelSystem::setLevel()</a>, <a class="el" href="classeve_1_1sceneloader_1_1SceneLoader.html#aa04b8dd73a301565ff4962a067fdb3ad">eve::sceneloader::SceneLoader::setLod()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsTerrainExportSettings.html#ab83bcbce208ff2fb67af0aeb3a9b8388">eve::procgen::GtsTerrainExportSettings::snapshotJson()</a>, <a class="el" href="classeve_1_1dev_1_1Debugger.html#ae6247f535f3e394620ce5b72800d1dc1">eve::dev::Debugger::stackTrace()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1lightning_1_1Ink.html#a439ae91563a0094150d601b2bc1538da">eve::stylize::pixelfx::lightning::Ink::stamp()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a1af0043b883e560e997d8ed1238f343c">eve::procgen::Procgen::synchronizeCellInstances()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a483fbfae2f6979c1d7a5384dba0cea5c">eve::procgen::Procgen::synchronizeCellInstancesAtomic()</a>, <a class="el" href="namespaceeve_1_1building_1_1assembly__detail.html#abf336fe3f11a55207f22e828aa3e1026">eve::building::assembly_detail::transformPart()</a>, <a class="el" href="classeve_1_1graphics_1_1AtmosphereClipmap.html#a71f383b1260558c81228492b9e231d4f">eve::graphics::AtmosphereClipmap::updateCenter()</a>, and <a class="el" href="classeve_1_1buildingfx_1_1BuildingFx.html#a9ed2119d6fdab2bae13c46755eeb1c89">eve::buildingfx::BuildingFx::updateEdgeCurvePreview()</a>.</p>
+
+</div>
+</div>
+<a id="afdc4d55537832536f73f894f88509864" name="afdc4d55537832536f73f894f88509864"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdc4d55537832536f73f894f88509864">&#9670;&#160;</a></span>tag</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string* tag</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1tags_1_1Tags.html#abe1f142a50aa68e4b89ea713f176954d">eve::tags::Tags::add()</a>, <a class="el" href="classeve_1_1rts_1_1TagSet.html#a93eba0a7e6c2ca04f9c25049a73f83b9">eve::rts::TagSet::add()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#ae6bc8f3e58f628ca14ee55a4cb120b63">eve::inventory::Bag::addAcceptTag()</a>, <a class="el" href="classeve_1_1procgen_1_1ModuleAssemblyPlan.html#a75c9ad72d44446f33a2d0b914ffadadd">eve::procgen::ModuleAssemblyPlan::addConnector()</a>, <a class="el" href="classeve_1_1scene_1_1Scene.html#af75dc5fab717d1cd3376f68621ddc3db">eve::scene::Scene::addNodeTagAt()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a6b8b7745c65c420e545196018ae984c4">eve::inventory::Bag::addRejectTag()</a>, <a class="el" href="classeve_1_1inventory_1_1EquipmentSet.html#a40a2e4067db3ecc1c2ff457c151528ac">eve::inventory::EquipmentSet::addSlotAllowedTag()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a4a1aeeb524a11cc4067a0f8165cebc37">eve::inventory::Bag::addSlotTag()</a>, <a class="el" href="structeve_1_1effects_1_1EffectInstance.html#a4bc54a56046c302b0d7783a34e817443">eve::effects::EffectInstance::addTag()</a>, <a class="el" href="structeve_1_1rpg_1_1SettlementContext.html#a04ab5e294975729e6053c42ed749fca2">eve::rpg::SettlementContext::addTag()</a>, <a class="el" href="classeve_1_1tags_1_1TagStore.html#ad8767e9eefed37b30b11565be68dfa18">eve::tags::TagStore::addTag()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a9f8866cbe6c2eeaf0f8981d440069280">eve::scene::SceneHost::addTag()</a>, <a class="el" href="classeve_1_1procgen_1_1ModuleAssemblyPlan.html#ab84a363dfda1d4abf9916cce9d833975">eve::procgen::ModuleAssemblyPlan::addVolumeConnector()</a>, <a class="el" href="classeve_1_1combat_1_1CombatAttributeRuntime.html#a7b87973e179718efa7cc9f17028099f5">eve::combat::CombatAttributeRuntime::advance()</a>, <a class="el" href="classeve_1_1tags_1_1TagStoreStateAdapter.html#a81c91856ed274944e72d175dcc5667ea">eve::tags::TagStoreStateAdapter::apply()</a>, <a class="el" href="classeve_1_1procgen_1_1ModuleAssemblyPlan.html#a3be82bfc4c7ce57da1e3cc4eebd32b03">eve::procgen::ModuleAssemblyPlan::applyConfigJson()</a>, <a class="el" href="classeve_1_1scene_1_1Scene.html#a45ca6afca8a773a289cd942e393e48ca">eve::scene::Scene::applyPcgTerrainCullingAt()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a0fe1b6ea3503210011a0858a0dacdba1">eve::procgen::road::detail::bakeStructuralGeometry()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#a04fa5e8b9a19ebad3f6d9ec833103e1c">eve::production::WorkQueue::blockReason()</a>, <a class="el" href="classeve_1_1building_1_1Building.html#a76d11f97f4118498cef7c7aa4ac92b21">eve::building::Building::buildingHasTag()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#a5d31988e8f4a1494c5ea8943c1d19e09">eve::building::PlacementWorld::buildingHasTag()</a>, <a class="el" href="namespaceeve_1_1dev.html#a58b0995cf74a06ac4a48aed905ae33fd">eve::dev::callSceneSearch()</a>, <a class="el" href="classeve_1_1dev_1_1SceneInspect.html#a9e3c6b5eb4430aedfc7e726cc58c3d6b">eve::dev::SceneInspect::capture()</a>, <a class="el" href="classeve_1_1xml_1_1Element.html#a6bce17d03cfa40fb38c5c560fabd1320">eve::xml::Element::children()</a>, <a class="el" href="classeve_1_1emergence_1_1FactStore.html#ac3ff66f1b1f53a248fa37434cf8594b4">eve::emergence::FactStore::clearTag()</a>, <a class="el" href="classeve_1_1scene_1_1Scene.html#a208c4a4134e7a6834170fbdf6a560d17">eve::scene::Scene::collectIdsByTagAt()</a>, <a class="el" href="classeve_1_1housegen_1_1HouseComponentLibrary.html#a64809d597270d75b89f3155f1c3ec3ab">eve::housegen::HouseComponentLibrary::completePacks()</a>, <a class="el" href="classeve_1_1rts_1_1TagSet.html#a40c99ae5f02d360928c1af334e0fe30f">eve::rts::TagSet::contains()</a>, <a class="el" href="namespaceeve_1_1climbing_1_1runtime__detail.html#ac01c3bb4237dae47a9357a65342e85f6">eve::climbing::runtime_detail::containsAnyTag()</a>, <a class="el" href="classeve_1_1pixelworld_1_1MaterialCatalog.html#a901de539d64a257172a8552b8d417ede">eve::pixelworld::MaterialCatalog::create()</a>, <a class="el" href="namespaceeve_1_1action.html#a885e05817ece73b8b4471c9425424b53">eve::action::decodeAbilityAsset()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#acb2c3787c18a8362856c378116a36b2e">eve::stylize::pixelfx::decodeActor()</a>, <a class="el" href="namespaceeve_1_1pixelworld.html#a2247105ec8d6541e774c0faeb9108ab0">eve::pixelworld::decodeMaterialCatalogJson()</a>, <a class="el" href="classeve_1_1combat_1_1CombatAttributeRuntime.html#aadaf97dad9c24da5783944deca226221">eve::combat::CombatAttributeRuntime::definitions()</a>, <a class="el" href="classeve_1_1xml_1_1Element.html#ab0b6cd3c1257c67a66927bf9dc824549">eve::xml::Element::elementsByTag()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#aa87002d3545d4fafe628e793c14bae43">eve::production::WorkQueue::enqueue()</a>, <a class="el" href="namespaceeve_1_1procgen.html#af04b395922fe0fb1d7e6e19d30b32b1f">eve::procgen::exposeModuleAssembly()</a>, <a class="el" href="namespaceeve_1_1voxel__editor.html#af4a208e0bb0f4deb95d9eb410fc9476e">eve::voxel_editor::exposeVoxelCatalogEditorScriptBindings()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#aacdd44f9c5110f86e1eb263015bef3c7">eve::scene::SceneHost::findAllByTag()</a>, <a class="el" href="classeve_1_1inventory_1_1InventorySystem.html#ada5a833b8d9685be2f754a41e8431b5a">eve::inventory::InventorySystem::findItemByTag()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#adb2ef83a15dec731c2cf5e0287029786">eve::inventory::Bag::findItemByTag()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1critter.html#a39d16442ec2b9fffec4ebc875e76500c">eve::stylize::pixelfx::critter::flameTongue()</a>, <a class="el" href="classeve_1_1physics_1_1World.html#a3fd35a16d4dfa3ca91d2e5e15cd5869d">eve::physics::World::forgetFixture()</a>, <a class="el" href="classeve_1_1tags_1_1Tags.html#af8265d857904fbb37887065eb1c44a48">eve::tags::Tags::has()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#ad16ef68e52ba561b61a92719b828ec14">eve::rpg::RPGActor::hasBuffTag()</a>, <a class="el" href="classeve_1_1scene_1_1Scene.html#ae2d14c733c36bce3d2fbcf1ac49f99ef">eve::scene::Scene::hasNodeTagAt()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#aaef2855ec9b56d7ebc8d997548f8cb98">eve::rpg::RPGActor::hasStatusTag()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#ab9bd187ac7b4c7d1e7dedd941a22d30d">eve::scene::SceneHost::hasTag()</a>, <a class="el" href="classeve_1_1rpg_1_1Tracker.html#a8fc77c17e385612234ac01c178861998">eve::rpg::Tracker::hasTag()</a>, <a class="el" href="structeve_1_1building_1_1BuildingDefinition.html#adf3fa73500fe0c42c3941b2768ceba4e">eve::building::BuildingDefinition::hasTag()</a>, <a class="el" href="structeve_1_1building_1_1PlacedBuilding.html#aaeff05f938f80e6b744f9bb991a30fea">eve::building::PlacedBuilding::hasTag()</a>, <a class="el" href="structeve_1_1effects_1_1EffectInstance.html#a614c774a98a4ed75036696c1f383d6c7">eve::effects::EffectInstance::hasTag()</a>, <a class="el" href="structeve_1_1inventory_1_1ItemDefinition.html#aa1ffa094fa44bb5eb92fdc7de67a9291">eve::inventory::ItemDefinition::hasTag()</a>, <a class="el" href="structeve_1_1inventory_1_1ItemStack.html#a69162075049d148a7811478657c4da1f">eve::inventory::ItemStack::hasTag()</a>, <a class="el" href="structeve_1_1rpg_1_1ClassDefinition.html#a165a76a38cd45f7d153d6fb8f5c60121">eve::rpg::ClassDefinition::hasTag()</a>, <a class="el" href="structeve_1_1rpg_1_1EffectDefinition.html#ab41566f3a4be74c51e929ba2312e083d">eve::rpg::EffectDefinition::hasTag()</a>, <a class="el" href="structeve_1_1rpg_1_1QuestDefinition.html#a0b7ac9c77d46655dfe7dccd8d6fb616d">eve::rpg::QuestDefinition::hasTag()</a>, <a class="el" href="structeve_1_1rpg_1_1SettlementContext.html#aa47e72ff18f0154a3b58e08e92852fdf">eve::rpg::SettlementContext::hasTag()</a>, <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html#a3373b4133b22bdc61a6c533f1f437ae6">eve::rpg::SkillDefinition::hasTag()</a>, <a class="el" href="structeve_1_1rpg_1_1TraitDefinition.html#ac182e98811662b2b0bec818ba91b81c4">eve::rpg::TraitDefinition::hasTag()</a>, <a class="el" href="classeve_1_1tags_1_1TagStore.html#abc2ab166e7b3d1e96121ea61ce6ad741">eve::tags::TagStore::hasTag()</a>, <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a5be4569d451967e2496fba5da40fad88">eve::rpg::StatusSystem::hasTag()</a>, <a class="el" href="classeve_1_1tags_1_1TagStoreStateAdapter.html#af449dc559d40309412904df7efb830b9">eve::tags::TagStoreStateAdapter::hasTag()</a>, <a class="el" href="classeve_1_1statepatch_1_1StatePatchStateAdapter.html#a8e894b520535ec8a0ca747015e99e031">eve::statepatch::StatePatchStateAdapter::hasTag()</a>, <a class="el" href="classeve_1_1dialogue_1_1DialogueStateContext.html#ab9ce9a62b86bb3b440c924a16273cc59">eve::dialogue::DialogueStateContext::hasTag()</a>, <a class="el" href="classeve_1_1animation_1_1AnimImporter.html#af7084bd58ad2c1f9ffdd71e379deba5f">eve::animation::AnimImporter::importAnimationFixtureText()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ada0a95b5a355567c49044831124007d6">eve::cmd::sdk::installEveSdk()</a>, <a class="el" href="classeve_1_1inventory_1_1Inventory.html#ab7a5219a8b4575f457f51c56c90e52be">eve::inventory::Inventory::itemHasTag()</a>, <a class="el" href="classeve_1_1physics_1_1CollapseAnimation.html#ae4e8ea971bfe111e0ec13b19fea30520">eve::physics::CollapseAnimation::load()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html#a085581b0d9689d50e8752b42956b4d38">eve::voxel_editing::VoxelCatalogTarget::makeSet()</a>, <a class="el" href="namespaceeve_1_1rpg.html#a8057c26f37e0b271a5c23454f0a2a76b">eve::rpg::makeStatusTickSettlementRequest()</a>, <a class="el" href="namespaceeve_1_1dev.html#a43f7a7e0a343a93f9612d6a615f27034">eve::dev::mcpProfileToolsetEnv()</a>, <a class="el" href="namespaceeve_1_1dev.html#a2600a5f84467f45902b714a6acad42de">eve::dev::mcpToolAllowed()</a>, <a class="el" href="namespaceeve_1_1dev.html#ac524d8dee3d5bdf169d93a97bab36e9a">eve::dev::mcpToolFilteredPayload()</a>, <a class="el" href="namespaceeve_1_1dev.html#a12d015aee1be75aad772c28d5982d517">eve::dev::mcpToolTags()</a>, <a class="el" href="classeve_1_1combat_1_1CombatAttributeRuntime.html#ac3730e07434ea787c6e093e4e89e6870">eve::combat::CombatAttributeRuntime::modify()</a>, <a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#a8894479eab5c557f6edca75bc7364dbe">eve::editor::MemoryAssetDatabase::query()</a>, <a class="el" href="classeve_1_1scene_1_1SceneSearch.html#aa4b73f2b7aa1121e85a24866150db1dc">eve::scene::SceneSearch::query()</a>, <a class="el" href="classeve_1_1npc__ai_1_1SmartObjectWorld.html#adbc5e614563d30fc83ba4f15550d7e36">eve::npc_ai::SmartObjectWorld::query()</a>, <a class="el" href="classeve_1_1combat_1_1CombatAttributeRuntime.html#afcc7d6e82084c0a32bc8945cb9f39dc4">eve::combat::CombatAttributeRuntime::registerAttribute()</a>, <a class="el" href="classeve_1_1tags_1_1Tags.html#a4b307c3c102fc4dca90ff32b9cbafba8">eve::tags::Tags::remove()</a>, <a class="el" href="classeve_1_1rts_1_1TagSet.html#af9ea7a32ff9d083179ac02d82157df46">eve::rts::TagSet::remove()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#ae4aa8a88ce43dca55f95b574fd264ed9">eve::rpg::RPGActor::removeBuffByTag()</a>, <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#ae51781bcded2c249469b8cdab0dcae99">eve::rpg::StatusSystem::removeByTag()</a>, <a class="el" href="classeve_1_1scene_1_1Scene.html#a76cbe8082a2b91cd71f0854b44731678">eve::scene::Scene::removeNodeTagAt()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a5f3b73e1b645ee8bae8606bb48b02eb8">eve::rpg::RPGActor::removeStatusByTag()</a>, <a class="el" href="classeve_1_1tags_1_1TagStore.html#a371dd79f59f654d874d5035fe0509573">eve::tags::TagStore::removeSubject()</a>, <a class="el" href="structeve_1_1effects_1_1EffectInstance.html#a3be0efd9cef5bb989744a29b5550b6ea">eve::effects::EffectInstance::removeTag()</a>, <a class="el" href="classeve_1_1tags_1_1TagStore.html#a56b8d0073ef9f5a0c6ed6c5af29b35a3">eve::tags::TagStore::removeTag()</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#abecdc3e3be72063ecdc8eee110764467">eve::scene::SceneHost::removeTag()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a28890957adfeff5f8f8d1ac7eb3800bf">eve::physics::snapshot_detail::restoreFixtureMaterial()</a>, <a class="el" href="structeve_1_1physics_1_1WorldSnapshotAccess.html#a934a0b55b84d2514960eb8f00169d1a5">eve::physics::WorldSnapshotAccess::restoreShapeContact()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#aa2ec069d7ee620d773979e44745843a9">eve::rts::RTS::restoreState()</a>, <a class="el" href="classeve_1_1physics_1_1CollapseAnimation.html#a41af8a37d4320a1105f44eeaba424f75">eve::physics::CollapseAnimation::save()</a>, <a class="el" href="classeve_1_1voxel__editor_1_1VoxelCatalogEditor.html#a5e206e6d031f1f4cbdc33e526794bb69">eve::voxel_editor::VoxelCatalogEditor::selectedSocketTag()</a>, <a class="el" href="namespaceeve_1_1asset.html#ad735b8648ddb44aed89bbef8a363af65">eve::asset::serializeEvaManifest()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a11130881b39386719f912f9dfcb81e3b">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::set()</a>, <a class="el" href="classeve_1_1sceneloader_1_1SceneLoader.html#aa04b8dd73a301565ff4962a067fdb3ad">eve::sceneloader::SceneLoader::setLod()</a>, <a class="el" href="classeve_1_1voxel__editor_1_1VoxelCatalogEditor.html#ae02600d9a4d37c060a9473392fc767fa">eve::voxel_editor::VoxelCatalogEditor::setSelectedSocket()</a>, <a class="el" href="classeve_1_1physics_1_1Fixture.html#afaf827fd890809a1d2d0cb21d91357b1">eve::physics::Fixture::setTag()</a>, <a class="el" href="classeve_1_1physics_1_1Shape3D.html#a152b2103917a27c1709f9225f0910e6e">eve::physics::Shape3D::setTag()</a>, <a class="el" href="classeve_1_1emergence_1_1FactStore.html#a50776b00a671f43a4b221a328eb3f4dd">eve::emergence::FactStore::setTag()</a>, <a class="el" href="classeve_1_1emergence_1_1RuleEngine.html#a9b7562d850c2e11ea8470c5517ee1bef">eve::emergence::RuleEngine::setTag()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#a64cf54023347fe8b1cafc75bca599b7e">eve::production::WorkQueue::setTagAvailable()</a>, <a class="el" href="classeve_1_1rts_1_1RTSEffectExecutor.html#a42c3163b72fbf944fa658188d4b017d3">eve::rts::RTSEffectExecutor::settle()</a>, <a class="el" href="classeve_1_1vehicle_1_1VehicleEffectExecutor.html#a231e431d2f4ed37d437943cf911b99e5">eve::vehicle::VehicleEffectExecutor::settle()</a>, <a class="el" href="classeve_1_1combat_1_1CombatAttributeRuntime.html#a03b0c0abbe2bd7feece2d6cdff27f99c">eve::combat::CombatAttributeRuntime::setValue()</a>, <a class="el" href="classeve_1_1inventory_1_1Bag.html#a4bb491b6722ccadafc78b7e00847c8ae">eve::inventory::Bag::slotHasTag()</a>, <a class="el" href="classeve_1_1tactics_1_1TacticsPersistence.html#a5bce7ba64b8a7eb4de6aef77b15324dd">eve::tactics::TacticsPersistence::snapshot()</a>, <a class="el" href="classeve_1_1rts_1_1TacticsSystem.html#ae6242556ab8a92a90ba58217ed8e4baf">eve::rts::TacticsSystem::step()</a>, <a class="el" href="classeve_1_1rts_1_1RTSProjectileSystem.html#a42f6f1398574d7dbd3f3d780e72938a6">eve::rts::RTSProjectileSystem::step()</a>, <a class="el" href="classeve_1_1tags_1_1Tags.html#a8301a0983cfcb4a6e36ea5052dcadf17">eve::tags::Tags::subjectAt()</a>, <a class="el" href="classeve_1_1tags_1_1Tags.html#a47d2c68d72e8f437a04d12f8f50368f9">eve::tags::Tags::subjectCount()</a>, <a class="el" href="classeve_1_1tags_1_1TagStore.html#ae9926cd2b277235141966d807eadbea9">eve::tags::TagStore::subjectsWithTag()</a>, <a class="el" href="classeve_1_1tags_1_1TagStore.html#a4c870351473b54c3910cec5e453685bc">eve::tags::TagStore::subjectsWithTagMatching()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#a0805992790c45f2524ef5c8f4bb5afd1">eve::production::WorkQueue::tagAvailable()</a>, <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#a916a798941459b777047fe25d1db5909">eve::effects::EffectContainer::taggedAt()</a>, <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#ae4d338912ecc6ca94720c3a35a025d75">eve::effects::EffectContainer::taggedAt()</a>, <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#a7ac810c523b61fc7b04b4e55149ba68c">eve::effects::EffectContainer::taggedCount()</a>, <a class="el" href="namespaceeve_1_1condition.html#ae70004cb37d9162c10ead64bda35bd4b">eve::condition::tagKey()</a>, <a class="el" href="namespaceeve_1_1condition.html#a73e5e3aa415f5eb78eeea464be26872f">eve::condition::tagPresent()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingCandidateProvider.html#a6f125985d6edfdc153294960b85ba0d8">eve::sensing::SensingCandidateProvider::upsert()</a>, <a class="el" href="structeve_1_1sensing_1_1QuerySpec.html#aa373d411e0f1b47e46da40b3a224d56c">eve::sensing::QuerySpec::validate()</a>, <a class="el" href="structeve_1_1sensing_1_1TargetingSpec.html#a335e790e6a7b88041276726afeea8765">eve::sensing::TargetingSpec::validate()</a>, <a class="el" href="classeve_1_1inventory_1_1InventoryContainerAdapter.html#a586146f2842aaf0623b7749108088ccf">eve::inventory::InventoryContainerAdapter::validateInsert()</a>, <a class="el" href="classeve_1_1card_1_1CardPlayConditionContext.html#a77f0a2e733c02fd98728adea28922952">eve::card::CardPlayConditionContext::value()</a>, <a class="el" href="classeve_1_1dialogue_1_1StateEvaluationContext.html#a7d26dad625fd188f42f499e4a08a2f4c">eve::dialogue::StateEvaluationContext::value()</a>, <a class="el" href="classeve_1_1emergence_1_1FactStore.html#aefaa83a073826d95a4823a23ab262265">eve::emergence::FactStore::value()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillConditionContext.html#a412520effcd90596237f0bbb08708f7b">eve::rpg::SkillConditionContext::value()</a>, <a class="el" href="classeve_1_1combat_1_1CombatAttributeRuntime.html#aa5c2ca17e1ab575b8d0cff8dceaaf09c">eve::combat::CombatAttributeRuntime::value()</a>, and <a class="el" href="namespaceeve_1_1dev.html#a2bf2a9879112548c34d0b7e1cce20d07">eve::dev::writeActionGuideArtifactPack()</a>.</p>
+
+</div>
+</div>
+<a id="a6150e0515f7202e2fb518f7206ed97dc" name="a6150e0515f7202e2fb518f7206ed97dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6150e0515f7202e2fb518f7206ed97dc">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int x</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a14f94e529dff0b8bfba8e16fbe9755d6" name="a14f94e529dff0b8bfba8e16fbe9755d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14f94e529dff0b8bfba8e16fbe9755d6">&#9670;&#160;</a></span>z</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int z</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,702 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::action::ActionExecution Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1action.html">action</a></li><li class="navelem"><a class="el" href="classeve_1_1action_1_1ActionExecution.html">ActionExecution</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1action_1_1ActionExecution-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::action::ActionExecution Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Read-only view of one execution owned by <a class="el" href="classeve_1_1action_1_1ActionRuntime.html" title="Deterministic action lifecycle coordinator.">ActionRuntime</a>.  
+ <a href="classeve_1_1action_1_1ActionExecution.html#details">More...</a></p>
+
+<p><code>#include &lt;Action.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a86f73609773336768addc9f05bc4c463" id="r_a86f73609773336768addc9f05bc4c463"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1action.html#a96ab42e2e0a0c22be2fd2a059a3dc272">ActionExecutionId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#a86f73609773336768addc9f05bc4c463">id</a> () const noexcept</td></tr>
+<tr class="memdesc:a86f73609773336768addc9f05bc4c463"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> identity.  <br /></td></tr>
+<tr class="separator:a86f73609773336768addc9f05bc4c463"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae3a1a6a2c29f79a0d215a2f02f4c15ba" id="r_ae3a1a6a2c29f79a0d215a2f02f4c15ba"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#ae3a1a6a2c29f79a0d215a2f02f4c15ba">definitionId</a> () const noexcept</td></tr>
+<tr class="memdesc:ae3a1a6a2c29f79a0d215a2f02f4c15ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Definition identity copied at submission time.  <br /></td></tr>
+<tr class="separator:ae3a1a6a2c29f79a0d215a2f02f4c15ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e77ac4db4de90722121337925a331ef" id="r_a1e77ac4db4de90722121337925a331ef"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1action_1_1ActionDefinition.html">ActionDefinition</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#a1e77ac4db4de90722121337925a331ef">definition</a> () const noexcept</td></tr>
+<tr class="memdesc:a1e77ac4db4de90722121337925a331ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Original definition owned by this execution.  <br /></td></tr>
+<tr class="separator:a1e77ac4db4de90722121337925a331ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad0b58a33cc3c425d172bb17d70e897d8" id="r_ad0b58a33cc3c425d172bb17d70e897d8"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1action_1_1ActionRequest.html">ActionRequest</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#ad0b58a33cc3c425d172bb17d70e897d8">request</a> () const noexcept</td></tr>
+<tr class="memdesc:ad0b58a33cc3c425d172bb17d70e897d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Original request owned by this execution.  <br /></td></tr>
+<tr class="separator:ad0b58a33cc3c425d172bb17d70e897d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d140a2decb16ed6bbcd2e9ee9a29017" id="r_a1d140a2decb16ed6bbcd2e9ee9a29017"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1action.html#a7de5593d842e98fdefb20c44a046f447">ActionPhase</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#a1d140a2decb16ed6bbcd2e9ee9a29017">phase</a> () const noexcept</td></tr>
+<tr class="memdesc:a1d140a2decb16ed6bbcd2e9ee9a29017"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current lifecycle phase.  <br /></td></tr>
+<tr class="separator:a1d140a2decb16ed6bbcd2e9ee9a29017"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adff142b1fae66605fec8e3275f1a58c2" id="r_adff142b1fae66605fec8e3275f1a58c2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#adff142b1fae66605fec8e3275f1a58c2">phaseElapsed</a> () const noexcept</td></tr>
+<tr class="memdesc:adff142b1fae66605fec8e3275f1a58c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Time spent in the current phase.  <br /></td></tr>
+<tr class="separator:adff142b1fae66605fec8e3275f1a58c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa3e32b5819922628aff63d553264d655" id="r_aa3e32b5819922628aff63d553264d655"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#aa3e32b5819922628aff63d553264d655">totalElapsed</a> () const noexcept</td></tr>
+<tr class="memdesc:aa3e32b5819922628aff63d553264d655"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total injected simulation duration consumed.  <br /></td></tr>
+<tr class="separator:aa3e32b5819922628aff63d553264d655"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16ddc1e6dae086208b054081e20ca7de" id="r_a16ddc1e6dae086208b054081e20ca7de"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#a16ddc1e6dae086208b054081e20ca7de">lastTick</a> () const noexcept</td></tr>
+<tr class="memdesc:a16ddc1e6dae086208b054081e20ca7de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Last simulation tick observed by the execution.  <br /></td></tr>
+<tr class="separator:a16ddc1e6dae086208b054081e20ca7de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a69740f153c49398199d704016f969c62" id="r_a69740f153c49398199d704016f969c62"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1Status.html">Status</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#a69740f153c49398199d704016f969c62">status</a> () const noexcept</td></tr>
+<tr class="memdesc:a69740f153c49398199d704016f969c62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current structured execution status.  <br /></td></tr>
+<tr class="separator:a69740f153c49398199d704016f969c62"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a01bfdfa3aa707dd55b0ce63cad181149" id="r_a01bfdfa3aa707dd55b0ce63cad181149"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1sensing_1_1TargetSet.html">sensing::TargetSet</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#a01bfdfa3aa707dd55b0ce63cad181149">resolvedTargets</a> () const noexcept</td></tr>
+<tr class="memdesc:a01bfdfa3aa707dd55b0ce63cad181149"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolved targets, or null until a Query action is validated.  <br /></td></tr>
+<tr class="separator:a01bfdfa3aa707dd55b0ce63cad181149"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5fc4d7684a44c5d21c282998cb02cd4" id="r_ae5fc4d7684a44c5d21c282998cb02cd4"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::reference_wrapper&lt; const <a class="el" href="structeve_1_1action_1_1ActionResourceReceiptAudit.html">ActionResourceReceiptAudit</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#ae5fc4d7684a44c5d21c282998cb02cd4">resourceReceipt</a> () const noexcept</td></tr>
+<tr class="memdesc:ae5fc4d7684a44c5d21c282998cb02cd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow an audit-only historical resource receipt until execution/runtime destruction.  <br /></td></tr>
+<tr class="separator:ae5fc4d7684a44c5d21c282998cb02cd4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05aab9bbfb5bdc987d51bc598fd32bae" id="r_a05aab9bbfb5bdc987d51bc598fd32bae"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#a05aab9bbfb5bdc987d51bc598fd32bae">hasCommittedCost</a> () const noexcept</td></tr>
+<tr class="memdesc:a05aab9bbfb5bdc987d51bc598fd32bae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether Active committed a resource debit.  <br /></td></tr>
+<tr class="separator:a05aab9bbfb5bdc987d51bc598fd32bae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a62aa315c32aaba1b1786930589f4e162" id="r_a62aa315c32aaba1b1786930589f4e162"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#a62aa315c32aaba1b1786930589f4e162">activeExecuted</a> () const noexcept</td></tr>
+<tr class="memdesc:a62aa315c32aaba1b1786930589f4e162"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the Active transaction has committed successfully.  <br /></td></tr>
+<tr class="separator:a62aa315c32aaba1b1786930589f4e162"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af29f135018d76f566319d6e8cbe2a4ff" id="r_af29f135018d76f566319d6e8cbe2a4ff"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1transaction_1_1TransactionReceipt.html">transaction::TransactionReceipt</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#af29f135018d76f566319d6e8cbe2a4ff">transactionReceipt</a> () const noexcept</td></tr>
+<tr class="memdesc:af29f135018d76f566319d6e8cbe2a4ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the common transaction receipt produced at Active.  <br /></td></tr>
+<tr class="separator:af29f135018d76f566319d6e8cbe2a4ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c505c5d4fd05640cda831382a165888" id="r_a7c505c5d4fd05640cda831382a165888"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classeve_1_1Duration.html">Duration</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#a7c505c5d4fd05640cda831382a165888">sectionTimingOverride</a> (std::size_t sectionIndex) const noexcept</td></tr>
+<tr class="memdesc:a7c505c5d4fd05640cda831382a165888"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query a transient target duration for one physical timeline section.  <br /></td></tr>
+<tr class="separator:a7c505c5d4fd05640cda831382a165888"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a9e511ea17ed03c2c43b0776dff6fae57" id="r_a9e511ea17ed03c2c43b0776dff6fae57"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#a9e511ea17ed03c2c43b0776dff6fae57">ActionRuntime</a></td></tr>
+<tr class="separator:a9e511ea17ed03c2c43b0776dff6fae57"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9056ac0f25443539057d1941865bbb9" id="r_ae9056ac0f25443539057d1941865bbb9"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#ae9056ac0f25443539057d1941865bbb9">PreparedActionRestore</a></td></tr>
+<tr class="separator:ae9056ac0f25443539057d1941865bbb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa3b9c196c8ad427d859d81ec7007ecfc" id="r_aa3b9c196c8ad427d859d81ec7007ecfc"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ActionExecution.html#aa3b9c196c8ad427d859d81ec7007ecfc">ActionCapture</a></td></tr>
+<tr class="separator:aa3b9c196c8ad427d859d81ec7007ecfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Read-only view of one execution owned by <a class="el" href="classeve_1_1action_1_1ActionRuntime.html" title="Deterministic action lifecycle coordinator.">ActionRuntime</a>. </p>
+<p>Adapters receive no mutable lifecycle fields and must not create a second timer or phase machine. The optional receipt is an audit value; the resource provider/account remains authoritative for resource state. A reservation is never retained across an action phase or frame. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a62aa315c32aaba1b1786930589f4e162" name="a62aa315c32aaba1b1786930589f4e162"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62aa315c32aaba1b1786930589f4e162">&#9670;&#160;</a></span>activeExecuted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::action::ActionExecution::activeExecuted </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether the Active transaction has committed successfully. </p>
+
+</div>
+</div>
+<a id="a1e77ac4db4de90722121337925a331ef" name="a1e77ac4db4de90722121337925a331ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e77ac4db4de90722121337925a331ef">&#9670;&#160;</a></span>definition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1action_1_1ActionDefinition.html">ActionDefinition</a> &amp; eve::action::ActionExecution::definition </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Original definition owned by this execution. </p>
+
+</div>
+</div>
+<a id="ae3a1a6a2c29f79a0d215a2f02f4c15ba" name="ae3a1a6a2c29f79a0d215a2f02f4c15ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3a1a6a2c29f79a0d215a2f02f4c15ba">&#9670;&#160;</a></span>definitionId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> &amp; eve::action::ActionExecution::definitionId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Definition identity copied at submission time. </p>
+
+</div>
+</div>
+<a id="a05aab9bbfb5bdc987d51bc598fd32bae" name="a05aab9bbfb5bdc987d51bc598fd32bae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05aab9bbfb5bdc987d51bc598fd32bae">&#9670;&#160;</a></span>hasCommittedCost()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::action::ActionExecution::hasCommittedCost </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether Active committed a resource debit. </p>
+
+</div>
+</div>
+<a id="a86f73609773336768addc9f05bc4c463" name="a86f73609773336768addc9f05bc4c463"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86f73609773336768addc9f05bc4c463">&#9670;&#160;</a></span>id()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1action.html#a96ab42e2e0a0c22be2fd2a059a3dc272">ActionExecutionId</a> eve::action::ActionExecution::id </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> identity. </p>
+
+</div>
+</div>
+<a id="a16ddc1e6dae086208b054081e20ca7de" name="a16ddc1e6dae086208b054081e20ca7de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16ddc1e6dae086208b054081e20ca7de">&#9670;&#160;</a></span>lastTick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a> eve::action::ActionExecution::lastTick </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Last simulation tick observed by the execution. </p>
+
+</div>
+</div>
+<a id="a1d140a2decb16ed6bbcd2e9ee9a29017" name="a1d140a2decb16ed6bbcd2e9ee9a29017"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d140a2decb16ed6bbcd2e9ee9a29017">&#9670;&#160;</a></span>phase()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1action.html#a7de5593d842e98fdefb20c44a046f447">ActionPhase</a> eve::action::ActionExecution::phase </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Current lifecycle phase. </p>
+
+</div>
+</div>
+<a id="adff142b1fae66605fec8e3275f1a58c2" name="adff142b1fae66605fec8e3275f1a58c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adff142b1fae66605fec8e3275f1a58c2">&#9670;&#160;</a></span>phaseElapsed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Duration.html">Duration</a> eve::action::ActionExecution::phaseElapsed </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Time spent in the current phase. </p>
+
+</div>
+</div>
+<a id="ad0b58a33cc3c425d172bb17d70e897d8" name="ad0b58a33cc3c425d172bb17d70e897d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0b58a33cc3c425d172bb17d70e897d8">&#9670;&#160;</a></span>request()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1action_1_1ActionRequest.html">ActionRequest</a> &amp; eve::action::ActionExecution::request </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Original request owned by this execution. </p>
+
+</div>
+</div>
+<a id="a01bfdfa3aa707dd55b0ce63cad181149" name="a01bfdfa3aa707dd55b0ce63cad181149"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01bfdfa3aa707dd55b0ce63cad181149">&#9670;&#160;</a></span>resolvedTargets()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1sensing_1_1TargetSet.html">sensing::TargetSet</a> * eve::action::ActionExecution::resolvedTargets </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Resolved targets, or null until a Query action is validated. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed storage owned by this <a class="el" href="classeve_1_1action_1_1ActionExecution.html" title="Read-only view of one execution owned by ActionRuntime.">ActionExecution</a>; valid until the execution is erased or its <a class="el" href="classeve_1_1action_1_1ActionRuntime.html" title="Deterministic action lifecycle coordinator.">ActionRuntime</a> is destroyed. @lifetime The pointer is observation-only and must not be retained across <a class="el" href="classeve_1_1action_1_1ActionRuntime.html" title="Deterministic action lifecycle coordinator.">ActionRuntime</a> ownership changes. </dd></dl>
+
+</div>
+</div>
+<a id="ae5fc4d7684a44c5d21c282998cb02cd4" name="ae5fc4d7684a44c5d21c282998cb02cd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5fc4d7684a44c5d21c282998cb02cd4">&#9670;&#160;</a></span>resourceReceipt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::reference_wrapper&lt; const <a class="el" href="structeve_1_1action_1_1ActionResourceReceiptAudit.html">ActionResourceReceiptAudit</a> &gt; &gt; eve::action::ActionExecution::resourceReceipt </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow an audit-only historical resource receipt until execution/runtime destruction. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Account nonce is not a persistent account identity or authority to spend/refund. </dd></dl>
+
+</div>
+</div>
+<a id="a7c505c5d4fd05640cda831382a165888" name="a7c505c5d4fd05640cda831382a165888"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c505c5d4fd05640cda831382a165888">&#9670;&#160;</a></span>sectionTimingOverride()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="classeve_1_1Duration.html">Duration</a> &gt; eve::action::ActionExecution::sectionTimingOverride </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>sectionIndex</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Query a transient target duration for one physical timeline section. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sectionIndex</td><td>Zero-based physical section index. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Target duration when overridden, otherwise no value. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>The returned value is an owning snapshot. Overrides belong to this execution, are never persisted into the timeline asset, and are discarded with the execution. </dd></dl>
+
+<p class="reference">References <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>.</p>
+
+</div>
+</div>
+<a id="a69740f153c49398199d704016f969c62" name="a69740f153c49398199d704016f969c62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69740f153c49398199d704016f969c62">&#9670;&#160;</a></span>status()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1Status.html">Status</a> &amp; eve::action::ActionExecution::status </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Current structured execution status. </p>
+
+</div>
+</div>
+<a id="aa3e32b5819922628aff63d553264d655" name="aa3e32b5819922628aff63d553264d655"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3e32b5819922628aff63d553264d655">&#9670;&#160;</a></span>totalElapsed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Duration.html">Duration</a> eve::action::ActionExecution::totalElapsed </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Total injected simulation duration consumed. </p>
+
+</div>
+</div>
+<a id="af29f135018d76f566319d6e8cbe2a4ff" name="af29f135018d76f566319d6e8cbe2a4ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af29f135018d76f566319d6e8cbe2a4ff">&#9670;&#160;</a></span>transactionReceipt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1transaction_1_1TransactionReceipt.html">transaction::TransactionReceipt</a> * eve::action::ActionExecution::transactionReceipt </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the common transaction receipt produced at Active. </p>
+<dl class="section return"><dt>Returns</dt><dd>A borrowed receipt, or null when the legacy effect port was used. @lifetime Valid until this <a class="el" href="classeve_1_1action_1_1ActionExecution.html" title="Read-only view of one execution owned by ActionRuntime.">ActionExecution</a> is erased or its <a class="el" href="classeve_1_1action_1_1ActionRuntime.html" title="Deterministic action lifecycle coordinator.">ActionRuntime</a> is destroyed; the caller must not retain it beyond that owner. </dd></dl>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="aa3b9c196c8ad427d859d81ec7007ecfc" name="aa3b9c196c8ad427d859d81ec7007ecfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3b9c196c8ad427d859d81ec7007ecfc">&#9670;&#160;</a></span>ActionCapture</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1action_1_1ActionCapture.html">ActionCapture</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9e511ea17ed03c2c43b0776dff6fae57" name="a9e511ea17ed03c2c43b0776dff6fae57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e511ea17ed03c2c43b0776dff6fae57">&#9670;&#160;</a></span>ActionRuntime</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1action_1_1ActionRuntime.html">ActionRuntime</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae9056ac0f25443539057d1941865bbb9" name="ae9056ac0f25443539057d1941865bbb9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9056ac0f25443539057d1941865bbb9">&#9670;&#160;</a></span>PreparedActionRestore</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1action_1_1PreparedActionRestore.html">PreparedActionRestore</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/modules/action/<a class="el" href="Action_8h.html">Action.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

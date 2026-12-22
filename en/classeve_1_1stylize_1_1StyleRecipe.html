@@ -1,0 +1,547 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::StyleRecipe Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html">StyleRecipe</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1stylize_1_1StyleRecipe-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::StyleRecipe Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Compilable recipe of style instances sharing one pipeline stage.  
+ <a href="classeve_1_1stylize_1_1StyleRecipe.html#details">More...</a></p>
+
+<p><code>#include &lt;StyleRecipe.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a8d9bd1f9332ba6218ff326356dc6c2b6" id="r_a8d9bd1f9332ba6218ff326356dc6c2b6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html#a8d9bd1f9332ba6218ff326356dc6c2b6">StyleRecipe</a> ()=default</td></tr>
+<tr class="memdesc:a8d9bd1f9332ba6218ff326356dc6c2b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Style recipe.  <br /></td></tr>
+<tr class="separator:a8d9bd1f9332ba6218ff326356dc6c2b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a89e2bf2fc69290d65d0250dac9bed317" id="r_a89e2bf2fc69290d65d0250dac9bed317"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html#a89e2bf2fc69290d65d0250dac9bed317">~StyleRecipe</a> ()</td></tr>
+<tr class="memdesc:a89e2bf2fc69290d65d0250dac9bed317"><td class="mdescLeft">&#160;</td><td class="mdescRight">Style recipe.  <br /></td></tr>
+<tr class="separator:a89e2bf2fc69290d65d0250dac9bed317"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6cb8533b78f9a97d01131e59f1126951" id="r_a6cb8533b78f9a97d01131e59f1126951"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html#a6cb8533b78f9a97d01131e59f1126951">StyleRecipe</a> (const <a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html">StyleRecipe</a> &amp;)=delete</td></tr>
+<tr class="separator:a6cb8533b78f9a97d01131e59f1126951"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8ef6f3ed093040ca00cf01d630b0a44" id="r_aa8ef6f3ed093040ca00cf01d630b0a44"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html">StyleRecipe</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html#aa8ef6f3ed093040ca00cf01d630b0a44">operator=</a> (const <a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html">StyleRecipe</a> &amp;)=delete</td></tr>
+<tr class="separator:aa8ef6f3ed093040ca00cf01d630b0a44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a76bf63b4b91382c12fe75858ad035dce" id="r_a76bf63b4b91382c12fe75858ad035dce"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html#a76bf63b4b91382c12fe75858ad035dce">clear</a> ()</td></tr>
+<tr class="memdesc:a76bf63b4b91382c12fe75858ad035dce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears .  <br /></td></tr>
+<tr class="separator:a76bf63b4b91382c12fe75858ad035dce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afefe2556146d9ef5b53272bf99aff69c" id="r_afefe2556146d9ef5b53272bf99aff69c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html#afefe2556146d9ef5b53272bf99aff69c">add</a> (<a class="el" href="classeve_1_1stylize_1_1StyleInstance.html">StyleInstance</a> *instance)</td></tr>
+<tr class="memdesc:afefe2556146d9ef5b53272bf99aff69c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds .  <br /></td></tr>
+<tr class="separator:afefe2556146d9ef5b53272bf99aff69c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a470834aa1cf08c49519f3471a894c29d" id="r_a470834aa1cf08c49519f3471a894c29d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html#a470834aa1cf08c49519f3471a894c29d">getStyleCount</a> () const</td></tr>
+<tr class="memdesc:a470834aa1cf08c49519f3471a894c29d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the style count.  <br /></td></tr>
+<tr class="separator:a470834aa1cf08c49519f3471a894c29d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a685cd289e86f67941fc42f2d209474a0" id="r_a685cd289e86f67941fc42f2d209474a0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1stylize_1_1StyleInstance.html">StyleInstance</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html#a685cd289e86f67941fc42f2d209474a0">getStyle</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a685cd289e86f67941fc42f2d209474a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the style.  <br /></td></tr>
+<tr class="separator:a685cd289e86f67941fc42f2d209474a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab46396115dabba4d2b34a73bd61a43ce" id="r_ab46396115dabba4d2b34a73bd61a43ce"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html#ab46396115dabba4d2b34a73bd61a43ce">compile</a> (<a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> *gfx)</td></tr>
+<tr class="memdesc:ab46396115dabba4d2b34a73bd61a43ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compiles .  <br /></td></tr>
+<tr class="separator:ab46396115dabba4d2b34a73bd61a43ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d743ac451ead9c8c3f5c7cd77c77510" id="r_a9d743ac451ead9c8c3f5c7cd77c77510"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html#a9d743ac451ead9c8c3f5c7cd77c77510">isCompiled</a> () const</td></tr>
+<tr class="memdesc:a9d743ac451ead9c8c3f5c7cd77c77510"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when compiled.  <br /></td></tr>
+<tr class="separator:a9d743ac451ead9c8c3f5c7cd77c77510"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1be516249322268f4f960e585e7b452c" id="r_a1be516249322268f4f960e585e7b452c"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html#a1be516249322268f4f960e585e7b452c">getStage</a> () const</td></tr>
+<tr class="memdesc:a1be516249322268f4f960e585e7b452c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the stage.  <br /></td></tr>
+<tr class="separator:a1be516249322268f4f960e585e7b452c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acbe16e03627608ea47346672cc8f8060" id="r_acbe16e03627608ea47346672cc8f8060"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html#acbe16e03627608ea47346672cc8f8060">apply</a> (<a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> *gfx, <a class="el" href="classeve_1_1graphics_1_1Texture.html">graphics::Texture</a> *<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="classeve_1_1graphics_1_1Canvas.html">graphics::Canvas</a> *dest)</td></tr>
+<tr class="memdesc:acbe16e03627608ea47346672cc8f8060"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies .  <br /></td></tr>
+<tr class="separator:acbe16e03627608ea47346672cc8f8060"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa4b416e8a4b80e7dc29245b1d0e3880" id="r_aaa4b416e8a4b80e7dc29245b1d0e3880"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html#aaa4b416e8a4b80e7dc29245b1d0e3880">applyCanvas</a> (<a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> *gfx, <a class="el" href="classeve_1_1graphics_1_1Canvas.html">graphics::Canvas</a> *<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="classeve_1_1graphics_1_1Canvas.html">graphics::Canvas</a> *dest)</td></tr>
+<tr class="memdesc:aaa4b416e8a4b80e7dc29245b1d0e3880"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies canvas.  <br /></td></tr>
+<tr class="separator:aaa4b416e8a4b80e7dc29245b1d0e3880"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Compilable recipe of style instances sharing one pipeline stage. </p>
+<p>Instances are not owned. Compiled passes and transient ping-pong targets are managed by the recipe/Graphics, so callers do not supply temporary canvases. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a8d9bd1f9332ba6218ff326356dc6c2b6" name="a8d9bd1f9332ba6218ff326356dc6c2b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d9bd1f9332ba6218ff326356dc6c2b6">&#9670;&#160;</a></span>StyleRecipe() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::StyleRecipe::StyleRecipe </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Style recipe. </p>
+
+</div>
+</div>
+<a id="a89e2bf2fc69290d65d0250dac9bed317" name="a89e2bf2fc69290d65d0250dac9bed317"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89e2bf2fc69290d65d0250dac9bed317">&#9670;&#160;</a></span>~StyleRecipe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::StyleRecipe::~StyleRecipe </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Style recipe. </p>
+
+</div>
+</div>
+<a id="a6cb8533b78f9a97d01131e59f1126951" name="a6cb8533b78f9a97d01131e59f1126951"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cb8533b78f9a97d01131e59f1126951">&#9670;&#160;</a></span>StyleRecipe() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::StyleRecipe::StyleRecipe </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html">StyleRecipe</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="afefe2556146d9ef5b53272bf99aff69c" name="afefe2556146d9ef5b53272bf99aff69c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afefe2556146d9ef5b53272bf99aff69c">&#9670;&#160;</a></span>add()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::StyleRecipe::add </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1stylize_1_1StyleInstance.html">StyleInstance</a> *&#160;</td>
+          <td class="paramname"><em>instance</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adds . </p>
+
+</div>
+</div>
+<a id="acbe16e03627608ea47346672cc8f8060" name="acbe16e03627608ea47346672cc8f8060"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbe16e03627608ea47346672cc8f8060">&#9670;&#160;</a></span>apply()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::StyleRecipe::apply </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> *&#160;</td>
+          <td class="paramname"><em>gfx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Texture.html">graphics::Texture</a> *&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Canvas.html">graphics::Canvas</a> *&#160;</td>
+          <td class="paramname"><em>dest</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Applies . </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1stylize_1_1StyleChain.html#ad54bb9a5e5e2b992e48362c20ed3331d">eve::stylize::StyleChain::add()</a>, <a class="el" href="classeve_1_1stylize_1_1StyleChain.html#a8655c1f3a1331758668a7f70a9fa557a">eve::stylize::StyleChain::apply()</a>, and <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html#aaa4b416e8a4b80e7dc29245b1d0e3880">applyCanvas()</a>.</p>
+
+</div>
+</div>
+<a id="aaa4b416e8a4b80e7dc29245b1d0e3880" name="aaa4b416e8a4b80e7dc29245b1d0e3880"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa4b416e8a4b80e7dc29245b1d0e3880">&#9670;&#160;</a></span>applyCanvas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::StyleRecipe::applyCanvas </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> *&#160;</td>
+          <td class="paramname"><em>gfx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Canvas.html">graphics::Canvas</a> *&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Canvas.html">graphics::Canvas</a> *&#160;</td>
+          <td class="paramname"><em>dest</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Applies canvas. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html#acbe16e03627608ea47346672cc8f8060">apply()</a>, <a class="el" href="classeve_1_1graphics_1_1Canvas.html#ab6f3d14796e2e6ed6fcf2e0127bfc976">eve::graphics::Canvas::getTexture()</a>, and <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>.</p>
+
+</div>
+</div>
+<a id="a76bf63b4b91382c12fe75858ad035dce" name="a76bf63b4b91382c12fe75858ad035dce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76bf63b4b91382c12fe75858ad035dce">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::StyleRecipe::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clears . </p>
+
+</div>
+</div>
+<a id="ab46396115dabba4d2b34a73bd61a43ce" name="ab46396115dabba4d2b34a73bd61a43ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab46396115dabba4d2b34a73bd61a43ce">&#9670;&#160;</a></span>compile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::StyleRecipe::compile </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> *&#160;</td>
+          <td class="paramname"><em>gfx</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compiles . </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, and <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>.</p>
+
+</div>
+</div>
+<a id="a1be516249322268f4f960e585e7b452c" name="a1be516249322268f4f960e585e7b452c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1be516249322268f4f960e585e7b452c">&#9670;&#160;</a></span>getStage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::stylize::StyleRecipe::getStage </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the stage. </p>
+
+</div>
+</div>
+<a id="a685cd289e86f67941fc42f2d209474a0" name="a685cd289e86f67941fc42f2d209474a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a685cd289e86f67941fc42f2d209474a0">&#9670;&#160;</a></span>getStyle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1stylize_1_1StyleInstance.html">StyleInstance</a> * eve::stylize::StyleRecipe::getStyle </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the style. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="a470834aa1cf08c49519f3471a894c29d" name="a470834aa1cf08c49519f3471a894c29d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a470834aa1cf08c49519f3471a894c29d">&#9670;&#160;</a></span>getStyleCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::stylize::StyleRecipe::getStyleCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the style count. </p>
+
+</div>
+</div>
+<a id="a9d743ac451ead9c8c3f5c7cd77c77510" name="a9d743ac451ead9c8c3f5c7cd77c77510"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d743ac451ead9c8c3f5c7cd77c77510">&#9670;&#160;</a></span>isCompiled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::stylize::StyleRecipe::isCompiled </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when compiled. </p>
+
+</div>
+</div>
+<a id="aa8ef6f3ed093040ca00cf01d630b0a44" name="aa8ef6f3ed093040ca00cf01d630b0a44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8ef6f3ed093040ca00cf01d630b0a44">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html">StyleRecipe</a> &amp; eve::stylize::StyleRecipe::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1stylize_1_1StyleRecipe.html">StyleRecipe</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/stylize/<a class="el" href="StyleRecipe_8h.html">StyleRecipe.h</a></li>
+<li>src/modules/stylize/<a class="el" href="StyleChain_8cpp.html">StyleChain.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

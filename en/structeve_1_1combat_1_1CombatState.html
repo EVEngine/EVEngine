@@ -1,0 +1,280 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::combat::CombatState Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1combat.html">combat</a></li><li class="navelem"><a class="el" href="structeve_1_1combat_1_1CombatState.html">CombatState</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1combat_1_1CombatState-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::combat::CombatState Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Mutable combat state owned by the gameplay domain for one subject.  
+ <a href="structeve_1_1combat_1_1CombatState.html#details">More...</a></p>
+
+<p><code>#include &lt;Damage.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a04c802daa6856e10f808909043ecc226" id="r_a04c802daa6856e10f808909043ecc226"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1CombatState.html#a04c802daa6856e10f808909043ecc226">validate</a> () const</td></tr>
+<tr class="memdesc:a04c802daa6856e10f808909043ecc226"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate finite ranges and the non-nil subject link.  <br /></td></tr>
+<tr class="separator:a04c802daa6856e10f808909043ecc226"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a7873aa37458caf32fded0fa0fa751724" id="r_a7873aa37458caf32fded0fa0fa751724"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1CombatState.html#a7873aa37458caf32fded0fa0fa751724">subject</a></td></tr>
+<tr class="separator:a7873aa37458caf32fded0fa0fa751724"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78ddd41c20fb3b6416f310e816f15a06" id="r_a78ddd41c20fb3b6416f310e816f15a06"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1CombatState.html#a78ddd41c20fb3b6416f310e816f15a06">health</a> = 0.0</td></tr>
+<tr class="separator:a78ddd41c20fb3b6416f310e816f15a06"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aad9a2612369ed2a01d63fff46d3dc481" id="r_aad9a2612369ed2a01d63fff46d3dc481"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1CombatState.html#aad9a2612369ed2a01d63fff46d3dc481">maxHealth</a> = 0.0</td></tr>
+<tr class="separator:aad9a2612369ed2a01d63fff46d3dc481"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa62bf3a6de42b010f472e99231c500c5" id="r_aa62bf3a6de42b010f472e99231c500c5"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1CombatState.html#aa62bf3a6de42b010f472e99231c500c5">poise</a> = 0.0</td></tr>
+<tr class="separator:aa62bf3a6de42b010f472e99231c500c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a07f6555e63c2a5dd4af8fea4fd7bcf50" id="r_a07f6555e63c2a5dd4af8fea4fd7bcf50"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1CombatState.html#a07f6555e63c2a5dd4af8fea4fd7bcf50">maxPoise</a> = 0.0</td></tr>
+<tr class="separator:a07f6555e63c2a5dd4af8fea4fd7bcf50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Mutable combat state owned by the gameplay domain for one subject. </p>
+<p>This is a focused component-like value, not an actor inheritance root. The owning domain resolves <a class="el" href="classeve_1_1SubjectRef.html" title="Strong, domain-neutral reference to a runtime subject.">SubjectRef</a> lifetime and persists/restores this value. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a04c802daa6856e10f808909043ecc226" name="a04c802daa6856e10f808909043ecc226"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04c802daa6856e10f808909043ecc226">&#9670;&#160;</a></span>validate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::combat::CombatState::validate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate finite ranges and the non-nil subject link. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1combat_1_1CombatState.html#a78ddd41c20fb3b6416f310e816f15a06">health</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1SubjectRef.html#aeb1cb6a613d35e0c38fdf44fe89a284c">eve::SubjectRef::isValid()</a>, <a class="el" href="structeve_1_1combat_1_1CombatState.html#aad9a2612369ed2a01d63fff46d3dc481">maxHealth</a>, <a class="el" href="structeve_1_1combat_1_1CombatState.html#a07f6555e63c2a5dd4af8fea4fd7bcf50">maxPoise</a>, <a class="el" href="structeve_1_1combat_1_1CombatState.html#aa62bf3a6de42b010f472e99231c500c5">poise</a>, <a class="el" href="structeve_1_1combat_1_1CombatState.html#a7873aa37458caf32fded0fa0fa751724">subject</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a78ddd41c20fb3b6416f310e816f15a06" name="a78ddd41c20fb3b6416f310e816f15a06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78ddd41c20fb3b6416f310e816f15a06">&#9670;&#160;</a></span>health</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::combat::CombatState::health = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1combat_1_1DamageRuntime.html#a2ec54ecc132e741eb98c26f12f124f5b">eve::combat::DamageRuntime::apply()</a>, and <a class="el" href="structeve_1_1combat_1_1CombatState.html#a04c802daa6856e10f808909043ecc226">validate()</a>.</p>
+
+</div>
+</div>
+<a id="aad9a2612369ed2a01d63fff46d3dc481" name="aad9a2612369ed2a01d63fff46d3dc481"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad9a2612369ed2a01d63fff46d3dc481">&#9670;&#160;</a></span>maxHealth</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::combat::CombatState::maxHealth = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1combat_1_1CombatState.html#a04c802daa6856e10f808909043ecc226">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a07f6555e63c2a5dd4af8fea4fd7bcf50" name="a07f6555e63c2a5dd4af8fea4fd7bcf50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07f6555e63c2a5dd4af8fea4fd7bcf50">&#9670;&#160;</a></span>maxPoise</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::combat::CombatState::maxPoise = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1combat_1_1DamageRuntime.html#a2ec54ecc132e741eb98c26f12f124f5b">eve::combat::DamageRuntime::apply()</a>, and <a class="el" href="structeve_1_1combat_1_1CombatState.html#a04c802daa6856e10f808909043ecc226">validate()</a>.</p>
+
+</div>
+</div>
+<a id="aa62bf3a6de42b010f472e99231c500c5" name="aa62bf3a6de42b010f472e99231c500c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa62bf3a6de42b010f472e99231c500c5">&#9670;&#160;</a></span>poise</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::combat::CombatState::poise = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1combat_1_1DamageRuntime.html#a2ec54ecc132e741eb98c26f12f124f5b">eve::combat::DamageRuntime::apply()</a>, and <a class="el" href="structeve_1_1combat_1_1CombatState.html#a04c802daa6856e10f808909043ecc226">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a7873aa37458caf32fded0fa0fa751724" name="a7873aa37458caf32fded0fa0fa751724"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7873aa37458caf32fded0fa0fa751724">&#9670;&#160;</a></span>subject</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> eve::combat::CombatState::subject</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1combat_1_1CombatState.html#a04c802daa6856e10f808909043ecc226">validate()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/combat/<a class="el" href="Damage_8h.html">Damage.h</a></li>
+<li>src/modules/combat/<a class="el" href="Damage_8cpp.html">Damage.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

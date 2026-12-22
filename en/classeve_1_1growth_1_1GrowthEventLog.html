@@ -1,0 +1,289 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::growth::GrowthEventLog Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1growth.html">growth</a></li><li class="navelem"><a class="el" href="classeve_1_1growth_1_1GrowthEventLog.html">GrowthEventLog</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1growth_1_1GrowthEventLog-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::growth::GrowthEventLog Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Append-only event log cleared explicitly (economy-style).  
+ <a href="classeve_1_1growth_1_1GrowthEventLog.html#details">More...</a></p>
+
+<p><code>#include &lt;GrowthEvents.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a32facf026c1f411037ce847c4953b7f7" id="r_a32facf026c1f411037ce847c4953b7f7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthEventLog.html#a32facf026c1f411037ce847c4953b7f7">push</a> (<a class="el" href="structeve_1_1growth_1_1GrowthEvent.html">GrowthEvent</a> event)</td></tr>
+<tr class="separator:a32facf026c1f411037ce847c4953b7f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a454a402e38dfffe118d6857752bbeb48" id="r_a454a402e38dfffe118d6857752bbeb48"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthEventLog.html#a454a402e38dfffe118d6857752bbeb48">clear</a> ()</td></tr>
+<tr class="separator:a454a402e38dfffe118d6857752bbeb48"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a621516c4bd7d7c8adcd7ace61a28df98" id="r_a621516c4bd7d7c8adcd7ace61a28df98"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthEventLog.html#a621516c4bd7d7c8adcd7ace61a28df98">count</a> () const</td></tr>
+<tr class="separator:a621516c4bd7d7c8adcd7ace61a28df98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5edb18869bac60b49beb825dad04c5f5" id="r_a5edb18869bac60b49beb825dad04c5f5"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1growth_1_1GrowthEvent.html">GrowthEvent</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthEventLog.html#a5edb18869bac60b49beb825dad04c5f5">at</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a5edb18869bac60b49beb825dad04c5f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrowed event at index, or nullptr when out of range. @ownership Borrowed from this log; caller must not free it. @lifetime Valid until the next mutating call on this log (<code>push</code>/<code>clear</code>). @nullable Yes when index is out of range.  <br /></td></tr>
+<tr class="separator:a5edb18869bac60b49beb825dad04c5f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a97a2e4c2201a9437be6bb1b34c1fa9f9" id="r_a97a2e4c2201a9437be6bb1b34c1fa9f9"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthEventLog.html#a97a2e4c2201a9437be6bb1b34c1fa9f9">kindName</a> (<a class="el" href="namespaceeve_1_1growth.html#aaf57392c19dfe5ef25a50eb87aeacad7">GrowthEventKind</a> <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>) noexcept</td></tr>
+<tr class="memdesc:a97a2e4c2201a9437be6bb1b34c1fa9f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable English spelling for an event kind.  <br /></td></tr>
+<tr class="separator:a97a2e4c2201a9437be6bb1b34c1fa9f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Append-only event log cleared explicitly (economy-style). </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a5edb18869bac60b49beb825dad04c5f5" name="a5edb18869bac60b49beb825dad04c5f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5edb18869bac60b49beb825dad04c5f5">&#9670;&#160;</a></span>at()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1growth_1_1GrowthEvent.html">GrowthEvent</a> * eve::growth::GrowthEventLog::at </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrowed event at index, or nullptr when out of range. @ownership Borrowed from this log; caller must not free it. @lifetime Valid until the next mutating call on this log (<code>push</code>/<code>clear</code>). @nullable Yes when index is out of range. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1growth_1_1GrowthEventLog.html#a621516c4bd7d7c8adcd7ace61a28df98">count()</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1growth_1_1Growth.html#a3f4c58bd3ae526167a193a6c4ddcb243">eve::growth::Growth::eventDetail()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a8f23df2a1a6089b070722748a8696a66">eve::growth::Growth::eventKind()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a88007795f88168969e2fc74659232708">eve::growth::Growth::eventOrganismId()</a>, and <a class="el" href="classeve_1_1growth_1_1Growth.html#a4d8de3430dc2da33c9f55659a30497e0">eve::growth::Growth::eventSpeciesId()</a>.</p>
+
+</div>
+</div>
+<a id="a454a402e38dfffe118d6857752bbeb48" name="a454a402e38dfffe118d6857752bbeb48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a454a402e38dfffe118d6857752bbeb48">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::growth::GrowthEventLog::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1growth_1_1Growth.html#acd8224eeb63371ffbfad77cb69c839b3">eve::growth::Growth::clearEvents()</a>, and <a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#a8ef4bd7d424516a92ae19d299dfaf05e">eve::growth::GrowthWorld::resetForTests()</a>.</p>
+
+</div>
+</div>
+<a id="a621516c4bd7d7c8adcd7ace61a28df98" name="a621516c4bd7d7c8adcd7ace61a28df98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a621516c4bd7d7c8adcd7ace61a28df98">&#9670;&#160;</a></span>count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::growth::GrowthEventLog::count </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1growth_1_1GrowthEventLog.html#a5edb18869bac60b49beb825dad04c5f5">at()</a>, and <a class="el" href="classeve_1_1growth_1_1Growth.html#a4cc6c35a59cfd662c272e05a5dd221f9">eve::growth::Growth::eventCount()</a>.</p>
+
+</div>
+</div>
+<a id="a97a2e4c2201a9437be6bb1b34c1fa9f9" name="a97a2e4c2201a9437be6bb1b34c1fa9f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97a2e4c2201a9437be6bb1b34c1fa9f9">&#9670;&#160;</a></span>kindName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * eve::growth::GrowthEventLog::kindName </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1growth.html#aaf57392c19dfe5ef25a50eb87aeacad7">GrowthEventKind</a>&#160;</td>
+          <td class="paramname"><em>kind</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stable English spelling for an event kind. </p>
+<dl class="section return"><dt>Returns</dt><dd>Non-owning pointer to a static string literal; never null. @ownership Caller does not own the pointer and must not free it. @lifetime Valid for the process lifetime (static storage). </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1growth.html#aaf57392c19dfe5ef25a50eb87aeacad7a9cdf4bce4cb098c44c699ecf43c2990b">eve::growth::Bred</a>, <a class="el" href="namespaceeve_1_1growth.html#aaf57392c19dfe5ef25a50eb87aeacad7a31ee96e0e0e974c26afdbdd96395adb5">eve::growth::Cured</a>, <a class="el" href="namespaceeve_1_1growth.html#aaf57392c19dfe5ef25a50eb87aeacad7ab4ee54591aaa4862bf37f75f6839b514">eve::growth::Died</a>, <a class="el" href="namespaceeve_1_1growth.html#aaf57392c19dfe5ef25a50eb87aeacad7a880953315d18f41398f9c04ba69d3f5b">eve::growth::Diseased</a>, <a class="el" href="namespaceeve_1_1growth.html#aaf57392c19dfe5ef25a50eb87aeacad7a8c3e4ed7a5fb23f3081e11bda0b05c2d">eve::growth::Fed</a>, <a class="el" href="namespaceeve_1_1growth.html#aaf57392c19dfe5ef25a50eb87aeacad7a0f66e269f3e72fa001554304e59712da">eve::growth::Fertilized</a>, <a class="el" href="namespaceeve_1_1growth.html#aaf57392c19dfe5ef25a50eb87aeacad7aa33d97f085eae1524e45c000f421721e">eve::growth::Harvested</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="namespaceeve_1_1growth.html#aaf57392c19dfe5ef25a50eb87aeacad7acddd8b8c35283f03dc0ed6702029247d">eve::growth::Matured</a>, <a class="el" href="namespaceeve_1_1growth.html#aaf57392c19dfe5ef25a50eb87aeacad7a90f689bd6e08d968e76604b0ad384c73">eve::growth::Offspring</a>, <a class="el" href="namespaceeve_1_1growth.html#aaf57392c19dfe5ef25a50eb87aeacad7a163d385d2d18ef413556447bda67818e">eve::growth::Produced</a>, <a class="el" href="namespaceeve_1_1growth.html#aaf57392c19dfe5ef25a50eb87aeacad7a24fd5e4313114b91d28efc2e88b76d08">eve::growth::StageChanged</a>, and <a class="el" href="namespaceeve_1_1growth.html#aaf57392c19dfe5ef25a50eb87aeacad7aeb41dabd59866e6d9c647aedadbd8b7e">eve::growth::Watered</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1growth_1_1Growth.html#a8f23df2a1a6089b070722748a8696a66">eve::growth::Growth::eventKind()</a>.</p>
+
+</div>
+</div>
+<a id="a32facf026c1f411037ce847c4953b7f7" name="a32facf026c1f411037ce847c4953b7f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32facf026c1f411037ce847c4953b7f7">&#9670;&#160;</a></span>push()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::growth::GrowthEventLog::push </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1growth_1_1GrowthEvent.html">GrowthEvent</a>&#160;</td>
+          <td class="paramname"><em>event</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/growth/<a class="el" href="GrowthEvents_8h.html">GrowthEvents.h</a></li>
+<li>src/modules/growth/<a class="el" href="GrowthEvents_8cpp.html">GrowthEvents.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

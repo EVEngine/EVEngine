@@ -1,0 +1,188 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Namespace Members</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contents">
+<div class="textblock">Here is a list of all namespace enums with links to the namespace documentation for each enum:</div>
+
+<h3><a id="index_r" name="index_r"></a>- r -</h3><ul>
+<li>ReceiptOperation&#160;:&#160;<a class="el" href="namespaceeve_1_1resource.html#ae2e0fbf8389685f0eeffa7d36555818d">eve::resource</a></li>
+<li>RefundPolicy&#160;:&#160;<a class="el" href="namespaceeve_1_1production.html#ac812673f03e38d38f0028394ebce88ff">eve::production</a></li>
+<li>RegionShape&#160;:&#160;<a class="el" href="namespaceeve_1_1spawn__editor.html#a8f92b3993963f33c3af1fec7246f60c2">eve::spawn_editor</a></li>
+<li>RegistryOperation&#160;:&#160;<a class="el" href="namespaceeve.html#a8b7e3cdfd1c8bcb45dee8b4c2cbbc7df">eve</a></li>
+<li>ReloadDisposition&#160;:&#160;<a class="el" href="namespaceeve_1_1definition.html#a6f24a715f58289fd9a1e1d35a1b8bd2e">eve::definition</a></li>
+<li>ReloadPolicy&#160;:&#160;<a class="el" href="namespaceeve_1_1definition.html#a3d64f47e218ceb4a83d17f201372b9a8">eve::definition</a></li>
+<li>RemovalReason&#160;:&#160;<a class="el" href="namespaceeve_1_1spawn.html#ab0e7336af73ab0e122142a192766d0ad">eve::spawn</a></li>
+<li>RenderEventKind&#160;:&#160;<a class="el" href="namespaceeve_1_1dev.html#a1f91d69f07a12554a15d8bb895890172">eve::dev</a></li>
+<li>Representation&#160;:&#160;<a class="el" href="namespaceeve_1_1graphics_1_1hair.html#a59c83e7ac2c2c09c42982d13969f0375">eve::graphics::hair</a></li>
+<li>ReproductionMode&#160;:&#160;<a class="el" href="namespaceeve_1_1growth.html#a606eeafe9e1dabdf6e6138983e7d9f18">eve::growth</a></li>
+<li>ReservationState&#160;:&#160;<a class="el" href="namespaceeve_1_1production.html#a28ffdb7377821c725f0c3b581dea8490">eve::production</a></li>
+<li>ResourceDebitState&#160;:&#160;<a class="el" href="namespaceeve_1_1transaction.html#a662cd3605e5c5810223a4ea97e488817">eve::transaction</a></li>
+<li>ResourceKind&#160;:&#160;<a class="el" href="namespaceeve_1_1weapon.html#ad656fcc85dba9f4e72da62a286bfb6ba">eve::weapon</a></li>
+<li>ResourceRefKind&#160;:&#160;<a class="el" href="namespaceeve.html#a47875578d90d59e4994126b161b1487c">eve</a></li>
+<li>RigAxisMode&#160;:&#160;<a class="el" href="namespaceeve_1_1animation.html#aa6913a66782f96b8b2b41e6fc593af9d">eve::animation</a></li>
+<li>RigidBackend3D&#160;:&#160;<a class="el" href="namespaceeve_1_1physics.html#a36d3775ef6b05dc0323b8acf4b6f6ed8">eve::physics</a></li>
+<li>RigidTrackSpace&#160;:&#160;<a class="el" href="namespaceeve_1_1physics.html#a067b98fab8ea8ef790c93ff50df06a35">eve::physics</a></li>
+<li>RigOperation&#160;:&#160;<a class="el" href="namespaceeve_1_1animation.html#a96de1b0e6e3b4618eec99ac3b8330689">eve::animation</a></li>
+<li>RoadFrameOrientation&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen_1_1road.html#af03e8e80b49ddb8e2e6fb4f84582e46c">eve::procgen::road</a></li>
+<li>RoadGeometrySourceKind&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen_1_1road.html#a7ba954b5b343a713e438621a98a96472">eve::procgen::road</a></li>
+<li>RoadJunctionControl&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen_1_1road.html#a25300a7fc4b8033f76dbd448f4bb48e8">eve::procgen::road</a></li>
+<li>RoadLaneDirection&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen_1_1road.html#ae4f63348c385ad5a22c8e24e59238e89">eve::procgen::road</a></li>
+<li>RoadMaterial&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen_1_1road.html#af191b829859343aa409987fb00d0c798">eve::procgen::road</a></li>
+<li>RoadPathControl&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen_1_1road.html#a76282d8441dace4bd5f9fa97390d4b81">eve::procgen::road</a></li>
+<li>RoadRollInterpolation&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen_1_1road.html#a412ab31eff41478e63b6f307fee95b96">eve::procgen::road</a></li>
+<li>RoadSamplingPolicy&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen_1_1road.html#ae65d7e7b241d13c9f77be61774b52aab">eve::procgen::road</a></li>
+<li>RoadSideAlignment&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen_1_1road.html#a87d0b20b7c0f02f9ebbeeae3187d3946">eve::procgen::road</a></li>
+<li>RoadSideDistribution&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen_1_1road.html#acd27d5a026612e4b6286dc73e4728493">eve::procgen::road</a></li>
+<li>RoadSidePathSampling&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen_1_1road.html#a72e8e3d58ccfe302bd4dd96dcdbd8d52">eve::procgen::road</a></li>
+<li>RoadSideReference&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen_1_1road.html#a5578ed6e8382e8fc1dfcd5c7470ffc54">eve::procgen::road</a></li>
+<li>RoadSideTerrainMode&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen_1_1road.html#a03241cb176c0bdb5a25156c992330050">eve::procgen::road</a></li>
+<li>RoadStructureKind&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen_1_1road.html#ad3549f708d114af0d664c38923613c28">eve::procgen::road</a></li>
+<li>RoadWidthInterpolation&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen_1_1road.html#a8de826c25980d8f205cd8d28313e050d">eve::procgen::road</a></li>
+<li>RoomEventKind&#160;:&#160;<a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#a7b2688e56e89a81c4c5e2a056a823627">eve::network::multiplayer</a></li>
+<li>RoomRejectReason&#160;:&#160;<a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#a413fdc8640ad18559e28421a4d492b84">eve::network::multiplayer</a></li>
+<li>RoomState&#160;:&#160;<a class="el" href="namespaceeve_1_1network_1_1multiplayer.html#afd0eb9798beb399080532b0c2328d4b2">eve::network::multiplayer</a></li>
+<li>RootMotionApplySpace&#160;:&#160;<a class="el" href="namespaceeve_1_1animation.html#ad92f84d412527c50b72b3ef668d6e803">eve::animation</a></li>
+<li>RootMotionLockAxes&#160;:&#160;<a class="el" href="namespaceeve_1_1animation.html#a15137ba27b87791d29fe6d9f84bfc539">eve::animation</a></li>
+<li>RootMotionPreviewState&#160;:&#160;<a class="el" href="namespaceeve_1_1action.html#a9f707d783b0ee282494cf8357d5ec6c3">eve::action</a></li>
+<li>RopeColliderChange&#160;:&#160;<a class="el" href="namespaceeve_1_1physics.html#ad331fb4eaf70bee1e8e724c83ec56e00">eve::physics</a></li>
+<li>RopeTopologyChange&#160;:&#160;<a class="el" href="namespaceeve_1_1physics.html#ad558ca9b5e79f5386b9dc04a1d923d72">eve::physics</a></li>
+<li>RPGSaveIdDomain&#160;:&#160;<a class="el" href="namespaceeve_1_1rpg.html#a8261c3c248dc4c3e1a10ace305c196bd">eve::rpg</a></li>
+<li>RTSCheckpointAttachment&#160;:&#160;<a class="el" href="namespaceeve_1_1rts.html#abf9e7032ee7c78f0b3783ab4f734a8d5">eve::rts</a></li>
+<li>RTSCheckpointPhase&#160;:&#160;<a class="el" href="namespaceeve_1_1map__rts__spawn.html#afd0cc1d960b56f68d487b58a828ac32e">eve::map_rts_spawn</a></li>
+<li>RTSEffectKind&#160;:&#160;<a class="el" href="namespaceeve_1_1rts.html#a62a17e156e935295bbf2b3c8bc900d20">eve::rts</a></li>
+<li>RTSReplayOperation&#160;:&#160;<a class="el" href="namespaceeve_1_1rts.html#a793dbe03e35e951724f885dbd677a628">eve::rts</a></li>
+<li>RTSWeaponBodyKind&#160;:&#160;<a class="el" href="namespaceeve_1_1rts.html#ac5cc0ae6f82a67967403caab0ce4948b">eve::rts</a></li>
+<li>RuleEffect&#160;:&#160;<a class="el" href="namespaceeve_1_1authority.html#a85f202f55be8cfcf160f67c05cb9b15a">eve::authority</a></li>
+<li>RuleOperation&#160;:&#160;<a class="el" href="namespaceeve_1_1settlement.html#a5717f69291097a734983874c501f14fd">eve::settlement</a></li>
+<li>RunMode&#160;:&#160;<a class="el" href="namespaceeve_1_1dev.html#a40236c11a050e4b825fee548c1f8d508">eve::dev</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

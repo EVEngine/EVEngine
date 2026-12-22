@@ -1,0 +1,335 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::asset::EvpackResourceReader Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1asset.html">asset</a></li><li class="navelem"><a class="el" href="classeve_1_1asset_1_1EvpackResourceReader.html">EvpackResourceReader</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1asset_1_1EvpackResourceReader-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::asset::EvpackResourceReader Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Immutable reader retaining an admitted pack by shared ownership.  
+ <a href="classeve_1_1asset_1_1EvpackResourceReader.html#details">More...</a></p>
+
+<p><code>#include &lt;EvpackResourceReader.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ad90a17cd53bddece32111066bde78d21" id="r_ad90a17cd53bddece32111066bde78d21"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset_1_1EvpackResourceReader.html#ad90a17cd53bddece32111066bde78d21">EvpackResourceReader</a> (std::shared_ptr&lt; const <a class="el" href="classeve_1_1asset_1_1Evpack.html">Evpack</a> &gt; <a class="el" href="McpActionGuideTools_8cpp.html#a9b170749a1321641073f4bd33c29b458">pack</a>)</td></tr>
+<tr class="memdesc:ad90a17cd53bddece32111066bde78d21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind an admitted package; null is rejected by <code>read</code>.  <br /></td></tr>
+<tr class="separator:ad90a17cd53bddece32111066bde78d21"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adeb0eaf2bd5b5d54aed6cb7cccdfaa20" id="r_adeb0eaf2bd5b5d54aed6cb7cccdfaa20"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset_1_1EvpackResourceReader.html#adeb0eaf2bd5b5d54aed6cb7cccdfaa20">buildId</a> () const</td></tr>
+<tr class="memdesc:adeb0eaf2bd5b5d54aed6cb7cccdfaa20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the deterministic build identity of the admitted immutable package.  <br /></td></tr>
+<tr class="separator:adeb0eaf2bd5b5d54aed6cb7cccdfaa20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa963d2d92530c658410af320e99564fa" id="r_aa963d2d92530c658410af320e99564fa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset_1_1RuntimeAssetPayload.html">RuntimeAssetPayload</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset_1_1EvpackResourceReader.html#aa963d2d92530c658410af320e99564fa">read</a> (const <a class="el" href="classeve_1_1AssetRef.html">AssetRef</a> &amp;asset, std::string_view expectedType, const <a class="el" href="structeve_1_1asset_1_1EvpackCapabilities.html">EvpackCapabilities</a> &amp;capabilities, std::uint64_t maximumDecodedBytes) const</td></tr>
+<tr class="memdesc:aa963d2d92530c658410af320e99564fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve, type-check, variant-select and decode a canonical runtime asset.  <br /></td></tr>
+<tr class="separator:aa963d2d92530c658410af320e99564fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a608a4e8df3740c8568ba89b916a721f1" id="r_a608a4e8df3740c8568ba89b916a721f1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="classeve_1_1AssetRef.html">AssetRef</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset_1_1EvpackResourceReader.html#a608a4e8df3740c8568ba89b916a721f1">listAssets</a> (std::string_view expectedType, const <a class="el" href="structeve_1_1asset_1_1EvpackCapabilities.html">EvpackCapabilities</a> &amp;capabilities, std::uint32_t maximumAssets=1 '000 '000) const</td></tr>
+<tr class="memdesc:a608a4e8df3740c8568ba89b916a721f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">List stable assets providing an exact type/version for the selected runtime variant.  <br /></td></tr>
+<tr class="separator:a608a4e8df3740c8568ba89b916a721f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Immutable reader retaining an admitted pack by shared ownership. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ad90a17cd53bddece32111066bde78d21" name="ad90a17cd53bddece32111066bde78d21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad90a17cd53bddece32111066bde78d21">&#9670;&#160;</a></span>EvpackResourceReader()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::asset::EvpackResourceReader::EvpackResourceReader </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="classeve_1_1asset_1_1Evpack.html">Evpack</a> &gt;&#160;</td>
+          <td class="paramname"><em>pack</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bind an admitted package; null is rejected by <code>read</code>. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="adeb0eaf2bd5b5d54aed6cb7cccdfaa20" name="adeb0eaf2bd5b5d54aed6cb7cccdfaa20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adeb0eaf2bd5b5d54aed6cb7cccdfaa20">&#9670;&#160;</a></span>buildId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> &gt; eve::asset::EvpackResourceReader::buildId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy the deterministic build identity of the admitted immutable package. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning identity or InvalidArgument for an unbound reader. @thread Worker-safe and reentrant; constant-time, with no IO or callbacks. </dd></dl>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1asset__graphics_1_1EvpackStaticPrefab.html#a093f41944395c5db583379c96a95708d">eve::asset_graphics::EvpackStaticPrefab::load()</a>.</p>
+
+</div>
+</div>
+<a id="a608a4e8df3740c8568ba89b916a721f1" name="a608a4e8df3740c8568ba89b916a721f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a608a4e8df3740c8568ba89b916a721f1">&#9670;&#160;</a></span>listAssets()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="classeve_1_1AssetRef.html">AssetRef</a> &gt; &gt; eve::asset::EvpackResourceReader::listAssets </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>expectedType</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset_1_1EvpackCapabilities.html">EvpackCapabilities</a> &amp;&#160;</td>
+          <td class="paramname"><em>capabilities</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>maximumAssets</em> = <code>1'000'000</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>List stable assets providing an exact type/version for the selected runtime variant. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">expectedType</td><td>Canonical type/version such as <code>eve.vegetation-scene/1</code>. </td></tr>
+    <tr><td class="paramname">capabilities</td><td>Actual runtime capabilities used for variant selection. </td></tr>
+    <tr><td class="paramname">maximumAssets</td><td>Owning result budget; exceeding it fails without a partial list. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Sorted unique asset references, which may be empty when the type is absent. @thread Worker-safe while this immutable reader is read concurrently. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1AssetRef.html#a796cbdb24a062ed081394b85101360fc">eve::AssetRef::fromId()</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#a817e9fc65e0dac60c421c836584c201d">identities</a>, <a class="el" href="VulkanPathTracing_8cpp.html#a48460b32ad5d7c846f875d26a906d752">identity</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="AnimationClipPreview_8cpp.html#a01e96676554675519ff3fe08ef33ddb1">selected</a>, and <a class="el" href="namespaceeve_1_1asset.html#ac15ff603c45e50874928c6b46fad8415">eve::asset::selectEvpackVariant()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1asset__graphics_1_1VegetationSceneAssociationLoader.html#a411524620678a961a64f53759b1cb39f">eve::asset_graphics::VegetationSceneAssociationLoader::load()</a>.</p>
+
+</div>
+</div>
+<a id="aa963d2d92530c658410af320e99564fa" name="aa963d2d92530c658410af320e99564fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa963d2d92530c658410af320e99564fa">&#9670;&#160;</a></span>read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1asset_1_1RuntimeAssetPayload.html">RuntimeAssetPayload</a> &gt; eve::asset::EvpackResourceReader::read </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1AssetRef.html">AssetRef</a> &amp;&#160;</td>
+          <td class="paramname"><em>asset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>expectedType</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset_1_1EvpackCapabilities.html">EvpackCapabilities</a> &amp;&#160;</td>
+          <td class="paramname"><em>capabilities</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>maximumDecodedBytes</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolve, type-check, variant-select and decode a canonical runtime asset. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">asset</td><td>Stable source identity. </td></tr>
+    <tr><td class="paramname">expectedType</td><td>Canonical type/version such as <code>eve.mesh/1</code>. </td></tr>
+    <tr><td class="paramname">capabilities</td><td>Actual runtime capabilities. </td></tr>
+    <tr><td class="paramname">maximumDecodedBytes</td><td>Aggregate owning-output budget. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="RPGSpawnEditor_8cpp.html#aa9c65a8aa22c57435fe20bfa8fee4e8a">asset</a>, <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="namespaceeve_1_1asset.html#afe152c3f2e5d653a27c0ae4b3ee5d1b5a0b890b1926b90387673882e6ccae7fdc">eve::asset::Definition</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad5577819bdd3dadf2ce8cd0c265ff6b5">eve::InvariantViolation</a>, <a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, <a class="el" href="AnimationClipPreview_8cpp.html#a01e96676554675519ff3fe08ef33ddb1">selected</a>, <a class="el" href="namespaceeve_1_1asset.html#ac15ff603c45e50874928c6b46fad8415">eve::asset::selectEvpackVariant()</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a2782c4707c245684aa95545098e1b70b">eve::TypeMismatch</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1asset.html#ae23b5d2e54d8a074331b387ec6b1bfd5">eve::asset::decodeEvpackImage()</a>, <a class="el" href="classeve_1_1asset__stylize_1_1EvpackMeshVfx.html#a8ac545848d2d562c4a42ae1df32c42be">eve::asset_stylize::EvpackMeshVfx::load()</a>, <a class="el" href="classeve_1_1asset__graphics_1_1VegetationAsset.html#ab192125ef797b27b08f896b13bd340a1">eve::asset_graphics::VegetationAsset::load()</a>, <a class="el" href="classeve_1_1asset__graphics_1_1EvpackVegetationSceneLoader.html#a5a501851a20a848c6450e61626921d76">eve::asset_graphics::EvpackVegetationSceneLoader::load()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackPointGraphLoader.html#aa9dc2542daa8f69fb52ed08b991d2a9c">eve::asset_procgen::EvpackPointGraphLoader::load()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackInstanceSetLoader.html#a2b667a1cedcb073551d114c4fb270736">eve::asset_procgen::EvpackInstanceSetLoader::load()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackTerrainMaterialLoader.html#a824070e1aa19815e14eca482f406948c">eve::asset_procgen::EvpackTerrainMaterialLoader::load()</a>, <a class="el" href="classeve_1_1asset__physics_1_1EvpackClothModelLoader.html#a92c8f90168177a25b8b5b39f17294e0b">eve::asset_physics::EvpackClothModelLoader::load()</a>, <a class="el" href="classeve_1_1asset__scene_1_1EvpackSceneTemplateLoader.html#a88a0e89afaa7f96ef37c6f69cf83e3c8">eve::asset_scene::EvpackSceneTemplateLoader::load()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackTerrainLoader.html#af1dd97e5eb36207a831c4dca4081ca17">eve::asset_procgen::EvpackTerrainLoader::load()</a>, <a class="el" href="classeve_1_1asset__graphics_1_1EvpackVolumeTextureLoader.html#a134c29331dad741fe82ad32a5ceb13ce">eve::asset_graphics::EvpackVolumeTextureLoader::load()</a>, <a class="el" href="classeve_1_1asset_1_1SpriteAnimationClip.html#a7a368087cc5e2bf53c29907a38c1ea3c">eve::asset::SpriteAnimationClip::load()</a>, <a class="el" href="namespaceeve_1_1animation.html#a04bdb7c611c0726bf6ad2f3452035b48">eve::animation::loadCookedSkeletalAnimation()</a>, <a class="el" href="classeve_1_1asset__graphics_1_1EvpackGraphicsLoader.html#ada86d16f510281c7036b7d287c5c331e">eve::asset_graphics::EvpackGraphicsLoader::loadMesh()</a>, <a class="el" href="namespaceeve_1_1asset.html#a2946f877af63e5a05952769ec6099100">eve::asset::loadShaderAsset()</a>, <a class="el" href="classeve_1_1asset_1_1EvpackRegistry.html#a1a0ce8413f679d4729bf41a157bb0824">eve::asset::EvpackRegistry::readAsset()</a>, and <a class="el" href="namespaceeve_1_1asset__graphics_1_1detail.html#ab6994d0d6d4a7ffe962519a255772090">eve::asset_graphics::detail::readCookedMaterial()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/asset/<a class="el" href="EvpackResourceReader_8h.html">EvpackResourceReader.h</a></li>
+<li>src/modules/asset/<a class="el" href="EvpackRegistry_8cpp.html">EvpackRegistry.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

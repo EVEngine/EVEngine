@@ -1,0 +1,1457 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::spawn 命名空间参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1spawn.html">spawn</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#nested-classes">类</a> &#124;
+<a href="#typedef-members">类型定义</a> &#124;
+<a href="#enum-members">枚举</a> &#124;
+<a href="#func-members">函数</a> &#124;
+<a href="#var-members">变量</a>  </div>
+  <div class="headertitle"><div class="title">eve::spawn 命名空间参考</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespaceeve_1_1spawn_1_1detail" id="r_namespaceeve_1_1spawn_1_1detail"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn_1_1detail.html">detail</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1ActivationFrame.html">ActivationFrame</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrowed activation facts for one advance; no references survive the call.  <a href="structeve_1_1spawn_1_1ActivationFrame.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1AdvanceReport.html">AdvanceReport</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning batch execution observations; per-instance failures do not roll back other commits.  <a href="structeve_1_1spawn_1_1AdvanceReport.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1BatchRequest.html">BatchRequest</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning creation intent, stable across placement retries.  <a href="structeve_1_1spawn_1_1BatchRequest.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1BudgetDefinition.html">BudgetDefinition</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map-owned shared spawn count limit.  <a href="structeve_1_1spawn_1_1BudgetDefinition.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1BudgetSnapshot.html">BudgetSnapshot</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actual shared budget ledger at one published simulation boundary; no in-flight reservation survives it.  <a href="structeve_1_1spawn_1_1BudgetSnapshot.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1CheckpointSubject.html">CheckpointSubject</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detached capture-time membership; source is an observed runtime identity, never a persistent lease.  <a href="structeve_1_1spawn_1_1CheckpointSubject.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1CircleRegion.html">CircleRegion</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uniform area sampling of a world-space disk.  <a href="structeve_1_1spawn_1_1CircleRegion.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1CompiledMap.html">CompiledMap</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning validated map data; only the map compiler can create it.  <a href="classeve_1_1spawn_1_1CompiledMap.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1CompiledTemplate.html">CompiledTemplate</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validated owning immutable revision; cannot be constructed from unchecked data.  <a href="classeve_1_1spawn_1_1CompiledTemplate.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1ControlCommand.html">ControlCommand</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning deferred control request.  <a href="structeve_1_1spawn_1_1ControlCommand.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1DetachReceipt.html">DetachReceipt</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning detach proof; the source handle is stale after success.  <a href="structeve_1_1spawn_1_1DetachReceipt.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1DiagnosticSource.html">DiagnosticSource</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Actual instance observation with its pinned immutable content owner and budget binding.  <a href="structeve_1_1spawn_1_1DiagnosticSource.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1EventActivation.html">EventActivation</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">External event name is resolved to a typed binding during attach.  <a href="structeve_1_1spawn_1_1EventActivation.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1FixedContent.html">FixedContent</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable-content fixed group.  <a href="structeve_1_1spawn_1_1FixedContent.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1InstanceDefinition.html">InstanceDefinition</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validated instance data; runtime population is owned separately by <a class="el" href="classeve_1_1spawn_1_1SpawnWorld.html" title="Simulation-thread registry owning all spawn progress and source relationships.">SpawnWorld</a>.  <a href="structeve_1_1spawn_1_1InstanceDefinition.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1IntervalSchedule.html">IntervalSchedule</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Periodic weighted batch; missed occurrences are skipped.  <a href="structeve_1_1spawn_1_1IntervalSchedule.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1IPreparedSpawn.html">IPreparedSpawn</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning prepared domain transaction; destruction cancels unpublished local resources noexcept.  <a href="classeve_1_1spawn_1_1IPreparedSpawn.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html">ISpawnFactory</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Domain-owned hidden creation service with a lifetime-scoped read-only composition identity.  <a href="classeve_1_1spawn_1_1ISpawnFactory.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1ISpawnOccupancy.html">ISpawnOccupancy</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Injected read-only occupancy capture, with no secondary mutable position registry. @thread Simulation owner thread; captures are synchronous, pure, non-reentrant and invoke no gameplay callbacks.  <a href="classeve_1_1spawn_1_1ISpawnOccupancy.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1ISpawnPlacement.html">ISpawnPlacement</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bounded space provider; requests are borrowed only for this call.  <a href="classeve_1_1spawn_1_1ISpawnPlacement.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1ISpawnProviderSource.html">ISpawnProviderSource</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Composition-root service providing a map-scoped owning provider session.  <a href="classeve_1_1spawn_1_1ISpawnProviderSource.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1ITemplateResolver.html">ITemplateResolver</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Synchronous immutable template source for the map compiler; never retained.  <a href="classeve_1_1spawn_1_1ITemplateResolver.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html">IUnitDefinitionResolver</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Domain-owned synchronous reference validator used only during compilation. @ownership Borrowed for compileTemplate; never retained. @thread Calling content thread; must not reenter compiler or mutate source definitions.  <a href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1LifecycleInput.html">LifecycleInput</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Domain lifecycle input; globally monotonic sequence within one world epoch.  <a href="structeve_1_1spawn_1_1LifecycleInput.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1Limits.html">Limits</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawn-owned count limits; domain population remains domain-owned.  <a href="structeve_1_1spawn_1_1Limits.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1MapLoadedActivation.html">MapLoadedActivation</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activate when the map is attached.  <a href="structeve_1_1spawn_1_1MapLoadedActivation.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1Member.html">Member</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One fixed member or weighted choice; count and weight are never runtime population.  <a href="structeve_1_1spawn_1_1Member.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1OccupiedDisk.html">OccupiedDisk</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning domain collision projection; geometry is read from its domain owner each query.  <a href="structeve_1_1spawn_1_1OccupiedDisk.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1OnceSchedule.html">OnceSchedule</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publish one fixed batch exactly once.  <a href="structeve_1_1spawn_1_1OnceSchedule.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1OperationOrdinalTag.html">OperationOrdinalTag</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Strong source-local operation order used to bound domain idempotency receipts.  <a href="structeve_1_1spawn_1_1OperationOrdinalTag.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1PlacementBlocked.html">PlacementBlocked</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spatial plan can be blocked without treating normal contention as failure.  <a href="structeve_1_1spawn_1_1PlacementBlocked.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1PlacementConstraint.html">PlacementConstraint</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Typed placement predicate; distance is radius or minimum player distance.  <a href="structeve_1_1spawn_1_1PlacementConstraint.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1PlacementSpec.html">PlacementSpec</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bounded candidate search, independent from final atomic validation.  <a href="structeve_1_1spawn_1_1PlacementSpec.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1Point.html">Point</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">World2D point, in explicit world units rather than map pixels.  <a href="structeve_1_1spawn_1_1Point.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1PointRegion.html">PointRegion</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Choose among explicit world-space candidate points.  <a href="structeve_1_1spawn_1_1PointRegion.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1PolygonRegion.html">PolygonRegion</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simple, non-degenerate world-space polygon with no repeated closing vertex.  <a href="structeve_1_1spawn_1_1PolygonRegion.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1PopulationSchedule.html">PopulationSchedule</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Death-only replacement with injected random cooldown.  <a href="structeve_1_1spawn_1_1PopulationSchedule.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1ProximityActivation.html">ProximityActivation</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hysteresis distances measured from the region boundary.  <a href="structeve_1_1spawn_1_1ProximityActivation.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1RemovalReceipt.html">RemovalReceipt</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Proof that every requested subject was removed or released (including already absent units).  <a href="structeve_1_1spawn_1_1RemovalReceipt.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1RemovalRequest.html">RemovalRequest</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Idempotent domain cleanup request; subjects and source are borrowed only during remove.  <a href="structeve_1_1spawn_1_1RemovalRequest.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SavedLifecycleInput.html">SavedLifecycleInput</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning unconsumed domain input using only durable source data.  <a href="structeve_1_1spawn_1_1SavedLifecycleInput.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SavedPlacementBinding.html">SavedPlacementBinding</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable canonical placement content at an admitted durable source address; no live authority. @ownership Shares the exact per-source compiled map produced by snapshot admission; instance is its index. The map is a validation carrier, not a replacement for the original map asset identity.  <a href="structeve_1_1spawn_1_1SavedPlacementBinding.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SavedSpawnerKey.html">SavedSpawnerKey</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Durable source address, deliberately distinct from a process-local <a class="el" href="structeve_1_1spawn_1_1SpawnerHandle.html" title="Owner-, epoch- and incarnation-qualified process-local instance reference.">SpawnerHandle</a>.  <a href="structeve_1_1spawn_1_1SavedSpawnerKey.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SavedSpawnMember.html">SavedSpawnMember</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admitted core membership projection, ordered by persistent subject ID.  <a href="structeve_1_1spawn_1_1SavedSpawnMember.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1SourceLease.html">SourceLease</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Revocable source lifetime observation; copies retain only a weak marker, never the source.  <a href="classeve_1_1spawn_1_1SourceLease.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SourceRestoreBinding.html">SourceRestoreBinding</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Observed source authority and the last ordinal that cannot be prepared again after restoration.  <a href="structeve_1_1spawn_1_1SourceRestoreBinding.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1SpawnCheckpoint.html">SpawnCheckpoint</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning frozen core state; may outlive the source world and be sealed independently. @ownership Owns copied checkpoint data only. Destruction performs no business action. @thread Owner-thread sealing; same-token reentry is rejected, no locks are held in the hash callback.  <a href="classeve_1_1spawn_1_1SpawnCheckpoint.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnerHandle.html">SpawnerHandle</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owner-, epoch- and incarnation-qualified process-local instance reference.  <a href="structeve_1_1spawn_1_1SpawnerHandle.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnerSnapshot.html">SpawnerSnapshot</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning read-only per-instance diagnostics; no getters advance simulation.  <a href="structeve_1_1spawn_1_1SpawnerSnapshot.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnerTag.html">SpawnerTag</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Domain of generation-qualified spawner slots.  <a href="structeve_1_1spawn_1_1SpawnerTag.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnEvent.html">SpawnEvent</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning typed event; source identities remain diagnostic values after detach.  <a href="structeve_1_1spawn_1_1SpawnEvent.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnProviders.html">SpawnProviders</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shared provider lifetime lease; host owns the session, world keeps only a weak observation.  <a href="structeve_1_1spawn_1_1SpawnProviders.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnRestoreBindings.html">SpawnRestoreBindings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning synchronous projection for a domain restore coordinator; never a persistent format. @ownership Membership/progress is copied; leases weakly observe this world and are revoked by detach/destruction.  <a href="structeve_1_1spawn_1_1SpawnRestoreBindings.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1SpawnRestoreState.html">SpawnRestoreState</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validated typed checkpoint facts for a later coordinated restore, not a running world. @ownership Owns compiled pinned templates and typed scheduler data. Cancellation releases local memory. @thread Owner-thread admission; callbacks receive no live world and execute without locks.  <a href="classeve_1_1spawn_1_1SpawnRestoreState.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1SpawnTemplateSource.html">SpawnTemplateSource</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Canonical Definitions-backed template admission and immutable revision source. @ownership Registry and unit validator are borrowed and must outlive this adapter. @thread Registry/content owner thread only; no locks or retained provider callbacks. @reentrancy Unit validation must not reenter publication or mutate the registry.  <a href="classeve_1_1spawn_1_1SpawnTemplateSource.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1SpawnWorld.html">SpawnWorld</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simulation-thread registry owning all spawn progress and source relationships.  <a href="classeve_1_1spawn_1_1SpawnWorld.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1SpawnWorldFacts.html">SpawnWorldFacts</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1TemplateDefinition.html">TemplateDefinition</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning typed template input; compiled revisions expose this read-only.  <a href="structeve_1_1spawn_1_1TemplateDefinition.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1UnitRequest.html">UnitRequest</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reserved, deterministic unit identity and definition in one unpublished batch.  <a href="structeve_1_1spawn_1_1UnitRequest.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1Wave.html">Wave</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A fixed group whose completion requires individual death facts.  <a href="structeve_1_1spawn_1_1Wave.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1WaveSchedule.html">WaveSchedule</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ordered finite encounter waves.  <a href="structeve_1_1spawn_1_1WaveSchedule.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1WeightedContent.html">WeightedContent</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Independent per-unit weighted draws, not an elite-count constraint.  <a href="structeve_1_1spawn_1_1WeightedContent.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1WorkLimits.html">WorkLimits</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Work caps validated before execution; larger batches fail admission.  <a href="structeve_1_1spawn_1_1WorkLimits.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1WorldDiagnostics.html">WorldDiagnostics</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detached diagnostic builder output; mutable projections cannot modify authoritative scheduler facts. @ownership Owns rows/subjects and shares actual immutable template revisions; retains no world/provider/callback. Handles are observation identities, not leases. Safe to transfer as an owning value to the UI thread.  <a href="structeve_1_1spawn_1_1WorldDiagnostics.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn_1_1WorldIncarnationTag.html">WorldIncarnationTag</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process-local world identity, independent from saved deterministic identity.  <a href="structeve_1_1spawn_1_1WorldIncarnationTag.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+类型定义</h2></td></tr>
+<tr class="memitem:af64d9c8139419e0e786492e0dc6a5681" id="r_af64d9c8139419e0e786492e0dc6a5681"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#af64d9c8139419e0e786492e0dc6a5681">Content</a> = std::variant&lt; <a class="el" href="structeve_1_1spawn_1_1FixedContent.html">FixedContent</a>, <a class="el" href="structeve_1_1spawn_1_1WeightedContent.html">WeightedContent</a> &gt;</td></tr>
+<tr class="memdesc:af64d9c8139419e0e786492e0dc6a5681"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select content at compilation; waves own their own fixed members.  <br /></td></tr>
+<tr class="separator:af64d9c8139419e0e786492e0dc6a5681"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada75b7305ac478b79f3922eeaa5cf149" id="r_ada75b7305ac478b79f3922eeaa5cf149"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#ada75b7305ac478b79f3922eeaa5cf149">Schedule</a> = std::variant&lt; <a class="el" href="structeve_1_1spawn_1_1OnceSchedule.html">OnceSchedule</a>, <a class="el" href="structeve_1_1spawn_1_1IntervalSchedule.html">IntervalSchedule</a>, <a class="el" href="structeve_1_1spawn_1_1PopulationSchedule.html">PopulationSchedule</a>, <a class="el" href="structeve_1_1spawn_1_1WaveSchedule.html">WaveSchedule</a> &gt;</td></tr>
+<tr class="memdesc:ada75b7305ac478b79f3922eeaa5cf149"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closed serializable scheduling policy.  <br /></td></tr>
+<tr class="separator:ada75b7305ac478b79f3922eeaa5cf149"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d937e53dfbe1be5bb3fab138cf189cb" id="r_a5d937e53dfbe1be5bb3fab138cf189cb"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a5d937e53dfbe1be5bb3fab138cf189cb">Region</a> = std::variant&lt; <a class="el" href="structeve_1_1spawn_1_1PointRegion.html">PointRegion</a>, <a class="el" href="structeve_1_1spawn_1_1CircleRegion.html">CircleRegion</a>, <a class="el" href="structeve_1_1spawn_1_1PolygonRegion.html">PolygonRegion</a> &gt;</td></tr>
+<tr class="memdesc:a5d937e53dfbe1be5bb3fab138cf189cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closed region vocabulary for first-version World2D placement.  <br /></td></tr>
+<tr class="separator:a5d937e53dfbe1be5bb3fab138cf189cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc246c201d21f4909c31500cd6921a7b" id="r_acc246c201d21f4909c31500cd6921a7b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#acc246c201d21f4909c31500cd6921a7b">Activation</a> = std::variant&lt; <a class="el" href="structeve_1_1spawn_1_1MapLoadedActivation.html">MapLoadedActivation</a>, <a class="el" href="structeve_1_1spawn_1_1EventActivation.html">EventActivation</a>, <a class="el" href="structeve_1_1spawn_1_1ProximityActivation.html">ProximityActivation</a> &gt;</td></tr>
+<tr class="memdesc:acc246c201d21f4909c31500cd6921a7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Typed activation predicate.  <br /></td></tr>
+<tr class="separator:acc246c201d21f4909c31500cd6921a7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afc14161c8ce93eef9565f8b1cf1ddbf5" id="r_afc14161c8ce93eef9565f8b1cf1ddbf5"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#afc14161c8ce93eef9565f8b1cf1ddbf5">WorldIncarnation</a> = <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">eve::detail::StrongUint64</a>&lt; <a class="el" href="structeve_1_1spawn_1_1WorldIncarnationTag.html">WorldIncarnationTag</a> &gt;</td></tr>
+<tr class="separator:afc14161c8ce93eef9565f8b1cf1ddbf5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af55d622e906aad964be22ccf87c8d1b8" id="r_af55d622e906aad964be22ccf87c8d1b8"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#af55d622e906aad964be22ccf87c8d1b8">OperationOrdinal</a> = <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">eve::detail::StrongUint64</a>&lt; <a class="el" href="structeve_1_1spawn_1_1OperationOrdinalTag.html">OperationOrdinalTag</a> &gt;</td></tr>
+<tr class="separator:af55d622e906aad964be22ccf87c8d1b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79a2b0f9b0ee8be8da77d781395caef4" id="r_a79a2b0f9b0ee8be8da77d781395caef4"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a79a2b0f9b0ee8be8da77d781395caef4">PlacementOutcome</a> = std::variant&lt; <a class="el" href="structeve_1_1spawn_1_1PlacementBlocked.html">PlacementBlocked</a>, std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1Point.html">Point</a> &gt; &gt;</td></tr>
+<tr class="memdesc:a79a2b0f9b0ee8be8da77d781395caef4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning final candidate positions or normal temporary blocking.  <br /></td></tr>
+<tr class="separator:a79a2b0f9b0ee8be8da77d781395caef4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35d73a8ec74f31eef2648b5a5b07a3a2" id="r_a35d73a8ec74f31eef2648b5a5b07a3a2"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a35d73a8ec74f31eef2648b5a5b07a3a2">PrepareOutcome</a> = std::variant&lt; <a class="el" href="structeve_1_1spawn_1_1PlacementBlocked.html">PlacementBlocked</a>, std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn_1_1IPreparedSpawn.html">IPreparedSpawn</a> &gt; &gt;</td></tr>
+<tr class="memdesc:a35d73a8ec74f31eef2648b5a5b07a3a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Preparation either reserves a complete hidden batch or reports ordinary spatial contention.  <br /></td></tr>
+<tr class="separator:a35d73a8ec74f31eef2648b5a5b07a3a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+枚举</h2></td></tr>
+<tr class="memitem:a427ef8428209532d89d5dec5f8036078" id="r_a427ef8428209532d89d5dec5f8036078"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a427ef8428209532d89d5dec5f8036078">ConstraintKind</a> { <a class="el" href="namespaceeve_1_1spawn.html#a427ef8428209532d89d5dec5f8036078a69266ac9c6970974587fe7f8b6b3c0a4">Walkable</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a427ef8428209532d89d5dec5f8036078afaaad9343dac03b28bb32e4b4156a604">Clearance</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a427ef8428209532d89d5dec5f8036078a869347a5730fcbc78e4f60836a88c8e4">DistanceFromPlayers</a>
+ }</td></tr>
+<tr class="memdesc:a427ef8428209532d89d5dec5f8036078"><td class="mdescLeft">&#160;</td><td class="mdescRight">Required placement constraints; no missing-provider fallback.  <a href="namespaceeve_1_1spawn.html#a427ef8428209532d89d5dec5f8036078">更多...</a><br /></td></tr>
+<tr class="separator:a427ef8428209532d89d5dec5f8036078"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0e7336af73ab0e122142a192766d0ad" id="r_ab0e7336af73ab0e122142a192766d0ad"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#ab0e7336af73ab0e122142a192766d0ad">RemovalReason</a> { <a class="el" href="namespaceeve_1_1spawn.html#ab0e7336af73ab0e122142a192766d0ada6097f89e3092d4ccd249c9d479785c1f">Death</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#ab0e7336af73ab0e122142a192766d0ada9ef15415f400d1d1a7b2c4d3e8879124">Administrative</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#ab0e7336af73ab0e122142a192766d0adaa5ae20aa7fda5bd38bf0dce98e65bd2d">Unloaded</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#ab0e7336af73ab0e122142a192766d0ada41cc07ca5bb4a5988322245a665a16f8">Detached</a>
+ }</td></tr>
+<tr class="memdesc:ab0e7336af73ab0e122142a192766d0ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lifecycle reasons; only Death permits population replacement. Stable values also describe saved inputs.  <a href="namespaceeve_1_1spawn.html#ab0e7336af73ab0e122142a192766d0ad">更多...</a><br /></td></tr>
+<tr class="separator:ab0e7336af73ab0e122142a192766d0ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a63eaedbb591b6e1f3992d9afbae7581d" id="r_a63eaedbb591b6e1f3992d9afbae7581d"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581d">Phase</a> { <a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581da2b46dc67347bda7f95a4d24afc40771e">Dormant</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581da5bda814c4aedb126839228f1a3d92f09">Running</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581da07ca5050e697392c9ed47e6453f1453f">Completed</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581da2b310d05c23325e2935ec87b25a60b8f">Faulted</a>
+ }</td></tr>
+<tr class="memdesc:a63eaedbb591b6e1f3992d9afbae7581d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Observable scheduler phase, independent from transient blocking.  <a href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581d">更多...</a><br /></td></tr>
+<tr class="separator:a63eaedbb591b6e1f3992d9afbae7581d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac6a23409ca08a535219ff0316d52b0de" id="r_ac6a23409ca08a535219ff0316d52b0de"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0de">BlockReason</a> { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0dea6adf97f83acf6453d4a6a4b1070f3754">None</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0dead3500e2e64843dc39009613e6db80887">BudgetFull</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0dea35977b5b9dd557247c2b9ec1b7c1e198">PlacementBlocked</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0dea2a3d67f9ba1535393ea9b671153fbe87">ProviderUnavailable</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0deabf6519de58730c044ef9a4ad601e7581">FactoryFailed</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0dea858397b54e1884143cde63cc40462042">UnexpectedRemoval</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0dea74948d2cbeaf62316c4fda9166a1ff72">ArithmeticOverflow</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ac6a23409ca08a535219ff0316d52b0de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Observable reason why a scheduled batch cannot publish.  <a href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0de">更多...</a><br /></td></tr>
+<tr class="separator:ac6a23409ca08a535219ff0316d52b0de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3dcefbf786f3ee0d632a16a728b1e14d" id="r_a3dcefbf786f3ee0d632a16a728b1e14d"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a3dcefbf786f3ee0d632a16a728b1e14d">CommitOutcome</a> { <a class="el" href="namespaceeve_1_1spawn.html#a3dcefbf786f3ee0d632a16a728b1e14dafd8f656590df4b2d2b217b060b7204d3">Committed</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3dcefbf786f3ee0d632a16a728b1e14da35977b5b9dd557247c2b9ec1b7c1e198">PlacementBlocked</a>
+ }</td></tr>
+<tr class="memdesc:a3dcefbf786f3ee0d632a16a728b1e14d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Final publication either commits the whole batch or leaves it hidden for spatial retry.  <a href="namespaceeve_1_1spawn.html#a3dcefbf786f3ee0d632a16a728b1e14d">更多...</a><br /></td></tr>
+<tr class="separator:a3dcefbf786f3ee0d632a16a728b1e14d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70b1b5ad6fdf4dc7861d21b36063ec39" id="r_a70b1b5ad6fdf4dc7861d21b36063ec39"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a70b1b5ad6fdf4dc7861d21b36063ec39">DetachPolicy</a> { <a class="el" href="namespaceeve_1_1spawn.html#a70b1b5ad6fdf4dc7861d21b36063ec39a3ef0104bf9ac1cfa8be9e2e075597293">KeepUnits</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a70b1b5ad6fdf4dc7861d21b36063ec39ac21d99bf28a62c6b56bad0951356c636">RemoveUnits</a>
+ }</td></tr>
+<tr class="memdesc:a70b1b5ad6fdf4dc7861d21b36063ec39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit ownership decision when removing a source relationship.  <a href="namespaceeve_1_1spawn.html#a70b1b5ad6fdf4dc7861d21b36063ec39">更多...</a><br /></td></tr>
+<tr class="separator:a70b1b5ad6fdf4dc7861d21b36063ec39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3ecdcf1dcd064906df806db84b3ea94c" id="r_a3ecdcf1dcd064906df806db84b3ea94c"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94c">SpawnEventKind</a> { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94cacb456215c3333db0551bd0788bc258c7">Activated</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94cae99180abf47a8b3a856e0bcb2656990a">Paused</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94cae00e1f97ff50d4245cffa2b3893e2c16">BatchCommitted</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94ca4ecc0d90eec1cea3e9db96583a1bb9c2">Blocked</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94cabaeee1d95b5b14d3339468ff14b8a583">Unblocked</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94ca5c93f87fdf3b9354524485e3a3926bd5">WaveCompleted</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94ca07ca5050e697392c9ed47e6453f1453f">Completed</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94ca2b310d05c23325e2935ec87b25a60b8f">Faulted</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94ca41cc07ca5bb4a5988322245a665a16f8">Detached</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94ca279dc75d9cdde59345864c6bf38fd4b3">Reconciled</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94ca9ed6d45deb83d5a551994fb6a66bd74a">RetryRequested</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a3ecdcf1dcd064906df806db84b3ea94c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Typed lifecycle observation published after the complete simulation step.  <a href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94c">更多...</a><br /></td></tr>
+<tr class="separator:a3ecdcf1dcd064906df806db84b3ea94c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fdd763e8674cf8b32fa1872e6b33ac3" id="r_a0fdd763e8674cf8b32fa1872e6b33ac3"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a0fdd763e8674cf8b32fa1872e6b33ac3">ControlKind</a> { <a class="el" href="namespaceeve_1_1spawn.html#a0fdd763e8674cf8b32fa1872e6b33ac3aa13367a8e2a3f3bf4f3409079e3fdf87">Activate</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a0fdd763e8674cf8b32fa1872e6b33ac3a105b296a83f9c105355403f3332af50f">Pause</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a0fdd763e8674cf8b32fa1872e6b33ac3ab94479b8428b09f55babebb4471142bb">ReconcilePopulation</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#a0fdd763e8674cf8b32fa1872e6b33ac3a2f48a8568f113c8834ba8c5ec8a181e9">RetryFault</a>
+ }</td></tr>
+<tr class="memdesc:a0fdd763e8674cf8b32fa1872e6b33ac3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Control applied at the next advance boundary; callbacks never mutate the current step.  <a href="namespaceeve_1_1spawn.html#a0fdd763e8674cf8b32fa1872e6b33ac3">更多...</a><br /></td></tr>
+<tr class="separator:a0fdd763e8674cf8b32fa1872e6b33ac3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae363104224ee53c1712a57bf5b47a3d" id="r_aae363104224ee53c1712a57bf5b47a3d"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#aae363104224ee53c1712a57bf5b47a3d">Change</a> { <a class="el" href="namespaceeve_1_1spawn.html#aae363104224ee53c1712a57bf5b47a3da820dbd2b8f606aff866c0bbfb6b737c1">Changed</a>
+, <a class="el" href="namespaceeve_1_1spawn.html#aae363104224ee53c1712a57bf5b47a3da5ff3c6978f87d96febfdc8ed3899a97e">Unchanged</a>
+ }</td></tr>
+<tr class="memdesc:aae363104224ee53c1712a57bf5b47a3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit change status; unchanged operations have no backend effects.  <a href="namespaceeve_1_1spawn.html#aae363104224ee53c1712a57bf5b47a3d">更多...</a><br /></td></tr>
+<tr class="separator:aae363104224ee53c1712a57bf5b47a3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:ad895c00bf4adfdee3533eca6bf3d712d" id="r_ad895c00bf4adfdee3533eca6bf3d712d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::shared_ptr&lt; <a class="el" href="structeve_1_1spawn_1_1SpawnProviders.html">SpawnProviders</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#ad895c00bf4adfdee3533eca6bf3d712d">bindSpawnProviders</a> ()</td></tr>
+<tr class="memdesc:ad895c00bf4adfdee3533eca6bf3d712d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind the registered provider source once at map composition time.  <br /></td></tr>
+<tr class="separator:ad895c00bf4adfdee3533eca6bf3d712d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3b7f84f95afc763f956a853545ed525a" id="r_a3b7f84f95afc763f956a853545ed525a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1spawn_1_1CompiledTemplate.html">CompiledTemplate</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a3b7f84f95afc763f956a853545ed525a">compileTemplate</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, const <a class="el" href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html">IUnitDefinitionResolver</a> &amp;resolver)</td></tr>
+<tr class="memdesc:a3b7f84f95afc763f956a853545ed525a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate a complete template, resolve every unit and produce an owning revision.  <br /></td></tr>
+<tr class="separator:a3b7f84f95afc763f956a853545ed525a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2ebb03ed18a10c2433f664e1fdd8b6c3" id="r_a2ebb03ed18a10c2433f664e1fdd8b6c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1spawn_1_1CompiledMap.html">CompiledMap</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a2ebb03ed18a10c2433f664e1fdd8b6c3">compileMap</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, const <a class="el" href="classeve_1_1spawn_1_1ITemplateResolver.html">ITemplateResolver</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a161aa3c0b31ba6ea5afb6bbc7d8c64cd">templates</a>, const <a class="el" href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html">IUnitDefinitionResolver</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#aba36c5007a945a7f9081ad071a7928ec">units</a>)</td></tr>
+<tr class="memdesc:a2ebb03ed18a10c2433f664e1fdd8b6c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compile map sidecar instances, constrained overrides and shared budgets atomically.  <br /></td></tr>
+<tr class="separator:a2ebb03ed18a10c2433f664e1fdd8b6c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa83909d3aa5ae140cd44dc1ea938fc2" id="r_aaa83909d3aa5ae140cd44dc1ea938fc2"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#aaa83909d3aa5ae140cd44dc1ea938fc2">nextRandomWord</a> (std::uint64_t &amp;state) noexcept</td></tr>
+<tr class="memdesc:aaa83909d3aa5ae140cd44dc1ea938fc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance an injected named stream using SplitMix64/v1; unsigned state wrap is intentional. @ownership Mutates only the borrowed state during this call; no globals or retained references. @thread Reentrant for distinct states; synchronize access to the same state. Constant cost.  <br /></td></tr>
+<tr class="separator:aaa83909d3aa5ae140cd44dc1ea938fc2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a909008dfa9e518492e358a8e9518da1d" id="r_a909008dfa9e518492e358a8e9518da1d"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a909008dfa9e518492e358a8e9518da1d">nextRandomDraw</a> (std::uint64_t &amp;state) noexcept</td></tr>
+<tr class="memdesc:a909008dfa9e518492e358a8e9518da1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance once and project the high 53 bits to a uniform draw in [0,1); never returns one. @ownership Same state/algorithm contract as nextRandomWord; constant cost.  <br /></td></tr>
+<tr class="separator:a909008dfa9e518492e358a8e9518da1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac48d3c6ce63eed011c8cf88e7c6e1cf1" id="r_ac48d3c6ce63eed011c8cf88e7c6e1cf1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#ac48d3c6ce63eed011c8cf88e7c6e1cf1">distanceToRegion</a> (const <a class="el" href="classeve_1_1spawn_1_1CompiledMap.html">CompiledMap</a> &amp;map, std::size_t instance, <a class="el" href="structeve_1_1spawn_1_1Point.html">Point</a> point)</td></tr>
+<tr class="memdesc:ac48d3c6ce63eed011c8cf88e7c6e1cf1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Measure shortest distance to a compiled region; interior and boundary have distance zero.  <br /></td></tr>
+<tr class="separator:ac48d3c6ce63eed011c8cf88e7c6e1cf1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad7ce8128a004c807f4accb6b37d1bbf0" id="r_ad7ce8128a004c807f4accb6b37d1bbf0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::optional&lt; <a class="el" href="structeve_1_1spawn_1_1Point.html">Point</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#ad7ce8128a004c807f4accb6b37d1bbf0">sampleRegion</a> (const <a class="el" href="classeve_1_1spawn_1_1CompiledMap.html">CompiledMap</a> &amp;map, std::size_t instance, double <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, double <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="memdesc:ad7ce8128a004c807f4accb6b37d1bbf0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Produce one bounded candidate from independent uniform draws in [0,1).  <br /></td></tr>
+<tr class="separator:ad7ce8128a004c807f4accb6b37d1bbf0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a059d5a171a7c95b813d241bfa83b7d0f" id="r_a059d5a171a7c95b813d241bfa83b7d0f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1Point.html">Point</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a059d5a171a7c95b813d241bfa83b7d0f">decodePlayerFrame</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, std::size_t maxPlayers)</td></tr>
+<tr class="memdesc:a059d5a171a7c95b813d241bfa83b7d0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode a transient World2D player input array using the canonical finite point reader.  <br /></td></tr>
+<tr class="separator:a059d5a171a7c95b813d241bfa83b7d0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5c078bbe8d1eb8865b5c4bf77b51e48b" id="r_a5c078bbe8d1eb8865b5c4bf77b51e48b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a5c078bbe8d1eb8865b5c4bf77b51e48b">buildRegionSource</a> (const <a class="el" href="namespaceeve_1_1spawn.html#a5d937e53dfbe1be5bb3fab138cf189cb">Region</a> &amp;<a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>)</td></tr>
+<tr class="memdesc:a5c078bbe8d1eb8865b5c4bf77b51e48b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the canonical <a class="el" href="namespaceeve_1_1map.html" title="放置世界：格子占用（多通道）+ 地形语义 + 已放置建筑实例。 行为由 PlacementSystem 提供；本类暴露便于脚本绑定的薄封装方法。 坐标换算统一走 eve::grid（支持 rectang...">eve.map</a>-spawns/v1 region source fragment from typed candidate geometry.  <br /></td></tr>
+<tr class="separator:a5c078bbe8d1eb8865b5c4bf77b51e48b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a063ce76eb9696333ce86094e27dba558" id="r_a063ce76eb9696333ce86094e27dba558"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a063ce76eb9696333ce86094e27dba558">encodeSavedSpawnerKey</a> (const <a class="el" href="structeve_1_1spawn_1_1SavedSpawnerKey.html">SavedSpawnerKey</a> &amp;<a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>)</td></tr>
+<tr class="memdesc:a063ce76eb9696333ce86094e27dba558"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode one durable source address with the canonical lifecycle source shape.  <br /></td></tr>
+<tr class="separator:a063ce76eb9696333ce86094e27dba558"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85c5fddec20e7e322d2fbad57b7b9f2a" id="r_a85c5fddec20e7e322d2fbad57b7b9f2a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1SavedSpawnerKey.html">SavedSpawnerKey</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a85c5fddec20e7e322d2fbad57b7b9f2a">prepareSavedSpawnerKey</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a85c5fddec20e7e322d2fbad57b7b9f2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admit one strict durable source address; unknown fields and noncanonical counters reject.  <br /></td></tr>
+<tr class="separator:a85c5fddec20e7e322d2fbad57b7b9f2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d51b0ae8482445cefeb9319aabc95e5" id="r_a4d51b0ae8482445cefeb9319aabc95e5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a4d51b0ae8482445cefeb9319aabc95e5">encodeSavedLifecycleInputs</a> (std::span&lt; const <a class="el" href="structeve_1_1spawn_1_1SavedLifecycleInput.html">SavedLifecycleInput</a> &gt; <a class="el" href="GridGraph_8cpp.html#a0bf444cb227a40151be0b5220b5b92bf">inputs</a>)</td></tr>
+<tr class="memdesc:a4d51b0ae8482445cefeb9319aabc95e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode durable lifecycle inputs in original order, including repeated observations.  <br /></td></tr>
+<tr class="separator:a4d51b0ae8482445cefeb9319aabc95e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab28c7218b2f4a21eb3a1a1699a5a94b2" id="r_ab28c7218b2f4a21eb3a1a1699a5a94b2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1SavedLifecycleInput.html">SavedLifecycleInput</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#ab28c7218b2f4a21eb3a1a1699a5a94b2">prepareSavedLifecycleInputs</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:ab28c7218b2f4a21eb3a1a1699a5a94b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admit strict durable lifecycle values without issuing source handles or removing duplicates.  <br /></td></tr>
+<tr class="separator:ab28c7218b2f4a21eb3a1a1699a5a94b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a704a848d4cec6abf7839a3acaaa83efb" id="r_a704a848d4cec6abf7839a3acaaa83efb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="structeve_1_1spawn_1_1SavedSpawnerKey.html">SavedSpawnerKey</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a704a848d4cec6abf7839a3acaaa83efb">savedSpawnerKey</a> (const <a class="el" href="structeve_1_1spawn_1_1SpawnerHandle.html">SpawnerHandle</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>) noexcept</td></tr>
+<tr class="memdesc:a704a848d4cec6abf7839a3acaaa83efb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Project observed source fields into a durable value; does not validate or issue live authority. @ownership Synchronous borrow only, pointer-free output. No callbacks, allocation or source changes.  <br /></td></tr>
+<tr class="separator:a704a848d4cec6abf7839a3acaaa83efb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af461dc63671f966b64964baab021a9b0" id="r_af461dc63671f966b64964baab021a9b0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="structeve_1_1spawn_1_1SavedLifecycleInput.html">SavedLifecycleInput</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#af461dc63671f966b64964baab021a9b0">savedLifecycleInput</a> (const <a class="el" href="structeve_1_1spawn_1_1LifecycleInput.html">LifecycleInput</a> &amp;<a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>) noexcept</td></tr>
+<tr class="memdesc:af461dc63671f966b64964baab021a9b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy a lifecycle fact without retaining its process incarnation; no validation or source changes. @ownership Synchronous borrow only; the coordinator must validate against admitted core membership.  <br /></td></tr>
+<tr class="separator:af461dc63671f966b64964baab021a9b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:a86f72f8f20817e7b2f060aa0204a7989" id="r_a86f72f8f20817e7b2f060aa0204a7989"><td class="memItemLeft" align="right" valign="top">class <a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#a86f72f8f20817e7b2f060aa0204a7989">CompiledTemplate</a></td></tr>
+<tr class="separator:a86f72f8f20817e7b2f060aa0204a7989"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad6837f6f31ce7185483d36a39871fa32" id="r_ad6837f6f31ce7185483d36a39871fa32"><td class="memItemLeft" align="right" valign="top">class <a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn.html#ad6837f6f31ce7185483d36a39871fa32">CompiledMap</a></td></tr>
+<tr class="separator:ad6837f6f31ce7185483d36a39871fa32"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">类型定义说明</h2>
+<a id="acc246c201d21f4909c31500cd6921a7b" name="acc246c201d21f4909c31500cd6921a7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc246c201d21f4909c31500cd6921a7b">&#9670;&#160;</a></span>Activation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1spawn.html#acc246c201d21f4909c31500cd6921a7b">eve::spawn::Activation</a> = typedef std::variant&lt;<a class="el" href="structeve_1_1spawn_1_1MapLoadedActivation.html">MapLoadedActivation</a>, <a class="el" href="structeve_1_1spawn_1_1EventActivation.html">EventActivation</a>, <a class="el" href="structeve_1_1spawn_1_1ProximityActivation.html">ProximityActivation</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Typed activation predicate. </p>
+
+</div>
+</div>
+<a id="af64d9c8139419e0e786492e0dc6a5681" name="af64d9c8139419e0e786492e0dc6a5681"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af64d9c8139419e0e786492e0dc6a5681">&#9670;&#160;</a></span>Content</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1spawn.html#af64d9c8139419e0e786492e0dc6a5681">eve::spawn::Content</a> = typedef std::variant&lt;<a class="el" href="structeve_1_1spawn_1_1FixedContent.html">FixedContent</a>, <a class="el" href="structeve_1_1spawn_1_1WeightedContent.html">WeightedContent</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Select content at compilation; waves own their own fixed members. </p>
+
+</div>
+</div>
+<a id="af55d622e906aad964be22ccf87c8d1b8" name="af55d622e906aad964be22ccf87c8d1b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af55d622e906aad964be22ccf87c8d1b8">&#9670;&#160;</a></span>OperationOrdinal</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1spawn.html#af55d622e906aad964be22ccf87c8d1b8">eve::spawn::OperationOrdinal</a> = typedef <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">eve::detail::StrongUint64</a>&lt;<a class="el" href="structeve_1_1spawn_1_1OperationOrdinalTag.html">OperationOrdinalTag</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a79a2b0f9b0ee8be8da77d781395caef4" name="a79a2b0f9b0ee8be8da77d781395caef4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79a2b0f9b0ee8be8da77d781395caef4">&#9670;&#160;</a></span>PlacementOutcome</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1spawn.html#a79a2b0f9b0ee8be8da77d781395caef4">eve::spawn::PlacementOutcome</a> = typedef std::variant&lt;<a class="el" href="structeve_1_1spawn_1_1PlacementBlocked.html">PlacementBlocked</a>, std::vector&lt;<a class="el" href="structeve_1_1spawn_1_1Point.html">Point</a>&gt; &gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Owning final candidate positions or normal temporary blocking. </p>
+
+</div>
+</div>
+<a id="a35d73a8ec74f31eef2648b5a5b07a3a2" name="a35d73a8ec74f31eef2648b5a5b07a3a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35d73a8ec74f31eef2648b5a5b07a3a2">&#9670;&#160;</a></span>PrepareOutcome</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1spawn.html#a35d73a8ec74f31eef2648b5a5b07a3a2">eve::spawn::PrepareOutcome</a> = typedef std::variant&lt;<a class="el" href="structeve_1_1spawn_1_1PlacementBlocked.html">PlacementBlocked</a>, std::unique_ptr&lt;<a class="el" href="classeve_1_1spawn_1_1IPreparedSpawn.html">IPreparedSpawn</a>&gt; &gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Preparation either reserves a complete hidden batch or reports ordinary spatial contention. </p>
+
+</div>
+</div>
+<a id="a5d937e53dfbe1be5bb3fab138cf189cb" name="a5d937e53dfbe1be5bb3fab138cf189cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d937e53dfbe1be5bb3fab138cf189cb">&#9670;&#160;</a></span>Region</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1spawn.html#a5d937e53dfbe1be5bb3fab138cf189cb">eve::spawn::Region</a> = typedef std::variant&lt;<a class="el" href="structeve_1_1spawn_1_1PointRegion.html">PointRegion</a>, <a class="el" href="structeve_1_1spawn_1_1CircleRegion.html">CircleRegion</a>, <a class="el" href="structeve_1_1spawn_1_1PolygonRegion.html">PolygonRegion</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Closed region vocabulary for first-version World2D placement. </p>
+
+</div>
+</div>
+<a id="ada75b7305ac478b79f3922eeaa5cf149" name="ada75b7305ac478b79f3922eeaa5cf149"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada75b7305ac478b79f3922eeaa5cf149">&#9670;&#160;</a></span>Schedule</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1spawn.html#ada75b7305ac478b79f3922eeaa5cf149">eve::spawn::Schedule</a> = typedef std::variant&lt;<a class="el" href="structeve_1_1spawn_1_1OnceSchedule.html">OnceSchedule</a>, <a class="el" href="structeve_1_1spawn_1_1IntervalSchedule.html">IntervalSchedule</a>, <a class="el" href="structeve_1_1spawn_1_1PopulationSchedule.html">PopulationSchedule</a>, <a class="el" href="structeve_1_1spawn_1_1WaveSchedule.html">WaveSchedule</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Closed serializable scheduling policy. </p>
+
+</div>
+</div>
+<a id="afc14161c8ce93eef9565f8b1cf1ddbf5" name="afc14161c8ce93eef9565f8b1cf1ddbf5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc14161c8ce93eef9565f8b1cf1ddbf5">&#9670;&#160;</a></span>WorldIncarnation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1spawn.html#afc14161c8ce93eef9565f8b1cf1ddbf5">eve::spawn::WorldIncarnation</a> = typedef <a class="el" href="classeve_1_1detail_1_1StrongUint64.html">eve::detail::StrongUint64</a>&lt;<a class="el" href="structeve_1_1spawn_1_1WorldIncarnationTag.html">WorldIncarnationTag</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">枚举类型说明</h2>
+<a id="ac6a23409ca08a535219ff0316d52b0de" name="ac6a23409ca08a535219ff0316d52b0de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6a23409ca08a535219ff0316d52b0de">&#9670;&#160;</a></span>BlockReason</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1spawn.html#ac6a23409ca08a535219ff0316d52b0de">eve::spawn::BlockReason</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Observable reason why a scheduled batch cannot publish. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ac6a23409ca08a535219ff0316d52b0dea6adf97f83acf6453d4a6a4b1070f3754" name="ac6a23409ca08a535219ff0316d52b0dea6adf97f83acf6453d4a6a4b1070f3754"></a>None&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6a23409ca08a535219ff0316d52b0dead3500e2e64843dc39009613e6db80887" name="ac6a23409ca08a535219ff0316d52b0dead3500e2e64843dc39009613e6db80887"></a>BudgetFull&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6a23409ca08a535219ff0316d52b0dea35977b5b9dd557247c2b9ec1b7c1e198" name="ac6a23409ca08a535219ff0316d52b0dea35977b5b9dd557247c2b9ec1b7c1e198"></a>PlacementBlocked&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6a23409ca08a535219ff0316d52b0dea2a3d67f9ba1535393ea9b671153fbe87" name="ac6a23409ca08a535219ff0316d52b0dea2a3d67f9ba1535393ea9b671153fbe87"></a>ProviderUnavailable&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6a23409ca08a535219ff0316d52b0deabf6519de58730c044ef9a4ad601e7581" name="ac6a23409ca08a535219ff0316d52b0deabf6519de58730c044ef9a4ad601e7581"></a>FactoryFailed&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6a23409ca08a535219ff0316d52b0dea858397b54e1884143cde63cc40462042" name="ac6a23409ca08a535219ff0316d52b0dea858397b54e1884143cde63cc40462042"></a>UnexpectedRemoval&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6a23409ca08a535219ff0316d52b0dea74948d2cbeaf62316c4fda9166a1ff72" name="ac6a23409ca08a535219ff0316d52b0dea74948d2cbeaf62316c4fda9166a1ff72"></a>ArithmeticOverflow&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="aae363104224ee53c1712a57bf5b47a3d" name="aae363104224ee53c1712a57bf5b47a3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae363104224ee53c1712a57bf5b47a3d">&#9670;&#160;</a></span>Change</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1spawn.html#aae363104224ee53c1712a57bf5b47a3d">eve::spawn::Change</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Explicit change status; unchanged operations have no backend effects. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="aae363104224ee53c1712a57bf5b47a3da820dbd2b8f606aff866c0bbfb6b737c1" name="aae363104224ee53c1712a57bf5b47a3da820dbd2b8f606aff866c0bbfb6b737c1"></a>Changed&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aae363104224ee53c1712a57bf5b47a3da5ff3c6978f87d96febfdc8ed3899a97e" name="aae363104224ee53c1712a57bf5b47a3da5ff3c6978f87d96febfdc8ed3899a97e"></a>Unchanged&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a3dcefbf786f3ee0d632a16a728b1e14d" name="a3dcefbf786f3ee0d632a16a728b1e14d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3dcefbf786f3ee0d632a16a728b1e14d">&#9670;&#160;</a></span>CommitOutcome</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1spawn.html#a3dcefbf786f3ee0d632a16a728b1e14d">eve::spawn::CommitOutcome</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Final publication either commits the whole batch or leaves it hidden for spatial retry. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a3dcefbf786f3ee0d632a16a728b1e14dafd8f656590df4b2d2b217b060b7204d3" name="a3dcefbf786f3ee0d632a16a728b1e14dafd8f656590df4b2d2b217b060b7204d3"></a>Committed&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3dcefbf786f3ee0d632a16a728b1e14da35977b5b9dd557247c2b9ec1b7c1e198" name="a3dcefbf786f3ee0d632a16a728b1e14da35977b5b9dd557247c2b9ec1b7c1e198"></a>PlacementBlocked&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a427ef8428209532d89d5dec5f8036078" name="a427ef8428209532d89d5dec5f8036078"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a427ef8428209532d89d5dec5f8036078">&#9670;&#160;</a></span>ConstraintKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1spawn.html#a427ef8428209532d89d5dec5f8036078">eve::spawn::ConstraintKind</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Required placement constraints; no missing-provider fallback. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a427ef8428209532d89d5dec5f8036078a69266ac9c6970974587fe7f8b6b3c0a4" name="a427ef8428209532d89d5dec5f8036078a69266ac9c6970974587fe7f8b6b3c0a4"></a>Walkable&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a427ef8428209532d89d5dec5f8036078afaaad9343dac03b28bb32e4b4156a604" name="a427ef8428209532d89d5dec5f8036078afaaad9343dac03b28bb32e4b4156a604"></a>Clearance&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a427ef8428209532d89d5dec5f8036078a869347a5730fcbc78e4f60836a88c8e4" name="a427ef8428209532d89d5dec5f8036078a869347a5730fcbc78e4f60836a88c8e4"></a>DistanceFromPlayers&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a0fdd763e8674cf8b32fa1872e6b33ac3" name="a0fdd763e8674cf8b32fa1872e6b33ac3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0fdd763e8674cf8b32fa1872e6b33ac3">&#9670;&#160;</a></span>ControlKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1spawn.html#a0fdd763e8674cf8b32fa1872e6b33ac3">eve::spawn::ControlKind</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Control applied at the next advance boundary; callbacks never mutate the current step. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a0fdd763e8674cf8b32fa1872e6b33ac3aa13367a8e2a3f3bf4f3409079e3fdf87" name="a0fdd763e8674cf8b32fa1872e6b33ac3aa13367a8e2a3f3bf4f3409079e3fdf87"></a>Activate&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0fdd763e8674cf8b32fa1872e6b33ac3a105b296a83f9c105355403f3332af50f" name="a0fdd763e8674cf8b32fa1872e6b33ac3a105b296a83f9c105355403f3332af50f"></a>Pause&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0fdd763e8674cf8b32fa1872e6b33ac3ab94479b8428b09f55babebb4471142bb" name="a0fdd763e8674cf8b32fa1872e6b33ac3ab94479b8428b09f55babebb4471142bb"></a>ReconcilePopulation&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0fdd763e8674cf8b32fa1872e6b33ac3a2f48a8568f113c8834ba8c5ec8a181e9" name="a0fdd763e8674cf8b32fa1872e6b33ac3a2f48a8568f113c8834ba8c5ec8a181e9"></a>RetryFault&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a70b1b5ad6fdf4dc7861d21b36063ec39" name="a70b1b5ad6fdf4dc7861d21b36063ec39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70b1b5ad6fdf4dc7861d21b36063ec39">&#9670;&#160;</a></span>DetachPolicy</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1spawn.html#a70b1b5ad6fdf4dc7861d21b36063ec39">eve::spawn::DetachPolicy</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Explicit ownership decision when removing a source relationship. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a70b1b5ad6fdf4dc7861d21b36063ec39a3ef0104bf9ac1cfa8be9e2e075597293" name="a70b1b5ad6fdf4dc7861d21b36063ec39a3ef0104bf9ac1cfa8be9e2e075597293"></a>KeepUnits&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a70b1b5ad6fdf4dc7861d21b36063ec39ac21d99bf28a62c6b56bad0951356c636" name="a70b1b5ad6fdf4dc7861d21b36063ec39ac21d99bf28a62c6b56bad0951356c636"></a>RemoveUnits&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a63eaedbb591b6e1f3992d9afbae7581d" name="a63eaedbb591b6e1f3992d9afbae7581d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63eaedbb591b6e1f3992d9afbae7581d">&#9670;&#160;</a></span>Phase</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1spawn.html#a63eaedbb591b6e1f3992d9afbae7581d">eve::spawn::Phase</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Observable scheduler phase, independent from transient blocking. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a63eaedbb591b6e1f3992d9afbae7581da2b46dc67347bda7f95a4d24afc40771e" name="a63eaedbb591b6e1f3992d9afbae7581da2b46dc67347bda7f95a4d24afc40771e"></a>Dormant&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a63eaedbb591b6e1f3992d9afbae7581da5bda814c4aedb126839228f1a3d92f09" name="a63eaedbb591b6e1f3992d9afbae7581da5bda814c4aedb126839228f1a3d92f09"></a>Running&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a63eaedbb591b6e1f3992d9afbae7581da07ca5050e697392c9ed47e6453f1453f" name="a63eaedbb591b6e1f3992d9afbae7581da07ca5050e697392c9ed47e6453f1453f"></a>Completed&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a63eaedbb591b6e1f3992d9afbae7581da2b310d05c23325e2935ec87b25a60b8f" name="a63eaedbb591b6e1f3992d9afbae7581da2b310d05c23325e2935ec87b25a60b8f"></a>Faulted&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="ab0e7336af73ab0e122142a192766d0ad" name="ab0e7336af73ab0e122142a192766d0ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0e7336af73ab0e122142a192766d0ad">&#9670;&#160;</a></span>RemovalReason</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1spawn.html#ab0e7336af73ab0e122142a192766d0ad">eve::spawn::RemovalReason</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lifecycle reasons; only Death permits population replacement. Stable values also describe saved inputs. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="ab0e7336af73ab0e122142a192766d0ada6097f89e3092d4ccd249c9d479785c1f" name="ab0e7336af73ab0e122142a192766d0ada6097f89e3092d4ccd249c9d479785c1f"></a>Death&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ab0e7336af73ab0e122142a192766d0ada9ef15415f400d1d1a7b2c4d3e8879124" name="ab0e7336af73ab0e122142a192766d0ada9ef15415f400d1d1a7b2c4d3e8879124"></a>Administrative&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ab0e7336af73ab0e122142a192766d0adaa5ae20aa7fda5bd38bf0dce98e65bd2d" name="ab0e7336af73ab0e122142a192766d0adaa5ae20aa7fda5bd38bf0dce98e65bd2d"></a>Unloaded&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ab0e7336af73ab0e122142a192766d0ada41cc07ca5bb4a5988322245a665a16f8" name="ab0e7336af73ab0e122142a192766d0ada41cc07ca5bb4a5988322245a665a16f8"></a>Detached&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a3ecdcf1dcd064906df806db84b3ea94c" name="a3ecdcf1dcd064906df806db84b3ea94c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ecdcf1dcd064906df806db84b3ea94c">&#9670;&#160;</a></span>SpawnEventKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1spawn.html#a3ecdcf1dcd064906df806db84b3ea94c">eve::spawn::SpawnEventKind</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Typed lifecycle observation published after the complete simulation step. </p>
+<table class="fieldtable">
+<tr><th colspan="2">枚举值</th></tr><tr><td class="fieldname"><a id="a3ecdcf1dcd064906df806db84b3ea94cacb456215c3333db0551bd0788bc258c7" name="a3ecdcf1dcd064906df806db84b3ea94cacb456215c3333db0551bd0788bc258c7"></a>Activated&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3ecdcf1dcd064906df806db84b3ea94cae99180abf47a8b3a856e0bcb2656990a" name="a3ecdcf1dcd064906df806db84b3ea94cae99180abf47a8b3a856e0bcb2656990a"></a>Paused&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3ecdcf1dcd064906df806db84b3ea94cae00e1f97ff50d4245cffa2b3893e2c16" name="a3ecdcf1dcd064906df806db84b3ea94cae00e1f97ff50d4245cffa2b3893e2c16"></a>BatchCommitted&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3ecdcf1dcd064906df806db84b3ea94ca4ecc0d90eec1cea3e9db96583a1bb9c2" name="a3ecdcf1dcd064906df806db84b3ea94ca4ecc0d90eec1cea3e9db96583a1bb9c2"></a>Blocked&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3ecdcf1dcd064906df806db84b3ea94cabaeee1d95b5b14d3339468ff14b8a583" name="a3ecdcf1dcd064906df806db84b3ea94cabaeee1d95b5b14d3339468ff14b8a583"></a>Unblocked&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3ecdcf1dcd064906df806db84b3ea94ca5c93f87fdf3b9354524485e3a3926bd5" name="a3ecdcf1dcd064906df806db84b3ea94ca5c93f87fdf3b9354524485e3a3926bd5"></a>WaveCompleted&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3ecdcf1dcd064906df806db84b3ea94ca07ca5050e697392c9ed47e6453f1453f" name="a3ecdcf1dcd064906df806db84b3ea94ca07ca5050e697392c9ed47e6453f1453f"></a>Completed&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3ecdcf1dcd064906df806db84b3ea94ca2b310d05c23325e2935ec87b25a60b8f" name="a3ecdcf1dcd064906df806db84b3ea94ca2b310d05c23325e2935ec87b25a60b8f"></a>Faulted&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3ecdcf1dcd064906df806db84b3ea94ca41cc07ca5bb4a5988322245a665a16f8" name="a3ecdcf1dcd064906df806db84b3ea94ca41cc07ca5bb4a5988322245a665a16f8"></a>Detached&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3ecdcf1dcd064906df806db84b3ea94ca279dc75d9cdde59345864c6bf38fd4b3" name="a3ecdcf1dcd064906df806db84b3ea94ca279dc75d9cdde59345864c6bf38fd4b3"></a>Reconciled&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a3ecdcf1dcd064906df806db84b3ea94ca9ed6d45deb83d5a551994fb6a66bd74a" name="a3ecdcf1dcd064906df806db84b3ea94ca9ed6d45deb83d5a551994fb6a66bd74a"></a>RetryRequested&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">函数说明</h2>
+<a id="ad895c00bf4adfdee3533eca6bf3d712d" name="ad895c00bf4adfdee3533eca6bf3d712d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad895c00bf4adfdee3533eca6bf3d712d">&#9670;&#160;</a></span>bindSpawnProviders()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::shared_ptr&lt; <a class="el" href="structeve_1_1spawn_1_1SpawnProviders.html">SpawnProviders</a> &gt; &gt; eve::spawn::bindSpawnProviders </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bind the registered provider source once at map composition time. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning session or NotFound/CallbackFailure; no provider pointer is retained. @cost One capability lookup plus provider admission, amortized once per map attachment. @thread Capability owner thread; service must remain registered during this synchronous call. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a6cd8f0c56bd79a702aaf9aded4aaebb9">eve::CallbackFailure</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="PixelFxActBindings_8cpp.html#a3913bdacdb94004a5d2f2f5bc3d64451">session</a> , 以及 <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>.</p>
+
+</div>
+</div>
+<a id="a5c078bbe8d1eb8865b5c4bf77b51e48b" name="a5c078bbe8d1eb8865b5c4bf77b51e48b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c078bbe8d1eb8865b5c4bf77b51e48b">&#9670;&#160;</a></span>buildRegionSource()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> eve::spawn::buildRegionSource </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1spawn.html#a5d937e53dfbe1be5bb3fab138cf189cb">Region</a> &amp;&#160;</td>
+          <td class="paramname"><em>region</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Build the canonical <a class="el" href="namespaceeve_1_1map.html" title="放置世界：格子占用（多通道）+ 地形语义 + 已放置建筑实例。 行为由 PlacementSystem 提供；本类暴露便于脚本绑定的薄封装方法。 坐标换算统一走 eve::grid（支持 rectang...">eve.map</a>-spawns/v1 region source fragment from typed candidate geometry. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning <a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a> builder output; validity is admitted only by compileMap, not by this structural encoding. @ownership Copies vertices/points; retains no input references. Allocation failure leaves input untouched. @thread Calling content/authoring thread; reentrant, no callbacks or runtime publication. @cost Linear in vertices/points per candidate build; constant for circles. Batch pointer samples before building. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Value.html#ab2d926154ff34ab16ca7ac9e44307ddd">eve::Value::array()</a>, <a class="el" href="classeve_1_1Value.html#aec1ab0607c4131a57cf5d0a706aa5d92">eve::Value::object()</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a294aae2204c93b7ba3628b25f45967cd">points</a>, <a class="el" href="Bat_8cpp.html#a5b929dfd549827945e399edf27a86fc2">polygon</a>, <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1Value.html#a6d3dd714c94ba8391f6cc0fec9b5ca6c">eve::Value::set()</a> , 以及 <a class="el" href="TiledSpawnImport_8cpp.html#aeddd5dd3d53543294c9e0b15d98d33b3">vertices</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1spawn__editor_1_1SpawnRegionTool.html#a2aae6a4f11a80015e5f2961718fd6ae7">eve::spawn_editor::SpawnRegionTool::commitRegion()</a>.</p>
+
+</div>
+</div>
+<a id="a2ebb03ed18a10c2433f664e1fdd8b6c3" name="a2ebb03ed18a10c2433f664e1fdd8b6c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ebb03ed18a10c2433f664e1fdd8b6c3">&#9670;&#160;</a></span>compileMap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1spawn_1_1CompiledMap.html">CompiledMap</a> &gt; eve::spawn::compileMap </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1spawn_1_1ITemplateResolver.html">ITemplateResolver</a> &amp;&#160;</td>
+          <td class="paramname"><em>templates</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html">IUnitDefinitionResolver</a> &amp;&#160;</td>
+          <td class="paramname"><em>units</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compile map sidecar instances, constrained overrides and shared budgets atomically. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">source</td><td>Borrowed untrusted owning tree; copied values are independent of source lifetime. </td></tr>
+    <tr><td class="paramname">templates</td><td>Borrowed immutable template source, called synchronously without locks. </td></tr>
+    <tr><td class="paramname">units</td><td>Borrowed validator for overridden template recompilation. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Owning validated map or a field-path diagnostic; never publishes partial map state. @cost Linear in map data plus per-instance template validation, amortized per asset revision. @thread Content owner thread; no mutable shared state; provider callbacks must not mutate input. </dd></dl>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1spawn__editing_1_1SpawnDocumentTarget.html#aaf8687807835d6a090e422a33ea19f4d">eve::spawn_editing::SpawnDocumentTarget::create()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnRestoreState.html#a94b9b15b25182fe578451490b247bb5a">eve::spawn::SpawnRestoreState::decode()</a> , 以及 <a class="el" href="classeve_1_1map__spawn_1_1PreparedMapSpawn.html#a6cd23f46a3ec1f411feee6fb5626028e">eve::map_spawn::PreparedMapSpawn::prepare()</a>.</p>
+
+</div>
+</div>
+<a id="a3b7f84f95afc763f956a853545ed525a" name="a3b7f84f95afc763f956a853545ed525a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b7f84f95afc763f956a853545ed525a">&#9670;&#160;</a></span>compileTemplate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1spawn_1_1CompiledTemplate.html">CompiledTemplate</a> &gt; eve::spawn::compileTemplate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html">IUnitDefinitionResolver</a> &amp;&#160;</td>
+          <td class="paramname"><em>resolver</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate a complete template, resolve every unit and produce an owning revision. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">source</td><td>Borrowed untrusted data, never retained or changed. </td></tr>
+    <tr><td class="paramname">resolver</td><td>Borrowed synchronous domain validator, never retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Validated revision or diagnostic with source field path; no state is published on failure. @cost Linear in asset fields and members plus provider validation, amortized once per revision. @thread Content owner thread; invokes resolver without locks; compiler is reentrant. </dd></dl>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1spawn__editing_1_1SpawnTemplateDocumentTarget.html#aa4d89f4444254466724a3c282c86d1c6">eve::spawn_editing::SpawnTemplateDocumentTarget::create()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnRestoreState.html#a94b9b15b25182fe578451490b247bb5a">eve::spawn::SpawnRestoreState::decode()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnTemplateSource.html#a0c1c72bbfb70806da272908ef667484d">eve::spawn::SpawnTemplateSource::publish()</a> , 以及 <a class="el" href="classeve_1_1spawn_1_1SpawnTemplateSource.html#a8c679c7db9b7cda262e2523da086c719">eve::spawn::SpawnTemplateSource::resolve()</a>.</p>
+
+</div>
+</div>
+<a id="a059d5a171a7c95b813d241bfa83b7d0f" name="a059d5a171a7c95b813d241bfa83b7d0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a059d5a171a7c95b813d241bfa83b7d0f">&#9670;&#160;</a></span>decodePlayerFrame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1Point.html">Point</a> &gt; &gt; eve::spawn::decodePlayerFrame </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>input</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>maxPlayers</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decode a transient World2D player input array using the canonical finite point reader. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning positions or shape/coordinate/input-cap failure, without simulation or provider mutation. @ownership Borrows input synchronously; output owns all points and may outlive the input tree. @thread Any thread with immutable input; no callbacks, locks, ECS or service access. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>An empty array is a known-empty frame, not an absent capability. Duplicated player positions are valid. This is runtime input projection, not a new persistent schema. The caller supplies its actual input budget. @cost Linear in points with bounded allocation after count admission, per explicit frame preparation. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Allocation failed without observable simulation mutation. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#a1f4487a0363aa820d617e2dc49736d03">eve::spawn::detail::Reader::arrayValues()</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a131c06a1f2ac949e77cd0fe231f04dc7">eve::spawn::detail::point()</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a689f729d849adb39f91167170def3b75">eve::spawn::detail::reject()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a> , 以及 <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac10dcad972d9462c8114c20243e95d6c">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::stepPreview()</a>.</p>
+
+</div>
+</div>
+<a id="ac48d3c6ce63eed011c8cf88e7c6e1cf1" name="ac48d3c6ce63eed011c8cf88e7c6e1cf1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac48d3c6ce63eed011c8cf88e7c6e1cf1">&#9670;&#160;</a></span>distanceToRegion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; double &gt; eve::spawn::distanceToRegion </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1spawn_1_1CompiledMap.html">CompiledMap</a> &amp;&#160;</td>
+          <td class="paramname"><em>map</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>instance</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn_1_1Point.html">Point</a>&#160;</td>
+          <td class="paramname"><em>point</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Measure shortest distance to a compiled region; interior and boundary have distance zero. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning finite distance or InvalidArgument for an invalid index/point or unrepresentable result. @ownership Borrows map only during this call; retains no data and mutates no state. @thread Any thread with immutable map access; reentrant, no callbacks. @cost Linear in region vertices/points per query; constant for circles. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1spawn_1_1detail.html#a86ca416650cdcc33552f205cb57a80c3">eve::spawn::detail::distanceToValidatedRegion()</a>, <a class="el" href="classeve_1_1spawn_1_1CompiledMap.html#a68826f1250406ba18ef7a6b1705de4cf">eve::spawn::CompiledMap::instances()</a> , 以及 <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1map__spawn_1_1MapSpawnSpace.html#a3bba9a0f059cfcd2f8d5ca6c04fa658e">eve::map_spawn::MapSpawnSpace::check()</a>.</p>
+
+</div>
+</div>
+<a id="a4d51b0ae8482445cefeb9319aabc95e5" name="a4d51b0ae8482445cefeb9319aabc95e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d51b0ae8482445cefeb9319aabc95e5">&#9670;&#160;</a></span>encodeSavedLifecycleInputs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::spawn::encodeSavedLifecycleInputs </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1spawn_1_1SavedLifecycleInput.html">SavedLifecycleInput</a> &gt;&#160;</td>
+          <td class="paramname"><em>inputs</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Encode durable lifecycle inputs in original order, including repeated observations. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning canonical array, or invalid identity/reason/source/sequence; maximum 1M rows. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Same row format as RPG bundle v1; no incarnation or live authority is encoded. @ownership Borrows input only during call. @thread CPU save, no callbacks or services. @cost Copies all input rows once per explicit participant save. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="GridGraph_8cpp.html#a0bf444cb227a40151be0b5220b5b92bf">inputs</a>, <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeHandoff.html#a1ae27ddae6a1c83637447478b997aee5">eve::map_rts_spawn::RTSRuntimeHandoff::capture()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeHandoff.html#a55ae129858ca2d29a3d47e9ef8578843">eve::map_rts_spawn::RTSRuntimeHandoff::seal()</a> , 以及 <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnJointRestore.html#ada4f0379782a9021e5886f13ec4f172a">eve::rpg_spawn::RPGSpawnJointRestore::sealBundle()</a>.</p>
+
+</div>
+</div>
+<a id="a063ce76eb9696333ce86094e27dba558" name="a063ce76eb9696333ce86094e27dba558"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a063ce76eb9696333ce86094e27dba558">&#9670;&#160;</a></span>encodeSavedSpawnerKey()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::spawn::encodeSavedSpawnerKey </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1spawn_1_1SavedSpawnerKey.html">SavedSpawnerKey</a> &amp;&#160;</td>
+          <td class="paramname"><em>key</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Encode one durable source address with the canonical lifecycle source shape. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning four-field metadata or invalid nil/epoch/generation failure; no live authority is issued. @thread CPU boundary, no callbacks; input borrowed synchronously. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a909008dfa9e518492e358a8e9518da1d" name="a909008dfa9e518492e358a8e9518da1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a909008dfa9e518492e358a8e9518da1d">&#9670;&#160;</a></span>nextRandomDraw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> double eve::spawn::nextRandomDraw </td>
+          <td>(</td>
+          <td class="paramtype">std::uint64_t &amp;&#160;</td>
+          <td class="paramname"><em>state</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Advance once and project the high 53 bits to a uniform draw in [0,1); never returns one. @ownership Same state/algorithm contract as nextRandomWord; constant cost. </p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1spawn.html#aaa83909d3aa5ae140cd44dc1ea938fc2">nextRandomWord()</a> , 以及 <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1map__spawn_1_1MapSpawnSpace.html#a27dc0c62fba63ea15bf3cd1fc246f251">eve::map_spawn::MapSpawnSpace::plan()</a>.</p>
+
+</div>
+</div>
+<a id="aaa83909d3aa5ae140cd44dc1ea938fc2" name="aaa83909d3aa5ae140cd44dc1ea938fc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa83909d3aa5ae140cd44dc1ea938fc2">&#9670;&#160;</a></span>nextRandomWord()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> std::uint64_t eve::spawn::nextRandomWord </td>
+          <td>(</td>
+          <td class="paramtype">std::uint64_t &amp;&#160;</td>
+          <td class="paramname"><em>state</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Advance an injected named stream using SplitMix64/v1; unsigned state wrap is intentional. @ownership Mutates only the borrowed state during this call; no globals or retained references. @thread Reentrant for distinct states; synchronize access to the same state. Constant cost. </p>
+
+<p class="reference">引用了 <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1spawn.html#a909008dfa9e518492e358a8e9518da1d">nextRandomDraw()</a>.</p>
+
+</div>
+</div>
+<a id="ab28c7218b2f4a21eb3a1a1699a5a94b2" name="ab28c7218b2f4a21eb3a1a1699a5a94b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab28c7218b2f4a21eb3a1a1699a5a94b2">&#9670;&#160;</a></span>prepareSavedLifecycleInputs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1SavedLifecycleInput.html">SavedLifecycleInput</a> &gt; &gt; eve::spawn::prepareSavedLifecycleInputs </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Admit strict durable lifecycle values without issuing source handles or removing duplicates. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning ordered rows or unknown fields, malformed identity/counter/reason and size failure. @ownership Borrows value only during call. @thread CPU admission, no callbacks or services. @cost Validates and copies all rows per explicit participant load. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="GridGraph_8cpp.html#a0bf444cb227a40151be0b5220b5b92bf">inputs</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeHandoff.html#a0549b2c1944a659ff2c32a6c3ced1c97">eve::map_rts_spawn::RTSRuntimeHandoff::parse()</a> , 以及 <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnJointRestore.html#a0c2651f55a57fe660e7a9019e9cb2ed8">eve::rpg_spawn::RPGSpawnJointRestore::prepareBundle()</a>.</p>
+
+</div>
+</div>
+<a id="a85c5fddec20e7e322d2fbad57b7b9f2a" name="a85c5fddec20e7e322d2fbad57b7b9f2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85c5fddec20e7e322d2fbad57b7b9f2a">&#9670;&#160;</a></span>prepareSavedSpawnerKey()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1SavedSpawnerKey.html">SavedSpawnerKey</a> &gt; eve::spawn::prepareSavedSpawnerKey </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Admit one strict durable source address; unknown fields and noncanonical counters reject. </p>
+<dl class="section return"><dt>返回</dt><dd>Durable fields only; the caller must join them against admitted source bindings before execution. @thread CPU boundary, no callbacks or publication. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="ad7ce8128a004c807f4accb6b37d1bbf0" name="ad7ce8128a004c807f4accb6b37d1bbf0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7ce8128a004c807f4accb6b37d1bbf0">&#9670;&#160;</a></span>sampleRegion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::optional&lt; <a class="el" href="structeve_1_1spawn_1_1Point.html">Point</a> &gt; &gt; eve::spawn::sampleRegion </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1spawn_1_1CompiledMap.html">CompiledMap</a> &amp;&#160;</td>
+          <td class="paramname"><em>map</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>instance</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>u</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>v</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Produce one bounded candidate from independent uniform draws in [0,1). </p>
+<dl class="section return"><dt>返回</dt><dd>Candidate or normal empty rejection outside a concave polygon; invalid inputs are errors. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Points use the first draw; disks use area-uniform polar sampling; polygons use bounding-box rejection. Every call consumes one caller-owned attempt, including rejection. No internal retry or RNG. Floating geometry is tolerance-bounded; authoritative replay records final positions. @ownership Borrows map only during this call; returned point is owned. @thread Any thread with immutable map access; reentrant, no callbacks or mutable globals. @cost Linear in polygon vertices per attempt, constant for points/circles. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="PortableWorldSnapshot_8cpp.html#ab8ef1bf8a70cc07c6d55823c390a7e76">angle</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="classeve_1_1spawn_1_1CompiledMap.html#a68826f1250406ba18ef7a6b1705de4cf">eve::spawn::CompiledMap::instances()</a>, <a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>, <a class="el" href="GltfImporter_8cpp.html#a909c88a187a1961fa2765ce3b9cecb24">minimum</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>, <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a> , 以及 <a class="el" href="structeve_1_1spawn_1_1Point.html#a41a8d82c0203f82760c113d46c15e9e3">eve::spawn::Point::x</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1map__spawn_1_1MapSpawnSpace.html#a27dc0c62fba63ea15bf3cd1fc246f251">eve::map_spawn::MapSpawnSpace::plan()</a>.</p>
+
+</div>
+</div>
+<a id="af461dc63671f966b64964baab021a9b0" name="af461dc63671f966b64964baab021a9b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af461dc63671f966b64964baab021a9b0">&#9670;&#160;</a></span>savedLifecycleInput()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1spawn_1_1SavedLifecycleInput.html">SavedLifecycleInput</a> eve::spawn::savedLifecycleInput </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1spawn_1_1LifecycleInput.html">LifecycleInput</a> &amp;&#160;</td>
+          <td class="paramname"><em>input</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy a lifecycle fact without retaining its process incarnation; no validation or source changes. @ownership Synchronous borrow only; the coordinator must validate against admitted core membership. </p>
+
+<p class="reference">引用了 <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="namespaceeve_1_1spawn.html#a704a848d4cec6abf7839a3acaaa83efb">savedSpawnerKey()</a> , 以及 <a class="el" href="structeve_1_1spawn_1_1SavedLifecycleInput.html#afdbc6c804edf17b5a35e7fff0223885e">eve::spawn::SavedLifecycleInput::subject</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeHandoff.html#a1ae27ddae6a1c83637447478b997aee5">eve::map_rts_spawn::RTSRuntimeHandoff::capture()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapSession.html#ab670881fa0655dc066939db571bddd32">eve::map_rts_spawn::RTSMapSession::capture()</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnSession.html#acdf79d6dbb0e0d24af89ac49c8e013e4">eve::rpg_spawn::RPGSpawnSession::capture()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html#aa9629a5bff9f6444b810f9906325c0b8">eve::map_rts_spawn::PreparedRTSMapSession::commit()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapRestoreState.html#ac46458e8af50b895fa72f69d15a61be8">eve::map_rts_spawn::RTSMapRestoreState::prepare()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html#a7837573611ce9e17b56573e853079300">eve::map_rts_spawn::PreparedRTSMapSession::prepareRestored()</a> , 以及 <a class="el" href="structeve_1_1map__rpg__spawn_1_1RPGMapCheckpoint_1_1Impl.html#aa555da195c9019f7bb724ce6f6123df5">eve::map_rpg_spawn::RPGMapCheckpoint::Impl::sealRuntime()</a>.</p>
+
+</div>
+</div>
+<a id="a704a848d4cec6abf7839a3acaaa83efb" name="a704a848d4cec6abf7839a3acaaa83efb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a704a848d4cec6abf7839a3acaaa83efb">&#9670;&#160;</a></span>savedSpawnerKey()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1spawn_1_1SavedSpawnerKey.html">SavedSpawnerKey</a> eve::spawn::savedSpawnerKey </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1spawn_1_1SpawnerHandle.html">SpawnerHandle</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Project observed source fields into a durable value; does not validate or issue live authority. @ownership Synchronous borrow only, pointer-free output. No callbacks, allocation or source changes. </p>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1spawn_1_1SavedSpawnerKey.html#a106134f0ea48764294a90a927ac6848e">eve::spawn::SavedSpawnerKey::owner</a> , 以及 <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1map__spawn_1_1MapSpawnSpace_1_1Impl.html#ad3b1dd305d4c097c7b93ffaef1699915">eve::map_spawn::MapSpawnSpace::Impl::instance()</a>, <a class="el" href="classeve_1_1map__rpg__spawn_1_1RPGMapRuntime.html#a987ef54c913216c80bfc5d9fec1b2797">eve::map_rpg_spawn::RPGMapRuntime::prepareActivation()</a>, <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#af1023000662eedeefe1b0ac64ecc2943">eve::rts_spawn::RTSSpawnFactory::restoreSources()</a>, <a class="el" href="namespaceeve_1_1spawn.html#af461dc63671f966b64964baab021a9b0">savedLifecycleInput()</a> , 以及 <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnCapture.html#a1781676fe38594e36d3dc2dacfa186fb">eve::rts_spawn::RTSSpawnCapture::validateRelations()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">变量说明</h2>
+<a id="ad6837f6f31ce7185483d36a39871fa32" name="ad6837f6f31ce7185483d36a39871fa32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6837f6f31ce7185483d36a39871fa32">&#9670;&#160;</a></span>CompiledMap</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">class <a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1spawn_1_1CompiledMap.html">eve::spawn::CompiledMap</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a86f72f8f20817e7b2f060aa0204a7989" name="a86f72f8f20817e7b2f060aa0204a7989"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86f72f8f20817e7b2f060aa0204a7989">&#9670;&#160;</a></span>CompiledTemplate</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">class <a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1spawn_1_1CompiledTemplate.html">eve::spawn::CompiledTemplate</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

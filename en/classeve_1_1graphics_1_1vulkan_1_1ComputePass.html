@@ -1,0 +1,450 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::vulkan::ComputePass Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics_1_1vulkan.html">vulkan</a></li><li class="navelem"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html">ComputePass</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1graphics_1_1vulkan_1_1ComputePass-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::vulkan::ComputePass Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Minimal compute pipeline wrapper for in-frame compute sections.  
+ <a href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html#details">More...</a></p>
+
+<p><code>#include &lt;ComputePass.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a4ef2d168b2226ec53925cc2118ba33cb" id="r_a4ef2d168b2226ec53925cc2118ba33cb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html#a4ef2d168b2226ec53925cc2118ba33cb">ComputePass</a> ()=default</td></tr>
+<tr class="memdesc:a4ef2d168b2226ec53925cc2118ba33cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html" title="Minimal compute pipeline wrapper for in-frame compute sections.">ComputePass</a>.  <br /></td></tr>
+<tr class="separator:a4ef2d168b2226ec53925cc2118ba33cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a751b7fd700fc71a3d8b8852a765b34f5" id="r_a751b7fd700fc71a3d8b8852a765b34f5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html#a751b7fd700fc71a3d8b8852a765b34f5">ComputePass</a> (const <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html">ComputePass</a> &amp;)=delete</td></tr>
+<tr class="separator:a751b7fd700fc71a3d8b8852a765b34f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a77894c7dcd74490c6430a29bff4bb618" id="r_a77894c7dcd74490c6430a29bff4bb618"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html">ComputePass</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html#a77894c7dcd74490c6430a29bff4bb618">operator=</a> (const <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html">ComputePass</a> &amp;)=delete</td></tr>
+<tr class="separator:a77894c7dcd74490c6430a29bff4bb618"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8320cf74ce3984888493a36ba319a3e" id="r_ac8320cf74ce3984888493a36ba319a3e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html#ac8320cf74ce3984888493a36ba319a3e">ComputePass</a> (<a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html">ComputePass</a> &amp;&amp;o) noexcept</td></tr>
+<tr class="memdesc:ac8320cf74ce3984888493a36ba319a3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html" title="Minimal compute pipeline wrapper for in-frame compute sections.">ComputePass</a>.  <br /></td></tr>
+<tr class="separator:ac8320cf74ce3984888493a36ba319a3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa982169267d55ff13518e6c4f48cde3" id="r_afa982169267d55ff13518e6c4f48cde3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html">ComputePass</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html#afa982169267d55ff13518e6c4f48cde3">operator=</a> (<a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html">ComputePass</a> &amp;&amp;o) noexcept</td></tr>
+<tr class="memdesc:afa982169267d55ff13518e6c4f48cde3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator =.  <br /></td></tr>
+<tr class="separator:afa982169267d55ff13518e6c4f48cde3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea09190f7fb8427edc0d3f96504c2351" id="r_aea09190f7fb8427edc0d3f96504c2351"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html#aea09190f7fb8427edc0d3f96504c2351">~ComputePass</a> ()</td></tr>
+<tr class="memdesc:aea09190f7fb8427edc0d3f96504c2351"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html" title="Minimal compute pipeline wrapper for in-frame compute sections.">ComputePass</a> resources.  <br /></td></tr>
+<tr class="separator:aea09190f7fb8427edc0d3f96504c2351"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a19bf87e3800cb35559b37c45a6bbfe5a" id="r_a19bf87e3800cb35559b37c45a6bbfe5a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html#a19bf87e3800cb35559b37c45a6bbfe5a">create</a> (vkb::Device &amp;<a class="el" href="GraphicsInternal_8h.html#a06dd41ecb2d0928d25f7c8180156197f">device</a>, vk::PipelineLayout <a class="el" href="FloorTextures_8cpp.html#accc3e5dba688a899c37c57e53edddb7f">layout</a>, const std::vector&lt; uint32_t &gt; &amp;spv)</td></tr>
+<tr class="memdesc:a19bf87e3800cb35559b37c45a6bbfe5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create from embedded SPIR-V words; layout must outlive the pass.  <br /></td></tr>
+<tr class="separator:a19bf87e3800cb35559b37c45a6bbfe5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba3fe8aba8ae6973718e7d9eaca58884" id="r_aba3fe8aba8ae6973718e7d9eaca58884"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html#aba3fe8aba8ae6973718e7d9eaca58884">record</a> (vk::CommandBuffer cb, uint32_t groupsX, uint32_t groupsY=1, uint32_t groupsZ=1) const</td></tr>
+<tr class="memdesc:aba3fe8aba8ae6973718e7d9eaca58884"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record one dispatch (local size baked into the shader).  <br /></td></tr>
+<tr class="separator:aba3fe8aba8ae6973718e7d9eaca58884"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e903928fd3c7bf586298d558ba43edc" id="r_a4e903928fd3c7bf586298d558ba43edc"><td class="memItemLeft" align="right" valign="top">vk::Pipeline&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html#a4e903928fd3c7bf586298d558ba43edc">pipeline</a> () const</td></tr>
+<tr class="memdesc:a4e903928fd3c7bf586298d558ba43edc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pipeline.  <br /></td></tr>
+<tr class="separator:a4e903928fd3c7bf586298d558ba43edc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Minimal compute pipeline wrapper for in-frame compute sections. </p>
+<p>Stage 2 (GPU cull / HZB) records compute dispatches into the main frame command buffer between render passes; the gpgpu module stays CPU-side experimental and is not used here. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a4ef2d168b2226ec53925cc2118ba33cb" name="a4ef2d168b2226ec53925cc2118ba33cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ef2d168b2226ec53925cc2118ba33cb">&#9670;&#160;</a></span>ComputePass() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::vulkan::ComputePass::ComputePass </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html" title="Minimal compute pipeline wrapper for in-frame compute sections.">ComputePass</a>. </p>
+
+</div>
+</div>
+<a id="a751b7fd700fc71a3d8b8852a765b34f5" name="a751b7fd700fc71a3d8b8852a765b34f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a751b7fd700fc71a3d8b8852a765b34f5">&#9670;&#160;</a></span>ComputePass() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::vulkan::ComputePass::ComputePass </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html">ComputePass</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac8320cf74ce3984888493a36ba319a3e" name="ac8320cf74ce3984888493a36ba319a3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8320cf74ce3984888493a36ba319a3e">&#9670;&#160;</a></span>ComputePass() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::vulkan::ComputePass::ComputePass </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html">ComputePass</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>o</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html" title="Minimal compute pipeline wrapper for in-frame compute sections.">ComputePass</a>. </p>
+
+</div>
+</div>
+<a id="aea09190f7fb8427edc0d3f96504c2351" name="aea09190f7fb8427edc0d3f96504c2351"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea09190f7fb8427edc0d3f96504c2351">&#9670;&#160;</a></span>~ComputePass()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::vulkan::ComputePass::~ComputePass </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Releases <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html" title="Minimal compute pipeline wrapper for in-frame compute sections.">ComputePass</a> resources. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a19bf87e3800cb35559b37c45a6bbfe5a" name="a19bf87e3800cb35559b37c45a6bbfe5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19bf87e3800cb35559b37c45a6bbfe5a">&#9670;&#160;</a></span>create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::vulkan::ComputePass::create </td>
+          <td>(</td>
+          <td class="paramtype">vkb::Device &amp;&#160;</td>
+          <td class="paramname"><em>device</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">vk::PipelineLayout&#160;</td>
+          <td class="paramname"><em>layout</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; uint32_t &gt; &amp;&#160;</td>
+          <td class="paramname"><em>spv</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Create from embedded SPIR-V words; layout must outlive the pass. </p>
+
+<p class="reference">References <a class="el" href="SceneCapabilities_8cpp.html#a368c5f76ae2a22edbe18b4d087195a3e">created</a>, <a class="el" href="GraphicsInternal_8h.html#a06dd41ecb2d0928d25f7c8180156197f">device</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#ab98e1009b45d02ebdfba0d2ea4e605b5">info</a>, <a class="el" href="FloorTextures_8cpp.html#accc3e5dba688a899c37c57e53edddb7f">layout</a>, and <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>.</p>
+
+</div>
+</div>
+<a id="afa982169267d55ff13518e6c4f48cde3" name="afa982169267d55ff13518e6c4f48cde3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa982169267d55ff13518e6c4f48cde3">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html">ComputePass</a> &amp; eve::graphics::vulkan::ComputePass::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html">ComputePass</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>o</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator =. </p>
+
+</div>
+</div>
+<a id="a77894c7dcd74490c6430a29bff4bb618" name="a77894c7dcd74490c6430a29bff4bb618"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77894c7dcd74490c6430a29bff4bb618">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html">ComputePass</a> &amp; eve::graphics::vulkan::ComputePass::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1ComputePass.html">ComputePass</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4e903928fd3c7bf586298d558ba43edc" name="a4e903928fd3c7bf586298d558ba43edc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e903928fd3c7bf586298d558ba43edc">&#9670;&#160;</a></span>pipeline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">vk::Pipeline eve::graphics::vulkan::ComputePass::pipeline </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pipeline. </p>
+
+</div>
+</div>
+<a id="aba3fe8aba8ae6973718e7d9eaca58884" name="aba3fe8aba8ae6973718e7d9eaca58884"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba3fe8aba8ae6973718e7d9eaca58884">&#9670;&#160;</a></span>record()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::vulkan::ComputePass::record </td>
+          <td>(</td>
+          <td class="paramtype">vk::CommandBuffer&#160;</td>
+          <td class="paramname"><em>cb</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>groupsX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>groupsY</em> = <code>1</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>groupsZ</em> = <code>1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Record one dispatch (local size baked into the shader). </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#af713b6490f9aa86711bae550dc6d0832">eve::graphics::vulkan::Graphics::gpuDrivenCullEmit()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/graphics/vulkan/<a class="el" href="ComputePass_8h.html">ComputePass.h</a></li>
+<li>src/modules/graphics/vulkan/<a class="el" href="ComputePass_8cpp.html">ComputePass.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

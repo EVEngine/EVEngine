@@ -1,0 +1,809 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::ui::PcgPhotoModeValues Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1ui.html">ui</a></li><li class="navelem"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html">PcgPhotoModeValues</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1ui_1_1PcgPhotoModeValues-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::ui::PcgPhotoModeValues Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Complete typed value set from Pcg PhotoModeProfile with exact defaults.  
+ <a href="classeve_1_1ui_1_1PcgPhotoModeValues.html#details">More...</a></p>
+
+<p><code>#include &lt;PcgPhotoModeValues.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:abbe6c896630e9aa2dca4c82c145eebf0" id="r_abbe6c896630e9aa2dca4c82c145eebf0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#abbe6c896630e9aa2dca4c82c145eebf0">PcgPhotoModeValues</a> ()</td></tr>
+<tr class="memdesc:abbe6c896630e9aa2dca4c82c145eebf0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pcg photo mode values.  <br /></td></tr>
+<tr class="separator:abbe6c896630e9aa2dca4c82c145eebf0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed492bbfbe397ba606843c1c422331e4" id="r_aed492bbfbe397ba606843c1c422331e4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#aed492bbfbe397ba606843c1c422331e4">resetDefaults</a> ()</td></tr>
+<tr class="memdesc:aed492bbfbe397ba606843c1c422331e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restore all 102 Pcg defaults atomically.  <br /></td></tr>
+<tr class="separator:aed492bbfbe397ba606843c1c422331e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a31860a9c843b2d31ae863362055190ea" id="r_a31860a9c843b2d31ae863362055190ea"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#a31860a9c843b2d31ae863362055190ea">getFieldCount</a> () const noexcept</td></tr>
+<tr class="memdesc:a31860a9c843b2d31ae863362055190ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return stable schema field count.  <br /></td></tr>
+<tr class="separator:a31860a9c843b2d31ae863362055190ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf7508f1db5f3ec2693a7ebfa5d3c5d1" id="r_acf7508f1db5f3ec2693a7ebfa5d3c5d1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#acf7508f1db5f3ec2693a7ebfa5d3c5d1">getFieldName</a> (uint64_t <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:acf7508f1db5f3ec2693a7ebfa5d3c5d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return schema field name by declaration order.  <br /></td></tr>
+<tr class="separator:acf7508f1db5f3ec2693a7ebfa5d3c5d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a155670a159f2217c369a3b0edc5997a3" id="r_a155670a159f2217c369a3b0edc5997a3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#a155670a159f2217c369a3b0edc5997a3">getFieldType</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="memdesc:a155670a159f2217c369a3b0edc5997a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return field type: bool=0, int=1, float=2, string=3, color=4.  <br /></td></tr>
+<tr class="separator:a155670a159f2217c369a3b0edc5997a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2361c3294a06b27cf45529891ba20b9f" id="r_a2361c3294a06b27cf45529891ba20b9f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#a2361c3294a06b27cf45529891ba20b9f">setBool</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, bool <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a2361c3294a06b27cf45529891ba20b9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set a typed boolean field.  <br /></td></tr>
+<tr class="separator:a2361c3294a06b27cf45529891ba20b9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac6d771adf36cd770a5f398a838c7db05" id="r_ac6d771adf36cd770a5f398a838c7db05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#ac6d771adf36cd770a5f398a838c7db05">setInt</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, int64_t <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:ac6d771adf36cd770a5f398a838c7db05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set a typed integer or enum field.  <br /></td></tr>
+<tr class="separator:ac6d771adf36cd770a5f398a838c7db05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac5be7ddd6fa660f5225ac38756dd070d" id="r_ac5be7ddd6fa660f5225ac38756dd070d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#ac5be7ddd6fa660f5225ac38756dd070d">setFloat</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, float <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:ac5be7ddd6fa660f5225ac38756dd070d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set a finite typed float field.  <br /></td></tr>
+<tr class="separator:ac5be7ddd6fa660f5225ac38756dd070d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ad6eaebc2279267f96dc66326217c68" id="r_a8ad6eaebc2279267f96dc66326217c68"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#a8ad6eaebc2279267f96dc66326217c68">setString</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, const std::string &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a8ad6eaebc2279267f96dc66326217c68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set a typed string field.  <br /></td></tr>
+<tr class="separator:a8ad6eaebc2279267f96dc66326217c68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae945673c1926649015c6142338012f6" id="r_aae945673c1926649015c6142338012f6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#aae945673c1926649015c6142338012f6">setColor</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, float <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, float <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, float <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, float <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>)</td></tr>
+<tr class="memdesc:aae945673c1926649015c6142338012f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set a finite typed RGBA field.  <br /></td></tr>
+<tr class="separator:aae945673c1926649015c6142338012f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16776d3c9f3d3495c8124dc73edcff88" id="r_a16776d3c9f3d3495c8124dc73edcff88"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#a16776d3c9f3d3495c8124dc73edcff88">getBool</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="memdesc:a16776d3c9f3d3495c8124dc73edcff88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read a typed boolean field.  <br /></td></tr>
+<tr class="separator:a16776d3c9f3d3495c8124dc73edcff88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6cf97b6a9c71d7a3e534f90bd98feda8" id="r_a6cf97b6a9c71d7a3e534f90bd98feda8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#a6cf97b6a9c71d7a3e534f90bd98feda8">getInt</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="memdesc:a6cf97b6a9c71d7a3e534f90bd98feda8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read a typed integer field.  <br /></td></tr>
+<tr class="separator:a6cf97b6a9c71d7a3e534f90bd98feda8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57372fbbde4c9a321dd16d66e2b75435" id="r_a57372fbbde4c9a321dd16d66e2b75435"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#a57372fbbde4c9a321dd16d66e2b75435">getFloat</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="memdesc:a57372fbbde4c9a321dd16d66e2b75435"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read a typed float field.  <br /></td></tr>
+<tr class="separator:a57372fbbde4c9a321dd16d66e2b75435"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae6de9d43f3dd8c6b5c38cfd1aa469d33" id="r_ae6de9d43f3dd8c6b5c38cfd1aa469d33"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#ae6de9d43f3dd8c6b5c38cfd1aa469d33">getString</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="memdesc:ae6de9d43f3dd8c6b5c38cfd1aa469d33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read a typed string field.  <br /></td></tr>
+<tr class="separator:ae6de9d43f3dd8c6b5c38cfd1aa469d33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a81c89235c466229f4fef40394669c28e" id="r_a81c89235c466229f4fef40394669c28e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1ui.html#a6c7fcde531ffd68d71257d0c33a1609d">PcgPhotoModeValue</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#a81c89235c466229f4fef40394669c28e">getValue</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>) const</td></tr>
+<tr class="memdesc:a81c89235c466229f4fef40394669c28e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read a field as its schema-declared native variant.  <br /></td></tr>
+<tr class="separator:a81c89235c466229f4fef40394669c28e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa90c3a1fd1ba28fe023720e4a79bd336" id="r_aa90c3a1fd1ba28fe023720e4a79bd336"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#aa90c3a1fd1ba28fe023720e4a79bd336">selectColor</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:aa90c3a1fd1ba28fe023720e4a79bd336"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select a color field for component reads.  <br /></td></tr>
+<tr class="separator:aa90c3a1fd1ba28fe023720e4a79bd336"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3659b199e196081460dd32df59707d2f" id="r_a3659b199e196081460dd32df59707d2f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#a3659b199e196081460dd32df59707d2f">snapshotJson</a> () const</td></tr>
+<tr class="memdesc:a3659b199e196081460dd32df59707d2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode schema 1 JSON containing every field.  <br /></td></tr>
+<tr class="separator:a3659b199e196081460dd32df59707d2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25701336d57159d76017ba57a12f8774" id="r_a25701336d57159d76017ba57a12f8774"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#a25701336d57159d76017ba57a12f8774">restoreJson</a> (const std::string &amp;json)</td></tr>
+<tr class="memdesc:a25701336d57159d76017ba57a12f8774"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically restore schema 1 JSON; unknown or missing fields are rejected.  <br /></td></tr>
+<tr class="separator:a25701336d57159d76017ba57a12f8774"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a290d0e972a0b99274a0de6504772dbad" id="r_a290d0e972a0b99274a0de6504772dbad"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#a290d0e972a0b99274a0de6504772dbad">getColorR</a> () const noexcept</td></tr>
+<tr class="memdesc:a290d0e972a0b99274a0de6504772dbad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the color r.  <br /></td></tr>
+<tr class="separator:a290d0e972a0b99274a0de6504772dbad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af2df42daa941e0aa8d9f7d31765ef34a" id="r_af2df42daa941e0aa8d9f7d31765ef34a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#af2df42daa941e0aa8d9f7d31765ef34a">getColorG</a> () const noexcept</td></tr>
+<tr class="separator:af2df42daa941e0aa8d9f7d31765ef34a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafc12ae7e6dd1bdf38cc80c2411a777c" id="r_aafc12ae7e6dd1bdf38cc80c2411a777c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#aafc12ae7e6dd1bdf38cc80c2411a777c">getColorB</a> () const noexcept</td></tr>
+<tr class="memdesc:aafc12ae7e6dd1bdf38cc80c2411a777c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the color b.  <br /></td></tr>
+<tr class="separator:aafc12ae7e6dd1bdf38cc80c2411a777c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef776c9ad247d4453847941b174b04dd" id="r_aef776c9ad247d4453847941b174b04dd"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#aef776c9ad247d4453847941b174b04dd">getColorA</a> () const noexcept</td></tr>
+<tr class="separator:aef776c9ad247d4453847941b174b04dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Complete typed value set from Pcg PhotoModeProfile with exact defaults. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="abbe6c896630e9aa2dca4c82c145eebf0" name="abbe6c896630e9aa2dca4c82c145eebf0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbe6c896630e9aa2dca4c82c145eebf0">&#9670;&#160;</a></span>PcgPhotoModeValues()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::ui::PcgPhotoModeValues::PcgPhotoModeValues </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pcg photo mode values. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#aed492bbfbe397ba606843c1c422331e4">resetDefaults()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a16776d3c9f3d3495c8124dc73edcff88" name="a16776d3c9f3d3495c8124dc73edcff88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16776d3c9f3d3495c8124dc73edcff88">&#9670;&#160;</a></span>getBool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; bool &gt; eve::ui::PcgPhotoModeValues::getBool </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Read a typed boolean field. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5fac26f15e86e3de4c398a8273272aba034">eve::ui::Bool</a>, and <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>.</p>
+
+</div>
+</div>
+<a id="aef776c9ad247d4453847941b174b04dd" name="aef776c9ad247d4453847941b174b04dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef776c9ad247d4453847941b174b04dd">&#9670;&#160;</a></span>getColorA()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui::PcgPhotoModeValues::getColorA </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aafc12ae7e6dd1bdf38cc80c2411a777c" name="aafc12ae7e6dd1bdf38cc80c2411a777c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafc12ae7e6dd1bdf38cc80c2411a777c">&#9670;&#160;</a></span>getColorB()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui::PcgPhotoModeValues::getColorB </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the color b. </p>
+
+</div>
+</div>
+<a id="af2df42daa941e0aa8d9f7d31765ef34a" name="af2df42daa941e0aa8d9f7d31765ef34a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2df42daa941e0aa8d9f7d31765ef34a">&#9670;&#160;</a></span>getColorG()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui::PcgPhotoModeValues::getColorG </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a290d0e972a0b99274a0de6504772dbad" name="a290d0e972a0b99274a0de6504772dbad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a290d0e972a0b99274a0de6504772dbad">&#9670;&#160;</a></span>getColorR()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui::PcgPhotoModeValues::getColorR </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the color r. </p>
+
+</div>
+</div>
+<a id="a31860a9c843b2d31ae863362055190ea" name="a31860a9c843b2d31ae863362055190ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31860a9c843b2d31ae863362055190ea">&#9670;&#160;</a></span>getFieldCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::ui::PcgPhotoModeValues::getFieldCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return stable schema field count. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#acf26f1505f276ea0dbf631c4bf19727a">fields</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1PcgPhotoModeApplyPlan.html#a4c386d6e33d34c4e9f57d3828d425488">eve::ui::PcgPhotoModeApplyPlan::compile()</a>.</p>
+
+</div>
+</div>
+<a id="acf7508f1db5f3ec2693a7ebfa5d3c5d1" name="acf7508f1db5f3ec2693a7ebfa5d3c5d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf7508f1db5f3ec2693a7ebfa5d3c5d1">&#9670;&#160;</a></span>getFieldName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::ui::PcgPhotoModeValues::getFieldName </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return schema field name by declaration order. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ECS_8cpp.html#acf26f1505f276ea0dbf631c4bf19727a">fields</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1PcgPhotoModeApplyPlan.html#a4c386d6e33d34c4e9f57d3828d425488">eve::ui::PcgPhotoModeApplyPlan::compile()</a>.</p>
+
+</div>
+</div>
+<a id="a155670a159f2217c369a3b0edc5997a3" name="a155670a159f2217c369a3b0edc5997a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a155670a159f2217c369a3b0edc5997a3">&#9670;&#160;</a></span>getFieldType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt; eve::ui::PcgPhotoModeValues::getFieldType </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return field type: bool=0, int=1, float=2, string=3, color=4. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a57372fbbde4c9a321dd16d66e2b75435" name="a57372fbbde4c9a321dd16d66e2b75435"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57372fbbde4c9a321dd16d66e2b75435">&#9670;&#160;</a></span>getFloat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; float &gt; eve::ui::PcgPhotoModeValues::getFloat </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Read a typed float field. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5fa22ae0e2b89e5e3d477f988cc36d3272b">eve::ui::Float</a>, and <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>.</p>
+
+</div>
+</div>
+<a id="a6cf97b6a9c71d7a3e534f90bd98feda8" name="a6cf97b6a9c71d7a3e534f90bd98feda8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cf97b6a9c71d7a3e534f90bd98feda8">&#9670;&#160;</a></span>getInt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int64_t &gt; eve::ui::PcgPhotoModeValues::getInt </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Read a typed integer field. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5fa1686a6c336b71b36d77354cea19a8b52">eve::ui::Int</a>, and <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>.</p>
+
+</div>
+</div>
+<a id="ae6de9d43f3dd8c6b5c38cfd1aa469d33" name="ae6de9d43f3dd8c6b5c38cfd1aa469d33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6de9d43f3dd8c6b5c38cfd1aa469d33">&#9670;&#160;</a></span>getString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::ui::PcgPhotoModeValues::getString </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Read a typed string field. </p>
+
+<p class="reference">References <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, and <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5fa27118326006d3829667a400ad23d5d98">eve::ui::String</a>.</p>
+
+</div>
+</div>
+<a id="a81c89235c466229f4fef40394669c28e" name="a81c89235c466229f4fef40394669c28e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81c89235c466229f4fef40394669c28e">&#9670;&#160;</a></span>getValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1ui.html#a6c7fcde531ffd68d71257d0c33a1609d">PcgPhotoModeValue</a> &gt; eve::ui::PcgPhotoModeValues::getValue </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Read a field as its schema-declared native variant. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1PcgPhotoModeApplyPlan.html#a4c386d6e33d34c4e9f57d3828d425488">eve::ui::PcgPhotoModeApplyPlan::compile()</a>.</p>
+
+</div>
+</div>
+<a id="aed492bbfbe397ba606843c1c422331e4" name="aed492bbfbe397ba606843c1c422331e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed492bbfbe397ba606843c1c422331e4">&#9670;&#160;</a></span>resetDefaults()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::ui::PcgPhotoModeValues::resetDefaults </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restore all 102 Pcg defaults atomically. </p>
+
+<p class="reference">References <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="ECS_8cpp.html#acf26f1505f276ea0dbf631c4bf19727a">fields</a>, and <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1PcgPhotoModeValues.html#abbe6c896630e9aa2dca4c82c145eebf0">PcgPhotoModeValues()</a>.</p>
+
+</div>
+</div>
+<a id="a25701336d57159d76017ba57a12f8774" name="a25701336d57159d76017ba57a12f8774"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25701336d57159d76017ba57a12f8774">&#9670;&#160;</a></span>restoreJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::ui::PcgPhotoModeValues::restoreJson </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>json</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically restore schema 1 JSON; unknown or missing fields are rejected. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5fac26f15e86e3de4c398a8273272aba034">eve::ui::Bool</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5facb5feb1b7314637725a2e73bdc9f7295">eve::ui::Color</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ECS_8cpp.html#acf26f1505f276ea0dbf631c4bf19727a">fields</a>, <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5fa22ae0e2b89e5e3d477f988cc36d3272b">eve::ui::Float</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5fa1686a6c336b71b36d77354cea19a8b52">eve::ui::Int</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5fa27118326006d3829667a400ad23d5d98">eve::ui::String</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="PluginProject_8cpp.html#a728b969e374aba4020e39aea7e02e64f">version</a>, and <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1PcgPhotoModeSession.html#ae722ee6a551c29cb4f3faf74b5ecd9fc">eve::ui::PcgPhotoModeSession::begin()</a>, <a class="el" href="classeve_1_1ui_1_1PcgPhotoModeApplyPlan.html#adbd2ecff2a4fd1f51c7e87e49c9caac5">eve::ui::PcgPhotoModeApplyPlan::compileJson()</a>, and <a class="el" href="classeve_1_1ui_1_1PcgPhotoModeSession.html#a3b348c43fb140367a45d741cadadec5f">eve::ui::PcgPhotoModeSession::replaceWorkingJson()</a>.</p>
+
+</div>
+</div>
+<a id="aa90c3a1fd1ba28fe023720e4a79bd336" name="aa90c3a1fd1ba28fe023720e4a79bd336"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa90c3a1fd1ba28fe023720e4a79bd336">&#9670;&#160;</a></span>selectColor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::ui::PcgPhotoModeValues::selectColor </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Select a color field for component reads. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5facb5feb1b7314637725a2e73bdc9f7295">eve::ui::Color</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a2361c3294a06b27cf45529891ba20b9f" name="a2361c3294a06b27cf45529891ba20b9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2361c3294a06b27cf45529891ba20b9f">&#9670;&#160;</a></span>setBool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::ui::PcgPhotoModeValues::setBool </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set a typed boolean field. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5fac26f15e86e3de4c398a8273272aba034">eve::ui::Bool</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+</div>
+</div>
+<a id="aae945673c1926649015c6142338012f6" name="aae945673c1926649015c6142338012f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae945673c1926649015c6142338012f6">&#9670;&#160;</a></span>setColor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::ui::PcgPhotoModeValues::setColor </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>r</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>g</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>b</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>a</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set a finite typed RGBA field. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5facb5feb1b7314637725a2e73bdc9f7295">eve::ui::Color</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, and <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>.</p>
+
+</div>
+</div>
+<a id="ac5be7ddd6fa660f5225ac38756dd070d" name="ac5be7ddd6fa660f5225ac38756dd070d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5be7ddd6fa660f5225ac38756dd070d">&#9670;&#160;</a></span>setFloat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::ui::PcgPhotoModeValues::setFloat </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set a finite typed float field. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5fa22ae0e2b89e5e3d477f988cc36d3272b">eve::ui::Float</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+</div>
+</div>
+<a id="ac6d771adf36cd770a5f398a838c7db05" name="ac6d771adf36cd770a5f398a838c7db05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6d771adf36cd770a5f398a838c7db05">&#9670;&#160;</a></span>setInt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::ui::PcgPhotoModeValues::setInt </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int64_t&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set a typed integer or enum field. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5fa1686a6c336b71b36d77354cea19a8b52">eve::ui::Int</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+</div>
+</div>
+<a id="a8ad6eaebc2279267f96dc66326217c68" name="a8ad6eaebc2279267f96dc66326217c68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ad6eaebc2279267f96dc66326217c68">&#9670;&#160;</a></span>setString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::ui::PcgPhotoModeValues::setString </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set a typed string field. </p>
+
+<p class="reference">References <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5fa27118326006d3829667a400ad23d5d98">eve::ui::String</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+</div>
+</div>
+<a id="a3659b199e196081460dd32df59707d2f" name="a3659b199e196081460dd32df59707d2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3659b199e196081460dd32df59707d2f">&#9670;&#160;</a></span>snapshotJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::ui::PcgPhotoModeValues::snapshotJson </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Encode schema 1 JSON containing every field. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5fac26f15e86e3de4c398a8273272aba034">eve::ui::Bool</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5facb5feb1b7314637725a2e73bdc9f7295">eve::ui::Color</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="ECS_8cpp.html#acf26f1505f276ea0dbf631c4bf19727a">fields</a>, <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5fa22ae0e2b89e5e3d477f988cc36d3272b">eve::ui::Float</a>, <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5fa1686a6c336b71b36d77354cea19a8b52">eve::ui::Int</a>, <a class="el" href="namespaceeve_1_1ui.html#abfa9ccc5fcd4e8d412531542da9d2e5fa27118326006d3829667a400ad23d5d98">eve::ui::String</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, and <a class="el" href="namespaceeve_1_1ui.html#a610bc2ad5a61ab559842997cd5743580a689202409e48743b914713f96d93947c">eve::ui::Value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1PcgPhotoModeSession.html#a33df00177655e475dee03f4460dfaa0f">eve::ui::PcgPhotoModeSession::outputJson()</a>, and <a class="el" href="classeve_1_1ui_1_1PcgPhotoModeSession.html#aded586b6c382f083efd9b653282754b1">eve::ui::PcgPhotoModeSession::workingJson()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/ui/<a class="el" href="PcgPhotoModeValues_8h.html">PcgPhotoModeValues.h</a></li>
+<li>src/modules/ui/<a class="el" href="PcgPhotoModeValues_8cpp.html">PcgPhotoModeValues.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

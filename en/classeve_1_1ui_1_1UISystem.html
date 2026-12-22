@@ -1,0 +1,856 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::ui::UISystem Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1ui.html">ui</a></li><li class="navelem"><a class="el" href="classeve_1_1ui_1_1UISystem.html">UISystem</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1ui_1_1UISystem-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::ui::UISystem Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>EVENGINE_API_WORLD public API.  
+ <a href="classeve_1_1ui_1_1UISystem.html#details">More...</a></p>
+
+<p><code>#include &lt;UISystem.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a3d3385f763cf488fe41fe304a29024ef" id="r_a3d3385f763cf488fe41fe304a29024ef"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#a3d3385f763cf488fe41fe304a29024ef">setBackend</a> (<a class="el" href="classeve_1_1ui_1_1UIBackend.html">UIBackend</a> &amp;<a class="el" href="classeve_1_1ui_1_1UISystem.html#a6ee2fc0239bd71d57ec7831f512c3539">backend</a>)</td></tr>
+<tr class="memdesc:a3d3385f763cf488fe41fe304a29024ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the borrowed backend used for the current UI/render lifetime.  <br /></td></tr>
+<tr class="separator:a3d3385f763cf488fe41fe304a29024ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e67f9046492fecc2a833091c740cc0a" id="r_a3e67f9046492fecc2a833091c740cc0a"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#a3e67f9046492fecc2a833091c740cc0a">clearBackend</a> () noexcept</td></tr>
+<tr class="memdesc:a3e67f9046492fecc2a833091c740cc0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears the backend association before the backend is shut down.  <br /></td></tr>
+<tr class="separator:a3e67f9046492fecc2a833091c740cc0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6ee2fc0239bd71d57ec7831f512c3539" id="r_a6ee2fc0239bd71d57ec7831f512c3539"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">eve::OptionalRef</a>&lt; <a class="el" href="classeve_1_1ui_1_1UIBackend.html">UIBackend</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#a6ee2fc0239bd71d57ec7831f512c3539">backend</a> ()</td></tr>
+<tr class="memdesc:a6ee2fc0239bd71d57ec7831f512c3539"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the configured backend for the current synchronous operation.  <br /></td></tr>
+<tr class="separator:a6ee2fc0239bd71d57ec7831f512c3539"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a261a3800309764919bcce95d65d2b605" id="r_a261a3800309764919bcce95d65d2b605"><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="structeve_1_1ui_1_1UIStats.html">UIStats</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#a261a3800309764919bcce95d65d2b605">stats</a> ()</td></tr>
+<tr class="separator:a261a3800309764919bcce95d65d2b605"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4aae9387f3c84a54ac9ed68dcd93069c" id="r_a4aae9387f3c84a54ac9ed68dcd93069c"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">eve::OptionalRef</a>&lt; <a class="el" href="structeve_1_1ui_1_1ViewportState.html">ViewportState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#a4aae9387f3c84a54ac9ed68dcd93069c">viewportState</a> (const std::string &amp;hostName, const std::string &amp;<a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>)</td></tr>
+<tr class="memdesc:a4aae9387f3c84a54ac9ed68dcd93069c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns viewport state for a host/node key when it exists.  <br /></td></tr>
+<tr class="separator:a4aae9387f3c84a54ac9ed68dcd93069c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8d01d6896e0485f1c7a5284b7ac3e90b" id="r_a8d01d6896e0485f1c7a5284b7ac3e90b"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespaceeve.html#a510aff326252c231bf92f85e6d687fc9">eve::ResultRef</a>&lt; <a class="el" href="structeve_1_1ui_1_1ViewportState.html">ViewportState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#a8d01d6896e0485f1c7a5284b7ac3e90b">ensureViewport</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, int <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, int <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>)</td></tr>
+<tr class="memdesc:a8d01d6896e0485f1c7a5284b7ac3e90b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates or refreshes offscreen state for a viewport key.  <br /></td></tr>
+<tr class="separator:a8d01d6896e0485f1c7a5284b7ac3e90b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab98285115d2481a48184050e9fc6562a" id="r_ab98285115d2481a48184050e9fc6562a"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#ab98285115d2481a48184050e9fc6562a">render</a> ()</td></tr>
+<tr class="memdesc:ab98285115d2481a48184050e9fc6562a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Walk all <a class="el" href="classeve_1_1ui_1_1UIHost.html" title="ECS mount point for one UI panel/screen. Subclass to attach UI to game entities, e....">UIHost</a> (+ subclasses) via ECS View.  <br /></td></tr>
+<tr class="separator:ab98285115d2481a48184050e9fc6562a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af82c880de0e84c6d42c58f55cb555492" id="r_af82c880de0e84c6d42c58f55cb555492"><td class="memItemLeft" align="right" valign="top">static std::vector&lt; <a class="el" href="structeve_1_1ui_1_1UIEvent.html">UIEvent</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#af82c880de0e84c6d42c58f55cb555492">pendingEvents</a> ()</td></tr>
+<tr class="memdesc:af82c880de0e84c6d42c58f55cb555492"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pending events.  <br /></td></tr>
+<tr class="separator:af82c880de0e84c6d42c58f55cb555492"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b72d22309f6e7dc3c6bd4997d113bd1" id="r_a8b72d22309f6e7dc3c6bd4997d113bd1"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#a8b72d22309f6e7dc3c6bd4997d113bd1">dispatchEvents</a> ()</td></tr>
+<tr class="memdesc:a8b72d22309f6e7dc3c6bd4997d113bd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dispatches events.  <br /></td></tr>
+<tr class="separator:a8b72d22309f6e7dc3c6bd4997d113bd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73f95ddb771380476327f9776c18e8e1" id="r_a73f95ddb771380476327f9776c18e8e1"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespaceeve_1_1ui.html#aba4a8024550f0736974b6ffbf2b3ecc7">UIHostHandle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#a73f95ddb771380476327f9776c18e8e1">findHost</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a73f95ddb771380476327f9776c18e8e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lookup by Meta.name across the <a class="el" href="classeve_1_1ui_1_1UIHost.html" title="ECS mount point for one UI panel/screen. Subclass to attach UI to game entities, e....">UIHost</a> View.  <br /></td></tr>
+<tr class="separator:a73f95ddb771380476327f9776c18e8e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe08afccb5516de2a10bc79dddf1dc4b" id="r_abe08afccb5516de2a10bc79dddf1dc4b"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespaceeve_1_1ui.html#aba4a8024550f0736974b6ffbf2b3ecc7">UIHostHandle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#abe08afccb5516de2a10bc79dddf1dc4b">findHostByOwner</a> (uint32_t ownerId)</td></tr>
+<tr class="memdesc:abe08afccb5516de2a10bc79dddf1dc4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find the first host with Meta.ownerId equal to ownerId, or null.  <br /></td></tr>
+<tr class="separator:abe08afccb5516de2a10bc79dddf1dc4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f9464bfa0c18d0d247a9c9f6e3dc811" id="r_a5f9464bfa0c18d0d247a9c9f6e3dc811"><td class="memItemLeft" align="right" valign="top">static std::vector&lt; <a class="el" href="structeve_1_1ui_1_1UIClick.html">UIClick</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#a5f9464bfa0c18d0d247a9c9f6e3dc811">clickQueue</a> ()</td></tr>
+<tr class="separator:a5f9464bfa0c18d0d247a9c9f6e3dc811"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75ec77e190abda700ec3ac3fc1b18c81" id="r_a75ec77e190abda700ec3ac3fc1b18c81"><td class="memItemLeft" align="right" valign="top">static std::vector&lt; <a class="el" href="structeve_1_1ui_1_1UIChange.html">UIChange</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#a75ec77e190abda700ec3ac3fc1b18c81">changeQueue</a> ()</td></tr>
+<tr class="memdesc:a75ec77e190abda700ec3ac3fc1b18c81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Change queue.  <br /></td></tr>
+<tr class="separator:a75ec77e190abda700ec3ac3fc1b18c81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9df98b134c3445651476e6ac3256a7b7" id="r_a9df98b134c3445651476e6ac3256a7b7"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespaceeve_1_1ui.html#a1eeef64f6c4befe57127203cee419b41">DragDropSupport</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#a9df98b134c3445651476e6ac3256a7b7">dragDropSupport</a> () noexcept</td></tr>
+<tr class="memdesc:a9df98b134c3445651476e6ac3256a7b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns retained drag-and-drop availability for this build target.  <br /></td></tr>
+<tr class="separator:a9df98b134c3445651476e6ac3256a7b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5997ce399afb992f24e0e6c4c1f06f77" id="r_a5997ce399afb992f24e0e6c4c1f06f77"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#a5997ce399afb992f24e0e6c4c1f06f77">enqueuePlatformFileDrop</a> (const std::string &amp;<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>)</td></tr>
+<tr class="memdesc:a5997ce399afb992f24e0e6c4c1f06f77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies an OS file-drop path into UI-owned pending state.  <br /></td></tr>
+<tr class="separator:a5997ce399afb992f24e0e6c4c1f06f77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a071e6be10b22e8f4b0851a3ad9008558" id="r_a071e6be10b22e8f4b0851a3ad9008558"><td class="memItemLeft" align="right" valign="top">static std::vector&lt; <a class="el" href="structeve_1_1ui_1_1UIDrop.html">UIDrop</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#a071e6be10b22e8f4b0851a3ad9008558">dropQueue</a> ()</td></tr>
+<tr class="memdesc:a071e6be10b22e8f4b0851a3ad9008558"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the owning completed-drop queue.  <br /></td></tr>
+<tr class="separator:a071e6be10b22e8f4b0851a3ad9008558"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ade250088d326c4ac35bb9a84fb672ee8" id="r_ade250088d326c4ac35bb9a84fb672ee8"><td class="memItemLeft" align="right" valign="top">static std::optional&lt; <a class="el" href="structeve_1_1ui_1_1UIDrop.html">UIDrop</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#ade250088d326c4ac35bb9a84fb672ee8">consumeDrop</a> ()</td></tr>
+<tr class="memdesc:ade250088d326c4ac35bb9a84fb672ee8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pops the oldest completed drop, or returns empty when none exists.  <br /></td></tr>
+<tr class="separator:ade250088d326c4ac35bb9a84fb672ee8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa3fff66d42cc880f060c0c26675db6dc" id="r_aa3fff66d42cc880f060c0c26675db6dc"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#aa3fff66d42cc880f060c0c26675db6dc">consumeClick</a> ()</td></tr>
+<tr class="memdesc:aa3fff66d42cc880f060c0c26675db6dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pop next click as "name/node"; empty if none.  <br /></td></tr>
+<tr class="separator:aa3fff66d42cc880f060c0c26675db6dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae87e76fde0b03e8a0767aff92d3c0ed5" id="r_ae87e76fde0b03e8a0767aff92d3c0ed5"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#ae87e76fde0b03e8a0767aff92d3c0ed5">consumeClickFor</a> (const std::string &amp;hostName)</td></tr>
+<tr class="memdesc:ae87e76fde0b03e8a0767aff92d3c0ed5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pop next click for a specific host; returns node id only (or "").  <br /></td></tr>
+<tr class="separator:ae87e76fde0b03e8a0767aff92d3c0ed5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6dd948239b6a886e244d74058ecf0c0f" id="r_a6dd948239b6a886e244d74058ecf0c0f"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1UISystem.html#a6dd948239b6a886e244d74058ecf0c0f">consumeChange</a> ()</td></tr>
+<tr class="memdesc:a6dd948239b6a886e244d74058ecf0c0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pop next change as "name/node"; empty if none.  <br /></td></tr>
+<tr class="separator:a6dd948239b6a886e244d74058ecf0c0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>EVENGINE_API_WORLD public API. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a6ee2fc0239bd71d57ec7831f512c3539" name="a6ee2fc0239bd71d57ec7831f512c3539"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ee2fc0239bd71d57ec7831f512c3539">&#9670;&#160;</a></span>backend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::reference_wrapper&lt; <a class="el" href="classeve_1_1ui_1_1UIBackend.html">UIBackend</a> &gt; &gt; eve::ui::UISystem::backend </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the configured backend for the current synchronous operation. </p>
+<dl class="section return"><dt>Returns</dt><dd>A borrowed reference when configured, or empty when unavailable. @ownership <a class="el" href="classeve_1_1ui_1_1UISystem.html" title="EVENGINE_API_WORLD public API.">UISystem</a> does not own the backend. @lifetime The reference is valid until backend replacement or teardown; do not retain it. @thread Call on the UI/render thread. </dd></dl>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UISystem.html#a3d3385f763cf488fe41fe304a29024ef">setBackend()</a>.</p>
+
+</div>
+</div>
+<a id="a75ec77e190abda700ec3ac3fc1b18c81" name="a75ec77e190abda700ec3ac3fc1b18c81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75ec77e190abda700ec3ac3fc1b18c81">&#9670;&#160;</a></span>changeQueue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1ui_1_1UIChange.html">UIChange</a> &gt; &amp; eve::ui::UISystem::changeQueue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Change queue. </p>
+
+</div>
+</div>
+<a id="a3e67f9046492fecc2a833091c740cc0a" name="a3e67f9046492fecc2a833091c740cc0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e67f9046492fecc2a833091c740cc0a">&#9670;&#160;</a></span>clearBackend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::ui::UISystem::clearBackend </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clears the backend association before the backend is shut down. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UI.html#a308b0f20f18bc5166be3a864c4557379">eve::ui::UI::shutdownBackend()</a>.</p>
+
+</div>
+</div>
+<a id="a5f9464bfa0c18d0d247a9c9f6e3dc811" name="a5f9464bfa0c18d0d247a9c9f6e3dc811"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f9464bfa0c18d0d247a9c9f6e3dc811">&#9670;&#160;</a></span>clickQueue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1ui_1_1UIClick.html">UIClick</a> &gt; &amp; eve::ui::UISystem::clickQueue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6dd948239b6a886e244d74058ecf0c0f" name="a6dd948239b6a886e244d74058ecf0c0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6dd948239b6a886e244d74058ecf0c0f">&#9670;&#160;</a></span>consumeChange()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::ui::UISystem::consumeChange </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pop next change as "name/node"; empty if none. </p>
+
+<p class="reference">References <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UI.html#ac554e2c17fb2f7f23b8d1e8f50a06da1">eve::ui::UI::consumeChange()</a>.</p>
+
+</div>
+</div>
+<a id="aa3fff66d42cc880f060c0c26675db6dc" name="aa3fff66d42cc880f060c0c26675db6dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3fff66d42cc880f060c0c26675db6dc">&#9670;&#160;</a></span>consumeClick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::ui::UISystem::consumeClick </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pop next click as "name/node"; empty if none. </p>
+
+<p class="reference">References <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UI.html#a10c4400e60bd219377d20bbfce46437e">eve::ui::UI::consumeClick()</a>.</p>
+
+</div>
+</div>
+<a id="ae87e76fde0b03e8a0767aff92d3c0ed5" name="ae87e76fde0b03e8a0767aff92d3c0ed5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae87e76fde0b03e8a0767aff92d3c0ed5">&#9670;&#160;</a></span>consumeClickFor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::ui::UISystem::consumeClickFor </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>hostName</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pop next click for a specific host; returns node id only (or ""). </p>
+
+<p class="reference">References <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>.</p>
+
+</div>
+</div>
+<a id="ade250088d326c4ac35bb9a84fb672ee8" name="ade250088d326c4ac35bb9a84fb672ee8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade250088d326c4ac35bb9a84fb672ee8">&#9670;&#160;</a></span>consumeDrop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="structeve_1_1ui_1_1UIDrop.html">UIDrop</a> &gt; eve::ui::UISystem::consumeDrop </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pops the oldest completed drop, or returns empty when none exists. </p>
+
+<p class="reference">References <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UI.html#ae5c81eddb460414c266c71a070c51f9a">eve::ui::UI::consumeDrop()</a>.</p>
+
+</div>
+</div>
+<a id="a8b72d22309f6e7dc3c6bd4997d113bd1" name="a8b72d22309f6e7dc3c6bd4997d113bd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b72d22309f6e7dc3c6bd4997d113bd1">&#9670;&#160;</a></span>dispatchEvents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::ui::UISystem::dispatchEvents </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Dispatches events. </p>
+
+<p class="reference">References <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a9119b863ae8ef8d62cd48f713ffac39e">events</a>, <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="McpScriptTools_8cpp.html#a7a3867dc9cbde6b5fbe3e46574df9627">handler</a>, <a class="el" href="structeve_1_1ui_1_1UINode.html#a5ac14f93b2cbcd5122422c13a0171793">eve::ui::UINode::handlerClick</a>, <a class="el" href="UIAutomationCapabilities_8cpp.html#a746317fdab8614a8048746f94bdacdab">host</a>, <a class="el" href="structeve_1_1ui_1_1UIClick.html#a979c7d33dc346e0fcaf4cad128934c5c">eve::ui::UIClick::hostName</a>, <a class="el" href="structeve_1_1ui_1_1UIChange.html#a7998aadfe16ba88350141ccfc99793f9">eve::ui::UIChange::hostName</a>, <a class="el" href="Pathfinder_8cpp.html#ae40354a1051342eb5a9db005715dcfa9">idx</a>, <a class="el" href="namespaceeve_1_1ui.html#a4818d933e95ca35a3ab90f405f2ae742afd038fc7f319e48f3115d92bf5bdbef9">eve::ui::Ignore</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="structeve_1_1ui_1_1UIChange.html#a17b838fd9d38b3c13a8e22da2fc320b3">eve::ui::UIChange::kind</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="structeve_1_1ui_1_1UIChange.html#a2e52b6d7808ccf8f60bb9b8f66f3c953">eve::ui::UIChange::nodeId</a>, <a class="el" href="classeve_1_1ui_1_1UIHost.html#adc95e606214c703f5715ae14f10e4d29">eve::ui::UIHost::resolve()</a>, <a class="el" href="namespaceeve_1_1ui.html#a4818d933e95ca35a3ab90f405f2ae742a11a755d598c0c417f9a36758c3da7481">eve::ui::Stop</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, and <a class="el" href="LightningStrike_8cpp.html#ad7cac446e43c98bdafd1146ef06963b7">tree</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UI.html#a20de542faf3fc901c9a79bd38d0d141c">eve::ui::UI::dispatchEvents()</a>.</p>
+
+</div>
+</div>
+<a id="a9df98b134c3445651476e6ac3256a7b7" name="a9df98b134c3445651476e6ac3256a7b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9df98b134c3445651476e6ac3256a7b7">&#9670;&#160;</a></span>dragDropSupport()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1ui.html#a1eeef64f6c4befe57127203cee419b41">DragDropSupport</a> eve::ui::UISystem::dragDropSupport </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns retained drag-and-drop availability for this build target. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1ui.html#a1eeef64f6c4befe57127203cee419b41aeaa4dc5078017a5c5bebf383ab6f5124">eve::ui::Supported</a>, and <a class="el" href="namespaceeve_1_1ui.html#a1eeef64f6c4befe57127203cee419b41a32466f12a7ca314bff55d8bf6361f416">eve::ui::UnsupportedPlatform</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UI.html#a92e6e1bd60bdd2a8e552af356d00eb04">eve::ui::UI::dragDropSupport()</a>, <a class="el" href="classeve_1_1ui_1_1UISystem.html#a5997ce399afb992f24e0e6c4c1f06f77">enqueuePlatformFileDrop()</a>, and <a class="el" href="classeve_1_1ui_1_1UI.html#a29f0e3c0712499621e95cdd9db5682a7">eve::ui::UI::processEvent()</a>.</p>
+
+</div>
+</div>
+<a id="a071e6be10b22e8f4b0851a3ad9008558" name="a071e6be10b22e8f4b0851a3ad9008558"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a071e6be10b22e8f4b0851a3ad9008558">&#9670;&#160;</a></span>dropQueue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1ui_1_1UIDrop.html">UIDrop</a> &gt; &amp; eve::ui::UISystem::dropQueue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the owning completed-drop queue. </p>
+
+</div>
+</div>
+<a id="a5997ce399afb992f24e0e6c4c1f06f77" name="a5997ce399afb992f24e0e6c4c1f06f77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5997ce399afb992f24e0e6c4c1f06f77">&#9670;&#160;</a></span>enqueuePlatformFileDrop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::ui::UISystem::enqueuePlatformFileDrop </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copies an OS file-drop path into UI-owned pending state. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>UTF-8 path copied synchronously; the caller retains no lifetime obligation. @thread Call on the platform/UI thread. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1ui_1_1UISystem.html#a9df98b134c3445651476e6ac3256a7b7">dragDropSupport()</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, and <a class="el" href="namespaceeve_1_1ui.html#a1eeef64f6c4befe57127203cee419b41aeaa4dc5078017a5c5bebf383ab6f5124">eve::ui::Supported</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UI.html#a29f0e3c0712499621e95cdd9db5682a7">eve::ui::UI::processEvent()</a>.</p>
+
+</div>
+</div>
+<a id="a8d01d6896e0485f1c7a5284b7ac3e90b" name="a8d01d6896e0485f1c7a5284b7ac3e90b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d01d6896e0485f1c7a5284b7ac3e90b">&#9670;&#160;</a></span>ensureViewport()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::reference_wrapper&lt; <a class="el" href="structeve_1_1ui_1_1ViewportState.html">ViewportState</a> &gt; &gt; eve::ui::UISystem::ensureViewport </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>w</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>h</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Creates or refreshes offscreen state for a viewport key. </p>
+<dl class="section return"><dt>Returns</dt><dd>A borrowed state reference, or a structured failure for invalid dimensions/key. @ownership <a class="el" href="classeve_1_1ui_1_1UISystem.html" title="EVENGINE_API_WORLD public API.">UISystem</a> owns the state and Graphics owns its Canvas. @lifetime Valid until viewport removal, refresh, or render-state reset; do not retain it. @thread Call on the UI/render thread. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1ui_1_1ViewportState.html#aeff06993ab685e44e41db2c4adfe96c2">eve::ui::ViewportState::canvas</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Status.html#af690431c5a78ab4182c39ccffc24095a">eve::Status::failure()</a>, <a class="el" href="classeve_1_1graphics_1_1Canvas.html#ab6f3d14796e2e6ed6fcf2e0127bfc976">eve::graphics::Canvas::getTexture()</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="structeve_1_1ui_1_1ViewportState.html#aa1f8bfb77b6d29fc95aec50c1ab17423">eve::ui::ViewportState::height</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="structeve_1_1ui_1_1ViewportState.html#afb4221d0a3363b15e93de43a5e3627f6">eve::ui::ViewportState::key</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fad37b1f6c0512e2118cee17fea015b699">eve::Rejected</a>, <a class="el" href="structeve_1_1ui_1_1ViewportState.html#a1fb134d1f586a68d99d0bfaa5225e697">eve::ui::ViewportState::textureId</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, and <a class="el" href="structeve_1_1ui_1_1ViewportState.html#aaee08f24e159b798861ee060372203d8">eve::ui::ViewportState::width</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UI.html#a9969397bc9115a4179f7a7f9ea65fa17">eve::ui::UI::viewportCanvas()</a>.</p>
+
+</div>
+</div>
+<a id="a73f95ddb771380476327f9776c18e8e1" name="a73f95ddb771380476327f9776c18e8e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73f95ddb771380476327f9776c18e8e1">&#9670;&#160;</a></span>findHost()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1ui.html#aba4a8024550f0736974b6ffbf2b3ecc7">UIHostHandle</a> eve::ui::UISystem::findHost </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lookup by Meta.name across the <a class="el" href="classeve_1_1ui_1_1UIHost.html" title="ECS mount point for one UI panel/screen. Subclass to attach UI to game entities, e....">UIHost</a> View. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed nullable host owned by the <a class="el" href="classeve_1_1ui_1_1UI.html" title="Declarative UI module (eve.UI).">UI</a> ECS world. @ownership <a class="el" href="classeve_1_1ui_1_1UISystem.html" title="EVENGINE_API_WORLD public API.">UISystem</a> does not own the host; callers must not delete it. @lifetime Valid until host destruction or ECS structural mutation. @thread Call on the <a class="el" href="classeve_1_1ui_1_1UI.html" title="Declarative UI module (eve.UI).">UI</a> thread. @reentrancy The lookup invokes no callbacks and is invalid across ECS mutation. </dd></dl>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="classeve_1_1ui_1_1UIHost.html#adc95e606214c703f5715ae14f10e4d29">eve::ui::UIHost::resolve()</a>, <a class="el" href="LightningStrike_8cpp.html#ad7cac446e43c98bdafd1146ef06963b7">tree</a>, and <a class="el" href="OceanSprayBindings_8cpp.html#a20f7a01c65e0cec1613314b7c3e174f2">view</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editor_1_1UiThemeEditor.html#aa0c50443b92cc5e6433ffb1b0a3f1ff6">eve::ui_editor::UiThemeEditor::applyPreviewHost()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a5abd7aedea8833f43e653f90c490dbcb">eve::ui::UI::findHost()</a>, and <a class="el" href="classeve_1_1ui_1_1Component.html#a7ee395e84a1a5274def845ad5e733cb5">eve::ui::Component::mountAs()</a>.</p>
+
+</div>
+</div>
+<a id="abe08afccb5516de2a10bc79dddf1dc4b" name="abe08afccb5516de2a10bc79dddf1dc4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe08afccb5516de2a10bc79dddf1dc4b">&#9670;&#160;</a></span>findHostByOwner()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1ui.html#aba4a8024550f0736974b6ffbf2b3ecc7">UIHostHandle</a> eve::ui::UISystem::findHostByOwner </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>ownerId</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Find the first host with Meta.ownerId equal to ownerId, or null. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed nullable host owned by the <a class="el" href="classeve_1_1ui_1_1UI.html" title="Declarative UI module (eve.UI).">UI</a> ECS world. @ownership <a class="el" href="classeve_1_1ui_1_1UISystem.html" title="EVENGINE_API_WORLD public API.">UISystem</a> does not own the host; callers must not delete it. @lifetime Valid until host destruction or ECS structural mutation. @thread Call on the <a class="el" href="classeve_1_1ui_1_1UI.html" title="Declarative UI module (eve.UI).">UI</a> thread. @reentrancy The lookup invokes no callbacks and is invalid across ECS mutation. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1ui_1_1UIHost.html#adc95e606214c703f5715ae14f10e4d29">eve::ui::UIHost::resolve()</a>, <a class="el" href="LightningStrike_8cpp.html#ad7cac446e43c98bdafd1146ef06963b7">tree</a>, and <a class="el" href="OceanSprayBindings_8cpp.html#a20f7a01c65e0cec1613314b7c3e174f2">view</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UI.html#a413f980a4ab698056f96ed1277ab156b">eve::ui::UI::findHostByOwner()</a>.</p>
+
+</div>
+</div>
+<a id="af82c880de0e84c6d42c58f55cb555492" name="af82c880de0e84c6d42c58f55cb555492"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af82c880de0e84c6d42c58f55cb555492">&#9670;&#160;</a></span>pendingEvents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1ui_1_1UIEvent.html">UIEvent</a> &gt; &amp; eve::ui::UISystem::pendingEvents </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pending events. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UI.html#a20de542faf3fc901c9a79bd38d0d141c">eve::ui::UI::dispatchEvents()</a>.</p>
+
+</div>
+</div>
+<a id="ab98285115d2481a48184050e9fc6562a" name="ab98285115d2481a48184050e9fc6562a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab98285115d2481a48184050e9fc6562a">&#9670;&#160;</a></span>render()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::ui::UISystem::render </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Walk all <a class="el" href="classeve_1_1ui_1_1UIHost.html" title="ECS mount point for one UI panel/screen. Subclass to attach UI to game entities, e....">UIHost</a> (+ subclasses) via ECS View. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="namespaceeve_1_1ui.html#ad40179e951f9da761864329e897873aa">eve::ui::applyThemeToImGui()</a>, <a class="el" href="namespaceeve_1_1ui.html#ae2b10f0fe17c19167e9a0d6d51b5b3e8ac1cd92f759a4190b12182ac2c6b568bf">eve::ui::Avoid</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="GraphicsParticles_8cpp.html#a1468de14d9d902d332a919bb846dc8f2">camera</a>, <a class="el" href="namespaceeve_1_1ui.html#ac960271d9f74b1533d9f10d26de2128faa19bd004fe62efa690c3b99e690293ce">eve::ui::Crowded</a>, <a class="el" href="SpawnAssetSavePanel_8cpp.html#a280013951fa2118432f75db30377019f">display</a>, <a class="el" href="Profile_8h.html#afb1a021433a7506983dc37028cab99cf">EV_PROFILE_MODULE</a>, <a class="el" href="namespaceeve_1_1ui_1_1detail.html#ae9899a41c48c41d51634a8b035c4a5bf">eve::ui::detail::flushPendingComponents()</a>, <a class="el" href="namespaceeve_1_1ui.html#aca6deec4f4097234d3bfed4ee935d065">eve::ui::globalTheme()</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="UIAutomationCapabilities_8cpp.html#a746317fdab8614a8048746f94bdacdab">host</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Blizzard_8cpp.html#a9cf53ea969f7eb15888a94dcdb8e6d2d">m0</a>, <a class="el" href="Blizzard_8cpp.html#a86428d3a194fd8d6a819f27a65d0a0d3">m1</a>, <a class="el" href="namespaceeve_1_1ui.html#a3fb118229d56e5a8dc4f457d9937d009">eve::ui::measureTree()</a>, <a class="el" href="classeve_1_1ui_1_1UIHost.html#adc95e606214c703f5715ae14f10e4d29">eve::ui::UIHost::resolve()</a>, <a class="el" href="RoadPresetDocument_8cpp.html#a81c8a7a43eff63cf5a8f8bd49bfb2617">resolved</a>, <a class="el" href="namespaceeve_1_1ui.html#a4bdf0dc96b24cc7a8231d960b3e10393">eve::ui::resolveWorldAnchorOverlaps()</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="ui_2EditorHost_8cpp.html#a5f710e8aae55f49281331e55cd4f1c45">theme</a>, <a class="el" href="LightningStrike_8cpp.html#ad7cac446e43c98bdafd1146ef06963b7">tree</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a20f7a01c65e0cec1613314b7c3e174f2">view</a>, <a class="el" href="Clouds_8cpp.html#a78f35a2a3d20e9d68f94a0ecd1e0a79c">w0</a>, <a class="el" href="Clouds_8cpp.html#ad3cb54c4caa0509d72e858be241aceab">w1</a>, and <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UI.html#a6d4127f4ea3c07723102e9448b8449fb">eve::ui::UI::beginFrameAndRender()</a>.</p>
+
+</div>
+</div>
+<a id="a3d3385f763cf488fe41fe304a29024ef" name="a3d3385f763cf488fe41fe304a29024ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d3385f763cf488fe41fe304a29024ef">&#9670;&#160;</a></span>setBackend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::ui::UISystem::setBackend </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1ui_1_1UIBackend.html">UIBackend</a> &amp;&#160;</td>
+          <td class="paramname"><em>backend</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the borrowed backend used for the current UI/render lifetime. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1ui_1_1UISystem.html#a6ee2fc0239bd71d57ec7831f512c3539">backend()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UI.html#a12c60df5f0b1760e563cb41f3c94a58a">eve::ui::UI::initBackend()</a>.</p>
+
+</div>
+</div>
+<a id="a261a3800309764919bcce95d65d2b605" name="a261a3800309764919bcce95d65d2b605"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a261a3800309764919bcce95d65d2b605">&#9670;&#160;</a></span>stats()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1ui_1_1UIStats.html">UIStats</a> &amp; eve::ui::UISystem::stats </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UI.html#a5d45b96c2d5f9fdb1aaca8a86ee87bef">eve::ui::UI::getStats()</a>.</p>
+
+</div>
+</div>
+<a id="a4aae9387f3c84a54ac9ed68dcd93069c" name="a4aae9387f3c84a54ac9ed68dcd93069c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4aae9387f3c84a54ac9ed68dcd93069c">&#9670;&#160;</a></span>viewportState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::reference_wrapper&lt; <a class="el" href="structeve_1_1ui_1_1ViewportState.html">ViewportState</a> &gt; &gt; eve::ui::UISystem::viewportState </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>hostName</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>nodeId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns viewport state for a host/node key when it exists. </p>
+<dl class="section return"><dt>Returns</dt><dd>A borrowed reference for this synchronous operation, or empty when absent. @ownership <a class="el" href="classeve_1_1ui_1_1UISystem.html" title="EVENGINE_API_WORLD public API.">UISystem</a> owns the state. @lifetime Valid until viewport removal, refresh, or render-state reset; do not retain it. @thread Call on the UI/render thread. </dd></dl>
+
+<p class="reference">References <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UI.html#a3bc6240624f218a723bdfca3e58907d2">eve::ui::UI::viewportActive()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a9969397bc9115a4179f7a7f9ea65fa17">eve::ui::UI::viewportCanvas()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a3149d1f636e7613954252a12b788755d">eve::ui::UI::viewportDragDX()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#addbce742ae62d186f6b8b89e31c00d7a">eve::ui::UI::viewportDragDY()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a74325bc048a020a9f124c92572003724">eve::ui::UI::viewportHovered()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a0868b79bf4a4193b199567dc19ef8715">eve::ui::UI::viewportMouseX()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#afc732c8648396534577f2d57aee34625">eve::ui::UI::viewportMouseY()</a>, and <a class="el" href="classeve_1_1ui_1_1UI.html#a78f744691acc2bced06a90d73e225bed">eve::ui::UI::viewportWheel()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/ui/<a class="el" href="UISystem_8h.html">UISystem.h</a></li>
+<li>src/modules/ui/<a class="el" href="UISystem_8cpp.html">UISystem.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/procgen/biome/editing/BiomeTarget.h File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_b9cecc0e175b6763f5f5f897464db2c3.html">procgen</a></li><li class="navelem"><a class="el" href="dir_5c73f2758a1b678d8c6baf415f8c1911.html">biome</a></li><li class="navelem"><a class="el" href="dir_a9f1e92a688ca16f517d91b6105039da.html">editing</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle"><div class="title">BiomeTarget.h File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;array&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;optional&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &quot;<a class="el" href="Export_8h.html">common/Export.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Uri_8h.html">common/Uri.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="EditableTarget_8h.html">editing/EditableTarget.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="EditingAuthority_8h.html">editing/EditingAuthority.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="EditingProperty_8h.html">editing/EditingProperty.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1biome__editing_1_1BiomeRegionConfiguration.html">eve::biome_editing::BiomeRegionConfiguration</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning region configuration at one published biome revision.  <a href="structeve_1_1biome__editing_1_1BiomeRegionConfiguration.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1biome__editing_1_1BiomeRegionBinding.html">eve::biome_editing::BiomeRegionBinding</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Region-owned weak binding to one biome runtime, automatically following successful publications. @ownership Owns only region identity, spatial URI and seed; never keeps the biome runtime alive. @lifetime <a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> destruction invalidates the binding; recreating the runtime requires explicit restoration. @thread Owner thread only, including destruction; no callbacks or ECS mutations.  <a href="classeve_1_1biome__editing_1_1BiomeRegionBinding.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1biome__editing_1_1BiomeAssetValue.html">eve::biome_editing::BiomeAssetValue</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable weighted asset entry in one biome layer.  <a href="structeve_1_1biome__editing_1_1BiomeAssetValue.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1biome__editing_1_1BiomeLayerValue.html">eve::biome_editing::BiomeLayerValue</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable authored biome layer referencing a spatial asset.  <a href="structeve_1_1biome__editing_1_1BiomeLayerValue.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html">eve::biome_editing::BiomeDocumentTarget</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Revisioned BiomeRules asset.  <a href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1biome__editing_1_1IBiomeSpatialResolver.html">eve::biome_editing::IBiomeSpatialResolver</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolves copied spatial domains for BiomeRules publication.  <a href="classeve_1_1biome__editing_1_1IBiomeSpatialResolver.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentRuntime.html">eve::biome_editing::BiomeDocumentRuntime</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Candidate-first BiomeRules generation.  <a href="classeve_1_1biome__editing_1_1BiomeDocumentRuntime.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1procgen" id="r_namespaceeve_1_1procgen"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html">eve::procgen</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1biome__editing" id="r_namespaceeve_1_1biome__editing"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html">eve::biome_editing</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:aeb04cc726bce8a45509f80272aab9c4b" id="r_aeb04cc726bce8a45509f80272aab9c4b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#aeb04cc726bce8a45509f80272aab9c4b">eve::biome_editing::CapabilityId</a> = <a class="el" href="namespaceeve_1_1editing.html#a80e450b5eb4cf0da7c013972cc572568">editing::CapabilityId</a></td></tr>
+<tr class="separator:aeb04cc726bce8a45509f80272aab9c4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6225c1784fcd0a54411c3ce2e02fa654" id="r_a6225c1784fcd0a54411c3ce2e02fa654"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a6225c1784fcd0a54411c3ce2e02fa654">eve::biome_editing::DiagnosticSeverity</a> = <a class="el" href="namespaceeve.html#a835e96ad5cbfc3e4c4c391a6d039e0c7">editing::DiagnosticSeverity</a></td></tr>
+<tr class="separator:a6225c1784fcd0a54411c3ce2e02fa654"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4857051469a2f8e09aa1c9513fab3aca" id="r_a4857051469a2f8e09aa1c9513fab3aca"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a4857051469a2f8e09aa1c9513fab3aca">eve::biome_editing::DomainOperation</a> = <a class="el" href="structeve_1_1editing_1_1DomainOperation.html">editing::DomainOperation</a></td></tr>
+<tr class="separator:a4857051469a2f8e09aa1c9513fab3aca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8661ebd8c0d40dc40245446efc93087f" id="r_a8661ebd8c0d40dc40245446efc93087f"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a8661ebd8c0d40dc40245446efc93087f">eve::biome_editing::EditRegion</a> = <a class="el" href="structeve_1_1editing_1_1EditRegion.html">editing::EditRegion</a></td></tr>
+<tr class="separator:a8661ebd8c0d40dc40245446efc93087f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b3b6d948b04c07d46a0ad0aacad8735" id="r_a8b3b6d948b04c07d46a0ad0aacad8735"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a8b3b6d948b04c07d46a0ad0aacad8735">eve::biome_editing::EditorDiagnostic</a> = <a class="el" href="namespaceeve_1_1editing.html#a2bc4edda3fe2aa99250094310f05eae9">editing::Diagnostic</a></td></tr>
+<tr class="separator:a8b3b6d948b04c07d46a0ad0aacad8735"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c79a611b4fe76dadb2a22bdb30d0135" id="r_a7c79a611b4fe76dadb2a22bdb30d0135"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a7c79a611b4fe76dadb2a22bdb30d0135">eve::biome_editing::EditorStatus</a> = <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597f">editing::Status</a></td></tr>
+<tr class="separator:a7c79a611b4fe76dadb2a22bdb30d0135"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adcb5a91a4fa968fb2999a2c802c2c42a" id="r_adcb5a91a4fa968fb2999a2c802c2c42a"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#adcb5a91a4fa968fb2999a2c802c2c42a">eve::biome_editing::EditorValue</a> = <a class="el" href="classeve_1_1editing_1_1Value.html">editing::Value</a></td></tr>
+<tr class="separator:adcb5a91a4fa968fb2999a2c802c2c42a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abaf62990572bc21cbf1ba872815d9cd6" id="r_abaf62990572bc21cbf1ba872815d9cd6"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#abaf62990572bc21cbf1ba872815d9cd6">eve::biome_editing::IDomainOperationTarget</a> = <a class="el" href="classeve_1_1editing_1_1IDomainOperationTarget.html">editing::IDomainOperationTarget</a></td></tr>
+<tr class="separator:abaf62990572bc21cbf1ba872815d9cd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4cf8f18329f372b3ab55c8ce46bd148e" id="r_a4cf8f18329f372b3ab55c8ce46bd148e"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a4cf8f18329f372b3ab55c8ce46bd148e">eve::biome_editing::IDomainOperationTargetStaging</a> = <a class="el" href="classeve_1_1editing_1_1IDomainOperationTargetStaging.html">editing::IDomainOperationTargetStaging</a></td></tr>
+<tr class="separator:a4cf8f18329f372b3ab55c8ce46bd148e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adce3736de82da1e01eec3321bce8f83b" id="r_adce3736de82da1e01eec3321bce8f83b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#adce3736de82da1e01eec3321bce8f83b">eve::biome_editing::IEditableTarget</a> = <a class="el" href="classeve_1_1editing_1_1IEditableTarget.html">editing::IEditableTarget</a></td></tr>
+<tr class="separator:adce3736de82da1e01eec3321bce8f83b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a62792e3c7ab42c9447e8c2a03c63ae08" id="r_a62792e3c7ab42c9447e8c2a03c63ae08"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a62792e3c7ab42c9447e8c2a03c63ae08">eve::biome_editing::IEditingSnapshotProvider</a> = <a class="el" href="classeve_1_1editing_1_1IEditingSnapshotProvider.html">editing::IEditingSnapshotProvider</a></td></tr>
+<tr class="separator:a62792e3c7ab42c9447e8c2a03c63ae08"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd7166f795f4b02a5894e8f779492bd7" id="r_acd7166f795f4b02a5894e8f779492bd7"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#acd7166f795f4b02a5894e8f779492bd7">eve::biome_editing::IPropertyProvider</a> = <a class="el" href="classeve_1_1editing_1_1IPropertyProvider.html">editing::IPropertyProvider</a></td></tr>
+<tr class="separator:acd7166f795f4b02a5894e8f779492bd7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa173f0d1a0d6166e089dcfa7f402590" id="r_aaa173f0d1a0d6166e089dcfa7f402590"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#aaa173f0d1a0d6166e089dcfa7f402590">eve::biome_editing::ObjectId</a> = <a class="el" href="namespaceeve_1_1editing.html#a2d916283d8333abd61ff13f34344f5d6">editing::ObjectId</a></td></tr>
+<tr class="separator:aaa173f0d1a0d6166e089dcfa7f402590"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0015b6bf46cf82445a43077a46eac934" id="r_a0015b6bf46cf82445a43077a46eac934"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a0015b6bf46cf82445a43077a46eac934">eve::biome_editing::PropertyDescriptor</a> = <a class="el" href="structeve_1_1editing_1_1PropertyDescriptor.html">editing::PropertyDescriptor</a></td></tr>
+<tr class="separator:a0015b6bf46cf82445a43077a46eac934"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0049d343b9c8d981e9561bcdc696c333" id="r_a0049d343b9c8d981e9561bcdc696c333"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a0049d343b9c8d981e9561bcdc696c333">eve::biome_editing::PropertyFlag</a> = <a class="el" href="namespaceeve_1_1editing.html#a6b666ee248ddad9eae1806fb3fc78818">editing::PropertyFlag</a></td></tr>
+<tr class="separator:a0049d343b9c8d981e9561bcdc696c333"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e9896cf9e08ad076124b660b2759302" id="r_a8e9896cf9e08ad076124b660b2759302"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a8e9896cf9e08ad076124b660b2759302">eve::biome_editing::PropertyPath</a> = <a class="el" href="classeve_1_1editing_1_1PropertyPath.html">editing::PropertyPath</a></td></tr>
+<tr class="separator:a8e9896cf9e08ad076124b660b2759302"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f80abdccac35bf897dd8fc0aa512600" id="r_a4f80abdccac35bf897dd8fc0aa512600"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a4f80abdccac35bf897dd8fc0aa512600">eve::biome_editing::PropertyReadResult</a> = <a class="el" href="structeve_1_1editing_1_1PropertyReadResult.html">editing::PropertyReadResult</a></td></tr>
+<tr class="separator:a4f80abdccac35bf897dd8fc0aa512600"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a222c0ef767ef89b9471baa9d283623a1" id="r_a222c0ef767ef89b9471baa9d283623a1"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a222c0ef767ef89b9471baa9d283623a1">eve::biome_editing::PropertyReadState</a> = <a class="el" href="namespaceeve_1_1editing.html#adf7f3c9a6b52b9fef00e69977bcc967c">editing::PropertyReadState</a></td></tr>
+<tr class="separator:a222c0ef767ef89b9471baa9d283623a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51671c1029b2b29f7a34e3b4c3d3b6fe" id="r_a51671c1029b2b29f7a34e3b4c3d3b6fe"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a51671c1029b2b29f7a34e3b4c3d3b6fe">eve::biome_editing::PropertySchema</a> = <a class="el" href="structeve_1_1editing_1_1PropertySchema.html">editing::PropertySchema</a></td></tr>
+<tr class="separator:a51671c1029b2b29f7a34e3b4c3d3b6fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaca6d04b4e01102ce5137d10a8ecf3a8" id="r_aaca6d04b4e01102ce5137d10a8ecf3a8"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#aaca6d04b4e01102ce5137d10a8ecf3a8">eve::biome_editing::PropertySetMode</a> = <a class="el" href="namespaceeve_1_1editing.html#a642f65bf61b271dc4b599f4069b93060">editing::PropertySetMode</a></td></tr>
+<tr class="separator:aaca6d04b4e01102ce5137d10a8ecf3a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7cb1543909111fcbb3072937093d52f7" id="r_a7cb1543909111fcbb3072937093d52f7"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a7cb1543909111fcbb3072937093d52f7">eve::biome_editing::PropertyType</a> = <a class="el" href="namespaceeve_1_1editing.html#a5e6cdd7dff35e738999feb5c8a4df311">editing::PropertyType</a></td></tr>
+<tr class="separator:a7cb1543909111fcbb3072937093d52f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afcfddd1718fb44557c9b79db80d5c629" id="r_afcfddd1718fb44557c9b79db80d5c629"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#afcfddd1718fb44557c9b79db80d5c629">eve::biome_editing::Revision</a> = <a class="el" href="namespaceeve_1_1editing.html#a016bb7e827fad22a647b2c269348f3e8">editing::Revision</a></td></tr>
+<tr class="separator:afcfddd1718fb44557c9b79db80d5c629"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acbad62d561514b6532af741423dd56c2" id="r_acbad62d561514b6532af741423dd56c2"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#acbad62d561514b6532af741423dd56c2">eve::biome_editing::RuleId</a> = <a class="el" href="namespaceeve_1_1editing.html#a637962b2b7ca12ca9c3416d6fd5f2b1b">editing::RuleId</a></td></tr>
+<tr class="separator:acbad62d561514b6532af741423dd56c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f99ad252f4753439e09bd591e17548a" id="r_a9f99ad252f4753439e09bd591e17548a"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a9f99ad252f4753439e09bd591e17548a">eve::biome_editing::SelectionSnapshot</a> = <a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html">editing::SelectionSnapshot</a></td></tr>
+<tr class="separator:a9f99ad252f4753439e09bd591e17548a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a68390f821544ad9ebec5a6e29773c32f" id="r_a68390f821544ad9ebec5a6e29773c32f"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a68390f821544ad9ebec5a6e29773c32f">eve::biome_editing::TargetDescriptor</a> = <a class="el" href="structeve_1_1editing_1_1TargetDescriptor.html">editing::TargetDescriptor</a></td></tr>
+<tr class="separator:a68390f821544ad9ebec5a6e29773c32f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a26697ed7be57f08d7f4a7ef783184a9e" id="r_a26697ed7be57f08d7f4a7ef783184a9e"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a26697ed7be57f08d7f4a7ef783184a9e">eve::biome_editing::TargetId</a> = <a class="el" href="namespaceeve_1_1editing.html#a2b0f525a0b733bb08ccf8109b114213b">editing::TargetId</a></td></tr>
+<tr class="separator:a26697ed7be57f08d7f4a7ef783184a9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a668a0fabed7408a0fa9230fda372fadc" id="r_a668a0fabed7408a0fa9230fda372fadc"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a668a0fabed7408a0fa9230fda372fadc">eve::biome_editing::BiomeSchemes</a> = std::array&lt; std::optional&lt; <a class="el" href="classeve_1_1ResourceUri.html">eve::ResourceUri</a> &gt;, 6 &gt;</td></tr>
+<tr class="memdesc:a668a0fabed7408a0fa9230fda372fadc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning references, not copies of mutable domain configurations; null means unassigned.  <br /></td></tr>
+<tr class="separator:a668a0fabed7408a0fa9230fda372fadc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:aee8bf451359b94a4e89ba87f4537d1af" id="r_aee8bf451359b94a4e89ba87f4537d1af"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#aee8bf451359b94a4e89ba87f4537d1af">eve::biome_editing::BiomeSchemeKind</a> { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1biome__editing.html#aee8bf451359b94a4e89ba87f4537d1afaf460cdc8aef294faf9dbaa2ed67200e0">eve::biome_editing::Monsters</a>
+, <a class="el" href="namespaceeve_1_1biome__editing.html#aee8bf451359b94a4e89ba87f4537d1afa338b6e271aed5a56a48fa1fe89dbaaf6">eve::biome_editing::Animals</a>
+, <a class="el" href="namespaceeve_1_1biome__editing.html#aee8bf451359b94a4e89ba87f4537d1afacc63c46eceffec53ae2c3c617b4a1fa6">eve::biome_editing::Plants</a>
+, <a class="el" href="namespaceeve_1_1biome__editing.html#aee8bf451359b94a4e89ba87f4537d1afaaa0d528ba11ea1485d466dfe1ea40819">eve::biome_editing::Surface</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1biome__editing.html#aee8bf451359b94a4e89ba87f4537d1afa1441df6b1c10f910ccdc400e40b5fce9">eve::biome_editing::Weather</a>
+, <a class="el" href="namespaceeve_1_1biome__editing.html#aee8bf451359b94a4e89ba87f4537d1afacd56a9c68c3b6503ccfb283c81775b07">eve::biome_editing::Fog</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:aee8bf451359b94a4e89ba87f4537d1af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fixed domain slots; each URI names a scheme owned by that domain.  <a href="namespaceeve_1_1biome__editing.html#aee8bf451359b94a4e89ba87f4537d1af">More...</a><br /></td></tr>
+<tr class="separator:aee8bf451359b94a4e89ba87f4537d1af"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a4d358eec658572de7071993ad3a4e6c9" id="r_a4d358eec658572de7071993ad3a4e6c9"><td class="memItemLeft" align="right" valign="top">constexpr std::array&lt; std::string_view, 6 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1biome__editing.html#a4d358eec658572de7071993ad3a4e6c9">eve::biome_editing::biomeSchemeNames</a></td></tr>
+<tr class="memdesc:a4d358eec658572de7071993ad3a4e6c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Canonical codec/property names in BiomeSchemeKind order.  <br /></td></tr>
+<tr class="separator:a4d358eec658572de7071993ad3a4e6c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

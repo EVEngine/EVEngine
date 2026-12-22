@@ -1,0 +1,466 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::gpuagents::detail Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1gpuagents.html">gpuagents</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1gpuagents_1_1detail.html">detail</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::gpuagents::detail Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1gpuagents_1_1detail_1_1NeighborAccum.html">NeighborAccum</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structeve_1_1gpuagents_1_1detail_1_1NeighborAccum.html" title="NeighborAccum public API.">NeighborAccum</a> public API.  <a href="structeve_1_1gpuagents_1_1detail_1_1NeighborAccum.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a4531283f32265d01efd14f635436dec6" id="r_a4531283f32265d01efd14f635436dec6"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents_1_1detail.html#a4531283f32265d01efd14f635436dec6">compactWeight</a> (float dist, float <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>)</td></tr>
+<tr class="memdesc:a4531283f32265d01efd14f635436dec6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compact-support radial weight <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w(q)</a>=(1-q)^2 for q in [0,1).  <br /></td></tr>
+<tr class="separator:a4531283f32265d01efd14f635436dec6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57dd5ed9bb6019286a96d04f86cd3557" id="r_a57dd5ed9bb6019286a96d04f86cd3557"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents_1_1detail.html#a57dd5ed9bb6019286a96d04f86cd3557">isInFieldOfView</a> (const glm::vec3 &amp;<a class="el" href="VehicleTires3D_8cpp.html#a41694d5f784f19074af5a03f8c929abd">forward</a>, const glm::vec3 &amp;toNeighbor, float fovDegrees)</td></tr>
+<tr class="memdesc:a57dd5ed9bb6019286a96d04f86cd3557"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when neighbor direction is inside a forward cone (degrees).  <br /></td></tr>
+<tr class="separator:a57dd5ed9bb6019286a96d04f86cd3557"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af932eacf94a650b74db65a67927ab804" id="r_af932eacf94a650b74db65a67927ab804"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1gpuagents_1_1detail_1_1NeighborAccum.html">NeighborAccum</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents_1_1detail.html#af932eacf94a650b74db65a67927ab804">gatherNeighbors</a> (std::span&lt; const <a class="el" href="structeve_1_1gpuagents_1_1AgentState.html">AgentState</a> &gt; agents, int selfIndex, const glm::vec3 &amp;<a class="el" href="VehicleTires3D_8cpp.html#a41694d5f784f19074af5a03f8c929abd">forward</a>, float sepR, float cohR, float aliR, float fovDeg, int maxSamples)</td></tr>
+<tr class="memdesc:af932eacf94a650b74db65a67927ab804"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gather neighborhood forces with compact weights and FOV / sample caps.  <br /></td></tr>
+<tr class="separator:af932eacf94a650b74db65a67927ab804"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ea20e7dfb21a6d6536d43867dbc7951" id="r_a8ea20e7dfb21a6d6536d43867dbc7951"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents_1_1detail.html#a8ea20e7dfb21a6d6536d43867dbc7951">markerForce</a> (const glm::vec3 &amp;<a class="el" href="UdpLink_8cpp.html#a5438a597ee291f523ae04a9fe355924f">pos</a>, const std::vector&lt; <a class="el" href="structeve_1_1gpuagents_1_1EnvironmentMarker.html">EnvironmentMarker</a> &gt; &amp;<a class="el" href="LegacyAnimationImporter_8cpp.html#a34b5f68b115e758a2074c7f677434f08">markers</a>, bool attract)</td></tr>
+<tr class="memdesc:a8ea20e7dfb21a6d6536d43867dbc7951"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marker force.  <br /></td></tr>
+<tr class="separator:a8ea20e7dfb21a6d6536d43867dbc7951"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb567ba041dba3fc0bb5e230ac6cf512" id="r_aeb567ba041dba3fc0bb5e230ac6cf512"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1gpuagents_1_1detail.html#aeb567ba041dba3fc0bb5e230ac6cf512">integrateBoid</a> (<a class="el" href="structeve_1_1gpuagents_1_1AgentState.html">AgentState</a> &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, const <a class="el" href="structeve_1_1gpuagents_1_1AgentState.html">AgentState</a> &amp;in, glm::vec3 accel, float <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, float maxAccel, float maxSpeed, float maxHTurn, float maxVTurn)</td></tr>
+<tr class="memdesc:aeb567ba041dba3fc0bb5e230ac6cf512"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clamp acceleration then integrate semi-implicit Euler with turn-rate limits.  <br /></td></tr>
+<tr class="separator:aeb567ba041dba3fc0bb5e230ac6cf512"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="a4531283f32265d01efd14f635436dec6" name="a4531283f32265d01efd14f635436dec6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4531283f32265d01efd14f635436dec6">&#9670;&#160;</a></span>compactWeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::gpuagents::detail::compactWeight </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dist</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>radius</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compact-support radial weight <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w(q)</a>=(1-q)^2 for q in [0,1). </p>
+
+<p class="reference">References <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, and <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1gpuagents_1_1detail.html#af932eacf94a650b74db65a67927ab804">gatherNeighbors()</a>, <a class="el" href="namespaceeve_1_1gpuagents_1_1detail.html#a8ea20e7dfb21a6d6536d43867dbc7951">markerForce()</a>, and <a class="el" href="classeve_1_1gpuagents_1_1LifeNetworkSolver.html#a7b2380d2e39b2a41c97d4b110b4c2f58">eve::gpuagents::LifeNetworkSolver::step()</a>.</p>
+
+</div>
+</div>
+<a id="af932eacf94a650b74db65a67927ab804" name="af932eacf94a650b74db65a67927ab804"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af932eacf94a650b74db65a67927ab804">&#9670;&#160;</a></span>gatherNeighbors()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1gpuagents_1_1detail_1_1NeighborAccum.html">NeighborAccum</a> eve::gpuagents::detail::gatherNeighbors </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1gpuagents_1_1AgentState.html">AgentState</a> &gt;&#160;</td>
+          <td class="paramname"><em>agents</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>selfIndex</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>forward</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>sepR</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>cohR</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>aliR</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>fovDeg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>maxSamples</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gather neighborhood forces with compact weights and FOV / sample caps. </p>
+
+<p class="reference">References <a class="el" href="ArcaneMissiles_8cpp.html#a3f5829fb406b1eb98443802e65c97fc5">acc</a>, <a class="el" href="namespaceeve_1_1gpuagents_1_1detail.html#a4531283f32265d01efd14f635436dec6">compactWeight()</a>, <a class="el" href="VehicleTires3D_8cpp.html#a41694d5f784f19074af5a03f8c929abd">forward</a>, <a class="el" href="namespaceeve_1_1gpuagents_1_1detail.html#a57dd5ed9bb6019286a96d04f86cd3557">isInFieldOfView()</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#acdae2484d6ee7eafc48f1fb62fbea1cc">velocity</a>, and <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1gpuagents_1_1BirdSolver.html#aca9d8c82871b1c5f7907cfa75fa68b04">eve::gpuagents::BirdSolver::step()</a>, and <a class="el" href="classeve_1_1gpuagents_1_1FishSolver.html#a68e403b0ebb1c8e6eb7aa7b352bc1928">eve::gpuagents::FishSolver::step()</a>.</p>
+
+</div>
+</div>
+<a id="aeb567ba041dba3fc0bb5e230ac6cf512" name="aeb567ba041dba3fc0bb5e230ac6cf512"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb567ba041dba3fc0bb5e230ac6cf512">&#9670;&#160;</a></span>integrateBoid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::gpuagents::detail::integrateBoid </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1gpuagents_1_1AgentState.html">AgentState</a> &amp;&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1gpuagents_1_1AgentState.html">AgentState</a> &amp;&#160;</td>
+          <td class="paramname"><em>in</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec3&#160;</td>
+          <td class="paramname"><em>accel</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxAccel</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxSpeed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxHTurn</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxVTurn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clamp acceleration then integrate semi-implicit Euler with turn-rate limits. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1gpuagents_1_1AgentState.html#ae45cc5538793c45ae7703482115eed5a">eve::gpuagents::AgentState::age</a>, <a class="el" href="structeve_1_1gpuagents_1_1AgentState.html#a8549aa034b7284c4176df4765e52b61a">eve::gpuagents::AgentState::alive</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="namespaceeve_1_1gpuagents.html#a51eee83a5321bce22156a4398d89e0fc">eve::gpuagents::lookRotation()</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="structeve_1_1gpuagents_1_1AgentState.html#aa1dab67ff4ad8b84747c09bdaa58d38c">eve::gpuagents::AgentState::position</a>, <a class="el" href="CollectBurst_8cpp.html#a6dc6e6f3c75c509ce943163afb5dade7">speed</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, and <a class="el" href="structeve_1_1gpuagents_1_1AgentState.html#a17cbce90eb5670e8ded03fd6daa579f6">eve::gpuagents::AgentState::velocity</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1gpuagents_1_1FishSolver.html#a68e403b0ebb1c8e6eb7aa7b352bc1928">eve::gpuagents::FishSolver::step()</a>.</p>
+
+</div>
+</div>
+<a id="a57dd5ed9bb6019286a96d04f86cd3557" name="a57dd5ed9bb6019286a96d04f86cd3557"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57dd5ed9bb6019286a96d04f86cd3557">&#9670;&#160;</a></span>isInFieldOfView()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::gpuagents::detail::isInFieldOfView </td>
+          <td>(</td>
+          <td class="paramtype">const glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>forward</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>toNeighbor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>fovDegrees</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when neighbor direction is inside a forward cone (degrees). </p>
+<p>Dot.</p>
+
+<p class="reference">References <a class="el" href="VehicleTires3D_8cpp.html#a41694d5f784f19074af5a03f8c929abd">forward</a>, and <a class="el" href="Freeze_8cpp.html#ad4bd51cdbe6ba41894905207ed94974f">len</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1gpuagents_1_1detail.html#af932eacf94a650b74db65a67927ab804">gatherNeighbors()</a>.</p>
+
+</div>
+</div>
+<a id="a8ea20e7dfb21a6d6536d43867dbc7951" name="a8ea20e7dfb21a6d6536d43867dbc7951"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ea20e7dfb21a6d6536d43867dbc7951">&#9670;&#160;</a></span>markerForce()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 eve::gpuagents::detail::markerForce </td>
+          <td>(</td>
+          <td class="paramtype">const glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>pos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structeve_1_1gpuagents_1_1EnvironmentMarker.html">EnvironmentMarker</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>markers</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>attract</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Marker force. </p>
+<p>F.</p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1gpuagents_1_1detail.html#a4531283f32265d01efd14f635436dec6">compactWeight()</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="ActionGuidePack_8cpp.html#ac92982379801b37a18b5ef8cccba0e6b">m</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a34b5f68b115e758a2074c7f677434f08">markers</a>, <a class="el" href="UdpLink_8cpp.html#a5438a597ee291f523ae04a9fe355924f">pos</a>, and <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1gpuagents_1_1BirdSolver.html#aca9d8c82871b1c5f7907cfa75fa68b04">eve::gpuagents::BirdSolver::step()</a>, and <a class="el" href="classeve_1_1gpuagents_1_1FishSolver.html#a68e403b0ebb1c8e6eb7aa7b352bc1928">eve::gpuagents::FishSolver::step()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

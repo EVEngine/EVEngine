@@ -1,0 +1,217 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editor::RuntimeEditorPublisher Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editor.html">editor</a></li><li class="navelem"><a class="el" href="classeve_1_1editor_1_1RuntimeEditorPublisher.html">RuntimeEditorPublisher</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1editor_1_1RuntimeEditorPublisher-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editor::RuntimeEditorPublisher Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Validates an explicit manifest and resolves its runtime dependency closure.  
+ <a href="classeve_1_1editor_1_1RuntimeEditorPublisher.html#details">More...</a></p>
+
+<p><code>#include &lt;EditorRuntimeManifest.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a60ebd9627055c77e06a23d5cc3306051" id="r_a60ebd9627055c77e06a23d5cc3306051"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1RuntimeEditorPackage.html">RuntimeEditorPackage</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1RuntimeEditorPublisher.html#a60ebd9627055c77e06a23d5cc3306051">publish</a> (const <a class="el" href="structeve_1_1editor_1_1RuntimeEditorManifest.html">RuntimeEditorManifest</a> &amp;<a class="el" href="PluginProject_8cpp.html#a492aada9f46abbe067afe0501844a5fb">manifest</a>, const <a class="el" href="classeve_1_1editor_1_1EditorCommandService.html">EditorCommandService</a> &amp;<a class="el" href="VegetationPreset_8cpp.html#a9adc8157fafdeebb0f2a513f628b4f87">commands</a>, const <a class="el" href="classeve_1_1editor_1_1EditorExtensionRegistry.html">EditorExtensionRegistry</a> &amp;extensions, const <a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html">MemoryAssetDatabase</a> &amp;assets) const</td></tr>
+<tr class="memdesc:a60ebd9627055c77e06a23d5cc3306051"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build a deny-by-default runtime package.  <br /></td></tr>
+<tr class="separator:a60ebd9627055c77e06a23d5cc3306051"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Validates an explicit manifest and resolves its runtime dependency closure. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a60ebd9627055c77e06a23d5cc3306051" name="a60ebd9627055c77e06a23d5cc3306051"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60ebd9627055c77e06a23d5cc3306051">&#9670;&#160;</a></span>publish()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1RuntimeEditorPackage.html">RuntimeEditorPackage</a> &gt; eve::editor::RuntimeEditorPublisher::publish </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1RuntimeEditorManifest.html">RuntimeEditorManifest</a> &amp;&#160;</td>
+          <td class="paramname"><em>manifest</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1editor_1_1EditorCommandService.html">EditorCommandService</a> &amp;&#160;</td>
+          <td class="paramname"><em>commands</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1editor_1_1EditorExtensionRegistry.html">EditorExtensionRegistry</a> &amp;&#160;</td>
+          <td class="paramname"><em>extensions</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html">MemoryAssetDatabase</a> &amp;&#160;</td>
+          <td class="paramname"><em>assets</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Build a deny-by-default runtime package. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">manifest</td><td>Explicit components and root assets selected by the game. </td></tr>
+    <tr><td class="paramname">commands</td><td>Command registry used to validate command identities. </td></tr>
+    <tr><td class="paramname">extensions</td><td>Extension registry used to resolve presentation metadata. </td></tr>
+    <tr><td class="paramname">assets</td><td>Asset index used to close hard/build/soft runtime dependencies. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A package or a diagnostic when any selected identity is unavailable. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1editor_1_1HostProfile.html#accd7322be9a571425c75d75d435f28a8">eve::editor::HostProfile::allowCommand()</a>, <a class="el" href="namespaceeve_1_1editor.html#a85636c9a74c906f9fd6dc715e7db1ff5a88c78fbdbc840a044dafc723e24aca63">eve::editor::ArbitraryScript</a>, <a class="el" href="structeve_1_1editor_1_1RuntimeEditorPackage.html#a4804b849080b9e5ab3c422ca1c529089">eve::editor::RuntimeEditorPackage::assetClosure</a>, <a class="el" href="namespaceeve_1_1editor.html#a85636c9a74c906f9fd6dc715e7db1ff5aad673d7881a2cf3195c56131f59643c8">eve::editor::BuildCook</a>, <a class="el" href="VegetationPreset_8cpp.html#a9adc8157fafdeebb0f2a513f628b4f87">commands</a>, <a class="el" href="structeve_1_1editor_1_1RuntimeEditorPackage.html#a28e0a991593f651829338e975230e28e">eve::editor::RuntimeEditorPackage::commands</a>, <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="namespaceeve_1_1editor.html#a85636c9a74c906f9fd6dc715e7db1ff5ab1b814e6bc1d0273f27e12f84003998d">eve::editor::DebugOverride</a>, <a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#aeaea4f29c8e7fd9df9f67f767efc3546">eve::editor::MemoryAssetDatabase::dependencies()</a>, <a class="el" href="AssetCommand_8cpp.html#a834ec2851d25006c87763cec4bedd900">descriptor</a>, <a class="el" href="namespaceeve_1_1editor.html#a1524229aacec65901880d543bcbfe330adcce482edd4952b5db985648edea26a0">eve::editor::EditorOnly</a>, <a class="el" href="classeve_1_1editor_1_1MemoryAssetDatabase.html#a2c2c696d4c75a8e6c1817127777e0ed9">eve::editor::MemoryAssetDatabase::find()</a>, <a class="el" href="classeve_1_1editor_1_1HostProfile.html#a831a35b9ec148aefc73ece2f05048102">eve::editor::HostProfile::hasFeatures()</a>, <a class="el" href="PluginProject_8cpp.html#a492aada9f46abbe067afe0501844a5fb">manifest</a>, <a class="el" href="namespaceeve_1_1editor.html#a85636c9a74c906f9fd6dc715e7db1ff5a6adf97f83acf6453d4a6a4b1070f3754">eve::editor::None</a>, <a class="el" href="classeve_1_1editor_1_1EditorExtensionRegistry.html#abcd1d536a5e1057aed3250f64c18fadc">eve::editor::EditorExtensionRegistry::palettes()</a>, <a class="el" href="structeve_1_1editor_1_1RuntimeEditorPackage.html#ae73670fed95622586548a27ea722109f">eve::editor::RuntimeEditorPackage::palettes</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a1dc9a436abd54baca15824359de55d16">pending</a>, <a class="el" href="structeve_1_1editor_1_1RuntimeEditorPackage.html#a66c473562043fdb3be3d824b75e8ebb9">eve::editor::RuntimeEditorPackage::profile</a>, <a class="el" href="classeve_1_1editor_1_1EditorExtensionRegistry.html#aa4554563c4d31f6142564ec16bb3930c">eve::editor::EditorExtensionRegistry::rules()</a>, <a class="el" href="structeve_1_1editor_1_1RuntimeEditorPackage.html#ac39c48e3492104b75e9070a05c740a34">eve::editor::RuntimeEditorPackage::rules</a>, <a class="el" href="classeve_1_1editor_1_1HostProfile.html#a0a023a79464f35f563c038d37438ad62">eve::editor::HostProfile::runtimeBuilder()</a>, <a class="el" href="AnimationClipPreview_8cpp.html#a01e96676554675519ff3fe08ef33ddb1">selected</a>, <a class="el" href="classeve_1_1editor_1_1HostProfile.html#a64a87bca710cdb83bfbd8f8bf7e5635c">eve::editor::HostProfile::setAllowAllCommands()</a>, <a class="el" href="classeve_1_1editor_1_1HostProfile.html#a897acc7e9a2a1fefd5f5dac857cb3e0a">eve::editor::HostProfile::setFeatures()</a>, <a class="el" href="classeve_1_1editor_1_1HostProfile.html#a12d44d8f3f7412d209cbd8a69d58e12e">eve::editor::HostProfile::setMaxPayloadBytes()</a>, <a class="el" href="namespaceeve_1_1editor.html#a1524229aacec65901880d543bcbfe330af31bbdd1b3e85bccd652680e16935819">eve::editor::Source</a>, <a class="el" href="namespaceeve_1_1editor.html#a85636c9a74c906f9fd6dc715e7db1ff5a034f82f1623c1a0161ea5d962aee2d86">eve::editor::SourceAssets</a>, <a class="el" href="namespaceeve_1_1editor.html#a85636c9a74c906f9fd6dc715e7db1ff5a2c476631489fbff611b404a2f1e8499c">eve::editor::SourceControl</a>, <a class="el" href="classeve_1_1editor_1_1EditorExtensionRegistry.html#a742f5ca1a50be66bb52a9bc455126f9c">eve::editor::EditorExtensionRegistry::tools()</a>, <a class="el" href="structeve_1_1editor_1_1RuntimeEditorPackage.html#a75d11fb346d0e3164437d6081175db9f">eve::editor::RuntimeEditorPackage::tools</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/editor/<a class="el" href="EditorRuntimeManifest_8h.html">EditorRuntimeManifest.h</a></li>
+<li>src/modules/editor/<a class="el" href="EditorPropertyPresenter_8cpp.html">EditorPropertyPresenter.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rpg::RPGActionDamageSink Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rpg.html">rpg</a></li><li class="navelem"><a class="el" href="classeve_1_1rpg_1_1RPGActionDamageSink.html">RPGActionDamageSink</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1rpg_1_1RPGActionDamageSink-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rpg::RPGActionDamageSink Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Scoped action damage provider using <a class="el" href="classeve_1_1rpg_1_1RPG.html" title="RPG 模块（eve.RPG）：Actor 工厂 + 定义注册 + 帧调度 + 事件缓存。">RPG</a> Vitals as the sole health authority. @ownership Host owns this nonmovable sink and the resolver's captured mapping. @lifetime Destroy the sink before captured owners; actor destruction is handle-checked. @thread Create, dispatch, poll and destroy on the simulation owner thread. @reentrancy Resolver calls are synchronous without locks and must not reenter.  
+ <a href="classeve_1_1rpg_1_1RPGActionDamageSink.html#details">More...</a></p>
+
+<p><code>#include &lt;ActionDamageSink.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::rpg::RPGActionDamageSink:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1rpg_1_1RPGActionDamageSink.png" usemap="#eve::rpg::RPGActionDamageSink_map" alt=""/>
+  <map id="eve::rpg::RPGActionDamageSink_map" name="eve::rpg::RPGActionDamageSink_map">
+<area href="classeve_1_1action_1_1IActionDamageSink.html" title="Optional target-domain adapter for timeline damage." alt="eve::action::IActionDamageSink" shape="rect" coords="0,0,195,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg_1_1RPGActionDamageSink_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a230a11b4c36bd4df2e802425450f2d16" id="r_a230a11b4c36bd4df2e802425450f2d16"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1RPGActionDamageSink.html#a230a11b4c36bd4df2e802425450f2d16">RPGActionDamageSink</a> (<a class="el" href="namespaceeve_1_1rpg.html#a5ba8c26bf8c7d2e04f4f8274c00471db">RPGDamageResolver</a> resolver)</td></tr>
+<tr class="memdesc:a230a11b4c36bd4df2e802425450f2d16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register a provider with an owning callback; an empty callback accepts no targets.  <br /></td></tr>
+<tr class="separator:a230a11b4c36bd4df2e802425450f2d16"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1c66c160a32c1039ad3445ecde12223" id="r_ab1c66c160a32c1039ad3445ecde12223"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1RPGActionDamageSink.html#ab1c66c160a32c1039ad3445ecde12223">~RPGActionDamageSink</a> () override</td></tr>
+<tr class="memdesc:ab1c66c160a32c1039ad3445ecde12223"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregister before releasing transient receipts and the resolver.  <br /></td></tr>
+<tr class="separator:ab1c66c160a32c1039ad3445ecde12223"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a3608d9f076921874dc5175c387fc98" id="r_a9a3608d9f076921874dc5175c387fc98"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1RPGActionDamageSink.html#a9a3608d9f076921874dc5175c387fc98">RPGActionDamageSink</a> (const <a class="el" href="classeve_1_1rpg_1_1RPGActionDamageSink.html">RPGActionDamageSink</a> &amp;)=delete</td></tr>
+<tr class="separator:a9a3608d9f076921874dc5175c387fc98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1d8a9a497ddf55dd787c18ec8a99e13" id="r_ad1d8a9a497ddf55dd787c18ec8a99e13"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rpg_1_1RPGActionDamageSink.html">RPGActionDamageSink</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1RPGActionDamageSink.html#ad1d8a9a497ddf55dd787c18ec8a99e13">operator=</a> (const <a class="el" href="classeve_1_1rpg_1_1RPGActionDamageSink.html">RPGActionDamageSink</a> &amp;)=delete</td></tr>
+<tr class="separator:ad1d8a9a497ddf55dd787c18ec8a99e13"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e1459a333fe779c142d38120582643c" id="r_a5e1459a333fe779c142d38120582643c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1RPGActionDamageSink.html#a5e1459a333fe779c142d38120582643c">supports</a> (ecs::EntityHandle <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>) const override</td></tr>
+<tr class="memdesc:a5e1459a333fe779c142d38120582643c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query the host mapping and current ECS generation without mutation.  <br /></td></tr>
+<tr class="separator:a5e1459a333fe779c142d38120582643c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4bec828ea0af91709f0acc78bba81e06" id="r_a4bec828ea0af91709f0acc78bba81e06"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1RPGActionDamageSink.html#a4bec828ea0af91709f0acc78bba81e06">apply</a> (const <a class="el" href="structeve_1_1action_1_1ActionDamageBinding.html">action::ActionDamageBinding</a> &amp;<a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, const <a class="el" href="structeve_1_1action_1_1ActionNotifyContext.html">action::ActionNotifyContext</a> &amp;<a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>) override</td></tr>
+<tr class="memdesc:a4bec828ea0af91709f0acc78bba81e06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settle one timeline hit against authoritative hp and queue its committed receipt.  <br /></td></tr>
+<tr class="separator:a4bec828ea0af91709f0acc78bba81e06"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75773b82fc5b9229b6823dcf133a02b6" id="r_a75773b82fc5b9229b6823dcf133a02b6"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1rpg_1_1RPGActionDamageReceipt.html">RPGActionDamageReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1RPGActionDamageSink.html#a75773b82fc5b9229b6823dcf133a02b6">takeReceipts</a> ()</td></tr>
+<tr class="memdesc:a75773b82fc5b9229b6823dcf133a02b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer and clear all owning receipts in commit order; consume once per host step.  <br /></td></tr>
+<tr class="separator:a75773b82fc5b9229b6823dcf133a02b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1action_1_1IActionDamageSink"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1action_1_1IActionDamageSink')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1action_1_1IActionDamageSink.html">eve::action::IActionDamageSink</a></td></tr>
+<tr class="memitem:a37d4e58f01db84d37cd44a99ef8dad73 inherit pub_methods_classeve_1_1action_1_1IActionDamageSink" id="r_a37d4e58f01db84d37cd44a99ef8dad73"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1IActionDamageSink.html#a37d4e58f01db84d37cd44a99ef8dad73">~IActionDamageSink</a> ()=default</td></tr>
+<tr class="memdesc:a37d4e58f01db84d37cd44a99ef8dad73 inherit pub_methods_classeve_1_1action_1_1IActionDamageSink"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1action_1_1IActionDamageSink.html" title="Optional target-domain adapter for timeline damage.">IActionDamageSink</a> resources.  <br /></td></tr>
+<tr class="separator:a37d4e58f01db84d37cd44a99ef8dad73 inherit pub_methods_classeve_1_1action_1_1IActionDamageSink"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
+Additional Inherited Members</h2></td></tr>
+<tr class="inherit_header pub_static_attribs_classeve_1_1action_1_1IActionDamageSink"><td colspan="2" onclick="javascript:toggleInherit('pub_static_attribs_classeve_1_1action_1_1IActionDamageSink')"><img src="closed.png" alt="-"/>&#160;Static Public Attributes inherited from <a class="el" href="classeve_1_1action_1_1IActionDamageSink.html">eve::action::IActionDamageSink</a></td></tr>
+<tr class="memitem:a3187dc7b232592171f238dbca851e5cc inherit pub_static_attribs_classeve_1_1action_1_1IActionDamageSink" id="r_a3187dc7b232592171f238dbca851e5cc"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1IActionDamageSink.html#a3187dc7b232592171f238dbca851e5cc">capabilityName</a> = &quot;eve.action.damage-sink&quot;</td></tr>
+<tr class="separator:a3187dc7b232592171f238dbca851e5cc inherit pub_static_attribs_classeve_1_1action_1_1IActionDamageSink"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Scoped action damage provider using <a class="el" href="classeve_1_1rpg_1_1RPG.html" title="RPG 模块（eve.RPG）：Actor 工厂 + 定义注册 + 帧调度 + 事件缓存。">RPG</a> Vitals as the sole health authority. @ownership Host owns this nonmovable sink and the resolver's captured mapping. @lifetime Destroy the sink before captured owners; actor destruction is handle-checked. @thread Create, dispatch, poll and destroy on the simulation owner thread. @reentrancy Resolver calls are synchronous without locks and must not reenter. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Registers the existing eve.action.damage-sink capability. Owns no actors, CombatState or persistent data. Supports hp damage; poise/knockback are explicitly Unsupported. The host must select exactly one damage provider per target. </dd></dl>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a230a11b4c36bd4df2e802425450f2d16" name="a230a11b4c36bd4df2e802425450f2d16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a230a11b4c36bd4df2e802425450f2d16">&#9670;&#160;</a></span>RPGActionDamageSink() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg::RPGActionDamageSink::RPGActionDamageSink </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1rpg.html#a5ba8c26bf8c7d2e04f4f8274c00471db">RPGDamageResolver</a>&#160;</td>
+          <td class="paramname"><em>resolver</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Register a provider with an owning callback; an empty callback accepts no targets. </p>
+
+</div>
+</div>
+<a id="ab1c66c160a32c1039ad3445ecde12223" name="ab1c66c160a32c1039ad3445ecde12223"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1c66c160a32c1039ad3445ecde12223">&#9670;&#160;</a></span>~RPGActionDamageSink()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg::RPGActionDamageSink::~RPGActionDamageSink </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Unregister before releasing transient receipts and the resolver. </p>
+
+</div>
+</div>
+<a id="a9a3608d9f076921874dc5175c387fc98" name="a9a3608d9f076921874dc5175c387fc98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a3608d9f076921874dc5175c387fc98">&#9670;&#160;</a></span>RPGActionDamageSink() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rpg::RPGActionDamageSink::RPGActionDamageSink </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg_1_1RPGActionDamageSink.html">RPGActionDamageSink</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a4bec828ea0af91709f0acc78bba81e06" name="a4bec828ea0af91709f0acc78bba81e06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4bec828ea0af91709f0acc78bba81e06">&#9670;&#160;</a></span>apply()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rpg::RPGActionDamageSink::apply </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1action_1_1ActionDamageBinding.html">action::ActionDamageBinding</a> &amp;&#160;</td>
+          <td class="paramname"><em>binding</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1action_1_1ActionNotifyContext.html">action::ActionNotifyContext</a> &amp;&#160;</td>
+          <td class="paramname"><em>context</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Settle one timeline hit against authoritative hp and queue its committed receipt. </p>
+<dl class="section return"><dt>Returns</dt><dd>Applied, preview NoOp, or a structured failure without a receipt or health mutation. @ownership Inputs are borrowed only for this call; queued receipts own their identities. @thread Simulation owner thread; no concurrent registry mutation. @reentrancy Does not call scripts; the resolver must obey its non-reentrant contract. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Uses injected tick and no random stream. Hosts decide critical rolls upstream. Only a positive-to-zero transition reports killed; repeated hits on a corpse do not. Delivery deduplication belongs to the timeline producer, not execution ID (multi-hit is valid). @cost One <a class="el" href="classeve_1_1rpg_1_1RPG.html" title="RPG 模块（eve.RPG）：Actor 工厂 + 定义注册 + 帧调度 + 事件缓存。">RPG</a> settlement including attribute staging, more expensive than a Vitals read; invoked once per authored hit, never as a per-frame health synchronization. </dd></dl>
+
+<p>Implements <a class="el" href="classeve_1_1action_1_1IActionDamageSink.html#ab45e985095d9473c5656a999ada4e30e">eve::action::IActionDamageSink</a>.</p>
+
+<p class="reference">References <a class="el" href="StandardAbilities_8cpp.html#aca9b4ab23dcb837a01245a33e4768dce">adapter</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="Coupling3DStep_8cpp.html#abcdfbe97af1ae63e815a492500972673">applied</a>, <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1rpg_1_1VitalsSystem.html#a07a18037748f02f9c6ecade50277d05e">eve::rpg::VitalsSystem::getCurrent()</a>, <a class="el" href="classeve_1_1SubjectRef.html#aba72f44b0396c61577016f83a0ad43a5">eve::SubjectRef::nil()</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa60832e2e4bbebccf26555b9ba658bad5">eve::NoOp</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="Petrified_8cpp.html#ab3184e30f7ad5aa296c24adec20dd449">settled</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="structeve_1_1settlement_1_1SettlementRequest.html#af3352c163943f9cb93487760ef7412c4">eve::settlement::SettlementRequest::source</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>.</p>
+
+</div>
+</div>
+<a id="ad1d8a9a497ddf55dd787c18ec8a99e13" name="ad1d8a9a497ddf55dd787c18ec8a99e13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1d8a9a497ddf55dd787c18ec8a99e13">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rpg_1_1RPGActionDamageSink.html">RPGActionDamageSink</a> &amp; eve::rpg::RPGActionDamageSink::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rpg_1_1RPGActionDamageSink.html">RPGActionDamageSink</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5e1459a333fe779c142d38120582643c" name="a5e1459a333fe779c142d38120582643c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e1459a333fe779c142d38120582643c">&#9670;&#160;</a></span>supports()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::RPGActionDamageSink::supports </td>
+          <td>(</td>
+          <td class="paramtype">ecs::EntityHandle&#160;</td>
+          <td class="paramname"><em>target</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Query the host mapping and current ECS generation without mutation. </p>
+
+<p>Implements <a class="el" href="classeve_1_1action_1_1IActionDamageSink.html#a242f2058263b9c795a7a1e0267a25e0f">eve::action::IActionDamageSink</a>.</p>
+
+<p class="reference">References <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+</div>
+</div>
+<a id="a75773b82fc5b9229b6823dcf133a02b6" name="a75773b82fc5b9229b6823dcf133a02b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75773b82fc5b9229b6823dcf133a02b6">&#9670;&#160;</a></span>takeReceipts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1rpg_1_1RPGActionDamageReceipt.html">RPGActionDamageReceipt</a> &gt; eve::rpg::RPGActionDamageSink::takeReceipts </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Transfer and clear all owning receipts in commit order; consume once per host step. </p>
+
+<p class="reference">References <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/rpg/<a class="el" href="rpg_2ActionDamageSink_8h.html">ActionDamageSink.h</a></li>
+<li>src/modules/rpg/<a class="el" href="rpg_2ActionDamageSink_8cpp.html">ActionDamageSink.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

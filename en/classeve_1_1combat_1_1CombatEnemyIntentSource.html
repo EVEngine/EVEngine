@@ -1,0 +1,510 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::combat::CombatEnemyIntentSource Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1combat.html">combat</a></li><li class="navelem"><a class="el" href="classeve_1_1combat_1_1CombatEnemyIntentSource.html">CombatEnemyIntentSource</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1combat_1_1CombatEnemyIntentSource-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::combat::CombatEnemyIntentSource Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Deterministic enemy intent source for arena vertical slices.  
+ <a href="classeve_1_1combat_1_1CombatEnemyIntentSource.html#details">More...</a></p>
+
+<p><code>#include &lt;CombatEnemyAI.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::combat::CombatEnemyIntentSource:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1combat_1_1CombatEnemyIntentSource.png" usemap="#eve::combat::CombatEnemyIntentSource_map" alt=""/>
+  <map id="eve::combat::CombatEnemyIntentSource_map" name="eve::combat::CombatEnemyIntentSource_map">
+<area href="classeve_1_1action_1_1IAbilityIntentSource.html" title="Pull boundary shared by player input queues and AI decision adapters." alt="eve::action::IAbilityIntentSource" shape="rect" coords="0,0,236,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a61f9ced7609355c1656ada16998b77ba" id="r_a61f9ced7609355c1656ada16998b77ba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1combat_1_1CombatEnemyIntentSource.html#a61f9ced7609355c1656ada16998b77ba">registerEnemy</a> (<a class="el" href="structeve_1_1combat_1_1CombatEnemyDefinition.html">CombatEnemyDefinition</a> definition)</td></tr>
+<tr class="memdesc:a61f9ced7609355c1656ada16998b77ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register or replace one enemy definition after validation.  <br /></td></tr>
+<tr class="separator:a61f9ced7609355c1656ada16998b77ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78d0320c2c080178304e161470e28027" id="r_a78d0320c2c080178304e161470e28027"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1combat_1_1CombatEnemyIntentSource.html#a78d0320c2c080178304e161470e28027">unregisterEnemy</a> (<a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>)</td></tr>
+<tr class="memdesc:a78d0320c2c080178304e161470e28027"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove one enemy.  <br /></td></tr>
+<tr class="separator:a78d0320c2c080178304e161470e28027"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4ff1d7677ab58775d95ee69e344b4a3" id="r_af4ff1d7677ab58775d95ee69e344b4a3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1combat_1_1CombatEnemyIntentSource.html#af4ff1d7677ab58775d95ee69e344b4a3">setTargetRuntime</a> (<a class="el" href="classeve_1_1combat_1_1CombatTargetRuntime.html">CombatTargetRuntime</a> &amp;<a class="el" href="AnimFullBodyIK_8cpp.html#a2827044fc17d4978ea1418c5b7c8c1d2">targets</a>) noexcept</td></tr>
+<tr class="memdesc:af4ff1d7677ab58775d95ee69e344b4a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow lock-on state so the enemy attacks its current target.  <br /></td></tr>
+<tr class="separator:af4ff1d7677ab58775d95ee69e344b4a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b99cb5fa4bc522111aa5dd0b68a6077" id="r_a7b99cb5fa4bc522111aa5dd0b68a6077"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1combat_1_1CombatEnemyIntentSource.html#a7b99cb5fa4bc522111aa5dd0b68a6077">clearTargetRuntime</a> () noexcept</td></tr>
+<tr class="memdesc:a7b99cb5fa4bc522111aa5dd0b68a6077"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears target runtime.  <br /></td></tr>
+<tr class="separator:a7b99cb5fa4bc522111aa5dd0b68a6077"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2ee539abeb822e607be2de8e9c026b8" id="r_aa2ee539abeb822e607be2de8e9c026b8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1combat_1_1CombatEnemyIntentSource.html#aa2ee539abeb822e607be2de8e9c026b8">setPosition</a> (<a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, double <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, double <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>)</td></tr>
+<tr class="memdesc:aa2ee539abeb822e607be2de8e9c026b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provide world positions for band checks (enemies and their targets).  <br /></td></tr>
+<tr class="separator:aa2ee539abeb822e607be2de8e9c026b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7ab8ce1aaee3c78eb7ae0ab1918e87a3" id="r_a7ab8ce1aaee3c78eb7ae0ab1918e87a3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1combat_1_1CombatEnemyIntentSource.html#a7ab8ce1aaee3c78eb7ae0ab1918e87a3">setLightAction</a> (<a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> actionId)</td></tr>
+<tr class="memdesc:a7ab8ce1aaee3c78eb7ae0ab1918e87a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the action id copied into emitted intents.  <br /></td></tr>
+<tr class="separator:a7ab8ce1aaee3c78eb7ae0ab1918e87a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58163eddd9696d670a313aebd523da05" id="r_a58163eddd9696d670a313aebd523da05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::optional&lt; <a class="el" href="structeve_1_1action_1_1AbilityIntent.html">action::AbilityIntent</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1combat_1_1CombatEnemyIntentSource.html#a58163eddd9696d670a313aebd523da05">nextIntent</a> (<a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>) override</td></tr>
+<tr class="memdesc:a58163eddd9696d670a313aebd523da05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emit at most one attack intent for the supplied tick.  <br /></td></tr>
+<tr class="separator:a58163eddd9696d670a313aebd523da05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f366bc9334c995c914890a10cc3a589" id="r_a4f366bc9334c995c914890a10cc3a589"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1combat_1_1CombatEnemySteering.html">CombatEnemySteering</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1combat_1_1CombatEnemyIntentSource.html#a4f366bc9334c995c914890a10cc3a589">nextSteering</a> (<a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>) const</td></tr>
+<tr class="memdesc:a4f366bc9334c995c914890a10cc3a589"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emit approach steering for Mid/Far enemies that are Idle (not punishing).  <br /></td></tr>
+<tr class="separator:a4f366bc9334c995c914890a10cc3a589"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a48d95bb94c7ce4a5423914041d00da2e" id="r_a48d95bb94c7ce4a5423914041d00da2e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1combat.html#a0143bcf7a8f1f775c0ccd244cea08327">CombatEnemyBand</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1combat_1_1CombatEnemyIntentSource.html#a48d95bb94c7ce4a5423914041d00da2e">band</a> (<a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>) const</td></tr>
+<tr class="memdesc:a48d95bb94c7ce4a5423914041d00da2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current band for debugging; Far when unknown.  <br /></td></tr>
+<tr class="separator:a48d95bb94c7ce4a5423914041d00da2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae979b5a078ef528e7f24651f74d6cd5d" id="r_ae979b5a078ef528e7f24651f74d6cd5d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1combat.html#ae1916db6f6da0011090706c94c3f1caf">CombatEnemyPhase</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1combat_1_1CombatEnemyIntentSource.html#ae979b5a078ef528e7f24651f74d6cd5d">phase</a> (<a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>) const</td></tr>
+<tr class="memdesc:ae979b5a078ef528e7f24651f74d6cd5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current move-set phase; Idle when the subject is unknown.  <br /></td></tr>
+<tr class="separator:ae979b5a078ef528e7f24651f74d6cd5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a11d223979c0b9046d6d4dc2e0391fd8d" id="r_a11d223979c0b9046d6d4dc2e0391fd8d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1combat_1_1CombatEnemyIntentSource.html#a11d223979c0b9046d6d4dc2e0391fd8d">isPunishable</a> (<a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>) const</td></tr>
+<tr class="memdesc:a11d223979c0b9046d6d4dc2e0391fd8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">True while the enemy is in Telegraph or Recover.  <br /></td></tr>
+<tr class="separator:a11d223979c0b9046d6d4dc2e0391fd8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1action_1_1IAbilityIntentSource"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1action_1_1IAbilityIntentSource')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1action_1_1IAbilityIntentSource.html">eve::action::IAbilityIntentSource</a></td></tr>
+<tr class="memitem:a1fb39cd62099679fa1e7108351fa081a inherit pub_methods_classeve_1_1action_1_1IAbilityIntentSource" id="r_a1fb39cd62099679fa1e7108351fa081a"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1IAbilityIntentSource.html#a1fb39cd62099679fa1e7108351fa081a">~IAbilityIntentSource</a> ()=default</td></tr>
+<tr class="memdesc:a1fb39cd62099679fa1e7108351fa081a inherit pub_methods_classeve_1_1action_1_1IAbilityIntentSource"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1action_1_1IAbilityIntentSource.html" title="Pull boundary shared by player input queues and AI decision adapters.">IAbilityIntentSource</a> resources.  <br /></td></tr>
+<tr class="separator:a1fb39cd62099679fa1e7108351fa081a inherit pub_methods_classeve_1_1action_1_1IAbilityIntentSource"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Deterministic enemy intent source for arena vertical slices. </p>
+<p>When the locked target is inside the near band and the cooldown elapsed, the brain enters Telegraph (if authored), then emits one light-attack intent, then Recover. Telegraph and Recover are punishable. Zero telegraph/recover ticks keep the original immediate-attack contract. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a48d95bb94c7ce4a5423914041d00da2e" name="a48d95bb94c7ce4a5423914041d00da2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48d95bb94c7ce4a5423914041d00da2e">&#9670;&#160;</a></span>band()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1combat.html#a0143bcf7a8f1f775c0ccd244cea08327">CombatEnemyBand</a> eve::combat::CombatEnemyIntentSource::band </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td>
+          <td class="paramname"><em>subject</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Current band for debugging; Far when unknown. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1combat.html#a0143bcf7a8f1f775c0ccd244cea08327acfcd41f0c1804fb7778f8f01301223f6">eve::combat::Far</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve_1_1combat.html#a0143bcf7a8f1f775c0ccd244cea08327a55c6b09cbca39ef0cdb728eb112a5049">eve::combat::Mid</a>, <a class="el" href="namespaceeve_1_1combat.html#a0143bcf7a8f1f775c0ccd244cea08327aa535711d028372f87fdbce03cd43b25d">eve::combat::Near</a>, <a class="el" href="HexSphereTopology_8cpp.html#a1d0c825b660865150899766db0ec7361">second</a>, <a class="el" href="classeve_1_1combat_1_1CombatTargetRuntime.html#aff511a50b33b16e60f65b10d83db585e">eve::combat::CombatTargetRuntime::state()</a>, and <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>.</p>
+
+</div>
+</div>
+<a id="a7b99cb5fa4bc522111aa5dd0b68a6077" name="a7b99cb5fa4bc522111aa5dd0b68a6077"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b99cb5fa4bc522111aa5dd0b68a6077">&#9670;&#160;</a></span>clearTargetRuntime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::combat::CombatEnemyIntentSource::clearTargetRuntime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clears target runtime. </p>
+
+</div>
+</div>
+<a id="a11d223979c0b9046d6d4dc2e0391fd8d" name="a11d223979c0b9046d6d4dc2e0391fd8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11d223979c0b9046d6d4dc2e0391fd8d">&#9670;&#160;</a></span>isPunishable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::combat::CombatEnemyIntentSource::isPunishable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td>
+          <td class="paramname"><em>subject</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True while the enemy is in Telegraph or Recover. </p>
+
+<p class="reference">References <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="AcidSplash_8cpp.html#a1c9de474c0c47316b53ae755957f90e2">phase</a>, <a class="el" href="namespaceeve_1_1combat.html#ae1916db6f6da0011090706c94c3f1cafa556b050ce914d18480d6ea30308c7790">eve::combat::Recover</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, and <a class="el" href="namespaceeve_1_1combat.html#ae1916db6f6da0011090706c94c3f1cafaf81cc20a2076a659ae7deb463d3a9370">eve::combat::Telegraph</a>.</p>
+
+</div>
+</div>
+<a id="a58163eddd9696d670a313aebd523da05" name="a58163eddd9696d670a313aebd523da05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58163eddd9696d670a313aebd523da05">&#9670;&#160;</a></span>nextIntent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::optional&lt; <a class="el" href="structeve_1_1action_1_1AbilityIntent.html">action::AbilityIntent</a> &gt; &gt; eve::combat::CombatEnemyIntentSource::nextIntent </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Emit at most one attack intent for the supplied tick. </p>
+
+<p>Implements <a class="el" href="classeve_1_1action_1_1IAbilityIntentSource.html#a0562a20c381bb8ee7c21c02c0a70eb99">eve::action::IAbilityIntentSource</a>.</p>
+
+<p class="reference">References <a class="el" href="structeve_1_1action_1_1ActionRequest.html#a45e8e52dd21f3469bdfe4f162041c3f5">eve::action::ActionRequest::actionId</a>, <a class="el" href="DaggerFlurry_8cpp.html#a501f5ee33c24165ab2a0be7e73eb8b80">emitted</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="structeve_1_1action_1_1AbilityIntent.html#a6f54ff20d2b4f74c0174365e16382359">eve::action::AbilityIntent::grantId</a>, <a class="el" href="namespaceeve_1_1combat.html#ae1916db6f6da0011090706c94c3f1cafae599161956d626eda4cb0a5ffb85271c">eve::combat::Idle</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve_1_1combat.html#ae1916db6f6da0011090706c94c3f1cafa556b050ce914d18480d6ea30308c7790">eve::combat::Recover</a>, <a class="el" href="structeve_1_1action_1_1AbilityIntent.html#a5d44d6391504eb417163008bce1070ed">eve::action::AbilityIntent::request</a>, <a class="el" href="classeve_1_1combat_1_1CombatTargetRuntime.html#aff511a50b33b16e60f65b10d83db585e">eve::combat::CombatTargetRuntime::state()</a>, <a class="el" href="namespaceeve_1_1combat.html#ae1916db6f6da0011090706c94c3f1cafaf81cc20a2076a659ae7deb463d3a9370">eve::combat::Telegraph</a>, and <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>.</p>
+
+</div>
+</div>
+<a id="a4f366bc9334c995c914890a10cc3a589" name="a4f366bc9334c995c914890a10cc3a589"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f366bc9334c995c914890a10cc3a589">&#9670;&#160;</a></span>nextSteering()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1combat_1_1CombatEnemySteering.html">CombatEnemySteering</a> &gt; &gt; eve::combat::CombatEnemyIntentSource::nextSteering </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Emit approach steering for Mid/Far enemies that are Idle (not punishing). </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Near band and Telegraph/Recover return no steering for that enemy. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve_1_1combat.html#ae1916db6f6da0011090706c94c3f1cafae599161956d626eda4cb0a5ffb85271c">eve::combat::Idle</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="structeve_1_1combat_1_1CombatEnemySteering.html#ad464b92bc13c66b3169b48ec7ad47714">eve::combat::CombatEnemySteering::moveDirection</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="structeve_1_1combat_1_1CombatEnemySteering.html#a09ebf335d77644250e717b55c3a07532">eve::combat::CombatEnemySteering::speedFraction</a>, <a class="el" href="classeve_1_1combat_1_1CombatTargetRuntime.html#aff511a50b33b16e60f65b10d83db585e">eve::combat::CombatTargetRuntime::state()</a>, <a class="el" href="structeve_1_1combat_1_1CombatEnemySteering.html#a0afc9d824d3a7201ca6792dab16c21bc">eve::combat::CombatEnemySteering::subject</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="structeve_1_1combat_1_1CombatVector3.html#a70570894fdf2ddaf4489e958d824475c">eve::combat::CombatVector3::x</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1combat_1_1CombatLoopRuntime.html#abdcfe00d86edf638ddeb72c54a7c15cb">eve::combat::CombatLoopRuntime::advance()</a>.</p>
+
+</div>
+</div>
+<a id="ae979b5a078ef528e7f24651f74d6cd5d" name="ae979b5a078ef528e7f24651f74d6cd5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae979b5a078ef528e7f24651f74d6cd5d">&#9670;&#160;</a></span>phase()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1combat.html#ae1916db6f6da0011090706c94c3f1caf">CombatEnemyPhase</a> eve::combat::CombatEnemyIntentSource::phase </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td>
+          <td class="paramname"><em>subject</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Current move-set phase; Idle when the subject is unknown. </p>
+
+<p class="reference">References <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve_1_1combat.html#ae1916db6f6da0011090706c94c3f1cafae599161956d626eda4cb0a5ffb85271c">eve::combat::Idle</a>, and <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>.</p>
+
+</div>
+</div>
+<a id="a61f9ced7609355c1656ada16998b77ba" name="a61f9ced7609355c1656ada16998b77ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61f9ced7609355c1656ada16998b77ba">&#9670;&#160;</a></span>registerEnemy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::combat::CombatEnemyIntentSource::registerEnemy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1combat_1_1CombatEnemyDefinition.html">CombatEnemyDefinition</a>&#160;</td>
+          <td class="paramname"><em>definition</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Register or replace one enemy definition after validation. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>.</p>
+
+</div>
+</div>
+<a id="a7ab8ce1aaee3c78eb7ae0ab1918e87a3" name="a7ab8ce1aaee3c78eb7ae0ab1918e87a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ab8ce1aaee3c78eb7ae0ab1918e87a3">&#9670;&#160;</a></span>setLightAction()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::combat::CombatEnemyIntentSource::setLightAction </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td>
+          <td class="paramname"><em>subject</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1LogicalId.html">LogicalId</a>&#160;</td>
+          <td class="paramname"><em>actionId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the action id copied into emitted intents. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1LogicalId.html#a3b62d2e23d9b07e1e81cff084e38738c">eve::LogicalId::format()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="aa2ee539abeb822e607be2de8e9c026b8" name="aa2ee539abeb822e607be2de8e9c026b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2ee539abeb822e607be2de8e9c026b8">&#9670;&#160;</a></span>setPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::combat::CombatEnemyIntentSource::setPosition </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td>
+          <td class="paramname"><em>subject</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Provide world positions for band checks (enemies and their targets). </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1combat_1_1CombatLoopRuntime.html#abdcfe00d86edf638ddeb72c54a7c15cb">eve::combat::CombatLoopRuntime::advance()</a>.</p>
+
+</div>
+</div>
+<a id="af4ff1d7677ab58775d95ee69e344b4a3" name="af4ff1d7677ab58775d95ee69e344b4a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4ff1d7677ab58775d95ee69e344b4a3">&#9670;&#160;</a></span>setTargetRuntime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::combat::CombatEnemyIntentSource::setTargetRuntime </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1combat_1_1CombatTargetRuntime.html">CombatTargetRuntime</a> &amp;&#160;</td>
+          <td class="paramname"><em>targets</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow lock-on state so the enemy attacks its current target. </p>
+
+<p class="reference">References <a class="el" href="AnimFullBodyIK_8cpp.html#a2827044fc17d4978ea1418c5b7c8c1d2">targets</a>.</p>
+
+</div>
+</div>
+<a id="a78d0320c2c080178304e161470e28027" name="a78d0320c2c080178304e161470e28027"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78d0320c2c080178304e161470e28027">&#9670;&#160;</a></span>unregisterEnemy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::combat::CombatEnemyIntentSource::unregisterEnemy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td>
+          <td class="paramname"><em>subject</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove one enemy. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/combat/<a class="el" href="CombatEnemyAI_8h.html">CombatEnemyAI.h</a></li>
+<li>src/modules/combat/<a class="el" href="CombatCharacterPose_8cpp.html">CombatCharacterPose.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

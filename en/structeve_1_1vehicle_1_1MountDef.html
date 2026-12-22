@@ -1,0 +1,339 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::vehicle::MountDef Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1vehicle.html">vehicle</a></li><li class="navelem"><a class="el" href="structeve_1_1vehicle_1_1MountDef.html">MountDef</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1vehicle_1_1MountDef-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::vehicle::MountDef Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>武器挂点声明（载具模板的一部分）。  
+ <a href="structeve_1_1vehicle_1_1MountDef.html#details">More...</a></p>
+
+<p><code>#include &lt;VehicleTypes.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a338bc7e0614a3eab84d5883e0b8d6a2e" id="r_a338bc7e0614a3eab84d5883e0b8d6a2e"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1MountDef.html#a338bc7e0614a3eab84d5883e0b8d6a2e">name</a></td></tr>
+<tr class="separator:a338bc7e0614a3eab84d5883e0b8d6a2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04376fdd31e4ff272d4ab66a36fc39d0" id="r_a04376fdd31e4ff272d4ab66a36fc39d0"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1MountDef.html#a04376fdd31e4ff272d4ab66a36fc39d0">weapon</a></td></tr>
+<tr class="separator:a04376fdd31e4ff272d4ab66a36fc39d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a33ee4a6329e9235caaf7633e1352d079" id="r_a33ee4a6329e9235caaf7633e1352d079"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1MountDef.html#a33ee4a6329e9235caaf7633e1352d079">type</a> = &quot;turret&quot;</td></tr>
+<tr class="separator:a33ee4a6329e9235caaf7633e1352d079"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad238c7d4c4484cf84a1f68f6e7ce9eaf" id="r_ad238c7d4c4484cf84a1f68f6e7ce9eaf"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1MountDef.html#ad238c7d4c4484cf84a1f68f6e7ce9eaf">yawMin</a> = -180.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ad238c7d4c4484cf84a1f68f6e7ce9eaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a02ca4eea266c7a16dc26e404fe12d8f2" id="r_a02ca4eea266c7a16dc26e404fe12d8f2"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1MountDef.html#a02ca4eea266c7a16dc26e404fe12d8f2">yawMax</a> = 180.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a02ca4eea266c7a16dc26e404fe12d8f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af42e6b3b7fe011446a5a71d7163ce5e4" id="r_af42e6b3b7fe011446a5a71d7163ce5e4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1MountDef.html#af42e6b3b7fe011446a5a71d7163ce5e4">pitchMin</a> = -45.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:af42e6b3b7fe011446a5a71d7163ce5e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e41445be603cc5a1d73c1aae0d88668" id="r_a1e41445be603cc5a1d73c1aae0d88668"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1MountDef.html#a1e41445be603cc5a1d73c1aae0d88668">pitchMax</a> = 45.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a1e41445be603cc5a1d73c1aae0d88668"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a96dce2b29fe081f994b4206d6240b89f" id="r_a96dce2b29fe081f994b4206d6240b89f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1MountDef.html#a96dce2b29fe081f994b4206d6240b89f">rotSpeed</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a96dce2b29fe081f994b4206d6240b89f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b6e7b860771da944754ea63c561b5ad" id="r_a8b6e7b860771da944754ea63c561b5ad"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1MountDef.html#a8b6e7b860771da944754ea63c561b5ad">firingArc</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a8b6e7b860771da944754ea63c561b5ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e836cf35a9a3c396f1e425d796d3e8b" id="r_a2e836cf35a9a3c396f1e425d796d3e8b"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1vehicle_1_1MountDef.html#a2e836cf35a9a3c396f1e425d796d3e8b">aimMode</a> = &quot;auto&quot;</td></tr>
+<tr class="separator:a2e836cf35a9a3c396f1e425d796d3e8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>武器挂点声明（载具模板的一部分）。 </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a2e836cf35a9a3c396f1e425d796d3e8b" name="a2e836cf35a9a3c396f1e425d796d3e8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e836cf35a9a3c396f1e425d796d3e8b">&#9670;&#160;</a></span>aimMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::vehicle::MountDef::aimMode = &quot;auto&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1vehicle.html#aa2c511d4a72f691e06dfe3e2ccffab79">eve::vehicle::parseVehicleDefinition()</a>.</p>
+
+</div>
+</div>
+<a id="a8b6e7b860771da944754ea63c561b5ad" name="a8b6e7b860771da944754ea63c561b5ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b6e7b860771da944754ea63c561b5ad">&#9670;&#160;</a></span>firingArc</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::vehicle::MountDef::firingArc = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1vehicle.html#aa2c511d4a72f691e06dfe3e2ccffab79">eve::vehicle::parseVehicleDefinition()</a>.</p>
+
+</div>
+</div>
+<a id="a338bc7e0614a3eab84d5883e0b8d6a2e" name="a338bc7e0614a3eab84d5883e0b8d6a2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a338bc7e0614a3eab84d5883e0b8d6a2e">&#9670;&#160;</a></span>name</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::vehicle::MountDef::name</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1vehicle.html#aa2c511d4a72f691e06dfe3e2ccffab79">eve::vehicle::parseVehicleDefinition()</a>.</p>
+
+</div>
+</div>
+<a id="a1e41445be603cc5a1d73c1aae0d88668" name="a1e41445be603cc5a1d73c1aae0d88668"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e41445be603cc5a1d73c1aae0d88668">&#9670;&#160;</a></span>pitchMax</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::vehicle::MountDef::pitchMax = 45.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1vehicle.html#aa2c511d4a72f691e06dfe3e2ccffab79">eve::vehicle::parseVehicleDefinition()</a>.</p>
+
+</div>
+</div>
+<a id="af42e6b3b7fe011446a5a71d7163ce5e4" name="af42e6b3b7fe011446a5a71d7163ce5e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af42e6b3b7fe011446a5a71d7163ce5e4">&#9670;&#160;</a></span>pitchMin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::vehicle::MountDef::pitchMin = -45.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1vehicle.html#aa2c511d4a72f691e06dfe3e2ccffab79">eve::vehicle::parseVehicleDefinition()</a>.</p>
+
+</div>
+</div>
+<a id="a96dce2b29fe081f994b4206d6240b89f" name="a96dce2b29fe081f994b4206d6240b89f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96dce2b29fe081f994b4206d6240b89f">&#9670;&#160;</a></span>rotSpeed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::vehicle::MountDef::rotSpeed = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1vehicle.html#aa2c511d4a72f691e06dfe3e2ccffab79">eve::vehicle::parseVehicleDefinition()</a>.</p>
+
+</div>
+</div>
+<a id="a33ee4a6329e9235caaf7633e1352d079" name="a33ee4a6329e9235caaf7633e1352d079"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33ee4a6329e9235caaf7633e1352d079">&#9670;&#160;</a></span>type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::vehicle::MountDef::type = &quot;turret&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1vehicle.html#aa2c511d4a72f691e06dfe3e2ccffab79">eve::vehicle::parseVehicleDefinition()</a>.</p>
+
+</div>
+</div>
+<a id="a04376fdd31e4ff272d4ab66a36fc39d0" name="a04376fdd31e4ff272d4ab66a36fc39d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04376fdd31e4ff272d4ab66a36fc39d0">&#9670;&#160;</a></span>weapon</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::vehicle::MountDef::weapon</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1vehicle.html#aa2c511d4a72f691e06dfe3e2ccffab79">eve::vehicle::parseVehicleDefinition()</a>.</p>
+
+</div>
+</div>
+<a id="a02ca4eea266c7a16dc26e404fe12d8f2" name="a02ca4eea266c7a16dc26e404fe12d8f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02ca4eea266c7a16dc26e404fe12d8f2">&#9670;&#160;</a></span>yawMax</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::vehicle::MountDef::yawMax = 180.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1vehicle.html#aa2c511d4a72f691e06dfe3e2ccffab79">eve::vehicle::parseVehicleDefinition()</a>.</p>
+
+</div>
+</div>
+<a id="ad238c7d4c4484cf84a1f68f6e7ce9eaf" name="ad238c7d4c4484cf84a1f68f6e7ce9eaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad238c7d4c4484cf84a1f68f6e7ce9eaf">&#9670;&#160;</a></span>yawMin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::vehicle::MountDef::yawMin = -180.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1vehicle.html#aa2c511d4a72f691e06dfe3e2ccffab79">eve::vehicle::parseVehicleDefinition()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/vehicle/<a class="el" href="VehicleTypes_8h.html">VehicleTypes.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

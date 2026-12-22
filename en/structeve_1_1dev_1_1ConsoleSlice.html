@@ -1,0 +1,269 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::dev::ConsoleSlice Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1dev.html">dev</a></li><li class="navelem"><a class="el" href="structeve_1_1dev_1_1ConsoleSlice.html">ConsoleSlice</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1dev_1_1ConsoleSlice-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::dev::ConsoleSlice Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>One bounded read of the console ring buffer together with its cursors.  
+ <a href="structeve_1_1dev_1_1ConsoleSlice.html#details">More...</a></p>
+
+<p><code>#include &lt;ConsolePanel.hpp&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ab44b22430b1d718e2e4d1a7f5740103f" id="r_ab44b22430b1d718e2e4d1a7f5740103f"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1dev_1_1ConsoleLine.html">ConsoleLine</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dev_1_1ConsoleSlice.html#ab44b22430b1d718e2e4d1a7f5740103f">lines</a></td></tr>
+<tr class="separator:ab44b22430b1d718e2e4d1a7f5740103f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91d7db7e23afe9d73d933cce87f9302b" id="r_a91d7db7e23afe9d73d933cce87f9302b"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dev_1_1ConsoleSlice.html#a91d7db7e23afe9d73d933cce87f9302b">firstSeq</a> = 0</td></tr>
+<tr class="separator:a91d7db7e23afe9d73d933cce87f9302b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae6eb15455abbf9d12a175be075c23f1a" id="r_ae6eb15455abbf9d12a175be075c23f1a"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dev_1_1ConsoleSlice.html#ae6eb15455abbf9d12a175be075c23f1a">nextSeq</a> = 0</td></tr>
+<tr class="separator:ae6eb15455abbf9d12a175be075c23f1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8f86b7b37df21928f0af110008acb498" id="r_a8f86b7b37df21928f0af110008acb498"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dev_1_1ConsoleSlice.html#a8f86b7b37df21928f0af110008acb498">droppedThrough</a> = 0</td></tr>
+<tr class="separator:a8f86b7b37df21928f0af110008acb498"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab66259b465d7fdf84dae278d689a0e2c" id="r_ab66259b465d7fdf84dae278d689a0e2c"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dev_1_1ConsoleSlice.html#ab66259b465d7fdf84dae278d689a0e2c">cursor</a> = 0</td></tr>
+<tr class="separator:ab66259b465d7fdf84dae278d689a0e2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab40d02c5af0758a4f42440f1635ebf97" id="r_ab40d02c5af0758a4f42440f1635ebf97"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1dev_1_1ConsoleSlice.html#ab40d02c5af0758a4f42440f1635ebf97">truncated</a> = false</td></tr>
+<tr class="separator:ab40d02c5af0758a4f42440f1635ebf97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>One bounded read of the console ring buffer together with its cursors. </p>
+<p>Sequence numbers are assigned monotonically for the whole process, so a reader can hold a cursor and never re-read a line. Lines disappear when the ring overflows or when the buffer is cleared; <code>droppedThrough</code> reports how far the retained window has advanced, so a caller can tell "nothing new happened" from "lines were dropped before I read them". </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="ab66259b465d7fdf84dae278d689a0e2c" name="ab66259b465d7fdf84dae278d689a0e2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab66259b465d7fdf84dae278d689a0e2c">&#9670;&#160;</a></span>cursor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::dev::ConsoleSlice::cursor = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Highest seq covered by this read; pass it back as the next <code>afterSeq</code>. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1ConsolePanel.html#acc232aed436548c718dcbed423bb1328">eve::dev::ConsolePanel::read()</a>.</p>
+
+</div>
+</div>
+<a id="a8f86b7b37df21928f0af110008acb498" name="a8f86b7b37df21928f0af110008acb498"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f86b7b37df21928f0af110008acb498">&#9670;&#160;</a></span>droppedThrough</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::dev::ConsoleSlice::droppedThrough = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1ConsolePanel.html#acc232aed436548c718dcbed423bb1328">eve::dev::ConsolePanel::read()</a>.</p>
+
+</div>
+</div>
+<a id="a91d7db7e23afe9d73d933cce87f9302b" name="a91d7db7e23afe9d73d933cce87f9302b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91d7db7e23afe9d73d933cce87f9302b">&#9670;&#160;</a></span>firstSeq</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::dev::ConsoleSlice::firstSeq = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1ConsolePanel.html#acc232aed436548c718dcbed423bb1328">eve::dev::ConsolePanel::read()</a>.</p>
+
+</div>
+</div>
+<a id="ab44b22430b1d718e2e4d1a7f5740103f" name="ab44b22430b1d718e2e4d1a7f5740103f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab44b22430b1d718e2e4d1a7f5740103f">&#9670;&#160;</a></span>lines</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1dev_1_1ConsoleLine.html">ConsoleLine</a>&gt; eve::dev::ConsoleSlice::lines</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1ConsolePanel.html#acc232aed436548c718dcbed423bb1328">eve::dev::ConsolePanel::read()</a>.</p>
+
+</div>
+</div>
+<a id="ae6eb15455abbf9d12a175be075c23f1a" name="ae6eb15455abbf9d12a175be075c23f1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6eb15455abbf9d12a175be075c23f1a">&#9670;&#160;</a></span>nextSeq</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::dev::ConsoleSlice::nextSeq = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1ConsolePanel.html#acc232aed436548c718dcbed423bb1328">eve::dev::ConsolePanel::read()</a>.</p>
+
+</div>
+</div>
+<a id="ab40d02c5af0758a4f42440f1635ebf97" name="ab40d02c5af0758a4f42440f1635ebf97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab40d02c5af0758a4f42440f1635ebf97">&#9670;&#160;</a></span>truncated</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::dev::ConsoleSlice::truncated = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1ConsolePanel.html#acc232aed436548c718dcbed423bb1328">eve::dev::ConsolePanel::read()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/engine/devtools/<a class="el" href="ConsolePanel_8hpp.html">ConsolePanel.hpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

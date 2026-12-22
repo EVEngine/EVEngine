@@ -1,0 +1,597 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::animation::MotionSequence Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation.html">animation</a></li><li class="navelem"><a class="el" href="classeve_1_1animation_1_1MotionSequence.html">MotionSequence</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1animation_1_1MotionSequence-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::animation::MotionSequence Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Schedule unspawned builders onto a shared <a class="el" href="classeve_1_1animation_1_1MotionRuntime.html" title="Owns typed motion slots and applies SimulationStep updates.">MotionRuntime</a> timeline.  
+ <a href="classeve_1_1animation_1_1MotionSequence.html#details">More...</a></p>
+
+<p><code>#include &lt;MotionSequence.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a68cf1c43de00529dfd0c5ed49e61d611" id="r_a68cf1c43de00529dfd0c5ed49e61d611"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a68cf1c43de00529dfd0c5ed49e61d611">MotionSequence</a> (<a class="el" href="classeve_1_1animation_1_1MotionRuntime.html">MotionRuntime</a> &amp;runtime)</td></tr>
+<tr class="memdesc:a68cf1c43de00529dfd0c5ed49e61d611"><td class="mdescLeft">&#160;</td><td class="mdescRight">Motion sequence.  <br /></td></tr>
+<tr class="separator:a68cf1c43de00529dfd0c5ed49e61d611"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a17766f31df9b13ddc3c76a4c3d255054" id="r_a17766f31df9b13ddc3c76a4c3d255054"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a17766f31df9b13ddc3c76a4c3d255054">append</a> (<a class="el" href="classeve_1_1animation_1_1MotionBuilder.html">MotionBuilder</a> &amp;&amp;builder)</td></tr>
+<tr class="memdesc:a17766f31df9b13ddc3c76a4c3d255054"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append.  <br /></td></tr>
+<tr class="separator:a17766f31df9b13ddc3c76a4c3d255054"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c0bc06ba9e8566e6fba3ac7b036cf55" id="r_a1c0bc06ba9e8566e6fba3ac7b036cf55"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a1c0bc06ba9e8566e6fba3ac7b036cf55">append</a> (<a class="el" href="classeve_1_1animation_1_1MotionVec2Builder.html">MotionVec2Builder</a> &amp;&amp;builder)</td></tr>
+<tr class="memdesc:a1c0bc06ba9e8566e6fba3ac7b036cf55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append.  <br /></td></tr>
+<tr class="separator:a1c0bc06ba9e8566e6fba3ac7b036cf55"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a935739fdc1ef1296e643c3a78b453bd5" id="r_a935739fdc1ef1296e643c3a78b453bd5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a935739fdc1ef1296e643c3a78b453bd5">append</a> (<a class="el" href="classeve_1_1animation_1_1MotionVec3Builder.html">MotionVec3Builder</a> &amp;&amp;builder)</td></tr>
+<tr class="memdesc:a935739fdc1ef1296e643c3a78b453bd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append.  <br /></td></tr>
+<tr class="separator:a935739fdc1ef1296e643c3a78b453bd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa60eaf62995901bbc6c50f07912b21ee" id="r_aa60eaf62995901bbc6c50f07912b21ee"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionSequence.html#aa60eaf62995901bbc6c50f07912b21ee">join</a> (<a class="el" href="classeve_1_1animation_1_1MotionBuilder.html">MotionBuilder</a> &amp;&amp;builder)</td></tr>
+<tr class="memdesc:aa60eaf62995901bbc6c50f07912b21ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Join.  <br /></td></tr>
+<tr class="separator:aa60eaf62995901bbc6c50f07912b21ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ad2befb899db27b034c4cdd3749d4c6" id="r_a8ad2befb899db27b034c4cdd3749d4c6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a8ad2befb899db27b034c4cdd3749d4c6">join</a> (<a class="el" href="classeve_1_1animation_1_1MotionVec2Builder.html">MotionVec2Builder</a> &amp;&amp;builder)</td></tr>
+<tr class="memdesc:a8ad2befb899db27b034c4cdd3749d4c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Join.  <br /></td></tr>
+<tr class="separator:a8ad2befb899db27b034c4cdd3749d4c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a011d5cdc482680ce13a8f652414e4eb5" id="r_a011d5cdc482680ce13a8f652414e4eb5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a011d5cdc482680ce13a8f652414e4eb5">join</a> (<a class="el" href="classeve_1_1animation_1_1MotionVec3Builder.html">MotionVec3Builder</a> &amp;&amp;builder)</td></tr>
+<tr class="memdesc:a011d5cdc482680ce13a8f652414e4eb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Join.  <br /></td></tr>
+<tr class="separator:a011d5cdc482680ce13a8f652414e4eb5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61544c91adc4ba326b6aade4c5df69b5" id="r_a61544c91adc4ba326b6aade4c5df69b5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a61544c91adc4ba326b6aade4c5df69b5">insert</a> (float atSeconds, <a class="el" href="classeve_1_1animation_1_1MotionBuilder.html">MotionBuilder</a> &amp;&amp;builder)</td></tr>
+<tr class="memdesc:a61544c91adc4ba326b6aade4c5df69b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts .  <br /></td></tr>
+<tr class="separator:a61544c91adc4ba326b6aade4c5df69b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6ea73f66659ad273c2ed1c1ec1877c8" id="r_aa6ea73f66659ad273c2ed1c1ec1877c8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionSequence.html#aa6ea73f66659ad273c2ed1c1ec1877c8">insert</a> (float atSeconds, <a class="el" href="classeve_1_1animation_1_1MotionVec2Builder.html">MotionVec2Builder</a> &amp;&amp;builder)</td></tr>
+<tr class="memdesc:aa6ea73f66659ad273c2ed1c1ec1877c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts .  <br /></td></tr>
+<tr class="separator:aa6ea73f66659ad273c2ed1c1ec1877c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75a55cfbb3287ac9455cecb132d11ff7" id="r_a75a55cfbb3287ac9455cecb132d11ff7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a75a55cfbb3287ac9455cecb132d11ff7">insert</a> (float atSeconds, <a class="el" href="classeve_1_1animation_1_1MotionVec3Builder.html">MotionVec3Builder</a> &amp;&amp;builder)</td></tr>
+<tr class="memdesc:a75a55cfbb3287ac9455cecb132d11ff7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts .  <br /></td></tr>
+<tr class="separator:a75a55cfbb3287ac9455cecb132d11ff7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a26f18301b8f7beedd28e9f0d615b5592" id="r_a26f18301b8f7beedd28e9f0d615b5592"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a26f18301b8f7beedd28e9f0d615b5592">appendInterval</a> (float seconds)</td></tr>
+<tr class="memdesc:a26f18301b8f7beedd28e9f0d615b5592"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append interval.  <br /></td></tr>
+<tr class="separator:a26f18301b8f7beedd28e9f0d615b5592"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad8d33ea8c00e939631c72d6d325de25e" id="r_ad8d33ea8c00e939631c72d6d325de25e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionSequence.html#ad8d33ea8c00e939631c72d6d325de25e">cursor</a> () const noexcept</td></tr>
+<tr class="memdesc:ad8d33ea8c00e939631c72d6d325de25e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cursor.  <br /></td></tr>
+<tr class="separator:ad8d33ea8c00e939631c72d6d325de25e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7af768b430c8d2008fc2e7eaab9a37a5" id="r_a7af768b430c8d2008fc2e7eaab9a37a5"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a7af768b430c8d2008fc2e7eaab9a37a5">duration</a> () const noexcept</td></tr>
+<tr class="memdesc:a7af768b430c8d2008fc2e7eaab9a37a5"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Duration.html" title="Signed, fixed-resolution simulation duration in nanoseconds.">Duration</a>.  <br /></td></tr>
+<tr class="separator:a7af768b430c8d2008fc2e7eaab9a37a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe5c22d1ca911f09972539d823801c2f" id="r_abe5c22d1ca911f09972539d823801c2f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionSequence.html#abe5c22d1ca911f09972539d823801c2f">itemCount</a> () const noexcept</td></tr>
+<tr class="memdesc:abe5c22d1ca911f09972539d823801c2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Item count.  <br /></td></tr>
+<tr class="separator:abe5c22d1ca911f09972539d823801c2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f22c0d5ec0acbd90c4749cf70697459" id="r_a4f22c0d5ec0acbd90c4749cf70697459"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1animation_1_1MotionSequenceHandle.html">MotionSequenceHandle</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a4f22c0d5ec0acbd90c4749cf70697459">run</a> ()</td></tr>
+<tr class="memdesc:a4f22c0d5ec0acbd90c4749cf70697459"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawn every scheduled item into the runtime.  <br /></td></tr>
+<tr class="separator:a4f22c0d5ec0acbd90c4749cf70697459"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Schedule unspawned builders onto a shared <a class="el" href="classeve_1_1animation_1_1MotionRuntime.html" title="Owns typed motion slots and applies SimulationStep updates.">MotionRuntime</a> timeline. </p>
+<p>Semantics (LitMotion-aligned):</p><ul>
+<li>Append: start at cursor; cursor advances by item span</li>
+<li>Join: start at last Append's start; cursor = <a class="el" href="GeometryCollectionCooker_8cpp.html#a06dabf68c338d68a93feca98a29b5a6c">max(cursor, end)</a></li>
+<li><a class="el" href="namespaceeve.html#a8b7e3cdfd1c8bcb45dee8b4c2cbbc7dfaa458be0f08b7e4ff3c0f633c100176c0">Insert(t)</a>: start at absolute t; cursor = <a class="el" href="GeometryCollectionCooker_8cpp.html#a06dabf68c338d68a93feca98a29b5a6c">max(cursor, end)</a></li>
+<li>AppendInterval(dt): cursor += dt</li>
+</ul>
+<p>Item span = desc.delay + duration * loops. Infinite loops (-1) are rejected.</p>
+<p>@ownership Borrows <a class="el" href="classeve_1_1animation_1_1MotionRuntime.html" title="Owns typed motion slots and applies SimulationStep updates.">MotionRuntime</a>; does not spawn until <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a4f22c0d5ec0acbd90c4749cf70697459" title="Spawn every scheduled item into the runtime.">run()</a>. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a68cf1c43de00529dfd0c5ed49e61d611" name="a68cf1c43de00529dfd0c5ed49e61d611"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68cf1c43de00529dfd0c5ed49e61d611">&#9670;&#160;</a></span>MotionSequence()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::animation::MotionSequence::MotionSequence </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1MotionRuntime.html">MotionRuntime</a> &amp;&#160;</td>
+          <td class="paramname"><em>runtime</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Motion sequence. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a17766f31df9b13ddc3c76a4c3d255054" name="a17766f31df9b13ddc3c76a4c3d255054"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17766f31df9b13ddc3c76a4c3d255054">&#9670;&#160;</a></span>append() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::animation::MotionSequence::append </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1MotionBuilder.html">MotionBuilder</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>builder</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append. </p>
+
+<p class="reference">References <a class="el" href="BarrelExplosion_8cpp.html#a0bf98c9ae4eac6da250cb1e2fac20365">delay</a>, <a class="el" href="EvpackSceneTemplateLoader_8cpp.html#a756a08fb035410e457b83b4e5c1ce433">desc</a>, <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a7af768b430c8d2008fc2e7eaab9a37a5">duration()</a>, and <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>.</p>
+
+</div>
+</div>
+<a id="a1c0bc06ba9e8566e6fba3ac7b036cf55" name="a1c0bc06ba9e8566e6fba3ac7b036cf55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c0bc06ba9e8566e6fba3ac7b036cf55">&#9670;&#160;</a></span>append() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::animation::MotionSequence::append </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1MotionVec2Builder.html">MotionVec2Builder</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>builder</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append. </p>
+
+<p class="reference">References <a class="el" href="BarrelExplosion_8cpp.html#a0bf98c9ae4eac6da250cb1e2fac20365">delay</a>, <a class="el" href="EvpackSceneTemplateLoader_8cpp.html#a756a08fb035410e457b83b4e5c1ce433">desc</a>, <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a7af768b430c8d2008fc2e7eaab9a37a5">duration()</a>, and <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>.</p>
+
+</div>
+</div>
+<a id="a935739fdc1ef1296e643c3a78b453bd5" name="a935739fdc1ef1296e643c3a78b453bd5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a935739fdc1ef1296e643c3a78b453bd5">&#9670;&#160;</a></span>append() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::animation::MotionSequence::append </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1MotionVec3Builder.html">MotionVec3Builder</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>builder</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append. </p>
+
+<p class="reference">References <a class="el" href="BarrelExplosion_8cpp.html#a0bf98c9ae4eac6da250cb1e2fac20365">delay</a>, <a class="el" href="EvpackSceneTemplateLoader_8cpp.html#a756a08fb035410e457b83b4e5c1ce433">desc</a>, <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a7af768b430c8d2008fc2e7eaab9a37a5">duration()</a>, and <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>.</p>
+
+</div>
+</div>
+<a id="a26f18301b8f7beedd28e9f0d615b5592" name="a26f18301b8f7beedd28e9f0d615b5592"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26f18301b8f7beedd28e9f0d615b5592">&#9670;&#160;</a></span>appendInterval()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::animation::MotionSequence::appendInterval </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>seconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Append interval. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>.</p>
+
+</div>
+</div>
+<a id="ad8d33ea8c00e939631c72d6d325de25e" name="ad8d33ea8c00e939631c72d6d325de25e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8d33ea8c00e939631c72d6d325de25e">&#9670;&#160;</a></span>cursor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::MotionSequence::cursor </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cursor. </p>
+
+</div>
+</div>
+<a id="a7af768b430c8d2008fc2e7eaab9a37a5" name="a7af768b430c8d2008fc2e7eaab9a37a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7af768b430c8d2008fc2e7eaab9a37a5">&#9670;&#160;</a></span>duration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::MotionSequence::duration </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1Duration.html" title="Signed, fixed-resolution simulation duration in nanoseconds.">Duration</a>. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a17766f31df9b13ddc3c76a4c3d255054">append()</a>, <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a1c0bc06ba9e8566e6fba3ac7b036cf55">append()</a>, <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a935739fdc1ef1296e643c3a78b453bd5">append()</a>, <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a61544c91adc4ba326b6aade4c5df69b5">insert()</a>, <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#aa6ea73f66659ad273c2ed1c1ec1877c8">insert()</a>, <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a75a55cfbb3287ac9455cecb132d11ff7">insert()</a>, <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#aa60eaf62995901bbc6c50f07912b21ee">join()</a>, <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a8ad2befb899db27b034c4cdd3749d4c6">join()</a>, and <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a011d5cdc482680ce13a8f652414e4eb5">join()</a>.</p>
+
+</div>
+</div>
+<a id="a61544c91adc4ba326b6aade4c5df69b5" name="a61544c91adc4ba326b6aade4c5df69b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61544c91adc4ba326b6aade4c5df69b5">&#9670;&#160;</a></span>insert() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::animation::MotionSequence::insert </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>atSeconds</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1MotionBuilder.html">MotionBuilder</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>builder</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inserts . </p>
+
+<p class="reference">References <a class="el" href="BarrelExplosion_8cpp.html#a0bf98c9ae4eac6da250cb1e2fac20365">delay</a>, <a class="el" href="EvpackSceneTemplateLoader_8cpp.html#a756a08fb035410e457b83b4e5c1ce433">desc</a>, <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a7af768b430c8d2008fc2e7eaab9a37a5">duration()</a>, and <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>.</p>
+
+</div>
+</div>
+<a id="aa6ea73f66659ad273c2ed1c1ec1877c8" name="aa6ea73f66659ad273c2ed1c1ec1877c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6ea73f66659ad273c2ed1c1ec1877c8">&#9670;&#160;</a></span>insert() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::animation::MotionSequence::insert </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>atSeconds</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1MotionVec2Builder.html">MotionVec2Builder</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>builder</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inserts . </p>
+
+<p class="reference">References <a class="el" href="BarrelExplosion_8cpp.html#a0bf98c9ae4eac6da250cb1e2fac20365">delay</a>, <a class="el" href="EvpackSceneTemplateLoader_8cpp.html#a756a08fb035410e457b83b4e5c1ce433">desc</a>, <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a7af768b430c8d2008fc2e7eaab9a37a5">duration()</a>, and <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>.</p>
+
+</div>
+</div>
+<a id="a75a55cfbb3287ac9455cecb132d11ff7" name="a75a55cfbb3287ac9455cecb132d11ff7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75a55cfbb3287ac9455cecb132d11ff7">&#9670;&#160;</a></span>insert() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::animation::MotionSequence::insert </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>atSeconds</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1MotionVec3Builder.html">MotionVec3Builder</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>builder</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inserts . </p>
+
+<p class="reference">References <a class="el" href="BarrelExplosion_8cpp.html#a0bf98c9ae4eac6da250cb1e2fac20365">delay</a>, <a class="el" href="EvpackSceneTemplateLoader_8cpp.html#a756a08fb035410e457b83b4e5c1ce433">desc</a>, <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a7af768b430c8d2008fc2e7eaab9a37a5">duration()</a>, and <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>.</p>
+
+</div>
+</div>
+<a id="abe5c22d1ca911f09972539d823801c2f" name="abe5c22d1ca911f09972539d823801c2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe5c22d1ca911f09972539d823801c2f">&#9670;&#160;</a></span>itemCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::MotionSequence::itemCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Item count. </p>
+
+</div>
+</div>
+<a id="aa60eaf62995901bbc6c50f07912b21ee" name="aa60eaf62995901bbc6c50f07912b21ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa60eaf62995901bbc6c50f07912b21ee">&#9670;&#160;</a></span>join() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::animation::MotionSequence::join </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1MotionBuilder.html">MotionBuilder</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>builder</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Join. </p>
+
+<p class="reference">References <a class="el" href="BarrelExplosion_8cpp.html#a0bf98c9ae4eac6da250cb1e2fac20365">delay</a>, <a class="el" href="EvpackSceneTemplateLoader_8cpp.html#a756a08fb035410e457b83b4e5c1ce433">desc</a>, <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a7af768b430c8d2008fc2e7eaab9a37a5">duration()</a>, and <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>.</p>
+
+</div>
+</div>
+<a id="a8ad2befb899db27b034c4cdd3749d4c6" name="a8ad2befb899db27b034c4cdd3749d4c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ad2befb899db27b034c4cdd3749d4c6">&#9670;&#160;</a></span>join() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::animation::MotionSequence::join </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1MotionVec2Builder.html">MotionVec2Builder</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>builder</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Join. </p>
+
+<p class="reference">References <a class="el" href="BarrelExplosion_8cpp.html#a0bf98c9ae4eac6da250cb1e2fac20365">delay</a>, <a class="el" href="EvpackSceneTemplateLoader_8cpp.html#a756a08fb035410e457b83b4e5c1ce433">desc</a>, <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a7af768b430c8d2008fc2e7eaab9a37a5">duration()</a>, and <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>.</p>
+
+</div>
+</div>
+<a id="a011d5cdc482680ce13a8f652414e4eb5" name="a011d5cdc482680ce13a8f652414e4eb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a011d5cdc482680ce13a8f652414e4eb5">&#9670;&#160;</a></span>join() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::animation::MotionSequence::join </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1MotionVec3Builder.html">MotionVec3Builder</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>builder</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Join. </p>
+
+<p class="reference">References <a class="el" href="BarrelExplosion_8cpp.html#a0bf98c9ae4eac6da250cb1e2fac20365">delay</a>, <a class="el" href="EvpackSceneTemplateLoader_8cpp.html#a756a08fb035410e457b83b4e5c1ce433">desc</a>, <a class="el" href="classeve_1_1animation_1_1MotionSequence.html#a7af768b430c8d2008fc2e7eaab9a37a5">duration()</a>, and <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>.</p>
+
+</div>
+</div>
+<a id="a4f22c0d5ec0acbd90c4749cf70697459" name="a4f22c0d5ec0acbd90c4749cf70697459"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f22c0d5ec0acbd90c4749cf70697459">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1animation_1_1MotionSequenceHandle.html">MotionSequenceHandle</a> &gt; eve::animation::MotionSequence::run </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Spawn every scheduled item into the runtime. </p>
+
+<p class="reference">References <a class="el" href="TreeMesh_8cpp.html#a93ed9b546e7fadad14615c5ef0065277">children</a>, <a class="el" href="GraphicsParticles_8cpp.html#ab4efe1a5837ffdaed7a2f8069f594a05">spawned</a>, <a class="el" href="classeve_1_1animation_1_1MotionRuntime.html#a5e3a1d663560e999dc4b168c12829c63">eve::animation::MotionRuntime::spawnFloat()</a>, <a class="el" href="classeve_1_1animation_1_1MotionRuntime.html#a8776f73eb917aaac44049419b0150c9f">eve::animation::MotionRuntime::spawnVec2()</a>, <a class="el" href="classeve_1_1animation_1_1MotionRuntime.html#accde1d6b6043967cbccd7cabc385bcf5">eve::animation::MotionRuntime::spawnVec3()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/animation/<a class="el" href="MotionSequence_8h.html">MotionSequence.h</a></li>
+<li>src/modules/animation/<a class="el" href="MotionSequence_8cpp.html">MotionSequence.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

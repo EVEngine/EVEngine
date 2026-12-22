@@ -1,0 +1,297 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::pixelworld_streaming::PixelChunkStreamCursor Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1pixelworld__streaming.html">pixelworld_streaming</a></li><li class="navelem"><a class="el" href="classeve_1_1pixelworld__streaming_1_1PixelChunkStreamCursor.html">PixelChunkStreamCursor</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1pixelworld__streaming_1_1PixelChunkStreamCursor-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::pixelworld_streaming::PixelChunkStreamCursor Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Stateful revision cursor that projects one PixelWorld interest region.  
+ <a href="classeve_1_1pixelworld__streaming_1_1PixelChunkStreamCursor.html#details">More...</a></p>
+
+<p><code>#include &lt;PixelWorldStreaming.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a0613b33f182415fecd6cab566c7e17f0" id="r_a0613b33f182415fecd6cab566c7e17f0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1pixelworld__streaming_1_1PixelChunkStreamUpdate.html">PixelChunkStreamUpdate</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld__streaming_1_1PixelChunkStreamCursor.html#a0613b33f182415fecd6cab566c7e17f0">capture</a> (const <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html">eve::pixelworld::PixelWorld</a> &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkRegion.html">eve::pixelworld::PixelChunkRegion</a> interest)</td></tr>
+<tr class="memdesc:a0613b33f182415fecd6cab566c7e17f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capture changed/entered Chunks and eviction tombstones for an interest region.  <br /></td></tr>
+<tr class="separator:a0613b33f182415fecd6cab566c7e17f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a83ee85f21740050d3dc073229417b63c" id="r_a83ee85f21740050d3dc073229417b63c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld__streaming_1_1PixelChunkStreamCursor.html#a83ee85f21740050d3dc073229417b63c">reset</a> () noexcept</td></tr>
+<tr class="memdesc:a83ee85f21740050d3dc073229417b63c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forget consumer projection state so the next capture is a full resync.  <br /></td></tr>
+<tr class="separator:a83ee85f21740050d3dc073229417b63c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18a16c9ab7dfab8c445611a54198b6c8" id="r_a18a16c9ab7dfab8c445611a54198b6c8"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld__streaming_1_1PixelChunkStreamCursor.html#a18a16c9ab7dfab8c445611a54198b6c8">revision</a> () const noexcept</td></tr>
+<tr class="memdesc:a18a16c9ab7dfab8c445611a54198b6c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Last successfully captured source revision, or zero before first capture.  <br /></td></tr>
+<tr class="separator:a18a16c9ab7dfab8c445611a54198b6c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30c83240d94e744eed8291a9b329590e" id="r_a30c83240d94e744eed8291a9b329590e"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld__streaming_1_1PixelChunkStreamCursor.html#a30c83240d94e744eed8291a9b329590e">knownChunkCount</a> () const noexcept</td></tr>
+<tr class="memdesc:a30c83240d94e744eed8291a9b329590e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of present Chunk coordinates believed to be held by the consumer.  <br /></td></tr>
+<tr class="separator:a30c83240d94e744eed8291a9b329590e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Stateful revision cursor that projects one PixelWorld interest region. </p>
+<p>The cursor owns only consumer projection state: source link, last revision and known Chunk coordinates. PixelWorld remains the sole material authority. APIs are simulation-thread affine, retain no world pointer and invoke no callbacks. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a0613b33f182415fecd6cab566c7e17f0" name="a0613b33f182415fecd6cab566c7e17f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0613b33f182415fecd6cab566c7e17f0">&#9670;&#160;</a></span>capture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1pixelworld__streaming_1_1PixelChunkStreamUpdate.html">PixelChunkStreamUpdate</a> &gt; eve::pixelworld_streaming::PixelChunkStreamCursor::capture </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html">eve::pixelworld::PixelWorld</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1pixelworld_1_1PixelChunkRegion.html">eve::pixelworld::PixelChunkRegion</a>&#160;</td>
+          <td class="paramname"><em>interest</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Capture changed/entered Chunks and eviction tombstones for an interest region. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">source</td><td>World borrowed synchronously and never retained. </td></tr>
+    <tr><td class="paramname">interest</td><td>Inclusive Chunk-coordinate rectangle, bounded by PixelWorld. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Owning canonical correction batch. Source epoch changes force full resync. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Failure leaves cursor revision and known coordinates unchanged. </dd></dl>
+
+<p class="reference">References <a class="el" href="McpToolFilter_8cpp.html#a079dcbdd2091a68f31680127732bba45">all</a>, <a class="el" href="structeve_1_1pixelworld__streaming_1_1PixelChunkStreamUpdate.html#a7e8caf3c23fac699c0ebc32da61221cf">eve::pixelworld_streaming::PixelChunkStreamUpdate::batch</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkBatch.html#abadcea8f1c6b3f3394390f1135562e19">eve::pixelworld::PixelChunkBatch::catalogFingerprint</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkBatch.html#aa1793ccb71d4828d3423adedfa8bec30">eve::pixelworld::PixelChunkBatch::chunks</a>, <a class="el" href="structeve_1_1pixelworld__streaming_1_1PixelChunkStreamUpdate.html#ab44eeded67f9655e6c4391d2966c6a82">eve::pixelworld_streaming::PixelChunkStreamUpdate::chunksEntered</a>, <a class="el" href="structeve_1_1pixelworld__streaming_1_1PixelChunkStreamUpdate.html#a6d0ccc69f7282067d80991a730ee03be">eve::pixelworld_streaming::PixelChunkStreamUpdate::chunksEvicted</a>, <a class="el" href="DaggerFlurry_8cpp.html#a501f5ee33c24165ab2a0be7e73eb8b80">emitted</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkBatch.html#aa0aeb9aa67f51c5ef13f1b84038ce59f">eve::pixelworld::PixelChunkBatch::fullResync</a>, <a class="el" href="structeve_1_1pixelworld__streaming_1_1PixelChunkStreamUpdate.html#ae058f5870f79d22f160a7a50ee6b6244">eve::pixelworld_streaming::PixelChunkStreamUpdate::fullResync</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae80b27e9552504bb73e5997d6bf3b515">link</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkBatch.html#af872aae1249c0d485f79b5931ba971f7">eve::pixelworld::PixelChunkBatch::sourceLastEditSequence</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkBatch.html#a523146835a1a2c19c581df85fccc968e">eve::pixelworld::PixelChunkBatch::sourceRevision</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkBatch.html#a62e26bd2f2e18d05265d79ab491001dc">eve::pixelworld::PixelChunkBatch::sourceSeed</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkBatch.html#ac617f58b867e46e7de6f2202eb7113d0">eve::pixelworld::PixelChunkBatch::sourceTick</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelWorldLink.html#a391515b3b100255daf81ba59c4c9f7c1">eve::pixelworld::PixelWorldLink::world</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1pixelworld__streaming_1_1ReliablePixelChunkSender.html#a9f413275c0c218197e60fa74a9952565">eve::pixelworld_streaming::ReliablePixelChunkSender::capture()</a>.</p>
+
+</div>
+</div>
+<a id="a30c83240d94e744eed8291a9b329590e" name="a30c83240d94e744eed8291a9b329590e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30c83240d94e744eed8291a9b329590e">&#9670;&#160;</a></span>knownChunkCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::pixelworld_streaming::PixelChunkStreamCursor::knownChunkCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of present Chunk coordinates believed to be held by the consumer. </p>
+
+</div>
+</div>
+<a id="a83ee85f21740050d3dc073229417b63c" name="a83ee85f21740050d3dc073229417b63c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83ee85f21740050d3dc073229417b63c">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::pixelworld_streaming::PixelChunkStreamCursor::reset </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Forget consumer projection state so the next capture is a full resync. </p>
+
+</div>
+</div>
+<a id="a18a16c9ab7dfab8c445611a54198b6c8" name="a18a16c9ab7dfab8c445611a54198b6c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18a16c9ab7dfab8c445611a54198b6c8">&#9670;&#160;</a></span>revision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::pixelworld_streaming::PixelChunkStreamCursor::revision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Last successfully captured source revision, or zero before first capture. </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/pixelworld/streaming/<a class="el" href="PixelWorldStreaming_8h.html">PixelWorldStreaming.h</a></li>
+<li>src/modules/pixelworld/streaming/<a class="el" href="PixelWorldStreaming_8cpp.html">PixelWorldStreaming.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

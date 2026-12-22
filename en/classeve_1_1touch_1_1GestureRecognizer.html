@@ -1,0 +1,454 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::touch::GestureRecognizer Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1touch.html">touch</a></li><li class="navelem"><a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html">GestureRecognizer</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1touch_1_1GestureRecognizer-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::touch::GestureRecognizer Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owner-thread recognizer with a bounded owning event queue and no callbacks.  
+ <a href="classeve_1_1touch_1_1GestureRecognizer.html#details">More...</a></p>
+
+<p><code>#include &lt;Gestures.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ae0ddf597ad7b5cdfc06c078db5967f98" id="r_ae0ddf597ad7b5cdfc06c078db5967f98"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9">TouchAdmission</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html#ae0ddf597ad7b5cdfc06c078db5967f98">configure</a> (<a class="el" href="structeve_1_1touch_1_1GestureSettings.html">GestureSettings</a> <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>)</td></tr>
+<tr class="memdesc:ae0ddf597ad7b5cdfc06c078db5967f98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set thresholds atomically; success cancels contacts and resets sequence progress.  <br /></td></tr>
+<tr class="separator:ae0ddf597ad7b5cdfc06c078db5967f98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afcb715e56668ce094fc73f56c9ad24fb" id="r_afcb715e56668ce094fc73f56c9ad24fb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9">TouchAdmission</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html#afcb715e56668ce094fc73f56c9ad24fb">submit</a> (const <a class="el" href="structeve_1_1touch_1_1ContactSample.html">ContactSample</a> &amp;<a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>)</td></tr>
+<tr class="memdesc:afcb715e56668ce094fc73f56c9ad24fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admit one sample atomically; non-finite, stale and unmatched samples are rejected.  <br /></td></tr>
+<tr class="separator:afcb715e56668ce094fc73f56c9ad24fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c11a5e5c0cce7f70f02c220bf1a09a0" id="r_a6c11a5e5c0cce7f70f02c220bf1a09a0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9">TouchAdmission</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html#a6c11a5e5c0cce7f70f02c220bf1a09a0">advance</a> (double seconds)</td></tr>
+<tr class="memdesc:a6c11a5e5c0cce7f70f02c220bf1a09a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance long-press timers; rejects non-monotonic or non-finite seconds.  <br /></td></tr>
+<tr class="separator:a6c11a5e5c0cce7f70f02c220bf1a09a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6e56eebed92725c23456234d406eca3" id="r_af6e56eebed92725c23456234d406eca3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html#af6e56eebed92725c23456234d406eca3">cancel</a> ()</td></tr>
+<tr class="memdesc:af6e56eebed92725c23456234d406eca3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel every active gesture, reset sequence progress and tap history; retain queued events.  <br /></td></tr>
+<tr class="separator:af6e56eebed92725c23456234d406eca3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a415b9bdbaaf12bdb5d6e5b5218a2b770" id="r_a415b9bdbaaf12bdb5d6e5b5218a2b770"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9">TouchAdmission</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html#a415b9bdbaaf12bdb5d6e5b5218a2b770">define</a> (std::string <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, std::vector&lt; <a class="el" href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35e">GestureKind</a> &gt; <a class="el" href="RTSCrowdCapture_8cpp.html#a3541d1aa6893bead641309a163e45e6d">sequence</a>, double maxGap)</td></tr>
+<tr class="memdesc:a415b9bdbaaf12bdb5d6e5b5218a2b770"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register an owning ordered sequence of completed standard gestures (1..16).  <br /></td></tr>
+<tr class="separator:a415b9bdbaaf12bdb5d6e5b5218a2b770"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec4366cc25053916479fbdea1866931b" id="r_aec4366cc25053916479fbdea1866931b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1touch.html#abebef17c540618947eace7e4dfb9479a">GestureRemoval</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html#aec4366cc25053916479fbdea1866931b">removeDefinition</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:aec4366cc25053916479fbdea1866931b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a named custom definition; reports normal absence without mutation.  <br /></td></tr>
+<tr class="separator:aec4366cc25053916479fbdea1866931b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac80dfbcc1a60785e2ed47945aa548e30" id="r_ac80dfbcc1a60785e2ed47945aa548e30"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1touch_1_1GestureEvent.html">GestureEvent</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html#ac80dfbcc1a60785e2ed47945aa548e30">drain</a> ()</td></tr>
+<tr class="memdesc:ac80dfbcc1a60785e2ed47945aa548e30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer all queued events to the caller; each event is delivered once. @cost Linear in queued events (at most 256), including owned custom names; consume once per frame.  <br /></td></tr>
+<tr class="separator:ac80dfbcc1a60785e2ed47945aa548e30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a146e69186882a3a48d758f0ab22d3c08" id="r_a146e69186882a3a48d758f0ab22d3c08"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html#a146e69186882a3a48d758f0ab22d3c08">droppedEvents</a> () const</td></tr>
+<tr class="memdesc:a146e69186882a3a48d758f0ab22d3c08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total queue overflow count since construction.  <br /></td></tr>
+<tr class="separator:a146e69186882a3a48d758f0ab22d3c08"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owner-thread recognizer with a bounded owning event queue and no callbacks. </p>
+<dl class="section note"><dt>Note</dt><dd>Single owner; copies own independent state. Inputs and outputs are values. Call advance with injected seconds for stationary long presses. Same samples produce identical ordering; floating results are tolerance-bounded (1e-6). No persistent state. At most 16 contacts, 64 custom definitions and 256 events; oldest events are evicted with an observable dropped count. Pair gestures use the first two contacts in press order. </dd></dl>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a6c11a5e5c0cce7f70f02c220bf1a09a0" name="a6c11a5e5c0cce7f70f02c220bf1a09a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c11a5e5c0cce7f70f02c220bf1a09a0">&#9670;&#160;</a></span>advance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9">TouchAdmission</a> eve::touch::GestureRecognizer::advance </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>seconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Advance long-press timers; rejects non-monotonic or non-finite seconds. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a382ab522931673c11e398ead1b7b1678">eve::touch::Accepted</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve_1_1touch.html#ac8b95714b549a9fbd3cc6f3ee6b17d1fa07ca5050e697392c9ed47e6453f1453f">eve::touch::Completed</a>, <a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9ad8f78ca9a692a9411afbc7584b69d043">eve::touch::InvalidInput</a>, <a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a601b9f32a0f26e4a7529e0dcabde3146">eve::touch::InvalidTime</a>, <a class="el" href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35ea2e66a6dec6b73b39e9fad6ae5cc4ab49">eve::touch::LongTap</a>, <a class="el" href="structeve_1_1touch_1_1GestureSettings.html#affb743a5754244db658e10e425a1144f">eve::touch::GestureSettings::longTapSeconds</a>, and <a class="el" href="structeve_1_1touch_1_1GestureSettings.html#a3c3d0bec9621994ac8361c479f748b1a">eve::touch::GestureSettings::slop</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html#afcb715e56668ce094fc73f56c9ad24fb">submit()</a>, and <a class="el" href="classeve_1_1touch_1_1Touch.html#aed887ebfc9a6f4d51ac2a336da602847">eve::touch::Touch::updateGestures()</a>.</p>
+
+</div>
+</div>
+<a id="af6e56eebed92725c23456234d406eca3" name="af6e56eebed92725c23456234d406eca3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6e56eebed92725c23456234d406eca3">&#9670;&#160;</a></span>cancel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::touch::GestureRecognizer::cancel </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cancel every active gesture, reset sequence progress and tap history; retain queued events. </p>
+
+<p class="reference">References <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve_1_1touch.html#ac8b95714b549a9fbd3cc6f3ee6b17d1faa149e85a44aeec9140e92733d9ed694e">eve::touch::Cancelled</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, and <a class="el" href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35eaf6d4a17b27da35c2d90ce13801f36782">eve::touch::Pan</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1touch_1_1Touch.html#a115964f8a97b506a70e7082e6e950aac">eve::touch::Touch::cancelGestures()</a>, and <a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html#ae0ddf597ad7b5cdfc06c078db5967f98">configure()</a>.</p>
+
+</div>
+</div>
+<a id="ae0ddf597ad7b5cdfc06c078db5967f98" name="ae0ddf597ad7b5cdfc06c078db5967f98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0ddf597ad7b5cdfc06c078db5967f98">&#9670;&#160;</a></span>configure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9">TouchAdmission</a> eve::touch::GestureRecognizer::configure </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1touch_1_1GestureSettings.html">GestureSettings</a>&#160;</td>
+          <td class="paramname"><em>settings</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set thresholds atomically; success cancels contacts and resets sequence progress. </p>
+<dl class="section note"><dt>Note</dt><dd>Long-press threshold must exceed the tap timeout. Queued events are retained. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a382ab522931673c11e398ead1b7b1678">eve::touch::Accepted</a>, <a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html#af6e56eebed92725c23456234d406eca3">cancel()</a>, <a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9ad8f78ca9a692a9411afbc7584b69d043">eve::touch::InvalidInput</a>, <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+</div>
+</div>
+<a id="a415b9bdbaaf12bdb5d6e5b5218a2b770" name="a415b9bdbaaf12bdb5d6e5b5218a2b770"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a415b9bdbaaf12bdb5d6e5b5218a2b770">&#9670;&#160;</a></span>define()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9">TouchAdmission</a> eve::touch::GestureRecognizer::define </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35e">GestureKind</a> &gt;&#160;</td>
+          <td class="paramname"><em>sequence</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>maxGap</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Register an owning ordered sequence of completed standard gestures (1..16). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>Unique nonempty UTF-8 name (up to 128 bytes). </td></tr>
+    <tr><td class="paramname">sequence</td><td>Standard discrete kinds: Tap, DoubleTap, LongTap, Swipe. </td></tr>
+    <tr><td class="paramname">maxGap</td><td>Maximum seconds between matching completions; positive and finite. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Admission status; invalid/duplicate/full definitions leave state unchanged. @cost Linear in existing definitions plus sequence length; register once during setup. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a382ab522931673c11e398ead1b7b1678">eve::touch::Accepted</a>, <a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9afe518b5d77e35a7d9bebb6025ba8f992">eve::touch::CapacityExceeded</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35ea8f3f96ab0875983edbc267d3cec4aed9">eve::touch::DoubleTap</a>, <a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a3c7a3debdc594fa39ee86b3d4c5d3bea">eve::touch::DuplicateDefinition</a>, <a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9ad8f78ca9a692a9411afbc7584b69d043">eve::touch::InvalidInput</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35ea2e66a6dec6b73b39e9fad6ae5cc4ab49">eve::touch::LongTap</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="RTSCrowdCapture_8cpp.html#a3541d1aa6893bead641309a163e45e6d">sequence</a>, <a class="el" href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35ea78076ce792c4640bf99c598c92bd69e7">eve::touch::Swipe</a>, and <a class="el" href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35ea73cf2f244bc0cb0d205b99c04fa13978">eve::touch::Tap</a>.</p>
+
+</div>
+</div>
+<a id="ac80dfbcc1a60785e2ed47945aa548e30" name="ac80dfbcc1a60785e2ed47945aa548e30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac80dfbcc1a60785e2ed47945aa548e30">&#9670;&#160;</a></span>drain()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1touch_1_1GestureEvent.html">GestureEvent</a> &gt; eve::touch::GestureRecognizer::drain </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer all queued events to the caller; each event is delivered once. @cost Linear in queued events (at most 256), including owned custom names; consume once per frame. </p>
+
+<p class="reference">References <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1touch_1_1Touch.html#aed887ebfc9a6f4d51ac2a336da602847">eve::touch::Touch::updateGestures()</a>.</p>
+
+</div>
+</div>
+<a id="a146e69186882a3a48d758f0ab22d3c08" name="a146e69186882a3a48d758f0ab22d3c08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a146e69186882a3a48d758f0ab22d3c08">&#9670;&#160;</a></span>droppedEvents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::touch::GestureRecognizer::droppedEvents </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Total queue overflow count since construction. </p>
+
+</div>
+</div>
+<a id="aec4366cc25053916479fbdea1866931b" name="aec4366cc25053916479fbdea1866931b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec4366cc25053916479fbdea1866931b">&#9670;&#160;</a></span>removeDefinition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1touch.html#abebef17c540618947eace7e4dfb9479a">GestureRemoval</a> eve::touch::GestureRecognizer::removeDefinition </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Remove a named custom definition; reports normal absence without mutation. </p>
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="namespaceeve_1_1touch.html#abebef17c540618947eace7e4dfb9479aa38c300f4fc9ce8a77aad4a30de05cad8">eve::touch::NotFound</a>, and <a class="el" href="namespaceeve_1_1touch.html#abebef17c540618947eace7e4dfb9479aa93f07b720ebf7d1246512569761a5804">eve::touch::Removed</a>.</p>
+
+</div>
+</div>
+<a id="afcb715e56668ce094fc73f56c9ad24fb" name="afcb715e56668ce094fc73f56c9ad24fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcb715e56668ce094fc73f56c9ad24fb">&#9670;&#160;</a></span>submit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9">TouchAdmission</a> eve::touch::GestureRecognizer::submit </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1touch_1_1ContactSample.html">ContactSample</a> &amp;&#160;</td>
+          <td class="paramname"><em>s</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Admit one sample atomically; non-finite, stale and unmatched samples are rejected. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a382ab522931673c11e398ead1b7b1678">eve::touch::Accepted</a>, <a class="el" href="classeve_1_1touch_1_1GestureRecognizer.html#a6c11a5e5c0cce7f70f02c220bf1a09a0">advance()</a>, <a class="el" href="namespaceeve_1_1touch.html#ac8b95714b549a9fbd3cc6f3ee6b17d1fa7b81520329371177ede3ccbc307bc85d">eve::touch::Began</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve_1_1touch.html#acc29cecb7eb4e94196fa7d159d49652caea4788705e6873b424c65e91c2846b19">eve::touch::Cancel</a>, <a class="el" href="McpFrameCapture_8cpp.html#a9a82369b06b23b2d77b9b8a8c491647d">cancelled</a>, <a class="el" href="namespaceeve_1_1touch.html#ac8b95714b549a9fbd3cc6f3ee6b17d1faa149e85a44aeec9140e92733d9ed694e">eve::touch::Cancelled</a>, <a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9afe518b5d77e35a7d9bebb6025ba8f992">eve::touch::CapacityExceeded</a>, <a class="el" href="namespaceeve_1_1touch.html#ac8b95714b549a9fbd3cc6f3ee6b17d1fa820dbd2b8f606aff866c0bbfb6b737c1">eve::touch::Changed</a>, <a class="el" href="namespaceeve_1_1touch.html#ac8b95714b549a9fbd3cc6f3ee6b17d1fa07ca5050e697392c9ed47e6453f1453f">eve::touch::Completed</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35ea8f3f96ab0875983edbc267d3cec4aed9">eve::touch::DoubleTap</a>, <a class="el" href="structeve_1_1touch_1_1GestureSettings.html#a4059c5ddcd427f3127f4eb166a1f92d5">eve::touch::GestureSettings::doubleTapSeconds</a>, <a class="el" href="namespaceeve_1_1touch.html#acc29cecb7eb4e94196fa7d159d49652ca08a38277b0309070706f6652eeae9a53">eve::touch::Down</a>, <a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a5a58b16533f32857229723cd361be30d">eve::touch::DuplicateContact</a>, <a class="el" href="AnimCurveLibrary_8cpp.html#a66625d8d6c0894b4828b43f826a09b8f">duration</a>, <a class="el" href="namespaceeve_1_1touch.html#ac8b95714b549a9fbd3cc6f3ee6b17d1fa0157fbb99be9622bdaa6e544270c0622">eve::touch::Ended</a>, <a class="el" href="OnnxQuant_8cpp.html#a17baa4f903ac9966a0197d7067d9b425">finite</a>, <a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9ad8f78ca9a692a9411afbc7584b69d043">eve::touch::InvalidInput</a>, <a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a601b9f32a0f26e4a7529e0dcabde3146">eve::touch::InvalidTime</a>, <a class="el" href="namespaceeve_1_1touch.html#acc29cecb7eb4e94196fa7d159d49652ca6bc362dbf494c61ea117fe3c71ca48a5">eve::touch::Move</a>, <a class="el" href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35eaf6d4a17b27da35c2d90ce13801f36782">eve::touch::Pan</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="structeve_1_1touch_1_1GestureSettings.html#a3c3d0bec9621994ac8361c479f748b1a">eve::touch::GestureSettings::slop</a>, <a class="el" href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35ea78076ce792c4640bf99c598c92bd69e7">eve::touch::Swipe</a>, <a class="el" href="structeve_1_1touch_1_1GestureSettings.html#acc7b13d66d43db37924726f0bcfa1482">eve::touch::GestureSettings::swipeDistance</a>, <a class="el" href="structeve_1_1touch_1_1GestureSettings.html#a34b30263820d4228853537d9b800c258">eve::touch::GestureSettings::swipeSeconds</a>, <a class="el" href="namespaceeve_1_1touch.html#aa34180aa6304f90b72cb688befb4b35ea73cf2f244bc0cb0d205b99c04fa13978">eve::touch::Tap</a>, <a class="el" href="structeve_1_1touch_1_1GestureSettings.html#ac2d72be4a04595d6a9bb5407438f9af9">eve::touch::GestureSettings::tapSeconds</a>, <a class="el" href="namespaceeve_1_1touch.html#a0cd005b6028c35f1e49eea5ff5f0ebd9a2f4549d280c30ebbaa42842d9335e916">eve::touch::UnknownContact</a>, <a class="el" href="namespaceeve_1_1touch.html#acc29cecb7eb4e94196fa7d159d49652ca258f49887ef8d14ac268c92b02503aaa">eve::touch::Up</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#acdae2484d6ee7eafc48f1fb62fbea1cc">velocity</a>, and <a class="el" href="structeve_1_1touch_1_1TouchPoint.html#a21880682a73521a5403ab2ec07435cf8">eve::touch::TouchPoint::x</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1touch_1_1Touch.html#a8951ee78b8462667858788801baa0a35">eve::touch::Touch::submitContact()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/modules/touch/<a class="el" href="Gestures_8h.html">Gestures.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

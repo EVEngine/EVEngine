@@ -1,0 +1,340 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/stylize/pixelfx/Blizzard.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_9bcee3776fbf8406cf85d9d8d8229389.html">stylize</a></li><li class="navelem"><a class="el" href="dir_cbebcd77d9716f882f0771f4906a603e.html">pixelfx</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">Blizzard.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="modules_2stylize_2pixelfx_2Runtime_8h.html">stylize/pixelfx/Runtime.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="stylize_2pixelfx_2Weather_8h.html">stylize/pixelfx/Weather.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize" id="r_namespaceeve_1_1stylize"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize.html">eve::stylize</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1stylize_1_1pixelfx" id="r_namespaceeve_1_1stylize_1_1pixelfx"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">eve::stylize::pixelfx</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a9775f077a27957381c1f62ea9534533d" id="r_a9775f077a27957381c1f62ea9534533d"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Descriptor.html">Descriptor</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a9775f077a27957381c1f62ea9534533d">eve::stylize::pixelfx::blizzardDescriptor</a> ()</td></tr>
+<tr class="memdesc:a9775f077a27957381c1f62ea9534533d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the process-lifetime blizzard definition and immutable field factory.  <br /></td></tr>
+<tr class="separator:a9775f077a27957381c1f62ea9534533d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="a46dc68d3ad0ce52b079edf24b466ed58" name="a46dc68d3ad0ce52b079edf24b466ed58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46dc68d3ad0ce52b079edf24b466ed58">&#9670;&#160;</a></span>col</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;int, 3&gt; col</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a5fd8e615a4995f0e9f7fc878417dbce2">eve::procgen::addFoliageCluster()</a>, <a class="el" href="namespaceeve_1_1particles.html#a4d4c4fc403963a8bb1bbc1f25d1744ba">eve::particles::applyConfigDocument()</a>, <a class="el" href="classeve_1_1warship_1_1WarshipSystem.html#a2551f4182032f4fa1cd2c2deed6e7ac7">eve::warship::WarshipSystem::clearCompartment()</a>, <a class="el" href="classeve_1_1warship_1_1Warship.html#ada5e6805de34d0887e7574bff923ebc5">eve::warship::Warship::clearCompartment()</a>, <a class="el" href="namespaceeve_1_1voxel.html#a9e91f57b90487adfd75b650fcdbbaf2f">eve::voxel::decodePackedRect()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1screen.html#a52280a0e8ed72a4d3e222b398941e039">eve::stylize::pixelfx::screen::fillConvex()</a>, <a class="el" href="structeve_1_1voxel_1_1Frustum.html#a06bb6764c0ce60668ac377e4bd58dca3">eve::voxel::Frustum::fromViewProjColumnMajor()</a>, <a class="el" href="classeve_1_1tensor_1_1Tensor.html#ad08aeba257e7d128d13a206356d098be">eve::tensor::Tensor::gemm()</a>, <a class="el" href="classeve_1_1warship_1_1Warship.html#a0f0e3343befff28582145968d2d9362e">eve::warship::Warship::getCompartmentFunction()</a>, <a class="el" href="classeve_1_1model3d_1_1ModelData.html#a88a5afe81540a4ee90bbf9a5b21aecb7">eve::model3d::ModelData::getInverseBindMatrixElement()</a>, <a class="el" href="classeve_1_1physics_1_1ClothModel.html#ac52771e9f7300729b979f91b5d7a26ce">eve::physics::ClothModel::grid()</a>, <a class="el" href="classeve_1_1dev_1_1LanguageServer.html#ada45a08cbbf3c1ff2db2bff744f96012">eve::dev::LanguageServer::handleMessage()</a>, <a class="el" href="structeve_1_1warship_1_1CompartmentGrid.html#a885fb135dfc254ff617828e9f4db0ea5">eve::warship::CompartmentGrid::indexOf()</a>, <a class="el" href="structeve_1_1animation_1_1Mat4.html#ae1b780215fcedb4e81a9d1fb12f66a02">eve::animation::Mat4::mul()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#a2a6fde99d7511397fd2988d8c221ec02">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::outline()</a>, <a class="el" href="classeve_1_1warship_1_1WarshipSystem.html#afb81d62556e47e3e358ccef94e939d87">eve::warship::WarshipSystem::placeCompartment()</a>, <a class="el" href="classeve_1_1warship_1_1Warship.html#a294d83344cf59e01c563cb87701a06db">eve::warship::Warship::placeCompartment()</a>, <a class="el" href="classeve_1_1fluids_1_1OceanHullMaskPublication.html#a906849c1f2c7a0f57aef3df08005d84a">eve::fluids::OceanHullMaskPublication::publish()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1lightning.html#a466ffbd0da1164eb4a8a127c86cd1037">eve::stylize::pixelfx::lightning::puff()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ae6a8d912738e797b046e87b08d21bdff">eve::stylize::pixelfx::rasterText()</a>, <a class="el" href="classeve_1_1animation_1_1SpriteSheet.html#a62a779a5880d449df85d50b03455465d">eve::animation::SpriteSheet::setGrid()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1impact.html#a84e370487be8d7dbb45176e3af4c3d3a">eve::stylize::pixelfx::impact::star()</a>.</p>
+
+</div>
+</div>
+<a id="a28e864bda76c1bd2c2d6e6577f39d0d7" name="a28e864bda76c1bd2c2d6e6577f39d0d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28e864bda76c1bd2c2d6e6577f39d0d7">&#9670;&#160;</a></span>drop0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double drop0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6f9f6dfc4563806b24aba60fdde8238b" name="a6f9f6dfc4563806b24aba60fdde8238b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f9f6dfc4563806b24aba60fdde8238b">&#9670;&#160;</a></span>drop1</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double drop1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9236693c8f13ca1a8e984bd39b8b6b44" name="a9236693c8f13ca1a8e984bd39b8b6b44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9236693c8f13ca1a8e984bd39b8b6b44">&#9670;&#160;</a></span>farField</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">weather::Field farField</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa667b5df2f7afb53c2eb52db74db0b3c" name="aa667b5df2f7afb53c2eb52db74db0b3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa667b5df2f7afb53c2eb52db74db0b3c">&#9670;&#160;</a></span>groundField</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">weather::Field groundField</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0d58eff7fcb82a19f54f94fd85df9305" name="a0d58eff7fcb82a19f54f94fd85df9305"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d58eff7fcb82a19f54f94fd85df9305">&#9670;&#160;</a></span>len0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double len0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7fd739280c259fa257a931e89688c7a2" name="a7fd739280c259fa257a931e89688c7a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7fd739280c259fa257a931e89688c7a2">&#9670;&#160;</a></span>len1</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double len1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9cf53ea969f7eb15888a94dcdb8e6d2d" name="a9cf53ea969f7eb15888a94dcdb8e6d2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9cf53ea969f7eb15888a94dcdb8e6d2d">&#9670;&#160;</a></span>m0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int m0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui_1_1UISystem.html#ab98285115d2481a48184050e9fc6562a">eve::ui::UISystem::render()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a45fd14beca3da626d5244a676bc60f4f">eve::stylize::pixelfx::weather::trips()</a>.</p>
+
+</div>
+</div>
+<a id="a86428d3a194fd8d6a819f27a65d0a0d3" name="a86428d3a194fd8d6a819f27a65d0a0d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86428d3a194fd8d6a819f27a65d0a0d3">&#9670;&#160;</a></span>m1</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int m1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics_1_1display.html#a39701f3db77201b8f2894dcb9f65bdf4">eve::graphics::display::linearToPq()</a>, <a class="el" href="classeve_1_1ui_1_1UISystem.html#ab98285115d2481a48184050e9fc6562a">eve::ui::UISystem::render()</a>, and <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1weather.html#a45fd14beca3da626d5244a676bc60f4f">eve::stylize::pixelfx::weather::trips()</a>.</p>
+
+</div>
+</div>
+<a id="a76f11d9a0a47b94f72c2d0e77fb32240" name="a76f11d9a0a47b94f72c2d0e77fb32240"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76f11d9a0a47b94f72c2d0e77fb32240">&#9670;&#160;</a></span>n</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int n</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af4dd7a642563f8312e59c8bcce2344f3" name="af4dd7a642563f8312e59c8bcce2344f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4dd7a642563f8312e59c8bcce2344f3">&#9670;&#160;</a></span>near</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool near</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ad8a63d8dea59fef28ff9ab11d5a83006">eve::stylize::pixelfx::halo()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a10ffc591af5c929d15250fb901339c6b">eve::stylize::pixelfx::rig::shortfall()</a>, <a class="el" href="classeve_1_1physics_1_1CollapseDust.html#a217e30ca6c6633f51f5bcc37ecf6773c">eve::physics::CollapseDust::updateDepthTexture()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMetrics.html#a6684d714f17f4e54860c9d53e1d79d38">eve::hexmap::HexMetrics::wallLerp()</a>, and <a class="el" href="classeve_1_1hexmap_1_1HexMetrics.html#a1c093ea9669edf65a89411eeaf74a90e">eve::hexmap::HexMetrics::wallThicknessOffset()</a>.</p>
+
+</div>
+</div>
+<a id="acbed8d56c2f161598dd351ecde333472" name="acbed8d56c2f161598dd351ecde333472"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbed8d56c2f161598dd351ecde333472">&#9670;&#160;</a></span>nearField</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">weather::Field nearField</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

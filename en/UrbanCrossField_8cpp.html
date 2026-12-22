@@ -1,0 +1,352 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/procgen/urban/UrbanCrossField.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_b9cecc0e175b6763f5f5f897464db2c3.html">procgen</a></li><li class="navelem"><a class="el" href="dir_fb1aea313d660c36e35455d48fc25e92.html">urban</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">UrbanCrossField.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="UrbanCrossField_8h.html">procgen/urban/UrbanCrossField.h</a>&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;numeric&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &quot;<a class="el" href="UrbanGeometry_8h.html">procgen/urban/UrbanGeometry.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1procgen" id="r_namespaceeve_1_1procgen"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html">eve::procgen</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1procgen_1_1urban" id="r_namespaceeve_1_1procgen_1_1urban"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html">eve::procgen::urban</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ae21f4d312383915c3adcbb0bd4c17d69" id="r_ae21f4d312383915c3adcbb0bd4c17d69"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1urban_1_1SplitCandidate.html">SplitCandidate</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ae21f4d312383915c3adcbb0bd4c17d69">eve::procgen::urban::generateSplitCandidates</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly, int maxCandidates, double minHalfArea)</td></tr>
+<tr class="memdesc:ae21f4d312383915c3adcbb0bd4c17d69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate candidate streamlines for binary partitioning of <code>poly</code>.  <br /></td></tr>
+<tr class="separator:ae21f4d312383915c3adcbb0bd4c17d69"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2d032dea1baf87ebadcf72801ddbb02" id="r_ab2d032dea1baf87ebadcf72801ddbb02"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ab2d032dea1baf87ebadcf72801ddbb02">eve::procgen::urban::signedArea</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly)</td></tr>
+<tr class="memdesc:ab2d032dea1baf87ebadcf72801ddbb02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the raw (possibly negative) signed area of a polygon ring.  <br /></td></tr>
+<tr class="separator:ab2d032dea1baf87ebadcf72801ddbb02"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e3fab6d1b71fff638ed5dd951a5c507" id="r_a1e3fab6d1b71fff638ed5dd951a5c507"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a1e3fab6d1b71fff638ed5dd951a5c507">eve::procgen::urban::area</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly)</td></tr>
+<tr class="memdesc:a1e3fab6d1b71fff638ed5dd951a5c507"><td class="mdescLeft">&#160;</td><td class="mdescRight">Absolute polygon area.  <br /></td></tr>
+<tr class="separator:a1e3fab6d1b71fff638ed5dd951a5c507"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada151ac88430c72fd7623362561d3838" id="r_ada151ac88430c72fd7623362561d3838"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ada151ac88430c72fd7623362561d3838">eve::procgen::urban::polylineLength</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a28c467007a373b1d611ad53183cb097c">Polyline</a> &amp;pl)</td></tr>
+<tr class="memdesc:ada151ac88430c72fd7623362561d3838"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total length of an open polyline.  <br /></td></tr>
+<tr class="separator:ada151ac88430c72fd7623362561d3838"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0456b279e421c73e09ea3f32ff642f7d" id="r_a0456b279e421c73e09ea3f32ff642f7d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a0456b279e421c73e09ea3f32ff642f7d">eve::procgen::urban::centroid</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly)</td></tr>
+<tr class="memdesc:a0456b279e421c73e09ea3f32ff642f7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Centroid (area-weighted) of a simple polygon.  <br /></td></tr>
+<tr class="separator:a0456b279e421c73e09ea3f32ff642f7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa18d6c5770b92f07d70d39b8503005d8" id="r_aa18d6c5770b92f07d70d39b8503005d8"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aa18d6c5770b92f07d70d39b8503005d8">eve::procgen::urban::perimeter</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly)</td></tr>
+<tr class="memdesc:aa18d6c5770b92f07d70d39b8503005d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perimeter length of a closed ring.  <br /></td></tr>
+<tr class="separator:aa18d6c5770b92f07d70d39b8503005d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa4d225764791e353de591ea590a05d3" id="r_afa4d225764791e353de591ea590a05d3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#afa4d225764791e353de591ea590a05d3">eve::procgen::urban::ensureCCW</a> (<a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly)</td></tr>
+<tr class="memdesc:afa4d225764791e353de591ea590a05d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ensure the ring is CCW (positive signed area); returns whether it was flipped.  <br /></td></tr>
+<tr class="separator:afa4d225764791e353de591ea590a05d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad832d569e30b82063b1bca103bbb1255" id="r_ad832d569e30b82063b1bca103bbb1255"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ad832d569e30b82063b1bca103bbb1255">eve::procgen::urban::cleanupRing</a> (<a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly, double eps=1<a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>-9)</td></tr>
+<tr class="memdesc:ad832d569e30b82063b1bca103bbb1255"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove consecutive duplicate points (within <code>eps</code>) and points that create zero spikes.  <br /></td></tr>
+<tr class="separator:ad832d569e30b82063b1bca103bbb1255"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2c7b61d38cda2f8246f70a91d75a0f4c" id="r_a2c7b61d38cda2f8246f70a91d75a0f4c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a2c7b61d38cda2f8246f70a91d75a0f4c">eve::procgen::urban::pointInPolygon</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly)</td></tr>
+<tr class="memdesc:a2c7b61d38cda2f8246f70a91d75a0f4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Point-in-polygon test (ray casting; boundary counts as inside).  <br /></td></tr>
+<tr class="separator:a2c7b61d38cda2f8246f70a91d75a0f4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4f86366294c2375da199ee9a8e71c29" id="r_ab4f86366294c2375da199ee9a8e71c29"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ab4f86366294c2375da199ee9a8e71c29">eve::procgen::urban::pointOnSegment</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, double eps=1<a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>-9)</td></tr>
+<tr class="memdesc:ab4f86366294c2375da199ee9a8e71c29"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if p lies on segment a-b (within tolerance).  <br /></td></tr>
+<tr class="separator:ab4f86366294c2375da199ee9a8e71c29"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9cd354ae904473265586fd9a1ce7ad23" id="r_a9cd354ae904473265586fd9a1ce7ad23"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a9cd354ae904473265586fd9a1ce7ad23">eve::procgen::urban::segmentsIntersect</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:a9cd354ae904473265586fd9a1ce7ad23"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if the open segments a-b and c-d properly cross; <code>out</code> receives the crossing.  <br /></td></tr>
+<tr class="separator:a9cd354ae904473265586fd9a1ce7ad23"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea49479cdf0b5164827feba9faaff74f" id="r_aea49479cdf0b5164827feba9faaff74f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aea49479cdf0b5164827feba9faaff74f">eve::procgen::urban::segmentIntersectsPolyline</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a28c467007a373b1d611ad53183cb097c">Polyline</a> &amp;pl)</td></tr>
+<tr class="memdesc:aea49479cdf0b5164827feba9faaff74f"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if a segment crosses any segment of an open polyline (excluding shared endpoints).  <br /></td></tr>
+<tr class="separator:aea49479cdf0b5164827feba9faaff74f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4261ca872ba9ca1c53994478f1a0fd30" id="r_a4261ca872ba9ca1c53994478f1a0fd30"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a4261ca872ba9ca1c53994478f1a0fd30">eve::procgen::urban::polylineSelfIntersects</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a28c467007a373b1d611ad53183cb097c">Polyline</a> &amp;pl)</td></tr>
+<tr class="memdesc:a4261ca872ba9ca1c53994478f1a0fd30"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if any two non-adjacent segments of the open polyline cross.  <br /></td></tr>
+<tr class="separator:a4261ca872ba9ca1c53994478f1a0fd30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aad018966c4592f414c1a74ce59fb3a81" id="r_aad018966c4592f414c1a74ce59fb3a81"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aad018966c4592f414c1a74ce59fb3a81">eve::procgen::urban::polygonIsSimple</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly)</td></tr>
+<tr class="memdesc:aad018966c4592f414c1a74ce59fb3a81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simple polygon test: no self intersections among non-adjacent ring edges.  <br /></td></tr>
+<tr class="separator:aad018966c4592f414c1a74ce59fb3a81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a516f53e77bb6feb96e14a67d439db442" id="r_a516f53e77bb6feb96e14a67d439db442"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a516f53e77bb6feb96e14a67d439db442">eve::procgen::urban::closestPointOnSegment</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:a516f53e77bb6feb96e14a67d439db442"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closest point on segment a-b; returns distance and writes <code>out</code>.  <br /></td></tr>
+<tr class="separator:a516f53e77bb6feb96e14a67d439db442"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aedff4618ddb659465c1b40ff9ba14715" id="r_aedff4618ddb659465c1b40ff9ba14715"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aedff4618ddb659465c1b40ff9ba14715">eve::procgen::urban::closestPointOnBoundary</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundaryPosition.html">BoundaryPosition</a> *<a class="el" href="UdpLink_8cpp.html#a5438a597ee291f523ae04a9fe355924f">pos</a>)</td></tr>
+<tr class="memdesc:aedff4618ddb659465c1b40ff9ba14715"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closest point on the polygon boundary; writes edge index + t in [0,1].  <br /></td></tr>
+<tr class="separator:aedff4618ddb659465c1b40ff9ba14715"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3304dcdbbe988bd3d0f36bd178cd8c01" id="r_a3304dcdbbe988bd3d0f36bd178cd8c01"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a3304dcdbbe988bd3d0f36bd178cd8c01">eve::procgen::urban::pointAtBoundaryLength</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly, double <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundaryPosition.html">BoundaryPosition</a> *<a class="el" href="UdpLink_8cpp.html#a5438a597ee291f523ae04a9fe355924f">pos</a>)</td></tr>
+<tr class="memdesc:a3304dcdbbe988bd3d0f36bd178cd8c01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpolate the boundary point at arc length <code>s</code> in [0, perimeter).  <br /></td></tr>
+<tr class="separator:a3304dcdbbe988bd3d0f36bd178cd8c01"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8dd65b3aa133925edeb21aa4ea22068" id="r_aa8dd65b3aa133925edeb21aa4ea22068"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundarySample.html">BoundarySample</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aa8dd65b3aa133925edeb21aa4ea22068">eve::procgen::urban::sampleBoundary</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly, int <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>)</td></tr>
+<tr class="memdesc:aa8dd65b3aa133925edeb21aa4ea22068"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uniformly sample the polygon boundary (approx. <code>count</code> samples, at least 8). Samples are ordered along the boundary; each stores the tangent angle in radians.  <br /></td></tr>
+<tr class="separator:aa8dd65b3aa133925edeb21aa4ea22068"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a57abb309067b9017597cbcac070e75" id="r_a2a57abb309067b9017597cbcac070e75"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a2a57abb309067b9017597cbcac070e75">eve::procgen::urban::includedAngleDeg</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="memdesc:a2a57abb309067b9017597cbcac070e75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Included angle in degrees at the shared vertex between edge u (prev-&gt;shared) and v (shared-&gt;next), in [0,180].  <br /></td></tr>
+<tr class="separator:a2a57abb309067b9017597cbcac070e75"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afb48057d8291042eb7725783472fc097" id="r_afb48057d8291042eb7725783472fc097"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#afb48057d8291042eb7725783472fc097">eve::procgen::urban::isCollinear</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="StarIris_8cpp.html#ac11087972d213af90dea85bbcb6b9490">prev</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;shared, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>)</td></tr>
+<tr class="memdesc:afb48057d8291042eb7725783472fc097"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when two consecutive edges are considered collinear (included angle &gt; 135°).  <br /></td></tr>
+<tr class="separator:afb48057d8291042eb7725783472fc097"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1058b09e86b35bbdf5ade6ee47f6026c" id="r_a1058b09e86b35bbdf5ade6ee47f6026c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a1058b09e86b35bbdf5ade6ee47f6026c">eve::procgen::urban::approximatePolygon</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;ring)</td></tr>
+<tr class="memdesc:a1058b09e86b35bbdf5ade6ee47f6026c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simplify a ring to its approximate polygon: consecutive edges with included angle &gt; 135° are merged into a single side (paper Section 3).  <br /></td></tr>
+<tr class="separator:a1058b09e86b35bbdf5ade6ee47f6026c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac16d4fa028bef661f2b7a4d034a1316d" id="r_ac16d4fa028bef661f2b7a4d034a1316d"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ac16d4fa028bef661f2b7a4d034a1316d">eve::procgen::urban::shapeIrregularity</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;approxRing, double gammaAngle=0.75, double gammaSide=0.25)</td></tr>
+<tr class="memdesc:ac16d4fa028bef661f2b7a4d034a1316d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shape irregularity metric of Eq. (1) over the <em>approximate</em> polygon: I = γ1·(1/N)·Σ(θi−θ̄)² + γ2·(1/(N·l̄²))·Σ(li−l̄)². Smaller is more regular; 0 for an ideal regular polygon.  <br /></td></tr>
+<tr class="separator:ac16d4fa028bef661f2b7a4d034a1316d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34d6bdce0d20c711a7e25154ea426796" id="r_a34d6bdce0d20c711a7e25154ea426796"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a34d6bdce0d20c711a7e25154ea426796">eve::procgen::urban::splitPolygonByPolyline</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly, const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a28c467007a373b1d611ad53183cb097c">Polyline</a> &amp;<a class="el" href="EarthSpike_8cpp.html#a780a64c254a001f0dd4b2d469c227419">split</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundaryPosition.html">BoundaryPosition</a> &amp;posA, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundaryPosition.html">BoundaryPosition</a> &amp;posB, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;outA, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;outB)</td></tr>
+<tr class="memdesc:a34d6bdce0d20c711a7e25154ea426796"><td class="mdescLeft">&#160;</td><td class="mdescRight">Split a CCW simple polygon by a polyline whose endpoints lie on the boundary and whose interior points are strictly inside the polygon. <code>split</code> goes from boundary point A to boundary point B; the two resulting CCW rings are returned in <code>outA</code>/<code>outB</code>. Returns false on degenerate input. Callers verify area constraints afterwards.  <br /></td></tr>
+<tr class="separator:a34d6bdce0d20c711a7e25154ea426796"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d9736e9704f22239d8f17d574a523ce" id="r_a1d9736e9704f22239d8f17d574a523ce"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a1d9736e9704f22239d8f17d574a523ce">eve::procgen::urban::validSplit</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly, const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a28c467007a373b1d611ad53183cb097c">Polyline</a> &amp;<a class="el" href="EarthSpike_8cpp.html#a780a64c254a001f0dd4b2d469c227419">split</a>, double minHalfArea, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> *outA, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> *outB, double *fracA)</td></tr>
+<tr class="memdesc:a1d9736e9704f22239d8f17d574a523ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validity of a candidate split: both halves simple, positive area, inside the original.  <br /></td></tr>
+<tr class="separator:a1d9736e9704f22239d8f17d574a523ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34db807d2c8096098c72ff7aaeb64d88" id="r_a34db807d2c8096098c72ff7aaeb64d88"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a34db807d2c8096098c72ff7aaeb64d88">eve::procgen::urban::triangulatePolygon</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly, std::vector&lt; int &gt; &amp;outTriangles)</td></tr>
+<tr class="memdesc:a34db807d2c8096098c72ff7aaeb64d88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Triangulate a simple polygon by ear clipping; returns CCW triangles (3*i..3*i+2).  <br /></td></tr>
+<tr class="separator:a34db807d2c8096098c72ff7aaeb64d88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6bdffee1ea1e446d0fac01c99dc02413" id="r_a6bdffee1ea1e446d0fac01c99dc02413"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a6bdffee1ea1e446d0fac01c99dc02413">eve::procgen::urban::distanceToSegment</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>)</td></tr>
+<tr class="memdesc:a6bdffee1ea1e446d0fac01c99dc02413"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raster helper: does the pixel-center fall within <code>eps</code> of segment a-b?  <br /></td></tr>
+<tr class="separator:a6bdffee1ea1e446d0fac01c99dc02413"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="aac826de644f6d8b5f194b2b4fd0faa09" name="aac826de644f6d8b5f194b2b4fd0faa09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac826de644f6d8b5f194b2b4fd0faa09">&#9670;&#160;</a></span>inside</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;char&gt; inside</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#a1dc02cbb2ae7614968cd7967b6abe49a">eve::map::Fov::Impl::computeRectangle()</a>, <a class="el" href="classeve_1_1fluids_1_1OceanHullMaskFrame.html#abe662f3a72c50d31edd802eaae822f9a">eve::fluids::OceanHullMaskFrame::contains()</a>, <a class="el" href="namespaceeve_1_1physics_1_1destruction__cook.html#a9f56fe12424f67f76f179845d5c0cfa7">eve::physics::destruction_cook::cookVoronoi()</a>, <a class="el" href="classeve_1_1fluids_1_1ShallowWaterField.html#a11293231ab9c1cb42e66a5c4a5b14f8d">eve::fluids::ShallowWaterField::depthAt()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html#abec2c1ee0c7360212b98830b0424350a">eve::stylize::pixelfx::nature::drawLeaf()</a>, <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#adfe4644b1469b6957555695df2a16eec">eve::pixelworld::PixelWorld::extractUnsupportedFragments()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a56fa9afe25dfaab2cec3b003bedf414e">eve::procgen::filterPointBox()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3e94ea44fc611cd4b0b25bb0d7d1badf">eve::procgen::filterPointsByPolygon()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1gridgraph.html#a59042078be5aa2d4afacd46eb0bea87b">eve::procgen::gridgraph::generate()</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html#a18bb801eac0d3afbd7445d7cb58002df">eve::image::ImageData::getPixel()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1status.html#a98d922dcaca1719f0694dd127a267f43">eve::stylize::pixelfx::status::icon()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1status.html#a4fe4b72a17df8392f8b39bf350d7f22d">eve::stylize::pixelfx::status::icon()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ice.html#a962973fc050798228722f0b63113546f">eve::stylize::pixelfx::ice::isInsidePoly()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1nature.html#ada0cd5b1537cd51c70ad164b2d43e6c9">eve::stylize::pixelfx::nature::isInsideStone()</a>, <a class="el" href="classeve_1_1graphics_1_1SceneVisibilityQuery.html#a3de8518abf56788dac9f3fe9e6153d72">eve::graphics::SceneVisibilityQuery::measure()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html#a065cb5b62df843828a7153e901627589">eve::stylize::pixelfx::Paint::outline()</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html#a25ddf02925ba3a79c0d7c6120bec9bc6">eve::image::ImageData::paintCircleUv()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorHost.html#a1c97ee3cabb2f7a8a3f92a8127152902">eve::spawn_editor::SpawnEditorHost::pointerEvent()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a2c7b61d38cda2f8246f70a91d75a0f4c">eve::procgen::urban::pointInPolygon()</a>, <a class="el" href="namespaceeve_1_1housegen_1_1house__detail.html#aa6c12e2062816342f145cef0765ecf73">eve::housegen::house_detail::pointInPolygon()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1Paint.html#a181aa345fff51c9dbf8fe7c3980546a3">eve::stylize::pixelfx::Paint::poly()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1critter_1_1Grid.html#aae658c77dfde96895b9e772cf4774b19">eve::stylize::pixelfx::critter::Grid&lt; W, H &gt;::poly()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1holy.html#aac3c68b1e376c227189ace9749d4f66a">eve::stylize::pixelfx::holy::prepareShape()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPolygonMask.html#af76708862ba7a8558c5d8a60b353cd18">eve::procgen::TerrainPolygonMask::rasterize()</a>, <a class="el" href="classeve_1_1building_1_1StaticMeshSurface.html#a588ea0ec71bbf5cc21c37fa7eb6dcc7e">eve::building::StaticMeshSurface::sample()</a>, <a class="el" href="classeve_1_1animation_1_1DynamicBoneSolver.html#a0a4de5f9e3c821c951a01a6b88e50545">eve::animation::DynamicBoneSolver::setColliderInside()</a>, <a class="el" href="classeve_1_1weather_1_1Weather.html#a81d36058bf6e0f4972ce6c797609b953">eve::weather::Weather::setInteriorVolumeState()</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html#a347b2747bff189937caec62c2ea2b9da">eve::image::ImageData::setPixel()</a>, <a class="el" href="classeve_1_1fluids_1_1ShallowWaterField.html#ae8189a0acfa560e80c7c214f078daf3e">eve::fluids::ShallowWaterField::surfaceHeightAt()</a>, and <a class="el" href="classeve_1_1fluids_1_1ShallowWaterField.html#ac4daf6ac03af43a431d6387a226e94a1">eve::fluids::ShallowWaterField::velocityAt()</a>.</p>
+
+</div>
+</div>
+<a id="a02d47a4f36ec0bcce348696534567e30" name="a02d47a4f36ec0bcce348696534567e30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02d47a4f36ec0bcce348696534567e30">&#9670;&#160;</a></span>nx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int nx = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9f4e20a91b26459133b83992e9d8d381" name="a9f4e20a91b26459133b83992e9d8d381"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f4e20a91b26459133b83992e9d8d381">&#9670;&#160;</a></span>ny</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ny = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afc4e3a3e65efe3b49e37f2168bc9295d" name="afc4e3a3e65efe3b49e37f2168bc9295d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc4e3a3e65efe3b49e37f2168bc9295d">&#9670;&#160;</a></span>ox</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ox = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#ab2010be900fbb69330040a16c02163c7">eve::procgen::applyTerrainObjectsMultiTile()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6968f8bb8e8675bf1bf67bae601473c3">eve::procgen::applyTerrainTreesMultiTile()</a>, <a class="el" href="classeve_1_1avatar_1_1AvatarInstance.html#a4e7cbd28768fe6f0ad845514336fb8e4">eve::avatar::AvatarInstance::attachToBone()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1summon_1_1Beast.html#ab29d6056fa4f3afe6fc22587a656b80e">eve::stylize::pixelfx::summon::Beast::Beast()</a>, <a class="el" href="classeve_1_1editor_1_1GizmoManager.html#acced325a2cd4fed76c2cd443dbff6e61">eve::editor::GizmoManager::beginDrag()</a>, <a class="el" href="classeve_1_1editor_1_1TransformGizmo.html#a8b37e212cfa7c445eb37b285d0dc1434">eve::editor::TransformGizmo::beginDrag()</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField.html#ab15dba43a4246cad36da4c797b89eca2">eve::procgen::NoiseField::billowPerlin()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1status.html#a7ef3e706139b23114467c65eab2b79fd">eve::stylize::pixelfx::status::bitmap()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#aa2b21fc5c79c6724a562e680550fadff">eve::map::Fov::Impl::buildOpaqueRects()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1fire.html#a83131cb653c71f9fca4b048e5f1090ee">eve::stylize::pixelfx::fire::burn()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#a98c1f82828b24d5f03880aaddf702322">eve::map::Fov::Impl::castLight()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#a67b8959f339c41ee3614b521650289e6">eve::map::Fov::Impl::castRayLine()</a>, <a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a92dc36f35437015a12bbd9b0c5272508">eve::procgen::CloudShadow::cloudOffset()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#acd4afad7c397c64c0f367a2c29cddfbc">eve::sensing::SensingWorld::collectCandidates()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#a1dc02cbb2ae7614968cd7967b6abe49a">eve::map::Fov::Impl::computeRectangle()</a>, <a class="el" href="classeve_1_1procgen_1_1CloudShadow.html#a6def0c8c5e739b792967214230e9aced">eve::procgen::CloudShadow::coverageAt()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#a47d928cbae21cd06a48bd58c4266718f">eve::building_editing::BuildingPlacementTarget::curveLogicalPointFromWorld()</a>, <a class="el" href="classeve_1_1avatar_1_1AvatarInstance.html#a8dc3d8fae4ae71c03f06f9a77c6089d4">eve::avatar::AvatarInstance::defineEquipmentVisual3D()</a>, <a class="el" href="classeve_1_1animation_1_1AnimLattice.html#aa29b9cc149dc35a7fdf2a8038c1cff63">eve::animation::AnimLattice::deformPositions()</a>, <a class="el" href="classeve_1_1graphics_1_1RenderSystem.html#aca9ba0421bb799086c90cd556f9e2fd8">eve::graphics::RenderSystem::drawItems()</a>, <a class="el" href="classeve_1_1map_1_1Map.html#a49b0414203ce5542bd7a9505f8dfd79f">eve::map::Map::dualGridOffsetX()</a>, <a class="el" href="classeve_1_1map_1_1Map.html#a58cad2556c828d7d8abdef80a3a407a0">eve::map::Map::dualGridOffsetY()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#af961816ef6e4014808e1c32de41b3d31">eve::building_editing::BuildingPlacementTarget::edgeCubicBezierGizmo()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a2d9ffee678870c9d606cd92f65a2eb1e">eve::procgen::TerrainPipeline::erodeFluvialDetailed()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a4faa5fd2a0b3599a217863f7d3743c8d">eve::procgen::evolveSurface()</a>, <a class="el" href="namespaceeve_1_1voxel__editor.html#af4a208e0bb0f4deb95d9eb410fc9476e">eve::voxel_editor::exposeVoxelCatalogEditorScriptBindings()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#a30efe6ab8d0d75522b690346fc1f9524">eve::math::Math::fbmColor2()</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField.html#a8d1705a87b336685fb5a06c80feeba8c">eve::procgen::NoiseField::fbmPerlin()</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField.html#a64235623fc7ababe7e430e3a669a5be5">eve::procgen::NoiseField::fbmSimplex()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a468cf7b89c99f0fd96ead8574ec43194">eve::stylize::pixelfx::fireball()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aaaa504041e6608d57429557be12fbb55">eve::stylize::pixelfx::fireBreath()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionInstanceSnapshot.html#adb5bbe8d139aec576f550978dbf992d1">eve::physics::GeometryCollectionInstanceSnapshot::fromValue()</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField.html#a6d82b7c20b48295251d0c3591657e484">eve::procgen::NoiseField::gabor()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#a6be5161dfa165098b6f74d9781c570bc">eve::math::Math::gabor2()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a9eb510f21ad772a88e2ccf98c2679ab9">eve::procgen::urban::generateUrbanGrid()</a>, <a class="el" href="classeve_1_1animation_1_1AnimLattice.html#a155c4ff91e97dfa70065c94c6e1040f9">eve::animation::AnimLattice::getPointOffsetX()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#a09b831958a538eb7ceba07780b822131">eve::map::Fov::Impl::hexCellAngle()</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField.html#aaab0de068a24da972878de6b9525bcf0">eve::procgen::NoiseField::hexDistance()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#aea8b0e8d64335952208780ec3b92da66">eve::map::Fov::Impl::inRadius2()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#aa673b1f77dd788a40ec1e78a044919af">eve::map::Fov::Impl::inRadius3()</a>, <a class="el" href="classeve_1_1card_1_1CardPlaneMapper.html#a807951f9945e732c227a337433985e20">eve::card::CardPlaneMapper::mapRay()</a>, <a class="el" href="namespaceeve_1_1animation.html#a4f6a032baa3adf346f43b4da513a6872">eve::animation::multiplyQuat()</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html#a25ddf02925ba3a79c0d7c6120bec9bc6">eve::image::ImageData::paintCircleUv()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#a7412a5fe0269253448aaf71d01c0218e">eve::map::Fov::Impl::passesHeightToTarget()</a>, <a class="el" href="classeve_1_1editor_1_1GizmoManager.html#aa390a7f545b3047e7b7f8cb772ebcf06">eve::editor::GizmoManager::pick()</a>, <a class="el" href="classeve_1_1editor_1_1TransformGizmo.html#a49a82f7687104a21f2af861e631e89f7">eve::editor::TransformGizmo::pick()</a>, <a class="el" href="classeve_1_1scene_1_1Scene.html#af39c0543fc22cd94a32106341b8604b4">eve::scene::Scene::pickRayAt()</a>, <a class="el" href="namespaceeve_1_1voxel__editing.html#acf68140cd1ec52eb9c0bfca95df611ed">eve::voxel_editing::pickVoxelModel()</a>, <a class="el" href="classeve_1_1voxel__editor_1_1VoxelCatalogEditor.html#a6430911cd501a31db617896bbb0471fb">eve::voxel_editor::VoxelCatalogEditor::pointerDown()</a>, <a class="el" href="classeve_1_1voxel__editor_1_1VoxelCatalogEditor.html#a2ee6ed3c6ac8858e6c3727dbf5d5f637">eve::voxel_editor::VoxelCatalogEditor::pointerWorldRay()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6f661e07103b7b43bcdbc6ca157e2ea3">eve::procgen::poissonDiskPoints()</a>, <a class="el" href="classeve_1_1level__editing_1_1Brush.html#a34e8fd32050e88a2798742916441c0c8">eve::level_editing::Brush::previewAt()</a>, <a class="el" href="classeve_1_1physics_1_1PhysicsArtifactProvider.html#a12e44c6625dfe8da8866e5791182c2ae">eve::physics::PhysicsArtifactProvider::rayCast()</a>, <a class="el" href="classeve_1_1voxel_1_1VoxelWorld.html#a6df7659ee62c5baccaf94707f84f7ddc">eve::voxel::VoxelWorld::raycast()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#a37758c18a760f93d19031b694e27ec04">eve::math::Math::raycastBox()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#aeb0e4fa46abba072e9b5f1d060a6bec3">eve::math::Math::raycastCircle2()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#a365d78e7c58a3c1ca47bcd39a6beffb2">eve::math::Math::raycastPlane()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#ad1f4b41464e3b61336d1533a26192beb">eve::math::Math::raycastRect2()</a>, <a class="el" href="classeve_1_1voxel_1_1VoxelWorld.html#a79a62848a45e43c515fd2f0c1239c666">eve::voxel::VoxelWorld::raycastScript()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#af6591fdae2c1ffe0dbee9152b7a27a72">eve::math::Math::raycastSphere()</a>, <a class="el" href="classeve_1_1fluids_1_1OceanWake.html#a0a6dc89449e87dbbd0e10d769c55f4ea">eve::fluids::OceanWake::recenter()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodRuntime.html#aa157807f3a6444c63f67a8023fd63859">eve::procgen::GtsTerrainLodRuntime::replace()</a>, <a class="el" href="classeve_1_1procgen__physics_1_1GtsTerrainColliderRuntime.html#a188c60ee20fe6201ba0c57825ac7a534">eve::procgen_physics::GtsTerrainColliderRuntime::replace()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodRuntime.html#a619f16432a8aba27bc0d8e4aec1a1b33">eve::procgen::GtsTerrainLodRuntime::replaceAndHideSource()</a>, <a class="el" href="classeve_1_1npc__ai_1_1DecisionContext.html#a0ba23bc2600cf419654a123d3e84b3d6">eve::npc_ai::DecisionContext::restoreJson()</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField.html#adf29556cc873ef9f675a34110c1e3f49">eve::procgen::NoiseField::ridgedPerlin()</a>, <a class="el" href="classeve_1_1animation_1_1AnimTrail.html#af564a36f451ecc9ffb10105406608e82">eve::animation::AnimTrail::sampleBoneOffset()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a01f53eba78b13c286bceb0c644f84bbd">eve::building::PlacementSystem::sampleEdgeCurveSurface()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1gridgraph.html#a6bec1cff2953776d60608b4585f4e719">eve::procgen::gridgraph::select()</a>, <a class="el" href="classeve_1_1animation_1_1AnimTrail.html#a2f44a5b6fa194832289f5e2dad1cefee">eve::animation::AnimTrail::setDrawOffset()</a>, <a class="el" href="classeve_1_1avatar_1_1AvatarInstance.html#a0998d9559839288eb2e2659b9c476b3e">eve::avatar::AvatarInstance::setLayerOffset()</a>, <a class="el" href="classeve_1_1animation_1_1AnimLattice.html#a7fa2c184cf52d7a928f0faf423bdfdc2">eve::animation::AnimLattice::setOrigin()</a>, <a class="el" href="classeve_1_1card_1_1CardPlaneMapper.html#aebeda5012a8f86e94b605699b116d117">eve::card::CardPlaneMapper::setPlane()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#ae7cdad81afe098e86b577f80731f0188">eve::stylize::pixelfx::melee::shavings()</a>, <a class="el" href="classeve_1_1animation_1_1AnimSkin.html#aef11be708c332ff08fc61091b75db017">eve::animation::AnimSkin::skinPositions()</a>, <a class="el" href="namespaceeve_1_1animation.html#a1cce09aba063bd49f2ea648f95972479">eve::animation::slerpQuat()</a>, <a class="el" href="classeve_1_1card_1_1Hand.html#a0ad51bfd2f48d4ea69c1d583f60c1e60">eve::card::Hand::slotTransform()</a>, <a class="el" href="namespaceeve_1_1particles.html#aff71ad952e2886da6fffe3cad0a85056">eve::particles::spawnParticleAt()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a1fa68f9f7cf2e6654086f91bfeaabc1b">eve::graphics::texBombHash22()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a8ecc1a72a8d8203d8981ccec7a727fb7">eve::graphics::texCellBombSampleUV()</a>, <a class="el" href="structeve_1_1animation_1_1Mat4.html#a9e6735a2a958572215f28991c628ad4b">eve::animation::Mat4::transformPoint()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#ae189495c56f87f866c236f5918e1fb5b">eve::map::Fov::Impl::tryMark2()</a>, <a class="el" href="classeve_1_1editor_1_1GizmoManager.html#ad375130dd36945f1f5a729887e435b15">eve::editor::GizmoManager::updateDrag()</a>, <a class="el" href="classeve_1_1editor_1_1TransformGizmo.html#ac45a0997ff8e93087a43f578550cfb58">eve::editor::TransformGizmo::updateDrag()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a44463acac5dffba0b4f82be8d7b8845b">eve::graphics::Volumetric::uploadFroxel()</a>, and <a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a5c7bb36ce4a5c9da3f8c4039dbde90d3">pixelworld::PixelWorld::Impl::wakeAround()</a>.</p>
+
+</div>
+</div>
+<a id="a19a570f18d48a461a6e612b886dd2925" name="a19a570f18d48a461a6e612b886dd2925"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19a570f18d48a461a6e612b886dd2925">&#9670;&#160;</a></span>oy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double oy = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a6968f8bb8e8675bf1bf67bae601473c3">eve::procgen::applyTerrainTreesMultiTile()</a>, <a class="el" href="classeve_1_1avatar_1_1AvatarInstance.html#a4e7cbd28768fe6f0ad845514336fb8e4">eve::avatar::AvatarInstance::attachToBone()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1summon_1_1Beast.html#ab29d6056fa4f3afe6fc22587a656b80e">eve::stylize::pixelfx::summon::Beast::Beast()</a>, <a class="el" href="classeve_1_1editor_1_1GizmoManager.html#acced325a2cd4fed76c2cd443dbff6e61">eve::editor::GizmoManager::beginDrag()</a>, <a class="el" href="classeve_1_1editor_1_1TransformGizmo.html#a8b37e212cfa7c445eb37b285d0dc1434">eve::editor::TransformGizmo::beginDrag()</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField.html#ab15dba43a4246cad36da4c797b89eca2">eve::procgen::NoiseField::billowPerlin()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1status.html#a7ef3e706139b23114467c65eab2b79fd">eve::stylize::pixelfx::status::bitmap()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#aa2b21fc5c79c6724a562e680550fadff">eve::map::Fov::Impl::buildOpaqueRects()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1fire.html#a83131cb653c71f9fca4b048e5f1090ee">eve::stylize::pixelfx::fire::burn()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#a98c1f82828b24d5f03880aaddf702322">eve::map::Fov::Impl::castLight()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#a67b8959f339c41ee3614b521650289e6">eve::map::Fov::Impl::castRayLine()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#acd4afad7c397c64c0f367a2c29cddfbc">eve::sensing::SensingWorld::collectCandidates()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#a1dc02cbb2ae7614968cd7967b6abe49a">eve::map::Fov::Impl::computeRectangle()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#a47d928cbae21cd06a48bd58c4266718f">eve::building_editing::BuildingPlacementTarget::curveLogicalPointFromWorld()</a>, <a class="el" href="classeve_1_1avatar_1_1AvatarInstance.html#a8dc3d8fae4ae71c03f06f9a77c6089d4">eve::avatar::AvatarInstance::defineEquipmentVisual3D()</a>, <a class="el" href="classeve_1_1animation_1_1AnimLattice.html#aa29b9cc149dc35a7fdf2a8038c1cff63">eve::animation::AnimLattice::deformPositions()</a>, <a class="el" href="classeve_1_1graphics_1_1RenderSystem.html#aca9ba0421bb799086c90cd556f9e2fd8">eve::graphics::RenderSystem::drawItems()</a>, <a class="el" href="classeve_1_1map_1_1Map.html#a49b0414203ce5542bd7a9505f8dfd79f">eve::map::Map::dualGridOffsetX()</a>, <a class="el" href="classeve_1_1map_1_1Map.html#a58cad2556c828d7d8abdef80a3a407a0">eve::map::Map::dualGridOffsetY()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#af961816ef6e4014808e1c32de41b3d31">eve::building_editing::BuildingPlacementTarget::edgeCubicBezierGizmo()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainPipeline.html#a2d9ffee678870c9d606cd92f65a2eb1e">eve::procgen::TerrainPipeline::erodeFluvialDetailed()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a4faa5fd2a0b3599a217863f7d3743c8d">eve::procgen::evolveSurface()</a>, <a class="el" href="namespaceeve_1_1voxel__editor.html#af4a208e0bb0f4deb95d9eb410fc9476e">eve::voxel_editor::exposeVoxelCatalogEditorScriptBindings()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#a30efe6ab8d0d75522b690346fc1f9524">eve::math::Math::fbmColor2()</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField.html#a8d1705a87b336685fb5a06c80feeba8c">eve::procgen::NoiseField::fbmPerlin()</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField.html#a64235623fc7ababe7e430e3a669a5be5">eve::procgen::NoiseField::fbmSimplex()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a468cf7b89c99f0fd96ead8574ec43194">eve::stylize::pixelfx::fireball()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionInstanceSnapshot.html#adb5bbe8d139aec576f550978dbf992d1">eve::physics::GeometryCollectionInstanceSnapshot::fromValue()</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField.html#a6d82b7c20b48295251d0c3591657e484">eve::procgen::NoiseField::gabor()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#a6be5161dfa165098b6f74d9781c570bc">eve::math::Math::gabor2()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a9eb510f21ad772a88e2ccf98c2679ab9">eve::procgen::urban::generateUrbanGrid()</a>, <a class="el" href="classeve_1_1animation_1_1AnimLattice.html#aa31b0a274bbfa07af17662d803429ed3">eve::animation::AnimLattice::getPointOffsetY()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#a09b831958a538eb7ceba07780b822131">eve::map::Fov::Impl::hexCellAngle()</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField.html#aaab0de068a24da972878de6b9525bcf0">eve::procgen::NoiseField::hexDistance()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#aea8b0e8d64335952208780ec3b92da66">eve::map::Fov::Impl::inRadius2()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#aa673b1f77dd788a40ec1e78a044919af">eve::map::Fov::Impl::inRadius3()</a>, <a class="el" href="classeve_1_1card_1_1CardPlaneMapper.html#a807951f9945e732c227a337433985e20">eve::card::CardPlaneMapper::mapRay()</a>, <a class="el" href="namespaceeve_1_1animation.html#a4f6a032baa3adf346f43b4da513a6872">eve::animation::multiplyQuat()</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html#a25ddf02925ba3a79c0d7c6120bec9bc6">eve::image::ImageData::paintCircleUv()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#a7412a5fe0269253448aaf71d01c0218e">eve::map::Fov::Impl::passesHeightToTarget()</a>, <a class="el" href="classeve_1_1editor_1_1GizmoManager.html#aa390a7f545b3047e7b7f8cb772ebcf06">eve::editor::GizmoManager::pick()</a>, <a class="el" href="classeve_1_1editor_1_1TransformGizmo.html#a49a82f7687104a21f2af861e631e89f7">eve::editor::TransformGizmo::pick()</a>, <a class="el" href="classeve_1_1scene_1_1Scene.html#af39c0543fc22cd94a32106341b8604b4">eve::scene::Scene::pickRayAt()</a>, <a class="el" href="namespaceeve_1_1voxel__editing.html#acf68140cd1ec52eb9c0bfca95df611ed">eve::voxel_editing::pickVoxelModel()</a>, <a class="el" href="classeve_1_1voxel__editor_1_1VoxelCatalogEditor.html#a6430911cd501a31db617896bbb0471fb">eve::voxel_editor::VoxelCatalogEditor::pointerDown()</a>, <a class="el" href="classeve_1_1voxel__editor_1_1VoxelCatalogEditor.html#a2ee6ed3c6ac8858e6c3727dbf5d5f637">eve::voxel_editor::VoxelCatalogEditor::pointerWorldRay()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6f661e07103b7b43bcdbc6ca157e2ea3">eve::procgen::poissonDiskPoints()</a>, <a class="el" href="classeve_1_1level__editing_1_1Brush.html#a34e8fd32050e88a2798742916441c0c8">eve::level_editing::Brush::previewAt()</a>, <a class="el" href="classeve_1_1physics_1_1PhysicsArtifactProvider.html#a12e44c6625dfe8da8866e5791182c2ae">eve::physics::PhysicsArtifactProvider::rayCast()</a>, <a class="el" href="classeve_1_1voxel_1_1VoxelWorld.html#a6df7659ee62c5baccaf94707f84f7ddc">eve::voxel::VoxelWorld::raycast()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#a37758c18a760f93d19031b694e27ec04">eve::math::Math::raycastBox()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#aeb0e4fa46abba072e9b5f1d060a6bec3">eve::math::Math::raycastCircle2()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#a365d78e7c58a3c1ca47bcd39a6beffb2">eve::math::Math::raycastPlane()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#ad1f4b41464e3b61336d1533a26192beb">eve::math::Math::raycastRect2()</a>, <a class="el" href="classeve_1_1voxel_1_1VoxelWorld.html#a79a62848a45e43c515fd2f0c1239c666">eve::voxel::VoxelWorld::raycastScript()</a>, <a class="el" href="classeve_1_1math_1_1Math.html#af6591fdae2c1ffe0dbee9152b7a27a72">eve::math::Math::raycastSphere()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodRuntime.html#aa157807f3a6444c63f67a8023fd63859">eve::procgen::GtsTerrainLodRuntime::replace()</a>, <a class="el" href="classeve_1_1procgen__physics_1_1GtsTerrainColliderRuntime.html#a188c60ee20fe6201ba0c57825ac7a534">eve::procgen_physics::GtsTerrainColliderRuntime::replace()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodRuntime.html#a619f16432a8aba27bc0d8e4aec1a1b33">eve::procgen::GtsTerrainLodRuntime::replaceAndHideSource()</a>, <a class="el" href="classeve_1_1npc__ai_1_1DecisionContext.html#a0ba23bc2600cf419654a123d3e84b3d6">eve::npc_ai::DecisionContext::restoreJson()</a>, <a class="el" href="structeve_1_1procgen_1_1NoiseField.html#adf29556cc873ef9f675a34110c1e3f49">eve::procgen::NoiseField::ridgedPerlin()</a>, <a class="el" href="classeve_1_1animation_1_1AnimTrail.html#af564a36f451ecc9ffb10105406608e82">eve::animation::AnimTrail::sampleBoneOffset()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#a01f53eba78b13c286bceb0c644f84bbd">eve::building::PlacementSystem::sampleEdgeCurveSurface()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1gridgraph.html#a6bec1cff2953776d60608b4585f4e719">eve::procgen::gridgraph::select()</a>, <a class="el" href="classeve_1_1animation_1_1AnimTrail.html#a2f44a5b6fa194832289f5e2dad1cefee">eve::animation::AnimTrail::setDrawOffset()</a>, <a class="el" href="classeve_1_1avatar_1_1AvatarInstance.html#a0998d9559839288eb2e2659b9c476b3e">eve::avatar::AvatarInstance::setLayerOffset()</a>, <a class="el" href="classeve_1_1animation_1_1AnimLattice.html#a7fa2c184cf52d7a928f0faf423bdfdc2">eve::animation::AnimLattice::setOrigin()</a>, <a class="el" href="classeve_1_1card_1_1CardPlaneMapper.html#aebeda5012a8f86e94b605699b116d117">eve::card::CardPlaneMapper::setPlane()</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1melee.html#ae7cdad81afe098e86b577f80731f0188">eve::stylize::pixelfx::melee::shavings()</a>, <a class="el" href="classeve_1_1animation_1_1AnimSkin.html#aef11be708c332ff08fc61091b75db017">eve::animation::AnimSkin::skinPositions()</a>, <a class="el" href="namespaceeve_1_1animation.html#a1cce09aba063bd49f2ea648f95972479">eve::animation::slerpQuat()</a>, <a class="el" href="classeve_1_1card_1_1Hand.html#a0ad51bfd2f48d4ea69c1d583f60c1e60">eve::card::Hand::slotTransform()</a>, <a class="el" href="namespaceeve_1_1particles.html#aff71ad952e2886da6fffe3cad0a85056">eve::particles::spawnParticleAt()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a1fa68f9f7cf2e6654086f91bfeaabc1b">eve::graphics::texBombHash22()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a8ecc1a72a8d8203d8981ccec7a727fb7">eve::graphics::texCellBombSampleUV()</a>, <a class="el" href="structeve_1_1animation_1_1Mat4.html#a9e6735a2a958572215f28991c628ad4b">eve::animation::Mat4::transformPoint()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#ae189495c56f87f866c236f5918e1fb5b">eve::map::Fov::Impl::tryMark2()</a>, <a class="el" href="classeve_1_1editor_1_1GizmoManager.html#ad375130dd36945f1f5a729887e435b15">eve::editor::GizmoManager::updateDrag()</a>, <a class="el" href="classeve_1_1editor_1_1TransformGizmo.html#ac45a0997ff8e93087a43f578550cfb58">eve::editor::TransformGizmo::updateDrag()</a>, <a class="el" href="classeve_1_1graphics_1_1Volumetric.html#a44463acac5dffba0b4f82be8d7b8845b">eve::graphics::Volumetric::uploadFroxel()</a>, and <a class="el" href="structeve_1_1pixelworld_1_1PixelWorld_1_1Impl.html#a5c7bb36ce4a5c9da3f8c4039dbde90d3">pixelworld::PixelWorld::Impl::wakeAround()</a>.</p>
+
+</div>
+</div>
+<a id="a07d60620f33b766635e515492784757b" name="a07d60620f33b766635e515492784757b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07d60620f33b766635e515492784757b">&#9670;&#160;</a></span>phi</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;double&gt; phi</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a6b2dd865e9ffe94e6fcc2817b41d3a42">eve::fluids::VolumeFluid::addRandomVelocity()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1prototype__detail.html#aaf136bdd141c648baecc312ef34a7ab4">eve::procgen::prototype_detail::addSphere()</a>, <a class="el" href="namespaceeve_1_1graphics_1_1cubemap__prefilter__detail.html#a76efe3df8dd5761bef537bef4dd1c162">eve::graphics::cubemap_prefilter_detail::cosineSample()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a28f6cb029e6125a4a3144d26abf23c0f">eve::procgen::generateHexPlanetMesh()</a>, <a class="el" href="namespaceeve_1_1graphics_1_1cubemap__prefilter__detail.html#a0323a6850ed46be327960cd08681938d">eve::graphics::cubemap_prefilter_detail::importanceSample()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a1fd452b9910ac6d09429d348cd3d7ff3">eve::graphics::vulkan::Graphics::newMeshSphere()</a>, and <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a1e433b63954829a6ef1106eef571d5e7">eve::graphics::webgpu::Graphics::newMeshSphere()</a>.</p>
+
+</div>
+</div>
+<a id="ada7768cf1926a63ca92084c54dea97c2" name="ada7768cf1926a63ca92084c54dea97c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada7768cf1926a63ca92084c54dea97c2">&#9670;&#160;</a></span>spacing</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double spacing = 1.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

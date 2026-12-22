@@ -1,0 +1,497 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::LogicalId Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="classeve_1_1LogicalId.html">LogicalId</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1LogicalId-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::LogicalId Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Human-readable, scoped identifier in the form <code>namespace:name</code>.  
+ <a href="classeve_1_1LogicalId.html#details">More...</a></p>
+
+<p><code>#include &lt;Identity.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aff72c958461dfd2955df08a21498a418" id="r_aff72c958461dfd2955df08a21498a418"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1LogicalId.html#aff72c958461dfd2955df08a21498a418">LogicalId</a> ()=default</td></tr>
+<tr class="memdesc:aff72c958461dfd2955df08a21498a418"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an empty, invalid logical ID.  <br /></td></tr>
+<tr class="separator:aff72c958461dfd2955df08a21498a418"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab7ae520145a31b265000d6d930682ad2" id="r_ab7ae520145a31b265000d6d930682ad2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1LogicalId.html#ab7ae520145a31b265000d6d930682ad2">isValid</a> () const noexcept</td></tr>
+<tr class="memdesc:ab7ae520145a31b265000d6d930682ad2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether this value contains a valid namespace and name.  <br /></td></tr>
+<tr class="separator:ab7ae520145a31b265000d6d930682ad2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3b62d2e23d9b07e1e81cff084e38738c" id="r_a3b62d2e23d9b07e1e81cff084e38738c"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1LogicalId.html#a3b62d2e23d9b07e1e81cff084e38738c">format</a> () const noexcept</td></tr>
+<tr class="memdesc:a3b62d2e23d9b07e1e81cff084e38738c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the canonical <code>namespace:name</code> representation.  <br /></td></tr>
+<tr class="separator:a3b62d2e23d9b07e1e81cff084e38738c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:addd80209b1122165a72ca379ec3112e0" id="r_addd80209b1122165a72ca379ec3112e0"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1LogicalId.html#addd80209b1122165a72ca379ec3112e0">namespaceName</a> () const noexcept</td></tr>
+<tr class="memdesc:addd80209b1122165a72ca379ec3112e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the namespace component as a view into this object.  <br /></td></tr>
+<tr class="separator:addd80209b1122165a72ca379ec3112e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace9ce47bb50b176679d7fe28ced33da7" id="r_ace9ce47bb50b176679d7fe28ced33da7"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1LogicalId.html#ace9ce47bb50b176679d7fe28ced33da7">name</a> () const noexcept</td></tr>
+<tr class="memdesc:ace9ce47bb50b176679d7fe28ced33da7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the name component as a view into this object.  <br /></td></tr>
+<tr class="separator:ace9ce47bb50b176679d7fe28ced33da7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acaac818c20ca1b10a65add9f574b52ee" id="r_acaac818c20ca1b10a65add9f574b52ee"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1LogicalId.html#acaac818c20ca1b10a65add9f574b52ee">hash</a> () const noexcept</td></tr>
+<tr class="memdesc:acaac818c20ca1b10a65add9f574b52ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a stable non-cryptographic hash for hash tables.  <br /></td></tr>
+<tr class="separator:acaac818c20ca1b10a65add9f574b52ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a3d7ec7fe9744fb14a31f90d7759de528" id="r_a3d7ec7fe9744fb14a31f90d7759de528"><td class="memItemLeft" align="right" valign="top">static std::optional&lt; <a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1LogicalId.html#a3d7ec7fe9744fb14a31f90d7759de528">parse</a> (std::string_view <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>)</td></tr>
+<tr class="memdesc:a3d7ec7fe9744fb14a31f90d7759de528"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses a scoped logical name.  <br /></td></tr>
+<tr class="separator:a3d7ec7fe9744fb14a31f90d7759de528"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0845c85926edc2b5f12f82f472ea0c6f" id="r_a0845c85926edc2b5f12f82f472ea0c6f"><td class="memItemLeft" align="right" valign="top">static std::optional&lt; <a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1LogicalId.html#a0845c85926edc2b5f12f82f472ea0c6f">fromParts</a> (std::string_view <a class="el" href="classeve_1_1LogicalId.html#addd80209b1122165a72ca379ec3112e0">namespaceName</a>, std::string_view <a class="el" href="classeve_1_1LogicalId.html#ace9ce47bb50b176679d7fe28ced33da7">name</a>)</td></tr>
+<tr class="memdesc:a0845c85926edc2b5f12f82f472ea0c6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds a logical ID from separate namespace and name components.  <br /></td></tr>
+<tr class="separator:a0845c85926edc2b5f12f82f472ea0c6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a86bb5c4da6b8b7b49a12fed712ff59a6" id="r_a86bb5c4da6b8b7b49a12fed712ff59a6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1LogicalId.html#a86bb5c4da6b8b7b49a12fed712ff59a6">operator==</a> (const <a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> &amp;, const <a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> &amp;) noexcept=default</td></tr>
+<tr class="separator:a86bb5c4da6b8b7b49a12fed712ff59a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Human-readable, scoped identifier in the form <code>namespace:name</code>. </p>
+<p><a class="el" href="classeve_1_1LogicalId.html" title="Human-readable, scoped identifier in the form namespace:name.">LogicalId</a> is not a persistent instance identity. It names a definition, recipe, policy or action and may be reused by many runtime instances. The namespace is canonical lower-case ASCII (<code>[a-z][a-z0-9_.-]*</code>); the name is case-sensitive ASCII (<code>[A-Za-z0-9][A-Za-z0-9_.-]*</code>). This prevents modules from inventing incompatible namespace spellings at a persistence boundary. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aff72c958461dfd2955df08a21498a418" name="aff72c958461dfd2955df08a21498a418"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff72c958461dfd2955df08a21498a418">&#9670;&#160;</a></span>LogicalId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::LogicalId::LogicalId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs an empty, invalid logical ID. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1LogicalId.html#a0845c85926edc2b5f12f82f472ea0c6f">fromParts()</a>, and <a class="el" href="classeve_1_1LogicalId.html#a3d7ec7fe9744fb14a31f90d7759de528">parse()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a3b62d2e23d9b07e1e81cff084e38738c" name="a3b62d2e23d9b07e1e81cff084e38738c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b62d2e23d9b07e1e81cff084e38738c">&#9670;&#160;</a></span>format()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string &amp; eve::LogicalId::format </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the canonical <code>namespace:name</code> representation. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1SnapshotMigrationChain.html#ade3c84d0f6d53d9e203f130a01989ebe">eve::SnapshotMigrationChain::add()</a>, <a class="el" href="classeve_1_1combat_1_1CombatLoopRuntime.html#abdcfe00d86edf638ddeb72c54a7c15cb">eve::combat::CombatLoopRuntime::advance()</a>, <a class="el" href="classeve_1_1action_1_1ActionNotifyRegistry.html#ab4c2df9db927f8db225aae35980baf8a">eve::action::ActionNotifyRegistry::dispatch()</a>, <a class="el" href="classeve_1_1action_1_1ActionNotifyRegistry.html#a11ae3762c13e5c3d7f249d596905e523">eve::action::ActionNotifyRegistry::dispatchSample()</a>, <a class="el" href="classeve_1_1action_1_1ActionNotifyRegistry.html#a897dd1dde5eb656e729a8698bfcde01f">eve::action::ActionNotifyRegistry::dispatchUpdate()</a>, <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#a183b214661257ca3ec184231c18c1c7d">eve::action::AbilityRuntime::findDefinition()</a>, <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#acf13be28c15046ae96036af51af729f2">eve::action::AbilityRuntime::grant()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a752df197e2e5567de76d4c7a3e527158">eve::editor::ActionTimelineWidget::inspectSelection()</a>, <a class="el" href="classeve_1_1stylize_1_1AttackVfxRuntime.html#ab749e489460d6f6fc0b91054774550c2">eve::stylize::AttackVfxRuntime::play()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#a57417b615b2dab4132c36527b846ec52">eve::editor::ActionTimelineTarget::read()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a2ec10450e74b449cc7a1a03a6ec037c0">eve::tactics::BattleSystem::roll()</a>, <a class="el" href="classeve_1_1combat_1_1CombatEnemyIntentSource.html#a7ab8ce1aaee3c78eb7ae0ab1918e87a3">eve::combat::CombatEnemyIntentSource::setLightAction()</a>, <a class="el" href="classeve_1_1card_1_1CardControl.html#afe2629de1826f9b7044124abb7ed13ab">eve::card::CardControl::submitGameplay()</a>, <a class="el" href="classeve_1_1dialogue_1_1DialogueControl.html#a4c7d22192f9589788a886cbcb5792886">eve::dialogue::DialogueControl::submitGameplay()</a>, <a class="el" href="classeve_1_1economy_1_1EconomyControl.html#a0992a73a3438ffd83e9f4c5a6fd68d76">eve::economy::EconomyControl::submitGameplay()</a>, <a class="el" href="classeve_1_1inventory_1_1InventoryControl.html#a06f4f009896032c9f6595e919a5f9c69">eve::inventory::InventoryControl::submitGameplay()</a>, <a class="el" href="classeve_1_1rpg_1_1BattleControl.html#add7fdf2c11227cb205bc772dc8498bd2">eve::rpg::BattleControl::submitGameplay()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a22666ea6da0a25175e4dfbf88f5381a3">eve::rts::RTS::submitGameplay()</a>, <a class="el" href="classeve_1_1tactics_1_1Tactics.html#a285e869b992cce5c2d1540f9b89de00d">eve::tactics::Tactics::submitGameplay()</a>, <a class="el" href="structeve_1_1action_1_1ActionParameterCurveBinding.html#ab7d390de5da9b1d765577a7976055465">eve::action::ActionParameterCurveBinding::toPayload()</a>, <a class="el" href="structeve_1_1combat_1_1ComboGraphEdge.html#a738b5883c47509956207be5d896d4098">eve::combat::ComboGraphEdge::validate()</a>, and <a class="el" href="classeve_1_1action_1_1ActionNotifyRegistry.html#a240ff69f0a81ce1dd652698d9b5ff474">eve::action::ActionNotifyRegistry::validate()</a>.</p>
+
+</div>
+</div>
+<a id="a0845c85926edc2b5f12f82f472ea0c6f" name="a0845c85926edc2b5f12f82f472ea0c6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0845c85926edc2b5f12f82f472ea0c6f">&#9670;&#160;</a></span>fromParts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> &gt; eve::LogicalId::fromParts </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>namespaceName</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Builds a logical ID from separate namespace and name components. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">namespaceName</td><td>The stable owner namespace. </td></tr>
+    <tr><td class="paramname">name</td><td>The name within that namespace. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The logical ID, or empty when either component is invalid. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1LogicalId.html#aff72c958461dfd2955df08a21498a418">LogicalId()</a>, <a class="el" href="classeve_1_1LogicalId.html#ace9ce47bb50b176679d7fe28ced33da7">name()</a>, <a class="el" href="classeve_1_1LogicalId.html#addd80209b1122165a72ca379ec3112e0">namespaceName()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1vehicle_1_1VehicleDefinitionRuntime.html#a75c2ed9f7b409c31c22db7b7d15236c2">eve::vehicle::VehicleDefinitionRuntime::create()</a>, <a class="el" href="classeve_1_1weapon_1_1WeaponDefinitionRuntime.html#ad7834d29d01ebc77e5e8198dfb1b608c">eve::weapon::WeaponDefinitionRuntime::create()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#aee04a56b4667ccd90f9d1cbae87e127b">eve::rpg::SkillDefinitionRuntime::create()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a32d7a7316364a2f04de20b25ef8d1b7a">eve::action::ActionTimeline::fromValue()</a>, <a class="el" href="classeve_1_1rts_1_1RTSProjectileSystem.html#a81b573b0d25831ae1af427bcad772316">eve::rts::RTSProjectileSystem::launch()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a5b899ad6bd85e79e650f92ca3ec944b0">eve::editor::ActionTimelineWidget::layout()</a>, <a class="el" href="classeve_1_1action_1_1ActionCapture.html#ad42944ef3ade92a94d4edaeb245944d5">eve::action::ActionCapture::parse()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint.html#a103a81ae3ab553634ee72d36fbd5cbb9">eve::map_rts_spawn::RTSRuntimeCheckpoint::parse()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeHandoff.html#a0549b2c1944a659ff2c32a6c3ced1c97">eve::map_rts_spawn::RTSRuntimeHandoff::parse()</a>, <a class="el" href="classeve_1_1rts_1_1RTSActionCapture.html#a84b80f7c336bad8ef21da00e1423236e">eve::rts::RTSActionCapture::parse()</a>, <a class="el" href="classeve_1_1rts_1_1RTSUnitAttributeCapture.html#ac7b0031ff2a16af8d3ffaef5d0740249">eve::rts::RTSUnitAttributeCapture::parse()</a>, <a class="el" href="classeve_1_1rts_1_1RTSCrowdCapture.html#af7541e09804cebc5c2aad013777a3db5">eve::rts::RTSCrowdCapture::parse()</a>, <a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#a53848cbc372ab520008e08ae63336915">eve::rts::RTSNavigationCapture::parse()</a>, <a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html#a560d19cf94582d5ca8a9fe31e0077093">eve::rts::RTSWeaponCapture::parse()</a>, <a class="el" href="namespaceeve_1_1weapon.html#a36de779959feba8f7302bdf1a7cc3aaf">eve::weapon::parseWeaponDefinition()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillDefinitionRuntime.html#a9a7fdd9d5e0f1dec6f475cea0df81766">eve::rpg::SkillDefinitionRuntime::prepareCaptured()</a>, <a class="el" href="classeve_1_1weapon_1_1WeaponDefinitionRuntime.html#aa3379a25147ee6070fb181a13f334e62">eve::weapon::WeaponDefinitionRuntime::prepareCaptured()</a>, <a class="el" href="classeve_1_1procgen_1_1ArtifactPublisher.html#a7482c68d7349f3b4be6a098fcc2fb325">eve::procgen::ArtifactPublisher::restore()</a>, <a class="el" href="classeve_1_1game__event_1_1GameEventLog.html#abe4b747cdf3a202f1daf75e72d7207d7">eve::game_event::GameEventLog::restore()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint.html#ad34c03686e31ef25230ac1334297839e">eve::map_rts_spawn::RTSRuntimeCheckpoint::seal()</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeHandoff.html#a55ae129858ca2d29a3d47e9ef8578843">eve::map_rts_spawn::RTSRuntimeHandoff::seal()</a>, <a class="el" href="classeve_1_1action_1_1ActionCapture.html#a8b681f117f3d1d95051387b8cc98e7a9">eve::action::ActionCapture::seal()</a>, <a class="el" href="classeve_1_1rts_1_1RTSUnitAttributeCapture.html#a83626facfe478600de78ee3b5db6848f">eve::rts::RTSUnitAttributeCapture::seal()</a>, <a class="el" href="classeve_1_1rts_1_1RTSCrowdCapture.html#a14cdeba7fb6d4278a2f82ab11fa3d3cd">eve::rts::RTSCrowdCapture::seal()</a>, <a class="el" href="classeve_1_1rts_1_1RTSNavigationCapture.html#af828036ade774e2005f33f6472f5735c">eve::rts::RTSNavigationCapture::seal()</a>, <a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html#a03d206664a47f8d3d7eddabf56581b4d">eve::rts::RTSWeaponCapture::seal()</a>, <a class="el" href="classeve_1_1procgen_1_1ArtifactPublisher.html#a66caefa4b15c807fd5d42a25644470f5">eve::procgen::ArtifactPublisher::snapshot()</a>, and <a class="el" href="classeve_1_1rts_1_1RTSProductionActionAdapter.html#a5f81696cdd714029d27cf44b45ebe5da">eve::rts::RTSProductionActionAdapter::stage()</a>.</p>
+
+</div>
+</div>
+<a id="acaac818c20ca1b10a65add9f574b52ee" name="acaac818c20ca1b10a65add9f574b52ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acaac818c20ca1b10a65add9f574b52ee">&#9670;&#160;</a></span>hash()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::LogicalId::hash </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a stable non-cryptographic hash for hash tables. </p>
+<dl class="section return"><dt>Returns</dt><dd>A deterministic 64-bit hash of the canonical text. </dd></dl>
+
+<p class="reference">References <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<a id="ab7ae520145a31b265000d6d930682ad2" name="ab7ae520145a31b265000d6d930682ad2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7ae520145a31b265000d6d930682ad2">&#9670;&#160;</a></span>isValid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::LogicalId::isValid </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns whether this value contains a valid namespace and name. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1SnapshotMigrationChain.html#ade3c84d0f6d53d9e203f130a01989ebe">eve::SnapshotMigrationChain::add()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a2d7d6e254584735ecbd1db1f92f51323">eve::tactics::BattleSystem::addObjective()</a>, <a class="el" href="classeve_1_1game__event_1_1GameEventLog.html#a69b438fb6fd349d328d294158f167d60">eve::game_event::GameEventLog::append()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a642c928f0ae73a9855d601e33c6f9a4b">eve::rts::RTS::configureScriptAI()</a>, <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#ad009c1ee9989e5491b4d6a8a91e2f250">eve::definition::InstanceIdentity::create()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#ab96a7561f43b297102de29a7e702095c">eve::rts::RTS::heal()</a>, <a class="el" href="structeve_1_1definition_1_1DefinitionHandle.html#a2b2acb7923f7c519373421d6505eb719">eve::definition::DefinitionHandle::isValid()</a>, <a class="el" href="structeve_1_1definition_1_1InstanceIdentity.html#a72b9c0a8379a914016cff613fb16c5ae">eve::definition::InstanceIdentity::isValid()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#acb8f7725bb65385b927cae0025ac1bcd">eve::rts::RTS::prepareScriptUnit()</a>, <a class="el" href="classeve_1_1rts_1_1RTSCommandLog.html#ad2dfbb3a1d96477886611f349315d073">eve::rts::RTSCommandLog::queue()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a7b2dd514b20b0a1f8f804b049b8f8c2b">eve::rts::RTS::queueScriptReinforcement()</a>, <a class="el" href="classeve_1_1rts_1_1RTSProjectileSystem.html#a93ae3945197e3dc72bb684178ca65ff2">eve::rts::RTSProjectileSystem::restore()</a>, <a class="el" href="classeve_1_1tactics_1_1BattleSystem.html#a2ec10450e74b449cc7a1a03a6ec037c0">eve::tactics::BattleSystem::roll()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a8f43c4b82c60dffac52cd2b53384939f">eve::rts::RTS::scriptContact()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#aec9f5044422b31d2738256b75c6b8c1b">eve::rts::RTS::startScriptConstruction()</a>, <a class="el" href="classeve_1_1rts_1_1AISystem.html#a70f1c69097eb31c3680319be703a73e1">eve::rts::AISystem::step()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a538586303a3c77aa9422b8449e228fd0">eve::action::ActionTimeline::validate()</a>, and <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a38f58446204794680a886b2e5abdf56e">eve::weapon::ProjectileState::validateTrajectory()</a>.</p>
+
+</div>
+</div>
+<a id="ace9ce47bb50b176679d7fe28ced33da7" name="ace9ce47bb50b176679d7fe28ced33da7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace9ce47bb50b176679d7fe28ced33da7">&#9670;&#160;</a></span>name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string_view eve::LogicalId::name </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the name component as a view into this object. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1card_1_1CardDefinitionRuntime.html#a63f091ca5666f73cb0202c2ea19a8f39">eve::card::CardDefinitionRuntime::applyTo()</a>, <a class="el" href="classeve_1_1effects_1_1EffectDefinitionRuntime.html#aa6a57dd14e5247402662806dc63e2ff8">eve::effects::EffectDefinitionRuntime::applyTo()</a>, <a class="el" href="classeve_1_1vehicle_1_1VehicleDefinitionRuntime.html#ab113742a41fa4eb136d98ac18cbe9591">eve::vehicle::VehicleDefinitionRuntime::applyTo()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a642c928f0ae73a9855d601e33c6f9a4b">eve::rts::RTS::configureScriptAI()</a>, <a class="el" href="classeve_1_1LogicalId.html#a0845c85926edc2b5f12f82f472ea0c6f">fromParts()</a>, <a class="el" href="classeve_1_1LogicalId.html#a3d7ec7fe9744fb14a31f90d7759de528">parse()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#acb8f7725bb65385b927cae0025ac1bcd">eve::rts::RTS::prepareScriptUnit()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a7b2dd514b20b0a1f8f804b049b8f8c2b">eve::rts::RTS::queueScriptReinforcement()</a>, and <a class="el" href="classeve_1_1rts_1_1RTS.html#aec9f5044422b31d2738256b75c6b8c1b">eve::rts::RTS::startScriptConstruction()</a>.</p>
+
+</div>
+</div>
+<a id="addd80209b1122165a72ca379ec3112e0" name="addd80209b1122165a72ca379ec3112e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#addd80209b1122165a72ca379ec3112e0">&#9670;&#160;</a></span>namespaceName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string_view eve::LogicalId::namespaceName </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the namespace component as a view into this object. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1LogicalId.html#a0845c85926edc2b5f12f82f472ea0c6f">fromParts()</a>, and <a class="el" href="classeve_1_1LogicalId.html#a3d7ec7fe9744fb14a31f90d7759de528">parse()</a>.</p>
+
+</div>
+</div>
+<a id="a3d7ec7fe9744fb14a31f90d7759de528" name="a3d7ec7fe9744fb14a31f90d7759de528"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d7ec7fe9744fb14a31f90d7759de528">&#9670;&#160;</a></span>parse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> &gt; eve::LogicalId::parse </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>text</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Parses a scoped logical name. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>A name matching <code>[a-z][a-z0-9_.-]*:</code> followed by <code>[A-Za-z0-9][A-Za-z0-9_.-]*</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The logical ID, or empty when the namespace/name grammar is invalid. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1LogicalId.html#aff72c958461dfd2955df08a21498a418">LogicalId()</a>, <a class="el" href="classeve_1_1LogicalId.html#ace9ce47bb50b176679d7fe28ced33da7">name()</a>, <a class="el" href="classeve_1_1LogicalId.html#addd80209b1122165a72ca379ec3112e0">namespaceName()</a>, and <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#ac9632fcf79bad6c1de0bfd370b1a847a">eve::editor::ActionTimelineWidget::addNotifyAtCursor()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a978df547438b3a8a5b10fe4d30339fa4">eve::editor::ActionTimelineWidget::addStateAtCursor()</a>, <a class="el" href="classeve_1_1rts_1_1PreparedUnitBatch.html#aeda986bb667e5681b5920a00d444e577">eve::rts::PreparedUnitBatch::commit()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a0ede2cb0077495716a689e3e728881a1">eve::rts::RTS::configureScriptWorld()</a>, <a class="el" href="classeve_1_1action_1_1game__event__adapter_1_1ActionGameEventSink.html#a7c744da5bb0ba8295e9ecda894f3cc11">eve::action::game_event_adapter::ActionGameEventSink::emit()</a>, <a class="el" href="namespaceeve_1_1editor.html#a86252321182991debc011aaa825d34b3">eve::editor::exposeActionTimelineScriptBindings()</a>, <a class="el" href="namespaceeve_1_1rts_1_1script__internal.html#a7332ec6c000f2221a7769f3666516fb7">eve::rts::script_internal::exposeStageBindings()</a>, <a class="el" href="namespaceeve_1_1tactics.html#a6f5c16dcf803fd2bfed9920d4f742196">eve::tactics::faceActionDefinition()</a>, <a class="el" href="structeve_1_1action_1_1ActionCameraCueBinding.html#a4748947a8265671dda79725941de1355">eve::action::ActionCameraCueBinding::fromPayload()</a>, <a class="el" href="structeve_1_1action_1_1ActionParameterCurveBinding.html#aa49f58048590725a26368aaf2cbe6ce1">eve::action::ActionParameterCurveBinding::fromPayload()</a>, <a class="el" href="structeve_1_1action_1_1ActionAttackVfxBinding.html#a14f35943b056b2526565de5c2adfec4e">eve::action::ActionAttackVfxBinding::fromPayload()</a>, <a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a312aad7d1fad22135933f78a28cf07e3">eve::action::ScriptActionRuntime::grantAbility()</a>, <a class="el" href="classeve_1_1rpg_1_1ActionEncounter.html#a6d25c161b4f6927aa2b9f23e82984e73">eve::rpg::ActionEncounter::hit()</a>, <a class="el" href="classeve_1_1rts_1_1RTSCommandLog.html#a1b2d9bdd462e8ae052bcff0992bddf2d">eve::rts::RTSCommandLog::importText()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a752df197e2e5567de76d4c7a3e527158">eve::editor::ActionTimelineWidget::inspectSelection()</a>, <a class="el" href="namespaceeve_1_1tactics.html#aa84a12007b58f7f4fb16e019accfedd8">eve::tactics::makeFaceRequest()</a>, <a class="el" href="namespaceeve_1_1tactics.html#a412c268a39efbb9587bdad9d2d0e7256">eve::tactics::makeMoveRequest()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#aa2332f60943351f0cef48ad96ff05089">eve::editor::ActionTimelineTarget::makeSet()</a>, <a class="el" href="namespaceeve_1_1tactics.html#a72bf2af023e49ede3c6cba26b58c1d36">eve::tactics::makeWaitRequest()</a>, <a class="el" href="namespaceeve_1_1tactics.html#aa492357959663766a41bd06b86929f7f">eve::tactics::moveActionDefinition()</a>, <a class="el" href="classeve_1_1action_1_1ActionCapture.html#ad42944ef3ade92a94d4edaeb245944d5">eve::action::ActionCapture::parse()</a>, <a class="el" href="classeve_1_1DefinitionRef.html#a9b6a850d97e2afd4f6fd7c9271656128">eve::DefinitionRef::parse()</a>, <a class="el" href="namespaceeve.html#a8782736919382cb940c9fef6e16d3e8d">eve::parseSnapshotEnvelopeValue()</a>, <a class="el" href="classeve_1_1stylize__action_1_1StylizeAction.html#a95acb0b4679ccb60fbca0ccfe877f439">eve::stylize_action::StylizeAction::play()</a>, <a class="el" href="classeve_1_1tactics_1_1TacticsActionExecutor.html#a8630dbfd47aac013763dd087bffae7fc">eve::tactics::TacticsActionExecutor::prepare()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorldCandidateProvider.html#ab21cf4c3a3a1648672c31a4de5e35285">eve::sensing::SensingWorldCandidateProvider::query()</a>, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl.html#af22a29b5a3f10e0ef69821dea9dfa3ce">eve::rts_spawn::RTSSpawnFactory::Impl::resolve()</a>, <a class="el" href="classeve_1_1game__event_1_1GameEventLog.html#abe4b747cdf3a202f1daf75e72d7207d7">eve::game_event::GameEventLog::restore()</a>, <a class="el" href="namespaceeve.html#ab421dc47b033968cf8a84ae6476ce5fd">eve::scriptComponentSnapshotSchema()</a>, <a class="el" href="classeve_1_1spawn_1_1SpawnCheckpoint.html#abc1721eea3f69df351f6096581925eb9">eve::spawn::SpawnCheckpoint::seal()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#a247a12e64ef01c599dce1ab5b84915bd">eve::editor::ActionTimelineEditor::selectedItemIds()</a>, <a class="el" href="classeve_1_1sensing_1_1SensingWorld.html#a3cb6ddfd0ec17dc78a58047ac4453e36">eve::sensing::SensingWorld::setZones()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#aa7099e1f2da630c8beb22a044ce1fa68">eve::physics::snapshot_detail::snapshotSchema()</a>, <a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a2bc5fd0f5181d9ff5a9d4c534a81f58b">eve::action::ScriptActionRuntime::submitAction()</a>, and <a class="el" href="namespaceeve_1_1tactics.html#aa63ebf8abe9ab5a288878fd636345484">eve::tactics::waitActionDefinition()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a86bb5c4da6b8b7b49a12fed712ff59a6" name="a86bb5c4da6b8b7b49a12fed712ff59a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86bb5c4da6b8b7b49a12fed712ff59a6">&#9670;&#160;</a></span>operator==</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> &amp;&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1LogicalId.html">LogicalId</a> &amp;&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/engine/common/<a class="el" href="Identity_8h.html">Identity.h</a></li>
+<li>src/engine/common/<a class="el" href="Identity_8cpp.html">Identity.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rpg_spawn::RPGSpawnFactory::Impl Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rpg__spawn.html">rpg_spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html">RPGSpawnFactory</a></li><li class="navelem"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl.html">Impl</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rpg_spawn::RPGSpawnFactory::Impl Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl_1_1Binding.html">Binding</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl_1_1Operation.html">Operation</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl_1_1Prepared.html">Prepared</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a9cbe1f6fb6761846743e704370efe6c7" id="r_a9cbe1f6fb6761846743e704370efe6c7"><td class="memItemLeft" align="right" valign="top">std::weak_ptr&lt; ecs::Table &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl.html#a9cbe1f6fb6761846743e704370efe6c7">world</a></td></tr>
+<tr class="separator:a9cbe1f6fb6761846743e704370efe6c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:addd2fac2861031a5e5967fb1cfa02912" id="r_addd2fac2861031a5e5967fb1cfa02912"><td class="memItemLeft" align="right" valign="top">ecs::TableLifetime&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl.html#addd2fac2861031a5e5967fb1cfa02912">worldLifetime</a></td></tr>
+<tr class="separator:addd2fac2861031a5e5967fb1cfa02912"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa3aa0890583004c9c8d54e11164b593c" id="r_aa3aa0890583004c9c8d54e11164b593c"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue.html">RPGUnitCatalogue</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl.html#aa3aa0890583004c9c8d54e11164b593c">catalogue</a></td></tr>
+<tr class="separator:aa3aa0890583004c9c8d54e11164b593c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3989205364c761594e3d8abb01e2c1fc" id="r_a3989205364c761594e3d8abb01e2c1fc"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; const <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnRestoreState.html">RPGSpawnRestoreState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl.html#a3989205364c761594e3d8abb01e2c1fc">restored</a></td></tr>
+<tr class="separator:a3989205364c761594e3d8abb01e2c1fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec86fdd5d1eee7b44d9e834474b43369" id="r_aec86fdd5d1eee7b44d9e834474b43369"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; const <a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">rpg::SkillConditionBindings</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl.html#aec86fdd5d1eee7b44d9e834474b43369">conditions</a></td></tr>
+<tr class="separator:aec86fdd5d1eee7b44d9e834474b43369"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae45aebc9a59fc0cc74e6b519ee18bd85" id="r_ae45aebc9a59fc0cc74e6b519ee18bd85"><td class="memItemLeft" align="right" valign="top">std::map&lt; <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>, <a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl_1_1Binding.html">Binding</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl.html#ae45aebc9a59fc0cc74e6b519ee18bd85">actors</a></td></tr>
+<tr class="separator:ae45aebc9a59fc0cc74e6b519ee18bd85"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b425e731fe2183cde3cd18dffd2d8f8" id="r_a1b425e731fe2183cde3cd18dffd2d8f8"><td class="memItemLeft" align="right" valign="top">std::map&lt; SourceKey, <a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl_1_1Operation.html">Operation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl.html#a1b425e731fe2183cde3cd18dffd2d8f8">operations</a></td></tr>
+<tr class="separator:a1b425e731fe2183cde3cd18dffd2d8f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21393f16a6a01a19a116f15034e73a88" id="r_a21393f16a6a01a19a116f15034e73a88"><td class="memItemLeft" align="right" valign="top">std::map&lt; SourceKey, std::uint64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl.html#a21393f16a6a01a19a116f15034e73a88">restoredFloors</a></td></tr>
+<tr class="separator:a21393f16a6a01a19a116f15034e73a88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c6dfea6f81c18b5d25926d45f5fff95" id="r_a1c6dfea6f81c18b5d25926d45f5fff95"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl.html#a1c6dfea6f81c18b5d25926d45f5fff95">materialized</a> = false</td></tr>
+<tr class="separator:a1c6dfea6f81c18b5d25926d45f5fff95"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af53b51ec93bd9091527da2a87ac5b4ae" id="r_af53b51ec93bd9091527da2a87ac5b4ae"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1spawn.html#afc14161c8ce93eef9565f8b1cf1ddbf5">spawn::WorldIncarnation</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl.html#af53b51ec93bd9091527da2a87ac5b4ae">sourceIncarnation</a></td></tr>
+<tr class="separator:af53b51ec93bd9091527da2a87ac5b4ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5206cb428c91ff5c9a5e9daf07fcef20" id="r_a5206cb428c91ff5c9a5e9daf07fcef20"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl.html#a5206cb428c91ff5c9a5e9daf07fcef20">sourceOwner</a></td></tr>
+<tr class="separator:a5206cb428c91ff5c9a5e9daf07fcef20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab7654d9fbebac1acc713a2a650d86c5c" id="r_ab7654d9fbebac1acc713a2a650d86c5c"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl.html#ab7654d9fbebac1acc713a2a650d86c5c">sourceEpoch</a> = 0</td></tr>
+<tr class="separator:ab7654d9fbebac1acc713a2a650d86c5c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef368cb3c90cc90527ffa73eccbcb53a" id="r_aef368cb3c90cc90527ffa73eccbcb53a"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl.html#aef368cb3c90cc90527ffa73eccbcb53a">sequence</a> = 0</td></tr>
+<tr class="separator:aef368cb3c90cc90527ffa73eccbcb53a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5135beee7b38d8d113f188f1d3ba7286" id="r_a5135beee7b38d8d113f188f1d3ba7286"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl.html#a5135beee7b38d8d113f188f1d3ba7286">busy</a> = false</td></tr>
+<tr class="separator:a5135beee7b38d8d113f188f1d3ba7286"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="ae45aebc9a59fc0cc74e6b519ee18bd85" name="ae45aebc9a59fc0cc74e6b519ee18bd85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae45aebc9a59fc0cc74e6b519ee18bd85">&#9670;&#160;</a></span>actors</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;<a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>, <a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl_1_1Binding.html">Binding</a>&gt; eve::rpg_spawn::RPGSpawnFactory::Impl::actors</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5135beee7b38d8d113f188f1d3ba7286" name="a5135beee7b38d8d113f188f1d3ba7286"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5135beee7b38d8d113f188f1d3ba7286">&#9670;&#160;</a></span>busy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg_spawn::RPGSpawnFactory::Impl::busy = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl_1_1Prepared.html#a39aa44edfeb4a6746df2696a3104a116">eve::rpg_spawn::RPGSpawnFactory::Impl::Prepared::commit()</a>.</p>
+
+</div>
+</div>
+<a id="aa3aa0890583004c9c8d54e11164b593c" name="aa3aa0890583004c9c8d54e11164b593c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3aa0890583004c9c8d54e11164b593c">&#9670;&#160;</a></span>catalogue</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;<a class="el" href="classeve_1_1rpg__spawn_1_1RPGUnitCatalogue.html">RPGUnitCatalogue</a>&gt; eve::rpg_spawn::RPGSpawnFactory::Impl::catalogue</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aec86fdd5d1eee7b44d9e834474b43369" name="aec86fdd5d1eee7b44d9e834474b43369"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec86fdd5d1eee7b44d9e834474b43369">&#9670;&#160;</a></span>conditions</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;const <a class="el" href="classeve_1_1rpg_1_1SkillConditionBindings.html">rpg::SkillConditionBindings</a>&gt; eve::rpg_spawn::RPGSpawnFactory::Impl::conditions</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1c6dfea6f81c18b5d25926d45f5fff95" name="a1c6dfea6f81c18b5d25926d45f5fff95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c6dfea6f81c18b5d25926d45f5fff95">&#9670;&#160;</a></span>materialized</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg_spawn::RPGSpawnFactory::Impl::materialized = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1b425e731fe2183cde3cd18dffd2d8f8" name="a1b425e731fe2183cde3cd18dffd2d8f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b425e731fe2183cde3cd18dffd2d8f8">&#9670;&#160;</a></span>operations</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;SourceKey, <a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl_1_1Operation.html">Operation</a>&gt; eve::rpg_spawn::RPGSpawnFactory::Impl::operations</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1rpg__spawn_1_1RPGSpawnFactory_1_1Impl_1_1Prepared.html#a39aa44edfeb4a6746df2696a3104a116">eve::rpg_spawn::RPGSpawnFactory::Impl::Prepared::commit()</a>.</p>
+
+</div>
+</div>
+<a id="a3989205364c761594e3d8abb01e2c1fc" name="a3989205364c761594e3d8abb01e2c1fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3989205364c761594e3d8abb01e2c1fc">&#9670;&#160;</a></span>restored</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;const <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnRestoreState.html">RPGSpawnRestoreState</a>&gt; eve::rpg_spawn::RPGSpawnFactory::Impl::restored</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a21393f16a6a01a19a116f15034e73a88" name="a21393f16a6a01a19a116f15034e73a88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21393f16a6a01a19a116f15034e73a88">&#9670;&#160;</a></span>restoredFloors</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;SourceKey, std::uint64_t&gt; eve::rpg_spawn::RPGSpawnFactory::Impl::restoredFloors</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aef368cb3c90cc90527ffa73eccbcb53a" name="aef368cb3c90cc90527ffa73eccbcb53a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef368cb3c90cc90527ffa73eccbcb53a">&#9670;&#160;</a></span>sequence</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::rpg_spawn::RPGSpawnFactory::Impl::sequence = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab7654d9fbebac1acc713a2a650d86c5c" name="ab7654d9fbebac1acc713a2a650d86c5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7654d9fbebac1acc713a2a650d86c5c">&#9670;&#160;</a></span>sourceEpoch</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::rpg_spawn::RPGSpawnFactory::Impl::sourceEpoch = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af53b51ec93bd9091527da2a87ac5b4ae" name="af53b51ec93bd9091527da2a87ac5b4ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af53b51ec93bd9091527da2a87ac5b4ae">&#9670;&#160;</a></span>sourceIncarnation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1spawn.html#afc14161c8ce93eef9565f8b1cf1ddbf5">spawn::WorldIncarnation</a> eve::rpg_spawn::RPGSpawnFactory::Impl::sourceIncarnation</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5206cb428c91ff5c9a5e9daf07fcef20" name="a5206cb428c91ff5c9a5e9daf07fcef20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5206cb428c91ff5c9a5e9daf07fcef20">&#9670;&#160;</a></span>sourceOwner</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> eve::rpg_spawn::RPGSpawnFactory::Impl::sourceOwner</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9cbe1f6fb6761846743e704370efe6c7" name="a9cbe1f6fb6761846743e704370efe6c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9cbe1f6fb6761846743e704370efe6c7">&#9670;&#160;</a></span>world</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::weak_ptr&lt;ecs::Table&gt; eve::rpg_spawn::RPGSpawnFactory::Impl::world</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="addd2fac2861031a5e5967fb1cfa02912" name="addd2fac2861031a5e5967fb1cfa02912"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#addd2fac2861031a5e5967fb1cfa02912">&#9670;&#160;</a></span>worldLifetime</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ecs::TableLifetime eve::rpg_spawn::RPGSpawnFactory::Impl::worldLifetime</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/rpg/spawn/<a class="el" href="RPGSpawnFactory_8cpp.html">RPGSpawnFactory.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

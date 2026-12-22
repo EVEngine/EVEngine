@@ -1,0 +1,611 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::scene::SceneComponent Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1scene.html">scene</a></li><li class="navelem"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html">SceneComponent</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pro-methods">Protected Member Functions</a> &#124;
+<a href="classeve_1_1scene_1_1SceneComponent-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::scene::SceneComponent Class Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>React-style scene component: implement <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a7d4b9179604c7cf2b2f7661b5614448b" title="Builds .">build()</a>; setState / markDirty schedules one update before transform traversal. Mounts onto a named <a class="el" href="classeve_1_1scene_1_1SceneHost.html" title="ECS mount point for one scene graph (full scene or nested subtree root). Isomorphic to eve::ui::UIHos...">SceneHost</a> via mountAs / attach. Isomorphic to <a class="el" href="classeve_1_1ui_1_1Component.html" title="React-style UI component: implement build(); setState / markDirty schedules one update before UI rend...">eve::ui::Component</a>.  
+ <a href="classeve_1_1scene_1_1SceneComponent.html#details">More...</a></p>
+
+<p><code>#include &lt;SceneComponent.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a32aad4a2f561d27dd9199bc8ee92ada5" id="r_a32aad4a2f561d27dd9199bc8ee92ada5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a32aad4a2f561d27dd9199bc8ee92ada5">SceneComponent</a> ()</td></tr>
+<tr class="memdesc:a32aad4a2f561d27dd9199bc8ee92ada5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create an unmounted component; attaching schedules its first update.  <br /></td></tr>
+<tr class="separator:a32aad4a2f561d27dd9199bc8ee92ada5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43fd1ce1d90d9995f3927e14b65c5e7f" id="r_a43fd1ce1d90d9995f3927e14b65c5e7f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a43fd1ce1d90d9995f3927e14b65c5e7f">SceneComponent</a> (const <a class="el" href="classeve_1_1scene_1_1SceneComponent.html">SceneComponent</a> &amp;)=delete</td></tr>
+<tr class="separator:a43fd1ce1d90d9995f3927e14b65c5e7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae6e9df5499b937b23e70fb5c4922d1bd" id="r_ae6e9df5499b937b23e70fb5c4922d1bd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html">SceneComponent</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html#ae6e9df5499b937b23e70fb5c4922d1bd">operator=</a> (const <a class="el" href="classeve_1_1scene_1_1SceneComponent.html">SceneComponent</a> &amp;)=delete</td></tr>
+<tr class="separator:ae6e9df5499b937b23e70fb5c4922d1bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a085b7506c9a61d5277cf8d529d04a3da" id="r_a085b7506c9a61d5277cf8d529d04a3da"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a085b7506c9a61d5277cf8d529d04a3da">SceneComponent</a> (<a class="el" href="classeve_1_1scene_1_1SceneComponent.html">SceneComponent</a> &amp;&amp;)=delete</td></tr>
+<tr class="separator:a085b7506c9a61d5277cf8d529d04a3da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bb2cdf9c000ed764af716c79ff077e2" id="r_a1bb2cdf9c000ed764af716c79ff077e2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html">SceneComponent</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a1bb2cdf9c000ed764af716c79ff077e2">operator=</a> (<a class="el" href="classeve_1_1scene_1_1SceneComponent.html">SceneComponent</a> &amp;&amp;)=delete</td></tr>
+<tr class="separator:a1bb2cdf9c000ed764af716c79ff077e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a03728c3e995acced4e5eb43b57ff2121" id="r_a03728c3e995acced4e5eb43b57ff2121"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a03728c3e995acced4e5eb43b57ff2121">~SceneComponent</a> ()</td></tr>
+<tr class="memdesc:a03728c3e995acced4e5eb43b57ff2121"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1scene_1_1Scene.html" title="Declarative scene module (eve.Scene).">Scene</a> component.  <br /></td></tr>
+<tr class="separator:a03728c3e995acced4e5eb43b57ff2121"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d4b9179604c7cf2b2f7661b5614448b" id="r_a7d4b9179604c7cf2b2f7661b5614448b"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="structeve_1_1scene_1_1NodeDesc.html">NodeDesc</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a7d4b9179604c7cf2b2f7661b5614448b">build</a> ()=0</td></tr>
+<tr class="memdesc:a7d4b9179604c7cf2b2f7661b5614448b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds .  <br /></td></tr>
+<tr class="separator:a7d4b9179604c7cf2b2f7661b5614448b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7116d1671c5d7168474aca43bede2b3a" id="r_a7116d1671c5d7168474aca43bede2b3a"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a7116d1671c5d7168474aca43bede2b3a">onMount</a> (<a class="el" href="classeve_1_1scene_1_1SceneHost.html">SceneHost</a> *<a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a0d8834d79f32668c343922202d83dae5">host</a>)</td></tr>
+<tr class="memdesc:a7116d1671c5d7168474aca43bede2b3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called once when the component is attached to a host.  <br /></td></tr>
+<tr class="separator:a7116d1671c5d7168474aca43bede2b3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f81a756eded871d6c2b60edb63a6cfc" id="r_a6f81a756eded871d6c2b60edb63a6cfc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a6f81a756eded871d6c2b60edb63a6cfc">attach</a> (<a class="el" href="classeve_1_1scene_1_1SceneHost.html">SceneHost</a> *<a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a0d8834d79f32668c343922202d83dae5">host</a>)</td></tr>
+<tr class="memdesc:a6f81a756eded871d6c2b60edb63a6cfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attaches .  <br /></td></tr>
+<tr class="separator:a6f81a756eded871d6c2b60edb63a6cfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a62a138f20d76cbeb3afe80e0731a1e42" id="r_a62a138f20d76cbeb3afe80e0731a1e42"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a62a138f20d76cbeb3afe80e0731a1e42">mountAs</a> (const std::string &amp;hostName)</td></tr>
+<tr class="memdesc:a62a138f20d76cbeb3afe80e0731a1e42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mounts as.  <br /></td></tr>
+<tr class="separator:a62a138f20d76cbeb3afe80e0731a1e42"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0d8834d79f32668c343922202d83dae5" id="r_a0d8834d79f32668c343922202d83dae5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1scene_1_1SceneHost.html">SceneHost</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a0d8834d79f32668c343922202d83dae5">host</a> () const</td></tr>
+<tr class="memdesc:a0d8834d79f32668c343922202d83dae5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the currently attached host, or null before attach.  <br /></td></tr>
+<tr class="separator:a0d8834d79f32668c343922202d83dae5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1ab124888064c85e031d2ce6935a4f2" id="r_ad1ab124888064c85e031d2ce6935a4f2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html#ad1ab124888064c85e031d2ce6935a4f2">rebuild</a> (bool forceFull=false)</td></tr>
+<tr class="memdesc:ad1ab124888064c85e031d2ce6935a4f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility-only synchronous refresh; normal edits use markDirty / setState. @cost Builds the complete description tree and reconciles by key; call once per edit batch. @reentrancy May invoke <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a7d4b9179604c7cf2b2f7661b5614448b" title="Builds .">build()</a>; recursively rebuilding or destroying this component during build is invalid.  <br /></td></tr>
+<tr class="separator:ad1ab124888064c85e031d2ce6935a4f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab88ade842b03eb28335b47ad2c02bdf9" id="r_ab88ade842b03eb28335b47ad2c02bdf9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html#ab88ade842b03eb28335b47ad2c02bdf9">markDirty</a> ()</td></tr>
+<tr class="memdesc:ab88ade842b03eb28335b47ad2c02bdf9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Schedule one rebuild; repeated calls before the next preparation phase coalesce. @thread Owner thread; no callbacks. Edits during build schedule the following batch. @lifetime Destroying the component invalidates its weak scheduling registration.  <br /></td></tr>
+<tr class="separator:ab88ade842b03eb28335b47ad2c02bdf9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af25418dad0a579e618c4fa20bd805ac4" id="r_af25418dad0a579e618c4fa20bd805ac4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html#af25418dad0a579e618c4fa20bd805ac4">isDirty</a> () const</td></tr>
+<tr class="memdesc:af25418dad0a579e618c4fa20bd805ac4"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when dirty.  <br /></td></tr>
+<tr class="separator:af25418dad0a579e618c4fa20bd805ac4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a77d3f2d0f2f771a30976eaf1564773b6" id="r_a77d3f2d0f2f771a30976eaf1564773b6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a77d3f2d0f2f771a30976eaf1564773b6">updateIfDirty</a> ()</td></tr>
+<tr class="memdesc:a77d3f2d0f2f771a30976eaf1564773b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility-only synchronous update; normal edits are flushed automatically.  <br /></td></tr>
+<tr class="separator:a77d3f2d0f2f771a30976eaf1564773b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Protected Member Functions</h2></td></tr>
+<tr class="memitem:ac02239575b119ef8690b44e79048882d" id="r_ac02239575b119ef8690b44e79048882d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html#ac02239575b119ef8690b44e79048882d">setState</a> ()</td></tr>
+<tr class="memdesc:ac02239575b119ef8690b44e79048882d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subclasses call after mutating local state that affects <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a7d4b9179604c7cf2b2f7661b5614448b" title="Builds .">build()</a>.  <br /></td></tr>
+<tr class="separator:ac02239575b119ef8690b44e79048882d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>React-style scene component: implement <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a7d4b9179604c7cf2b2f7661b5614448b" title="Builds .">build()</a>; setState / markDirty schedules one update before transform traversal. Mounts onto a named <a class="el" href="classeve_1_1scene_1_1SceneHost.html" title="ECS mount point for one scene graph (full scene or nested subtree root). Isomorphic to eve::ui::UIHos...">SceneHost</a> via mountAs / attach. Isomorphic to <a class="el" href="classeve_1_1ui_1_1Component.html" title="React-style UI component: implement build(); setState / markDirty schedules one update before UI rend...">eve::ui::Component</a>. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a32aad4a2f561d27dd9199bc8ee92ada5" name="a32aad4a2f561d27dd9199bc8ee92ada5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32aad4a2f561d27dd9199bc8ee92ada5">&#9670;&#160;</a></span>SceneComponent() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::scene::SceneComponent::SceneComponent </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Create an unmounted component; attaching schedules its first update. </p>
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#ac58d00c955de8df4981a75b37f466578">detail</a>.</p>
+
+</div>
+</div>
+<a id="a43fd1ce1d90d9995f3927e14b65c5e7f" name="a43fd1ce1d90d9995f3927e14b65c5e7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43fd1ce1d90d9995f3927e14b65c5e7f">&#9670;&#160;</a></span>SceneComponent() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::scene::SceneComponent::SceneComponent </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1scene_1_1SceneComponent.html">SceneComponent</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a085b7506c9a61d5277cf8d529d04a3da" name="a085b7506c9a61d5277cf8d529d04a3da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a085b7506c9a61d5277cf8d529d04a3da">&#9670;&#160;</a></span>SceneComponent() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::scene::SceneComponent::SceneComponent </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html">SceneComponent</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a03728c3e995acced4e5eb43b57ff2121" name="a03728c3e995acced4e5eb43b57ff2121"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03728c3e995acced4e5eb43b57ff2121">&#9670;&#160;</a></span>~SceneComponent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::scene::SceneComponent::~SceneComponent </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1scene_1_1Scene.html" title="Declarative scene module (eve.Scene).">Scene</a> component. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a6f81a756eded871d6c2b60edb63a6cfc" name="a6f81a756eded871d6c2b60edb63a6cfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f81a756eded871d6c2b60edb63a6cfc">&#9670;&#160;</a></span>attach()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::scene::SceneComponent::attach </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1scene_1_1SceneHost.html">SceneHost</a> *&#160;</td>
+          <td class="paramname"><em>host</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Attaches . </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a0d8834d79f32668c343922202d83dae5">host()</a>, <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#ab88ade842b03eb28335b47ad2c02bdf9">markDirty()</a>, and <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a7116d1671c5d7168474aca43bede2b3a">onMount()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a62a138f20d76cbeb3afe80e0731a1e42">mountAs()</a>.</p>
+
+</div>
+</div>
+<a id="a7d4b9179604c7cf2b2f7661b5614448b" name="a7d4b9179604c7cf2b2f7661b5614448b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d4b9179604c7cf2b2f7661b5614448b">&#9670;&#160;</a></span>build()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="structeve_1_1scene_1_1NodeDesc.html">NodeDesc</a> eve::scene::SceneComponent::build </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Builds . </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#ad1ab124888064c85e031d2ce6935a4f2">rebuild()</a>.</p>
+
+</div>
+</div>
+<a id="a0d8834d79f32668c343922202d83dae5" name="a0d8834d79f32668c343922202d83dae5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d8834d79f32668c343922202d83dae5">&#9670;&#160;</a></span>host()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1scene_1_1SceneHost.html">SceneHost</a> * eve::scene::SceneComponent::host </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the currently attached host, or null before attach. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed nullable <a class="el" href="classeve_1_1scene_1_1SceneHost.html" title="ECS mount point for one scene graph (full scene or nested subtree root). Isomorphic to eve::ui::UIHos...">SceneHost</a> owned by the scene ECS/world registry. @ownership <a class="el" href="classeve_1_1scene_1_1SceneComponent.html" title="React-style scene component: implement build(); setState / markDirty schedules one update before tran...">SceneComponent</a> does not own the host and must not delete it. @lifetime Valid until detach/host destruction; do not retain across rebuild or module teardown. @thread Call on the scene thread that owns the host. @reentrancy This accessor invokes no callbacks and is not a synchronization primitive. </dd></dl>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a6f81a756eded871d6c2b60edb63a6cfc">attach()</a>, <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#ad1ab124888064c85e031d2ce6935a4f2">rebuild()</a>, and <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a77d3f2d0f2f771a30976eaf1564773b6">updateIfDirty()</a>.</p>
+
+</div>
+</div>
+<a id="af25418dad0a579e618c4fa20bd805ac4" name="af25418dad0a579e618c4fa20bd805ac4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af25418dad0a579e618c4fa20bd805ac4">&#9670;&#160;</a></span>isDirty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::scene::SceneComponent::isDirty </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when dirty. </p>
+
+</div>
+</div>
+<a id="ab88ade842b03eb28335b47ad2c02bdf9" name="ab88ade842b03eb28335b47ad2c02bdf9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab88ade842b03eb28335b47ad2c02bdf9">&#9670;&#160;</a></span>markDirty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::scene::SceneComponent::markDirty </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Schedule one rebuild; repeated calls before the next preparation phase coalesce. @thread Owner thread; no callbacks. Edits during build schedule the following batch. @lifetime Destroying the component invalidates its weak scheduling registration. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a6f81a756eded871d6c2b60edb63a6cfc">attach()</a>, and <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#ad1ab124888064c85e031d2ce6935a4f2">rebuild()</a>.</p>
+
+</div>
+</div>
+<a id="a62a138f20d76cbeb3afe80e0731a1e42" name="a62a138f20d76cbeb3afe80e0731a1e42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62a138f20d76cbeb3afe80e0731a1e42">&#9670;&#160;</a></span>mountAs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::scene::SceneComponent::mountAs </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>hostName</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Mounts as. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a6f81a756eded871d6c2b60edb63a6cfc">attach()</a>, <a class="el" href="SceneCapabilities_8cpp.html#a368c5f76ae2a22edbe18b4d087195a3e">created</a>, <a class="el" href="classeve_1_1scene_1_1SceneHost.html#a61e88d631070579b1b286ae2ff0c76da">eve::scene::SceneHost::createHost()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, and <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#ad1ab124888064c85e031d2ce6935a4f2">rebuild()</a>.</p>
+
+</div>
+</div>
+<a id="a7116d1671c5d7168474aca43bede2b3a" name="a7116d1671c5d7168474aca43bede2b3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7116d1671c5d7168474aca43bede2b3a">&#9670;&#160;</a></span>onMount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void eve::scene::SceneComponent::onMount </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1scene_1_1SceneHost.html">SceneHost</a> *&#160;</td>
+          <td class="paramname"><em>host</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Called once when the component is attached to a host. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a6f81a756eded871d6c2b60edb63a6cfc">attach()</a>.</p>
+
+</div>
+</div>
+<a id="ae6e9df5499b937b23e70fb5c4922d1bd" name="ae6e9df5499b937b23e70fb5c4922d1bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6e9df5499b937b23e70fb5c4922d1bd">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html">SceneComponent</a> &amp; eve::scene::SceneComponent::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1scene_1_1SceneComponent.html">SceneComponent</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1bb2cdf9c000ed764af716c79ff077e2" name="a1bb2cdf9c000ed764af716c79ff077e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bb2cdf9c000ed764af716c79ff077e2">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html">SceneComponent</a> &amp; eve::scene::SceneComponent::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1scene_1_1SceneComponent.html">SceneComponent</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad1ab124888064c85e031d2ce6935a4f2" name="ad1ab124888064c85e031d2ce6935a4f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1ab124888064c85e031d2ce6935a4f2">&#9670;&#160;</a></span>rebuild()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::scene::SceneComponent::rebuild </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>forceFull</em> = <code>false</code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compatibility-only synchronous refresh; normal edits use markDirty / setState. @cost Builds the complete description tree and reconciles by key; call once per edit batch. @reentrancy May invoke <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a7d4b9179604c7cf2b2f7661b5614448b" title="Builds .">build()</a>; recursively rebuilding or destroying this component during build is invalid. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a7d4b9179604c7cf2b2f7661b5614448b">build()</a>, <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a0d8834d79f32668c343922202d83dae5">host()</a>, <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#ab88ade842b03eb28335b47ad2c02bdf9">markDirty()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="LightningStrike_8cpp.html#ad7cac446e43c98bdafd1146ef06963b7">tree</a>, and <a class="el" href="classeve_1_1scene_1_1TransformSystem.html#a38dcce1378e74803100cce7614689873">eve::scene::TransformSystem::updateHost()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a62a138f20d76cbeb3afe80e0731a1e42">mountAs()</a>, and <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a77d3f2d0f2f771a30976eaf1564773b6">updateIfDirty()</a>.</p>
+
+</div>
+</div>
+<a id="ac02239575b119ef8690b44e79048882d" name="ac02239575b119ef8690b44e79048882d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac02239575b119ef8690b44e79048882d">&#9670;&#160;</a></span>setState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::scene::SceneComponent::setState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Subclasses call after mutating local state that affects <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a7d4b9179604c7cf2b2f7661b5614448b" title="Builds .">build()</a>. </p>
+
+</div>
+</div>
+<a id="a77d3f2d0f2f771a30976eaf1564773b6" name="a77d3f2d0f2f771a30976eaf1564773b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77d3f2d0f2f771a30976eaf1564773b6">&#9670;&#160;</a></span>updateIfDirty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::scene::SceneComponent::updateIfDirty </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compatibility-only synchronous update; normal edits are flushed automatically. </p>
+<dl class="section return"><dt>Returns</dt><dd>True when a live dirty component was rebuilt. @cost Complete tree construction/reconciliation when dirty; amortize once per edit batch. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#a0d8834d79f32668c343922202d83dae5">host()</a>, and <a class="el" href="classeve_1_1scene_1_1SceneComponent.html#ad1ab124888064c85e031d2ce6935a4f2">rebuild()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1scene_1_1detail.html#a4832c728bf00229da5e593ca6b790849">eve::scene::detail::flushPendingComponents()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/scene/<a class="el" href="SceneComponent_8h.html">SceneComponent.h</a></li>
+<li>src/modules/scene/<a class="el" href="SceneCameraQueries_8cpp.html">SceneCameraQueries.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

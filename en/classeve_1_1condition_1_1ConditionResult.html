@@ -1,0 +1,385 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::condition::ConditionResult Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1condition.html">condition</a></li><li class="navelem"><a class="el" href="classeve_1_1condition_1_1ConditionResult.html">ConditionResult</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1condition_1_1ConditionResult-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::condition::ConditionResult Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Explain one condition evaluation in a UI- and log-friendly form.  
+ <a href="classeve_1_1condition_1_1ConditionResult.html#details">More...</a></p>
+
+<p><code>#include &lt;Condition.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:acf1ab89b162d53a75ab58bab5b5dbe3f" id="r_acf1ab89b162d53a75ab58bab5b5dbe3f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1condition_1_1ConditionResult.html#acf1ab89b162d53a75ab58bab5b5dbe3f">passed</a> () const noexcept</td></tr>
+<tr class="memdesc:acf1ab89b162d53a75ab58bab5b5dbe3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the condition passed.  <br /></td></tr>
+<tr class="separator:acf1ab89b162d53a75ab58bab5b5dbe3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a69c9187dd207046b816cd3b0ecdb367b" id="r_a69c9187dd207046b816cd3b0ecdb367b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1condition.html#a1eb4556a8fe19e1800cfb4ade57bd767">ConditionReasonCode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1condition_1_1ConditionResult.html#a69c9187dd207046b816cd3b0ecdb367b">reasonCode</a> () const noexcept</td></tr>
+<tr class="memdesc:a69c9187dd207046b816cd3b0ecdb367b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable machine-readable reason code.  <br /></td></tr>
+<tr class="separator:a69c9187dd207046b816cd3b0ecdb367b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac2c0ebfb696fe408352236eadf96b121" id="r_ac2c0ebfb696fe408352236eadf96b121"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1condition_1_1ConditionResult.html#ac2c0ebfb696fe408352236eadf96b121">evidence</a> () const noexcept</td></tr>
+<tr class="memdesc:ac2c0ebfb696fe408352236eadf96b121"><td class="mdescLeft">&#160;</td><td class="mdescRight">Observed value or child evidence owned by this result.  <br /></td></tr>
+<tr class="separator:ac2c0ebfb696fe408352236eadf96b121"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec2fa2b9d5c0215d2165631d7951ed2f" id="r_aec2fa2b9d5c0215d2165631d7951ed2f"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1condition_1_1ConditionResult.html#aec2fa2b9d5c0215d2165631d7951ed2f">details</a> () const noexcept</td></tr>
+<tr class="memdesc:aec2fa2b9d5c0215d2165631d7951ed2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Structured details suitable for UI explanation.  <br /></td></tr>
+<tr class="separator:aec2fa2b9d5c0215d2165631d7951ed2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:ae60512dd97fe70d5d36038e4ea2ec6aa" id="r_ae60512dd97fe70d5d36038e4ea2ec6aa"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1condition_1_1ConditionResult.html">ConditionResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1condition_1_1ConditionResult.html#ae60512dd97fe70d5d36038e4ea2ec6aa">success</a> (<a class="el" href="classeve_1_1Value.html">Value</a> <a class="el" href="classeve_1_1condition_1_1ConditionResult.html#ac2c0ebfb696fe408352236eadf96b121">evidence</a>={}, <a class="el" href="classeve_1_1Value.html">Value</a> <a class="el" href="classeve_1_1condition_1_1ConditionResult.html#aec2fa2b9d5c0215d2165631d7951ed2f">details</a>=<a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a>{})</td></tr>
+<tr class="memdesc:ae60512dd97fe70d5d36038e4ea2ec6aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a passed result with optional evidence and details.  <br /></td></tr>
+<tr class="separator:ae60512dd97fe70d5d36038e4ea2ec6aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1bf34e4da1c3dc55291978fb6aa6931" id="r_af1bf34e4da1c3dc55291978fb6aa6931"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1condition_1_1ConditionResult.html">ConditionResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1condition_1_1ConditionResult.html#af1bf34e4da1c3dc55291978fb6aa6931">failed</a> (<a class="el" href="namespaceeve_1_1condition.html#a1eb4556a8fe19e1800cfb4ade57bd767">ConditionReasonCode</a> reason, <a class="el" href="classeve_1_1Value.html">Value</a> <a class="el" href="classeve_1_1condition_1_1ConditionResult.html#ac2c0ebfb696fe408352236eadf96b121">evidence</a>={}, <a class="el" href="classeve_1_1Value.html">Value</a> <a class="el" href="classeve_1_1condition_1_1ConditionResult.html#aec2fa2b9d5c0215d2165631d7951ed2f">details</a>=<a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a>{})</td></tr>
+<tr class="memdesc:af1bf34e4da1c3dc55291978fb6aa6931"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a rejected result with a stable reason and explanation.  <br /></td></tr>
+<tr class="separator:af1bf34e4da1c3dc55291978fb6aa6931"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Explain one condition evaluation in a UI- and log-friendly form. </p>
+<p><code>evidence</code> is the value observed at the leaf or returned by a policy. <code>details</code> contains stable field names and child explanations. Both values own their storage and remain valid after the evaluation context is gone. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="aec2fa2b9d5c0215d2165631d7951ed2f" name="aec2fa2b9d5c0215d2165631d7951ed2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec2fa2b9d5c0215d2165631d7951ed2f">&#9670;&#160;</a></span>details()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp; eve::condition::ConditionResult::details </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Structured details suitable for UI explanation. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1condition_1_1ConditionResult.html#af1bf34e4da1c3dc55291978fb6aa6931">failed()</a>, and <a class="el" href="classeve_1_1condition_1_1ConditionResult.html#ae60512dd97fe70d5d36038e4ea2ec6aa">success()</a>.</p>
+
+</div>
+</div>
+<a id="ac2c0ebfb696fe408352236eadf96b121" name="ac2c0ebfb696fe408352236eadf96b121"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2c0ebfb696fe408352236eadf96b121">&#9670;&#160;</a></span>evidence()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp; eve::condition::ConditionResult::evidence </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Observed value or child evidence owned by this result. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1condition_1_1ConditionResult.html#af1bf34e4da1c3dc55291978fb6aa6931">failed()</a>, and <a class="el" href="classeve_1_1condition_1_1ConditionResult.html#ae60512dd97fe70d5d36038e4ea2ec6aa">success()</a>.</p>
+
+</div>
+</div>
+<a id="af1bf34e4da1c3dc55291978fb6aa6931" name="af1bf34e4da1c3dc55291978fb6aa6931"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1bf34e4da1c3dc55291978fb6aa6931">&#9670;&#160;</a></span>failed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1condition_1_1ConditionResult.html">ConditionResult</a> eve::condition::ConditionResult::failed </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1condition.html#a1eb4556a8fe19e1800cfb4ade57bd767">ConditionReasonCode</a>&#160;</td>
+          <td class="paramname"><em>reason</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td>
+          <td class="paramname"><em>evidence</em> = <code>{}</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td>
+          <td class="paramname"><em>details</em> = <code><a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a rejected result with a stable reason and explanation. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1condition_1_1ConditionResult.html#aec2fa2b9d5c0215d2165631d7951ed2f">details()</a>, and <a class="el" href="classeve_1_1condition_1_1ConditionResult.html#ac2c0ebfb696fe408352236eadf96b121">evidence()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1condition_1_1Condition.html#a0ec1b8c25e4b1b954c67a0c9ef2a56d0">eve::condition::Condition::evaluate()</a>, <a class="el" href="classeve_1_1dialogue_1_1DialogueStateContext.html#ac15a8a33c7e8f6a9c65fad9406f56b15">eve::dialogue::DialogueStateContext::evaluate()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillConditionAdapter.html#a2958707b61045374a2140c0d0dbd7567">eve::rpg::SkillConditionAdapter::evaluate()</a>, <a class="el" href="classeve_1_1card_1_1Card.html#a101c42826b1973b8a1b60cb5c4171da5">eve::card::Card::evaluatePlay()</a>, and <a class="el" href="namespaceeve_1_1condition.html#a6a947bb79eb3be9742fb6f77ccf20211">eve::condition::resolveAuthorityAllow()</a>.</p>
+
+</div>
+</div>
+<a id="acf1ab89b162d53a75ab58bab5b5dbe3f" name="acf1ab89b162d53a75ab58bab5b5dbe3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf1ab89b162d53a75ab58bab5b5dbe3f">&#9670;&#160;</a></span>passed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::condition::ConditionResult::passed </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether the condition passed. </p>
+
+</div>
+</div>
+<a id="a69c9187dd207046b816cd3b0ecdb367b" name="a69c9187dd207046b816cd3b0ecdb367b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69c9187dd207046b816cd3b0ecdb367b">&#9670;&#160;</a></span>reasonCode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1condition.html#a1eb4556a8fe19e1800cfb4ade57bd767">ConditionReasonCode</a> eve::condition::ConditionResult::reasonCode </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stable machine-readable reason code. </p>
+
+</div>
+</div>
+<a id="ae60512dd97fe70d5d36038e4ea2ec6aa" name="ae60512dd97fe70d5d36038e4ea2ec6aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae60512dd97fe70d5d36038e4ea2ec6aa">&#9670;&#160;</a></span>success()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1condition_1_1ConditionResult.html">ConditionResult</a> eve::condition::ConditionResult::success </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td>
+          <td class="paramname"><em>evidence</em> = <code>{}</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td>
+          <td class="paramname"><em>details</em> = <code><a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a passed result with optional evidence and details. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1condition_1_1ConditionResult.html#aec2fa2b9d5c0215d2165631d7951ed2f">details()</a>, <a class="el" href="classeve_1_1condition_1_1ConditionResult.html#ac2c0ebfb696fe408352236eadf96b121">evidence()</a>, and <a class="el" href="namespaceeve_1_1condition.html#a1eb4556a8fe19e1800cfb4ade57bd767aa0d0628f6b4e4d78d2ffef4d4d1c4b15">eve::condition::Passed</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1condition_1_1Condition.html#a0ec1b8c25e4b1b954c67a0c9ef2a56d0">eve::condition::Condition::evaluate()</a>, and <a class="el" href="namespaceeve_1_1condition.html#a6a947bb79eb3be9742fb6f77ccf20211">eve::condition::resolveAuthorityAllow()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/engine/common/<a class="el" href="Condition_8h.html">Condition.h</a></li>
+<li>src/engine/common/<a class="el" href="Condition_8cpp.html">Condition.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

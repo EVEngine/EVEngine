@@ -1,0 +1,737 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::physics::SoftBody3DDefinition Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics.html">physics</a></li><li class="navelem"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html">SoftBody3DDefinition</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
+<a href="structeve_1_1physics_1_1SoftBody3DDefinition-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::physics::SoftBody3DDefinition Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Versioned, owning creation definition for one volumetric soft body.  
+ <a href="structeve_1_1physics_1_1SoftBody3DDefinition.html#details">More...</a></p>
+
+<p><code>#include &lt;SoftBody3DDefinition.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aee7248bb3fe5f22b0d5e731506e01142" id="r_aee7248bb3fe5f22b0d5e731506e01142"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate</a> () const</td></tr>
+<tr class="memdesc:aee7248bb3fe5f22b0d5e731506e01142"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate all fields and the aggregate one-million-particle limit.  <br /></td></tr>
+<tr class="separator:aee7248bb3fe5f22b0d5e731506e01142"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25bc12088fb3ccffd9146a8ca29b472f" id="r_a25bc12088fb3ccffd9146a8ca29b472f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1Value.html">eve::Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue</a> () const</td></tr>
+<tr class="memdesc:a25bc12088fb3ccffd9146a8ca29b472f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode the complete canonical version-1 value.  <br /></td></tr>
+<tr class="separator:a25bc12088fb3ccffd9146a8ca29b472f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:adca807b6d4e1322e75410f824b1e0900" id="r_adca807b6d4e1322e75410f824b1e0900"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1schema_1_1SchemaDefinition.html">eve::schema::SchemaDefinition</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#adca807b6d4e1322e75410f824b1e0900">schemaDefinition</a> ()</td></tr>
+<tr class="memdesc:adca807b6d4e1322e75410f824b1e0900"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the runtime/tooling schema whose constraints mirror <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142" title="Validate all fields and the aggregate one-million-particle limit.">validate()</a>.  <br /></td></tr>
+<tr class="separator:adca807b6d4e1322e75410f824b1e0900"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad68c7c07d7efc5d580f7b86184325740" id="r_ad68c7c07d7efc5d580f7b86184325740"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ad68c7c07d7efc5d580f7b86184325740">ensureSchemaRegistered</a> ()</td></tr>
+<tr class="memdesc:ad68c7c07d7efc5d580f7b86184325740"><td class="mdescLeft">&#160;</td><td class="mdescRight">Idempotently register version 1 in the process schema registry.  <br /></td></tr>
+<tr class="separator:ad68c7c07d7efc5d580f7b86184325740"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab57e7636d13db51fefd46daf22facc78" id="r_ab57e7636d13db51fefd46daf22facc78"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html">SoftBody3DDefinition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue</a> (const <a class="el" href="classeve_1_1Value.html">eve::Value</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:ab57e7636d13db51fefd46daf22facc78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode and validate version 1 transactionally without partial publication.  <br /></td></tr>
+<tr class="separator:ab57e7636d13db51fefd46daf22facc78"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:aa23e8cd534d98eb5062bbe429f99a828" id="r_aa23e8cd534d98eb5062bbe429f99a828"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aa23e8cd534d98eb5062bbe429f99a828">cols</a> = 4</td></tr>
+<tr class="separator:aa23e8cd534d98eb5062bbe429f99a828"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a08a9a622d79990bf9ec708f2aa6d6715" id="r_a08a9a622d79990bf9ec708f2aa6d6715"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a08a9a622d79990bf9ec708f2aa6d6715">rows</a> = 4</td></tr>
+<tr class="separator:a08a9a622d79990bf9ec708f2aa6d6715"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a89d2a085e98539a4715ffab3d817071e" id="r_a89d2a085e98539a4715ffab3d817071e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a89d2a085e98539a4715ffab3d817071e">layers</a> = 4</td></tr>
+<tr class="separator:a89d2a085e98539a4715ffab3d817071e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5bb7fc83c9444fef0ec1f2ea72bf3686" id="r_a5bb7fc83c9444fef0ec1f2ea72bf3686"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a5bb7fc83c9444fef0ec1f2ea72bf3686">spacing</a> = 0.35<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a5bb7fc83c9444fef0ec1f2ea72bf3686"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a287005dde2fe63cb2c7b03aee74cf86a" id="r_a287005dde2fe63cb2c7b03aee74cf86a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a287005dde2fe63cb2c7b03aee74cf86a">originX</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a287005dde2fe63cb2c7b03aee74cf86a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad578857560851f1633a75f0fd2fcdf97" id="r_ad578857560851f1633a75f0fd2fcdf97"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ad578857560851f1633a75f0fd2fcdf97">originY</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ad578857560851f1633a75f0fd2fcdf97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a50dfa399b998b63d337d764aaeb758f7" id="r_a50dfa399b998b63d337d764aaeb758f7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a50dfa399b998b63d337d764aaeb758f7">originZ</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a50dfa399b998b63d337d764aaeb758f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab9abcb1bb18d740f934b5f1d3808b0cb" id="r_ab9abcb1bb18d740f934b5f1d3808b0cb"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab9abcb1bb18d740f934b5f1d3808b0cb">gravityX</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ab9abcb1bb18d740f934b5f1d3808b0cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac360a4964aa00099f6ffd1bd04108bc1" id="r_ac360a4964aa00099f6ffd1bd04108bc1"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ac360a4964aa00099f6ffd1bd04108bc1">gravityY</a> = -9.8<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ac360a4964aa00099f6ffd1bd04108bc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a1030cd67a4f5ac99acd124040c4fbb" id="r_a7a1030cd67a4f5ac99acd124040c4fbb"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a7a1030cd67a4f5ac99acd124040c4fbb">gravityZ</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a7a1030cd67a4f5ac99acd124040c4fbb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9ea442dc5d0fda8a988b405595ca6b2c" id="r_a9ea442dc5d0fda8a988b405595ca6b2c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a9ea442dc5d0fda8a988b405595ca6b2c">deformationResistance</a> = 0.8<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a9ea442dc5d0fda8a988b405595ca6b2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f118b9c43b80c8d0044896ffb8f8380" id="r_a2f118b9c43b80c8d0044896ffb8f8380"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a2f118b9c43b80c8d0044896ffb8f8380">iterations</a> = 5</td></tr>
+<tr class="separator:a2f118b9c43b80c8d0044896ffb8f8380"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a0921bcd3fee63c89f245e6ec243638" id="r_a9a0921bcd3fee63c89f245e6ec243638"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a9a0921bcd3fee63c89f245e6ec243638">damping</a> = 0.04<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a9a0921bcd3fee63c89f245e6ec243638"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a97b57ee654f0dd48778f1a3a0e65c444" id="r_a97b57ee654f0dd48778f1a3a0e65c444"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a97b57ee654f0dd48778f1a3a0e65c444">particleRadius</a> = 0.2<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a97b57ee654f0dd48778f1a3a0e65c444"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8f023c81531b2c585bd20aca2188f91" id="r_aa8f023c81531b2c585bd20aca2188f91"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aa8f023c81531b2c585bd20aca2188f91">particleMass</a> = 0.1<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:aa8f023c81531b2c585bd20aca2188f91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae3a5419d21eac7861d425575889d7eac" id="r_ae3a5419d21eac7861d425575889d7eac"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ae3a5419d21eac7861d425575889d7eac">plasticYield</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ae3a5419d21eac7861d425575889d7eac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a445dd64adf89d26943fb19892b751f16" id="r_a445dd64adf89d26943fb19892b751f16"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a445dd64adf89d26943fb19892b751f16">plasticCreep</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a445dd64adf89d26943fb19892b751f16"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a77ce174821fadb4c848e0fdbdb531375" id="r_a77ce174821fadb4c848e0fdbdb531375"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a77ce174821fadb4c848e0fdbdb531375">plasticRecovery</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a77ce174821fadb4c848e0fdbdb531375"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af95ad41b955fa096ca9cb8e296580349" id="r_af95ad41b955fa096ca9cb8e296580349"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#af95ad41b955fa096ca9cb8e296580349">maxDeformation</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:af95ad41b955fa096ca9cb8e296580349"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52017ad076c982695216bcc627180db2" id="r_a52017ad076c982695216bcc627180db2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a52017ad076c982695216bcc627180db2">selfCollision</a> = false</td></tr>
+<tr class="separator:a52017ad076c982695216bcc627180db2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:a7bcd24b2dd24dea12ab43d3add5cb725" id="r_a7bcd24b2dd24dea12ab43d3add5cb725"><td class="memItemLeft" align="right" valign="top">static constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a7bcd24b2dd24dea12ab43d3add5cb725">SchemaId</a> = &quot;physics:softbody3d&quot;</td></tr>
+<tr class="separator:a7bcd24b2dd24dea12ab43d3add5cb725"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbf7bc23d08b821f7052e92c051d6ccb" id="r_afbf7bc23d08b821f7052e92c051d6ccb"><td class="memItemLeft" align="right" valign="top">static constexpr std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#afbf7bc23d08b821f7052e92c051d6ccb">SchemaVersion</a> = 1</td></tr>
+<tr class="separator:afbf7bc23d08b821f7052e92c051d6ccb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Versioned, owning creation definition for one volumetric soft body. </p>
+<p>This is the canonical source for runtime creation, serialization and editor defaults. Version 1 rejects unknown fields and unsupported versions; there is no older released version requiring migration. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="ad68c7c07d7efc5d580f7b86184325740" name="ad68c7c07d7efc5d580f7b86184325740"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad68c7c07d7efc5d580f7b86184325740">&#9670;&#160;</a></span>ensureSchemaRegistered()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::physics::SoftBody3DDefinition::ensureSchemaRegistered </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Idempotently register version 1 in the process schema registry. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1schema_1_1SchemaRegistry.html#a0b55914a652ff35a7a8bc73b8fe46fd9">eve::schema::SchemaRegistry::registerVersioned()</a>, <a class="el" href="classeve_1_1schema_1_1SchemaRegistry.html#a8f1c986a962228da4ee19cac3b803520">eve::schema::SchemaRegistry::resolve()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#adca807b6d4e1322e75410f824b1e0900">schemaDefinition()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a7bcd24b2dd24dea12ab43d3add5cb725">SchemaId</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1SoftBody3D.html#aa17e2cb154dd69ee6c41ff6f20d17dba">eve::physics::SoftBody3D::create()</a>.</p>
+
+</div>
+</div>
+<a id="ab57e7636d13db51fefd46daf22facc78" name="ab57e7636d13db51fefd46daf22facc78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab57e7636d13db51fefd46daf22facc78">&#9670;&#160;</a></span>fromValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html">SoftBody3DDefinition</a> &gt; eve::physics::SoftBody3DDefinition::fromValue </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">eve::Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Decode and validate version 1 transactionally without partial publication. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Value.html#a1663c1302f82e823987ce46415e156ae">eve::Value::asString()</a>, <a class="el" href="SettlementRules_8cpp.html#a857e4e5a2613b7cf584dbf12dae00525">boolean</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aa23e8cd534d98eb5062bbe429f99a828">cols</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a9a0921bcd3fee63c89f245e6ec243638">damping</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a9ea442dc5d0fda8a988b405595ca6b2c">deformationResistance</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="SoftBody3DDefinition_8cpp.html#a3d8b1182b732568b0e9d5408cffdd223">EVE_SOFTBODY_READ</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="ECS_8cpp.html#acf26f1505f276ea0dbf631c4bf19727a">fields</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab9abcb1bb18d740f934b5f1d3808b0cb">gravityX</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ac360a4964aa00099f6ffd1bd04108bc1">gravityY</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a7a1030cd67a4f5ac99acd124040c4fbb">gravityZ</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a5d5ec03306a21535a2cfcc1a0594a24a">eve::physics::snapshot_detail::hasExactFields()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1Value.html#a704fd440c6dd096b0dc8f52405154c3e">eve::Value::isString()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a2f118b9c43b80c8d0044896ffb8f8380">iterations</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a89d2a085e98539a4715ffab3d817071e">layers</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#af95ad41b955fa096ca9cb8e296580349">maxDeformation</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="RpgDialect_8cpp.html#a01b4671c6b7cc8f831c951c000a37735">number</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a287005dde2fe63cb2c7b03aee74cf86a">originX</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ad578857560851f1633a75f0fd2fcdf97">originY</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a50dfa399b998b63d337d764aaeb758f7">originZ</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aa8f023c81531b2c585bd20aca2188f91">particleMass</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a97b57ee654f0dd48778f1a3a0e65c444">particleRadius</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a445dd64adf89d26943fb19892b751f16">plasticCreep</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a77ce174821fadb4c848e0fdbdb531375">plasticRecovery</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ae3a5419d21eac7861d425575889d7eac">plasticYield</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a054e49131dd1f993d4f332f275a53c39">eve::physics::snapshot_detail::readFloat()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a08a9a622d79990bf9ec708f2aa6d6715">rows</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a7bcd24b2dd24dea12ab43d3add5cb725">SchemaId</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a5bb7fc83c9444fef0ec1f2ea72bf3686">spacing</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="PluginProject_8cpp.html#a728b969e374aba4020e39aea7e02e64f">version</a>.</p>
+
+</div>
+</div>
+<a id="adca807b6d4e1322e75410f824b1e0900" name="adca807b6d4e1322e75410f824b1e0900"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adca807b6d4e1322e75410f824b1e0900">&#9670;&#160;</a></span>schemaDefinition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1schema_1_1SchemaDefinition.html">eve::schema::SchemaDefinition</a> eve::physics::SoftBody3DDefinition::schemaDefinition </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Build the runtime/tooling schema whose constraints mirror <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142" title="Validate all fields and the aggregate one-million-particle limit.">validate()</a>. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1schema_1_1SchemaDefinition.html#ad53f6c55ef8c5ab0de725914fa1acd5f">eve::schema::SchemaDefinition::additionalProperties</a>, <a class="el" href="ECS_8cpp.html#a109fe3813d449335d4179e5d01425077">defaults</a>, <a class="el" href="McpRecipeTools_8cpp.html#a68344fa88cf4e86b5079fd69a5c22d57">description</a>, <a class="el" href="structeve_1_1schema_1_1SchemaDefinition.html#ae5a8229f46c1f9bd9f1e0cc8d7a21161">eve::schema::SchemaDefinition::description</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="structeve_1_1schema_1_1SchemaDefinition.html#a6bd66880c424907acbed53cccc4e48b2">eve::schema::SchemaDefinition::fields</a>, <a class="el" href="structeve_1_1schema_1_1SchemaDefinition.html#ac404bb54bc24fac96d69f6f7da9c17e5">eve::schema::SchemaDefinition::id</a>, <a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>, <a class="el" href="GltfImporter_8cpp.html#a909c88a187a1961fa2765ce3b9cecb24">minimum</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a7bcd24b2dd24dea12ab43d3add5cb725">SchemaId</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#afbf7bc23d08b821f7052e92c051d6ccb">SchemaVersion</a>, <a class="el" href="ConversationImporter_8cpp.html#ac30fed21fe991cc8475ce543929f8b72">title</a>, <a class="el" href="structeve_1_1schema_1_1SchemaDefinition.html#a20016d4df7eca2462b17032ad1c70ea9">eve::schema::SchemaDefinition::title</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="structeve_1_1schema_1_1SchemaDefinition.html#a14cdd825f4a8ec69c02672c8301ec21f">eve::schema::SchemaDefinition::version</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ad68c7c07d7efc5d580f7b86184325740">ensureSchemaRegistered()</a>.</p>
+
+</div>
+</div>
+<a id="a25bc12088fb3ccffd9146a8ca29b472f" name="a25bc12088fb3ccffd9146a8ca29b472f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25bc12088fb3ccffd9146a8ca29b472f">&#9670;&#160;</a></span>toValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1Value.html">eve::Value</a> &gt; eve::physics::SoftBody3DDefinition::toValue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Encode the complete canonical version-1 value. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aa23e8cd534d98eb5062bbe429f99a828">cols</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a9a0921bcd3fee63c89f245e6ec243638">damping</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a9ea442dc5d0fda8a988b405595ca6b2c">deformationResistance</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab9abcb1bb18d740f934b5f1d3808b0cb">gravityX</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ac360a4964aa00099f6ffd1bd04108bc1">gravityY</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a7a1030cd67a4f5ac99acd124040c4fbb">gravityZ</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a2f118b9c43b80c8d0044896ffb8f8380">iterations</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a89d2a085e98539a4715ffab3d817071e">layers</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#af95ad41b955fa096ca9cb8e296580349">maxDeformation</a>, <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a287005dde2fe63cb2c7b03aee74cf86a">originX</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ad578857560851f1633a75f0fd2fcdf97">originY</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a50dfa399b998b63d337d764aaeb758f7">originZ</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aa8f023c81531b2c585bd20aca2188f91">particleMass</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a97b57ee654f0dd48778f1a3a0e65c444">particleRadius</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a445dd64adf89d26943fb19892b751f16">plasticCreep</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a77ce174821fadb4c848e0fdbdb531375">plasticRecovery</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ae3a5419d21eac7861d425575889d7eac">plasticYield</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a08a9a622d79990bf9ec708f2aa6d6715">rows</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a7bcd24b2dd24dea12ab43d3add5cb725">SchemaId</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#afbf7bc23d08b821f7052e92c051d6ccb">SchemaVersion</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a52017ad076c982695216bcc627180db2">selfCollision</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a5bb7fc83c9444fef0ec1f2ea72bf3686">spacing</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="aee7248bb3fe5f22b0d5e731506e01142" name="aee7248bb3fe5f22b0d5e731506e01142"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee7248bb3fe5f22b0d5e731506e01142">&#9670;&#160;</a></span>validate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::physics::SoftBody3DDefinition::validate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate all fields and the aggregate one-million-particle limit. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aa23e8cd534d98eb5062bbe429f99a828">cols</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a9a0921bcd3fee63c89f245e6ec243638">damping</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a9ea442dc5d0fda8a988b405595ca6b2c">deformationResistance</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OnnxQuant_8cpp.html#a17baa4f903ac9966a0197d7067d9b425">finite</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab9abcb1bb18d740f934b5f1d3808b0cb">gravityX</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ac360a4964aa00099f6ffd1bd04108bc1">gravityY</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a7a1030cd67a4f5ac99acd124040c4fbb">gravityZ</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a89d2a085e98539a4715ffab3d817071e">layers</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#af95ad41b955fa096ca9cb8e296580349">maxDeformation</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a287005dde2fe63cb2c7b03aee74cf86a">originX</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ad578857560851f1633a75f0fd2fcdf97">originY</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a50dfa399b998b63d337d764aaeb758f7">originZ</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aa8f023c81531b2c585bd20aca2188f91">particleMass</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a97b57ee654f0dd48778f1a3a0e65c444">particleRadius</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a445dd64adf89d26943fb19892b751f16">plasticCreep</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a77ce174821fadb4c848e0fdbdb531375">plasticRecovery</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ae3a5419d21eac7861d425575889d7eac">plasticYield</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a08a9a622d79990bf9ec708f2aa6d6715">rows</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a5bb7fc83c9444fef0ec1f2ea72bf3686">spacing</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="aa23e8cd534d98eb5062bbe429f99a828" name="aa23e8cd534d98eb5062bbe429f99a828"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa23e8cd534d98eb5062bbe429f99a828">&#9670;&#160;</a></span>cols</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::physics::SoftBody3DDefinition::cols = 4</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a9a0921bcd3fee63c89f245e6ec243638" name="a9a0921bcd3fee63c89f245e6ec243638"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a0921bcd3fee63c89f245e6ec243638">&#9670;&#160;</a></span>damping</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::SoftBody3DDefinition::damping = 0.04<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a9ea442dc5d0fda8a988b405595ca6b2c" name="a9ea442dc5d0fda8a988b405595ca6b2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ea442dc5d0fda8a988b405595ca6b2c">&#9670;&#160;</a></span>deformationResistance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::SoftBody3DDefinition::deformationResistance = 0.8<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="ab9abcb1bb18d740f934b5f1d3808b0cb" name="ab9abcb1bb18d740f934b5f1d3808b0cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9abcb1bb18d740f934b5f1d3808b0cb">&#9670;&#160;</a></span>gravityX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::SoftBody3DDefinition::gravityX = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="ac360a4964aa00099f6ffd1bd04108bc1" name="ac360a4964aa00099f6ffd1bd04108bc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac360a4964aa00099f6ffd1bd04108bc1">&#9670;&#160;</a></span>gravityY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::SoftBody3DDefinition::gravityY = -9.8<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a7a1030cd67a4f5ac99acd124040c4fbb" name="a7a1030cd67a4f5ac99acd124040c4fbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a1030cd67a4f5ac99acd124040c4fbb">&#9670;&#160;</a></span>gravityZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::SoftBody3DDefinition::gravityZ = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a2f118b9c43b80c8d0044896ffb8f8380" name="a2f118b9c43b80c8d0044896ffb8f8380"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f118b9c43b80c8d0044896ffb8f8380">&#9670;&#160;</a></span>iterations</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::physics::SoftBody3DDefinition::iterations = 5</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>.</p>
+
+</div>
+</div>
+<a id="a89d2a085e98539a4715ffab3d817071e" name="a89d2a085e98539a4715ffab3d817071e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89d2a085e98539a4715ffab3d817071e">&#9670;&#160;</a></span>layers</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::physics::SoftBody3DDefinition::layers = 4</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="af95ad41b955fa096ca9cb8e296580349" name="af95ad41b955fa096ca9cb8e296580349"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af95ad41b955fa096ca9cb8e296580349">&#9670;&#160;</a></span>maxDeformation</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::SoftBody3DDefinition::maxDeformation = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a287005dde2fe63cb2c7b03aee74cf86a" name="a287005dde2fe63cb2c7b03aee74cf86a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a287005dde2fe63cb2c7b03aee74cf86a">&#9670;&#160;</a></span>originX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::SoftBody3DDefinition::originX = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="ad578857560851f1633a75f0fd2fcdf97" name="ad578857560851f1633a75f0fd2fcdf97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad578857560851f1633a75f0fd2fcdf97">&#9670;&#160;</a></span>originY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::SoftBody3DDefinition::originY = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a50dfa399b998b63d337d764aaeb758f7" name="a50dfa399b998b63d337d764aaeb758f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50dfa399b998b63d337d764aaeb758f7">&#9670;&#160;</a></span>originZ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::SoftBody3DDefinition::originZ = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="aa8f023c81531b2c585bd20aca2188f91" name="aa8f023c81531b2c585bd20aca2188f91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8f023c81531b2c585bd20aca2188f91">&#9670;&#160;</a></span>particleMass</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::SoftBody3DDefinition::particleMass = 0.1<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a97b57ee654f0dd48778f1a3a0e65c444" name="a97b57ee654f0dd48778f1a3a0e65c444"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97b57ee654f0dd48778f1a3a0e65c444">&#9670;&#160;</a></span>particleRadius</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::SoftBody3DDefinition::particleRadius = 0.2<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a445dd64adf89d26943fb19892b751f16" name="a445dd64adf89d26943fb19892b751f16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a445dd64adf89d26943fb19892b751f16">&#9670;&#160;</a></span>plasticCreep</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::SoftBody3DDefinition::plasticCreep = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a77ce174821fadb4c848e0fdbdb531375" name="a77ce174821fadb4c848e0fdbdb531375"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77ce174821fadb4c848e0fdbdb531375">&#9670;&#160;</a></span>plasticRecovery</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::SoftBody3DDefinition::plasticRecovery = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="ae3a5419d21eac7861d425575889d7eac" name="ae3a5419d21eac7861d425575889d7eac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3a5419d21eac7861d425575889d7eac">&#9670;&#160;</a></span>plasticYield</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::SoftBody3DDefinition::plasticYield = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a08a9a622d79990bf9ec708f2aa6d6715" name="a08a9a622d79990bf9ec708f2aa6d6715"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08a9a622d79990bf9ec708f2aa6d6715">&#9670;&#160;</a></span>rows</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::physics::SoftBody3DDefinition::rows = 4</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a7bcd24b2dd24dea12ab43d3add5cb725" name="a7bcd24b2dd24dea12ab43d3add5cb725"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7bcd24b2dd24dea12ab43d3add5cb725">&#9670;&#160;</a></span>SchemaId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::string_view eve::physics::SoftBody3DDefinition::SchemaId = &quot;physics:softbody3d&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ad68c7c07d7efc5d580f7b86184325740">ensureSchemaRegistered()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#adca807b6d4e1322e75410f824b1e0900">schemaDefinition()</a>, <a class="el" href="namespaceeve_1_1physics__editing.html#a70ae10854fc8e3dee126e21b50cddce9">eve::physics_editing::softBody3DDefinitionSchema()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>.</p>
+
+</div>
+</div>
+<a id="afbf7bc23d08b821f7052e92c051d6ccb" name="afbf7bc23d08b821f7052e92c051d6ccb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbf7bc23d08b821f7052e92c051d6ccb">&#9670;&#160;</a></span>SchemaVersion</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::uint32_t eve::physics::SoftBody3DDefinition::SchemaVersion = 1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#adca807b6d4e1322e75410f824b1e0900">schemaDefinition()</a>, <a class="el" href="namespaceeve_1_1physics__editing.html#a70ae10854fc8e3dee126e21b50cddce9">eve::physics_editing::softBody3DDefinitionSchema()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>.</p>
+
+</div>
+</div>
+<a id="a52017ad076c982695216bcc627180db2" name="a52017ad076c982695216bcc627180db2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52017ad076c982695216bcc627180db2">&#9670;&#160;</a></span>selfCollision</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::physics::SoftBody3DDefinition::selfCollision = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>.</p>
+
+</div>
+</div>
+<a id="a5bb7fc83c9444fef0ec1f2ea72bf3686" name="a5bb7fc83c9444fef0ec1f2ea72bf3686"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bb7fc83c9444fef0ec1f2ea72bf3686">&#9670;&#160;</a></span>spacing</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::SoftBody3DDefinition::spacing = 0.35<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#ab57e7636d13db51fefd46daf22facc78">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#a25bc12088fb3ccffd9146a8ca29b472f">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1SoftBody3DDefinition.html#aee7248bb3fe5f22b0d5e731506e01142">validate()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/physics/softbody/<a class="el" href="SoftBody3DDefinition_8h.html">SoftBody3DDefinition.h</a></li>
+<li>src/modules/physics/softbody/<a class="el" href="SoftBody3DDefinition_8cpp.html">SoftBody3DDefinition.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

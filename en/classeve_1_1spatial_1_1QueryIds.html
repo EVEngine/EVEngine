@@ -1,0 +1,375 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::spatial::QueryIds Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1spatial.html">spatial</a></li><li class="navelem"><a class="el" href="classeve_1_1spatial_1_1QueryIds.html">QueryIds</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1spatial_1_1QueryIds-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::spatial::QueryIds Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Last-query hit buffer shared by spatial indexes. Script pattern: call query* → getResultCount / getResultId(i).  
+ <a href="classeve_1_1spatial_1_1QueryIds.html#details">More...</a></p>
+
+<p><code>#include &lt;QueryIds.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a32764945a255312b22743a46988c5dc0" id="r_a32764945a255312b22743a46988c5dc0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spatial_1_1QueryIds.html#a32764945a255312b22743a46988c5dc0">clear</a> ()</td></tr>
+<tr class="memdesc:a32764945a255312b22743a46988c5dc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes all stored entries.  <br /></td></tr>
+<tr class="separator:a32764945a255312b22743a46988c5dc0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad0306bf846699fd5e779d6afbd3d852f" id="r_ad0306bf846699fd5e779d6afbd3d852f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spatial_1_1QueryIds.html#ad0306bf846699fd5e779d6afbd3d852f">addUnique</a> (int <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:ad0306bf846699fd5e779d6afbd3d852f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends id if not already present.  <br /></td></tr>
+<tr class="separator:ad0306bf846699fd5e779d6afbd3d852f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5936f77956e9a25872a41d2ac9dc0fc7" id="r_a5936f77956e9a25872a41d2ac9dc0fc7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spatial_1_1QueryIds.html#a5936f77956e9a25872a41d2ac9dc0fc7">addUnchecked</a> (int <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>)</td></tr>
+<tr class="memdesc:a5936f77956e9a25872a41d2ac9dc0fc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends id without uniqueness checks.  <br /></td></tr>
+<tr class="separator:a5936f77956e9a25872a41d2ac9dc0fc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c5d49f346f98fd3664d84e9aa7ea44a" id="r_a9c5d49f346f98fd3664d84e9aa7ea44a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spatial_1_1QueryIds.html#a9c5d49f346f98fd3664d84e9aa7ea44a">getCount</a> () const</td></tr>
+<tr class="memdesc:a9c5d49f346f98fd3664d84e9aa7ea44a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of stored ids.  <br /></td></tr>
+<tr class="separator:a9c5d49f346f98fd3664d84e9aa7ea44a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e7177abb388718c0372890f44752c00" id="r_a5e7177abb388718c0372890f44752c00"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spatial_1_1QueryIds.html#a5e7177abb388718c0372890f44752c00">getId</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a5e7177abb388718c0372890f44752c00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Id at dense index, or -1 if out of range.  <br /></td></tr>
+<tr class="separator:a5e7177abb388718c0372890f44752c00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac985647b91baec943278241b17f79d81" id="r_ac985647b91baec943278241b17f79d81"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; int &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spatial_1_1QueryIds.html#ac985647b91baec943278241b17f79d81">ids</a> () const</td></tr>
+<tr class="separator:ac985647b91baec943278241b17f79d81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d1664e7c2d39ba716d48f3d8acb45c5" id="r_a1d1664e7c2d39ba716d48f3d8acb45c5"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spatial_1_1QueryIds.html#a1d1664e7c2d39ba716d48f3d8acb45c5">ids</a> ()</td></tr>
+<tr class="separator:a1d1664e7c2d39ba716d48f3d8acb45c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Last-query hit buffer shared by spatial indexes. Script pattern: call query* → getResultCount / getResultId(i). </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a5936f77956e9a25872a41d2ac9dc0fc7" name="a5936f77956e9a25872a41d2ac9dc0fc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5936f77956e9a25872a41d2ac9dc0fc7">&#9670;&#160;</a></span>addUnchecked()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::spatial::QueryIds::addUnchecked </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Appends id without uniqueness checks. </p>
+
+</div>
+</div>
+<a id="ad0306bf846699fd5e779d6afbd3d852f" name="ad0306bf846699fd5e779d6afbd3d852f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0306bf846699fd5e779d6afbd3d852f">&#9670;&#160;</a></span>addUnique()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::spatial::QueryIds::addUnique </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Appends id if not already present. </p>
+
+<p class="reference">References <a class="el" href="TiledSpawnImport_8cpp.html#a121f5baa8b18e4788f879d4eb687e731">existing</a>.</p>
+
+</div>
+</div>
+<a id="a32764945a255312b22743a46988c5dc0" name="a32764945a255312b22743a46988c5dc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32764945a255312b22743a46988c5dc0">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::spatial::QueryIds::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Removes all stored entries. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spatial_1_1BSPTree2D.html#a20e1a29b79fc580cca882f9064aa27ed">eve::spatial::BSPTree2D::clear()</a>, <a class="el" href="classeve_1_1spatial_1_1BSPTree3D.html#a40319281ebd164c2cb220b965a258289">eve::spatial::BSPTree3D::clear()</a>, <a class="el" href="classeve_1_1spatial_1_1Octree.html#abe18acc183104356ea8b9eb1d737c517">eve::spatial::Octree::clear()</a>, <a class="el" href="classeve_1_1spatial_1_1QuadTree.html#abb0bfad92243c273e961ddd7322c2a55">eve::spatial::QuadTree::clear()</a>, <a class="el" href="classeve_1_1spatial_1_1SpatialHash2D.html#a36e3ae93bc95b9aab566216813900d55">eve::spatial::SpatialHash2D::clear()</a>, <a class="el" href="classeve_1_1spatial_1_1SpatialHash3D.html#a06199252f20b959c387778b68e58a2a7">eve::spatial::SpatialHash3D::clear()</a>, <a class="el" href="classeve_1_1spatial_1_1BSPTree3D.html#a4656f28175287256e51a989e27e0d334">eve::spatial::BSPTree3D::queryAABB()</a>, <a class="el" href="classeve_1_1spatial_1_1Octree.html#a68e9b2f82fa7dcca5cf054ad751a5485">eve::spatial::Octree::queryAABB()</a>, <a class="el" href="classeve_1_1spatial_1_1BSPTree2D.html#a93fce9b622fb2f0d57734d2524ec13f9">eve::spatial::BSPTree2D::queryCircle()</a>, <a class="el" href="classeve_1_1spatial_1_1QuadTree.html#acce0776e46fe1feb9ce5ff758dab51f9">eve::spatial::QuadTree::queryCircle()</a>, <a class="el" href="classeve_1_1spatial_1_1BSPTree2D.html#a6a923ac450bab258e2d6d6af22c5532f">eve::spatial::BSPTree2D::queryPoint()</a>, <a class="el" href="classeve_1_1spatial_1_1QuadTree.html#a62f3f9a84f0c0d03da90ea3dc14b3403">eve::spatial::QuadTree::queryPoint()</a>, <a class="el" href="classeve_1_1spatial_1_1BSPTree3D.html#a7462163b6878d2fab9d7e7cd477c3e53">eve::spatial::BSPTree3D::queryPoint()</a>, <a class="el" href="classeve_1_1spatial_1_1Octree.html#a54675dc69c71fdb288957f0116f8350f">eve::spatial::Octree::queryPoint()</a>, <a class="el" href="classeve_1_1spatial_1_1BSPTree2D.html#a93b49e90edf3dcdf38d4ae2f5b13707c">eve::spatial::BSPTree2D::queryRect()</a>, <a class="el" href="classeve_1_1spatial_1_1QuadTree.html#a9fb6c9313c2efff932afb92031872a5f">eve::spatial::QuadTree::queryRect()</a>, <a class="el" href="classeve_1_1spatial_1_1BSPTree3D.html#a5e7ce9f8c804deacb4a335fb0ede7267">eve::spatial::BSPTree3D::querySphere()</a>, and <a class="el" href="classeve_1_1spatial_1_1Octree.html#a6c0e9410fb20ef1275e8bdc946af24f6">eve::spatial::Octree::querySphere()</a>.</p>
+
+</div>
+</div>
+<a id="a9c5d49f346f98fd3664d84e9aa7ea44a" name="a9c5d49f346f98fd3664d84e9aa7ea44a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c5d49f346f98fd3664d84e9aa7ea44a">&#9670;&#160;</a></span>getCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::spatial::QueryIds::getCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of stored ids. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spatial_1_1QueryIds.html#a5e7177abb388718c0372890f44752c00">getId()</a>, <a class="el" href="classeve_1_1spatial_1_1BSPTree3D.html#a4656f28175287256e51a989e27e0d334">eve::spatial::BSPTree3D::queryAABB()</a>, <a class="el" href="classeve_1_1spatial_1_1Octree.html#a68e9b2f82fa7dcca5cf054ad751a5485">eve::spatial::Octree::queryAABB()</a>, <a class="el" href="classeve_1_1spatial_1_1SpatialHash3D.html#aed42966e68dc37ead13e8161cfea0916">eve::spatial::SpatialHash3D::queryAABB()</a>, <a class="el" href="classeve_1_1spatial_1_1BSPTree2D.html#a93fce9b622fb2f0d57734d2524ec13f9">eve::spatial::BSPTree2D::queryCircle()</a>, <a class="el" href="classeve_1_1spatial_1_1QuadTree.html#acce0776e46fe1feb9ce5ff758dab51f9">eve::spatial::QuadTree::queryCircle()</a>, <a class="el" href="classeve_1_1spatial_1_1SpatialHash2D.html#ade123b12054a1eb88f599502ef0ce289">eve::spatial::SpatialHash2D::queryCircle()</a>, <a class="el" href="classeve_1_1spatial_1_1BSPTree2D.html#a6a923ac450bab258e2d6d6af22c5532f">eve::spatial::BSPTree2D::queryPoint()</a>, <a class="el" href="classeve_1_1spatial_1_1QuadTree.html#a62f3f9a84f0c0d03da90ea3dc14b3403">eve::spatial::QuadTree::queryPoint()</a>, <a class="el" href="classeve_1_1spatial_1_1SpatialHash2D.html#aa3d5a266392e918e5bcf07cd51a8f386">eve::spatial::SpatialHash2D::queryPoint()</a>, <a class="el" href="classeve_1_1spatial_1_1BSPTree3D.html#a7462163b6878d2fab9d7e7cd477c3e53">eve::spatial::BSPTree3D::queryPoint()</a>, <a class="el" href="classeve_1_1spatial_1_1Octree.html#a54675dc69c71fdb288957f0116f8350f">eve::spatial::Octree::queryPoint()</a>, <a class="el" href="classeve_1_1spatial_1_1SpatialHash3D.html#aef358e96fca53f811001c9a3c2c8b13b">eve::spatial::SpatialHash3D::queryPoint()</a>, <a class="el" href="classeve_1_1spatial_1_1BSPTree2D.html#a93b49e90edf3dcdf38d4ae2f5b13707c">eve::spatial::BSPTree2D::queryRect()</a>, <a class="el" href="classeve_1_1spatial_1_1QuadTree.html#a9fb6c9313c2efff932afb92031872a5f">eve::spatial::QuadTree::queryRect()</a>, <a class="el" href="classeve_1_1spatial_1_1SpatialHash2D.html#abf95e4031f3890e52b5f3fb1b7d536db">eve::spatial::SpatialHash2D::queryRect()</a>, <a class="el" href="classeve_1_1spatial_1_1BSPTree3D.html#a5e7ce9f8c804deacb4a335fb0ede7267">eve::spatial::BSPTree3D::querySphere()</a>, <a class="el" href="classeve_1_1spatial_1_1Octree.html#a6c0e9410fb20ef1275e8bdc946af24f6">eve::spatial::Octree::querySphere()</a>, and <a class="el" href="classeve_1_1spatial_1_1SpatialHash3D.html#a5ca59a70ebf8c0480fff68aa725fca8d">eve::spatial::SpatialHash3D::querySphere()</a>.</p>
+
+</div>
+</div>
+<a id="a5e7177abb388718c0372890f44752c00" name="a5e7177abb388718c0372890f44752c00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e7177abb388718c0372890f44752c00">&#9670;&#160;</a></span>getId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::spatial::QueryIds::getId </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Id at dense index, or -1 if out of range. </p>
+<p>Number of stored ids.</p>
+
+<p class="reference">References <a class="el" href="classeve_1_1spatial_1_1QueryIds.html#a9c5d49f346f98fd3664d84e9aa7ea44a">getCount()</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="a1d1664e7c2d39ba716d48f3d8acb45c5" name="a1d1664e7c2d39ba716d48f3d8acb45c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d1664e7c2d39ba716d48f3d8acb45c5">&#9670;&#160;</a></span>ids() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; int &gt; &amp; eve::spatial::QueryIds::ids </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac985647b91baec943278241b17f79d81" name="ac985647b91baec943278241b17f79d81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac985647b91baec943278241b17f79d81">&#9670;&#160;</a></span>ids() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; int &gt; &amp; eve::spatial::QueryIds::ids </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/modules/spatial/<a class="el" href="QueryIds_8h.html">QueryIds.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

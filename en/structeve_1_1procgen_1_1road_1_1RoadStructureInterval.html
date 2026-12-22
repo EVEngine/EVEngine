@@ -1,0 +1,294 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::road::RoadStructureInterval Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen_1_1road.html">road</a></li><li class="navelem"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadStructureInterval.html">RoadStructureInterval</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1procgen_1_1road_1_1RoadStructureInterval-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::road::RoadStructureInterval Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Normalized arc-distance interval; nonoverlapping, sorted, owned by <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html" title="Owning directed road graph with lane connectivity.">RoadNetwork</a>.  
+ <a href="structeve_1_1procgen_1_1road_1_1RoadStructureInterval.html#details">More...</a></p>
+
+<p><code>#include &lt;RoadTypes.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a55e647839c004300f7c00ce508ce23a0" id="r_a55e647839c004300f7c00ce508ce23a0"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadStructureInterval.html#a55e647839c004300f7c00ce508ce23a0">start</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a55e647839c004300f7c00ce508ce23a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7071f1a4918b469884b15f086534cf59" id="r_a7071f1a4918b469884b15f086534cf59"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadStructureInterval.html#a7071f1a4918b469884b15f086534cf59">end</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a7071f1a4918b469884b15f086534cf59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23f23acf97e49f22584afa7154e49f7f" id="r_a23f23acf97e49f22584afa7154e49f7f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1procgen_1_1road.html#ad3549f708d114af0d664c38923613c28">RoadStructureKind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadStructureInterval.html#a23f23acf97e49f22584afa7154e49f7f">kind</a> = <a class="el" href="namespaceeve_1_1procgen_1_1road.html#ad3549f708d114af0d664c38923613c28ade8504b73ea228d0ea9bbce69752092e">RoadStructureKind::Bridge</a></td></tr>
+<tr class="separator:a23f23acf97e49f22584afa7154e49f7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7db5aa4d8a0dd72f3a1cd248f83721c1" id="r_a7db5aa4d8a0dd72f3a1cd248f83721c1"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadStructureInterval.html#a7db5aa4d8a0dd72f3a1cd248f83721c1">tunnelHeight</a> = 4.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:a7db5aa4d8a0dd72f3a1cd248f83721c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interior roof height above the centerline.  <br /></td></tr>
+<tr class="separator:a7db5aa4d8a0dd72f3a1cd248f83721c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af575124e184c6751ed581de579ab9469" id="r_af575124e184c6751ed581de579ab9469"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadStructureInterval.html#af575124e184c6751ed581de579ab9469">wallThickness</a> = 0.35<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:af575124e184c6751ed581de579ab9469"><td class="mdescLeft">&#160;</td><td class="mdescRight">Positive tunnel wall/roof thickness in metres.  <br /></td></tr>
+<tr class="separator:af575124e184c6751ed581de579ab9469"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71009f964a11fc1998b6ae48fe00e618" id="r_a71009f964a11fc1998b6ae48fe00e618"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadStructureInterval.html#a71009f964a11fc1998b6ae48fe00e618">portalStartLength</a> = 2.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a71009f964a11fc1998b6ae48fe00e618"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a32a9bba99324b3ede9fb2122ca2808d5" id="r_a32a9bba99324b3ede9fb2122ca2808d5"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1road_1_1RoadStructureInterval.html#a32a9bba99324b3ede9fb2122ca2808d5">portalEndLength</a> = 2.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:a32a9bba99324b3ede9fb2122ca2808d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hole footprint depths in metres; zero omits a portal.  <br /></td></tr>
+<tr class="separator:a32a9bba99324b3ede9fb2122ca2808d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Normalized arc-distance interval; nonoverlapping, sorted, owned by <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html" title="Owning directed road graph with lane connectivity.">RoadNetwork</a>. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a7071f1a4918b469884b15f086534cf59" name="a7071f1a4918b469884b15f086534cf59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7071f1a4918b469884b15f086534cf59">&#9670;&#160;</a></span>end</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::road::RoadStructureInterval::end = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a0fe1b6ea3503210011a0858a0dacdba1">eve::procgen::road::detail::bakeStructuralGeometry()</a>.</p>
+
+</div>
+</div>
+<a id="a23f23acf97e49f22584afa7154e49f7f" name="a23f23acf97e49f22584afa7154e49f7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23f23acf97e49f22584afa7154e49f7f">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1procgen_1_1road.html#ad3549f708d114af0d664c38923613c28">RoadStructureKind</a> eve::procgen::road::RoadStructureInterval::kind = <a class="el" href="namespaceeve_1_1procgen_1_1road.html#ad3549f708d114af0d664c38923613c28ade8504b73ea228d0ea9bbce69752092e">RoadStructureKind::Bridge</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a0fe1b6ea3503210011a0858a0dacdba1">eve::procgen::road::detail::bakeStructuralGeometry()</a>.</p>
+
+</div>
+</div>
+<a id="a32a9bba99324b3ede9fb2122ca2808d5" name="a32a9bba99324b3ede9fb2122ca2808d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32a9bba99324b3ede9fb2122ca2808d5">&#9670;&#160;</a></span>portalEndLength</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::road::RoadStructureInterval::portalEndLength = 2.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Hole footprint depths in metres; zero omits a portal. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a0fe1b6ea3503210011a0858a0dacdba1">eve::procgen::road::detail::bakeStructuralGeometry()</a>.</p>
+
+</div>
+</div>
+<a id="a71009f964a11fc1998b6ae48fe00e618" name="a71009f964a11fc1998b6ae48fe00e618"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71009f964a11fc1998b6ae48fe00e618">&#9670;&#160;</a></span>portalStartLength</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::road::RoadStructureInterval::portalStartLength = 2.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a0fe1b6ea3503210011a0858a0dacdba1">eve::procgen::road::detail::bakeStructuralGeometry()</a>.</p>
+
+</div>
+</div>
+<a id="a55e647839c004300f7c00ce508ce23a0" name="a55e647839c004300f7c00ce508ce23a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55e647839c004300f7c00ce508ce23a0">&#9670;&#160;</a></span>start</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::road::RoadStructureInterval::start = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a0fe1b6ea3503210011a0858a0dacdba1">eve::procgen::road::detail::bakeStructuralGeometry()</a>.</p>
+
+</div>
+</div>
+<a id="a7db5aa4d8a0dd72f3a1cd248f83721c1" name="a7db5aa4d8a0dd72f3a1cd248f83721c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7db5aa4d8a0dd72f3a1cd248f83721c1">&#9670;&#160;</a></span>tunnelHeight</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::road::RoadStructureInterval::tunnelHeight = 4.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Interior roof height above the centerline. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a0fe1b6ea3503210011a0858a0dacdba1">eve::procgen::road::detail::bakeStructuralGeometry()</a>.</p>
+
+</div>
+</div>
+<a id="af575124e184c6751ed581de579ab9469" name="af575124e184c6751ed581de579ab9469"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af575124e184c6751ed581de579ab9469">&#9670;&#160;</a></span>wallThickness</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::road::RoadStructureInterval::wallThickness = 0.35<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Positive tunnel wall/roof thickness in metres. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a0fe1b6ea3503210011a0858a0dacdba1">eve::procgen::road::detail::bakeStructuralGeometry()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/procgen/road/<a class="el" href="RoadTypes_8h.html">RoadTypes.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

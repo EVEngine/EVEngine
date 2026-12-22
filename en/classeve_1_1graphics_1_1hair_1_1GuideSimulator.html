@@ -1,0 +1,490 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::hair::GuideSimulator Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics_1_1hair.html">hair</a></li><li class="navelem"><a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html">GuideSimulator</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1graphics_1_1hair_1_1GuideSimulator-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::hair::GuideSimulator Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Lightweight Verlet + XPBD simulator for guide curves only.  
+ <a href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#details">More...</a></p>
+
+<p><code>#include &lt;Simulation.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a053ecc9849666b365ab613b68d0170c3" id="r_a053ecc9849666b365ab613b68d0170c3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a053ecc9849666b365ab613b68d0170c3">GuideSimulator</a> ()=default</td></tr>
+<tr class="memdesc:a053ecc9849666b365ab613b68d0170c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guide simulator.  <br /></td></tr>
+<tr class="separator:a053ecc9849666b365ab613b68d0170c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a97910956c5d7d83aa4cc01d2f5d1d334" id="r_a97910956c5d7d83aa4cc01d2f5d1d334"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a97910956c5d7d83aa4cc01d2f5d1d334">reset</a> (const <a class="el" href="classeve_1_1graphics_1_1hair_1_1StrandsDatas.html">StrandsDatas</a> &amp;guides, const <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html">GuideSimParams</a> &amp;<a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a8b5217659a63cd8ed07a187525025b03">params</a>={})</td></tr>
+<tr class="memdesc:a97910956c5d7d83aa4cc01d2f5d1d334"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capture rest topology and pin every curve root. @ownership Copies <code>guides</code>; caller retains the source.  <br /></td></tr>
+<tr class="separator:a97910956c5d7d83aa4cc01d2f5d1d334"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d3299ea890bcf0fd71450afe067952f" id="r_a7d3299ea890bcf0fd71450afe067952f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a7d3299ea890bcf0fd71450afe067952f">clear</a> ()</td></tr>
+<tr class="memdesc:a7d3299ea890bcf0fd71450afe067952f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears .  <br /></td></tr>
+<tr class="separator:a7d3299ea890bcf0fd71450afe067952f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a01d12383da190a0d89c76f217a84a1" id="r_a0a01d12383da190a0d89c76f217a84a1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a0a01d12383da190a0d89c76f217a84a1">setParams</a> (const <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html">GuideSimParams</a> &amp;<a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a8b5217659a63cd8ed07a187525025b03">params</a>)</td></tr>
+<tr class="memdesc:a0a01d12383da190a0d89c76f217a84a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the params.  <br /></td></tr>
+<tr class="separator:a0a01d12383da190a0d89c76f217a84a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b5217659a63cd8ed07a187525025b03" id="r_a8b5217659a63cd8ed07a187525025b03"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html">GuideSimParams</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a8b5217659a63cd8ed07a187525025b03">params</a> () const</td></tr>
+<tr class="memdesc:a8b5217659a63cd8ed07a187525025b03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Params.  <br /></td></tr>
+<tr class="separator:a8b5217659a63cd8ed07a187525025b03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca6a2ebab7affa396523bdc36015b361" id="r_aca6a2ebab7affa396523bdc36015b361"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#aca6a2ebab7affa396523bdc36015b361">isReady</a> () const</td></tr>
+<tr class="memdesc:aca6a2ebab7affa396523bdc36015b361"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when ready.  <br /></td></tr>
+<tr class="separator:aca6a2ebab7affa396523bdc36015b361"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a905518d704daf14ea5965693a3de0542" id="r_a905518d704daf14ea5965693a3de0542"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a905518d704daf14ea5965693a3de0542">particleCount</a> () const</td></tr>
+<tr class="memdesc:a905518d704daf14ea5965693a3de0542"><td class="mdescLeft">&#160;</td><td class="mdescRight">Particle count.  <br /></td></tr>
+<tr class="separator:a905518d704daf14ea5965693a3de0542"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5fe23588ab860efc03a01492d25e8767" id="r_a5fe23588ab860efc03a01492d25e8767"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a5fe23588ab860efc03a01492d25e8767">curveCount</a> () const</td></tr>
+<tr class="memdesc:a5fe23588ab860efc03a01492d25e8767"><td class="mdescLeft">&#160;</td><td class="mdescRight">Curve count.  <br /></td></tr>
+<tr class="separator:a5fe23588ab860efc03a01492d25e8767"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9844c5894f78812c71f0dd376d25f3bc" id="r_a9844c5894f78812c71f0dd376d25f3bc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a9844c5894f78812c71f0dd376d25f3bc">setPinnedRoots</a> (const float *rootPositionsXYZ, int rootCount)</td></tr>
+<tr class="memdesc:a9844c5894f78812c71f0dd376d25f3bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Teleport pinned roots (e.g. after skin binding deform).  <br /></td></tr>
+<tr class="separator:a9844c5894f78812c71f0dd376d25f3bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a367897ec5147db41c184cc91660c3d9b" id="r_a367897ec5147db41c184cc91660c3d9b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a367897ec5147db41c184cc91660c3d9b">step</a> (float <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>)</td></tr>
+<tr class="memdesc:a367897ec5147db41c184cc91660c3d9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance simulation by <code>dt</code> seconds (clamped by params.maxDt).  <br /></td></tr>
+<tr class="separator:a367897ec5147db41c184cc91660c3d9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a46aaf2ed6852b0552f7444831c347a1c" id="r_a46aaf2ed6852b0552f7444831c347a1c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1graphics_1_1hair_1_1StrandsDatas.html">StrandsDatas</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a46aaf2ed6852b0552f7444831c347a1c">snapshot</a> () const</td></tr>
+<tr class="memdesc:a46aaf2ed6852b0552f7444831c347a1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Export current particle positions as <code><a class="el" href="classeve_1_1graphics_1_1hair_1_1StrandsDatas.html" title="CPU-authoritative strand buffer (UE FHairStrandsDatas analogue).">StrandsDatas</a></code> (same topology). @ownership Returned buffer uniquely owned by the caller.  <br /></td></tr>
+<tr class="separator:a46aaf2ed6852b0552f7444831c347a1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Lightweight Verlet + XPBD simulator for guide curves only. </p>
+<p>Owns mutable particle state derived from a rest <code><a class="el" href="classeve_1_1graphics_1_1hair_1_1StrandsDatas.html" title="CPU-authoritative strand buffer (UE FHairStrandsDatas analogue).">StrandsDatas</a></code>. Call <code>snapshot()</code> to obtain a deformed guides buffer for <code>interpolateStrands</code>.</p>
+<p>@thread Affine to the caller; not synchronized. @reentrancy Does not invoke callbacks. @determinism Tolerance-bounded for identical params/seeded inputs. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a053ecc9849666b365ab613b68d0170c3" name="a053ecc9849666b365ab613b68d0170c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a053ecc9849666b365ab613b68d0170c3">&#9670;&#160;</a></span>GuideSimulator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::graphics::hair::GuideSimulator::GuideSimulator </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Guide simulator. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a7d3299ea890bcf0fd71450afe067952f" name="a7d3299ea890bcf0fd71450afe067952f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d3299ea890bcf0fd71450afe067952f">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::hair::GuideSimulator::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clears . </p>
+
+</div>
+</div>
+<a id="a5fe23588ab860efc03a01492d25e8767" name="a5fe23588ab860efc03a01492d25e8767"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fe23588ab860efc03a01492d25e8767">&#9670;&#160;</a></span>curveCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t eve::graphics::hair::GuideSimulator::curveCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Curve count. </p>
+
+</div>
+</div>
+<a id="aca6a2ebab7affa396523bdc36015b361" name="aca6a2ebab7affa396523bdc36015b361"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca6a2ebab7affa396523bdc36015b361">&#9670;&#160;</a></span>isReady()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::hair::GuideSimulator::isReady </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when ready. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a9844c5894f78812c71f0dd376d25f3bc">setPinnedRoots()</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a46aaf2ed6852b0552f7444831c347a1c">snapshot()</a>, and <a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a367897ec5147db41c184cc91660c3d9b">step()</a>.</p>
+
+</div>
+</div>
+<a id="a8b5217659a63cd8ed07a187525025b03" name="a8b5217659a63cd8ed07a187525025b03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b5217659a63cd8ed07a187525025b03">&#9670;&#160;</a></span>params()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html">GuideSimParams</a> &amp; eve::graphics::hair::GuideSimulator::params </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Params. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a97910956c5d7d83aa4cc01d2f5d1d334">reset()</a>, and <a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a0a01d12383da190a0d89c76f217a84a1">setParams()</a>.</p>
+
+</div>
+</div>
+<a id="a905518d704daf14ea5965693a3de0542" name="a905518d704daf14ea5965693a3de0542"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a905518d704daf14ea5965693a3de0542">&#9670;&#160;</a></span>particleCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t eve::graphics::hair::GuideSimulator::particleCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Particle count. </p>
+
+</div>
+</div>
+<a id="a97910956c5d7d83aa4cc01d2f5d1d334" name="a97910956c5d7d83aa4cc01d2f5d1d334"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97910956c5d7d83aa4cc01d2f5d1d334">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::hair::GuideSimulator::reset </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1graphics_1_1hair_1_1StrandsDatas.html">StrandsDatas</a> &amp;&#160;</td>
+          <td class="paramname"><em>guides</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html">GuideSimParams</a> &amp;&#160;</td>
+          <td class="paramname"><em>params</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Capture rest topology and pin every curve root. @ownership Copies <code>guides</code>; caller retains the source. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html#ab0b8b144b92ecb4dd099d76947ec21a2">eve::graphics::hair::GuideSimParams::compliance</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1StrandsDatas.html#a75b18fbb7e189882a6d8c04fadbd02d1">eve::graphics::hair::StrandsDatas::curveCount()</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1StrandsDatas.html#a993f22a9e18f67c5283c9691f6406561">eve::graphics::hair::StrandsDatas::curvePoints()</a>, <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html#abce6ac0017389e4085606c90410ebaa9">eve::graphics::hair::GuideSimParams::damping</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad5577819bdd3dadf2ce8cd0c265ff6b5">eve::InvariantViolation</a>, <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html#a1660504e8c84938ba6a995a63c96a4ad">eve::graphics::hair::GuideSimParams::iterations</a>, <a class="el" href="Freeze_8cpp.html#ad4bd51cdbe6ba41894905207ed94974f">len</a>, <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html#af78ca4f340fdbfad8d1e8be555b2f226">eve::graphics::hair::GuideSimParams::maxDt</a>, <a class="el" href="UdpLink_8cpp.html#a1d67bd6634a9002df97231d8c8dbc66c">ok</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a8b5217659a63cd8ed07a187525025b03">params()</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1StrandsDatas.html#ac3e880804e81d0ecd4dba57b3db2b4f4">eve::graphics::hair::StrandsDatas::pointCount()</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1StrandsDatas.html#a8b5c0399dbcfcf0ca1e89b7d81399794">eve::graphics::hair::StrandsDatas::points()</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, <a class="el" href="Bird_8cpp.html#a8e8aefa572e2d3f47a265c26136036d9">pts</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="classeve_1_1graphics_1_1hair_1_1StrandsDatas.html#a23ef024fd8192ec1ed112e3ebab68186">eve::graphics::hair::StrandsDatas::validate()</a>.</p>
+
+</div>
+</div>
+<a id="a0a01d12383da190a0d89c76f217a84a1" name="a0a01d12383da190a0d89c76f217a84a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a01d12383da190a0d89c76f217a84a1">&#9670;&#160;</a></span>setParams()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::graphics::hair::GuideSimulator::setParams </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html">GuideSimParams</a> &amp;&#160;</td>
+          <td class="paramname"><em>params</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the params. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html#ab0b8b144b92ecb4dd099d76947ec21a2">eve::graphics::hair::GuideSimParams::compliance</a>, <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html#abce6ac0017389e4085606c90410ebaa9">eve::graphics::hair::GuideSimParams::damping</a>, <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html#a1660504e8c84938ba6a995a63c96a4ad">eve::graphics::hair::GuideSimParams::iterations</a>, <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html#af78ca4f340fdbfad8d1e8be555b2f226">eve::graphics::hair::GuideSimParams::maxDt</a>, and <a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a8b5217659a63cd8ed07a187525025b03">params()</a>.</p>
+
+</div>
+</div>
+<a id="a9844c5894f78812c71f0dd376d25f3bc" name="a9844c5894f78812c71f0dd376d25f3bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9844c5894f78812c71f0dd376d25f3bc">&#9670;&#160;</a></span>setPinnedRoots()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::hair::GuideSimulator::setPinnedRoots </td>
+          <td>(</td>
+          <td class="paramtype">const float *&#160;</td>
+          <td class="paramname"><em>rootPositionsXYZ</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>rootCount</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Teleport pinned roots (e.g. after skin binding deform). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rootPositionsXYZ</td><td>Packed xyz, length = 3 * <a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#a5fe23588ab860efc03a01492d25e8767" title="Curve count.">curveCount()</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Pathfinder_8cpp.html#ae40354a1051342eb5a9db005715dcfa9">idx</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#aca6a2ebab7affa396523bdc36015b361">isReady()</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a46aaf2ed6852b0552f7444831c347a1c" name="a46aaf2ed6852b0552f7444831c347a1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46aaf2ed6852b0552f7444831c347a1c">&#9670;&#160;</a></span>snapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1graphics_1_1hair_1_1StrandsDatas.html">StrandsDatas</a> &gt; eve::graphics::hair::GuideSimulator::snapshot </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Export current particle positions as <code><a class="el" href="classeve_1_1graphics_1_1hair_1_1StrandsDatas.html" title="CPU-authoritative strand buffer (UE FHairStrandsDatas analogue).">StrandsDatas</a></code> (same topology). @ownership Returned buffer uniquely owned by the caller. </p>
+
+<p class="reference">References <a class="el" href="TerrainGenerationSession_8cpp.html#a278e616fc7e696932a959a2290b83515">curve</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad5577819bdd3dadf2ce8cd0c265ff6b5">eve::InvariantViolation</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#aca6a2ebab7affa396523bdc36015b361">isReady()</a>, <a class="el" href="Freeze_8cpp.html#ad4bd51cdbe6ba41894905207ed94974f">len</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="structeve_1_1graphics_1_1hair_1_1StrandCurve.html#a32a7fd7300fda3ec013c0d175b56eb70">eve::graphics::hair::StrandCurve::pointOffset</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a294aae2204c93b7ba3628b25f45967cd">points</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1StrandsDatas.html#a3ab81716a70d087db44b0cdf90d157b5">eve::graphics::hair::StrandsDatas::setPoints()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>.</p>
+
+</div>
+</div>
+<a id="a367897ec5147db41c184cc91660c3d9b" name="a367897ec5147db41c184cc91660c3d9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a367897ec5147db41c184cc91660c3d9b">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::graphics::hair::GuideSimulator::step </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advance simulation by <code>dt</code> seconds (clamped by params.maxDt). </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html#abce6ac0017389e4085606c90410ebaa9">eve::graphics::hair::GuideSimParams::damping</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html#a97ab5335b5bdf27bf020e5afc0206edf">eve::graphics::hair::GuideSimParams::gravity</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1GuideSimulator.html#aca6a2ebab7affa396523bdc36015b361">isReady()</a>, <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html#af78ca4f340fdbfad8d1e8be555b2f226">eve::graphics::hair::GuideSimParams::maxDt</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="structeve_1_1graphics_1_1hair_1_1GuideSimParams.html#ac576aa0b0e74bbddc9120da694b9de62">eve::graphics::hair::GuideSimParams::wind</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/graphics/hair/<a class="el" href="graphics_2hair_2Simulation_8h.html">Simulation.h</a></li>
+<li>src/modules/graphics/hair/<a class="el" href="Guides_8cpp.html">Guides.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

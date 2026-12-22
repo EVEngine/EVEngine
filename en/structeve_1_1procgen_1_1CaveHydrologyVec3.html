@@ -1,0 +1,213 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::CaveHydrologyVec3 Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="structeve_1_1procgen_1_1CaveHydrologyVec3.html">CaveHydrologyVec3</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1procgen_1_1CaveHydrologyVec3-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::CaveHydrologyVec3 Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="structeve_1_1procgen_1_1CaveHydrologyVec3.html" title="CaveHydrologyVec3 public API.">CaveHydrologyVec3</a> public API.  
+ <a href="structeve_1_1procgen_1_1CaveHydrologyVec3.html#details">More...</a></p>
+
+<p><code>#include &lt;CaveHydrology.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a6bc01d8d872ddda070d9b57d09bfa6a1" id="r_a6bc01d8d872ddda070d9b57d09bfa6a1"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1CaveHydrologyVec3.html#a6bc01d8d872ddda070d9b57d09bfa6a1">x</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a6bc01d8d872ddda070d9b57d09bfa6a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d235bf12c5275954cffeb8622ed947f" id="r_a1d235bf12c5275954cffeb8622ed947f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1CaveHydrologyVec3.html#a1d235bf12c5275954cffeb8622ed947f">y</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a1d235bf12c5275954cffeb8622ed947f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ade587f50b773d1dae87158bd43bf3111" id="r_ade587f50b773d1dae87158bd43bf3111"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1CaveHydrologyVec3.html#ade587f50b773d1dae87158bd43bf3111">z</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ade587f50b773d1dae87158bd43bf3111"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="structeve_1_1procgen_1_1CaveHydrologyVec3.html" title="CaveHydrologyVec3 public API.">CaveHydrologyVec3</a> public API. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a6bc01d8d872ddda070d9b57d09bfa6a1" name="a6bc01d8d872ddda070d9b57d09bfa6a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bc01d8d872ddda070d9b57d09bfa6a1">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::CaveHydrologyVec3::x = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1cave__detail.html#a39bd1f0ef291edbdada0ac24a6207560">eve::procgen::cave_detail::add()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a33dfa102b82d72de2031e1cb993b7650">eve::procgen::applyCaveSurfaceNormals()</a>, <a class="el" href="classeve_1_1daynight_1_1DayNight.html#a1fc3c67e3782b61700a4efda3a839422">eve::daynight::DayNight::applyReflectionProbeSky()</a>, <a class="el" href="classeve_1_1model3d_1_1ModelData.html#ac33b306de7b2968bc302dda1bad166f2">eve::model3d::ModelData::bakeNormalMap()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad0a2b0af9cc8ebcb82797f23f6751788">eve::procgen::caveWetnessField()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad4e8b8ec04602e89e8acd79e0bb79e22">eve::procgen::createCaveKnickpointSites()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab1ac53f57287e185e831772b3f0714eb">eve::procgen::createCaveObstacleScourSites()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a5c9ed9787315c4754e068beb268ca7db">eve::procgen::createCavePotholeSites()</a>, <a class="el" href="structeve_1_1procgen_1_1cave__detail_1_1State.html#a875fef33e092a8c74f91ca0da967551d">eve::procgen::cave_detail::State::deposit()</a>, <a class="el" href="namespaceeve_1_1procgen.html#afbd105fa7617076ac1c39c5fd366474c">eve::procgen::generateRockMesh()</a>, <a class="el" href="classeve_1_1daynight_1_1DayNight.html#a24cc1cc0e976108d04fd4f5689a822b2">eve::daynight::DayNight::getSkyR()</a>, <a class="el" href="structeve_1_1procgen_1_1cave__detail_1_1State.html#ad18a41184b54fba4c893b8d2b392e11a">eve::procgen::cave_detail::State::mesh()</a>, <a class="el" href="classeve_1_1physics_1_1DistanceField3D.html#a1ed8d6250b16de3e252f2959aaa75231">eve::physics::DistanceField3D::moveCapsule()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1cave__detail.html#aebb57488e5b060184871330320bbab44">eve::procgen::cave_detail::mul()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa8cc3fdc614678669da4e2e8ecb1efe8">eve::procgen::nearestCavePassageFrame()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1cave__detail.html#a074c18dca4a9250e998a133eef031509">eve::procgen::cave_detail::projectToDensitySurface()</a>, <a class="el" href="structeve_1_1procgen_1_1cave__detail_1_1State.html#a85bef23300ff483bef0c455a82561bdb">eve::procgen::cave_detail::State::sample()</a>, <a class="el" href="classeve_1_1building_1_1StaticMeshSurface.html#a588ea0ec71bbf5cc21c37fa7eb6dcc7e">eve::building::StaticMeshSurface::sample()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a29f9acf561b9ba2e7159a482e898ea04">eve::procgen::sampleCaveMixingCorrosion()</a>, <a class="el" href="structeve_1_1procgen_1_1cave__detail_1_1State.html#a05496f047d535e8c81ce4cb69a00317b">eve::procgen::cave_detail::State::skeleton()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1cave__detail.html#a0425acb168135c5cc81aef49be21b229">eve::procgen::cave_detail::sub()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1cave__detail.html#a676526d7f54ba2186fa8b17a054bdeae">eve::procgen::cave_detail::taperedSegmentDistance()</a>.</p>
+
+</div>
+</div>
+<a id="a1d235bf12c5275954cffeb8622ed947f" name="a1d235bf12c5275954cffeb8622ed947f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d235bf12c5275954cffeb8622ed947f">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::CaveHydrologyVec3::y = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1cave__detail.html#a0d4d65e626217bdd4b786f09f363a3be">eve::procgen::cave_detail::addFacetedTriangle()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad4e8b8ec04602e89e8acd79e0bb79e22">eve::procgen::createCaveKnickpointSites()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab1ac53f57287e185e831772b3f0714eb">eve::procgen::createCaveObstacleScourSites()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a5c9ed9787315c4754e068beb268ca7db">eve::procgen::createCavePotholeSites()</a>, <a class="el" href="structeve_1_1procgen_1_1cave__detail_1_1State.html#a875fef33e092a8c74f91ca0da967551d">eve::procgen::cave_detail::State::deposit()</a>, <a class="el" href="classeve_1_1daynight_1_1DayNight.html#a2bafc79a0f240b755d4a6d5ed9784398">eve::daynight::DayNight::getSkyG()</a>, <a class="el" href="structeve_1_1procgen_1_1cave__detail_1_1State.html#ad18a41184b54fba4c893b8d2b392e11a">eve::procgen::cave_detail::State::mesh()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa8cc3fdc614678669da4e2e8ecb1efe8">eve::procgen::nearestCavePassageFrame()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1cave__detail.html#a074c18dca4a9250e998a133eef031509">eve::procgen::cave_detail::projectToDensitySurface()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae420b2b988e61879ae28f0092b27891a">eve::procgen::sampleCaveConstrictionScour()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a7de6b13041f8d8117cd442b41e71e418">eve::procgen::sampleCaveKnickpointErosion()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a29f9acf561b9ba2e7159a482e898ea04">eve::procgen::sampleCaveMixingCorrosion()</a>, and <a class="el" href="namespaceeve_1_1procgen.html#ae0e8a17f23c2da22f1191adffc4d1e81">eve::procgen::sampleCavePotholeErosion()</a>.</p>
+
+</div>
+</div>
+<a id="ade587f50b773d1dae87158bd43bf3111" name="ade587f50b773d1dae87158bd43bf3111"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade587f50b773d1dae87158bd43bf3111">&#9670;&#160;</a></span>z</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::CaveHydrologyVec3::z = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#ad4e8b8ec04602e89e8acd79e0bb79e22">eve::procgen::createCaveKnickpointSites()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab1ac53f57287e185e831772b3f0714eb">eve::procgen::createCaveObstacleScourSites()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a5c9ed9787315c4754e068beb268ca7db">eve::procgen::createCavePotholeSites()</a>, <a class="el" href="structeve_1_1procgen_1_1cave__detail_1_1State.html#a875fef33e092a8c74f91ca0da967551d">eve::procgen::cave_detail::State::deposit()</a>, <a class="el" href="classeve_1_1daynight_1_1DayNight.html#a389af79c20e2e07ae1143c8dac574035">eve::daynight::DayNight::getSkyB()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa8cc3fdc614678669da4e2e8ecb1efe8">eve::procgen::nearestCavePassageFrame()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1cave__detail.html#a074c18dca4a9250e998a133eef031509">eve::procgen::cave_detail::projectToDensitySurface()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a29f9acf561b9ba2e7159a482e898ea04">eve::procgen::sampleCaveMixingCorrosion()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1cave__detail.html#a676526d7f54ba2186fa8b17a054bdeae">eve::procgen::cave_detail::taperedSegmentDistance()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/procgen/algorithms/<a class="el" href="CaveHydrology_8h.html">CaveHydrology.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

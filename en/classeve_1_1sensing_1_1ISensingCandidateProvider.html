@@ -1,0 +1,267 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::sensing::ISensingCandidateProvider Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1sensing.html">sensing</a></li><li class="navelem"><a class="el" href="classeve_1_1sensing_1_1ISensingCandidateProvider.html">ISensingCandidateProvider</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
+<a href="classeve_1_1sensing_1_1ISensingCandidateProvider-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::sensing::ISensingCandidateProvider Class Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="structeve_1_1sensing_1_1Candidate.html" title="A deterministic candidate returned by a spatial query.">Candidate</a> discovery capability consumed by <a class="el" href="classeve_1_1sensing_1_1TargetingResolver.html" title="Generic constraint evaluator that composes candidate and LOS capabilities.">TargetingResolver</a>.  
+ <a href="classeve_1_1sensing_1_1ISensingCandidateProvider.html#details">More...</a></p>
+
+<p><code>#include &lt;Targeting.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::sensing::ISensingCandidateProvider:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1sensing_1_1ISensingCandidateProvider.png" usemap="#eve::sensing::ISensingCandidateProvider_map" alt=""/>
+  <map id="eve::sensing::ISensingCandidateProvider_map" name="eve::sensing::ISensingCandidateProvider_map">
+<area href="classeve_1_1sensing_1_1SensingCandidateProvider.html" title="Pure CPU sensing candidate provider with deterministic map-backed storage." alt="eve::sensing::SensingCandidateProvider" shape="rect" coords="0,56,272,80"/>
+<area href="classeve_1_1sensing_1_1SensingWorldCandidateProvider.html" title="ISensingCandidateProvider adapter over a SensingWorld fact mirror." alt="eve::sensing::SensingWorldCandidateProvider" shape="rect" coords="282,56,554,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a9b96203da90622f159b9d8a810a3e8f1" id="r_a9b96203da90622f159b9d8a810a3e8f1"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1ISensingCandidateProvider.html#a9b96203da90622f159b9d8a810a3e8f1">~ISensingCandidateProvider</a> ()=default</td></tr>
+<tr class="memdesc:a9b96203da90622f159b9d8a810a3e8f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1sensing_1_1ISensingCandidateProvider.html" title="Candidate discovery capability consumed by TargetingResolver.">ISensingCandidateProvider</a> resources.  <br /></td></tr>
+<tr class="separator:a9b96203da90622f159b9d8a810a3e8f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52c1658dd7584dfa1db28a5e3de88575" id="r_a52c1658dd7584dfa1db28a5e3de88575"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1sensing_1_1TargetCandidate.html">TargetCandidate</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1ISensingCandidateProvider.html#a52c1658dd7584dfa1db28a5e3de88575">query</a> (const <a class="el" href="structeve_1_1sensing_1_1TargetingQuery.html">TargetingQuery</a> &amp;query) const =0</td></tr>
+<tr class="memdesc:a52c1658dd7584dfa1db28a5e3de88575"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns broad-phase candidates satisfying the coordinate and spatial constraints.  <br /></td></tr>
+<tr class="separator:a52c1658dd7584dfa1db28a5e3de88575"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:a3d58db9c6ba0e74a835ac0a391bba03e" id="r_a3d58db9c6ba0e74a835ac0a391bba03e"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1sensing_1_1ISensingCandidateProvider.html#a3d58db9c6ba0e74a835ac0a391bba03e">capabilityName</a> = &quot;eve.sensing.ISensingCandidateProvider&quot;</td></tr>
+<tr class="separator:a3d58db9c6ba0e74a835ac0a391bba03e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="structeve_1_1sensing_1_1Candidate.html" title="A deterministic candidate returned by a spatial query.">Candidate</a> discovery capability consumed by <a class="el" href="classeve_1_1sensing_1_1TargetingResolver.html" title="Generic constraint evaluator that composes candidate and LOS capabilities.">TargetingResolver</a>. </p>
+<p>Providers may use spatial indexes internally, but return owning candidate values and never retain the query's temporary references. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a9b96203da90622f159b9d8a810a3e8f1" name="a9b96203da90622f159b9d8a810a3e8f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b96203da90622f159b9d8a810a3e8f1">&#9670;&#160;</a></span>~ISensingCandidateProvider()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual eve::sensing::ISensingCandidateProvider::~ISensingCandidateProvider </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Releases <a class="el" href="classeve_1_1sensing_1_1ISensingCandidateProvider.html" title="Candidate discovery capability consumed by TargetingResolver.">ISensingCandidateProvider</a> resources. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a52c1658dd7584dfa1db28a5e3de88575" name="a52c1658dd7584dfa1db28a5e3de88575"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52c1658dd7584dfa1db28a5e3de88575">&#9670;&#160;</a></span>query()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1sensing_1_1TargetCandidate.html">TargetCandidate</a> &gt; &gt; eve::sensing::ISensingCandidateProvider::query </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1sensing_1_1TargetingQuery.html">TargetingQuery</a> &amp;&#160;</td>
+          <td class="paramname"><em>query</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns broad-phase candidates satisfying the coordinate and spatial constraints. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning candidates; no primary target is selected. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Synchronous and read-only. Thread affinity is provider-defined and must be documented by each implementation. </dd></dl>
+
+<p>Implemented in <a class="el" href="classeve_1_1sensing_1_1SensingCandidateProvider.html#a017dac19d598fcd83d32d803b3a7eed7">eve::sensing::SensingCandidateProvider</a>, and <a class="el" href="classeve_1_1sensing_1_1SensingWorldCandidateProvider.html#ab21cf4c3a3a1648672c31a4de5e35285">eve::sensing::SensingWorldCandidateProvider</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a3d58db9c6ba0e74a835ac0a391bba03e" name="a3d58db9c6ba0e74a835ac0a391bba03e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d58db9c6ba0e74a835ac0a391bba03e">&#9670;&#160;</a></span>capabilityName</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr const char* eve::sensing::ISensingCandidateProvider::capabilityName = &quot;eve.sensing.ISensingCandidateProvider&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1sensing.html#a1ff716e6fdfe1b876fc0b0dc49e4b717">eve::sensing::declareScriptSensingCandidateSeam()</a>, and <a class="el" href="namespaceeve_1_1sensing.html#a0d7e64fec453fad1eec7d046fcdbdf80">eve::sensing::withdrawScriptSensingCandidateSeam()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/modules/sensing/<a class="el" href="Targeting_8h.html">Targeting.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

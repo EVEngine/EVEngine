@@ -1,0 +1,336 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/procgen/algorithms/RoguelikeGenerator.cpp 文件参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_b9cecc0e175b6763f5f5f897464db2c3.html">procgen</a></li><li class="navelem"><a class="el" href="dir_4303500d72443b0a50b666855101537d.html">algorithms</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">RoguelikeGenerator.cpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="RoguelikeGenerator_8h.html">procgen/algorithms/RoguelikeGenerator.h</a>&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;random&gt;</code><br />
+<code>#include &lt;sstream&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;unordered_set&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &quot;<a class="el" href="GeneratorRegistry_8h.html">procgen/GeneratorRegistry.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Grid2D_8h.html">procgen/Grid2D.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Params_8h.html">procgen/Params.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Semantic_8h.html">procgen/Semantic.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1procgen" id="r_namespaceeve_1_1procgen"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html">eve::procgen</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a696a46d3c9b6ee493422163d81b2ec57" id="r_a696a46d3c9b6ee493422163d81b2ec57"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a696a46d3c9b6ee493422163d81b2ec57">eve::procgen::registerRoguelikeGenerator</a> (<a class="el" href="classeve_1_1procgen_1_1GeneratorRegistry.html">GeneratorRegistry</a> &amp;<a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>)</td></tr>
+<tr class="memdesc:a696a46d3c9b6ee493422163d81b2ec57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register the "level.roguelike" algorithm (idempotent).  <br /></td></tr>
+<tr class="separator:a696a46d3c9b6ee493422163d81b2ec57"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc555a32b628fb772547029e0e701d74" id="r_acc555a32b628fb772547029e0e701d74"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#acc555a32b628fb772547029e0e701d74">eve::procgen::autotileGridInPlace</a> (<a class="el" href="classeve_1_1procgen_1_1Grid2D.html">Grid2D</a> &amp;grid)</td></tr>
+<tr class="memdesc:acc555a32b628fb772547029e0e701d74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Post-process any generated <a class="el" href="classeve_1_1procgen_1_1Grid2D.html" title="Intermediate 2D generation result. cells store semantic ids (see Semantic.h), not tile GIDs — convert...">Grid2D</a>: fill each wall cell's <code>detail</code> with an 8-bit neighbour mask describing which adjacent cells are walkable. Useful to add direction-aware wall tiles to levels from other generators. Returns false if the grid has no wall cells (still clears detail).  <br /></td></tr>
+<tr class="separator:acc555a32b628fb772547029e0e701d74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a92fdd477c603c216f9e089118b9a264c" id="r_a92fdd477c603c216f9e089118b9a264c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a92fdd477c603c216f9e089118b9a264c">eve::procgen::autotileOccupiedGridInPlace</a> (<a class="el" href="classeve_1_1procgen_1_1Grid2D.html">Grid2D</a> &amp;grid)</td></tr>
+<tr class="memdesc:a92fdd477c603c216f9e089118b9a264c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write an eight-neighbour occupancy mask into every non-empty cell's detail value.  <br /></td></tr>
+<tr class="separator:a92fdd477c603c216f9e089118b9a264c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae956ef1c98c892f21c919d6906fcd401" id="r_ae956ef1c98c892f21c919d6906fcd401"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#ae956ef1c98c892f21c919d6906fcd401">eve::procgen::randomSeedValue</a> ()</td></tr>
+<tr class="memdesc:ae956ef1c98c892f21c919d6906fcd401"><td class="mdescLeft">&#160;</td><td class="mdescRight">Produce a fresh seed suitable for regenerating a level (never 0).  <br /></td></tr>
+<tr class="separator:ae956ef1c98c892f21c919d6906fcd401"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a537b7a3bad29e962f7c2049a935a40ef" id="r_a537b7a3bad29e962f7c2049a935a40ef"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen.html#a537b7a3bad29e962f7c2049a935a40ef">eve::procgen::registerWfcSimple</a> (<a class="el" href="classeve_1_1procgen_1_1GeneratorRegistry.html">GeneratorRegistry</a> &amp;<a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>)</td></tr>
+<tr class="separator:a537b7a3bad29e962f7c2049a935a40ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">变量说明</h2>
+<a id="aacd8e797c1e01c93c1bb309cd7e7daeb" name="aacd8e797c1e01c93c1bb309cd7e7daeb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacd8e797c1e01c93c1bb309cd7e7daeb">&#9670;&#160;</a></span>compat</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t compat = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a16611451551e3d15916bae723c3f59f7" name="a16611451551e3d15916bae723c3f59f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16611451551e3d15916bae723c3f59f7">&#9670;&#160;</a></span>h</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int h = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8f8f80d37794cde9472343e4487ba3eb" name="a8f8f80d37794cde9472343e4487ba3eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f8f80d37794cde9472343e4487ba3eb">&#9670;&#160;</a></span>name</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* name</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adb4a2bf208285ee38a22edc61cb92ed3" name="adb4a2bf208285ee38a22edc61cb92ed3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb4a2bf208285ee38a22edc61cb92ed3">&#9670;&#160;</a></span>semantic</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t semantic = Semantic::Empty</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1avatar_1_1AvatarInstance.html#a325c30e519b25af8a6f83e881b68714a">eve::avatar::AvatarInstance::autoMapHumanoidBones()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#aa7e296b5f0176f3cc2039c6015ca670f">eve::procgen::Procgen::excludeGridMaskHandle()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ae8c5eacc24b757e0f0c5c438e0aa60b9">eve::procgen::excludePointsByGridMask()</a>, <a class="el" href="classeve_1_1procgen_1_1Grid2D.html#a66f1422005532c0740f0b57e9afbd652">eve::procgen::Grid2D::fill()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#af5f759a2bc3da176814f60a70a32dce3">eve::building::PlacementWorld::fillTerrain()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1gridgraph.html#a2c60a4e35f539520dd68b088b62b54bc">eve::procgen::gridgraph::findPath()</a>, <a class="el" href="classeve_1_1avatar_1_1VrmRuntime.html#a995c038852d27ff9b7f7fba5ce77dd9e">eve::avatar::VrmRuntime::gaze()</a>, <a class="el" href="classeve_1_1procgen_1_1PaletteTable.html#a98f8f457eb8251aa47cdb75414ae853f">eve::procgen::PaletteTable::getGid()</a>, <a class="el" href="classeve_1_1avatar_1_1AvatarInstance.html#a15ac8d80299c84e5185d009bf2e6b9ce">eve::avatar::AvatarInstance::getHumanoidBoneName()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#ab08f47ec0af87bf7b6238ed35623c532">eve::procgen::Procgen::getPaletteGid()</a>, <a class="el" href="classeve_1_1dev_1_1LanguageServer.html#ada45a08cbbf3c1ff2db2bff744f96012">eve::dev::LanguageServer::handleMessage()</a>, <a class="el" href="classeve_1_1avatar_1_1AvatarInstance.html#abb6e4b81867311c1b6a9fce622fc3ff6">eve::avatar::AvatarInstance::mapHumanoidBone()</a>, <a class="el" href="namespaceeve_1_1script.html#aafce833a42072d18c82485f6a802e556">eve::script::objectSemanticName()</a>, <a class="el" href="classeve_1_1avatar_1_1VrmRuntime.html#a048d4538f5a2af2a0ac63dbd3a0ebe63">eve::avatar::VrmRuntime::prepare()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#adea4896421a2f30ab23ce3448a57c351">eve::asset_import::prepareUnityNativeMesh()</a>, <a class="el" href="classeve_1_1avatar_1_1AvatarInstance.html#a7e2b3ed6a00bc6c5517516ff82508a13">eve::avatar::AvatarInstance::sampleAttachmentPoint()</a>, <a class="el" href="classeve_1_1procgen_1_1Grid2D.html#a6c66f0caf5095da7b3222500335adfd4">eve::procgen::Grid2D::setCell()</a>, <a class="el" href="classeve_1_1procgen_1_1PaletteTable.html#a6a48133ccf766489cad780c4bdf84b70">eve::procgen::PaletteTable::setGid()</a>, <a class="el" href="classeve_1_1avatar_1_1AvatarInstance.html#a1b51fff267ac6341c033675ead99ef17">eve::avatar::AvatarInstance::setHumanoidBoneRotation()</a>, <a class="el" href="classeve_1_1procgen_1_1Procgen.html#a4cb3c918be0d271d8d2a00b95a7ffed3">eve::procgen::Procgen::setPaletteGid()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#a8989df69b5f3be2c600bd46f60e85010">eve::building::PlacementWorld::setTerrain()</a>, <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#a8ac29e6c450f14641665c530b63c0406">eve::building::PlacementWorld::setTerrainGid()</a> , 以及 <a class="el" href="classeve_1_1building_1_1PlacementWorld.html#ae7626d5ba4e1e18011fcbef14c13a889">eve::building::PlacementWorld::setTerrainGidMapJson()</a>.</p>
+
+</div>
+</div>
+<a id="a0c05430de08c4341b29a52bf20bd0ed1" name="a0c05430de08c4341b29a52bf20bd0ed1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c05430de08c4341b29a52bf20bd0ed1">&#9670;&#160;</a></span>tiles</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;WfcTile&gt; tiles</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1procgen_1_1TerrainMultiObjectWorkspace.html#a90b124fa364f2a316079382709e8b270">eve::procgen::TerrainMultiObjectWorkspace::apply()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainWorldWorkspace.html#ad8b464e615f62cefb5b688e90c59fc23">eve::procgen::TerrainWorldWorkspace::applyDetail()</a>, <a class="el" href="classeve_1_1map_1_1PreparedMapLoad.html#a4513b887a378ce58a88c31b23bfacb94">eve::map::PreparedMapLoad::applyGridState()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainWorldWorkspace.html#a3b4ce4254ef1548ef644f75943a0ed00">eve::procgen::TerrainWorldWorkspace::applyObjects()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainWorldWorkspace.html#a7930ccd86ddcb7d59c8f8f3c9db2f5da">eve::procgen::TerrainWorldWorkspace::applyProbes()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aeaedbd61090405bc45879f3599fbdaa3">eve::procgen::applyTerrainDetailMultiTile()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ab2010be900fbb69330040a16c02163c7">eve::procgen::applyTerrainObjectsMultiTile()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aba949c8b6758102c068948b80b663f69">eve::procgen::applyTerrainProbesMultiTile()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a23bfb193d513bad27ffcd93b273ea77a">eve::procgen::applyTerrainStampMultiTile()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6968f8bb8e8675bf1bf67bae601473c3">eve::procgen::applyTerrainTreesMultiTile()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainWorldWorkspace.html#aaad28ff576cd4a9ef67fa5aa3c9a3b59">eve::procgen::TerrainWorldWorkspace::applyTrees()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadTerrainWorkspace.html#a85e00ff5b4c0862078555b95f9e715a3">eve::procgen::road::RoadTerrainWorkspace::capture()</a>, <a class="el" href="classeve_1_1map_1_1MapGridState.html#a12a5cd7012adbe768178a4c50fc1679b">eve::map::MapGridState::capture()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a0f02c3ed0c545146f86a15dd0a618f54">eve::map::TileLayer::clearTerrainRules()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a5ede9bc91fbcb4e769b81f9d061de977">eve::map::TileLayer::clearTileVisuals()</a>, <a class="el" href="namespaceeve_1_1voxel.html#a9e91f57b90487adfd75b650fcdbbaf2f">eve::voxel::decodePackedRect()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#ad3231daecdb996ef3f1efe998034d651">eve::map::TileLayer::defineAutotileFamily()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a28777ab1fde10cfca186779d70103ceb">eve::map::TileLayer::eraseTerrainRect()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#aed5183c2aa2a57b67383450488793cce">eve::map::TileLayer::fill()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#afbb8f40b9c7a4e9fcffc1e0e9ce96267">eve::map::TileLayer::fillRect()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#abc856edd44ef2bfe0baaa12542c697f0">eve::map::TileLayer::fillTerrain()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a27cdaed0b1fd3140ad365dc8ad424ab7">eve::map::TileLayer::getChunkCount()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a92fb4cd72b2cb1d25f32e8a77e3ded68">eve::map::TileLayer::getNonEmptyChunkCount()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#aa6349461225fd41bca84d2519d3dcafc">eve::map::TileLayer::getRevision()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#aac5e3236dfd076b007ff1c84430b0fdf">eve::map::TileLayer::getTerrain()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a98ebad56f77dc292df24964881f96356">eve::map::TileLayer::getTile()</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainMultiDetailWorkspace_1_1Impl.html#a4a621c622ba50c1e579c11fa1ccfd8be">eve::procgen::TerrainMultiDetailWorkspace::Impl::Impl()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadTerrainWorkspace.html#ad5ce6a8d00a0b7f6b5573be883af9cfa">eve::procgen::road::RoadTerrainWorkspace::initialize()</a>, <a class="el" href="classeve_1_1map_1_1Pathfinder.html#a1bd1d7c1f6fcf9f2558c1fec5362fe88">eve::map::Pathfinder::isRestoredFrom()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3d0dae32c2754c30009e25b49e06999a">eve::procgen::mapTerrainOperationMultiTile()</a>, <a class="el" href="structeve_1_1map__spawn_1_1MapSpawnSession_1_1NavigationBinding.html#afc3d134c28d10be3271e6a6b48df4cb5">eve::map_spawn::MapSpawnSession::NavigationBinding::observe()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainWorldWorkspace.html#a94f8c6394494ee9c1b4d074bb44feca2">eve::procgen::TerrainWorldWorkspace::paintSplat()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a97776d762026dd38c5a41b144f52ce53">eve::map::TileLayer::paintTerrain()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#aac489c9df2b52075be6f733cbdbdc6a5">eve::map::TileLayer::paintTerrainRect()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a266c55670a0181e16ea46336099f80b9">eve::procgen::paintTerrainSplatLayerMultiTile()</a>, <a class="el" href="classeve_1_1map_1_1Map.html#af3f1857ef2ac2446c487541a55ce1cfa">eve::map::Map::publishCollision()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a424776b085052f88f5118f8183939018">eve::map::TileLayer::rebuildSpatialIndex()</a>, <a class="el" href="namespaceeve_1_1map_1_1detail.html#a046a3648914b536bcd2bd33f0a5d2f2f">eve::map::detail::rebuildTileChunks()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a706426926b27f194461100d3a18ebd31">eve::map::TileLayer::resize()</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainMultiDetailWorkspace_1_1Impl.html#aa34ef12f3690a8105b13ee8d332d1e9b">eve::procgen::TerrainMultiDetailWorkspace::Impl::restore()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadTerrainWorkspace.html#a428963ba74cfcb52ca44ae8089a354d5">eve::procgen::road::RoadTerrainWorkspace::restore()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodSet.html#a184923cbe6f90d921e8492e016fbe345">eve::procgen::GtsTerrainLodSet::restoreJson()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#aef40bbaf2dd015c73e8fd3c44c79c743">eve::map::TileLayer::setAutotileRule()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a5ab56c169d64bccb415810ed47250ced">eve::map::TileLayer::setTile()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#aa93e0ab5f533062653d12d0feb822e2b">eve::map::TileLayer::setTileMetadata()</a>, <a class="el" href="classeve_1_1map_1_1TileLayer.html#a64de2fdc96e4e2384a4bdafc7b220636">eve::map::TileLayer::setTileNavigationProfile()</a>, <a class="el" href="structeve_1_1procgen_1_1TerrainMultiDetailWorkspace_1_1Impl.html#ac707788816c7f8ecc162c17050255e65">eve::procgen::TerrainMultiDetailWorkspace::Impl::snapshot()</a>, <a class="el" href="classeve_1_1procgen_1_1GtsTerrainLodSet.html#a1cf3448661ff15b198adf46a20479927">eve::procgen::GtsTerrainLodSet::snapshotJson()</a>, <a class="el" href="classeve_1_1procgen_1_1TerrainWorldWorkspace.html#a7ae931ef46e252104dc064b69180b14c">eve::procgen::TerrainWorldWorkspace::stamp()</a>, <a class="el" href="structeve_1_1map_1_1Fov_1_1Impl.html#a7c80f9099b1e3a1a59c589de0b3cec62">eve::map::Fov::Impl::syncFromLayer()</a> , 以及 <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#a4b7296c753202d44289fc5ae90fbde3b">eve::procgen::road::detail::validateTerrainTiles()</a>.</p>
+
+</div>
+</div>
+<a id="aac374e320caaadeca4874add33b62af2" name="aac374e320caaadeca4874add33b62af2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac374e320caaadeca4874add33b62af2">&#9670;&#160;</a></span>w</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int w = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6150e0515f7202e2fb518f7206ed97dc" name="a6150e0515f7202e2fb518f7206ed97dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6150e0515f7202e2fb518f7206ed97dc">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int x = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1procgen.html#a92fdd477c603c216f9e089118b9a264c">eve::procgen::autotileOccupiedGridInPlace()</a>.</p>
+
+</div>
+</div>
+<a id="a0a2f84ed7838f07779ae24c5a9086d33" name="a0a2f84ed7838f07779ae24c5a9086d33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a2f84ed7838f07779ae24c5a9086d33">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int y = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1procgen.html#a92fdd477c603c216f9e089118b9a264c">eve::procgen::autotileOccupiedGridInPlace()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

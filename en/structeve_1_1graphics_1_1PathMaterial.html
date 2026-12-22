@@ -1,0 +1,366 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::PathMaterial Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics_1_1PathMaterial.html">PathMaterial</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1graphics_1_1PathMaterial-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::PathMaterial Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Linear-light surface parameters for path tracing.  
+ <a href="structeve_1_1graphics_1_1PathMaterial.html#details">More...</a></p>
+
+<p><code>#include &lt;PathTracing.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a88d51605eda572abb1305ea350651edd" id="r_a88d51605eda572abb1305ea350651edd"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathMaterial.html#a88d51605eda572abb1305ea350651edd">baseColor</a> {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:a88d51605eda572abb1305ea350651edd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91dcd0ce95e01038927df84a23cea8ac" id="r_a91dcd0ce95e01038927df84a23cea8ac"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathMaterial.html#a91dcd0ce95e01038927df84a23cea8ac">emission</a> {0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="separator:a91dcd0ce95e01038927df84a23cea8ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4673448b8fb38177ce0b99e7b9551547" id="r_a4673448b8fb38177ce0b99e7b9551547"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathMaterial.html#a4673448b8fb38177ce0b99e7b9551547">roughness</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a4673448b8fb38177ce0b99e7b9551547"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af17f334747b418fb47f1322654353276" id="r_af17f334747b418fb47f1322654353276"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathMaterial.html#af17f334747b418fb47f1322654353276">metallic</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:af17f334747b418fb47f1322654353276"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9e60d57d13edb33c70e3b3091d18357b" id="r_a9e60d57d13edb33c70e3b3091d18357b"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathMaterial.html#a9e60d57d13edb33c70e3b3091d18357b">baseColorTexture</a> = UINT32_MAX</td></tr>
+<tr class="separator:a9e60d57d13edb33c70e3b3091d18357b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af69a120e82025cbefa62f8b31159f303" id="r_af69a120e82025cbefa62f8b31159f303"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathMaterial.html#af69a120e82025cbefa62f8b31159f303">opacity</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:af69a120e82025cbefa62f8b31159f303"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae3cf79d71ab149c64de182e47c3fa12b" id="r_ae3cf79d71ab149c64de182e47c3fa12b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathMaterial.html#ae3cf79d71ab149c64de182e47c3fa12b">alphaCutoff</a> = 0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ae3cf79d71ab149c64de182e47c3fa12b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1dc26d387944e0b46ed7d2338f676e20" id="r_a1dc26d387944e0b46ed7d2338f676e20"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1graphics.html#a679ce6b70e16e7f4d2f6800bd7362349">PathAlphaMode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathMaterial.html#a1dc26d387944e0b46ed7d2338f676e20">alphaMode</a> = <a class="el" href="namespaceeve_1_1graphics.html#a679ce6b70e16e7f4d2f6800bd7362349afaa90538de35640e4b1e31ccf35b6eb5">PathAlphaMode::Opaque</a></td></tr>
+<tr class="separator:a1dc26d387944e0b46ed7d2338f676e20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a527c0821066826ecafed5b3a2665387e" id="r_a527c0821066826ecafed5b3a2665387e"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathMaterial.html#a527c0821066826ecafed5b3a2665387e">metallicRoughnessTexture</a> = UINT32_MAX</td></tr>
+<tr class="memdesc:a527c0821066826ecafed5b3a2665387e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linear data map: green multiplies roughness, blue multiplies metallic.  <br /></td></tr>
+<tr class="separator:a527c0821066826ecafed5b3a2665387e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad2e7cbb30207fea03b0308777e00dfa4" id="r_ad2e7cbb30207fea03b0308777e00dfa4"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathMaterial.html#ad2e7cbb30207fea03b0308777e00dfa4">emissionTexture</a> = UINT32_MAX</td></tr>
+<tr class="memdesc:ad2e7cbb30207fea03b0308777e00dfa4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linear RGB multiplier of emission; native sRGB inputs are decoded during sampling.  <br /></td></tr>
+<tr class="separator:ad2e7cbb30207fea03b0308777e00dfa4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8cd925ef757677b905ab9b61dd0a225c" id="r_a8cd925ef757677b905ab9b61dd0a225c"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathMaterial.html#a8cd925ef757677b905ab9b61dd0a225c">normalTexture</a> = UINT32_MAX</td></tr>
+<tr class="memdesc:a8cd925ef757677b905ab9b61dd0a225c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linear tangent-space XYZ normal map, decoded from [0,1] to [-1,1].  <br /></td></tr>
+<tr class="separator:a8cd925ef757677b905ab9b61dd0a225c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae644ac70a436cf4766c0193f2e7c63a4" id="r_ae644ac70a436cf4766c0193f2e7c63a4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1PathMaterial.html#ae644ac70a436cf4766c0193f2e7c63a4">normalScale</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:ae644ac70a436cf4766c0193f2e7c63a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finite signed multiplier of tangent-space normal X/Y before normalization.  <br /></td></tr>
+<tr class="separator:ae644ac70a436cf4766c0193f2e7c63a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Linear-light surface parameters for path tracing. </p>
+<p>Opacity multiplies texture alpha. Opaque ignores both; masked accepts coverage &gt;= alphaCutoff. Blend samples coverage independently per ray, including shadows and indirect light. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="ae3cf79d71ab149c64de182e47c3fa12b" name="ae3cf79d71ab149c64de182e47c3fa12b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3cf79d71ab149c64de182e47c3fa12b">&#9670;&#160;</a></span>alphaCutoff</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::PathMaterial::alphaCutoff = 0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1dc26d387944e0b46ed7d2338f676e20" name="a1dc26d387944e0b46ed7d2338f676e20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1dc26d387944e0b46ed7d2338f676e20">&#9670;&#160;</a></span>alphaMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1graphics.html#a679ce6b70e16e7f4d2f6800bd7362349">PathAlphaMode</a> eve::graphics::PathMaterial::alphaMode = <a class="el" href="namespaceeve_1_1graphics.html#a679ce6b70e16e7f4d2f6800bd7362349afaa90538de35640e4b1e31ccf35b6eb5">PathAlphaMode::Opaque</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a88d51605eda572abb1305ea350651edd" name="a88d51605eda572abb1305ea350651edd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88d51605eda572abb1305ea350651edd">&#9670;&#160;</a></span>baseColor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 eve::graphics::PathMaterial::baseColor {1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ad60ea3189f6d87bea73078ee626affbe">eve::graphics::preparePathWorld()</a>.</p>
+
+</div>
+</div>
+<a id="a9e60d57d13edb33c70e3b3091d18357b" name="a9e60d57d13edb33c70e3b3091d18357b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e60d57d13edb33c70e3b3091d18357b">&#9670;&#160;</a></span>baseColorTexture</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::graphics::PathMaterial::baseColorTexture = UINT32_MAX</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a91dcd0ce95e01038927df84a23cea8ac" name="a91dcd0ce95e01038927df84a23cea8ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91dcd0ce95e01038927df84a23cea8ac">&#9670;&#160;</a></span>emission</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 eve::graphics::PathMaterial::emission {0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad2e7cbb30207fea03b0308777e00dfa4" name="ad2e7cbb30207fea03b0308777e00dfa4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2e7cbb30207fea03b0308777e00dfa4">&#9670;&#160;</a></span>emissionTexture</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::graphics::PathMaterial::emissionTexture = UINT32_MAX</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Linear RGB multiplier of emission; native sRGB inputs are decoded during sampling. </p>
+
+</div>
+</div>
+<a id="af17f334747b418fb47f1322654353276" name="af17f334747b418fb47f1322654353276"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af17f334747b418fb47f1322654353276">&#9670;&#160;</a></span>metallic</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::PathMaterial::metallic = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a527c0821066826ecafed5b3a2665387e" name="a527c0821066826ecafed5b3a2665387e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a527c0821066826ecafed5b3a2665387e">&#9670;&#160;</a></span>metallicRoughnessTexture</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::graphics::PathMaterial::metallicRoughnessTexture = UINT32_MAX</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Linear data map: green multiplies roughness, blue multiplies metallic. </p>
+
+</div>
+</div>
+<a id="ae644ac70a436cf4766c0193f2e7c63a4" name="ae644ac70a436cf4766c0193f2e7c63a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae644ac70a436cf4766c0193f2e7c63a4">&#9670;&#160;</a></span>normalScale</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::PathMaterial::normalScale = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finite signed multiplier of tangent-space normal X/Y before normalization. </p>
+
+</div>
+</div>
+<a id="a8cd925ef757677b905ab9b61dd0a225c" name="a8cd925ef757677b905ab9b61dd0a225c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cd925ef757677b905ab9b61dd0a225c">&#9670;&#160;</a></span>normalTexture</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::graphics::PathMaterial::normalTexture = UINT32_MAX</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Linear tangent-space XYZ normal map, decoded from [0,1] to [-1,1]. </p>
+
+</div>
+</div>
+<a id="af69a120e82025cbefa62f8b31159f303" name="af69a120e82025cbefa62f8b31159f303"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af69a120e82025cbefa62f8b31159f303">&#9670;&#160;</a></span>opacity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::PathMaterial::opacity = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4673448b8fb38177ce0b99e7b9551547" name="a4673448b8fb38177ce0b99e7b9551547"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4673448b8fb38177ce0b99e7b9551547">&#9670;&#160;</a></span>roughness</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::PathMaterial::roughness = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/graphics/<a class="el" href="PathTracing_8h.html">PathTracing.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

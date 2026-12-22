@@ -1,0 +1,566 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editor::ActionTimelineDocumentWorkspace Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editor.html">editor</a></li><li class="navelem"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html">ActionTimelineDocumentWorkspace</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editor::ActionTimelineDocumentWorkspace Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Multi-document Montage workspace backed by the engine document service.  
+ <a href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html#details">More...</a></p>
+
+<p><code>#include &lt;ActionTimelineEditor.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a6c795c6100475c50d73446eef85ad8e8" id="r_a6c795c6100475c50d73446eef85ad8e8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html#a6c795c6100475c50d73446eef85ad8e8">ActionTimelineDocumentWorkspace</a> (<a class="el" href="classeve_1_1editor_1_1DocumentService.html">DocumentService</a> &amp;documents)</td></tr>
+<tr class="memdesc:a6c795c6100475c50d73446eef85ad8e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind a non-owning document service that outlives this workspace.  <br /></td></tr>
+<tr class="separator:a6c795c6100475c50d73446eef85ad8e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad21a437a74b67dff96245c2056a4eb54" id="r_ad21a437a74b67dff96245c2056a4eb54"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html#ad21a437a74b67dff96245c2056a4eb54">ActionTimelineDocumentWorkspace</a> (const <a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html">ActionTimelineDocumentWorkspace</a> &amp;)=delete</td></tr>
+<tr class="memdesc:ad21a437a74b67dff96245c2056a4eb54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tab editors are uniquely owned; the workspace is move-only.  <br /></td></tr>
+<tr class="separator:ad21a437a74b67dff96245c2056a4eb54"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb0b92d55ddb3be7f3d90159514e5a09" id="r_aeb0b92d55ddb3be7f3d90159514e5a09"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html">ActionTimelineDocumentWorkspace</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html#aeb0b92d55ddb3be7f3d90159514e5a09">operator=</a> (const <a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html">ActionTimelineDocumentWorkspace</a> &amp;)=delete</td></tr>
+<tr class="separator:aeb0b92d55ddb3be7f3d90159514e5a09"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40003d4017c1288b9af2dc28a5056c14" id="r_a40003d4017c1288b9af2dc28a5056c14"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html#a40003d4017c1288b9af2dc28a5056c14">ActionTimelineDocumentWorkspace</a> (<a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html">ActionTimelineDocumentWorkspace</a> &amp;&amp;)=default</td></tr>
+<tr class="memdesc:a40003d4017c1288b9af2dc28a5056c14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Action timeline document workspace.  <br /></td></tr>
+<tr class="separator:a40003d4017c1288b9af2dc28a5056c14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab7cb63bee2752fc476da77cccb60636b" id="r_ab7cb63bee2752fc476da77cccb60636b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html">ActionTimelineDocumentWorkspace</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html#ab7cb63bee2752fc476da77cccb60636b">operator=</a> (<a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html">ActionTimelineDocumentWorkspace</a> &amp;&amp;)=default</td></tr>
+<tr class="memdesc:ab7cb63bee2752fc476da77cccb60636b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator =.  <br /></td></tr>
+<tr class="separator:ab7cb63bee2752fc476da77cccb60636b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c52f8b20ca961f3f869267700bbdb7c" id="r_a9c52f8b20ca961f3f869267700bbdb7c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#acc58ef0dbc2f7fd711d51a96e40d4ded">DocumentId</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html#a9c52f8b20ca961f3f869267700bbdb7c">open</a> (<a class="el" href="structeve_1_1editor_1_1DocumentKey.html">DocumentKey</a> <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, std::string <a class="el" href="ConversationImporter_8cpp.html#ac30fed21fe991cc8475ce543929f8b72">title</a>, std::string resourceUri, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html">action::ActionTimeline</a> initialTimeline)</td></tr>
+<tr class="memdesc:a9c52f8b20ca961f3f869267700bbdb7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open or activate one Montage asset document.  <br /></td></tr>
+<tr class="separator:a9c52f8b20ca961f3f869267700bbdb7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a45e397e853c0641aa69e1ea059fd0407" id="r_a45e397e853c0641aa69e1ea059fd0407"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html#a45e397e853c0641aa69e1ea059fd0407">activate</a> (const <a class="el" href="namespaceeve_1_1editor.html#acc58ef0dbc2f7fd711d51a96e40d4ded">DocumentId</a> &amp;<a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>)</td></tr>
+<tr class="memdesc:a45e397e853c0641aa69e1ea059fd0407"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activate an already-open tab.  <br /></td></tr>
+<tr class="separator:a45e397e853c0641aa69e1ea059fd0407"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c333600bb49ab22eb393ed85834ec96" id="r_a9c333600bb49ab22eb393ed85834ec96"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1DocumentSnapshot.html">DocumentSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html#a9c333600bb49ab22eb393ed85834ec96">save</a> (const <a class="el" href="namespaceeve_1_1editor.html#acc58ef0dbc2f7fd711d51a96e40d4ded">DocumentId</a> &amp;<a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>)</td></tr>
+<tr class="memdesc:a9c333600bb49ab22eb393ed85834ec96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Save one exact canonical editor revision through <a class="el" href="classeve_1_1editor_1_1DocumentService.html" title="Document coordinator with revision-safe requestSave/executeSave sequencing.">DocumentService</a> CAS persistence.  <br /></td></tr>
+<tr class="separator:a9c333600bb49ab22eb393ed85834ec96"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0b043a1643941ff5ad3946d78ac780f4" id="r_a0b043a1643941ff5ad3946d78ac780f4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1DocumentSnapshot.html">DocumentSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html#a0b043a1643941ff5ad3946d78ac780f4">reconcile</a> (const <a class="el" href="namespaceeve_1_1editor.html#acc58ef0dbc2f7fd711d51a96e40d4ded">DocumentId</a> &amp;<a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>)</td></tr>
+<tr class="memdesc:a0b043a1643941ff5ad3946d78ac780f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reconcile a tab with external persistence, rejecting dirty conflicts without data loss.  <br /></td></tr>
+<tr class="separator:a0b043a1643941ff5ad3946d78ac780f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94a2e0e987a142a416b1ac85992732b9" id="r_a94a2e0e987a142a416b1ac85992732b9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html#a94a2e0e987a142a416b1ac85992732b9">close</a> (const <a class="el" href="namespaceeve_1_1editor.html#acc58ef0dbc2f7fd711d51a96e40d4ded">DocumentId</a> &amp;<a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, <a class="el" href="namespaceeve_1_1editor.html#ad8e54766b30dd8521e4b4cf16d921079">ActionTimelineCloseMode</a> <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>)</td></tr>
+<tr class="memdesc:a94a2e0e987a142a416b1ac85992732b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Close a tab, rejecting unsaved work unless explicit discard is requested.  <br /></td></tr>
+<tr class="separator:a94a2e0e987a142a416b1ac85992732b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2290c3c9ec41e16130d55061ab5f3158" id="r_a2290c3c9ec41e16130d55061ab5f3158"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1editor_1_1ActionTimelineTabSnapshot.html">ActionTimelineTabSnapshot</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html#a2290c3c9ec41e16130d55061ab5f3158">tabs</a> () const</td></tr>
+<tr class="memdesc:a2290c3c9ec41e16130d55061ab5f3158"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ordered immutable tab projections for rendering a document bar.  <br /></td></tr>
+<tr class="separator:a2290c3c9ec41e16130d55061ab5f3158"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e060f50c1d5ee00c2096d4e8ea9f7fd" id="r_a4e060f50c1d5ee00c2096d4e8ea9f7fd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html">ActionTimelineEditor</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html#a4e060f50c1d5ee00c2096d4e8ea9f7fd">activeEditor</a> () noexcept</td></tr>
+<tr class="memdesc:a4e060f50c1d5ee00c2096d4e8ea9f7fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the active editor.  <br /></td></tr>
+<tr class="separator:a4e060f50c1d5ee00c2096d4e8ea9f7fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a53c8fd53b98928e5cbde71b524776ffa" id="r_a53c8fd53b98928e5cbde71b524776ffa"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="namespaceeve_1_1editor.html#acc58ef0dbc2f7fd711d51a96e40d4ded">DocumentId</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html#a53c8fd53b98928e5cbde71b524776ffa">activeDocument</a> () const noexcept</td></tr>
+<tr class="memdesc:a53c8fd53b98928e5cbde71b524776ffa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stable active document identity, or empty when no tab is open.  <br /></td></tr>
+<tr class="separator:a53c8fd53b98928e5cbde71b524776ffa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Multi-document Montage workspace backed by the engine document service. </p>
+<p>This owner-thread-only coordinator owns tab editors and one shared deep-copy clipboard. The injected <a class="el" href="classeve_1_1editor_1_1DocumentService.html" title="Document coordinator with revision-safe requestSave/executeSave sequencing.">DocumentService</a> remains the persistence authority and must outlive the workspace. Each save publishes the editor's canonical target snapshot to <a class="el" href="classeve_1_1editor_1_1DocumentService.html" title="Document coordinator with revision-safe requestSave/executeSave sequencing.">DocumentService</a> before requesting its revision-qualified CAS save. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a6c795c6100475c50d73446eef85ad8e8" name="a6c795c6100475c50d73446eef85ad8e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c795c6100475c50d73446eef85ad8e8">&#9670;&#160;</a></span>ActionTimelineDocumentWorkspace() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::editor::ActionTimelineDocumentWorkspace::ActionTimelineDocumentWorkspace </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1editor_1_1DocumentService.html">DocumentService</a> &amp;&#160;</td>
+          <td class="paramname"><em>documents</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bind a non-owning document service that outlives this workspace. </p>
+
+</div>
+</div>
+<a id="ad21a437a74b67dff96245c2056a4eb54" name="ad21a437a74b67dff96245c2056a4eb54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad21a437a74b67dff96245c2056a4eb54">&#9670;&#160;</a></span>ActionTimelineDocumentWorkspace() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::editor::ActionTimelineDocumentWorkspace::ActionTimelineDocumentWorkspace </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html">ActionTimelineDocumentWorkspace</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tab editors are uniquely owned; the workspace is move-only. </p>
+
+</div>
+</div>
+<a id="a40003d4017c1288b9af2dc28a5056c14" name="a40003d4017c1288b9af2dc28a5056c14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40003d4017c1288b9af2dc28a5056c14">&#9670;&#160;</a></span>ActionTimelineDocumentWorkspace() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::editor::ActionTimelineDocumentWorkspace::ActionTimelineDocumentWorkspace </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html">ActionTimelineDocumentWorkspace</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Action timeline document workspace. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a45e397e853c0641aa69e1ea059fd0407" name="a45e397e853c0641aa69e1ea059fd0407"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45e397e853c0641aa69e1ea059fd0407">&#9670;&#160;</a></span>activate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::ActionTimelineDocumentWorkspace::activate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editor.html#acc58ef0dbc2f7fd711d51a96e40d4ded">DocumentId</a> &amp;&#160;</td>
+          <td class="paramname"><em>document</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Activate an already-open tab. </p>
+
+<p class="reference">References <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>.</p>
+
+</div>
+</div>
+<a id="a53c8fd53b98928e5cbde71b524776ffa" name="a53c8fd53b98928e5cbde71b524776ffa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53c8fd53b98928e5cbde71b524776ffa">&#9670;&#160;</a></span>activeDocument()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="namespaceeve_1_1editor.html#acc58ef0dbc2f7fd711d51a96e40d4ded">DocumentId</a> &amp; eve::editor::ActionTimelineDocumentWorkspace::activeDocument </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stable active document identity, or empty when no tab is open. </p>
+
+</div>
+</div>
+<a id="a4e060f50c1d5ee00c2096d4e8ea9f7fd" name="a4e060f50c1d5ee00c2096d4e8ea9f7fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e060f50c1d5ee00c2096d4e8ea9f7fd">&#9670;&#160;</a></span>activeEditor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html">ActionTimelineEditor</a> * eve::editor::ActionTimelineDocumentWorkspace::activeEditor </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the active editor. </p>
+<dl class="section return"><dt>Returns</dt><dd>Pointer owned by this workspace, invalidated by closing that tab. @lifetime Valid until <a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html#a94a2e0e987a142a416b1ac85992732b9" title="Close a tab, rejecting unsaved work unless explicit discard is requested.">close()</a> removes the active document tab. </dd></dl>
+
+</div>
+</div>
+<a id="a94a2e0e987a142a416b1ac85992732b9" name="a94a2e0e987a142a416b1ac85992732b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94a2e0e987a142a416b1ac85992732b9">&#9670;&#160;</a></span>close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::ActionTimelineDocumentWorkspace::close </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editor.html#acc58ef0dbc2f7fd711d51a96e40d4ded">DocumentId</a> &amp;&#160;</td>
+          <td class="paramname"><em>document</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1editor.html#ad8e54766b30dd8521e4b4cf16d921079">ActionTimelineCloseMode</a>&#160;</td>
+          <td class="paramname"><em>mode</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Close a tab, rejecting unsaved work unless explicit discard is requested. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editor_1_1DocumentService.html#acc1407e341d845b226e05a95400eb575">eve::editor::DocumentService::close()</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a624c24d3973e790d23212b57f13e894b">closed</a>, <a class="el" href="Pathfinder_8cpp.html#ad25edacba00e4d0666a9959053b7cc10">dirty</a>, <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, <a class="el" href="namespaceeve_1_1editor.html#ad8e54766b30dd8521e4b4cf16d921079aee107799341c4dc13eee7ca0ea53fb64">eve::editor::ProtectDirty</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, and <a class="el" href="classeve_1_1editor_1_1DocumentService.html#a6a006a6519edb299e4b21e5a78b9cd9f">eve::editor::DocumentService::snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="a9c52f8b20ca961f3f869267700bbdb7c" name="a9c52f8b20ca961f3f869267700bbdb7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c52f8b20ca961f3f869267700bbdb7c">&#9670;&#160;</a></span>open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1editor.html#acc58ef0dbc2f7fd711d51a96e40d4ded">DocumentId</a> &gt; eve::editor::ActionTimelineDocumentWorkspace::open </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1editor_1_1DocumentKey.html">DocumentKey</a>&#160;</td>
+          <td class="paramname"><em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>title</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>resourceUri</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1action_1_1ActionTimeline.html">action::ActionTimeline</a>&#160;</td>
+          <td class="paramname"><em>initialTimeline</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Open or activate one Montage asset document. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>Stable asset key; Timeline is the expected document kind. </td></tr>
+    <tr><td class="paramname">title</td><td>User-visible tab title. </td></tr>
+    <tr><td class="paramname">resourceUri</td><td><a class="el" href="classeve_1_1editor_1_1DocumentService.html" title="Document coordinator with revision-safe requestSave/executeSave sequencing.">DocumentService</a> resource URI used for persistence. </td></tr>
+    <tr><td class="paramname">initialTimeline</td><td>Initial value used only when the store has no document. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1editor_1_1DocumentService.html#aaca8b869723c32b1639d9240a33fb5bc">eve::editor::DocumentService::content()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="classeve_1_1editor_1_1DocumentService.html#ad09da929163126a21e6140561eaf0c7a">eve::editor::DocumentService::open()</a>, <a class="el" href="ChestOpen_8cpp.html#ae4fc1742a358d497af869e3a39eb55d3">opened</a>, <a class="el" href="namespaceeve_1_1editor.html#af35cebbcffa0107a80a9df9c168dce75a3d1f92a565d3b1a61880236e33c49bf3">eve::editor::Timeline</a>, <a class="el" href="ConversationImporter_8cpp.html#ac30fed21fe991cc8475ce543929f8b72">title</a>, <a class="el" href="namespaceeve_1_1editor.html#a219c3222261eb1fc019ebe6ec93057f9">eve::editor::toEditorValue()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a225b11f30c96a41c4712bbc7c5bdc707">eve::action::ActionTimeline::toValue()</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a538586303a3c77aa9422b8449e228fd0">eve::action::ActionTimeline::validate()</a>, <a class="el" href="classeve_1_1UuidIdAdapter.html#a454c688b892e6145fcad80d0a26a9018">eve::UuidIdAdapter&lt; Tag &gt;::value()</a>, and <a class="el" href="structeve_1_1ui_1_1WidgetDesc.html#a361062c463fd7f7c66dac6b4a095a931">eve::ui::WidgetDesc::value</a>.</p>
+
+</div>
+</div>
+<a id="ab7cb63bee2752fc476da77cccb60636b" name="ab7cb63bee2752fc476da77cccb60636b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7cb63bee2752fc476da77cccb60636b">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html">ActionTimelineDocumentWorkspace</a> &amp; eve::editor::ActionTimelineDocumentWorkspace::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html">ActionTimelineDocumentWorkspace</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator =. </p>
+
+</div>
+</div>
+<a id="aeb0b92d55ddb3be7f3d90159514e5a09" name="aeb0b92d55ddb3be7f3d90159514e5a09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb0b92d55ddb3be7f3d90159514e5a09">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html">ActionTimelineDocumentWorkspace</a> &amp; eve::editor::ActionTimelineDocumentWorkspace::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1editor_1_1ActionTimelineDocumentWorkspace.html">ActionTimelineDocumentWorkspace</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0b043a1643941ff5ad3946d78ac780f4" name="a0b043a1643941ff5ad3946d78ac780f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b043a1643941ff5ad3946d78ac780f4">&#9670;&#160;</a></span>reconcile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1DocumentSnapshot.html">DocumentSnapshot</a> &gt; eve::editor::ActionTimelineDocumentWorkspace::reconcile </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editor.html#acc58ef0dbc2f7fd711d51a96e40d4ded">DocumentId</a> &amp;&#160;</td>
+          <td class="paramname"><em>document</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reconcile a tab with external persistence, rejecting dirty conflicts without data loss. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1editor_1_1DocumentService.html#aaca8b869723c32b1639d9240a33fb5bc">eve::editor::DocumentService::content()</a>, <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="UdpLink_8cpp.html#a1d67bd6634a9002df97231d8c8dbc66c">ok</a>, and <a class="el" href="classeve_1_1editor_1_1DocumentService.html#a2f5ff9ac803eb4ed5df6f1b3a660f094">eve::editor::DocumentService::reconcileExternal()</a>.</p>
+
+</div>
+</div>
+<a id="a9c333600bb49ab22eb393ed85834ec96" name="a9c333600bb49ab22eb393ed85834ec96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c333600bb49ab22eb393ed85834ec96">&#9670;&#160;</a></span>save()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1DocumentSnapshot.html">DocumentSnapshot</a> &gt; eve::editor::ActionTimelineDocumentWorkspace::save </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editor.html#acc58ef0dbc2f7fd711d51a96e40d4ded">DocumentId</a> &amp;&#160;</td>
+          <td class="paramname"><em>document</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Save one exact canonical editor revision through <a class="el" href="classeve_1_1editor_1_1DocumentService.html" title="Document coordinator with revision-safe requestSave/executeSave sequencing.">DocumentService</a> CAS persistence. </p>
+
+<p class="reference">References <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, <a class="el" href="classeve_1_1editor_1_1DocumentService.html#a8d5f9dcff91d8a56447f9d0d6df0a784">eve::editor::DocumentService::executeSave()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="UdpLink_8cpp.html#a1d67bd6634a9002df97231d8c8dbc66c">ok</a>, <a class="el" href="classeve_1_1editor_1_1DocumentService.html#ac7d64e1723198a2d77e8539519e759d5">eve::editor::DocumentService::requestSave()</a>, and <a class="el" href="RTSRuntimePersistence_8cpp.html#ab63eba71edf4278df6c1f8de3daa796f">saved</a>.</p>
+
+</div>
+</div>
+<a id="a2290c3c9ec41e16130d55061ab5f3158" name="a2290c3c9ec41e16130d55061ab5f3158"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2290c3c9ec41e16130d55061ab5f3158">&#9670;&#160;</a></span>tabs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1editor_1_1ActionTimelineTabSnapshot.html">ActionTimelineTabSnapshot</a> &gt; &gt; eve::editor::ActionTimelineDocumentWorkspace::tabs </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ordered immutable tab projections for rendering a document bar. </p>
+
+<p class="reference">References <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, and <a class="el" href="classeve_1_1editor_1_1DocumentService.html#a6a006a6519edb299e4b21e5a78b9cd9f">eve::editor::DocumentService::snapshot()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/action/editor/<a class="el" href="ActionTimelineEditor_8h.html">ActionTimelineEditor.h</a></li>
+<li>src/modules/action/editor/<a class="el" href="ActionTimelineEditor_8cpp.html">ActionTimelineEditor.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,589 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::physics::jolt::Listener Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics.html">physics</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics_1_1jolt.html">jolt</a></li><li class="navelem"><a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html">Listener</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1physics_1_1jolt_1_1Listener-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::physics::jolt::Listener Struct Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;JoltInternal.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::physics::jolt::Listener:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="structeve_1_1physics_1_1jolt_1_1Listener.png" alt=""/>
+ </div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:acacbacc795eb13eb340df97c09cc755a" id="r_acacbacc795eb13eb340df97c09cc755a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#acacbacc795eb13eb340df97c09cc755a">OnStep</a> (const JPH::PhysicsStepListenerContext &amp;) override</td></tr>
+<tr class="separator:acacbacc795eb13eb340df97c09cc755a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49df93f4dc8cd8ba6d07e77998da792b" id="r_a49df93f4dc8cd8ba6d07e77998da792b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a49df93f4dc8cd8ba6d07e77998da792b">OnContactSolved</a> (const JPH::Body &amp;, const JPH::SubShapeID &amp;, const JPH::Body &amp;, const JPH::SubShapeID &amp;, const JPH::ContactSolveResult &amp;) override</td></tr>
+<tr class="separator:a49df93f4dc8cd8ba6d07e77998da792b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5aa001b43a917c5821c311fdf2b82902" id="r_a5aa001b43a917c5821c311fdf2b82902"><td class="memItemLeft" align="right" valign="top">JPH::ValidateResult&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a5aa001b43a917c5821c311fdf2b82902">OnContactValidate</a> (const JPH::Body &amp;, const JPH::Body &amp;, JPH::RVec3Arg, const JPH::CollideShapeResult &amp;) override</td></tr>
+<tr class="separator:a5aa001b43a917c5821c311fdf2b82902"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a602468dc32dc6e925417d711ee7358c4" id="r_a602468dc32dc6e925417d711ee7358c4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a602468dc32dc6e925417d711ee7358c4">OnContactAdded</a> (const JPH::Body &amp;, const JPH::Body &amp;, const JPH::ContactManifold &amp;, JPH::ContactSettings &amp;) override</td></tr>
+<tr class="separator:a602468dc32dc6e925417d711ee7358c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adccca06991ff5343583714b3bf17ad64" id="r_adccca06991ff5343583714b3bf17ad64"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#adccca06991ff5343583714b3bf17ad64">OnContactPersisted</a> (const JPH::Body &amp;, const JPH::Body &amp;, const JPH::ContactManifold &amp;, JPH::ContactSettings &amp;) override</td></tr>
+<tr class="separator:adccca06991ff5343583714b3bf17ad64"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abae04e61c82458159cf902ba9e9817dc" id="r_abae04e61c82458159cf902ba9e9817dc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#abae04e61c82458159cf902ba9e9817dc">OnContactRemoved</a> (const JPH::SubShapeIDPair &amp;) override</td></tr>
+<tr class="separator:abae04e61c82458159cf902ba9e9817dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:aaf80897d5ab256000385424d5fa2d97e" id="r_aaf80897d5ab256000385424d5fa2d97e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html">State</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#aaf80897d5ab256000385424d5fa2d97e">state</a> = nullptr</td></tr>
+<tr class="separator:aaf80897d5ab256000385424d5fa2d97e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70991dc1bd2aac96e15ac5351fe4a823" id="r_a70991dc1bd2aac96e15ac5351fe4a823"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1physics_1_1jolt_1_1ContactPair.html">ContactPair</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a70991dc1bd2aac96e15ac5351fe4a823">begins</a></td></tr>
+<tr class="separator:a70991dc1bd2aac96e15ac5351fe4a823"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab27c50838200b077a08361d6eb605c63" id="r_ab27c50838200b077a08361d6eb605c63"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1physics_1_1jolt_1_1ContactPair.html">ContactPair</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#ab27c50838200b077a08361d6eb605c63">ends</a></td></tr>
+<tr class="separator:ab27c50838200b077a08361d6eb605c63"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3417ced948cf2b485a7d5a30faeb0d0e" id="r_a3417ced948cf2b485a7d5a30faeb0d0e"><td class="memItemLeft" align="right" valign="top">std::unordered_map&lt; JPH::SubShapeIDPair, <a class="el" href="structeve_1_1physics_1_1jolt_1_1ContactPair.html">ContactPair</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a3417ced948cf2b485a7d5a30faeb0d0e">contacts</a></td></tr>
+<tr class="separator:a3417ced948cf2b485a7d5a30faeb0d0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a378e970538bfb2997c56448bcc4fd8a1" id="r_a378e970538bfb2997c56448bcc4fd8a1"><td class="memItemLeft" align="right" valign="top">std::unordered_map&lt; JPH::SubShapeIDPair, std::vector&lt; <a class="el" href="structeve_1_1physics_1_1jolt_1_1SolvedPoint.html">SolvedPoint</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a378e970538bfb2997c56448bcc4fd8a1">solved</a></td></tr>
+<tr class="separator:a378e970538bfb2997c56448bcc4fd8a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a478fb7937a9327e720621b48fc02aa" id="r_a3a478fb7937a9327e720621b48fc02aa"><td class="memItemLeft" align="right" valign="top">std::unordered_map&lt; uint64_t, <a class="el" href="structeve_1_1physics_1_1jolt_1_1SolvedHit.html">SolvedHit</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a3a478fb7937a9327e720621b48fc02aa">hits</a></td></tr>
+<tr class="separator:a3a478fb7937a9327e720621b48fc02aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac954aa51348f7e24ecdf3c99fa3cdd04" id="r_ac954aa51348f7e24ecdf3c99fa3cdd04"><td class="memItemLeft" align="right" valign="top">std::unordered_map&lt; uint64_t, float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#ac954aa51348f7e24ecdf3c99fa3cdd04">normalTotals</a></td></tr>
+<tr class="separator:ac954aa51348f7e24ecdf3c99fa3cdd04"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa211e2534c338c1006affc9f547c6317" id="r_aa211e2534c338c1006affc9f547c6317"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#aa211e2534c338c1006affc9f547c6317">substep</a> = 0</td></tr>
+<tr class="separator:aa211e2534c338c1006affc9f547c6317"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a602468dc32dc6e925417d711ee7358c4" name="a602468dc32dc6e925417d711ee7358c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a602468dc32dc6e925417d711ee7358c4">&#9670;&#160;</a></span>OnContactAdded()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::physics::jolt::Listener::OnContactAdded </td>
+          <td>(</td>
+          <td class="paramtype">const JPH::Body &amp;&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const JPH::Body &amp;&#160;</td>
+          <td class="paramname"><em>b</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const JPH::ContactManifold &amp;&#160;</td>
+          <td class="paramname"><em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">JPH::ContactSettings &amp;&#160;</td>
+          <td class="paramname"><em>settings</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a70991dc1bd2aac96e15ac5351fe4a823">begins</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a835b0fb30d3f5282c71137e4b7c55586">eve::physics::jolt::child()</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a3417ced948cf2b485a7d5a30faeb0d0e">contacts</a>, <a class="el" href="ActionGuidePack_8cpp.html#ac92982379801b37a18b5ef8cccba0e6b">m</a>, <a class="el" href="Fountain_8cpp.html#a511d78bce8691d2fae5b65e404f7171b">sa</a>, and <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#adccca06991ff5343583714b3bf17ad64">OnContactPersisted()</a>.</p>
+
+</div>
+</div>
+<a id="adccca06991ff5343583714b3bf17ad64" name="adccca06991ff5343583714b3bf17ad64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adccca06991ff5343583714b3bf17ad64">&#9670;&#160;</a></span>OnContactPersisted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::physics::jolt::Listener::OnContactPersisted </td>
+          <td>(</td>
+          <td class="paramtype">const JPH::Body &amp;&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const JPH::Body &amp;&#160;</td>
+          <td class="paramname"><em>b</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const JPH::ContactManifold &amp;&#160;</td>
+          <td class="paramname"><em>m</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">JPH::ContactSettings &amp;&#160;</td>
+          <td class="paramname"><em>settings</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a835b0fb30d3f5282c71137e4b7c55586">eve::physics::jolt::child()</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a3417ced948cf2b485a7d5a30faeb0d0e">contacts</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="ActionGuidePack_8cpp.html#ac92982379801b37a18b5ef8cccba0e6b">m</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a602468dc32dc6e925417d711ee7358c4">OnContactAdded()</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#abae04e61c82458159cf902ba9e9817dc">OnContactRemoved()</a>, <a class="el" href="Fountain_8cpp.html#a511d78bce8691d2fae5b65e404f7171b">sa</a>, and <a class="el" href="AnimClip_8cpp.html#a59bf879c41f210f970a9bb732e598e25">settings</a>.</p>
+
+</div>
+</div>
+<a id="abae04e61c82458159cf902ba9e9817dc" name="abae04e61c82458159cf902ba9e9817dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abae04e61c82458159cf902ba9e9817dc">&#9670;&#160;</a></span>OnContactRemoved()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::physics::jolt::Listener::OnContactRemoved </td>
+          <td>(</td>
+          <td class="paramtype">const JPH::SubShapeIDPair &amp;&#160;</td>
+          <td class="paramname"><em>key</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a3417ced948cf2b485a7d5a30faeb0d0e">contacts</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#ab27c50838200b077a08361d6eb605c63">ends</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, and <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#adccca06991ff5343583714b3bf17ad64">OnContactPersisted()</a>.</p>
+
+</div>
+</div>
+<a id="a49df93f4dc8cd8ba6d07e77998da792b" name="a49df93f4dc8cd8ba6d07e77998da792b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49df93f4dc8cd8ba6d07e77998da792b">&#9670;&#160;</a></span>OnContactSolved()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::physics::jolt::Listener::OnContactSolved </td>
+          <td>(</td>
+          <td class="paramtype">const JPH::Body &amp;&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const JPH::SubShapeID &amp;&#160;</td>
+          <td class="paramname"><em>subA</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const JPH::Body &amp;&#160;</td>
+          <td class="paramname"><em>b</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const JPH::SubShapeID &amp;&#160;</td>
+          <td class="paramname"><em>subB</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const JPH::ContactSolveResult &amp;&#160;</td>
+          <td class="paramname"><em>result</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a835b0fb30d3f5282c71137e4b7c55586">eve::physics::jolt::child()</a>, <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="Confetti_8cpp.html#ada66c900584e48fc4139414d5738ba5c">flip</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a60be6f7b3d0d908fcedf0842fd96c1f4">hit</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a3a478fb7937a9327e720621b48fc02aa">hits</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html#a9894c85fed4ed94cd05a290d91be5ee5">eve::physics::jolt::State::hitThreshold</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="ModelRenderer_8cpp.html#a7fc298ed6f70a0822720769c13216978">normal</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#ac954aa51348f7e24ecdf3c99fa3cdd04">normalTotals</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a294aae2204c93b7ba3628b25f45967cd">points</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="Fountain_8cpp.html#a511d78bce8691d2fae5b65e404f7171b">sa</a>, <a class="el" href="HexSphereTopology_8cpp.html#a1d0c825b660865150899766db0ec7361">second</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a378e970538bfb2997c56448bcc4fd8a1">solved</a>, <a class="el" href="CollectBurst_8cpp.html#a6dc6e6f3c75c509ce943163afb5dade7">speed</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#aaf80897d5ab256000385424d5fa2d97e">state</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#aa211e2534c338c1006affc9f547c6317">substep</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a5aa001b43a917c5821c311fdf2b82902" name="a5aa001b43a917c5821c311fdf2b82902"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5aa001b43a917c5821c311fdf2b82902">&#9670;&#160;</a></span>OnContactValidate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">JPH::ValidateResult eve::physics::jolt::Listener::OnContactValidate </td>
+          <td>(</td>
+          <td class="paramtype">const JPH::Body &amp;&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const JPH::Body &amp;&#160;</td>
+          <td class="paramname"><em>b</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">JPH::RVec3Arg&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const JPH::CollideShapeResult &amp;&#160;</td>
+          <td class="paramname"><em>result</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#a835b0fb30d3f5282c71137e4b7c55586">eve::physics::jolt::child()</a>, <a class="el" href="classeve_1_1physics_1_1jolt_1_1WorldBackend.html#a982e339f09113c5f6a62537b422dc860">eve::physics::jolt::WorldBackend::isPairAllowed()</a>, <a class="el" href="namespaceeve_1_1physics_1_1jolt.html#aa89cb35661dc2d6f9b656fad5a0f4f60">eve::physics::jolt::pairKey()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="Fountain_8cpp.html#a511d78bce8691d2fae5b65e404f7171b">sa</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#aaf80897d5ab256000385424d5fa2d97e">state</a>, and <a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html#a32afd9eb395ac700c5cdb2f14788dd4e">eve::physics::jolt::State::suppressedPairs</a>.</p>
+
+</div>
+</div>
+<a id="acacbacc795eb13eb340df97c09cc755a" name="acacbacc795eb13eb340df97c09cc755a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acacbacc795eb13eb340df97c09cc755a">&#9670;&#160;</a></span>OnStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::physics::jolt::Listener::OnStep </td>
+          <td>(</td>
+          <td class="paramtype">const JPH::PhysicsStepListenerContext &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="SceneSearch_8cpp.html#a07696788658c02ac31234805db49a146">constraint</a>, <a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html#ae45d13df23d175545e538c66c3f973bc">eve::physics::jolt::State::joints</a>, <a class="el" href="namespaceeve_1_1physics.html#afd233582abf17207b98d5ee6bc1b2f05ab33538179f5661a86cbe327a1793e199">eve::physics::Motor</a>, <a class="el" href="namespaceeve_1_1physics.html#afd233582abf17207b98d5ee6bc1b2f05a24e5c24fabd1c081d4c729094df0b947">eve::physics::Spherical</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#aaf80897d5ab256000385424d5fa2d97e">state</a>, and <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#aa211e2534c338c1006affc9f547c6317">substep</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a70991dc1bd2aac96e15ac5351fe4a823" name="a70991dc1bd2aac96e15ac5351fe4a823"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70991dc1bd2aac96e15ac5351fe4a823">&#9670;&#160;</a></span>begins</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1physics_1_1jolt_1_1ContactPair.html">ContactPair</a>&gt; eve::physics::jolt::Listener::begins</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a602468dc32dc6e925417d711ee7358c4">OnContactAdded()</a>.</p>
+
+</div>
+</div>
+<a id="a3417ced948cf2b485a7d5a30faeb0d0e" name="a3417ced948cf2b485a7d5a30faeb0d0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3417ced948cf2b485a7d5a30faeb0d0e">&#9670;&#160;</a></span>contacts</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unordered_map&lt;JPH::SubShapeIDPair, <a class="el" href="structeve_1_1physics_1_1jolt_1_1ContactPair.html">ContactPair</a>&gt; eve::physics::jolt::Listener::contacts</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a602468dc32dc6e925417d711ee7358c4">OnContactAdded()</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#adccca06991ff5343583714b3bf17ad64">OnContactPersisted()</a>, and <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#abae04e61c82458159cf902ba9e9817dc">OnContactRemoved()</a>.</p>
+
+</div>
+</div>
+<a id="ab27c50838200b077a08361d6eb605c63" name="ab27c50838200b077a08361d6eb605c63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab27c50838200b077a08361d6eb605c63">&#9670;&#160;</a></span>ends</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1physics_1_1jolt_1_1ContactPair.html">ContactPair</a>&gt; eve::physics::jolt::Listener::ends</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#abae04e61c82458159cf902ba9e9817dc">OnContactRemoved()</a>.</p>
+
+</div>
+</div>
+<a id="a3a478fb7937a9327e720621b48fc02aa" name="a3a478fb7937a9327e720621b48fc02aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a478fb7937a9327e720621b48fc02aa">&#9670;&#160;</a></span>hits</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unordered_map&lt;uint64_t, <a class="el" href="structeve_1_1physics_1_1jolt_1_1SolvedHit.html">SolvedHit</a>&gt; eve::physics::jolt::Listener::hits</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a49df93f4dc8cd8ba6d07e77998da792b">OnContactSolved()</a>.</p>
+
+</div>
+</div>
+<a id="ac954aa51348f7e24ecdf3c99fa3cdd04" name="ac954aa51348f7e24ecdf3c99fa3cdd04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac954aa51348f7e24ecdf3c99fa3cdd04">&#9670;&#160;</a></span>normalTotals</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unordered_map&lt;uint64_t, float&gt; eve::physics::jolt::Listener::normalTotals</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a49df93f4dc8cd8ba6d07e77998da792b">OnContactSolved()</a>.</p>
+
+</div>
+</div>
+<a id="a378e970538bfb2997c56448bcc4fd8a1" name="a378e970538bfb2997c56448bcc4fd8a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a378e970538bfb2997c56448bcc4fd8a1">&#9670;&#160;</a></span>solved</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unordered_map&lt;JPH::SubShapeIDPair, std::vector&lt;<a class="el" href="structeve_1_1physics_1_1jolt_1_1SolvedPoint.html">SolvedPoint</a>&gt; &gt; eve::physics::jolt::Listener::solved</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a49df93f4dc8cd8ba6d07e77998da792b">OnContactSolved()</a>.</p>
+
+</div>
+</div>
+<a id="aaf80897d5ab256000385424d5fa2d97e" name="aaf80897d5ab256000385424d5fa2d97e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf80897d5ab256000385424d5fa2d97e">&#9670;&#160;</a></span>state</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1physics_1_1jolt_1_1State.html">State</a>* eve::physics::jolt::Listener::state = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a49df93f4dc8cd8ba6d07e77998da792b">OnContactSolved()</a>, <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a5aa001b43a917c5821c311fdf2b82902">OnContactValidate()</a>, and <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#acacbacc795eb13eb340df97c09cc755a">OnStep()</a>.</p>
+
+</div>
+</div>
+<a id="aa211e2534c338c1006affc9f547c6317" name="aa211e2534c338c1006affc9f547c6317"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa211e2534c338c1006affc9f547c6317">&#9670;&#160;</a></span>substep</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::physics::jolt::Listener::substep = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#a49df93f4dc8cd8ba6d07e77998da792b">OnContactSolved()</a>, and <a class="el" href="structeve_1_1physics_1_1jolt_1_1Listener.html#acacbacc795eb13eb340df97c09cc755a">OnStep()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/physics/jolt/<a class="el" href="JoltInternal_8h.html">JoltInternal.h</a></li>
+<li>src/modules/physics/jolt/<a class="el" href="JoltSolvedContacts_8cpp.html">JoltSolvedContacts.cpp</a></li>
+<li>src/modules/physics/jolt/<a class="el" href="JoltState_8cpp.html">JoltState.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

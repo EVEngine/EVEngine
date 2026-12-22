@@ -1,0 +1,295 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::voxel_editor Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1voxel__editor.html">voxel_editor</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::voxel_editor Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1voxel__editor_1_1VoxelCatalogEditor.html">VoxelCatalogEditor</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Workspace controller for a MagicaVoxel-style voxel sculpt project.  <a href="classeve_1_1voxel__editor_1_1VoxelCatalogEditor.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1voxel__editor_1_1VoxelEditorModule.html">VoxelEditorModule</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Composition adapter that contributes MagicaVoxel-style sculpt commands, automation targets, and EditorPackage advertisement for Host autoMount.  <a href="classeve_1_1voxel__editor_1_1VoxelEditorModule.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1voxel__editor_1_1VoxelEditorPackageProvider.html">VoxelEditorPackageProvider</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a8f524077d1bffc44a156660f4f3d8c8a" id="r_a8f524077d1bffc44a156660f4f3d8c8a"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1voxel__editor.html#a8f524077d1bffc44a156660f4f3d8c8a">VoxelSculptTool</a> { <a class="el" href="namespaceeve_1_1voxel__editor.html#a8f524077d1bffc44a156660f4f3d8c8aa7193518e6f5f0076ef05680742323f9c">Attach</a>
+, <a class="el" href="namespaceeve_1_1voxel__editor.html#a8f524077d1bffc44a156660f4f3d8c8aaedc187bdea52d6e32b9c0f84e0849ec5">Erase</a>
+ }</td></tr>
+<tr class="memdesc:a8f524077d1bffc44a156660f4f3d8c8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">MagicaVoxel-like brush: attach on the previous cell, or erase the hit cell.  <a href="namespaceeve_1_1voxel__editor.html#a8f524077d1bffc44a156660f4f3d8c8a">More...</a><br /></td></tr>
+<tr class="separator:a8f524077d1bffc44a156660f4f3d8c8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:acf653d5e29dfa66656bfc02712790f55" id="r_acf653d5e29dfa66656bfc02712790f55"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1voxel__editor.html#acf653d5e29dfa66656bfc02712790f55">Module_IMPL</a> (<a class="el" href="classeve_1_1voxel__editor_1_1VoxelEditorModule.html">VoxelEditorModule</a>, new <a class="el" href="classeve_1_1voxel__editor_1_1VoxelEditorModule.html">VoxelEditorModule</a>())</td></tr>
+<tr class="separator:acf653d5e29dfa66656bfc02712790f55"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4a208e0bb0f4deb95d9eb410fc9476e" id="r_af4a208e0bb0f4deb95d9eb410fc9476e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1voxel__editor.html#af4a208e0bb0f4deb95d9eb410fc9476e">exposeVoxelCatalogEditorScriptBindings</a> (ssq::Table &amp;<a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, ssq::Class &amp;moduleClass)</td></tr>
+<tr class="memdesc:af4a208e0bb0f4deb95d9eb410fc9476e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expose the script-owned <a class="el" href="classeve_1_1voxel__editor_1_1VoxelCatalogEditor.html" title="Workspace controller for a MagicaVoxel-style voxel sculpt project.">VoxelCatalogEditor</a> factory on <a class="el" href="classeve_1_1voxel__editor_1_1VoxelEditorModule.html" title="Composition adapter that contributes MagicaVoxel-style sculpt commands, automation targets,...">VoxelEditorModule</a>.  <br /></td></tr>
+<tr class="separator:af4a208e0bb0f4deb95d9eb410fc9476e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5a979f2fb093725d245ba2732015de3f" id="r_a5a979f2fb093725d245ba2732015de3f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1editing_1_1EditorPackage.html">editing::EditorPackage</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1voxel__editor.html#a5a979f2fb093725d245ba2732015de3f">makeVoxelEditorPackage</a> ()</td></tr>
+<tr class="memdesc:a5a979f2fb093725d245ba2732015de3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the Voxel editor package snapshot.  <br /></td></tr>
+<tr class="separator:a5a979f2fb093725d245ba2732015de3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="a8f524077d1bffc44a156660f4f3d8c8a" name="a8f524077d1bffc44a156660f4f3d8c8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f524077d1bffc44a156660f4f3d8c8a">&#9670;&#160;</a></span>VoxelSculptTool</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1voxel__editor.html#a8f524077d1bffc44a156660f4f3d8c8a">eve::voxel_editor::VoxelSculptTool</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>MagicaVoxel-like brush: attach on the previous cell, or erase the hit cell. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a8f524077d1bffc44a156660f4f3d8c8aa7193518e6f5f0076ef05680742323f9c" name="a8f524077d1bffc44a156660f4f3d8c8aa7193518e6f5f0076ef05680742323f9c"></a>Attach&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a8f524077d1bffc44a156660f4f3d8c8aaedc187bdea52d6e32b9c0f84e0849ec5" name="a8f524077d1bffc44a156660f4f3d8c8aaedc187bdea52d6e32b9c0f84e0849ec5"></a>Erase&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="af4a208e0bb0f4deb95d9eb410fc9476e" name="af4a208e0bb0f4deb95d9eb410fc9476e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4a208e0bb0f4deb95d9eb410fc9476e">&#9670;&#160;</a></span>exposeVoxelCatalogEditorScriptBindings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::voxel_editor::exposeVoxelCatalogEditorScriptBindings </td>
+          <td>(</td>
+          <td class="paramtype">ssq::Table &amp;&#160;</td>
+          <td class="paramname"><em>table</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ssq::Class &amp;&#160;</td>
+          <td class="paramname"><em>moduleClass</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Expose the script-owned <a class="el" href="classeve_1_1voxel__editor_1_1VoxelCatalogEditor.html" title="Workspace controller for a MagicaVoxel-style voxel sculpt project.">VoxelCatalogEditor</a> factory on <a class="el" href="classeve_1_1voxel__editor_1_1VoxelEditorModule.html" title="Composition adapter that contributes MagicaVoxel-style sculpt commands, automation targets,...">VoxelEditorModule</a>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">table</td><td>Engine root table that owns the registered proxy class. </td></tr>
+    <tr><td class="paramname">moduleClass</td><td>Existing <a class="el" href="classeve_1_1voxel__editor_1_1VoxelEditorModule.html" title="Composition adapter that contributes MagicaVoxel-style sculpt commands, automation targets,...">VoxelEditorModule</a> script class that receives create(). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Created objects are owner-thread-only and destroyed by the VM release hook. </dd></dl>
+
+<p class="reference">References <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="Shadow_8cpp.html#ad0f4f9e74e593402c49ae3ef819c0f20">occupied</a>, <a class="el" href="UrbanCrossField_8cpp.html#afc4e3a3e65efe3b49e37f2168bc9295d">ox</a>, <a class="el" href="UrbanCrossField_8cpp.html#a19a570f18d48a461a6e612b886dd2925">oy</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#a282e7d4378d4a18a805b8980295ac86c">pitch</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#ae5a7fb9ce69778fd8de7ed7ca3d501ee">sx</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#a45a3b372c24413308bf197591146bde9">sy</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#ac6d32aabb85617974e6e5ac197bca39a">sz</a>, <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, <a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>, <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="el" href="BushMesh_8cpp.html#a7efc219781df4a1e281cb5d348b7fbf9">yaw</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a5a979f2fb093725d245ba2732015de3f" name="a5a979f2fb093725d245ba2732015de3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a979f2fb093725d245ba2732015de3f">&#9670;&#160;</a></span>makeVoxelEditorPackage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1editing_1_1EditorPackage.html">editing::EditorPackage</a> eve::voxel_editor::makeVoxelEditorPackage </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Build the Voxel editor package snapshot. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1editing.html#a6b666ee248ddad9eae1806fb3fc78818a9b6545e4cea9b4ad4979d41bb9170e2b">eve::editing::Advanced</a>, <a class="el" href="structeve_1_1editing_1_1EditorPackage.html#a86f3709fb09873602f4fe542fde43eda">eve::editing::EditorPackage::commands</a>, <a class="el" href="structeve_1_1editing_1_1EditorTargetTypeSpec.html#ace172b276d6561712ec8ac01d3f904c7">eve::editing::EditorTargetTypeSpec::createSchema</a>, <a class="el" href="namespaceeve_1_1editing.html#ad1159216cc3c3e5e0b61bae3c9b477d7">eve::editing::emptyObjectPropertySchema()</a>, <a class="el" href="structeve_1_1editing_1_1EditorPackage.html#af375d6ba8e0e91189bd383bcb6b257b7">eve::editing::EditorPackage::incomplete</a>, <a class="el" href="RenderSystem3D_8cpp.html#ade56622421c713a8290c025626759118">model</a>, <a class="el" href="structeve_1_1editing_1_1EditorPackage.html#a29097c75ef095f553a8bd04c1b562d66">eve::editing::EditorPackage::ownerModule</a>, <a class="el" href="structeve_1_1editing_1_1EditorPackage.html#a8d83d64a1b90d9603cfcf32e29d4c249">eve::editing::EditorPackage::panels</a>, <a class="el" href="structeve_1_1editing_1_1EditorPackage.html#aab87fb68efc805d189814c3edca3130e">eve::editing::EditorPackage::previewKind</a>, <a class="el" href="namespaceeve_1_1editing.html#aa54f135759ed2d8162bb4a7c1020e7d5a47f9082fc380ca62d531096aa1d110f1">eve::editing::Private</a>, <a class="el" href="structeve_1_1editing_1_1PropertySchema.html#a4020b14546fac590b874f3decc6a1e3b">eve::editing::PropertySchema::properties</a>, <a class="el" href="structeve_1_1editing_1_1EditorPackage.html#ad577507f443d5538adfb7b018eb7d194">eve::editing::EditorPackage::selectionDomain</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, <a class="el" href="namespaceeve_1_1editing.html#a5e6cdd7dff35e738999feb5c8a4df311a886ef5dbd655a6c97726d7091c6b173e">eve::editing::Struct</a>, <a class="el" href="structeve_1_1editing_1_1EditorPackage.html#a8311b5cd57a7b7dae76cd3c3c42103c3">eve::editing::EditorPackage::targetTypes</a>, <a class="el" href="structeve_1_1editing_1_1EditorTargetTypeSpec.html#afb7992708abc32bc692963e24fd91a6f">eve::editing::EditorTargetTypeSpec::type</a>, <a class="el" href="structeve_1_1editing_1_1EditorPackage.html#a4aae3b266344faf1bfdc2ea6be62bc0a">eve::editing::EditorPackage::undoPolicy</a>, and <a class="el" href="namespaceeve_1_1voxel__editing.html#a64039345962a72d4c9cfc160014d8feb">eve::voxel_editing::voxelEditingCommandDescriptors()</a>.</p>
+
+</div>
+</div>
+<a id="acf653d5e29dfa66656bfc02712790f55" name="acf653d5e29dfa66656bfc02712790f55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf653d5e29dfa66656bfc02712790f55">&#9670;&#160;</a></span>Module_IMPL()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::voxel_editor::Module_IMPL </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1voxel__editor_1_1VoxelEditorModule.html">VoxelEditorModule</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">new &#160;</td>
+          <td class="paramname"><em>VoxelEditorModule</em>()&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

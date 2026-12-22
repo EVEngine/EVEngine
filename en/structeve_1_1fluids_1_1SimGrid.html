@@ -1,0 +1,414 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::fluids::SimGrid Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1fluids.html">fluids</a></li><li class="navelem"><a class="el" href="structeve_1_1fluids_1_1SimGrid.html">SimGrid</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1fluids_1_1SimGrid-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::fluids::SimGrid Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Uniform grid used for neighbor queries.  
+ <a href="structeve_1_1fluids_1_1SimGrid.html#details">More...</a></p>
+
+<p><code>#include &lt;FluidSimulation.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a8401ec4e7d4cfd382dea4bb77f59d902" id="r_a8401ec4e7d4cfd382dea4bb77f59d902"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1SimGrid.html#a8401ec4e7d4cfd382dea4bb77f59d902">cellCount</a> () <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a></td></tr>
+<tr class="memdesc:a8401ec4e7d4cfd382dea4bb77f59d902"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cell count.  <br /></td></tr>
+<tr class="separator:a8401ec4e7d4cfd382dea4bb77f59d902"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add7833ac67e1643f991927adc73d5f96" id="r_add7833ac67e1643f991927adc73d5f96"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1SimGrid.html#add7833ac67e1643f991927adc73d5f96">cellIndex</a> (<a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a> <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a> <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a> <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>) <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a></td></tr>
+<tr class="memdesc:add7833ac67e1643f991927adc73d5f96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cell index.  <br /></td></tr>
+<tr class="separator:add7833ac67e1643f991927adc73d5f96"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f7d909ebec82f151782caf3dee97839" id="r_a4f7d909ebec82f151782caf3dee97839"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1SimGrid.html#a4f7d909ebec82f151782caf3dee97839">inBounds</a> (<a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a> <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a> <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a> <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>) <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a></td></tr>
+<tr class="memdesc:a4f7d909ebec82f151782caf3dee97839"><td class="mdescLeft">&#160;</td><td class="mdescRight">In bounds.  <br /></td></tr>
+<tr class="separator:a4f7d909ebec82f151782caf3dee97839"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acea2f20759a839098ff668f0a2fe6b9e" id="r_acea2f20759a839098ff668f0a2fe6b9e"><td class="memItemLeft" align="right" valign="top">glm::ivec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1SimGrid.html#acea2f20759a839098ff668f0a2fe6b9e">cellOf</a> (<a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> glm::vec3 &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>) <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a></td></tr>
+<tr class="memdesc:acea2f20759a839098ff668f0a2fe6b9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cell of.  <br /></td></tr>
+<tr class="separator:acea2f20759a839098ff668f0a2fe6b9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a5be1bb5ddcdfe15edb391c12f3897112" id="r_a5be1bb5ddcdfe15edb391c12f3897112"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">static</a> <a class="el" href="structeve_1_1fluids_1_1SimGrid.html">SimGrid</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1SimGrid.html#a5be1bb5ddcdfe15edb391c12f3897112">make</a> (<a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="classeve_1_1fluids_1_1MeshSdf.html">MeshSdf</a> &amp;sdf, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a> <a class="el" href="structeve_1_1fluids_1_1SimGrid.html#a61e773770f310329e9b99ceaa7eeca4c">cellSize</a>)</td></tr>
+<tr class="memdesc:a5be1bb5ddcdfe15edb391c12f3897112"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build a grid covering the SDF domain plus one cell of padding.  <br /></td></tr>
+<tr class="separator:a5be1bb5ddcdfe15edb391c12f3897112"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:abe8f3cd2d9613e2c4e4c277b66766318" id="r_abe8f3cd2d9613e2c4e4c277b66766318"><td class="memItemLeft" align="right" valign="top">glm::vec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1SimGrid.html#abe8f3cd2d9613e2c4e4c277b66766318">origin</a> {0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td></tr>
+<tr class="memdesc:abe8f3cd2d9613e2c4e4c277b66766318"><td class="mdescLeft">&#160;</td><td class="mdescRight">World position of cell (0,0,0).  <br /></td></tr>
+<tr class="separator:abe8f3cd2d9613e2c4e4c277b66766318"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae928033d53b50b42cecac5f6ce47a403" id="r_ae928033d53b50b42cecac5f6ce47a403"><td class="memItemLeft" align="right" valign="top">glm::ivec3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1SimGrid.html#ae928033d53b50b42cecac5f6ce47a403">dims</a> {0}</td></tr>
+<tr class="memdesc:ae928033d53b50b42cecac5f6ce47a403"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cell counts per axis.  <br /></td></tr>
+<tr class="separator:ae928033d53b50b42cecac5f6ce47a403"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61e773770f310329e9b99ceaa7eeca4c" id="r_a61e773770f310329e9b99ceaa7eeca4c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1SimGrid.html#a61e773770f310329e9b99ceaa7eeca4c">cellSize</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:a61e773770f310329e9b99ceaa7eeca4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cell size in world units (== SPH support radius).  <br /></td></tr>
+<tr class="separator:a61e773770f310329e9b99ceaa7eeca4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Uniform grid used for neighbor queries. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a8401ec4e7d4cfd382dea4bb77f59d902" name="a8401ec4e7d4cfd382dea4bb77f59d902"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8401ec4e7d4cfd382dea4bb77f59d902">&#9670;&#160;</a></span>cellCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a> eve::fluids::SimGrid::cellCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cell count. </p>
+<dl class="section return"><dt>Returns</dt><dd>dims.x * dims.y * dims.z. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1fluids_1_1SimGrid.html#ae928033d53b50b42cecac5f6ce47a403">dims</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1fluids_1_1FluidSimulation.html#a503a211ff66f542cfd99ecb42cbb4248">eve::fluids::FluidSimulation::setSdf()</a>.</p>
+
+</div>
+</div>
+<a id="add7833ac67e1643f991927adc73d5f96" name="add7833ac67e1643f991927adc73d5f96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add7833ac67e1643f991927adc73d5f96">&#9670;&#160;</a></span>cellIndex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a> eve::fluids::SimGrid::cellIndex </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a>&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a>&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a>&#160;</td>
+          <td class="paramname"><em>z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cell index. </p>
+<dl class="section return"><dt>Returns</dt><dd>flat index of cell (x,y,z); caller guarantees bounds. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1fluids_1_1SimGrid.html#ae928033d53b50b42cecac5f6ce47a403">dims</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="acea2f20759a839098ff668f0a2fe6b9e" name="acea2f20759a839098ff668f0a2fe6b9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acea2f20759a839098ff668f0a2fe6b9e">&#9670;&#160;</a></span>cellOf()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::ivec3 eve::fluids::SimGrid::cellOf </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>p</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cell of. </p>
+<dl class="section return"><dt>Returns</dt><dd>clamped cell coordinate of a world position. </dd></dl>
+
+<p class="reference">References <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="structeve_1_1fluids_1_1SimGrid.html#a61e773770f310329e9b99ceaa7eeca4c">cellSize</a>, <a class="el" href="structeve_1_1fluids_1_1SimGrid.html#ae928033d53b50b42cecac5f6ce47a403">dims</a>, <a class="el" href="structeve_1_1fluids_1_1SimGrid.html#abe8f3cd2d9613e2c4e4c277b66766318">origin</a>, and <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.</p>
+
+</div>
+</div>
+<a id="a4f7d909ebec82f151782caf3dee97839" name="a4f7d909ebec82f151782caf3dee97839"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f7d909ebec82f151782caf3dee97839">&#9670;&#160;</a></span>inBounds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">bool</a> eve::fluids::SimGrid::inBounds </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a>&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a>&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">int</a>&#160;</td>
+          <td class="paramname"><em>z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>In bounds. </p>
+<dl class="section return"><dt>Returns</dt><dd>true when the cell coordinate is inside the grid. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1fluids_1_1SimGrid.html#ae928033d53b50b42cecac5f6ce47a403">dims</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a5be1bb5ddcdfe15edb391c12f3897112" name="a5be1bb5ddcdfe15edb391c12f3897112"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5be1bb5ddcdfe15edb391c12f3897112">&#9670;&#160;</a></span>make()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1fluids_1_1SimGrid.html">SimGrid</a> eve::fluids::SimGrid::make </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">const</a> <a class="el" href="classeve_1_1fluids_1_1MeshSdf.html">MeshSdf</a> &amp;&#160;</td>
+          <td class="paramname"><em>sdf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a>&#160;</td>
+          <td class="paramname"><em>cellSize</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Build a grid covering the SDF domain plus one cell of padding. </p>
+
+<p class="reference">References <a class="el" href="PixelWorld_8cpp.html#afd5d8ae03d127bc059a76d4629cf7f6b">cells</a>, <a class="el" href="classeve_1_1fluids_1_1MeshSdf.html#a115eaeacac878302b8e5cd283bbf9248">eve::fluids::MeshSdf::cellSize</a>, <a class="el" href="structeve_1_1fluids_1_1SimGrid.html#a61e773770f310329e9b99ceaa7eeca4c">cellSize</a>, <a class="el" href="classeve_1_1fluids_1_1MeshSdf.html#a05f1176adc865fce0b5bc4d591c93e5f">eve::fluids::MeshSdf::dims</a>, <a class="el" href="PoisonCloud_8cpp.html#a1a8824054e488441c39a48434d2c45d1">extent</a>, and <a class="el" href="classeve_1_1fluids_1_1MeshSdf.html#a1d135f615d004fc5a2ead9c5021dcf84">eve::fluids::MeshSdf::origin</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1fluids_1_1FluidSimulator.html#a382665a0a8fc36a440ccfaf8b5d62ad2">eve::fluids::FluidSimulator::setSdf()</a>, <a class="el" href="classeve_1_1fluids_1_1FluidSimulation.html#a503a211ff66f542cfd99ecb42cbb4248">eve::fluids::FluidSimulation::setSdf()</a>, and <a class="el" href="classeve_1_1fluids_1_1FluidSimulator.html#a94d3d9e050861a6a12bcf26b049a8085">eve::fluids::FluidSimulator::setSupportRadius()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a61e773770f310329e9b99ceaa7eeca4c" name="a61e773770f310329e9b99ceaa7eeca4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61e773770f310329e9b99ceaa7eeca4c">&#9670;&#160;</a></span>cellSize</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">float</a> eve::fluids::SimGrid::cellSize = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cell size in world units (== SPH support radius). </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1fluids_1_1SimGrid.html#acea2f20759a839098ff668f0a2fe6b9e">cellOf()</a>, and <a class="el" href="structeve_1_1fluids_1_1SimGrid.html#a5be1bb5ddcdfe15edb391c12f3897112">make()</a>.</p>
+
+</div>
+</div>
+<a id="ae928033d53b50b42cecac5f6ce47a403" name="ae928033d53b50b42cecac5f6ce47a403"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae928033d53b50b42cecac5f6ce47a403">&#9670;&#160;</a></span>dims</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::ivec3 eve::fluids::SimGrid::dims {0}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cell counts per axis. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1fluids_1_1SimGrid.html#a8401ec4e7d4cfd382dea4bb77f59d902">cellCount()</a>, <a class="el" href="structeve_1_1fluids_1_1SimGrid.html#add7833ac67e1643f991927adc73d5f96">cellIndex()</a>, <a class="el" href="structeve_1_1fluids_1_1SimGrid.html#acea2f20759a839098ff668f0a2fe6b9e">cellOf()</a>, and <a class="el" href="structeve_1_1fluids_1_1SimGrid.html#a4f7d909ebec82f151782caf3dee97839">inBounds()</a>.</p>
+
+</div>
+</div>
+<a id="abe8f3cd2d9613e2c4e4c277b66766318" name="abe8f3cd2d9613e2c4e4c277b66766318"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe8f3cd2d9613e2c4e4c277b66766318">&#9670;&#160;</a></span>origin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 eve::fluids::SimGrid::origin {0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>World position of cell (0,0,0). </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1fluids_1_1SimGrid.html#acea2f20759a839098ff668f0a2fe6b9e">cellOf()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/fluids/<a class="el" href="FluidSimulation_8h.html">FluidSimulation.h</a></li>
+<li>src/modules/fluids/<a class="el" href="FluidSdf_8cpp.html">FluidSdf.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

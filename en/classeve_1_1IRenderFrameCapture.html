@@ -1,0 +1,391 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::IRenderFrameCapture Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="classeve_1_1IRenderFrameCapture.html">IRenderFrameCapture</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
+<a href="classeve_1_1IRenderFrameCapture-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::IRenderFrameCapture Class Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Single-provider frame observation boundary, independent of graphics headers. @thread Engine main thread only; no callbacks or scripts are invoked by operations. @lifetime Query the provider for each tool call; snapshots retain owning CPU leases.  
+ <a href="classeve_1_1IRenderFrameCapture.html#details">More...</a></p>
+
+<p><code>#include &lt;FrameCapture.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::IRenderFrameCapture:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1IRenderFrameCapture.png" usemap="#eve::IRenderFrameCapture_map" alt=""/>
+  <map id="eve::IRenderFrameCapture_map" name="eve::IRenderFrameCapture_map">
+<area href="classeve_1_1FrameCaptureStore.html" title="Graphics-owned state machine and immutable CPU snapshot authority. @thread Main-thread only; supplied..." alt="eve::FrameCaptureStore" shape="rect" coords="0,56,164,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a9592c81d339acd26e9d76d9534321eb3" id="r_a9592c81d339acd26e9d76d9534321eb3"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IRenderFrameCapture.html#a9592c81d339acd26e9d76d9534321eb3">~IRenderFrameCapture</a> ()=default</td></tr>
+<tr class="memdesc:a9592c81d339acd26e9d76d9534321eb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy the service after withdrawing its registration.  <br /></td></tr>
+<tr class="separator:a9592c81d339acd26e9d76d9534321eb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ea505fdca08a864df2547027591e48c" id="r_a4ea505fdca08a864df2547027591e48c"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="structeve_1_1FrameCaptureCapabilities.html">FrameCaptureCapabilities</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IRenderFrameCapture.html#a4ea505fdca08a864df2547027591e48c">capabilities</a> () const =0</td></tr>
+<tr class="memdesc:a4ea505fdca08a864df2547027591e48c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inspect backend support, without GPU work.  <br /></td></tr>
+<tr class="separator:a4ea505fdca08a864df2547027591e48c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25f862765008cadbd5007af15d25c607" id="r_a25f862765008cadbd5007af15d25c607"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IRenderFrameCapture.html#a25f862765008cadbd5007af15d25c607">request</a> (<a class="el" href="structeve_1_1FrameCaptureRequest.html">FrameCaptureRequest</a> request)=0</td></tr>
+<tr class="memdesc:a25f862765008cadbd5007af15d25c607"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue next normal frame. @cost Readback scales with selected pixel count, once per request.  <br /></td></tr>
+<tr class="separator:a25f862765008cadbd5007af15d25c607"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f7c5ba3493a264ff20c0110d14e2d2d" id="r_a1f7c5ba3493a264ff20c0110d14e2d2d"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1FrameCaptureSnapshot.html">FrameCaptureSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IRenderFrameCapture.html#a1f7c5ba3493a264ff20c0110d14e2d2d">snapshot</a> (std::string_view <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>)=0</td></tr>
+<tr class="memdesc:a1f7c5ba3493a264ff20c0110d14e2d2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inspect an immutable CPU snapshot; never waits on a GPU fence.  <br /></td></tr>
+<tr class="separator:a1f7c5ba3493a264ff20c0110d14e2d2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d2165a1de777c02fb0f562aeff31c90" id="r_a6d2165a1de777c02fb0f562aeff31c90"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve.html#a1f4b1bdca6668a5fc725d242f35fd208">FrameCapturePhase</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IRenderFrameCapture.html#a6d2165a1de777c02fb0f562aeff31c90">release</a> (std::string_view <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>)=0</td></tr>
+<tr class="memdesc:a6d2165a1de777c02fb0f562aeff31c90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel or release a token; in-flight resources remain backend-owned until safe.  <br /></td></tr>
+<tr class="separator:a6d2165a1de777c02fb0f562aeff31c90"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8f9695eb8e75fb75a61a5e8c3e2e8421" id="r_a8f9695eb8e75fb75a61a5e8c3e2e8421"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IRenderFrameCapture.html#a8f9695eb8e75fb75a61a5e8c3e2e8421">invalidate</a> ()=0</td></tr>
+<tr class="memdesc:a8f9695eb8e75fb75a61a5e8c3e2e8421"><td class="mdescLeft">&#160;</td><td class="mdescRight">Invalidate all tokens on provider or game generation changes.  <br /></td></tr>
+<tr class="separator:a8f9695eb8e75fb75a61a5e8c3e2e8421"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:a36c283ab4ee7571c5fa4b3218866561f" id="r_a36c283ab4ee7571c5fa4b3218866561f"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1IRenderFrameCapture.html#a36c283ab4ee7571c5fa4b3218866561f">capabilityName</a> = &quot;IRenderFrameCapture&quot;</td></tr>
+<tr class="separator:a36c283ab4ee7571c5fa4b3218866561f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Single-provider frame observation boundary, independent of graphics headers. @thread Engine main thread only; no callbacks or scripts are invoked by operations. @lifetime Query the provider for each tool call; snapshots retain owning CPU leases. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a9592c81d339acd26e9d76d9534321eb3" name="a9592c81d339acd26e9d76d9534321eb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9592c81d339acd26e9d76d9534321eb3">&#9670;&#160;</a></span>~IRenderFrameCapture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual eve::IRenderFrameCapture::~IRenderFrameCapture </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Destroy the service after withdrawing its registration. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a4ea505fdca08a864df2547027591e48c" name="a4ea505fdca08a864df2547027591e48c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ea505fdca08a864df2547027591e48c">&#9670;&#160;</a></span>capabilities()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="structeve_1_1FrameCaptureCapabilities.html">FrameCaptureCapabilities</a> eve::IRenderFrameCapture::capabilities </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Inspect backend support, without GPU work. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1FrameCaptureStore.html#aa6d574f90b10b2c02475df15309f62a2">eve::FrameCaptureStore</a>.</p>
+
+</div>
+</div>
+<a id="a8f9695eb8e75fb75a61a5e8c3e2e8421" name="a8f9695eb8e75fb75a61a5e8c3e2e8421"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f9695eb8e75fb75a61a5e8c3e2e8421">&#9670;&#160;</a></span>invalidate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void eve::IRenderFrameCapture::invalidate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Invalidate all tokens on provider or game generation changes. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1FrameCaptureStore.html#a8d29a391c3e489c0fcc54a6598c5cf4d">eve::FrameCaptureStore</a>.</p>
+
+</div>
+</div>
+<a id="a6d2165a1de777c02fb0f562aeff31c90" name="a6d2165a1de777c02fb0f562aeff31c90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d2165a1de777c02fb0f562aeff31c90">&#9670;&#160;</a></span>release()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve.html#a1f4b1bdca6668a5fc725d242f35fd208">FrameCapturePhase</a> &gt; eve::IRenderFrameCapture::release </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>token</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cancel or release a token; in-flight resources remain backend-owned until safe. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1FrameCaptureStore.html#ac6f5acf977b871f37df9c7e03ea8d315">eve::FrameCaptureStore</a>.</p>
+
+</div>
+</div>
+<a id="a25f862765008cadbd5007af15d25c607" name="a25f862765008cadbd5007af15d25c607"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25f862765008cadbd5007af15d25c607">&#9670;&#160;</a></span>request()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::IRenderFrameCapture::request </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1FrameCaptureRequest.html">FrameCaptureRequest</a>&#160;</td>
+          <td class="paramname"><em>request</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Queue next normal frame. @cost Readback scales with selected pixel count, once per request. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1FrameCaptureStore.html#a6ca97ccd224215ac5a65ed658a3320d1">eve::FrameCaptureStore</a>.</p>
+
+</div>
+</div>
+<a id="a1f7c5ba3493a264ff20c0110d14e2d2d" name="a1f7c5ba3493a264ff20c0110d14e2d2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f7c5ba3493a264ff20c0110d14e2d2d">&#9670;&#160;</a></span>snapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1FrameCaptureSnapshot.html">FrameCaptureSnapshot</a> &gt; eve::IRenderFrameCapture::snapshot </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>token</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Inspect an immutable CPU snapshot; never waits on a GPU fence. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1FrameCaptureStore.html#aaad2d9739da7f398ae0d69261a688098">eve::FrameCaptureStore</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a36c283ab4ee7571c5fa4b3218866561f" name="a36c283ab4ee7571c5fa4b3218866561f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36c283ab4ee7571c5fa4b3218866561f">&#9670;&#160;</a></span>capabilityName</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr const char* eve::IRenderFrameCapture::capabilityName = &quot;IRenderFrameCapture&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/engine/common/<a class="el" href="FrameCapture_8h.html">FrameCapture.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

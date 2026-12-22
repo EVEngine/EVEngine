@@ -1,0 +1,246 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::combat::MeleeShape Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1combat.html">combat</a></li><li class="navelem"><a class="el" href="structeve_1_1combat_1_1MeleeShape.html">MeleeShape</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1combat_1_1MeleeShape-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::combat::MeleeShape Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning geometry definition referenced by a stable hitbox or hurtbox id.  
+ <a href="structeve_1_1combat_1_1MeleeShape.html#details">More...</a></p>
+
+<p><code>#include &lt;MeleeHit.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a265cb696901da17533a916d59e845615" id="r_a265cb696901da17533a916d59e845615"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1MeleeShape.html#a265cb696901da17533a916d59e845615">validate</a> () const</td></tr>
+<tr class="memdesc:a265cb696901da17533a916d59e845615"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reject non-finite or non-positive dimensions.  <br /></td></tr>
+<tr class="separator:a265cb696901da17533a916d59e845615"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a5dd9732aebeb730df839bfb9dc0569be" id="r_a5dd9732aebeb730df839bfb9dc0569be"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1combat.html#aaf049a02f7eb9aaea29b1c4c5541421c">MeleeShapeKind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1MeleeShape.html#a5dd9732aebeb730df839bfb9dc0569be">kind</a> = <a class="el" href="namespaceeve_1_1combat.html#aaf049a02f7eb9aaea29b1c4c5541421cab7095f057db3fefa7325ad93a04e14fd">MeleeShapeKind::Sphere</a></td></tr>
+<tr class="separator:a5dd9732aebeb730df839bfb9dc0569be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ade690141b09b5ff3d1e88a1066062685" id="r_ade690141b09b5ff3d1e88a1066062685"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1MeleeShape.html#ade690141b09b5ff3d1e88a1066062685">radius</a> = 0.0</td></tr>
+<tr class="separator:ade690141b09b5ff3d1e88a1066062685"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad542ad8f19aea7801a8621e6cc55970d" id="r_ad542ad8f19aea7801a8621e6cc55970d"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1combat_1_1MeleeShape.html#ad542ad8f19aea7801a8621e6cc55970d">halfHeight</a> = 0.0</td></tr>
+<tr class="separator:ad542ad8f19aea7801a8621e6cc55970d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning geometry definition referenced by a stable hitbox or hurtbox id. </p>
+<p>Capsule axis is local +Y from <code>center - (0, halfHeight, 0)</code> to <code>center + (0, halfHeight, 0)</code> after the authored world pose is applied. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a265cb696901da17533a916d59e845615" name="a265cb696901da17533a916d59e845615"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a265cb696901da17533a916d59e845615">&#9670;&#160;</a></span>validate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::combat::MeleeShape::validate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reject non-finite or non-positive dimensions. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1combat.html#aaf049a02f7eb9aaea29b1c4c5541421ca4880c0f12c06dd6d142e7a40b041bf1a">eve::combat::Capsule</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1combat_1_1MeleeShape.html#ad542ad8f19aea7801a8621e6cc55970d">halfHeight</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1combat_1_1MeleeShape.html#a5dd9732aebeb730df839bfb9dc0569be">kind</a>, <a class="el" href="structeve_1_1combat_1_1MeleeShape.html#ade690141b09b5ff3d1e88a1066062685">radius</a>, <a class="el" href="namespaceeve_1_1combat.html#aaf049a02f7eb9aaea29b1c4c5541421cab7095f057db3fefa7325ad93a04e14fd">eve::combat::Sphere</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1combat_1_1MeleeHurtboxDefinition.html#a7ca2a41822d974452c2bc3adbd103792">eve::combat::MeleeHurtboxDefinition::validate()</a>, and <a class="el" href="structeve_1_1combat_1_1MeleeHitboxDefinition.html#a5d3940177f8b7cf8171146b42bba18a3">eve::combat::MeleeHitboxDefinition::validate()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="ad542ad8f19aea7801a8621e6cc55970d" name="ad542ad8f19aea7801a8621e6cc55970d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad542ad8f19aea7801a8621e6cc55970d">&#9670;&#160;</a></span>halfHeight</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::combat::MeleeShape::halfHeight = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1combat_1_1MeleeShape.html#a265cb696901da17533a916d59e845615">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a5dd9732aebeb730df839bfb9dc0569be" name="a5dd9732aebeb730df839bfb9dc0569be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5dd9732aebeb730df839bfb9dc0569be">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1combat.html#aaf049a02f7eb9aaea29b1c4c5541421c">MeleeShapeKind</a> eve::combat::MeleeShape::kind = <a class="el" href="namespaceeve_1_1combat.html#aaf049a02f7eb9aaea29b1c4c5541421cab7095f057db3fefa7325ad93a04e14fd">MeleeShapeKind::Sphere</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1combat_1_1MeleeShape.html#a265cb696901da17533a916d59e845615">validate()</a>.</p>
+
+</div>
+</div>
+<a id="ade690141b09b5ff3d1e88a1066062685" name="ade690141b09b5ff3d1e88a1066062685"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade690141b09b5ff3d1e88a1066062685">&#9670;&#160;</a></span>radius</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::combat::MeleeShape::radius = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1combat_1_1MeleeShape.html#a265cb696901da17533a916d59e845615">validate()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/combat/<a class="el" href="MeleeHit_8h.html">MeleeHit.h</a></li>
+<li>src/modules/combat/<a class="el" href="MeleeHit_8cpp.html">MeleeHit.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

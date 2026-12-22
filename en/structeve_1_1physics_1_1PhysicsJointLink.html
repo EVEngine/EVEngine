@@ -1,0 +1,403 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::physics::PhysicsJointLink Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics.html">physics</a></li><li class="navelem"><a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html">PhysicsJointLink</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1physics_1_1PhysicsJointLink-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::physics::PhysicsJointLink Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Generation-qualified relationship between a <a class="el" href="classeve_1_1physics_1_1World3D.html" title="Box3D rigid-body world. Script coordinates are meters (Box3D native), unlike 2D World which uses pixe...">World3D</a> and one joint.  
+ <a href="structeve_1_1physics_1_1PhysicsJointLink.html#details">More...</a></p>
+
+<p><code>#include &lt;PhysicsLink.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a871c5527117e7caf8feb9191a43d06c3" id="r_a871c5527117e7caf8feb9191a43d06c3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a871c5527117e7caf8feb9191a43d06c3">isValid</a> () const noexcept</td></tr>
+<tr class="memdesc:a871c5527117e7caf8feb9191a43d06c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether both encoded handle values are non-invalid.  <br /></td></tr>
+<tr class="separator:a871c5527117e7caf8feb9191a43d06c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a574b9d93608ffe35e29c00e8070d1854" id="r_a574b9d93608ffe35e29c00e8070d1854"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a510aff326252c231bf92f85e6d687fc9">eve::ResultRef</a>&lt; <a class="el" href="classeve_1_1physics_1_1Joint2D.html">Joint2D</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a574b9d93608ffe35e29c00e8070d1854">resolve</a> (<a class="el" href="classeve_1_1physics_1_1World.html">World</a> &amp;<a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a36cdbea728dba85a00b07b0037021ba1">world</a>) const</td></tr>
+<tr class="memdesc:a574b9d93608ffe35e29c00e8070d1854"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow a planar joint synchronously on its simulation thread; stale owner/generation rejects.  <br /></td></tr>
+<tr class="separator:a574b9d93608ffe35e29c00e8070d1854"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b470df56455df0c48164402015c3d6d" id="r_a4b470df56455df0c48164402015c3d6d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1physics_1_1Joint3D.html">Joint3D</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a4b470df56455df0c48164402015c3d6d">resolve</a> (<a class="el" href="classeve_1_1physics_1_1World3D.html">World3D</a> &amp;<a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a36cdbea728dba85a00b07b0037021ba1">world</a>) const</td></tr>
+<tr class="memdesc:a4b470df56455df0c48164402015c3d6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolves a live joint or returns StaleHandle.  <br /></td></tr>
+<tr class="separator:a4b470df56455df0c48164402015c3d6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a421b7d81184b9f2f906027038999ae2d" id="r_a421b7d81184b9f2f906027038999ae2d"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html">PhysicsJointLink</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a421b7d81184b9f2f906027038999ae2d">attach</a> (<a class="el" href="namespaceeve_1_1physics.html#acfb417bf113fda3ce332253c1cd30cd4">PhysicsWorldHandle</a> <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a36cdbea728dba85a00b07b0037021ba1">world</a>, <a class="el" href="namespaceeve_1_1physics.html#ae9a01f3ceda5dd6ab7c8e780116567c3">PhysicsJointHandle</a> <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#aa44db649325bb27a0ccf03e2c150f026">joint</a>)</td></tr>
+<tr class="memdesc:a421b7d81184b9f2f906027038999ae2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a joint link candidate; ownership is checked by <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a574b9d93608ffe35e29c00e8070d1854" title="Borrow a planar joint synchronously on its simulation thread; stale owner/generation rejects.">resolve()</a>.  <br /></td></tr>
+<tr class="separator:a421b7d81184b9f2f906027038999ae2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7d9d40250520f2b9033c718f25533b3" id="r_ae7d9d40250520f2b9033c718f25533b3"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html">PhysicsJointLink</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#ae7d9d40250520f2b9033c718f25533b3">fromJoint</a> (const <a class="el" href="classeve_1_1physics_1_1Joint3D.html">Joint3D</a> &amp;<a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#aa44db649325bb27a0ccf03e2c150f026">joint</a>)</td></tr>
+<tr class="memdesc:ae7d9d40250520f2b9033c718f25533b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a link from a live joint.  <br /></td></tr>
+<tr class="separator:ae7d9d40250520f2b9033c718f25533b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f9e55ee653430b22bc1344c9d1241f7" id="r_a2f9e55ee653430b22bc1344c9d1241f7"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html">PhysicsJointLink</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a2f9e55ee653430b22bc1344c9d1241f7">fromJoint</a> (const <a class="el" href="classeve_1_1physics_1_1Joint2D.html">Joint2D</a> &amp;<a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#aa44db649325bb27a0ccf03e2c150f026">joint</a>)</td></tr>
+<tr class="memdesc:a2f9e55ee653430b22bc1344c9d1241f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a world-qualified link from a live planar joint; no ownership transfer.  <br /></td></tr>
+<tr class="separator:a2f9e55ee653430b22bc1344c9d1241f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a36cdbea728dba85a00b07b0037021ba1" id="r_a36cdbea728dba85a00b07b0037021ba1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1physics.html#acfb417bf113fda3ce332253c1cd30cd4">PhysicsWorldHandle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a36cdbea728dba85a00b07b0037021ba1">world</a> = <a class="el" href="classeve_1_1RuntimeHandle.html#ad4f1ab6695f0eef5d1c5d84db3b2161a">PhysicsWorldHandle::invalid</a>()</td></tr>
+<tr class="separator:a36cdbea728dba85a00b07b0037021ba1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa44db649325bb27a0ccf03e2c150f026" id="r_aa44db649325bb27a0ccf03e2c150f026"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1physics.html#ae9a01f3ceda5dd6ab7c8e780116567c3">PhysicsJointHandle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#aa44db649325bb27a0ccf03e2c150f026">joint</a> = <a class="el" href="classeve_1_1RuntimeHandle.html#ad4f1ab6695f0eef5d1c5d84db3b2161a">PhysicsJointHandle::invalid</a>()</td></tr>
+<tr class="separator:aa44db649325bb27a0ccf03e2c150f026"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Generation-qualified relationship between a <a class="el" href="classeve_1_1physics_1_1World3D.html" title="Box3D rigid-body world. Script coordinates are meters (Box3D native), unlike 2D World which uses pixe...">World3D</a> and one joint. </p>
+<p>Joint links are invalidated before either attached body or the world is destroyed, so both destruction orders resolve as StaleHandle. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a421b7d81184b9f2f906027038999ae2d" name="a421b7d81184b9f2f906027038999ae2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a421b7d81184b9f2f906027038999ae2d">&#9670;&#160;</a></span>attach()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html">PhysicsJointLink</a> &gt; eve::physics::PhysicsJointLink::attach </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1physics.html#acfb417bf113fda3ce332253c1cd30cd4">PhysicsWorldHandle</a>&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1physics.html#ae9a01f3ceda5dd6ab7c8e780116567c3">PhysicsJointHandle</a>&#160;</td>
+          <td class="paramname"><em>joint</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a joint link candidate; ownership is checked by <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a574b9d93608ffe35e29c00e8070d1854" title="Borrow a planar joint synchronously on its simulation thread; stale owner/generation rejects.">resolve()</a>. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#aa44db649325bb27a0ccf03e2c150f026">joint</a>, and <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a36cdbea728dba85a00b07b0037021ba1">world</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#ae7d9d40250520f2b9033c718f25533b3">fromJoint()</a>.</p>
+
+</div>
+</div>
+<a id="a2f9e55ee653430b22bc1344c9d1241f7" name="a2f9e55ee653430b22bc1344c9d1241f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f9e55ee653430b22bc1344c9d1241f7">&#9670;&#160;</a></span>fromJoint() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html">PhysicsJointLink</a> &gt; eve::physics::PhysicsJointLink::fromJoint </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1physics_1_1Joint2D.html">Joint2D</a> &amp;&#160;</td>
+          <td class="paramname"><em>joint</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Create a world-qualified link from a live planar joint; no ownership transfer. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1physics_1_1Joint2D.html#a016b8f710ecccf566682b52e1ae6a4e2">eve::physics::Joint2D::isValid()</a>, and <a class="el" href="classeve_1_1physics_1_1World.html#abb4b2d06bc86e8ff7a9b113786cba61c">eve::physics::World::runtimeHandle()</a>.</p>
+
+</div>
+</div>
+<a id="ae7d9d40250520f2b9033c718f25533b3" name="ae7d9d40250520f2b9033c718f25533b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7d9d40250520f2b9033c718f25533b3">&#9670;&#160;</a></span>fromJoint() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html">PhysicsJointLink</a> &gt; eve::physics::PhysicsJointLink::fromJoint </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1physics_1_1Joint3D.html">Joint3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>joint</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Creates a link from a live joint. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a421b7d81184b9f2f906027038999ae2d">attach()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1RuntimeHandle.html#a3af61a1aadfc37cdd8611cc5c57526e2">eve::RuntimeHandle&lt; Tag &gt;::isValid()</a>, <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#aa44db649325bb27a0ccf03e2c150f026">joint</a>, and <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a36cdbea728dba85a00b07b0037021ba1">world</a>.</p>
+
+</div>
+</div>
+<a id="a871c5527117e7caf8feb9191a43d06c3" name="a871c5527117e7caf8feb9191a43d06c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a871c5527117e7caf8feb9191a43d06c3">&#9670;&#160;</a></span>isValid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::physics::PhysicsJointLink::isValid </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether both encoded handle values are non-invalid. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1RuntimeHandle.html#a3af61a1aadfc37cdd8611cc5c57526e2">eve::RuntimeHandle&lt; Tag &gt;::isValid()</a>, and <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a4b470df56455df0c48164402015c3d6d">resolve()</a>.</p>
+
+</div>
+</div>
+<a id="a574b9d93608ffe35e29c00e8070d1854" name="a574b9d93608ffe35e29c00e8070d1854"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a574b9d93608ffe35e29c00e8070d1854">&#9670;&#160;</a></span>resolve() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a510aff326252c231bf92f85e6d687fc9">ResultRef</a>&lt; <a class="el" href="classeve_1_1physics_1_1Joint2D.html">Joint2D</a> &gt; eve::physics::PhysicsJointLink::resolve </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World.html">World</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrow a planar joint synchronously on its simulation thread; stale owner/generation rejects. </p>
+<dl class="section return"><dt>Returns</dt><dd>Non-owning reference valid until joint/body/world destruction; no callbacks or reentry. </dd></dl>
+
+<p class="reference">References <a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>, and <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="a4b470df56455df0c48164402015c3d6d" name="a4b470df56455df0c48164402015c3d6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b470df56455df0c48164402015c3d6d">&#9670;&#160;</a></span>resolve() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1physics_1_1Joint3D.html">Joint3D</a> * &gt; eve::physics::PhysicsJointLink::resolve </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolves a live joint or returns StaleHandle. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a871c5527117e7caf8feb9191a43d06c3">isValid()</a>, <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#aa44db649325bb27a0ccf03e2c150f026">joint</a>, <a class="el" href="RoadPresetDocument_8cpp.html#a81c8a7a43eff63cf5a8f8bd49bfb2617">resolved</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a36cdbea728dba85a00b07b0037021ba1">world</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="aa44db649325bb27a0ccf03e2c150f026" name="aa44db649325bb27a0ccf03e2c150f026"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa44db649325bb27a0ccf03e2c150f026">&#9670;&#160;</a></span>joint</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1physics.html#ae9a01f3ceda5dd6ab7c8e780116567c3">PhysicsJointHandle</a> eve::physics::PhysicsJointLink::joint = <a class="el" href="classeve_1_1RuntimeHandle.html#ad4f1ab6695f0eef5d1c5d84db3b2161a">PhysicsJointHandle::invalid</a>()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a421b7d81184b9f2f906027038999ae2d">attach()</a>, <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#ae7d9d40250520f2b9033c718f25533b3">fromJoint()</a>, and <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a4b470df56455df0c48164402015c3d6d">resolve()</a>.</p>
+
+</div>
+</div>
+<a id="a36cdbea728dba85a00b07b0037021ba1" name="a36cdbea728dba85a00b07b0037021ba1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36cdbea728dba85a00b07b0037021ba1">&#9670;&#160;</a></span>world</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1physics.html#acfb417bf113fda3ce332253c1cd30cd4">PhysicsWorldHandle</a> eve::physics::PhysicsJointLink::world = <a class="el" href="classeve_1_1RuntimeHandle.html#ad4f1ab6695f0eef5d1c5d84db3b2161a">PhysicsWorldHandle::invalid</a>()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a421b7d81184b9f2f906027038999ae2d">attach()</a>, <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#ae7d9d40250520f2b9033c718f25533b3">fromJoint()</a>, and <a class="el" href="structeve_1_1physics_1_1PhysicsJointLink.html#a4b470df56455df0c48164402015c3d6d">resolve()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/physics/<a class="el" href="PhysicsLink_8h.html">PhysicsLink.h</a></li>
+<li>src/modules/physics/mechanics/<a class="el" href="mechanics_2Joint2D_8cpp.html">Joint2D.cpp</a></li>
+<li>src/modules/physics/<a class="el" href="PhysicsLink_8cpp.html">PhysicsLink.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

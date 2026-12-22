@@ -1,0 +1,445 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::map_spawn::SpatialSpawnFactory类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1map__spawn.html">map_spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1map__spawn_1_1SpatialSpawnFactory.html">SpatialSpawnFactory</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="classeve_1_1map__spawn_1_1SpatialSpawnFactory-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::map_spawn::SpatialSpawnFactory类 参考<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Atomic domain factory decorator that revalidates space immediately before domain publication. @ownership Shares actual domain factory/space; prepared tokens weak-observe this decorator's lifetime. @thread Simulation owner thread; no concurrent movement/navigation changes during a synchronous commit.  
+ <a href="classeve_1_1map__spawn_1_1SpatialSpawnFactory.html#details">更多...</a></p>
+
+<p><code>#include &lt;MapSpawnSpace.h&gt;</code></p>
+<div class="dynheader">
+类 eve::map_spawn::SpatialSpawnFactory 继承关系图:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1map__spawn_1_1SpatialSpawnFactory.png" usemap="#eve::map_5Fspawn::SpatialSpawnFactory_map" alt=""/>
+  <map id="eve::map_5Fspawn::SpatialSpawnFactory_map" name="eve::map_5Fspawn::SpatialSpawnFactory_map">
+<area href="classeve_1_1spawn_1_1ISpawnFactory.html" title="Domain-owned hidden creation service with a lifetime-scoped read-only composition identity." alt="eve::spawn::ISpawnFactory" shape="rect" coords="0,0,231,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__spawn_1_1SpatialSpawnFactory_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:acc76b2bc0a06f6f6de9bd784b0424b5f" id="r_acc76b2bc0a06f6f6de9bd784b0424b5f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1SpatialSpawnFactory.html#acc76b2bc0a06f6f6de9bd784b0424b5f">SpatialSpawnFactory</a> (std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html">spawn::ISpawnFactory</a> &gt; <a class="el" href="QuestGeneration_8cpp.html#a22d28998e6b1ab632c64a0d0c563e6a6">domain</a>, std::shared_ptr&lt; <a class="el" href="classeve_1_1map__spawn_1_1MapSpawnSpace.html">MapSpawnSpace</a> &gt; <a class="el" href="AnimPose_8cpp.html#ad79b24850c2567c9ce2f14f608fb5669">space</a>)</td></tr>
+<tr class="memdesc:acc76b2bc0a06f6f6de9bd784b0424b5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bind actual domain factory and map space; missing services fail operations explicitly.  <br /></td></tr>
+<tr class="separator:acc76b2bc0a06f6f6de9bd784b0424b5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf3cbefea48b82d923e5f17f0ae2c779" id="r_aaf3cbefea48b82d923e5f17f0ae2c779"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1SpatialSpawnFactory.html#aaf3cbefea48b82d923e5f17f0ae2c779">~SpatialSpawnFactory</a> () override</td></tr>
+<tr class="memdesc:aaf3cbefea48b82d923e5f17f0ae2c779"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel local unpublished tokens by revoking the decorator owner; never destroy units.  <br /></td></tr>
+<tr class="separator:aaf3cbefea48b82d923e5f17f0ae2c779"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fbfc459ec2b803ade5827a400a8b388" id="r_a0fbfc459ec2b803ade5827a400a8b388"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html">spawn::ISpawnFactory</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1SpatialSpawnFactory.html#a0fbfc459ec2b803ade5827a400a8b388">domainFactory</a> () const noexcept override</td></tr>
+<tr class="memdesc:a0fbfc459ec2b803ade5827a400a8b388"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the actual owned domain factory through nested decorators; self if no delegate is installed. @ownership Synchronous borrow under this decorator's lifetime, no callbacks/allocation or state changes.  <br /></td></tr>
+<tr class="separator:a0fbfc459ec2b803ade5827a400a8b388"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94a4121b5d4ea742f968867ded54daf1" id="r_a94a4121b5d4ea742f968867ded54daf1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1SpatialSpawnFactory.html#a94a4121b5d4ea742f968867ded54daf1">SpatialSpawnFactory</a> (const <a class="el" href="classeve_1_1map__spawn_1_1SpatialSpawnFactory.html">SpatialSpawnFactory</a> &amp;)=delete</td></tr>
+<tr class="separator:a94a4121b5d4ea742f968867ded54daf1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5acf09604d1b9968a5232849dca90cfa" id="r_a5acf09604d1b9968a5232849dca90cfa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map__spawn_1_1SpatialSpawnFactory.html">SpatialSpawnFactory</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1SpatialSpawnFactory.html#a5acf09604d1b9968a5232849dca90cfa">operator=</a> (const <a class="el" href="classeve_1_1map__spawn_1_1SpatialSpawnFactory.html">SpatialSpawnFactory</a> &amp;)=delete</td></tr>
+<tr class="separator:a5acf09604d1b9968a5232849dca90cfa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d52242fdec1197e7024ee6f3ec40866" id="r_a9d52242fdec1197e7024ee6f3ec40866"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1spawn.html#a35d73a8ec74f31eef2648b5a5b07a3a2">spawn::PrepareOutcome</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1SpatialSpawnFactory.html#a9d52242fdec1197e7024ee6f3ec40866">prepare</a> (const <a class="el" href="structeve_1_1spawn_1_1BatchRequest.html">spawn::BatchRequest</a> &amp;, std::span&lt; const <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> &gt;) override</td></tr>
+<tr class="memdesc:a9d52242fdec1197e7024ee6f3ec40866"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare actual domain transaction after current spatial admission. @cost Domain preparation plus bounded space checks, amortized per batch.  <br /></td></tr>
+<tr class="separator:a9d52242fdec1197e7024ee6f3ec40866"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada42d98debe815770ecabce33b4d71ee" id="r_ada42d98debe815770ecabce33b4d71ee"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1RemovalReceipt.html">spawn::RemovalReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__spawn_1_1SpatialSpawnFactory.html#ada42d98debe815770ecabce33b4d71ee">remove</a> (const <a class="el" href="structeve_1_1spawn_1_1RemovalRequest.html">spawn::RemovalRequest</a> &amp;) override</td></tr>
+<tr class="memdesc:ada42d98debe815770ecabce33b4d71ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delegate explicit cleanup to the actual domain owner. @cost Proportional to requested domain cleanup, amortized per detach.  <br /></td></tr>
+<tr class="separator:ada42d98debe815770ecabce33b4d71ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1spawn_1_1ISpawnFactory')"><img src="closed.png" alt="-"/>&#160;Public 成员函数 继承自 <a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html">eve::spawn::ISpawnFactory</a></td></tr>
+<tr class="memitem:a6551d92ec0b3929e72d6aaf9e168dd0d inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory" id="r_a6551d92ec0b3929e72d6aaf9e168dd0d"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html#a6551d92ec0b3929e72d6aaf9e168dd0d">~ISpawnFactory</a> ()=default</td></tr>
+<tr class="memdesc:a6551d92ec0b3929e72d6aaf9e168dd0d inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release the provider.  <br /></td></tr>
+<tr class="separator:a6551d92ec0b3929e72d6aaf9e168dd0d inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a418fc45ee1fb4d35fe5a58c90259fa2e inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory" id="r_a418fc45ee1fb4d35fe5a58c90259fa2e"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1spawn.html#a35d73a8ec74f31eef2648b5a5b07a3a2">PrepareOutcome</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html#a418fc45ee1fb4d35fe5a58c90259fa2e">prepare</a> (const <a class="el" href="structeve_1_1spawn_1_1BatchRequest.html">BatchRequest</a> &amp;<a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, std::span&lt; const <a class="el" href="structeve_1_1spawn_1_1Point.html">Point</a> &gt; <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>)=0</td></tr>
+<tr class="memdesc:a418fc45ee1fb4d35fe5a58c90259fa2e inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare hidden entities and projection storage; validate final spatial ownership. @cost Linear in batch size plus backend preparation, amortized per scheduled batch.  <br /></td></tr>
+<tr class="separator:a418fc45ee1fb4d35fe5a58c90259fa2e inherit pub_methods_classeve_1_1spawn_1_1ISpawnFactory"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Atomic domain factory decorator that revalidates space immediately before domain publication. @ownership Shares actual domain factory/space; prepared tokens weak-observe this decorator's lifetime. @thread Simulation owner thread; no concurrent movement/navigation changes during a synchronous commit. </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="acc76b2bc0a06f6f6de9bd784b0424b5f" name="acc76b2bc0a06f6f6de9bd784b0424b5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc76b2bc0a06f6f6de9bd784b0424b5f">&#9670;&#160;</a></span>SpatialSpawnFactory() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_spawn::SpatialSpawnFactory::SpatialSpawnFactory </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html">spawn::ISpawnFactory</a> &gt;&#160;</td>
+          <td class="paramname"><em>domain</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1map__spawn_1_1MapSpawnSpace.html">MapSpawnSpace</a> &gt;&#160;</td>
+          <td class="paramname"><em>space</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bind actual domain factory and map space; missing services fail operations explicitly. </p>
+
+<p class="reference">引用了 <a class="el" href="QuestGeneration_8cpp.html#a22d28998e6b1ab632c64a0d0c563e6a6">domain</a> , 以及 <a class="el" href="AnimPose_8cpp.html#ad79b24850c2567c9ce2f14f608fb5669">space</a>.</p>
+
+</div>
+</div>
+<a id="aaf3cbefea48b82d923e5f17f0ae2c779" name="aaf3cbefea48b82d923e5f17f0ae2c779"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf3cbefea48b82d923e5f17f0ae2c779">&#9670;&#160;</a></span>~SpatialSpawnFactory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_spawn::SpatialSpawnFactory::~SpatialSpawnFactory </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cancel local unpublished tokens by revoking the decorator owner; never destroy units. </p>
+
+</div>
+</div>
+<a id="a94a4121b5d4ea742f968867ded54daf1" name="a94a4121b5d4ea742f968867ded54daf1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94a4121b5d4ea742f968867ded54daf1">&#9670;&#160;</a></span>SpatialSpawnFactory() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_spawn::SpatialSpawnFactory::SpatialSpawnFactory </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__spawn_1_1SpatialSpawnFactory.html">SpatialSpawnFactory</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a0fbfc459ec2b803ade5827a400a8b388" name="a0fbfc459ec2b803ade5827a400a8b388"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0fbfc459ec2b803ade5827a400a8b388">&#9670;&#160;</a></span>domainFactory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html">spawn::ISpawnFactory</a> &amp; eve::map_spawn::SpatialSpawnFactory::domainFactory </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the actual owned domain factory through nested decorators; self if no delegate is installed. @ownership Synchronous borrow under this decorator's lifetime, no callbacks/allocation or state changes. </p>
+
+<p>重载 <a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html#a747edf7ad3ca886b4ac9d8fbf46155f8">eve::spawn::ISpawnFactory</a> .</p>
+
+</div>
+</div>
+<a id="a5acf09604d1b9968a5232849dca90cfa" name="a5acf09604d1b9968a5232849dca90cfa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5acf09604d1b9968a5232849dca90cfa">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map__spawn_1_1SpatialSpawnFactory.html">SpatialSpawnFactory</a> &amp; eve::map_spawn::SpatialSpawnFactory::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__spawn_1_1SpatialSpawnFactory.html">SpatialSpawnFactory</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9d52242fdec1197e7024ee6f3ec40866" name="a9d52242fdec1197e7024ee6f3ec40866"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d52242fdec1197e7024ee6f3ec40866">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1spawn.html#a35d73a8ec74f31eef2648b5a5b07a3a2">spawn::PrepareOutcome</a> &gt; eve::map_spawn::SpatialSpawnFactory::prepare </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1spawn_1_1BatchRequest.html">spawn::BatchRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> &gt;&#160;</td>
+          <td class="paramname"><em>positions</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare actual domain transaction after current spatial admission. @cost Domain preparation plus bounded space checks, amortized per batch. </p>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad5577819bdd3dadf2ce8cd0c265ff6b5">eve::InvariantViolation</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve_1_1spawn.html#a3dcefbf786f3ee0d632a16a728b1e14da35977b5b9dd557247c2b9ec1b7c1e198">eve::spawn::PlacementBlocked</a>, <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>, <a class="el" href="SpawnExportPanel_8cpp.html#a7379d6453da7786f3e836c4bc48f79fa">prepared</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="OceanRenderBindings_8cpp.html#a00731dc7fd8bbfebb1f9c2488b044f56">token</a>.</p>
+
+</div>
+</div>
+<a id="ada42d98debe815770ecabce33b4d71ee" name="ada42d98debe815770ecabce33b4d71ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada42d98debe815770ecabce33b4d71ee">&#9670;&#160;</a></span>remove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1spawn_1_1RemovalReceipt.html">spawn::RemovalReceipt</a> &gt; eve::map_spawn::SpatialSpawnFactory::remove </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1spawn_1_1RemovalRequest.html">spawn::RemovalRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Delegate explicit cleanup to the actual domain owner. @cost Proportional to requested domain cleanup, amortized per detach. </p>
+
+<p>实现了 <a class="el" href="classeve_1_1spawn_1_1ISpawnFactory.html#aee98808c5a3d8f1d766764fd557f5584">eve::spawn::ISpawnFactory</a>.</p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a> , 以及 <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>.</p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/map/spawn/<a class="el" href="MapSpawnSpace_8h.html">MapSpawnSpace.h</a></li>
+<li>src/modules/map/spawn/<a class="el" href="MapSpawnSpace_8cpp.html">MapSpawnSpace.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::action::ActionStateWindowBinding Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1action.html">action</a></li><li class="navelem"><a class="el" href="structeve_1_1action_1_1ActionStateWindowBinding.html">ActionStateWindowBinding</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1action_1_1ActionStateWindowBinding-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::action::ActionStateWindowBinding Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning validated state-window request authored on an action timeline.  
+ <a href="structeve_1_1action_1_1ActionStateWindowBinding.html#details">More...</a></p>
+
+<p><code>#include &lt;ActionStateWindowBlock.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a4c775466cf436581db2ecf8747402ccf" id="r_a4c775466cf436581db2ecf8747402ccf"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1action_1_1ActionStateWindowBinding.html">ActionStateWindowBinding</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionStateWindowBinding.html#a4c775466cf436581db2ecf8747402ccf">fromPayload</a> (std::string_view <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a> &amp;<a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>)</td></tr>
+<tr class="memdesc:a4c775466cf436581db2ecf8747402ccf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode one known state-window payload without mutating domain state.  <br /></td></tr>
+<tr class="separator:a4c775466cf436581db2ecf8747402ccf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ad9d599a87966d4be326608ef0ceabc0d" id="r_ad9d599a87966d4be326608ef0ceabc0d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1action.html#a8e7f0cd7be5f0e49e9c8317c401c8e7d">ActionStateWindowKind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionStateWindowBinding.html#ad9d599a87966d4be326608ef0ceabc0d">kind</a> = <a class="el" href="namespaceeve_1_1action.html#a8e7f0cd7be5f0e49e9c8317c401c8e7dae9fe6e01bf949ef0a6d1e5f7c2b21d6f">ActionStateWindowKind::Hitbox</a></td></tr>
+<tr class="separator:ad9d599a87966d4be326608ef0ceabc0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac279b0ff058b353e2d06c57733c7b33e" id="r_ac279b0ff058b353e2d06c57733c7b33e"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionStateWindowBinding.html#ac279b0ff058b353e2d06c57733c7b33e">resource</a></td></tr>
+<tr class="memdesc:ac279b0ff058b353e2d06c57733c7b33e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hitbox, input action, collision channel, cancel allow-list, or guard mode.  <br /></td></tr>
+<tr class="separator:ac279b0ff058b353e2d06c57733c7b33e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05d1637e6821a17b27de45c6f105be03" id="r_a05d1637e6821a17b27de45c6f105be03"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::size_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionStateWindowBinding.html#a05d1637e6821a17b27de45c6f105be03">targetIndex</a></td></tr>
+<tr class="memdesc:a05d1637e6821a17b27de45c6f105be03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional target index; absence selects <a class="el" href="structeve_1_1action_1_1ActionNotifyContext.html#a3c19182388305046b2cb5c4e9eeef2f5" title="Optional source entity; resolved by consumers at call time.">ActionNotifyContext::source</a>.  <br /></td></tr>
+<tr class="separator:a05d1637e6821a17b27de45c6f105be03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99819f0e015608320ceaf0e715ed22c2" id="r_a99819f0e015608320ceaf0e715ed22c2"><td class="memItemLeft" align="right" valign="top">std::int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1action_1_1ActionStateWindowBinding.html#a99819f0e015608320ceaf0e715ed22c2">priority</a> = 0</td></tr>
+<tr class="memdesc:a99819f0e015608320ceaf0e715ed22c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optional cancel priority; higher wins when multiple windows match.  <br /></td></tr>
+<tr class="separator:a99819f0e015608320ceaf0e715ed22c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning validated state-window request authored on an action timeline. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a4c775466cf436581db2ecf8747402ccf" name="a4c775466cf436581db2ecf8747402ccf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c775466cf436581db2ecf8747402ccf">&#9670;&#160;</a></span>fromPayload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1action_1_1ActionStateWindowBinding.html">ActionStateWindowBinding</a> &gt; eve::action::ActionStateWindowBinding::fromPayload </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html#a2d59a6ba7d844c2561c606a8973be87d">Value::Object</a> &amp;&#160;</td>
+          <td class="paramname"><em>payload</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Decode one known state-window payload without mutating domain state. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1action.html#a8e7f0cd7be5f0e49e9c8317c401c8e7daea4788705e6873b424c65e91c2846b19">eve::action::Cancel</a>, <a class="el" href="namespaceeve_1_1action.html#a8e7f0cd7be5f0e49e9c8317c401c8e7da4913319c9a5005ea461298471d34e099">eve::action::CollisionIgnore</a>, <a class="el" href="namespaceeve_1_1action.html#a8e7f0cd7be5f0e49e9c8317c401c8e7dad8929068f239cc2984d214ec4717cc5f">eve::action::Combo</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="namespaceeve_1_1action.html#a8e7f0cd7be5f0e49e9c8317c401c8e7da57cc9b210b0e3ff7b28013cec3d36acf">eve::action::Guard</a>, <a class="el" href="namespaceeve_1_1action.html#a8e7f0cd7be5f0e49e9c8317c401c8e7dae9fe6e01bf949ef0a6d1e5f7c2b21d6f">eve::action::Hitbox</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1action.html#a8e7f0cd7be5f0e49e9c8317c401c8e7da82145ecc95a62b61dcdb1df33454709c">eve::action::Invulnerability</a>, <a class="el" href="structeve_1_1action_1_1ActionStateWindowBinding.html#ad9d599a87966d4be326608ef0ceabc0d">kind</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#aa50532026e25d28aec12f8f0f8b0ebf5">payload</a>, <a class="el" href="structeve_1_1action_1_1ActionStateWindowBinding.html#a99819f0e015608320ceaf0e715ed22c2">priority</a>, <a class="el" href="structeve_1_1action_1_1ActionStateWindowBinding.html#ac279b0ff058b353e2d06c57733c7b33e">resource</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="structeve_1_1action_1_1ActionStateWindowBinding.html#a05d1637e6821a17b27de45c6f105be03">targetIndex</a>, and <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1action_1_1ActionNotifyRegistry.html#a240ff69f0a81ce1dd652698d9b5ff474">eve::action::ActionNotifyRegistry::validate()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="ad9d599a87966d4be326608ef0ceabc0d" name="ad9d599a87966d4be326608ef0ceabc0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9d599a87966d4be326608ef0ceabc0d">&#9670;&#160;</a></span>kind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1action.html#a8e7f0cd7be5f0e49e9c8317c401c8e7d">ActionStateWindowKind</a> eve::action::ActionStateWindowBinding::kind = <a class="el" href="namespaceeve_1_1action.html#a8e7f0cd7be5f0e49e9c8317c401c8e7dae9fe6e01bf949ef0a6d1e5f7c2b21d6f">ActionStateWindowKind::Hitbox</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1action_1_1ActionStateWindowBinding.html#a4c775466cf436581db2ecf8747402ccf">fromPayload()</a>.</p>
+
+</div>
+</div>
+<a id="a99819f0e015608320ceaf0e715ed22c2" name="a99819f0e015608320ceaf0e715ed22c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99819f0e015608320ceaf0e715ed22c2">&#9670;&#160;</a></span>priority</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::int32_t eve::action::ActionStateWindowBinding::priority = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Optional cancel priority; higher wins when multiple windows match. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1action_1_1ActionStateWindowBinding.html#a4c775466cf436581db2ecf8747402ccf">fromPayload()</a>.</p>
+
+</div>
+</div>
+<a id="ac279b0ff058b353e2d06c57733c7b33e" name="ac279b0ff058b353e2d06c57733c7b33e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac279b0ff058b353e2d06c57733c7b33e">&#9670;&#160;</a></span>resource</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::action::ActionStateWindowBinding::resource</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Hitbox, input action, collision channel, cancel allow-list, or guard mode. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1action_1_1ActionStateWindowBinding.html#a4c775466cf436581db2ecf8747402ccf">fromPayload()</a>.</p>
+
+</div>
+</div>
+<a id="a05d1637e6821a17b27de45c6f105be03" name="a05d1637e6821a17b27de45c6f105be03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05d1637e6821a17b27de45c6f105be03">&#9670;&#160;</a></span>targetIndex</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;std::size_t&gt; eve::action::ActionStateWindowBinding::targetIndex</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Optional target index; absence selects <a class="el" href="structeve_1_1action_1_1ActionNotifyContext.html#a3c19182388305046b2cb5c4e9eeef2f5" title="Optional source entity; resolved by consumers at call time.">ActionNotifyContext::source</a>. </p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1action_1_1ActionStateWindowBinding.html#a4c775466cf436581db2ecf8747402ccf">fromPayload()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/action/<a class="el" href="ActionStateWindowBlock_8h.html">ActionStateWindowBlock.h</a></li>
+<li>src/modules/action/<a class="el" href="ActionStateWindowBlock_8cpp.html">ActionStateWindowBlock.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::climbing::ClimbingAnchorReservation Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1climbing.html">climbing</a></li><li class="navelem"><a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html">ClimbingAnchorReservation</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1climbing_1_1ClimbingAnchorReservation-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::climbing::ClimbingAnchorReservation Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning reservation credential; release validates every field.  
+ <a href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#details">More...</a></p>
+
+<p><code>#include &lt;ClimbingAnchorGraph.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ad814d88dc87f8315bb915d2af3b9154a" id="r_ad814d88dc87f8315bb915d2af3b9154a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1climbing.html#a7a9a7a94dd0f6f260ee813c7e0269ca1">ClimbingAnchorReservationId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#ad814d88dc87f8315bb915d2af3b9154a">id</a> = <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#aa0953a6ce6374a85a399e06ef11db5ce">ClimbingAnchorReservationId::zero</a>()</td></tr>
+<tr class="separator:ad814d88dc87f8315bb915d2af3b9154a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef07400c980e5b14b7a0c7ace250293e" id="r_aef07400c980e5b14b7a0c7ace250293e"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#aef07400c980e5b14b7a0c7ace250293e">graphGeneration</a> = 0</td></tr>
+<tr class="separator:aef07400c980e5b14b7a0c7ace250293e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d8c7ddbcb5739e1d0b629b1a6f99a8c" id="r_a5d8c7ddbcb5739e1d0b629b1a6f99a8c"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#a5d8c7ddbcb5739e1d0b629b1a6f99a8c">claimGeneration</a> = 0</td></tr>
+<tr class="separator:a5d8c7ddbcb5739e1d0b629b1a6f99a8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a288e47fa05ade723e7a14c6f1402df57" id="r_a288e47fa05ade723e7a14c6f1402df57"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#a288e47fa05ade723e7a14c6f1402df57">nodeId</a></td></tr>
+<tr class="separator:a288e47fa05ade723e7a14c6f1402df57"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21700ffb2b6d3ec181029365674fc0cd" id="r_a21700ffb2b6d3ec181029365674fc0cd"><td class="memItemLeft" align="right" valign="top">std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#a21700ffb2b6d3ec181029365674fc0cd">slot</a> = 0</td></tr>
+<tr class="separator:a21700ffb2b6d3ec181029365674fc0cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6106ac2521a5f4acbd217d0b9567c997" id="r_a6106ac2521a5f4acbd217d0b9567c997"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorOccupant.html">ClimbingAnchorOccupant</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#a6106ac2521a5f4acbd217d0b9567c997">occupant</a></td></tr>
+<tr class="separator:a6106ac2521a5f4acbd217d0b9567c997"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning reservation credential; release validates every field. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a5d8c7ddbcb5739e1d0b629b1a6f99a8c" name="a5d8c7ddbcb5739e1d0b629b1a6f99a8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d8c7ddbcb5739e1d0b629b1a6f99a8c">&#9670;&#160;</a></span>claimGeneration</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::climbing::ClimbingAnchorReservation::claimGeneration = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#ae97eedbd83531fd73aec2da393ca90ca">eve::climbing::ClimbingAnchorGraphInstance::restoreReservation()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a42029b1cee0bcdca55fd8e3c04c423c1">eve::climbing::ClimbingAnchorGraphInstance::transferReservation()</a>, and <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a893cf9ed68ee6b99a38dd8235269ce88">eve::climbing::ClimbingAnchorGraphInstance::validateReservation()</a>.</p>
+
+</div>
+</div>
+<a id="aef07400c980e5b14b7a0c7ace250293e" name="aef07400c980e5b14b7a0c7ace250293e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef07400c980e5b14b7a0c7ace250293e">&#9670;&#160;</a></span>graphGeneration</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::climbing::ClimbingAnchorReservation::graphGeneration = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#ae97eedbd83531fd73aec2da393ca90ca">eve::climbing::ClimbingAnchorGraphInstance::restoreReservation()</a>, and <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a893cf9ed68ee6b99a38dd8235269ce88">eve::climbing::ClimbingAnchorGraphInstance::validateReservation()</a>.</p>
+
+</div>
+</div>
+<a id="ad814d88dc87f8315bb915d2af3b9154a" name="ad814d88dc87f8315bb915d2af3b9154a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad814d88dc87f8315bb915d2af3b9154a">&#9670;&#160;</a></span>id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1climbing.html#a7a9a7a94dd0f6f260ee813c7e0269ca1">ClimbingAnchorReservationId</a> eve::climbing::ClimbingAnchorReservation::id = <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#aa0953a6ce6374a85a399e06ef11db5ce">ClimbingAnchorReservationId::zero</a>()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a596824d81f0e35c165ecfaccda7c6039">eve::climbing::ClimbingAnchorGraphInstance::release()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#ae97eedbd83531fd73aec2da393ca90ca">eve::climbing::ClimbingAnchorGraphInstance::restoreReservation()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a42029b1cee0bcdca55fd8e3c04c423c1">eve::climbing::ClimbingAnchorGraphInstance::transferReservation()</a>, and <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a893cf9ed68ee6b99a38dd8235269ce88">eve::climbing::ClimbingAnchorGraphInstance::validateReservation()</a>.</p>
+
+</div>
+</div>
+<a id="a288e47fa05ade723e7a14c6f1402df57" name="a288e47fa05ade723e7a14c6f1402df57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a288e47fa05ade723e7a14c6f1402df57">&#9670;&#160;</a></span>nodeId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::climbing::ClimbingAnchorReservation::nodeId</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#ae97eedbd83531fd73aec2da393ca90ca">eve::climbing::ClimbingAnchorGraphInstance::restoreReservation()</a>, and <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a893cf9ed68ee6b99a38dd8235269ce88">eve::climbing::ClimbingAnchorGraphInstance::validateReservation()</a>.</p>
+
+</div>
+</div>
+<a id="a6106ac2521a5f4acbd217d0b9567c997" name="a6106ac2521a5f4acbd217d0b9567c997"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6106ac2521a5f4acbd217d0b9567c997">&#9670;&#160;</a></span>occupant</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorOccupant.html">ClimbingAnchorOccupant</a> eve::climbing::ClimbingAnchorReservation::occupant</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#ae97eedbd83531fd73aec2da393ca90ca">eve::climbing::ClimbingAnchorGraphInstance::restoreReservation()</a>, and <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a893cf9ed68ee6b99a38dd8235269ce88">eve::climbing::ClimbingAnchorGraphInstance::validateReservation()</a>.</p>
+
+</div>
+</div>
+<a id="a21700ffb2b6d3ec181029365674fc0cd" name="a21700ffb2b6d3ec181029365674fc0cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21700ffb2b6d3ec181029365674fc0cd">&#9670;&#160;</a></span>slot</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint32_t eve::climbing::ClimbingAnchorReservation::slot = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#ae97eedbd83531fd73aec2da393ca90ca">eve::climbing::ClimbingAnchorGraphInstance::restoreReservation()</a>, and <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a893cf9ed68ee6b99a38dd8235269ce88">eve::climbing::ClimbingAnchorGraphInstance::validateReservation()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/climbing/<a class="el" href="ClimbingAnchorGraph_8h.html">ClimbingAnchorGraph.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

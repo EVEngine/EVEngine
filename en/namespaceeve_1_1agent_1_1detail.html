@@ -1,0 +1,509 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::agent::detail Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1agent.html">agent</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1agent_1_1detail.html">detail</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::agent::detail Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1agent_1_1detail_1_1PolicyGraph.html">PolicyGraph</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structeve_1_1agent_1_1detail_1_1PolicyGraph.html" title="PolicyGraph public API.">PolicyGraph</a> public API.  <a href="structeve_1_1agent_1_1detail_1_1PolicyGraph.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1agent_1_1detail_1_1Random.html">Random</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1agent_1_1detail_1_1Random.html" title="Random public API.">Random</a> public API.  <a href="classeve_1_1agent_1_1detail_1_1Random.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ae6948dae660b9925d4560186089a21da" id="r_ae6948dae660b9925d4560186089a21da"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1agent_1_1detail.html#ae6948dae660b9925d4560186089a21da">weightCount</a> (std::size_t <a class="el" href="GridGraph_8cpp.html#a0bf444cb227a40151be0b5220b5b92bf">inputs</a>, std::size_t hidden, std::size_t <a class="el" href="PlayHost_8cpp.html#af6fd42a42168a245b67c5cc7fa032925">actions</a>)</td></tr>
+<tr class="memdesc:ae6948dae660b9925d4560186089a21da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Weight count.  <br /></td></tr>
+<tr class="separator:ae6948dae660b9925d4560186089a21da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a0eee24947fd7ed67c24080aeec158b" id="r_a1a0eee24947fd7ed67c24080aeec158b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1agent_1_1detail.html#a1a0eee24947fd7ed67c24080aeec158b">layer</a> (const std::vector&lt; double &gt; &amp;<a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, const <a class="el" href="structeve_1_1agent_1_1Policy.html">Policy</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, std::size_t <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, std::size_t outputs, bool activate)</td></tr>
+<tr class="memdesc:a1a0eee24947fd7ed67c24080aeec158b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Layer.  <br /></td></tr>
+<tr class="separator:a1a0eee24947fd7ed67c24080aeec158b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad747664a1a8b7e650158f00a7f88c79d" id="r_ad747664a1a8b7e650158f00a7f88c79d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1agent_1_1detail.html#ad747664a1a8b7e650158f00a7f88c79d">softmax</a> (std::vector&lt; double &gt; logits, const <a class="el" href="structeve_1_1agent_1_1Observation.html">Observation</a> &amp;o)</td></tr>
+<tr class="memdesc:ad747664a1a8b7e650158f00a7f88c79d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Softmax.  <br /></td></tr>
+<tr class="separator:ad747664a1a8b7e650158f00a7f88c79d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9204e780ea033d1722b4877edacb8119" id="r_a9204e780ea033d1722b4877edacb8119"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1agent_1_1detail.html#a9204e780ea033d1722b4877edacb8119">forward</a> (const <a class="el" href="structeve_1_1agent_1_1Policy.html">Policy</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1agent_1_1Observation.html">Observation</a> &amp;o)</td></tr>
+<tr class="memdesc:a9204e780ea033d1722b4877edacb8119"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forward.  <br /></td></tr>
+<tr class="separator:a9204e780ea033d1722b4877edacb8119"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a664e4dfcff8d00bedd6688cbe9135bee" id="r_a664e4dfcff8d00bedd6688cbe9135bee"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1agent_1_1Policy.html">Policy</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1agent_1_1detail.html#a664e4dfcff8d00bedd6688cbe9135bee">makePolicy</a> (const <a class="el" href="structeve_1_1agent_1_1Config.html">Config</a> &amp;<a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>)</td></tr>
+<tr class="memdesc:a664e4dfcff8d00bedd6688cbe9135bee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make policy.  <br /></td></tr>
+<tr class="separator:a664e4dfcff8d00bedd6688cbe9135bee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6b5bbba3bbf49b58fda17ccb463eac09" id="r_a6b5bbba3bbf49b58fda17ccb463eac09"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1agent_1_1detail.html#a6b5bbba3bbf49b58fda17ccb463eac09">train</a> (<a class="el" href="structeve_1_1agent_1_1Policy.html">Policy</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1agent_1_1Observation.html">Observation</a> &amp;o, std::uint32_t action, double <a class="el" href="LegacyAnimationImporter_8cpp.html#a0b872fb569a8d6ca3c6e55e3d7182e57">rate</a>)</td></tr>
+<tr class="memdesc:a6b5bbba3bbf49b58fda17ccb463eac09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Train.  <br /></td></tr>
+<tr class="separator:a6b5bbba3bbf49b58fda17ccb463eac09"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad5bbded1ae5260618c65bfe746152cfa" id="r_ad5bbded1ae5260618c65bfe746152cfa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1agent_1_1detail_1_1PolicyGraph.html">PolicyGraph</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1agent_1_1detail.html#ad5bbded1ae5260618c65bfe746152cfa">makePolicyGraph</a> (int features, int hidden, int <a class="el" href="PlayHost_8cpp.html#af6fd42a42168a245b67c5cc7fa032925">actions</a>, bool training)</td></tr>
+<tr class="memdesc:ad5bbded1ae5260618c65bfe746152cfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make policy graph.  <br /></td></tr>
+<tr class="separator:ad5bbded1ae5260618c65bfe746152cfa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="a9204e780ea033d1722b4877edacb8119" name="a9204e780ea033d1722b4877edacb8119"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9204e780ea033d1722b4877edacb8119">&#9670;&#160;</a></span>forward()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; double &gt; eve::agent::detail::forward </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1agent_1_1Policy.html">Policy</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1agent_1_1Observation.html">Observation</a> &amp;&#160;</td>
+          <td class="paramname"><em>o</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Forward. </p>
+<p>X.</p>
+<p>Softmax.</p>
+
+<p class="reference">References <a class="el" href="structeve_1_1agent_1_1Observation.html#af626bc6b33fb1cf822612a0cade5260e">eve::agent::Observation::features</a>, <a class="el" href="Clouds_8cpp.html#a74553021dc63dd47aa8b838f9312c599">h1</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="HexSphereTopology_8cpp.html#a1d0c825b660865150899766db0ec7361">second</a>, <a class="el" href="namespaceeve_1_1agent_1_1detail.html#ad747664a1a8b7e650158f00a7f88c79d">softmax()</a>, <a class="el" href="SettlementRules_8cpp.html#a38cddfe226f09087842d6f4d2e6aa871">third</a>, and <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1agent.html#a095aa85bb4c38e5bae141c720ed4ed7b">eve::agent::infer()</a>.</p>
+
+</div>
+</div>
+<a id="a1a0eee24947fd7ed67c24080aeec158b" name="a1a0eee24947fd7ed67c24080aeec158b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a0eee24947fd7ed67c24080aeec158b">&#9670;&#160;</a></span>layer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; double &gt; eve::agent::detail::layer </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1agent_1_1Policy.html">Policy</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>offset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>outputs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>activate</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Layer. </p>
+<p>Y.</p>
+
+<p class="reference">References <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a664e4dfcff8d00bedd6688cbe9135bee" name="a664e4dfcff8d00bedd6688cbe9135bee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a664e4dfcff8d00bedd6688cbe9135bee">&#9670;&#160;</a></span>makePolicy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1agent_1_1Policy.html">Policy</a> eve::agent::detail::makePolicy </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1agent_1_1Config.html">Config</a> &amp;&#160;</td>
+          <td class="paramname"><em>c</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Make policy. </p>
+<p><a class="el" href="classeve_1_1agent_1_1detail_1_1Random.html" title="Random public API.">Random</a>.</p>
+
+<p class="reference">References <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="structeve_1_1agent_1_1Policy.html#ac7fb3406ffc71b0357311f2ce34c16e6">eve::agent::Policy::featureCount</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="TacticsPersistence_8cpp.html#abeba743eb8c6a0bb955d78e10ab27d50">random</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, and <a class="el" href="namespaceeve_1_1agent_1_1detail.html#ae6948dae660b9925d4560186089a21da">weightCount()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1agent.html#a772e24736c4050212eb7c8b444b45282">eve::agent::run()</a>.</p>
+
+</div>
+</div>
+<a id="ad5bbded1ae5260618c65bfe746152cfa" name="ad5bbded1ae5260618c65bfe746152cfa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5bbded1ae5260618c65bfe746152cfa">&#9670;&#160;</a></span>makePolicyGraph()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1agent_1_1detail_1_1PolicyGraph.html">PolicyGraph</a> eve::agent::detail::makePolicyGraph </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>f</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>h</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>training</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Make policy graph. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="FloorTextures_8cpp.html#a4407a60bc4387adae24cee658711f2d9">cols</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="DarkExplosion_8cpp.html#adb38bb25adfe6833110d9e3551363207">flat</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="Clouds_8cpp.html#a74553021dc63dd47aa8b838f9312c599">h1</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="BuildingFx_8cpp.html#ab77cc972f3ee899689ba053015472ccd">mask</a>, <a class="el" href="SceneAuthoring_8cpp.html#ac3db921d23125e124ca75a6f8a203b12">matrix</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a0b872fb569a8d6ca3c6e55e3d7182e57">rate</a>, <a class="el" href="FloorTextures_8cpp.html#a061459acc9e078fa4699e0e349887215">rows</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="PixelWorld_8cpp.html#a0908fbd3c52646ce62d3b26bfe7e72b5">updated</a>, <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, <a class="el" href="Clouds_8cpp.html#ad3cb54c4caa0509d72e858be241aceab">w1</a>, <a class="el" href="PlasmaBall_8cpp.html#ae516d274ae265875d90e039b3936edd5">w2</a>, <a class="el" href="TerrainImageAdapter_8cpp.html#a633d91a1601098fad1287d3764b947f4">weights</a>, and <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+</div>
+</div>
+<a id="ad747664a1a8b7e650158f00a7f88c79d" name="ad747664a1a8b7e650158f00a7f88c79d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad747664a1a8b7e650158f00a7f88c79d">&#9670;&#160;</a></span>softmax()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; double &gt; eve::agent::detail::softmax </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; double &gt;&#160;</td>
+          <td class="paramname"><em>logits</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1agent_1_1Observation.html">Observation</a> &amp;&#160;</td>
+          <td class="paramname"><em>o</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Softmax. </p>
+<p>Probabilities.</p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="structeve_1_1agent_1_1Observation.html#a0c0672dcba20e83418a8de13341c729a">eve::agent::Observation::legalActions</a>, and <a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1agent_1_1detail.html#a9204e780ea033d1722b4877edacb8119">forward()</a>, and <a class="el" href="namespaceeve_1_1agent_1_1detail.html#a6b5bbba3bbf49b58fda17ccb463eac09">train()</a>.</p>
+
+</div>
+</div>
+<a id="a6b5bbba3bbf49b58fda17ccb463eac09" name="a6b5bbba3bbf49b58fda17ccb463eac09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b5bbba3bbf49b58fda17ccb463eac09">&#9670;&#160;</a></span>train()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::agent::detail::train </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1agent_1_1Policy.html">Policy</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1agent_1_1Observation.html">Observation</a> &amp;&#160;</td>
+          <td class="paramname"><em>o</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>action</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rate</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Train. </p>
+<p>X.</p>
+<p>D 2.</p>
+<p>Updates .</p>
+<p>Updates .</p>
+<p>Updates .</p>
+
+<p class="reference">References <a class="el" href="PlayHost_8cpp.html#a057699cf114942bd42087102f39351f4">action</a>, <a class="el" href="structeve_1_1agent_1_1Observation.html#af626bc6b33fb1cf822612a0cade5260e">eve::agent::Observation::features</a>, <a class="el" href="Clouds_8cpp.html#a74553021dc63dd47aa8b838f9312c599">h1</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="GridGraph_8cpp.html#a0bf444cb227a40151be0b5220b5b92bf">inputs</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="Pathfinder_8cpp.html#ac84a36ae433419b622c91ac3022cf1c9">layer</a>, <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a0b872fb569a8d6ca3c6e55e3d7182e57">rate</a>, <a class="el" href="HexSphereTopology_8cpp.html#a1d0c825b660865150899766db0ec7361">second</a>, <a class="el" href="namespaceeve_1_1agent_1_1detail.html#ad747664a1a8b7e650158f00a7f88c79d">softmax()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>, <a class="el" href="SettlementRules_8cpp.html#a38cddfe226f09087842d6f4d2e6aa871">third</a>, and <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1agent.html#a772e24736c4050212eb7c8b444b45282">eve::agent::run()</a>.</p>
+
+</div>
+</div>
+<a id="ae6948dae660b9925d4560186089a21da" name="ae6948dae660b9925d4560186089a21da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6948dae660b9925d4560186089a21da">&#9670;&#160;</a></span>weightCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::agent::detail::weightCount </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>inputs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>hidden</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t&#160;</td>
+          <td class="paramname"><em>actions</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Weight count. </p>
+
+<p class="reference">References <a class="el" href="PlayHost_8cpp.html#af6fd42a42168a245b67c5cc7fa032925">actions</a>, and <a class="el" href="GridGraph_8cpp.html#a0bf444cb227a40151be0b5220b5b92bf">inputs</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1agent_1_1detail.html#a664e4dfcff8d00bedd6688cbe9135bee">makePolicy()</a>, and <a class="el" href="namespaceeve_1_1agent.html#a6e5b2488bde4cb7f7714047d07b6cea0">eve::agent::validatePolicy()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

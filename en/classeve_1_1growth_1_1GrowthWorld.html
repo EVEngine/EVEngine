@@ -1,0 +1,667 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::growth::GrowthWorld Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1growth.html">growth</a></li><li class="navelem"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html">GrowthWorld</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1growth_1_1GrowthWorld-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::growth::GrowthWorld Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owner of calendar, RNG seed, and the sole simulation advance path.  
+ <a href="classeve_1_1growth_1_1GrowthWorld.html#details">More...</a></p>
+
+<p><code>#include &lt;GrowthSystem.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab5e6c49e7ea83227ff35f37d09edf2c0" id="r_ab5e6c49e7ea83227ff35f37d09edf2c0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#ab5e6c49e7ea83227ff35f37d09edf2c0">GrowthWorld</a> ()=default</td></tr>
+<tr class="separator:ab5e6c49e7ea83227ff35f37d09edf2c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3cef0d1064e91014f2ffb68cc2369e35" id="r_a3cef0d1064e91014f2ffb68cc2369e35"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#a3cef0d1064e91014f2ffb68cc2369e35">setSecondsPerSimDay</a> (double seconds) noexcept</td></tr>
+<tr class="memdesc:a3cef0d1064e91014f2ffb68cc2369e35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seconds of <a class="el" href="structeve_1_1SimulationStep.html#a89ec67c7e4c7e873e6fa2da019dbb890" title="Fixed simulation duration for this step.">SimulationStep.delta</a> that equal one simulation day.  <br /></td></tr>
+<tr class="separator:a3cef0d1064e91014f2ffb68cc2369e35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a951324d88db20ed580a5d22afa746258" id="r_a951324d88db20ed580a5d22afa746258"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#a951324d88db20ed580a5d22afa746258">secondsPerSimDay</a> () const noexcept</td></tr>
+<tr class="separator:a951324d88db20ed580a5d22afa746258"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8621e9110d83f78e2c04a7e624e1240" id="r_ac8621e9110d83f78e2c04a7e624e1240"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#ac8621e9110d83f78e2c04a7e624e1240">setRngSeed</a> (std::uint64_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>) noexcept</td></tr>
+<tr class="memdesc:ac8621e9110d83f78e2c04a7e624e1240"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deterministic seed for disease / yield hash streams.  <br /></td></tr>
+<tr class="separator:ac8621e9110d83f78e2c04a7e624e1240"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39603f3dda8c6be789f1ff2df03a8c7a" id="r_a39603f3dda8c6be789f1ff2df03a8c7a"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#a39603f3dda8c6be789f1ff2df03a8c7a">rngSeed</a> () const noexcept</td></tr>
+<tr class="separator:a39603f3dda8c6be789f1ff2df03a8c7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed3db412f3fd07a2be57cd8c8acb8e06" id="r_aed3db412f3fd07a2be57cd8c8acb8e06"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1growth_1_1GrowthCalendar.html">GrowthCalendar</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#aed3db412f3fd07a2be57cd8c8acb8e06">calendar</a> () noexcept</td></tr>
+<tr class="separator:aed3db412f3fd07a2be57cd8c8acb8e06"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9757ab02b8868a5aa743d15fa6529300" id="r_a9757ab02b8868a5aa743d15fa6529300"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1growth_1_1GrowthCalendar.html">GrowthCalendar</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#a9757ab02b8868a5aa743d15fa6529300">calendar</a> () const noexcept</td></tr>
+<tr class="separator:a9757ab02b8868a5aa743d15fa6529300"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ce5af9c2037691d8c73147b396ea768" id="r_a1ce5af9c2037691d8c73147b396ea768"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1growth_1_1GrowthEventLog.html">GrowthEventLog</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#a1ce5af9c2037691d8c73147b396ea768">events</a> () noexcept</td></tr>
+<tr class="separator:a1ce5af9c2037691d8c73147b396ea768"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a394e483d8826fe043b6152fac2ea1010" id="r_a394e483d8826fe043b6152fac2ea1010"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1growth_1_1GrowthEventLog.html">GrowthEventLog</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#a394e483d8826fe043b6152fac2ea1010">events</a> () const noexcept</td></tr>
+<tr class="separator:a394e483d8826fe043b6152fac2ea1010"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6893b87f497531f8818d63ebdbf91bd" id="r_af6893b87f497531f8818d63ebdbf91bd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#af6893b87f497531f8818d63ebdbf91bd">step</a> (const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;step)</td></tr>
+<tr class="memdesc:af6893b87f497531f8818d63ebdbf91bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a fixed <a class="el" href="structeve_1_1SimulationStep.html" title="One deterministic fixed-step emitted by SimulationClock.">SimulationStep</a> into fractional sim days and advances. @cost Linear in live organism count for the fractional day span.  <br /></td></tr>
+<tr class="separator:af6893b87f497531f8818d63ebdbf91bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e651c6509442ec7b91b4eb5073f7f3c" id="r_a0e651c6509442ec7b91b4eb5073f7f3c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#a0e651c6509442ec7b91b4eb5073f7f3c">advanceDays</a> (double days)</td></tr>
+<tr class="memdesc:a0e651c6509442ec7b91b4eb5073f7f3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances every live organism by simulation days (may be fractional). @cost Linear in organism count × whole-day crossings for calendar events.  <br /></td></tr>
+<tr class="separator:a0e651c6509442ec7b91b4eb5073f7f3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90b34f7ebf20e54716b940e03753d819" id="r_a90b34f7ebf20e54716b940e03753d819"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#a90b34f7ebf20e54716b940e03753d819">tryBreed</a> (<a class="el" href="classeve_1_1growth_1_1Organism.html">Organism</a> &amp;carrier, <a class="el" href="classeve_1_1growth_1_1Organism.html">Organism</a> &amp;partner)</td></tr>
+<tr class="memdesc:a90b34f7ebf20e54716b940e03753d819"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts pair_gestation on carrier when both partners satisfy the species rules. @cost Cheap validation + component write; offspring spawn on later advance.  <br /></td></tr>
+<tr class="separator:a90b34f7ebf20e54716b940e03753d819"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a97ccb15f2999688542d6d65aa33d5b46" id="r_a97ccb15f2999688542d6d65aa33d5b46"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#a97ccb15f2999688542d6d65aa33d5b46">tryReproduce</a> (<a class="el" href="classeve_1_1growth_1_1Organism.html">Organism</a> &amp;organism)</td></tr>
+<tr class="memdesc:a97ccb15f2999688542d6d65aa33d5b46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Triggers a solo reproduction pulse for self_bud / fission / spore_burst.  <br /></td></tr>
+<tr class="separator:a97ccb15f2999688542d6d65aa33d5b46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ef4bd7d424516a92ae19d299dfaf05e" id="r_a8ef4bd7d424516a92ae19d299dfaf05e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#a8ef4bd7d424516a92ae19d299dfaf05e">resetForTests</a> ()</td></tr>
+<tr class="memdesc:a8ef4bd7d424516a92ae19d299dfaf05e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears organisms' world-facing bookkeeping used by tests (events + calendar).  <br /></td></tr>
+<tr class="separator:a8ef4bd7d424516a92ae19d299dfaf05e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a12beda480a1dd6309027be17867e297d" id="r_a12beda480a1dd6309027be17867e297d"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1growth_1_1GrowthWorld.html">GrowthWorld</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#a12beda480a1dd6309027be17867e297d">instance</a> ()</td></tr>
+<tr class="memdesc:a12beda480a1dd6309027be17867e297d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process-wide world used by <a class="el" href="classeve_1_1growth_1_1Organism.html" title="Growth short-root entity for any configured lifeform.">Organism</a> helpers and the <a class="el" href="classeve_1_1growth_1_1Growth.html" title="Farm growth module facade (eve.Growth): species registry + world step.">Growth</a> module.  <br /></td></tr>
+<tr class="separator:a12beda480a1dd6309027be17867e297d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab994fd243502721306bda9b79264fb0e" id="r_ab994fd243502721306bda9b79264fb0e"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#ab994fd243502721306bda9b79264fb0e">resetInstance</a> ()</td></tr>
+<tr class="memdesc:ab994fd243502721306bda9b79264fb0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces process instance with a fresh world (tests).  <br /></td></tr>
+<tr class="separator:ab994fd243502721306bda9b79264fb0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:ad9bf847964019af8b96d9bd848944893" id="r_ad9bf847964019af8b96d9bd848944893"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#ad9bf847964019af8b96d9bd848944893">Organism</a></td></tr>
+<tr class="separator:ad9bf847964019af8b96d9bd848944893"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owner of calendar, RNG seed, and the sole simulation advance path. </p>
+<p>Callers inject <a class="el" href="structeve_1_1SimulationStep.html" title="One deterministic fixed-step emitted by SimulationClock.">SimulationStep</a> (or explicit sim days). Wall clock is never read. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ab5e6c49e7ea83227ff35f37d09edf2c0" name="ab5e6c49e7ea83227ff35f37d09edf2c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5e6c49e7ea83227ff35f37d09edf2c0">&#9670;&#160;</a></span>GrowthWorld()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::growth::GrowthWorld::GrowthWorld </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a0e651c6509442ec7b91b4eb5073f7f3c" name="a0e651c6509442ec7b91b4eb5073f7f3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e651c6509442ec7b91b4eb5073f7f3c">&#9670;&#160;</a></span>advanceDays()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::growth::GrowthWorld::advanceDays </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>days</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advances every live organism by simulation days (may be fractional). @cost Linear in organism count × whole-day crossings for calendar events. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1growth_1_1GrowthCalendar.html#af7615cd8573e57dafeb9cd069edda940">eve::growth::GrowthCalendar::advanceWholeDays()</a>, <a class="el" href="classeve_1_1growth_1_1GrowthCalendar.html#ad3faf6e9698d81daca3609da7dbe2706">eve::growth::GrowthCalendar::dayIndex()</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1growth_1_1Organism.html#ae4c18fb56b68d8a389866f68eee962a9">eve::growth::Organism::isDead()</a>, <a class="el" href="classeve_1_1growth_1_1Organism.html#a322bc9943e12875651cae841ee92269e">eve::growth::Organism::liveOrganisms()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1growth_1_1Growth.html#a3376a87f36342327e7304b23c3d855b9">eve::growth::Growth::advanceDays()</a>, and <a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#af6893b87f497531f8818d63ebdbf91bd">step()</a>.</p>
+
+</div>
+</div>
+<a id="a9757ab02b8868a5aa743d15fa6529300" name="a9757ab02b8868a5aa743d15fa6529300"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9757ab02b8868a5aa743d15fa6529300">&#9670;&#160;</a></span>calendar() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1growth_1_1GrowthCalendar.html">GrowthCalendar</a> &amp; eve::growth::GrowthWorld::calendar </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aed3db412f3fd07a2be57cd8c8acb8e06" name="aed3db412f3fd07a2be57cd8c8acb8e06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed3db412f3fd07a2be57cd8c8acb8e06">&#9670;&#160;</a></span>calendar() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1growth_1_1GrowthCalendar.html">GrowthCalendar</a> &amp; eve::growth::GrowthWorld::calendar </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1growth_1_1Growth.html#ac95cce94abdc9607183e495adb24481c">eve::growth::Growth::dayIndex()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#acd700521205f87c06586592128fd3fe9">eve::growth::Growth::seasonName()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#aa240a8d997249196e71c694c7cff973c">eve::growth::Growth::setDaysPerSeason()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a822131e043881a0ceedb76807bdadc8d">eve::growth::Growth::setSeasonLayoutFromJson()</a>, and <a class="el" href="classeve_1_1growth_1_1Growth.html#a50af2408c4fb05508557cdfe53f193de">eve::growth::Growth::year()</a>.</p>
+
+</div>
+</div>
+<a id="a394e483d8826fe043b6152fac2ea1010" name="a394e483d8826fe043b6152fac2ea1010"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a394e483d8826fe043b6152fac2ea1010">&#9670;&#160;</a></span>events() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1growth_1_1GrowthEventLog.html">GrowthEventLog</a> &amp; eve::growth::GrowthWorld::events </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1ce5af9c2037691d8c73147b396ea768" name="a1ce5af9c2037691d8c73147b396ea768"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ce5af9c2037691d8c73147b396ea768">&#9670;&#160;</a></span>events() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1growth_1_1GrowthEventLog.html">GrowthEventLog</a> &amp; eve::growth::GrowthWorld::events </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1growth_1_1Growth.html#acd8224eeb63371ffbfad77cb69c839b3">eve::growth::Growth::clearEvents()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a4cc6c35a59cfd662c272e05a5dd221f9">eve::growth::Growth::eventCount()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a3f4c58bd3ae526167a193a6c4ddcb243">eve::growth::Growth::eventDetail()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a8f23df2a1a6089b070722748a8696a66">eve::growth::Growth::eventKind()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a88007795f88168969e2fc74659232708">eve::growth::Growth::eventOrganismId()</a>, and <a class="el" href="classeve_1_1growth_1_1Growth.html#a4d8de3430dc2da33c9f55659a30497e0">eve::growth::Growth::eventSpeciesId()</a>.</p>
+
+</div>
+</div>
+<a id="a12beda480a1dd6309027be17867e297d" name="a12beda480a1dd6309027be17867e297d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12beda480a1dd6309027be17867e297d">&#9670;&#160;</a></span>instance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1growth_1_1GrowthWorld.html">GrowthWorld</a> &amp; eve::growth::GrowthWorld::instance </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Process-wide world used by <a class="el" href="classeve_1_1growth_1_1Organism.html" title="Growth short-root entity for any configured lifeform.">Organism</a> helpers and the <a class="el" href="classeve_1_1growth_1_1Growth.html" title="Farm growth module facade (eve.Growth): species registry + world step.">Growth</a> module. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1growth_1_1Growth.html#a3376a87f36342327e7304b23c3d855b9">eve::growth::Growth::advanceDays()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#acd8224eeb63371ffbfad77cb69c839b3">eve::growth::Growth::clearEvents()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#ac95cce94abdc9607183e495adb24481c">eve::growth::Growth::dayIndex()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a4cc6c35a59cfd662c272e05a5dd221f9">eve::growth::Growth::eventCount()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a3f4c58bd3ae526167a193a6c4ddcb243">eve::growth::Growth::eventDetail()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a8f23df2a1a6089b070722748a8696a66">eve::growth::Growth::eventKind()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a88007795f88168969e2fc74659232708">eve::growth::Growth::eventOrganismId()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a4d8de3430dc2da33c9f55659a30497e0">eve::growth::Growth::eventSpeciesId()</a>, <a class="el" href="classeve_1_1growth_1_1Organism.html#a00f89bf3a0de8d43b5d90c95271bfd97">eve::growth::Organism::harvest()</a>, <a class="el" href="classeve_1_1growth_1_1Organism.html#affeef2472d4f80745b926c36b9c7a11b">eve::growth::Organism::refillNeed()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#acd700521205f87c06586592128fd3fe9">eve::growth::Growth::seasonName()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#aa240a8d997249196e71c694c7cff973c">eve::growth::Growth::setDaysPerSeason()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a2978fe2bc01b5524fe3cf08bbf839fd8">eve::growth::Growth::setRngSeed()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a822131e043881a0ceedb76807bdadc8d">eve::growth::Growth::setSeasonLayoutFromJson()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a29085da46fdc84f7b16096482b28b3d2">eve::growth::Growth::setSecondsPerSimDay()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a8b4cbae0298d52a3b0a071b6ce422de4">eve::growth::Growth::stepSeconds()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#ad0f06e15976406914ff7029a480ec076">eve::growth::Growth::tryBreed()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a6e6ebf03916ed4098fa52366ff98c3b5">eve::growth::Growth::tryReproduce()</a>, and <a class="el" href="classeve_1_1growth_1_1Growth.html#a50af2408c4fb05508557cdfe53f193de">eve::growth::Growth::year()</a>.</p>
+
+</div>
+</div>
+<a id="a8ef4bd7d424516a92ae19d299dfaf05e" name="a8ef4bd7d424516a92ae19d299dfaf05e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ef4bd7d424516a92ae19d299dfaf05e">&#9670;&#160;</a></span>resetForTests()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::growth::GrowthWorld::resetForTests </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clears organisms' world-facing bookkeeping used by tests (events + calendar). </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1growth_1_1GrowthEventLog.html#a454a402e38dfffe118d6857752bbeb48">eve::growth::GrowthEventLog::clear()</a>, and <a class="el" href="classeve_1_1growth_1_1GrowthCalendar.html#a32fa0a7956f4ec5dee3fcc704c989edb">eve::growth::GrowthCalendar::reset()</a>.</p>
+
+</div>
+</div>
+<a id="ab994fd243502721306bda9b79264fb0e" name="ab994fd243502721306bda9b79264fb0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab994fd243502721306bda9b79264fb0e">&#9670;&#160;</a></span>resetInstance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::growth::GrowthWorld::resetInstance </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replaces process instance with a fresh world (tests). </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1growth_1_1Organism.html#a322bc9943e12875651cae841ee92269e">eve::growth::Organism::liveOrganisms()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1growth_1_1Growth.html#a45c82431be9f5306d522d795fa2896fa">eve::growth::Growth::resetWorld()</a>.</p>
+
+</div>
+</div>
+<a id="a39603f3dda8c6be789f1ff2df03a8c7a" name="a39603f3dda8c6be789f1ff2df03a8c7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39603f3dda8c6be789f1ff2df03a8c7a">&#9670;&#160;</a></span>rngSeed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::growth::GrowthWorld::rngSeed </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a951324d88db20ed580a5d22afa746258" name="a951324d88db20ed580a5d22afa746258"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a951324d88db20ed580a5d22afa746258">&#9670;&#160;</a></span>secondsPerSimDay()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::growth::GrowthWorld::secondsPerSimDay </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac8621e9110d83f78e2c04a7e624e1240" name="ac8621e9110d83f78e2c04a7e624e1240"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8621e9110d83f78e2c04a7e624e1240">&#9670;&#160;</a></span>setRngSeed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::growth::GrowthWorld::setRngSeed </td>
+          <td>(</td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>seed</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Deterministic seed for disease / yield hash streams. </p>
+
+<p class="reference">References <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1growth_1_1Growth.html#a2978fe2bc01b5524fe3cf08bbf839fd8">eve::growth::Growth::setRngSeed()</a>.</p>
+
+</div>
+</div>
+<a id="a3cef0d1064e91014f2ffb68cc2369e35" name="a3cef0d1064e91014f2ffb68cc2369e35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3cef0d1064e91014f2ffb68cc2369e35">&#9670;&#160;</a></span>setSecondsPerSimDay()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::growth::GrowthWorld::setSecondsPerSimDay </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>seconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Seconds of <a class="el" href="structeve_1_1SimulationStep.html#a89ec67c7e4c7e873e6fa2da019dbb890" title="Fixed simulation duration for this step.">SimulationStep.delta</a> that equal one simulation day. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1growth_1_1Growth.html#a29085da46fdc84f7b16096482b28b3d2">eve::growth::Growth::setSecondsPerSimDay()</a>.</p>
+
+</div>
+</div>
+<a id="af6893b87f497531f8818d63ebdbf91bd" name="af6893b87f497531f8818d63ebdbf91bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6893b87f497531f8818d63ebdbf91bd">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::growth::GrowthWorld::step </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;&#160;</td>
+          <td class="paramname"><em>step</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Converts a fixed <a class="el" href="structeve_1_1SimulationStep.html" title="One deterministic fixed-step emitted by SimulationClock.">SimulationStep</a> into fractional sim days and advances. @cost Linear in live organism count for the fractional day span. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1growth_1_1GrowthWorld.html#a0e651c6509442ec7b91b4eb5073f7f3c">advanceDays()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, and <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1growth_1_1Growth.html#a8b4cbae0298d52a3b0a071b6ce422de4">eve::growth::Growth::stepSeconds()</a>.</p>
+
+</div>
+</div>
+<a id="a90b34f7ebf20e54716b940e03753d819" name="a90b34f7ebf20e54716b940e03753d819"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90b34f7ebf20e54716b940e03753d819">&#9670;&#160;</a></span>tryBreed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::growth::GrowthWorld::tryBreed </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1growth_1_1Organism.html">Organism</a> &amp;&#160;</td>
+          <td class="paramname"><em>carrier</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1growth_1_1Organism.html">Organism</a> &amp;&#160;</td>
+          <td class="paramname"><em>partner</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Starts pair_gestation on carrier when both partners satisfy the species rules. @cost Cheap validation + component write; offspring spawn on later advance. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1growth.html#aaf57392c19dfe5ef25a50eb87aeacad7a9cdf4bce4cb098c44c699ecf43c2990b">eve::growth::Bred</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1growth_1_1SpeciesRegistry.html#a4709bdb04e8b5595faee6c8283c91eb9">eve::growth::SpeciesRegistry::find()</a>, <a class="el" href="structeve_1_1growth_1_1ReproductionDef.html#a525950c531d229250d20ca8571e6580b">eve::growth::ReproductionDef::gestationDays</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1growth_1_1Organism.html#ae4c18fb56b68d8a389866f68eee962a9">eve::growth::Organism::isDead()</a>, <a class="el" href="classeve_1_1growth_1_1Organism.html#a3e66804ad5e12675af26859efa30365a">eve::growth::Organism::isMature()</a>, <a class="el" href="classeve_1_1growth_1_1Organism.html#ad2bb04adb65b1345baffac6d81d38d71">eve::growth::Organism::isPregnant()</a>, <a class="el" href="structeve_1_1growth_1_1ReproductionDef.html#a67f0d98fdea36b0de61f83542b2f5816">eve::growth::ReproductionDef::mode</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="namespaceeve_1_1growth.html#a606eeafe9e1dabdf6e6138983e7d9f18a35aace7e5c74d9c18da72cde07542df7">eve::growth::PairGestation</a>, <a class="el" href="structeve_1_1growth_1_1ReproductionDef.html#a8c1532cd62e173ec1fc074e7229fb8cd">eve::growth::ReproductionDef::partnerMustSameSpecies</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="structeve_1_1growth_1_1SpeciesDef.html#a411516bdac2628bc23edaaf7a259f5c8">eve::growth::SpeciesDef::reproduction</a>, <a class="el" href="structeve_1_1growth_1_1ReproductionDef.html#a6444f6c71868db8662b502c5962502e0">eve::growth::ReproductionDef::requiresPartner</a>, <a class="el" href="classeve_1_1growth_1_1Organism.html#adbdfd2f2f43562b3d61c91697b43bed4">eve::growth::Organism::speciesId()</a>, <a class="el" href="classeve_1_1growth_1_1Organism.html#ad44c18cc12ae6f1a3fab592f70df2b82">eve::growth::Organism::stableId()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1growth_1_1Growth.html#ad0f06e15976406914ff7029a480ec076">eve::growth::Growth::tryBreed()</a>.</p>
+
+</div>
+</div>
+<a id="a97ccb15f2999688542d6d65aa33d5b46" name="a97ccb15f2999688542d6d65aa33d5b46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97ccb15f2999688542d6d65aa33d5b46">&#9670;&#160;</a></span>tryReproduce()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::growth::GrowthWorld::tryReproduce </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1growth_1_1Organism.html">Organism</a> &amp;&#160;</td>
+          <td class="paramname"><em>organism</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Triggers a solo reproduction pulse for self_bud / fission / spore_burst. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Interval modes also fire automatically from advanceDays; this forces one attempt. @cost Cheap validation; may spawn organisms immediately. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1growth.html#aaf57392c19dfe5ef25a50eb87aeacad7a9cdf4bce4cb098c44c699ecf43c2990b">eve::growth::Bred</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1growth_1_1SpeciesRegistry.html#a4709bdb04e8b5595faee6c8283c91eb9">eve::growth::SpeciesRegistry::find()</a>, <a class="el" href="namespaceeve_1_1growth.html#a606eeafe9e1dabdf6e6138983e7d9f18a8ad61c516d68a74deb9d3c753e98a82b">eve::growth::Fission</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1growth_1_1Organism.html#ae4c18fb56b68d8a389866f68eee962a9">eve::growth::Organism::isDead()</a>, <a class="el" href="classeve_1_1growth_1_1Organism.html#a3e66804ad5e12675af26859efa30365a">eve::growth::Organism::isMature()</a>, <a class="el" href="structeve_1_1growth_1_1SpeciesDef.html#a6f10abd54b546efae3a53af9f6dabc57">eve::growth::SpeciesDef::kindId</a>, <a class="el" href="structeve_1_1growth_1_1ReproductionDef.html#a67f0d98fdea36b0de61f83542b2f5816">eve::growth::ReproductionDef::mode</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="structeve_1_1growth_1_1ReproductionDef.html#aeb08f5c65c68cf88880afa3b0cb85638">eve::growth::ReproductionDef::offspringCountMax</a>, <a class="el" href="structeve_1_1growth_1_1ReproductionDef.html#a99c38ed8b5ff19c87430ab831781aeed">eve::growth::ReproductionDef::offspringCountMin</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="structeve_1_1growth_1_1SpeciesDef.html#a411516bdac2628bc23edaaf7a259f5c8">eve::growth::SpeciesDef::reproduction</a>, <a class="el" href="namespaceeve_1_1growth.html#a606eeafe9e1dabdf6e6138983e7d9f18ad6ce1e683512b6f02d4b73deca9e191e">eve::growth::SelfBud</a>, <a class="el" href="classeve_1_1growth_1_1Organism.html#adbdfd2f2f43562b3d61c91697b43bed4">eve::growth::Organism::speciesId()</a>, and <a class="el" href="namespaceeve_1_1growth.html#a606eeafe9e1dabdf6e6138983e7d9f18ac170f2cf13e012b368982e9f48b8b6ae">eve::growth::SporeBurst</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1growth_1_1Growth.html#a6e6ebf03916ed4098fa52366ff98c3b5">eve::growth::Growth::tryReproduce()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="ad9bf847964019af8b96d9bd848944893" name="ad9bf847964019af8b96d9bd848944893"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9bf847964019af8b96d9bd848944893">&#9670;&#160;</a></span>Organism</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1growth_1_1Organism.html">Organism</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/growth/<a class="el" href="GrowthSystem_8h.html">GrowthSystem.h</a></li>
+<li>src/modules/growth/<a class="el" href="GrowthSystem_8cpp.html">GrowthSystem.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

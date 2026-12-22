@@ -1,0 +1,374 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::video::detail::VideoDecode::Impl Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1video.html">video</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1video_1_1detail.html">detail</a></li><li class="navelem"><a class="el" href="classeve_1_1video_1_1detail_1_1VideoDecode.html">VideoDecode</a></li><li class="navelem"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html">Impl</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::video::detail::VideoDecode::Impl Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab9a02cdc01ea264e9527f5dac0f6b058" id="r_ab9a02cdc01ea264e9527f5dac0f6b058"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#ab9a02cdc01ea264e9527f5dac0f6b058">Impl</a> (std::shared_ptr&lt; const std::vector&lt; uint8_t &gt; &gt; <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>)</td></tr>
+<tr class="separator:ab9a02cdc01ea264e9527f5dac0f6b058"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75bdab54bf1224121fabdf371303602f" id="r_a75bdab54bf1224121fabdf371303602f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#a75bdab54bf1224121fabdf371303602f">~Impl</a> ()</td></tr>
+<tr class="separator:a75bdab54bf1224121fabdf371303602f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a16ef95d151bc1cc73c30362dcd37698a" id="r_a16ef95d151bc1cc73c30362dcd37698a"><td class="memItemLeft" align="right" valign="top">Input&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#a16ef95d151bc1cc73c30362dcd37698a">input</a></td></tr>
+<tr class="separator:a16ef95d151bc1cc73c30362dcd37698a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6f0c87b699c09c1973204797b937946" id="r_af6f0c87b699c09c1973204797b937946"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#af6f0c87b699c09c1973204797b937946">video</a> = -1</td></tr>
+<tr class="separator:af6f0c87b699c09c1973204797b937946"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a68f5fff42ba68175623e29fe97d29112" id="r_a68f5fff42ba68175623e29fe97d29112"><td class="memItemLeft" align="right" valign="top">Codec&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#a68f5fff42ba68175623e29fe97d29112">codec</a></td></tr>
+<tr class="separator:a68f5fff42ba68175623e29fe97d29112"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac6f235e290fe32ef795c437b35514214" id="r_ac6f235e290fe32ef795c437b35514214"><td class="memItemLeft" align="right" valign="top">Frame&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#ac6f235e290fe32ef795c437b35514214">frame</a> {av_frame_alloc()}</td></tr>
+<tr class="separator:ac6f235e290fe32ef795c437b35514214"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf9a54080e943b391fe6087efce330fe" id="r_aaf9a54080e943b391fe6087efce330fe"><td class="memItemLeft" align="right" valign="top">Packet&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#aaf9a54080e943b391fe6087efce330fe">packet</a> {av_packet_alloc()}</td></tr>
+<tr class="separator:aaf9a54080e943b391fe6087efce330fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d9c320688997fbc752bb27be1b3f8b1" id="r_a7d9c320688997fbc752bb27be1b3f8b1"><td class="memItemLeft" align="right" valign="top">SwsContext *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#a7d9c320688997fbc752bb27be1b3f8b1">scale</a> = nullptr</td></tr>
+<tr class="separator:a7d9c320688997fbc752bb27be1b3f8b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae3189606dd33e03edfe97dad086508f8" id="r_ae3189606dd33e03edfe97dad086508f8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#ae3189606dd33e03edfe97dad086508f8">flushed</a> = false</td></tr>
+<tr class="separator:ae3189606dd33e03edfe97dad086508f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79f3b3dc8132a23973c12765727b0b66" id="r_a79f3b3dc8132a23973c12765727b0b66"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#a79f3b3dc8132a23973c12765727b0b66">fps</a> = 0</td></tr>
+<tr class="separator:a79f3b3dc8132a23973c12765727b0b66"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9ab2b3874905f2d63fd725e170cffeee" id="r_a9ab2b3874905f2d63fd725e170cffeee"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#a9ab2b3874905f2d63fd725e170cffeee">nextTime</a> = 0</td></tr>
+<tr class="separator:a9ab2b3874905f2d63fd725e170cffeee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ab9a02cdc01ea264e9527f5dac0f6b058" name="ab9a02cdc01ea264e9527f5dac0f6b058"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9a02cdc01ea264e9527f5dac0f6b058">&#9670;&#160;</a></span>Impl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::video::detail::VideoDecode::Impl::Impl </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; const std::vector&lt; uint8_t &gt; &gt;&#160;</td>
+          <td class="paramname"><em>bytes</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#a68f5fff42ba68175623e29fe97d29112">codec</a>, <a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#a79f3b3dc8132a23973c12765727b0b66">fps</a>, <a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#ac6f235e290fe32ef795c437b35514214">frame</a>, <a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#a16ef95d151bc1cc73c30362dcd37698a">input</a>, <a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#aaf9a54080e943b391fe6087efce330fe">packet</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a0b872fb569a8d6ca3c6e55e3d7182e57">rate</a>, and <a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#af6f0c87b699c09c1973204797b937946">video</a>.</p>
+
+</div>
+</div>
+<a id="a75bdab54bf1224121fabdf371303602f" name="a75bdab54bf1224121fabdf371303602f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75bdab54bf1224121fabdf371303602f">&#9670;&#160;</a></span>~Impl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::video::detail::VideoDecode::Impl::~Impl </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#a7d9c320688997fbc752bb27be1b3f8b1">scale</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a68f5fff42ba68175623e29fe97d29112" name="a68f5fff42ba68175623e29fe97d29112"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68f5fff42ba68175623e29fe97d29112">&#9670;&#160;</a></span>codec</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Codec eve::video::detail::VideoDecode::Impl::codec</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#ab9a02cdc01ea264e9527f5dac0f6b058">Impl()</a>.</p>
+
+</div>
+</div>
+<a id="ae3189606dd33e03edfe97dad086508f8" name="ae3189606dd33e03edfe97dad086508f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3189606dd33e03edfe97dad086508f8">&#9670;&#160;</a></span>flushed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::video::detail::VideoDecode::Impl::flushed = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a79f3b3dc8132a23973c12765727b0b66" name="a79f3b3dc8132a23973c12765727b0b66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79f3b3dc8132a23973c12765727b0b66">&#9670;&#160;</a></span>fps</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::video::detail::VideoDecode::Impl::fps = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#ab9a02cdc01ea264e9527f5dac0f6b058">Impl()</a>.</p>
+
+</div>
+</div>
+<a id="ac6f235e290fe32ef795c437b35514214" name="ac6f235e290fe32ef795c437b35514214"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6f235e290fe32ef795c437b35514214">&#9670;&#160;</a></span>frame</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Frame eve::video::detail::VideoDecode::Impl::frame {av_frame_alloc()}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#ab9a02cdc01ea264e9527f5dac0f6b058">Impl()</a>.</p>
+
+</div>
+</div>
+<a id="a16ef95d151bc1cc73c30362dcd37698a" name="a16ef95d151bc1cc73c30362dcd37698a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16ef95d151bc1cc73c30362dcd37698a">&#9670;&#160;</a></span>input</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Input eve::video::detail::VideoDecode::Impl::input</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#ab9a02cdc01ea264e9527f5dac0f6b058">Impl()</a>.</p>
+
+</div>
+</div>
+<a id="a9ab2b3874905f2d63fd725e170cffeee" name="a9ab2b3874905f2d63fd725e170cffeee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ab2b3874905f2d63fd725e170cffeee">&#9670;&#160;</a></span>nextTime</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::video::detail::VideoDecode::Impl::nextTime = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaf9a54080e943b391fe6087efce330fe" name="aaf9a54080e943b391fe6087efce330fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf9a54080e943b391fe6087efce330fe">&#9670;&#160;</a></span>packet</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Packet eve::video::detail::VideoDecode::Impl::packet {av_packet_alloc()}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#ab9a02cdc01ea264e9527f5dac0f6b058">Impl()</a>.</p>
+
+</div>
+</div>
+<a id="a7d9c320688997fbc752bb27be1b3f8b1" name="a7d9c320688997fbc752bb27be1b3f8b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d9c320688997fbc752bb27be1b3f8b1">&#9670;&#160;</a></span>scale</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SwsContext* eve::video::detail::VideoDecode::Impl::scale = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#a75bdab54bf1224121fabdf371303602f">~Impl()</a>.</p>
+
+</div>
+</div>
+<a id="af6f0c87b699c09c1973204797b937946" name="af6f0c87b699c09c1973204797b937946"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6f0c87b699c09c1973204797b937946">&#9670;&#160;</a></span>video</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::video::detail::VideoDecode::Impl::video = -1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html#ab9a02cdc01ea264e9527f5dac0f6b058">Impl()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/video/<a class="el" href="VideoDecode_8cpp.html">VideoDecode.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

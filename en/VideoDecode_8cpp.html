@@ -1,0 +1,236 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/video/VideoDecode.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_ebfc552e1915b40dc7dccdb4f5ac7982.html">video</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#namespaces">Namespaces</a>  </div>
+  <div class="headertitle"><div class="title">VideoDecode.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="VideoDecode_8h.html">video/VideoDecode.h</a>&quot;</code><br />
+<code>#include &lt;libavcodec/avcodec.h&gt;</code><br />
+<code>#include &lt;libavformat/avformat.h&gt;</code><br />
+<code>#include &lt;libavutil/channel_layout.h&gt;</code><br />
+<code>#include &lt;libavutil/error.h&gt;</code><br />
+<code>#include &lt;libavutil/samplefmt.h&gt;</code><br />
+<code>#include &lt;libswresample/swresample.h&gt;</code><br />
+<code>#include &lt;libswscale/swscale.h&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cerrno&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstdio&gt;</code><br />
+<code>#include &lt;cstring&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoDecode_1_1Impl.html">eve::video::detail::VideoDecode::Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1video" id="r_namespaceeve_1_1video"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1video.html">eve::video</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1video_1_1detail" id="r_namespaceeve_1_1video_1_1detail"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1video_1_1detail.html">eve::video::detail</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="a3bdc7400fecd0d148596e25f7cc7289e" name="a3bdc7400fecd0d148596e25f7cc7289e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3bdc7400fecd0d148596e25f7cc7289e">&#9670;&#160;</a></span>bytes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;const std::vector&lt;uint8_t&gt; &gt; bytes</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa72c2ba63fdaeaa22746299df5e4547a" name="aa72c2ba63fdaeaa22746299df5e4547a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa72c2ba63fdaeaa22746299df5e4547a">&#9670;&#160;</a></span>format</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">AVFormatContext* format = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a29c7b6ac65fba9924b63a4364978a3f0">eve::graphics::vulkan::Graphics::captureVisibilityPixels()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1PipelineBuilder.html#a40411e4572c351eb277b5c4514e5c20d">eve::graphics::webgpu::PipelineBuilder::colorTarget()</a>, <a class="el" href="classeve_1_1data_1_1LZ4Compressor.html#ab0b71ebb8e9205a890138afcec829c24">eve::data::LZ4Compressor::compress()</a>, <a class="el" href="classeve_1_1data_1_1zlibCompressor.html#abc457d6e1ce5a45ea222ec9a6318a304">eve::data::zlibCompressor::compress()</a>, <a class="el" href="namespaceeve_1_1data.html#a088ccd71e60172a653e95c5b81dafa55">eve::data::compress()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a70f38fa249ab9b0ff304baf2d230f814">eve::graphics::webgpu::Graphics::debugValidatePbrVariantPipeline()</a>, <a class="el" href="namespaceeve_1_1data.html#ad07afa1225f8b4349af1869eb460127d">eve::data::decode()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a8a5b2dc89d4db5cf3fc388bdc8fc9e32">eve::procgen::decodeTerrainFile()</a>, <a class="el" href="namespaceeve_1_1asset_1_1detail.html#a210c3cc2681684c1e715a65890b9e846">eve::asset::detail::decodeTiffRgba8()</a>, <a class="el" href="namespaceeve_1_1data.html#a03d1008faf91c91f95be83d748d36c25">eve::data::decompress()</a>, <a class="el" href="classeve_1_1data_1_1LZ4Compressor.html#a595ac94127c6957a9372c8e5db155b47">eve::data::LZ4Compressor::decompress()</a>, <a class="el" href="classeve_1_1data_1_1zlibCompressor.html#ab8ca5a48eafb994b40b4cb236ee25a89">eve::data::zlibCompressor::decompress()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1PipelineBuilder.html#a98304b35539cd69de7f1cf6f26c16f4c">eve::graphics::webgpu::PipelineBuilder::depth()</a>, <a class="el" href="namespaceeve_1_1data.html#a0638ab983732563b1d462feb2196bd4d">eve::data::encode()</a>, <a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#ab251e692545b05ab7e9a38bf1c1dcf0f">eve::action::ScriptActionRuntime::findAction()</a>, <a class="el" href="classeve_1_1stylize_1_1AttackVfxRuntime.html#ae69465951a4930d59c947fbf61ae412f">eve::stylize::AttackVfxRuntime::findRecipe()</a>, <a class="el" href="classeve_1_1stylize_1_1AttackVfxRuntime.html#af4f0ccfe6e69c687113e10c48fe09aeb">eve::stylize::AttackVfxRuntime::findSkin()</a>, <a class="el" href="namespaceeve.html#a2d09781d88914533bc1f22925eb14519">eve::framePixelBytes()</a>, <a class="el" href="classeve_1_1data_1_1Compressor.html#a2b96a6a501fddc85dfafc9be37bf872b">eve::data::Compressor::getCompressor()</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html#af8e914a31ede1256437593851ab3ab45">eve::image::ImageData::getFormat()</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html#a18bb801eac0d3afbd7445d7cb58002df">eve::image::ImageData::getPixel()</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html#ad2077eb002877e7521fdaf46dc5b7dbf">eve::image::ImageData::getPixelGetFunction()</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html#af56d775270d2f8e9f1cacca2b732ae11">eve::image::ImageData::getPixelSetFunction()</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html#ad2f8666942b59afb7a5dba779c0adb75">eve::image::ImageData::getPixelSize()</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html#a6a5930d15d3345ba58121d735e44c143">eve::image::ImageData::ImageData()</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html#a0d0d1b6c8f426b13d0a878d4be270256">eve::image::ImageData::ImageData()</a>, <a class="el" href="classeve_1_1data_1_1LZ4Compressor.html#a95f75cfeeac9c16cdad78f140984ffd7">eve::data::LZ4Compressor::isSupported()</a>, <a class="el" href="classeve_1_1data_1_1zlibCompressor.html#a3115c91b3f9a5a07b1612c0468e1d1bc">eve::data::zlibCompressor::isSupported()</a>, <a class="el" href="classeve_1_1asset__procgen_1_1EvpackPointGraphLoader.html#aa9dc2542daa8f69fb52ed08b991d2a9c">eve::asset_procgen::EvpackPointGraphLoader::load()</a>, <a class="el" href="classeve_1_1graphics_1_1SkyWispsAsset.html#aef39b3796ab54b5a748569289c3a7cc1">eve::graphics::SkyWispsAsset::load()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a8dbbe61b77da34605a63c3383eaca08d">eve::procgen::loadTerrainFile()</a>, <a class="el" href="classeve_1_1image_1_1Image.html#aeb59e36f84acf8ad1247ebc35d028768">eve::image::Image::newImageData()</a>, <a class="el" href="classeve_1_1image_1_1Image.html#ac77b19343276dcaf747a4e05c90ecdd8">eve::image::Image::newImageData()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1OffscreenCanvas.html#a8155582e967798bda30b7aba79657552">eve::graphics::vulkan::OffscreenCanvas::OffscreenCanvas()</a>, <a class="el" href="namespaceeve_1_1asset__import_1_1structured__detail.html#a4de3b581579417a263e390258ba3f0c2">eve::asset_import::structured_detail::packageModel()</a>, <a class="el" href="namespaceeve_1_1asset__import.html#adea4896421a2f30ab23ce3448a57c351">eve::asset_import::prepareUnityNativeMesh()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#a7e6029c9956113ed7b7a6b165aada59a">eve::biome_editing::BiomeDocumentTarget::read()</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html#aac2482173aaf7ad5e36e9da63bc60726">eve::image::ImageData::rotate()</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html#a347b2747bff189937caec62c2ea2b9da">eve::image::ImageData::setPixel()</a>, <a class="el" href="namespaceeve_1_1ui_1_1controls.html#a06798458a7e71d63f694e1f7bbc6ae35">eve::ui::controls::slider()</a>, <a class="el" href="classeve_1_1rts_1_1ConstructionSystem.html#ac056edcc5b059164a75e59c8fa86c275">eve::rts::ConstructionSystem::step()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Capabilities.html#acc12a224cf05623757ad9cb94070e82c">eve::graphics::webgpu::Capabilities::supportsFormat()</a>, <a class="el" href="structeve_1_1stylize_1_1AttackVfxRecipe.html#a0bcaa6f48f0dd6e1cbfee86fc4260f8d">eve::stylize::AttackVfxRecipe::toJson()</a>, <a class="el" href="classeve_1_1graphics_1_1webgpu_1_1Graphics.html#a6dc1691350fb4abb5b5b88cc125743cc">eve::graphics::webgpu::Graphics::updateMeshVertices()</a>, and <a class="el" href="classeve_1_1image_1_1ImageData.html#aa932acb44696bf80c29ef21a6c6afe89">eve::image::ImageData::validPixelFormat()</a>.</p>
+
+</div>
+</div>
+<a id="a3ba11bcad56a19c8aa11a3e0efdec10c" name="a3ba11bcad56a19c8aa11a3e0efdec10c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ba11bcad56a19c8aa11a3e0efdec10c">&#9670;&#160;</a></span>io</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">AVIOContext* io = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1ui.html#ac473a87d2b113fdbf2b8b3345579b537">eve::ui::applyThemeToImGui()</a>.</p>
+
+</div>
+</div>
+<a id="ab721ffe236ea5edc9d87f7ec484fff96" name="ab721ffe236ea5edc9d87f7ec484fff96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab721ffe236ea5edc9d87f7ec484fff96">&#9670;&#160;</a></span>position</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int64_t position = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

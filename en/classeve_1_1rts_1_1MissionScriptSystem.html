@@ -1,0 +1,738 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rts::MissionScriptSystem Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rts.html">rts</a></li><li class="navelem"><a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html">MissionScriptSystem</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1rts_1_1MissionScriptSystem-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rts::MissionScriptSystem Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Campaign orchestration boundary attached to one <a class="el" href="classeve_1_1rts_1_1Match.html" title="Independent match composition root; factions may participate in different matches.">Match</a>.  
+ <a href="classeve_1_1rts_1_1MissionScriptSystem.html#details">More...</a></p>
+
+<p><code>#include &lt;RTSMission.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a4c47132b93448934ac514a99f6d319ae" id="r_a4c47132b93448934ac514a99f6d319ae"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#a4c47132b93448934ac514a99f6d319ae">addTrigger</a> (<a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;match, <a class="el" href="structeve_1_1rts_1_1MissionTrigger.html">MissionTrigger</a> trigger)</td></tr>
+<tr class="memdesc:a4c47132b93448934ac514a99f6d319ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register one trigger definition (Setup or Running). @cost Linear in existing trigger count for duplicate-id checks.  <br /></td></tr>
+<tr class="separator:a4c47132b93448934ac514a99f6d319ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3faaa09ed375eaa4fcd3ec7f8504625f" id="r_a3faaa09ed375eaa4fcd3ec7f8504625f"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#a3faaa09ed375eaa4fcd3ec7f8504625f">addMonitor</a> (<a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;match, <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html">MissionRegionMonitor</a> monitor)</td></tr>
+<tr class="memdesc:a3faaa09ed375eaa4fcd3ec7f8504625f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register one axis-aligned region monitor. @cost Linear in existing monitor count for duplicate-id checks.  <br /></td></tr>
+<tr class="separator:a3faaa09ed375eaa4fcd3ec7f8504625f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a929c0bb7d00cc726dc421c405367a913" id="r_a929c0bb7d00cc726dc421c405367a913"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#a929c0bb7d00cc726dc421c405367a913">addTimer</a> (<a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;match, <a class="el" href="structeve_1_1rts_1_1MissionTimer.html">MissionTimer</a> timer)</td></tr>
+<tr class="memdesc:a929c0bb7d00cc726dc421c405367a913"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register one countdown timer; optionally start it immediately. @cost Linear in existing timer count for duplicate-id checks.  <br /></td></tr>
+<tr class="separator:a929c0bb7d00cc726dc421c405367a913"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac7d373eedbb753d048cda50d547d10f4" id="r_ac7d373eedbb753d048cda50d547d10f4"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#ac7d373eedbb753d048cda50d547d10f4">setVariable</a> (<a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;match, std::string <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, double <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:ac7d373eedbb753d048cda50d547d10f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create or overwrite one named campaign variable.  <br /></td></tr>
+<tr class="separator:ac7d373eedbb753d048cda50d547d10f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac5518384df83851815f91705682900ec" id="r_ac5518384df83851815f91705682900ec"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#ac5518384df83851815f91705682900ec">variable</a> (<a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;match, std::string_view <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) noexcept</td></tr>
+<tr class="memdesc:ac5518384df83851815f91705682900ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read one named campaign variable; missing ids return 0.  <br /></td></tr>
+<tr class="separator:ac5518384df83851815f91705682900ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac2f9f431437a69b93b1bcfed59aece74" id="r_ac2f9f431437a69b93b1bcfed59aece74"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#ac2f9f431437a69b93b1bcfed59aece74">setTriggerEnabled</a> (<a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;match, std::string_view <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, bool <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>)</td></tr>
+<tr class="memdesc:ac2f9f431437a69b93b1bcfed59aece74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable or disable one registered trigger by id.  <br /></td></tr>
+<tr class="separator:ac2f9f431437a69b93b1bcfed59aece74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57ce01e05272482e4038fbc902fa0df1" id="r_a57ce01e05272482e4038fbc902fa0df1"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#a57ce01e05272482e4038fbc902fa0df1">setMonitorEnabled</a> (<a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;match, std::string_view <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, bool <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>)</td></tr>
+<tr class="memdesc:a57ce01e05272482e4038fbc902fa0df1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable or disable one registered region monitor by id.  <br /></td></tr>
+<tr class="separator:a57ce01e05272482e4038fbc902fa0df1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab6f4b3bb0989f0a884c3f5832d997090" id="r_ab6f4b3bb0989f0a884c3f5832d997090"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#ab6f4b3bb0989f0a884c3f5832d997090">controlTimer</a> (<a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;match, std::string_view <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, bool running, bool reset)</td></tr>
+<tr class="memdesc:ab6f4b3bb0989f0a884c3f5832d997090"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start, stop, or reset one timer by id.  <br /></td></tr>
+<tr class="separator:ab6f4b3bb0989f0a884c3f5832d997090"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a72e24350cd84142af9596145637612c7" id="r_a72e24350cd84142af9596145637612c7"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#a72e24350cd84142af9596145637612c7">pushEvent</a> (<a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;match, <a class="el" href="structeve_1_1rts_1_1MissionPendingEvent.html">MissionPendingEvent</a> event)</td></tr>
+<tr class="memdesc:a72e24350cd84142af9596145637612c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Push one custom (or domain) event onto the campaign pending queue. @cost Amortized constant; triggers evaluate during step.  <br /></td></tr>
+<tr class="separator:a72e24350cd84142af9596145637612c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94995907b5f09b398476d951a9c8b4ad" id="r_a94995907b5f09b398476d951a9c8b4ad"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::size_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#a94995907b5f09b398476d951a9c8b4ad">step</a> (<a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;match, const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;step)</td></tr>
+<tr class="memdesc:a94995907b5f09b398476d951a9c8b4ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance timers/monitors, bridge <a class="el" href="structeve_1_1rts_1_1Match_1_1Events.html" title="Deterministic retained lifecycle events.">Match::Events</a>, wake triggers, execute built-in actions.  <br /></td></tr>
+<tr class="separator:a94995907b5f09b398476d951a9c8b4ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb2fd93c29812f1a6ded8ebeec2c2e26" id="r_aeb2fd93c29812f1a6ded8ebeec2c2e26"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#aeb2fd93c29812f1a6ded8ebeec2c2e26">clearActionLog</a> (<a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;match) noexcept</td></tr>
+<tr class="memdesc:aeb2fd93c29812f1a6ded8ebeec2c2e26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear retained Script action log entries after the game layer has consumed them.  <br /></td></tr>
+<tr class="separator:aeb2fd93c29812f1a6ded8ebeec2c2e26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6f7c1eb527d836e70cea820de74b3e8" id="r_af6f7c1eb527d836e70cea820de74b3e8"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rts_1_1MissionTrigger.html">MissionTrigger</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#af6f7c1eb527d836e70cea820de74b3e8">parseTriggerJson</a> (std::string_view json)</td></tr>
+<tr class="memdesc:af6f7c1eb527d836e70cea820de74b3e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse one trigger definition from an <code>eve.rts.mission.trigger</code> JSON object.  <br /></td></tr>
+<tr class="separator:af6f7c1eb527d836e70cea820de74b3e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad01ee0a8ce8672c6bb6b276c7e53143e" id="r_ad01ee0a8ce8672c6bb6b276c7e53143e"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html">MissionRegionMonitor</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#ad01ee0a8ce8672c6bb6b276c7e53143e">parseMonitorJson</a> (std::string_view json)</td></tr>
+<tr class="memdesc:ad01ee0a8ce8672c6bb6b276c7e53143e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse one region monitor from an <code>eve.rts.mission.monitor</code> JSON object.  <br /></td></tr>
+<tr class="separator:ad01ee0a8ce8672c6bb6b276c7e53143e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Campaign orchestration boundary attached to one <a class="el" href="classeve_1_1rts_1_1Match.html" title="Independent match composition root; factions may participate in different matches.">Match</a>. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Complements <a class="el" href="structeve_1_1rts_1_1Match_1_1Objectives.html" title="Campaign objectives evaluated each match step.">Match::Objectives</a> (win/fail). Does not invent a parallel match root. </dd></dl>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a3faaa09ed375eaa4fcd3ec7f8504625f" name="a3faaa09ed375eaa4fcd3ec7f8504625f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3faaa09ed375eaa4fcd3ec7f8504625f">&#9670;&#160;</a></span>addMonitor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rts::MissionScriptSystem::addMonitor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;&#160;</td>
+          <td class="paramname"><em>match</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html">MissionRegionMonitor</a>&#160;</td>
+          <td class="paramname"><em>monitor</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Register one axis-aligned region monitor. @cost Linear in existing monitor count for duplicate-id checks. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#ac57adf6789d3e18809b045bb2320fd3a">eve::rts::MissionRegionMonitor::id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#a90c839dc73b87f085c1ef8bbde5a3522">eve::rts::MissionRegionMonitor::maxX</a>, <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#aafa8e1a6b7327c126ad4fa00b330a85f">eve::rts::MissionRegionMonitor::maxY</a>, <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#a8449de73f5683a57bd6d84a582b3f011">eve::rts::MissionRegionMonitor::minX</a>, <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#a998be9b0b1735da9a5448cd2f504ed62">eve::rts::MissionRegionMonitor::minY</a>, <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#a67bfe5f00bb8896d61b591b530e90e04">eve::rts::MissionRegionMonitor::occupants</a>, <a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#afcfd2459cdcfd34f4b161c292437394f">eve::rts::MissionRegionMonitor::subjects</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#aa04f349d8c33d5d729d2cdd76d4693b7">eve::rts::RTS::addMatchMonitor()</a>.</p>
+
+</div>
+</div>
+<a id="a929c0bb7d00cc726dc421c405367a913" name="a929c0bb7d00cc726dc421c405367a913"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a929c0bb7d00cc726dc421c405367a913">&#9670;&#160;</a></span>addTimer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rts::MissionScriptSystem::addTimer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;&#160;</td>
+          <td class="paramname"><em>match</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1rts_1_1MissionTimer.html">MissionTimer</a>&#160;</td>
+          <td class="paramname"><em>timer</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Register one countdown timer; optionally start it immediately. @cost Linear in existing timer count for duplicate-id checks. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="structeve_1_1rts_1_1MissionTimer.html#a8ed9a61462979da4c6fc7bf401ebcb78">eve::rts::MissionTimer::duration</a>, <a class="el" href="structeve_1_1rts_1_1MissionTimer.html#aef030333a8a994937b728bbfdc14defa">eve::rts::MissionTimer::elapsed</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="structeve_1_1rts_1_1MissionTimer.html#a85f6a6a65ba606d642ef026e77f5d8d2">eve::rts::MissionTimer::id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1Duration.html#ad703ed703e5b87f97ce451710f9ee671">eve::Duration::isZero()</a>, <a class="el" href="classeve_1_1Duration.html#a02d5084448d69f89a9855498af98c43c">eve::Duration::nanoseconds()</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">eve::Duration::zero()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#a6f2d894fe1142e1071d0361541319fa0">eve::rts::RTS::addMatchTimer()</a>.</p>
+
+</div>
+</div>
+<a id="a4c47132b93448934ac514a99f6d319ae" name="a4c47132b93448934ac514a99f6d319ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c47132b93448934ac514a99f6d319ae">&#9670;&#160;</a></span>addTrigger()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rts::MissionScriptSystem::addTrigger </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;&#160;</td>
+          <td class="paramname"><em>match</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1rts_1_1MissionTrigger.html">MissionTrigger</a>&#160;</td>
+          <td class="paramname"><em>trigger</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Register one trigger definition (Setup or Running). @cost Linear in existing trigger count for duplicate-id checks. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="structeve_1_1rts_1_1MissionTrigger.html#a86b41d2e996aa185d86a3d647f79a169">eve::rts::MissionTrigger::events</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="structeve_1_1rts_1_1MissionTrigger.html#aad95a15be1fb1c36550741365c156b88">eve::rts::MissionTrigger::id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#a567fcd1e55cb3ec862ac66a6d05c1c1c">eve::rts::RTS::addMatchTrigger()</a>.</p>
+
+</div>
+</div>
+<a id="aeb2fd93c29812f1a6ded8ebeec2c2e26" name="aeb2fd93c29812f1a6ded8ebeec2c2e26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb2fd93c29812f1a6ded8ebeec2c2e26">&#9670;&#160;</a></span>clearActionLog()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rts::MissionScriptSystem::clearActionLog </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;&#160;</td>
+          <td class="paramname"><em>match</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clear retained Script action log entries after the game layer has consumed them. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#ab15e3bc7d101cd707d51b96a563a77ee">eve::rts::RTS::clearMatchCampaignActions()</a>.</p>
+
+</div>
+</div>
+<a id="ab6f4b3bb0989f0a884c3f5832d997090" name="ab6f4b3bb0989f0a884c3f5832d997090"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6f4b3bb0989f0a884c3f5832d997090">&#9670;&#160;</a></span>controlTimer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rts::MissionScriptSystem::controlTimer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;&#160;</td>
+          <td class="paramname"><em>match</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>running</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>reset</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Start, stop, or reset one timer by id. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">eve::Duration::zero()</a>.</p>
+
+</div>
+</div>
+<a id="ad01ee0a8ce8672c6bb6b276c7e53143e" name="ad01ee0a8ce8672c6bb6b276c7e53143e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad01ee0a8ce8672c6bb6b276c7e53143e">&#9670;&#160;</a></span>parseMonitorJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html">MissionRegionMonitor</a> &gt; eve::rts::MissionScriptSystem::parseMonitorJson </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>json</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Parse one region monitor from an <code>eve.rts.mission.monitor</code> JSON object. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#a2a38f40838b507e92ff932b28a3a65da">eve::rts::MissionRegionMonitor::enabled</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#aab77887109b7883d306c549fef20fded">eve::rts::MissionRegionMonitor::faction</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#ac57adf6789d3e18809b045bb2320fd3a">eve::rts::MissionRegionMonitor::id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#a90c839dc73b87f085c1ef8bbde5a3522">eve::rts::MissionRegionMonitor::maxX</a>, <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#aafa8e1a6b7327c126ad4fa00b330a85f">eve::rts::MissionRegionMonitor::maxY</a>, <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#a8449de73f5683a57bd6d84a582b3f011">eve::rts::MissionRegionMonitor::minX</a>, <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#a998be9b0b1735da9a5448cd2f504ed62">eve::rts::MissionRegionMonitor::minY</a>, <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, <a class="el" href="namespaceeve_1_1rts_1_1script__internal.html#a22188e8836eee27cbdc73fff56df79af">eve::rts::script_internal::parseScriptSubject()</a>, <a class="el" href="ActionCapture_8cpp.html#ae29aa2d4ae440022daaed1107eb306b3">status</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="structeve_1_1rts_1_1MissionRegionMonitor.html#afcfd2459cdcfd34f4b161c292437394f">eve::rts::MissionRegionMonitor::subjects</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>.</p>
+
+</div>
+</div>
+<a id="af6f7c1eb527d836e70cea820de74b3e8" name="af6f7c1eb527d836e70cea820de74b3e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6f7c1eb527d836e70cea820de74b3e8">&#9670;&#160;</a></span>parseTriggerJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rts_1_1MissionTrigger.html">MissionTrigger</a> &gt; eve::rts::MissionScriptSystem::parseTriggerJson </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>json</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Parse one trigger definition from an <code>eve.rts.mission.trigger</code> JSON object. </p>
+
+<p class="reference">References <a class="el" href="PlayHost_8cpp.html#a057699cf114942bd42087102f39351f4">action</a>, <a class="el" href="structeve_1_1rts_1_1MissionTrigger.html#ab3a13497a03479eeb303a2ee28a51077">eve::rts::MissionTrigger::actions</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="DnutCompiler_8cpp.html#ad4c6a723381ba033447c592a25f1e50f">condition</a>, <a class="el" href="structeve_1_1rts_1_1MissionTrigger.html#a331de9aef1a646eefd040ca8bece1a6e">eve::rts::MissionTrigger::conditions</a>, <a class="el" href="structeve_1_1rts_1_1MissionTrigger.html#a2c2670f5b835a7866dba3482c23a995a">eve::rts::MissionTrigger::enabled</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="structeve_1_1rts_1_1MissionTrigger.html#a86b41d2e996aa185d86a3d647f79a169">eve::rts::MissionTrigger::events</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="SceneLoader_8cpp.html#a61e0e449fd7e8647d521cafd4f1d55a3">filter</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="structeve_1_1rts_1_1MissionTrigger.html#aad95a15be1fb1c36550741365c156b88">eve::rts::MissionTrigger::id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="structeve_1_1rts_1_1MissionTriggerEventFilter.html#acf141b9c9c14aae5763beb29b70f249a">eve::rts::MissionTriggerEventFilter::kind</a>, <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, <a class="el" href="structeve_1_1rts_1_1MissionTrigger.html#aa822c64ef7cf3216643edd94131a21b1">eve::rts::MissionTrigger::once</a>, <a class="el" href="PeerRoom_8cpp.html#a70228731d29946574b238d21fb4b360c">op</a>, <a class="el" href="namespaceeve_1_1rts_1_1script__internal.html#a22188e8836eee27cbdc73fff56df79af">eve::rts::script_internal::parseScriptSubject()</a>, <a class="el" href="structeve_1_1rts_1_1MissionTrigger.html#a93221f4ab5d38b49eaf58cb00faf2bfb">eve::rts::MissionTrigger::priority</a>, <a class="el" href="ActionCapture_8cpp.html#ae29aa2d4ae440022daaed1107eb306b3">status</a>, <a class="el" href="AnimSmr_8cpp.html#aaca3fbd883cca67884738545312b4752">subject</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#ac5518384df83851815f91705682900ec">variable()</a>.</p>
+
+</div>
+</div>
+<a id="a72e24350cd84142af9596145637612c7" name="a72e24350cd84142af9596145637612c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72e24350cd84142af9596145637612c7">&#9670;&#160;</a></span>pushEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rts::MissionScriptSystem::pushEvent </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;&#160;</td>
+          <td class="paramname"><em>match</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1rts_1_1MissionPendingEvent.html">MissionPendingEvent</a>&#160;</td>
+          <td class="paramname"><em>event</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Push one custom (or domain) event onto the campaign pending queue. @cost Amortized constant; triggers evaluate during step. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#a93ed232f45b7e2097592da29deb22c84">eve::rts::RTS::pushMatchCampaignEvent()</a>.</p>
+
+</div>
+</div>
+<a id="a57ce01e05272482e4038fbc902fa0df1" name="a57ce01e05272482e4038fbc902fa0df1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57ce01e05272482e4038fbc902fa0df1">&#9670;&#160;</a></span>setMonitorEnabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rts::MissionScriptSystem::setMonitorEnabled </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;&#160;</td>
+          <td class="paramname"><em>match</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>enabled</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Enable or disable one registered region monitor by id. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ac2f9f431437a69b93b1bcfed59aece74" name="ac2f9f431437a69b93b1bcfed59aece74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2f9f431437a69b93b1bcfed59aece74">&#9670;&#160;</a></span>setTriggerEnabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rts::MissionScriptSystem::setTriggerEnabled </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;&#160;</td>
+          <td class="paramname"><em>match</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>enabled</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Enable or disable one registered trigger by id. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ac7d373eedbb753d048cda50d547d10f4" name="ac7d373eedbb753d048cda50d547d10f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7d373eedbb753d048cda50d547d10f4">&#9670;&#160;</a></span>setVariable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rts::MissionScriptSystem::setVariable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;&#160;</td>
+          <td class="paramname"><em>match</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>id</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Create or overwrite one named campaign variable. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="TiledSpawnImport_8cpp.html#a121f5baa8b18e4788f879d4eb687e731">existing</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTS.html#acda9626cd74c6dcd91a95d1951ef65e0">eve::rts::RTS::setMatchVariable()</a>.</p>
+
+</div>
+</div>
+<a id="a94995907b5f09b398476d951a9c8b4ad" name="a94995907b5f09b398476d951a9c8b4ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94995907b5f09b398476d951a9c8b4ad">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::size_t &gt; eve::rts::MissionScriptSystem::step </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;&#160;</td>
+          <td class="paramname"><em>match</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SimulationStep.html">SimulationStep</a> &amp;&#160;</td>
+          <td class="paramname"><em>step</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Advance timers/monitors, bridge <a class="el" href="structeve_1_1rts_1_1Match_1_1Events.html" title="Deterministic retained lifecycle events.">Match::Events</a>, wake triggers, execute built-in actions. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">tick</td><td>Injected simulation tick stamped onto Script action log entries. @cost Linear in timers, monitors × live subjects, pending events × triggers, and actions. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="Coupling3DStep_8cpp.html#a1e97de47a8a461255d7e9130c8fcdee2">changed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa60832e2e4bbebccf26555b9ba658bad5">eve::NoOp</a>, <a class="el" href="namespaceeve_1_1rts.html#a84d386b556bb1bddc10522182976fef7aad2376beebecdcf7846ba973fa1a005b">eve::rts::Setup</a>, <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ac5518384df83851815f91705682900ec" name="ac5518384df83851815f91705682900ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5518384df83851815f91705682900ec">&#9670;&#160;</a></span>variable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; double &gt; eve::rts::MissionScriptSystem::variable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1Match.html">Match</a> &amp;&#160;</td>
+          <td class="paramname"><em>match</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>id</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Read one named campaign variable; missing ids return 0. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="TiledSpawnImport_8cpp.html#a121f5baa8b18e4788f879d4eb687e731">existing</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#af6f7c1eb527d836e70cea820de74b3e8">parseTriggerJson()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/rts/<a class="el" href="RTSMission_8h.html">RTSMission.h</a></li>
+<li>src/modules/rts/<a class="el" href="RTSMission_8cpp.html">RTSMission.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

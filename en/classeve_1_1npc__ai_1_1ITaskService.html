@@ -1,0 +1,352 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::npc_ai::ITaskService Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1npc__ai.html">npc_ai</a></li><li class="navelem"><a class="el" href="classeve_1_1npc__ai_1_1ITaskService.html">ITaskService</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1npc__ai_1_1ITaskService-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::npc_ai::ITaskService Class Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owned extension point for navigation, animation, combat and gameplay tasks. @thread All calls are simulation-thread-affine. @reentrancy Implementations must not call back into the owning <a class="el" href="classeve_1_1npc__ai_1_1NpcAiWorld.html" title="Authoritative owner and deterministic scheduler for NPC AI agents.">NpcAiWorld</a>.  
+ <a href="classeve_1_1npc__ai_1_1ITaskService.html#details">More...</a></p>
+
+<p><code>#include &lt;NpcAi.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::npc_ai::ITaskService:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1npc__ai_1_1ITaskService.png" usemap="#eve::npc_5Fai::ITaskService_map" alt=""/>
+  <map id="eve::npc_5Fai::ITaskService_map" name="eve::npc_5Fai::ITaskService_map">
+<area href="classeve_1_1npc__ai_1_1NavigationTaskService.html" title="ITaskService adapter for asynchronous move-to requests." alt="eve::npc_ai::NavigationTaskService" shape="rect" coords="0,56,213,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:af1cda0def51636c5c174cf97a0ed7ecd" id="r_af1cda0def51636c5c174cf97a0ed7ecd"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1npc__ai_1_1ITaskService.html#af1cda0def51636c5c174cf97a0ed7ecd">~ITaskService</a> ()=default</td></tr>
+<tr class="memdesc:af1cda0def51636c5c174cf97a0ed7ecd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1npc__ai_1_1ITaskService.html" title="Owned extension point for navigation, animation, combat and gameplay tasks. @thread All calls are sim...">ITaskService</a> resources.  <br /></td></tr>
+<tr class="separator:af1cda0def51636c5c174cf97a0ed7ecd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41879f5e4652c69226875db92ea1e322" id="r_a41879f5e4652c69226875db92ea1e322"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1npc__ai_1_1ITaskService.html#a41879f5e4652c69226875db92ea1e322">start</a> (const <a class="el" href="structeve_1_1npc__ai_1_1TaskContext.html">TaskContext</a> &amp;<a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>, const <a class="el" href="structeve_1_1npc__ai_1_1TaskSpec.html">TaskSpec</a> &amp;<a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>, std::string &amp;inOutMemoryJson)=0</td></tr>
+<tr class="memdesc:a41879f5e4652c69226875db92ea1e322"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts .  <br /></td></tr>
+<tr class="separator:a41879f5e4652c69226875db92ea1e322"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3019053092f78e6cb0f4693b4c4174ea" id="r_a3019053092f78e6cb0f4693b4c4174ea"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1npc__ai.html#a35beba4a214ad4844fee97669f884106">TaskStatus</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1npc__ai_1_1ITaskService.html#a3019053092f78e6cb0f4693b4c4174ea">tick</a> (const <a class="el" href="structeve_1_1npc__ai_1_1TaskContext.html">TaskContext</a> &amp;<a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>, const <a class="el" href="structeve_1_1npc__ai_1_1TaskSpec.html">TaskSpec</a> &amp;<a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>, std::string &amp;inOutMemoryJson)=0</td></tr>
+<tr class="memdesc:a3019053092f78e6cb0f4693b4c4174ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tick.  <br /></td></tr>
+<tr class="separator:a3019053092f78e6cb0f4693b4c4174ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee9e194f375f612159c8b8d6c7be5fa2" id="r_aee9e194f375f612159c8b8d6c7be5fa2"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1npc__ai_1_1ITaskService.html#aee9e194f375f612159c8b8d6c7be5fa2">stop</a> (const <a class="el" href="structeve_1_1npc__ai_1_1TaskContext.html">TaskContext</a> &amp;<a class="el" href="VegetationPreset_8cpp.html#aa677a20ed09a5d6c839a3d7a4d53cb9c">context</a>, const <a class="el" href="structeve_1_1npc__ai_1_1TaskSpec.html">TaskSpec</a> &amp;<a class="el" href="IceCrystal_8cpp.html#a4d48f9b2a526f065ca4cea6a69e2135c">spec</a>, <a class="el" href="namespaceeve_1_1npc__ai.html#ace18a9a34cea42d09fb9e7372ce79039">StopReason</a> reason, std::string_view memoryJson) noexcept=0</td></tr>
+<tr class="memdesc:aee9e194f375f612159c8b8d6c7be5fa2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stops .  <br /></td></tr>
+<tr class="separator:aee9e194f375f612159c8b8d6c7be5fa2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owned extension point for navigation, animation, combat and gameplay tasks. @thread All calls are simulation-thread-affine. @reentrancy Implementations must not call back into the owning <a class="el" href="classeve_1_1npc__ai_1_1NpcAiWorld.html" title="Authoritative owner and deterministic scheduler for NPC AI agents.">NpcAiWorld</a>. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="af1cda0def51636c5c174cf97a0ed7ecd" name="af1cda0def51636c5c174cf97a0ed7ecd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1cda0def51636c5c174cf97a0ed7ecd">&#9670;&#160;</a></span>~ITaskService()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual eve::npc_ai::ITaskService::~ITaskService </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Releases <a class="el" href="classeve_1_1npc__ai_1_1ITaskService.html" title="Owned extension point for navigation, animation, combat and gameplay tasks. @thread All calls are sim...">ITaskService</a> resources. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a41879f5e4652c69226875db92ea1e322" name="a41879f5e4652c69226875db92ea1e322"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41879f5e4652c69226875db92ea1e322">&#9670;&#160;</a></span>start()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::npc_ai::ITaskService::start </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1npc__ai_1_1TaskContext.html">TaskContext</a> &amp;&#160;</td>
+          <td class="paramname"><em>context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1npc__ai_1_1TaskSpec.html">TaskSpec</a> &amp;&#160;</td>
+          <td class="paramname"><em>spec</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string &amp;&#160;</td>
+          <td class="paramname"><em>inOutMemoryJson</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Starts . </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1npc__ai_1_1NavigationTaskService.html#a966fea91fd46aa08d3aa74799bc9440a">eve::npc_ai::NavigationTaskService</a>.</p>
+
+</div>
+</div>
+<a id="aee9e194f375f612159c8b8d6c7be5fa2" name="aee9e194f375f612159c8b8d6c7be5fa2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee9e194f375f612159c8b8d6c7be5fa2">&#9670;&#160;</a></span>stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void eve::npc_ai::ITaskService::stop </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1npc__ai_1_1TaskContext.html">TaskContext</a> &amp;&#160;</td>
+          <td class="paramname"><em>context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1npc__ai_1_1TaskSpec.html">TaskSpec</a> &amp;&#160;</td>
+          <td class="paramname"><em>spec</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1npc__ai.html#ace18a9a34cea42d09fb9e7372ce79039">StopReason</a>&#160;</td>
+          <td class="paramname"><em>reason</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>memoryJson</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stops . </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1npc__ai_1_1NavigationTaskService.html#a6c9653d89350ab4e31d831606a5e2381">eve::npc_ai::NavigationTaskService</a>.</p>
+
+</div>
+</div>
+<a id="a3019053092f78e6cb0f4693b4c4174ea" name="a3019053092f78e6cb0f4693b4c4174ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3019053092f78e6cb0f4693b4c4174ea">&#9670;&#160;</a></span>tick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1npc__ai.html#a35beba4a214ad4844fee97669f884106">TaskStatus</a> &gt; eve::npc_ai::ITaskService::tick </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1npc__ai_1_1TaskContext.html">TaskContext</a> &amp;&#160;</td>
+          <td class="paramname"><em>context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1npc__ai_1_1TaskSpec.html">TaskSpec</a> &amp;&#160;</td>
+          <td class="paramname"><em>spec</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string &amp;&#160;</td>
+          <td class="paramname"><em>inOutMemoryJson</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tick. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1npc__ai_1_1NavigationTaskService.html#ad8232dce572e4886458fe87881aa12cb">eve::npc_ai::NavigationTaskService</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/modules/npc_ai/<a class="el" href="NpcAi_8h.html">NpcAi.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

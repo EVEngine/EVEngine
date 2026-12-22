@@ -1,0 +1,487 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::asset_graphics::EvpackShader Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1asset__graphics.html">asset_graphics</a></li><li class="navelem"><a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html">EvpackShader</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1asset__graphics_1_1EvpackShader-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::asset_graphics::EvpackShader Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Unique lease on a validated package shader and its independent parameter instance. @ownership Graphics owns the allocation and must outlive this lease; destroy/release leases before backend shutdown. @lifetime No resource pointer escapes. Draw inputs are borrowed only during the call. Reload builds a new lease. @thread Load, update, draw, release and destruction are graphics-thread affine, outside callbacks/reentrancy.  
+ <a href="classeve_1_1asset__graphics_1_1EvpackShader.html#details">More...</a></p>
+
+<p><code>#include &lt;EvpackShader.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1asset__graphics_1_1EvpackShader_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ac40144e84c7737a3d597d3cc7808464f" id="r_ac40144e84c7737a3d597d3cc7808464f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html#ac40144e84c7737a3d597d3cc7808464f">~EvpackShader</a> ()</td></tr>
+<tr class="memdesc:ac40144e84c7737a3d597d3cc7808464f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evpack shader.  <br /></td></tr>
+<tr class="separator:ac40144e84c7737a3d597d3cc7808464f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a275931f432dc79154e8a0806ccc481" id="r_a6a275931f432dc79154e8a0806ccc481"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html#a6a275931f432dc79154e8a0806ccc481">EvpackShader</a> (const <a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html">EvpackShader</a> &amp;)=delete</td></tr>
+<tr class="separator:a6a275931f432dc79154e8a0806ccc481"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaecbfb931c14b7ef4ff8d9356b4adcdd" id="r_aaecbfb931c14b7ef4ff8d9356b4adcdd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html">EvpackShader</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html#aaecbfb931c14b7ef4ff8d9356b4adcdd">operator=</a> (const <a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html">EvpackShader</a> &amp;)=delete</td></tr>
+<tr class="separator:aaecbfb931c14b7ef4ff8d9356b4adcdd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa09fc7af863cc2b0e827767a9a5af2f1" id="r_aa09fc7af863cc2b0e827767a9a5af2f1"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1asset_1_1ShaderAsset.html">asset::ShaderAsset</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html#aa09fc7af863cc2b0e827767a9a5af2f1">definition</a> () const noexcept</td></tr>
+<tr class="memdesc:aa09fc7af863cc2b0e827767a9a5af2f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Immutable CPU metadata borrowed until this lease is destroyed.  <br /></td></tr>
+<tr class="separator:aa09fc7af863cc2b0e827767a9a5af2f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59603905c1053833481d5b04a6632a2d" id="r_a59603905c1053833481d5b04a6632a2d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html#a59603905c1053833481d5b04a6632a2d">setParameter</a> (std::string_view <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, std::span&lt; const float &gt; <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>)</td></tr>
+<tr class="memdesc:a59603905c1053833481d5b04a6632a2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set one declared scalar/vector with exact finite component count; failure leaves it unchanged.  <br /></td></tr>
+<tr class="separator:a59603905c1053833481d5b04a6632a2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1673dbfeb6a741b1d3a186bfdd293319" id="r_a1673dbfeb6a741b1d3a186bfdd293319"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html#a1673dbfeb6a741b1d3a186bfdd293319">drawMesh</a> (<a class="el" href="classeve_1_1graphics_1_1Mesh.html">graphics::Mesh</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a55139a87ffac9b4f63e8c424b9d090b1">mesh</a>, const std::array&lt; float, 16 &gt; &amp;<a class="el" href="SpawnEditorWorkspace_8cpp.html#a62d3ec5b37cb8287b054662430aee4c2">transform</a>, <a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">OptionalRef</a>&lt; <a class="el" href="classeve_1_1graphics_1_1Texture.html">graphics::Texture</a> &gt; <a class="el" href="PathSceneCapture_8cpp.html#ac077b6d1fa4f51507f0079e18bd9fb19">texture</a>, const std::array&lt; float, 4 &gt; &amp;<a class="el" href="GraphicsVirtualGeometry_8cpp.html#a7675542847a16d47375ee96d007f8999">tint</a>)</td></tr>
+<tr class="memdesc:a1673dbfeb6a741b1d3a186bfdd293319"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw through the owning Graphics in an open 3D frame; all arguments are immediate borrowed inputs.  <br /></td></tr>
+<tr class="separator:a1673dbfeb6a741b1d3a186bfdd293319"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad318596aa9c63e81830cd88d1ec0a9e5" id="r_ad318596aa9c63e81830cd88d1ec0a9e5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html#ad318596aa9c63e81830cd88d1ec0a9e5">drawSprite</a> (<a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">OptionalRef</a>&lt; <a class="el" href="classeve_1_1graphics_1_1Texture.html">graphics::Texture</a> &gt; <a class="el" href="PathSceneCapture_8cpp.html#ac077b6d1fa4f51507f0079e18bd9fb19">texture</a>, const std::array&lt; float, 4 &gt; &amp;<a class="el" href="SpawnEditorHost_8cpp.html#aad434d84bf2eb1e26e14050d95b576e4">rect</a>, const std::array&lt; float, 4 &gt; &amp;<a class="el" href="GraphicsVirtualGeometry_8cpp.html#a7675542847a16d47375ee96d007f8999">tint</a>)</td></tr>
+<tr class="memdesc:ad318596aa9c63e81830cd88d1ec0a9e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a sprite in the active canvas; rect is x/y/width/height in pixels.  <br /></td></tr>
+<tr class="separator:ad318596aa9c63e81830cd88d1ec0a9e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a97305f913bc5c8f55d688cfbd1ec900d" id="r_a97305f913bc5c8f55d688cfbd1ec900d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html#a97305f913bc5c8f55d688cfbd1ec900d">release</a> ()</td></tr>
+<tr class="memdesc:a97305f913bc5c8f55d688cfbd1ec900d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release explicitly; failure retains the lease for retry. Destruction retries and reports errors.  <br /></td></tr>
+<tr class="separator:a97305f913bc5c8f55d688cfbd1ec900d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:af0e36883595d8814c4a50f72a23fe24d" id="r_af0e36883595d8814c4a50f72a23fe24d"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html">EvpackShader</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html#af0e36883595d8814c4a50f72a23fe24d">load</a> (const <a class="el" href="classeve_1_1asset_1_1EvpackResourceReader.html">asset::EvpackResourceReader</a> &amp;reader, const <a class="el" href="classeve_1_1AssetRef.html">AssetRef</a> &amp;asset, const <a class="el" href="structeve_1_1asset_1_1EvpackCapabilities.html">asset::EvpackCapabilities</a> &amp;capabilities, <a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> &amp;graphics)</td></tr>
+<tr class="memdesc:af0e36883595d8814c4a50f72a23fe24d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate then upload; failures preserve all existing instances. Reader is not retained.  <br /></td></tr>
+<tr class="separator:af0e36883595d8814c4a50f72a23fe24d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Unique lease on a validated package shader and its independent parameter instance. @ownership Graphics owns the allocation and must outlive this lease; destroy/release leases before backend shutdown. @lifetime No resource pointer escapes. Draw inputs are borrowed only during the call. Reload builds a new lease. @thread Load, update, draw, release and destruction are graphics-thread affine, outside callbacks/reentrancy. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ac40144e84c7737a3d597d3cc7808464f" name="ac40144e84c7737a3d597d3cc7808464f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac40144e84c7737a3d597d3cc7808464f">&#9670;&#160;</a></span>~EvpackShader()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::asset_graphics::EvpackShader::~EvpackShader </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Evpack shader. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html#a97305f913bc5c8f55d688cfbd1ec900d">release()</a>, and <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<a id="a6a275931f432dc79154e8a0806ccc481" name="a6a275931f432dc79154e8a0806ccc481"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a275931f432dc79154e8a0806ccc481">&#9670;&#160;</a></span>EvpackShader()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::asset_graphics::EvpackShader::EvpackShader </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html">EvpackShader</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="aa09fc7af863cc2b0e827767a9a5af2f1" name="aa09fc7af863cc2b0e827767a9a5af2f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa09fc7af863cc2b0e827767a9a5af2f1">&#9670;&#160;</a></span>definition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1asset_1_1ShaderAsset.html">asset::ShaderAsset</a> &amp; eve::asset_graphics::EvpackShader::definition </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Immutable CPU metadata borrowed until this lease is destroyed. </p>
+
+</div>
+</div>
+<a id="a1673dbfeb6a741b1d3a186bfdd293319" name="a1673dbfeb6a741b1d3a186bfdd293319"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1673dbfeb6a741b1d3a186bfdd293319">&#9670;&#160;</a></span>drawMesh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::asset_graphics::EvpackShader::drawMesh </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Mesh.html">graphics::Mesh</a> &amp;&#160;</td>
+          <td class="paramname"><em>mesh</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::array&lt; float, 16 &gt; &amp;&#160;</td>
+          <td class="paramname"><em>transform</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">OptionalRef</a>&lt; <a class="el" href="classeve_1_1graphics_1_1Texture.html">graphics::Texture</a> &gt;&#160;</td>
+          <td class="paramname"><em>texture</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::array&lt; float, 4 &gt; &amp;&#160;</td>
+          <td class="paramname"><em>tint</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Draw through the owning Graphics in an open 3D frame; all arguments are immediate borrowed inputs. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OnnxQuant_8cpp.html#a17baa4f903ac9966a0197d7067d9b425">finite</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a55139a87ffac9b4f63e8c424b9d090b1">mesh</a>, <a class="el" href="namespaceeve_1_1asset.html#a3e8cbdb349b5bf9d62672f017d7fd83ba8316b12f67e824b6ff0e82de691f0080">eve::asset::Mesh3D</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="PathSceneCapture_8cpp.html#ac077b6d1fa4f51507f0079e18bd9fb19">texture</a>, <a class="el" href="GraphicsVirtualGeometry_8cpp.html#a7675542847a16d47375ee96d007f8999">tint</a>, and <a class="el" href="SpawnEditorWorkspace_8cpp.html#a62d3ec5b37cb8287b054662430aee4c2">transform</a>.</p>
+
+</div>
+</div>
+<a id="ad318596aa9c63e81830cd88d1ec0a9e5" name="ad318596aa9c63e81830cd88d1ec0a9e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad318596aa9c63e81830cd88d1ec0a9e5">&#9670;&#160;</a></span>drawSprite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::asset_graphics::EvpackShader::drawSprite </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a503b0fa2c99caf9c2f8d2144f64c683f">OptionalRef</a>&lt; <a class="el" href="classeve_1_1graphics_1_1Texture.html">graphics::Texture</a> &gt;&#160;</td>
+          <td class="paramname"><em>texture</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::array&lt; float, 4 &gt; &amp;&#160;</td>
+          <td class="paramname"><em>rect</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::array&lt; float, 4 &gt; &amp;&#160;</td>
+          <td class="paramname"><em>tint</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Draw a sprite in the active canvas; rect is x/y/width/height in pixels. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OnnxQuant_8cpp.html#a17baa4f903ac9966a0197d7067d9b425">finite</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="SpawnEditorHost_8cpp.html#aad434d84bf2eb1e26e14050d95b576e4">rect</a>, <a class="el" href="namespaceeve_1_1asset.html#a3e8cbdb349b5bf9d62672f017d7fd83ba411b82db44407403782a5ccfe79bac26">eve::asset::Sprite2D</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="PathSceneCapture_8cpp.html#ac077b6d1fa4f51507f0079e18bd9fb19">texture</a>, and <a class="el" href="GraphicsVirtualGeometry_8cpp.html#a7675542847a16d47375ee96d007f8999">tint</a>.</p>
+
+</div>
+</div>
+<a id="af0e36883595d8814c4a50f72a23fe24d" name="af0e36883595d8814c4a50f72a23fe24d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0e36883595d8814c4a50f72a23fe24d">&#9670;&#160;</a></span>load()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html">EvpackShader</a> &gt; &gt; eve::asset_graphics::EvpackShader::load </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1asset_1_1EvpackResourceReader.html">asset::EvpackResourceReader</a> &amp;&#160;</td>
+          <td class="paramname"><em>reader</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1AssetRef.html">AssetRef</a> &amp;&#160;</td>
+          <td class="paramname"><em>asset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1asset_1_1EvpackCapabilities.html">asset::EvpackCapabilities</a> &amp;&#160;</td>
+          <td class="paramname"><em>capabilities</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> &amp;&#160;</td>
+          <td class="paramname"><em>graphics</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Validate then upload; failures preserve all existing instances. Reader is not retained. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnEditor_8cpp.html#aa9c65a8aa22c57435fe20bfa8fee4e8a">asset</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="structeve_1_1asset_1_1EvpackCapabilities.html#a021e92e3625de4d3bab3cee3e2c065c1">eve::asset::EvpackCapabilities::graphics</a>, <a class="el" href="SceneVisibilityProvider_8cpp.html#a7b4888a79ec6bf11e4dab85b0657ac78">graphics</a>, <a class="el" href="Capability_8cpp.html#ad55031c6556322124ec04be72e3244de">impl</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1graphics_1_1Shader.html#a8ed56a224168d927c70843d9ce2a72bf">eve::graphics::Shader::kMaxFloats</a>, <a class="el" href="namespaceeve_1_1asset.html#a2946f877af63e5a05952769ec6099100">eve::asset::loadShaderAsset()</a>, <a class="el" href="namespaceeve_1_1asset.html#a3e8cbdb349b5bf9d62672f017d7fd83ba8316b12f67e824b6ff0e82de691f0080">eve::asset::Mesh3D</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="RPGBalance_8cpp.html#a87357fc793f22ba01a78f0037cb06555">parameter</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, and <a class="el" href="namespaceeve_1_1asset__graphics.html#ae5c1bb72d8a1a552b83dfdc91f54f09a">eve::asset_graphics::validateShaderAssetGpu()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1asset__stylize_1_1EvpackMeshVfx.html#a8ac545848d2d562c4a42ae1df32c42be">eve::asset_stylize::EvpackMeshVfx::load()</a>.</p>
+
+</div>
+</div>
+<a id="aaecbfb931c14b7ef4ff8d9356b4adcdd" name="aaecbfb931c14b7ef4ff8d9356b4adcdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaecbfb931c14b7ef4ff8d9356b4adcdd">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html">EvpackShader</a> &amp; eve::asset_graphics::EvpackShader::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html">EvpackShader</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a97305f913bc5c8f55d688cfbd1ec900d" name="a97305f913bc5c8f55d688cfbd1ec900d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97305f913bc5c8f55d688cfbd1ec900d">&#9670;&#160;</a></span>release()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::asset_graphics::EvpackShader::release </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Release explicitly; failure retains the lease for retry. Destruction retries and reports errors. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1asset__graphics_1_1EvpackShader.html#ac40144e84c7737a3d597d3cc7808464f">~EvpackShader()</a>.</p>
+
+</div>
+</div>
+<a id="a59603905c1053833481d5b04a6632a2d" name="a59603905c1053833481d5b04a6632a2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59603905c1053833481d5b04a6632a2d">&#9670;&#160;</a></span>setParameter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::asset_graphics::EvpackShader::setParameter </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; const float &gt;&#160;</td>
+          <td class="paramname"><em>values</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set one declared scalar/vector with exact finite component count; failure leaves it unchanged. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="RPGBalance_8cpp.html#a87357fc793f22ba01a78f0037cb06555">parameter</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/asset/graphics/<a class="el" href="EvpackShader_8h.html">EvpackShader.h</a></li>
+<li>src/modules/asset/graphics/<a class="el" href="EvpackShader_8cpp.html">EvpackShader.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

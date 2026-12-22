@@ -1,0 +1,447 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::DamageNumberStyle Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics_1_1DamageNumberStyle.html">DamageNumberStyle</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1graphics_1_1DamageNumberStyle-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::DamageNumberStyle Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning style copied into each popup at spawn. Coordinates are drawable pixels.  
+ <a href="structeve_1_1graphics_1_1DamageNumberStyle.html#details">More...</a></p>
+
+<p><code>#include &lt;DamageNumbers.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:afeb601991eaa485fa537f574f26e4f1e" id="r_afeb601991eaa485fa537f574f26e4f1e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1DamageNumberStyle.html#afeb601991eaa485fa537f574f26e4f1e">lifetime</a> = 1.1<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:afeb601991eaa485fa537f574f26e4f1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbf410dec3d4d586752d75880ef62bae" id="r_afbf410dec3d4d586752d75880ef62bae"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1DamageNumberStyle.html#afbf410dec3d4d586752d75880ef62bae">velocityY</a> = -90.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:afbf410dec3d4d586752d75880ef62bae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac692e56e63b01c41c4173f834af8f417" id="r_ac692e56e63b01c41c4173f834af8f417"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1DamageNumberStyle.html#ac692e56e63b01c41c4173f834af8f417">gravity</a> = 45.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ac692e56e63b01c41c4173f834af8f417"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6cffe6ce893925a3ebf800539702d374" id="r_a6cffe6ce893925a3ebf800539702d374"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1DamageNumberStyle.html#a6cffe6ce893925a3ebf800539702d374">scale</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a6cffe6ce893925a3ebf800539702d374"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09c903aef3f7e6995140f84a8fa2597a" id="r_a09c903aef3f7e6995140f84a8fa2597a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1DamageNumberStyle.html#a09c903aef3f7e6995140f84a8fa2597a">pop</a> = 0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a09c903aef3f7e6995140f84a8fa2597a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2594184908bb4628d723703599f07197" id="r_a2594184908bb4628d723703599f07197"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1DamageNumberStyle.html#a2594184908bb4628d723703599f07197">shake</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a2594184908bb4628d723703599f07197"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c45b549c9d3999f65029ab33dc6199e" id="r_a6c45b549c9d3999f65029ab33dc6199e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1DamageNumberStyle.html#a6c45b549c9d3999f65029ab33dc6199e">r</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a6c45b549c9d3999f65029ab33dc6199e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90688b001e88bbda2d1f378fa5c771b2" id="r_a90688b001e88bbda2d1f378fa5c771b2"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1DamageNumberStyle.html#a90688b001e88bbda2d1f378fa5c771b2">g</a> = 0.35<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a90688b001e88bbda2d1f378fa5c771b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43368738c9d70cf88922e1f40f1abca7" id="r_a43368738c9d70cf88922e1f40f1abca7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1DamageNumberStyle.html#a43368738c9d70cf88922e1f40f1abca7">b</a> = 0.25<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a43368738c9d70cf88922e1f40f1abca7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5cd97fb18f98cebc8b1beeff4b1f66d8" id="r_a5cd97fb18f98cebc8b1beeff4b1f66d8"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1DamageNumberStyle.html#a5cd97fb18f98cebc8b1beeff4b1f66d8">outline</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a5cd97fb18f98cebc8b1beeff4b1f66d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a47d558cb81971ead85ce97062bdd86e9" id="r_a47d558cb81971ead85ce97062bdd86e9"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1DamageNumberStyle.html#a47d558cb81971ead85ce97062bdd86e9">fadeIn</a> = 0.05<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a47d558cb81971ead85ce97062bdd86e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9ea9138967143bb8b921f1c3059b39dc" id="r_a9ea9138967143bb8b921f1c3059b39dc"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1DamageNumberStyle.html#a9ea9138967143bb8b921f1c3059b39dc">fadeOut</a> = 0.3<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a9ea9138967143bb8b921f1c3059b39dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afc3e9b516d7cf0ac1977873bbff236dc" id="r_afc3e9b516d7cf0ac1977873bbff236dc"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1DamageNumberStyle.html#afc3e9b516d7cf0ac1977873bbff236dc">mergeWindow</a> = 0.18<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:afc3e9b516d7cf0ac1977873bbff236dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5831439e921d003843bdfb30ee58dce9" id="r_a5831439e921d003843bdfb30ee58dce9"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1DamageNumberStyle.html#a5831439e921d003843bdfb30ee58dce9">mergeRadius</a> = 64.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a5831439e921d003843bdfb30ee58dce9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad2b2450f45551516ff875b62b0857f3c" id="r_ad2b2450f45551516ff875b62b0857f3c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1DamageNumberStyle.html#ad2b2450f45551516ff875b62b0857f3c">decimals</a> = 0</td></tr>
+<tr class="separator:ad2b2450f45551516ff875b62b0857f3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70e8fff5bb73aa907d1481789721fa54" id="r_a70e8fff5bb73aa907d1481789721fa54"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1DamageNumberStyle.html#a70e8fff5bb73aa907d1481789721fa54">compact</a> = false</td></tr>
+<tr class="separator:a70e8fff5bb73aa907d1481789721fa54"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning style copied into each popup at spawn. Coordinates are drawable pixels. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a43368738c9d70cf88922e1f40f1abca7" name="a43368738c9d70cf88922e1f40f1abca7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43368738c9d70cf88922e1f40f1abca7">&#9670;&#160;</a></span>b</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::DamageNumberStyle::b = 0.25<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ab720c3c7a28e917bed3c1fea40a38cf3">eve::graphics::exposeFontAndDamageNumberBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a70e8fff5bb73aa907d1481789721fa54" name="a70e8fff5bb73aa907d1481789721fa54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70e8fff5bb73aa907d1481789721fa54">&#9670;&#160;</a></span>compact</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::DamageNumberStyle::compact = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ab720c3c7a28e917bed3c1fea40a38cf3">eve::graphics::exposeFontAndDamageNumberBindings()</a>.</p>
+
+</div>
+</div>
+<a id="ad2b2450f45551516ff875b62b0857f3c" name="ad2b2450f45551516ff875b62b0857f3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2b2450f45551516ff875b62b0857f3c">&#9670;&#160;</a></span>decimals</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::graphics::DamageNumberStyle::decimals = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ab720c3c7a28e917bed3c1fea40a38cf3">eve::graphics::exposeFontAndDamageNumberBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a47d558cb81971ead85ce97062bdd86e9" name="a47d558cb81971ead85ce97062bdd86e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47d558cb81971ead85ce97062bdd86e9">&#9670;&#160;</a></span>fadeIn</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::DamageNumberStyle::fadeIn = 0.05<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ab720c3c7a28e917bed3c1fea40a38cf3">eve::graphics::exposeFontAndDamageNumberBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a9ea9138967143bb8b921f1c3059b39dc" name="a9ea9138967143bb8b921f1c3059b39dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ea9138967143bb8b921f1c3059b39dc">&#9670;&#160;</a></span>fadeOut</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::DamageNumberStyle::fadeOut = 0.3<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ab720c3c7a28e917bed3c1fea40a38cf3">eve::graphics::exposeFontAndDamageNumberBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a90688b001e88bbda2d1f378fa5c771b2" name="a90688b001e88bbda2d1f378fa5c771b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90688b001e88bbda2d1f378fa5c771b2">&#9670;&#160;</a></span>g</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::DamageNumberStyle::g = 0.35<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ab720c3c7a28e917bed3c1fea40a38cf3">eve::graphics::exposeFontAndDamageNumberBindings()</a>.</p>
+
+</div>
+</div>
+<a id="ac692e56e63b01c41c4173f834af8f417" name="ac692e56e63b01c41c4173f834af8f417"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac692e56e63b01c41c4173f834af8f417">&#9670;&#160;</a></span>gravity</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::DamageNumberStyle::gravity = 45.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ab720c3c7a28e917bed3c1fea40a38cf3">eve::graphics::exposeFontAndDamageNumberBindings()</a>.</p>
+
+</div>
+</div>
+<a id="afeb601991eaa485fa537f574f26e4f1e" name="afeb601991eaa485fa537f574f26e4f1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afeb601991eaa485fa537f574f26e4f1e">&#9670;&#160;</a></span>lifetime</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::DamageNumberStyle::lifetime = 1.1<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ab720c3c7a28e917bed3c1fea40a38cf3">eve::graphics::exposeFontAndDamageNumberBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a5831439e921d003843bdfb30ee58dce9" name="a5831439e921d003843bdfb30ee58dce9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5831439e921d003843bdfb30ee58dce9">&#9670;&#160;</a></span>mergeRadius</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::DamageNumberStyle::mergeRadius = 64.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ab720c3c7a28e917bed3c1fea40a38cf3">eve::graphics::exposeFontAndDamageNumberBindings()</a>.</p>
+
+</div>
+</div>
+<a id="afc3e9b516d7cf0ac1977873bbff236dc" name="afc3e9b516d7cf0ac1977873bbff236dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc3e9b516d7cf0ac1977873bbff236dc">&#9670;&#160;</a></span>mergeWindow</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::DamageNumberStyle::mergeWindow = 0.18<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ab720c3c7a28e917bed3c1fea40a38cf3">eve::graphics::exposeFontAndDamageNumberBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a5cd97fb18f98cebc8b1beeff4b1f66d8" name="a5cd97fb18f98cebc8b1beeff4b1f66d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cd97fb18f98cebc8b1beeff4b1f66d8">&#9670;&#160;</a></span>outline</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::DamageNumberStyle::outline = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ab720c3c7a28e917bed3c1fea40a38cf3">eve::graphics::exposeFontAndDamageNumberBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a09c903aef3f7e6995140f84a8fa2597a" name="a09c903aef3f7e6995140f84a8fa2597a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09c903aef3f7e6995140f84a8fa2597a">&#9670;&#160;</a></span>pop</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::DamageNumberStyle::pop = 0.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ab720c3c7a28e917bed3c1fea40a38cf3">eve::graphics::exposeFontAndDamageNumberBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a6c45b549c9d3999f65029ab33dc6199e" name="a6c45b549c9d3999f65029ab33dc6199e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c45b549c9d3999f65029ab33dc6199e">&#9670;&#160;</a></span>r</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::DamageNumberStyle::r = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ab720c3c7a28e917bed3c1fea40a38cf3">eve::graphics::exposeFontAndDamageNumberBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a6cffe6ce893925a3ebf800539702d374" name="a6cffe6ce893925a3ebf800539702d374"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cffe6ce893925a3ebf800539702d374">&#9670;&#160;</a></span>scale</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::DamageNumberStyle::scale = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ab720c3c7a28e917bed3c1fea40a38cf3">eve::graphics::exposeFontAndDamageNumberBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a2594184908bb4628d723703599f07197" name="a2594184908bb4628d723703599f07197"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2594184908bb4628d723703599f07197">&#9670;&#160;</a></span>shake</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::DamageNumberStyle::shake = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ab720c3c7a28e917bed3c1fea40a38cf3">eve::graphics::exposeFontAndDamageNumberBindings()</a>.</p>
+
+</div>
+</div>
+<a id="afbf410dec3d4d586752d75880ef62bae" name="afbf410dec3d4d586752d75880ef62bae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbf410dec3d4d586752d75880ef62bae">&#9670;&#160;</a></span>velocityY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::graphics::DamageNumberStyle::velocityY = -90.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1graphics.html#ab720c3c7a28e917bed3c1fea40a38cf3">eve::graphics::exposeFontAndDamageNumberBindings()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/graphics/<a class="el" href="DamageNumbers_8h.html">DamageNumbers.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

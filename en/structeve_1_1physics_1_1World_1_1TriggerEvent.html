@@ -1,0 +1,231 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::physics::World::TriggerEvent Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics.html">physics</a></li><li class="navelem"><a class="el" href="classeve_1_1physics_1_1World.html">World</a></li><li class="navelem"><a class="el" href="structeve_1_1physics_1_1World_1_1TriggerEvent.html">TriggerEvent</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1physics_1_1World_1_1TriggerEvent-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::physics::World::TriggerEvent Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Begin/end sensor overlap with an explicit sensor and visitor side. Populated when exactly one fixture in the contact is a sensor; both-sensor overlaps keep FixtureA as sensor. Non-sensor contacts stay in <a class="el" href="structeve_1_1physics_1_1World_1_1ContactEvent.html" title="ContactEvent public API.">ContactEvent</a> only.  
+ <a href="structeve_1_1physics_1_1World_1_1TriggerEvent.html#details">More...</a></p>
+
+<p><code>#include &lt;World.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ac507ddd5f50073ce3de30dc2c8342d51" id="r_ac507ddd5f50073ce3de30dc2c8342d51"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1World_1_1TriggerEvent.html#ac507ddd5f50073ce3de30dc2c8342d51">sensorBodyId</a> = 0</td></tr>
+<tr class="separator:ac507ddd5f50073ce3de30dc2c8342d51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af56d33f7d8d1fdea2c3511d8e34da0ea" id="r_af56d33f7d8d1fdea2c3511d8e34da0ea"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1World_1_1TriggerEvent.html#af56d33f7d8d1fdea2c3511d8e34da0ea">visitorBodyId</a> = 0</td></tr>
+<tr class="separator:af56d33f7d8d1fdea2c3511d8e34da0ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9dc478225c6f2a9a65f64e713fbef93a" id="r_a9dc478225c6f2a9a65f64e713fbef93a"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1World_1_1TriggerEvent.html#a9dc478225c6f2a9a65f64e713fbef93a">sensorFixtureTag</a></td></tr>
+<tr class="separator:a9dc478225c6f2a9a65f64e713fbef93a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a326fa13870079ce75cef7bacd869bf7c" id="r_a326fa13870079ce75cef7bacd869bf7c"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1World_1_1TriggerEvent.html#a326fa13870079ce75cef7bacd869bf7c">visitorFixtureTag</a></td></tr>
+<tr class="separator:a326fa13870079ce75cef7bacd869bf7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Begin/end sensor overlap with an explicit sensor and visitor side. Populated when exactly one fixture in the contact is a sensor; both-sensor overlaps keep FixtureA as sensor. Non-sensor contacts stay in <a class="el" href="structeve_1_1physics_1_1World_1_1ContactEvent.html" title="ContactEvent public API.">ContactEvent</a> only. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="ac507ddd5f50073ce3de30dc2c8342d51" name="ac507ddd5f50073ce3de30dc2c8342d51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac507ddd5f50073ce3de30dc2c8342d51">&#9670;&#160;</a></span>sensorBodyId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::physics::World::TriggerEvent::sensorBodyId = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World.html#a462ad70f3cb996ed856fa57acafc5c77">eve::physics::World::getBeginTriggerSensorBodyId()</a>, and <a class="el" href="classeve_1_1physics_1_1World.html#a1649e67a95f676ee581419b0dc0e9b80">eve::physics::World::getEndTriggerSensorBodyId()</a>.</p>
+
+</div>
+</div>
+<a id="a9dc478225c6f2a9a65f64e713fbef93a" name="a9dc478225c6f2a9a65f64e713fbef93a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9dc478225c6f2a9a65f64e713fbef93a">&#9670;&#160;</a></span>sensorFixtureTag</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::physics::World::TriggerEvent::sensorFixtureTag</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World.html#a8e2f0b60486068e16dc81ca3e7c5b6c5">eve::physics::World::getBeginTriggerSensorFixtureTag()</a>, and <a class="el" href="classeve_1_1physics_1_1World.html#a577323fbe20e959023ccc36e4f5b27b5">eve::physics::World::getEndTriggerSensorFixtureTag()</a>.</p>
+
+</div>
+</div>
+<a id="af56d33f7d8d1fdea2c3511d8e34da0ea" name="af56d33f7d8d1fdea2c3511d8e34da0ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af56d33f7d8d1fdea2c3511d8e34da0ea">&#9670;&#160;</a></span>visitorBodyId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::physics::World::TriggerEvent::visitorBodyId = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World.html#ac32dc5eae30cea4c3a4230a9df97b653">eve::physics::World::getBeginTriggerVisitorBodyId()</a>, and <a class="el" href="classeve_1_1physics_1_1World.html#a5dee584fdefb2fa9183157b00db9ff82">eve::physics::World::getEndTriggerVisitorBodyId()</a>.</p>
+
+</div>
+</div>
+<a id="a326fa13870079ce75cef7bacd869bf7c" name="a326fa13870079ce75cef7bacd869bf7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a326fa13870079ce75cef7bacd869bf7c">&#9670;&#160;</a></span>visitorFixtureTag</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::physics::World::TriggerEvent::visitorFixtureTag</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World.html#aa46cefa1f0035c0b75b9459355d3e858">eve::physics::World::getBeginTriggerVisitorFixtureTag()</a>, and <a class="el" href="classeve_1_1physics_1_1World.html#aade12fc4665eea44a5266e6e9164ad89">eve::physics::World::getEndTriggerVisitorFixtureTag()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/physics/<a class="el" href="World_8h.html">World.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

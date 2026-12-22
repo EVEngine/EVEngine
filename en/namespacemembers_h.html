@@ -1,0 +1,203 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: Namespace Members</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contents">
+<div class="textblock">Here is a list of all namespace members with links to the namespace documentation for each member:</div>
+
+<h3><a id="index_h" name="index_h"></a>- h -</h3><ul>
+<li>H&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1screen.html#a39c2c6ee7299e133806bfd07cb00c128">eve::stylize::pixelfx::screen</a></li>
+<li>halfPlane()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1screen.html#a9f5b8d15cd1d1fcfab4e25568b5808e7">eve::stylize::pixelfx::screen</a></li>
+<li>halo()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ad8a63d8dea59fef28ff9ab11d5a83006">eve::stylize::pixelfx</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1shadow.html#a7eb2d65929748805b87742413f5559dd">eve::stylize::pixelfx::shadow</a></li>
+<li>haloActor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ui.html#a0a678332604d7fb6d9367098572ecc22">eve::stylize::pixelfx::ui</a></li>
+<li>haloDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a1fa05f4e98fa3af8761ca3eff4c4e857">eve::stylize::pixelfx</a></li>
+<li>hammerSmashDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3ecd43d2856c3d49c48f324eacb3c4af">eve::stylize::pixelfx</a></li>
+<li>HangSupport&#160;:&#160;<a class="el" href="namespaceeve_1_1climbing.html#a994006b3ffa55e2113e3c949a674590f">eve::climbing</a></li>
+<li>has()&#160;:&#160;<a class="el" href="namespaceeve_1_1housegen_1_1house__detail.html#ae8eaca0ae07b3d599d1711b95e4bd1f0">eve::housegen::house_detail</a></li>
+<li>hasAudience()&#160;:&#160;<a class="el" href="namespaceeve_1_1editor.html#a5007f1921b5016cdffea32faad7bec07">eve::editor</a></li>
+<li>hasErrors()&#160;:&#160;<a class="el" href="namespaceeve_1_1dnut.html#a2316a604383c4bc369fecd1cf2799c41">eve::dnut</a></li>
+<li>hasExactFields()&#160;:&#160;<a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a5d5ec03306a21535a2cfcc1a0594a24a">eve::physics::snapshot_detail</a></li>
+<li>hasFlag()&#160;:&#160;<a class="el" href="namespaceeve_1_1property__access.html#aa248ffd659f7aa91172414706c3a499b">eve::property_access</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ad08cdb5fc34cc79a44e5b973a99d6841">eve::stylize::pixelfx</a></li>
+<li>hasFreeEdgeOverlap()&#160;:&#160;<a class="el" href="namespaceeve_1_1building_1_1placement__detail.html#ab3d7a6702cc61ff7826a212e966357e1">eve::building::placement_detail</a></li>
+<li>hasFreeFootprintOverlap()&#160;:&#160;<a class="el" href="namespaceeve_1_1building_1_1placement__detail.html#af70db51794f5a071a825c2c5a7b4f5a4">eve::building::placement_detail</a></li>
+<li>hash()&#160;:&#160;<a class="el" href="namespaceeve_1_1data.html#a1d6359f9551e5919f8dd6ff398da6d77">eve::data</a>, <a class="el" href="namespaceeve_1_1procgen_1_1cave__detail.html#ad6cf8b4a3f68bef6a56ad3066f75895e">eve::procgen::cave_detail</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a35faad132750f98a6244007d194a8116">eve::stylize::pixelfx</a></li>
+<li>hasLock()&#160;:&#160;<a class="el" href="namespaceeve_1_1animation.html#aed9717d5340adff123cf368dd2581025">eve::animation</a></li>
+<li>hasPropertyFlag()&#160;:&#160;<a class="el" href="namespaceeve_1_1editing.html#af7d80cc6f5ba26b9df4cadfe103aaf74">eve::editing</a></li>
+<li>hasSupportedVersion()&#160;:&#160;<a class="el" href="namespaceeve_1_1map.html#aea3fb8050e50042a835bdbb33bcfdb22">eve::map</a>, <a class="el" href="namespaceeve_1_1scene.html#ae100827be2d3c853c63b0e93ef00ea29">eve::scene</a></li>
+<li>hasteDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab58b63576bfc40e71c6c667f33832301">eve::stylize::pixelfx</a></li>
+<li>hasWorldContext()&#160;:&#160;<a class="el" href="namespaceeve_1_1dev.html#affff25e16b653fdb908957de8fe97f0a">eve::dev</a></li>
+<li>haze()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1explosion.html#a041960df7570998af8160ffe4bb85bac">eve::stylize::pixelfx::explosion</a></li>
+<li>header()&#160;:&#160;<a class="el" href="namespaceeve_1_1tensor_1_1glsl__detail.html#a0b57a562c1035543cb5f2afde4fe58c5">eve::tensor::glsl_detail</a>, <a class="el" href="namespaceeve_1_1tensor_1_1wgsl__detail.html#aedca5fe30c230c4176bcf5a9b8157b14">eve::tensor::wgsl_detail</a></li>
+<li>healAoeDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a9c08ba5d93cca9f7d39e497f7e4ec73d">eve::stylize::pixelfx</a></li>
+<li>healDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab14d706e9cbb5661d2ab24aacda3056e">eve::stylize::pixelfx</a></li>
+<li>healingBloomDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a8b29b33d6ac637b78f56a7240de6ed59">eve::stylize::pixelfx</a></li>
+<li>healthBarHitDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a6dcea02d3d9f5e105f0274e5149f2bdb">eve::stylize::pixelfx</a></li>
+<li>HEART&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ui.html#a9fc8aef6a52358c0523543e07370df22">eve::stylize::pixelfx::ui</a></li>
+<li>heartLostDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a8ef1ed3d9e166acd1fd7be450ba92f1e">eve::stylize::pixelfx</a></li>
+<li>heartPalette()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1ui.html#a2f25221122046a37bb8eed5b65317de9">eve::stylize::pixelfx::ui</a></li>
+<li>heartPickupDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a561247a2b8a9eefd688bcda48e8cc357">eve::stylize::pixelfx</a></li>
+<li>heartSdf()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1pickup.html#a0e9cb86d73b5af26e2aa494e594f1b41">eve::stylize::pixelfx::pickup</a></li>
+<li>heat()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1lightning.html#a0b5c73fc5f2160bae5f080c8ee54a3e6">eve::stylize::pixelfx::lightning</a></li>
+<li>heatRamp()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1explosion.html#a0b61f3994c19c9dc30e771d82fce4aa6">eve::stylize::pixelfx::explosion</a></li>
+<li>heavyCleaveDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a3c8829aac5015bd688285875cc8ba2ad">eve::stylize::pixelfx</a></li>
+<li>heavyLandingDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#af4ce50d2cab2c66cf99b7c791663cedc">eve::stylize::pixelfx</a></li>
+<li>HEIGHT&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1egg.html#ad3299a5c09e156da6ef35cc3d577770e">eve::stylize::pixelfx::egg</a></li>
+<li>heightToNormalImage()&#160;:&#160;<a class="el" href="namespaceeve_1_1procgen.html#af83a8a543cc895041dab31d6fc4c45b9">eve::procgen</a></li>
+<li>hex()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ab51c89c943b79aeeb1c64be7f61b1690">eve::stylize::pixelfx</a></li>
+<li>HexDirection&#160;:&#160;<a class="el" href="namespaceeve_1_1hexmap.html#ae3f8c41f9d47d3916e557c7304d1ed50">eve::hexmap</a></li>
+<li>HexEdgeType&#160;:&#160;<a class="el" href="namespaceeve_1_1hexmap.html#a742e5be7c7f265870848b215a5a682ba">eve::hexmap</a></li>
+<li>HexOccupancyQuery&#160;:&#160;<a class="el" href="namespaceeve_1_1hexmap.html#a8c8c6ba8cadbf18dc24fb694b921426e">eve::hexmap</a></li>
+<li>HexSearchPop&#160;:&#160;<a class="el" href="namespaceeve_1_1hexmap.html#a1b4ea4bab51f218f3aecb78c6bd94633">eve::hexmap</a></li>
+<li>hexSigilDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#aa55806c1b215578a703907a5dcdc4395">eve::stylize::pixelfx</a></li>
+<li>HexSphereCell&#160;:&#160;<a class="el" href="namespaceeve_1_1hexmap.html#aa0e7bedc4b43f36a8fec0a2e73508b65">eve::hexmap</a></li>
+<li>HexSurface&#160;:&#160;<a class="el" href="namespaceeve_1_1hexmap.html#a3c1facb3e6721984bbf3b25d2f4151ab">eve::hexmap</a></li>
+<li>hexTerrainBakeFromValue()&#160;:&#160;<a class="el" href="namespaceeve_1_1hexmap.html#a4cf1a841ae14e3c247553c38b618f10f">eve::hexmap</a></li>
+<li>hexTerrainBakeToValue()&#160;:&#160;<a class="el" href="namespaceeve_1_1hexmap.html#ae9d54a4b1e1364206df7fab4a783042e">eve::hexmap</a></li>
+<li>HexTerrainType&#160;:&#160;<a class="el" href="namespaceeve_1_1hexmap.html#ab386b93ac4369da9fbae6385e54bd061">eve::hexmap</a></li>
+<li>HitFeelEventKind&#160;:&#160;<a class="el" href="namespaceeve_1_1combat.html#afb5eb873a8a49841302e90de0edd152b">eve::combat</a></li>
+<li>hitFlashDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a8d006c02520625316df061bb02764b1a">eve::stylize::pixelfx</a></li>
+<li>HitReaction&#160;:&#160;<a class="el" href="namespaceeve_1_1combat.html#abb10ce294002e7d1edd776e32499e12e">eve::combat</a></li>
+<li>hitSparkDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#afa358ed96328e059e47ceb57713b2311">eve::stylize::pixelfx</a></li>
+<li>hologramDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#ace6aa2c9d62a7c1538fbad9a326c0201">eve::stylize::pixelfx</a></li>
+<li>holyPillarDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#abb29e99a18f7980a2d0c8c67d9b379e8">eve::stylize::pixelfx</a></li>
+<li>holySmiteDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a27f4cd42565e17b50781263698636adb">eve::stylize::pixelfx</a></li>
+<li>homingMissileDescriptor()&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a270d2d0f4fe5b7aace3c0bc077cdec06">eve::stylize::pixelfx</a></li>
+<li>HostFeature&#160;:&#160;<a class="el" href="namespaceeve_1_1editor.html#a85636c9a74c906f9fd6dc715e7db1ff5">eve::editor</a></li>
+<li>HostKind&#160;:&#160;<a class="el" href="namespaceeve_1_1editing.html#add1bde2bf56703377f12a2779142da1f">eve::editing</a>, <a class="el" href="namespaceeve_1_1editor.html#a7207816f50d703db91fae26c55e248c2">eve::editor</a></li>
+<li>HOT&#160;:&#160;<a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html#a17e7eae2272e9789180a4a07612d767c">eve::stylize::pixelfx</a></li>
+<li>hudFraction()&#160;:&#160;<a class="el" href="namespaceeve_1_1ui.html#a2ba5980dd73ecfa4f0cad781489308f1">eve::ui</a></li>
+<li>HullDimension&#160;:&#160;<a class="el" href="namespaceeve_1_1math.html#a63c95633d20abfef8413e60fcec84faf">eve::math</a></li>
+<li>HullPoint2&#160;:&#160;<a class="el" href="namespaceeve_1_1math.html#a28282c8c62df02d052d6147b08306113">eve::math</a></li>
+<li>HullPoint3&#160;:&#160;<a class="el" href="namespaceeve_1_1math.html#a190752e9d18cef974674d7c477302671">eve::math</a></li>
+<li>HullTriangle&#160;:&#160;<a class="el" href="namespaceeve_1_1math.html#aeca9e7c8f82635bd3c0561e1aa1c561a">eve::math</a></li>
+<li>hzToOmega()&#160;:&#160;<a class="el" href="namespaceeve_1_1animation.html#ad804af3077704623911d24c54f281799">eve::animation</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

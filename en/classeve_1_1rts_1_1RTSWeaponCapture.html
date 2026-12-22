@@ -1,0 +1,531 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rts::RTSWeaponCapture Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rts.html">rts</a></li><li class="navelem"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">RTSWeaponCapture</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1rts_1_1RTSWeaponCapture-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rts::RTSWeaponCapture Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>All owned Unit/Building weapon relationships, independent of spawn provenance or content registry. @ownership Owns immutable native facts; no runtime handles, leases or source world survive capture. @thread Capture on the owner thread outside Views/callbacks. Detached access does not advance simulation.  
+ <a href="classeve_1_1rts_1_1RTSWeaponCapture.html#details">More...</a></p>
+
+<p><code>#include &lt;RTSWeaponCapture.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSWeaponCapture_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aacd43f915b847930e1301dd0917bbe43" id="r_aacd43f915b847930e1301dd0917bbe43"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html#aacd43f915b847930e1301dd0917bbe43">~RTSWeaponCapture</a> ()</td></tr>
+<tr class="memdesc:aacd43f915b847930e1301dd0917bbe43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release detached facts only.  <br /></td></tr>
+<tr class="separator:aacd43f915b847930e1301dd0917bbe43"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7c91b6aeee000e7e2a9de11da04316d" id="r_aa7c91b6aeee000e7e2a9de11da04316d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html#aa7c91b6aeee000e7e2a9de11da04316d">RTSWeaponCapture</a> (<a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">RTSWeaponCapture</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:aa7c91b6aeee000e7e2a9de11da04316d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer facts.  <br /></td></tr>
+<tr class="separator:aa7c91b6aeee000e7e2a9de11da04316d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a15435e5529bffc5b29c08026ce7c1e05" id="r_a15435e5529bffc5b29c08026ce7c1e05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">RTSWeaponCapture</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html#a15435e5529bffc5b29c08026ce7c1e05">operator=</a> (<a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">RTSWeaponCapture</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a15435e5529bffc5b29c08026ce7c1e05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace facts by move.  <br /></td></tr>
+<tr class="separator:a15435e5529bffc5b29c08026ce7c1e05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae841bccda36c18d9e27567416d1b8ab8" id="r_ae841bccda36c18d9e27567416d1b8ab8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html#ae841bccda36c18d9e27567416d1b8ab8">RTSWeaponCapture</a> (const <a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">RTSWeaponCapture</a> &amp;)=delete</td></tr>
+<tr class="separator:ae841bccda36c18d9e27567416d1b8ab8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad63d7f4d7ae679a30ac95a01b7db2fed" id="r_ad63d7f4d7ae679a30ac95a01b7db2fed"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">RTSWeaponCapture</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html#ad63d7f4d7ae679a30ac95a01b7db2fed">operator=</a> (const <a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">RTSWeaponCapture</a> &amp;)=delete</td></tr>
+<tr class="separator:ad63d7f4d7ae679a30ac95a01b7db2fed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7fcbf8525ef93000925cfd0bfac2fe73" id="r_a7fcbf8525ef93000925cfd0bfac2fe73"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html#a7fcbf8525ef93000925cfd0bfac2fe73">saveEpoch</a> () const noexcept</td></tr>
+<tr class="memdesc:a7fcbf8525ef93000925cfd0bfac2fe73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checkpoint epoch, or nil after move.  <br /></td></tr>
+<tr class="separator:a7fcbf8525ef93000925cfd0bfac2fe73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad70918943ffa5e235c1fb58d211f457c" id="r_ad70918943ffa5e235c1fb58d211f457c"><td class="memItemLeft" align="right" valign="top">std::span&lt; const <a class="el" href="structeve_1_1rts_1_1RTSWeaponMember.html">RTSWeaponMember</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html#ad70918943ffa5e235c1fb58d211f457c">members</a> () const noexcept</td></tr>
+<tr class="memdesc:ad70918943ffa5e235c1fb58d211f457c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow body-identity-ordered rows until move/destruction; empty after move.  <br /></td></tr>
+<tr class="separator:ad70918943ffa5e235c1fb58d211f457c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a03d206664a47f8d3d7eddabf56581b4d" id="r_a03d206664a47f8d3d7eddabf56581b4d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html#a03d206664a47f8d3d7eddabf56581b4d">seal</a> (<a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a> <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;<a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>) const</td></tr>
+<tr class="memdesc:a03d206664a47f8d3d7eddabf56581b4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seal complete body-to-weapon aliases and full weapon/pool facts at an injected save boundary.  <br /></td></tr>
+<tr class="separator:a03d206664a47f8d3d7eddabf56581b4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a560d19cf94582d5ca8a9fe31e0077093" id="r_a560d19cf94582d5ca8a9fe31e0077093"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">RTSWeaponCapture</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html#a560d19cf94582d5ca8a9fe31e0077093">parse</a> (<a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> snapshot, <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;<a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>)</td></tr>
+<tr class="memdesc:a560d19cf94582d5ca8a9fe31e0077093"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify and admit strict rts:body-weapons v1 without creating bodies, weapons or pools.  <br /></td></tr>
+<tr class="separator:a560d19cf94582d5ca8a9fe31e0077093"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:afa9664bf30e4dfcf6f47572fdf0bb79e" id="r_afa9664bf30e4dfcf6f47572fdf0bb79e"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html#afa9664bf30e4dfcf6f47572fdf0bb79e">RTS</a></td></tr>
+<tr class="separator:afa9664bf30e4dfcf6f47572fdf0bb79e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>All owned Unit/Building weapon relationships, independent of spawn provenance or content registry. @ownership Owns immutable native facts; no runtime handles, leases or source world survive capture. @thread Capture on the owner thread outside Views/callbacks. Detached access does not advance simulation. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aacd43f915b847930e1301dd0917bbe43" name="aacd43f915b847930e1301dd0917bbe43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacd43f915b847930e1301dd0917bbe43">&#9670;&#160;</a></span>~RTSWeaponCapture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rts::RTSWeaponCapture::~RTSWeaponCapture </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release detached facts only. </p>
+
+</div>
+</div>
+<a id="aa7c91b6aeee000e7e2a9de11da04316d" name="aa7c91b6aeee000e7e2a9de11da04316d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7c91b6aeee000e7e2a9de11da04316d">&#9670;&#160;</a></span>RTSWeaponCapture() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rts::RTSWeaponCapture::RTSWeaponCapture </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">RTSWeaponCapture</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer facts. </p>
+
+</div>
+</div>
+<a id="ae841bccda36c18d9e27567416d1b8ab8" name="ae841bccda36c18d9e27567416d1b8ab8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae841bccda36c18d9e27567416d1b8ab8">&#9670;&#160;</a></span>RTSWeaponCapture() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::rts::RTSWeaponCapture::RTSWeaponCapture </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">RTSWeaponCapture</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ad70918943ffa5e235c1fb58d211f457c" name="ad70918943ffa5e235c1fb58d211f457c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad70918943ffa5e235c1fb58d211f457c">&#9670;&#160;</a></span>members()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const <a class="el" href="structeve_1_1rts_1_1RTSWeaponMember.html">RTSWeaponMember</a> &gt; eve::rts::RTSWeaponCapture::members </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow body-identity-ordered rows until move/destruction; empty after move. </p>
+
+</div>
+</div>
+<a id="ad63d7f4d7ae679a30ac95a01b7db2fed" name="ad63d7f4d7ae679a30ac95a01b7db2fed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad63d7f4d7ae679a30ac95a01b7db2fed">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">RTSWeaponCapture</a> &amp; eve::rts::RTSWeaponCapture::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">RTSWeaponCapture</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a15435e5529bffc5b29c08026ce7c1e05" name="a15435e5529bffc5b29c08026ce7c1e05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15435e5529bffc5b29c08026ce7c1e05">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">RTSWeaponCapture</a> &amp; eve::rts::RTSWeaponCapture::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">RTSWeaponCapture</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replace facts by move. </p>
+
+</div>
+</div>
+<a id="a560d19cf94582d5ca8a9fe31e0077093" name="a560d19cf94582d5ca8a9fe31e0077093"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a560d19cf94582d5ca8a9fe31e0077093">&#9670;&#160;</a></span>parse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1rts_1_1RTSWeaponCapture.html">RTSWeaponCapture</a> &gt; eve::rts::RTSWeaponCapture::parse </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a>&#160;</td>
+          <td class="paramname"><em>snapshot</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>epoch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hash</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verify and admit strict rts:body-weapons v1 without creating bodies, weapons or pools. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">snapshot</td><td>Owning input copied before digest callbacks; no borrowed wire data survives. </td></tr>
+    <tr><td class="paramname">epoch</td><td>Expected non-nil enclosing checkpoint identity. </td></tr>
+    <tr><td class="paramname">hash</td><td>Synchronous digest verification provider; never retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Detached graph with shared capture owners for aliases, or invalid boundary/fields/references. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Unknown fields/versions, duplicate/unreferenced weapons and conflicting shared-pool facts reject. Initial v1 has no implicit migration. Native restoration still checks full target topology, body kind, physical owners/View and referenced domain targets; parsing grants no external implementation authority. @thread No source/target world, callbacks beyond hash, capability registration or simulation is accessed. @cost Parses complete unique weapon facts and indexes graph references once per checkpoint load. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Input caller and live worlds remain unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="classeve_1_1LogicalId.html#a0845c85926edc2b5f12f82f472ea0c6f">eve::LogicalId::fromParts()</a>, <a class="el" href="classeve_1_1SubjectRef.html#a5fd377bc8433d080ceabad1bd5166fd6">eve::SubjectRef::fromPersistentId()</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="McpArchitectureTools_8cpp.html#ac544da480f9b8ec5f4ffb7cd59d1717a">nodes</a>, <a class="el" href="classeve_1_1weapon_1_1WeaponCapture.html#adb835b95465bcdab77dd3e9cfeb37c4b">eve::weapon::WeaponCapture::prepareState()</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a44766ce89c0a6bd59c7e1860e782fc78">eve::UnknownVersion</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#a79879bc52c9fa41ce759be03f22464f0">used</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="namespaceeve.html#ad5d8395b0fceb7a8575aedbc1eaf7111">eve::verifySnapshotEnvelope()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint.html#a103a81ae3ab553634ee72d36fbd5cbb9">eve::map_rts_spawn::RTSRuntimeCheckpoint::parse()</a>.</p>
+
+</div>
+</div>
+<a id="a7fcbf8525ef93000925cfd0bfac2fe73" name="a7fcbf8525ef93000925cfd0bfac2fe73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7fcbf8525ef93000925cfd0bfac2fe73">&#9670;&#160;</a></span>saveEpoch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> eve::rts::RTSWeaponCapture::saveEpoch </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checkpoint epoch, or nil after move. </p>
+
+</div>
+</div>
+<a id="a03d206664a47f8d3d7eddabf56581b4d" name="a03d206664a47f8d3d7eddabf56581b4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03d206664a47f8d3d7eddabf56581b4d">&#9670;&#160;</a></span>seal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt; eve::rts::RTSWeaponCapture::seal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a>&#160;</td>
+          <td class="paramname"><em>revision</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hash</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Seal complete body-to-weapon aliases and full weapon/pool facts at an injected save boundary. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">revision</td><td>Nonzero enclosing save revision, distinct from individual attribute revisions. </td></tr>
+    <tr><td class="paramname">tick</td><td>Enclosing checkpoint tick; caller joins phase/time with other participants. </td></tr>
+    <tr><td class="paramname">hash</td><td>Synchronous borrowed digest provider; never retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Owning rts:body-weapons v1 envelope or moved/invalid/conflicting graph facts. @ownership Copies all facts before invoking hash; callback may retire this capture or its source world. @thread Caller synchronizes detached facts; no world, policies, simulation or entity creation is accessed. @cost Copies each unique weapon definition/attributes once and indexes body/pool aliases per save attempt. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Detached capture and live worlds remain unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1LogicalId.html#a0845c85926edc2b5f12f82f472ea0c6f">eve::LogicalId::fromParts()</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="namespaceeve.html#ac76179e8dadfe597a5c1a225b67e551b">eve::makeSnapshotEnvelope()</a>, <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, and <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="afa9664bf30e4dfcf6f47572fdf0bb79e" name="afa9664bf30e4dfcf6f47572fdf0bb79e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa9664bf30e4dfcf6f47572fdf0bb79e">&#9670;&#160;</a></span>RTS</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1rts_1_1RTS.html">RTS</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/rts/<a class="el" href="RTSWeaponCapture_8h.html">RTSWeaponCapture.h</a></li>
+<li>src/modules/rts/<a class="el" href="RTSWeaponCapture_8cpp.html">RTSWeaponCapture.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

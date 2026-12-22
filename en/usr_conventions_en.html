@@ -1,0 +1,176 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: API Conventions</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../usr_conventions.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">API Conventions</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="el" href="usr_guide_en.html">User guide</a></p>
+<p>This page is maintained by hand; the Chinese documentation is authoritative.</p>
+<h2>Modules and objects</h2>
+<p>Script constructors live in the global <code>eve</code> table. Constructors such as <code>eve.Physics()</code> and <code><a class="el" href="namespaceeve.html#ae5defde2d23d6c815e440eabbed4eb61ab22f0418e8ac915eb66f829d262d14a2">eve.Audio()</a></code> create module objects. Their factories create helper objects such as worlds, bodies and audio sources. Call a method on its owning object, not on the module merely because it appears in the same guide.</p>
+<div class="fragment"><div class="line">local physics = eve.Physics();</div>
+<div class="line">local world = physics.newWorld(0, 980, true);</div>
+<div class="line">local body = world.newBody(&quot;dynamic&quot;, 0, 0);</div>
+</div><!-- fragment --><p>The startup environment creates common global instances. Explicit project module lists can limit them. Reuse the injected instances when appropriate instead of recreating long-lived modules each frame.</p>
+<h2>Where to look up an API</h2>
+<p>The handbook explains workflows, examples, ownership and failure handling. Method lists are not copied into it.</p>
+<ul>
+<li><b>C++ declarations and contracts:</b> the <a href="https://evengine.github.io/EVEngine/en/">generated Doxygen reference</a>, especially <code>@param</code>, <code>@return</code> and <code>@throws</code>.</li>
+<li><b>Callable EveScript methods:</b> your SDK's <code>share/eve/ai/eve-api.json</code>, editor completion/hover, or MCP <code>eve_api_search</code> / <code>eve_api_get</code>.</li>
+<li><b>Source checkout:</b> bindings in <code>expose(...)</code> / <code>addFunc</code> / <code>addVar</code>, script-injected classes, and the module's tests. To generate the script catalog locally, use <code>python3 scripts/generate_binding_contracts.py --json-output eve-api.json</code>.</li>
+</ul>
+<p>An exposed C++ public method is not automatically an EveScript method. C++ default arguments are not automatically script defaults. Use positional arguments when the binding signature is unknown or ambiguous.</p>
+<h2>Errors and results</h2>
+<p>Read each method's documented contract before calling it.</p>
+<ul>
+<li>Programming mistakes and failed preconditions, such as invalid choices, out-of-range indices or uninitialized backends, throw exceptions. Script bindings report them as Squirrel exceptions. Fix them rather than silently swallowing them.</li>
+<li>Recoverable failures may return <code>false</code>, <code>null</code> or a structured Result, depending on the API. Always check the documented return value.</li>
+<li>For Result tables, check <code>result.ok</code> before using <code>result.value</code>. Inspect <code>status.summary</code> / <code>diagnostics</code> on failure. Do not discard a Result; explicitly ignored results need a reason.</li>
+</ul>
+<p>For a recoverable resource-loading exception:</p>
+<div class="fragment"><div class="line">try {</div>
+<div class="line">    level &lt;- map.newLayerFromFile(&quot;maps/level.json&quot;);</div>
+<div class="line">} catch (error) {</div>
+<div class="line">    print(&quot;load level failed: &quot; + error + &quot;\n&quot;);</div>
+<div class="line">    level &lt;- map.newLayer(20, 12, 32, 32);</div>
+<div class="line">}</div>
+</div><!-- fragment --><h2>Ownership and lifecycle</h2>
+<ul>
+<li>Keep worlds, textures, sources, emitters and scene hosts in persistent game state or entity components for as long as they are used.</li>
+<li>Create and load resources during initialization. Do not repeatedly load from disk in <code>eve_render()</code>.</li>
+<li><code>update(dt)</code> normally takes seconds. Check the module's coordinate contract: 2D physics commonly uses pixel coordinates, while 3D physics uses meters.</li>
+<li>Consume input and network events during update; submit drawing during render.</li>
+<li>Top-level code runs again on hot reload. Use <code>persist</code> for state that must survive and migrate changed data layouts explicitly in <code>eve_reload()</code>. </li>
+</ul>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

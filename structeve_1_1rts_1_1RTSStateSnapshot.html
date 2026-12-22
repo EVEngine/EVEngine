@@ -1,0 +1,441 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rts::RTSStateSnapshot结构体 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rts.html">rts</a></li><li class="navelem"><a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html">RTSStateSnapshot</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="#pub-attribs">Public 属性</a> &#124;
+<a href="structeve_1_1rts_1_1RTSStateSnapshot-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::rts::RTSStateSnapshot结构体 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>RTS-owned roots; v3 retains player control-plane watermarks, v2 adds movement groups. @cost Linear in saved entity and relationship counts; capture/restore copies owned snapshot vectors at checkpoint boundaries.  
+ <a href="structeve_1_1rts_1_1RTSStateSnapshot.html#details">更多...</a></p>
+
+<p><code>#include &lt;RTSSnapshot.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:abe1746bd047a5324a9c4af10e64f2c41" id="r_abe1746bd047a5324a9c4af10e64f2c41"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#abe1746bd047a5324a9c4af10e64f2c41">encodeState</a> () const</td></tr>
+<tr class="memdesc:abe1746bd047a5324a9c4af10e64f2c41"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode all native v3 root facts and stable relationships as rts.roots v2.  <br /></td></tr>
+<tr class="separator:abe1746bd047a5324a9c4af10e64f2c41"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:ac41801ff30b0e3e02749122beb53e766" id="r_ac41801ff30b0e3e02749122beb53e766"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html">RTSStateSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#ac41801ff30b0e3e02749122beb53e766">prepareState</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:ac41801ff30b0e3e02749122beb53e766"><td class="mdescLeft">&#160;</td><td class="mdescRight">Admit rts.roots v2 or migrate strict v1 with canonical nested codecs and closed typed root relationships.  <br /></td></tr>
+<tr class="separator:ac41801ff30b0e3e02749122beb53e766"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:a21d54b4438adefb2360139392b1ac33c" id="r_a21d54b4438adefb2360139392b1ac33c"><td class="memItemLeft" align="right" valign="top">std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#a21d54b4438adefb2360139392b1ac33c">version</a> = 3</td></tr>
+<tr class="separator:a21d54b4438adefb2360139392b1ac33c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8ba530dbc4487e7da8c188ebb52eaf1" id="r_ae8ba530dbc4487e7da8c188ebb52eaf1"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1rts_1_1RTSMovementGroupSnapshot.html">RTSMovementGroupSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#ae8ba530dbc4487e7da8c188ebb52eaf1">movementGroups</a></td></tr>
+<tr class="separator:ae8ba530dbc4487e7da8c188ebb52eaf1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a712a513fa254a6e9cd9dc211cf3d63c8" id="r_a712a513fa254a6e9cd9dc211cf3d63c8"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1rts_1_1RTSUnitSnapshot.html">RTSUnitSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#a712a513fa254a6e9cd9dc211cf3d63c8">units</a></td></tr>
+<tr class="separator:a712a513fa254a6e9cd9dc211cf3d63c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abcdd21b9394c2de08f17d3e8454f750d" id="r_abcdd21b9394c2de08f17d3e8454f750d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1rts_1_1RTSBuildingSnapshot.html">RTSBuildingSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#abcdd21b9394c2de08f17d3e8454f750d">buildings</a></td></tr>
+<tr class="separator:abcdd21b9394c2de08f17d3e8454f750d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4bae6e8174b6f6c690cb224023d88f1e" id="r_a4bae6e8174b6f6c690cb224023d88f1e"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1rts_1_1RTSResourceNodeSnapshot.html">RTSResourceNodeSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#a4bae6e8174b6f6c690cb224023d88f1e">resourceNodes</a></td></tr>
+<tr class="separator:a4bae6e8174b6f6c690cb224023d88f1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a02cfc57ac9fdb456e2f706a9bc5b7c72" id="r_a02cfc57ac9fdb456e2f706a9bc5b7c72"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1rts_1_1RTSPlayerSnapshot.html">RTSPlayerSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#a02cfc57ac9fdb456e2f706a9bc5b7c72">players</a></td></tr>
+<tr class="separator:a02cfc57ac9fdb456e2f706a9bc5b7c72"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a892692fa3b61633aeacc0a6186947a40" id="r_a892692fa3b61633aeacc0a6186947a40"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1rts_1_1RTSFactionSnapshot.html">RTSFactionSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#a892692fa3b61633aeacc0a6186947a40">factions</a></td></tr>
+<tr class="separator:a892692fa3b61633aeacc0a6186947a40"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9190ceaee22ef2ad1b8e7c90f537a4e0" id="r_a9190ceaee22ef2ad1b8e7c90f537a4e0"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1rts_1_1RTSMatchSnapshot.html">RTSMatchSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#a9190ceaee22ef2ad1b8e7c90f537a4e0">matches</a></td></tr>
+<tr class="separator:a9190ceaee22ef2ad1b8e7c90f537a4e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac26a8d0950876dcaf26fddce24c763f7" id="r_ac26a8d0950876dcaf26fddce24c763f7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1rts_1_1RTSProjectileSystemSnapshot.html">RTSProjectileSystemSnapshot</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#ac26a8d0950876dcaf26fddce24c763f7">projectiles</a></td></tr>
+<tr class="separator:ac26a8d0950876dcaf26fddce24c763f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>RTS-owned roots; v3 retains player control-plane watermarks, v2 adds movement groups. @cost Linear in saved entity and relationship counts; capture/restore copies owned snapshot vectors at checkpoint boundaries. </p>
+</div><h2 class="groupheader">成员函数说明</h2>
+<a id="abe1746bd047a5324a9c4af10e64f2c41" name="abe1746bd047a5324a9c4af10e64f2c41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe1746bd047a5324a9c4af10e64f2c41">&#9670;&#160;</a></span>encodeState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::rts::RTSStateSnapshot::encodeState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Encode all native v3 root facts and stable relationships as rts.roots v2. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning value, or unsupported native version / invalid or nonportable facts. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>External attributes, weapons, Crowd, clocks and providers remain separate joined participants. @ownership Read-only owner-thread save boundary; no ECS, callbacks or services retained/invoked. @cost Copies all roots, nested state and relationships once per explicit save. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Source and live worlds remain unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#abcdd21b9394c2de08f17d3e8454f750d">buildings</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#a892692fa3b61633aeacc0a6186947a40">factions</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#a9190ceaee22ef2ad1b8e7c90f537a4e0">matches</a>, <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#ae8ba530dbc4487e7da8c188ebb52eaf1">movementGroups</a>, <a class="el" href="classeve_1_1Value.html#aec1ab0607c4131a57cf5d0a706aa5d92">eve::Value::object()</a>, <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#a02cfc57ac9fdb456e2f706a9bc5b7c72">players</a>, <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#ac26a8d0950876dcaf26fddce24c763f7">projectiles</a>, <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#a4bae6e8174b6f6c690cb224023d88f1e">resourceNodes</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#a712a513fa254a6e9cd9dc211cf3d63c8">units</a>.</p>
+
+</div>
+</div>
+<a id="ac41801ff30b0e3e02749122beb53e766" name="ac41801ff30b0e3e02749122beb53e766"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac41801ff30b0e3e02749122beb53e766">&#9670;&#160;</a></span>prepareState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html">RTSStateSnapshot</a> &gt; eve::rts::RTSStateSnapshot::prepareState </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Admit rts.roots v2 or migrate strict v1 with canonical nested codecs and closed typed root relationships. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>Borrowed only during this synchronous CPU call; returned facts own all data. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Detached native v3 roots, or unknown fields/version, invalid values and broken relationships. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Wire v1 migrates missing <a class="el" href="classeve_1_1rts_1_1Match.html" title="Independent match composition root; factions may participate in different matches.">Match</a> state to defaults; native v1/v2 use native rebuild only. Does not create entities, evaluate policies, replay events or publish a world. @cost Validates and copies all roots, nested state and relationship indices per explicit load. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Input and live worlds remain unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Value.html#ae35dcd440478baa4a941f6210d88a5b5">eve::Value::at()</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ECS_8cpp.html#acf26f1505f276ea0dbf631c4bf19727a">fields</a>, <a class="el" href="classeve_1_1Value.html#ad40218aab1f03170b5739b0bc7b1bd3a">eve::Value::getIf()</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#a9190ceaee22ef2ad1b8e7c90f537a4e0">matches</a>, <a class="el" href="ChestOpen_8cpp.html#af1d3cff2e4538e23400e260bae3dadad">row</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSRuntimeCheckpoint.html#a103a81ae3ab553634ee72d36fbd5cbb9">eve::map_rts_spawn::RTSRuntimeCheckpoint::parse()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">类成员变量说明</h2>
+<a id="abcdd21b9394c2de08f17d3e8454f750d" name="abcdd21b9394c2de08f17d3e8454f750d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abcdd21b9394c2de08f17d3e8454f750d">&#9670;&#160;</a></span>buildings</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1rts_1_1RTSBuildingSnapshot.html">RTSBuildingSnapshot</a>&gt; eve::rts::RTSStateSnapshot::buildings</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#abe1746bd047a5324a9c4af10e64f2c41">encodeState()</a>.</p>
+
+</div>
+</div>
+<a id="a892692fa3b61633aeacc0a6186947a40" name="a892692fa3b61633aeacc0a6186947a40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a892692fa3b61633aeacc0a6186947a40">&#9670;&#160;</a></span>factions</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1rts_1_1RTSFactionSnapshot.html">RTSFactionSnapshot</a>&gt; eve::rts::RTSStateSnapshot::factions</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#abe1746bd047a5324a9c4af10e64f2c41">encodeState()</a>.</p>
+
+</div>
+</div>
+<a id="a9190ceaee22ef2ad1b8e7c90f537a4e0" name="a9190ceaee22ef2ad1b8e7c90f537a4e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9190ceaee22ef2ad1b8e7c90f537a4e0">&#9670;&#160;</a></span>matches</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1rts_1_1RTSMatchSnapshot.html">RTSMatchSnapshot</a>&gt; eve::rts::RTSStateSnapshot::matches</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#abe1746bd047a5324a9c4af10e64f2c41">encodeState()</a> , 以及 <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#ac41801ff30b0e3e02749122beb53e766">prepareState()</a>.</p>
+
+</div>
+</div>
+<a id="ae8ba530dbc4487e7da8c188ebb52eaf1" name="ae8ba530dbc4487e7da8c188ebb52eaf1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8ba530dbc4487e7da8c188ebb52eaf1">&#9670;&#160;</a></span>movementGroups</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1rts_1_1RTSMovementGroupSnapshot.html">RTSMovementGroupSnapshot</a>&gt; eve::rts::RTSStateSnapshot::movementGroups</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#abe1746bd047a5324a9c4af10e64f2c41">encodeState()</a>.</p>
+
+</div>
+</div>
+<a id="a02cfc57ac9fdb456e2f706a9bc5b7c72" name="a02cfc57ac9fdb456e2f706a9bc5b7c72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02cfc57ac9fdb456e2f706a9bc5b7c72">&#9670;&#160;</a></span>players</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1rts_1_1RTSPlayerSnapshot.html">RTSPlayerSnapshot</a>&gt; eve::rts::RTSStateSnapshot::players</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#abe1746bd047a5324a9c4af10e64f2c41">encodeState()</a>.</p>
+
+</div>
+</div>
+<a id="ac26a8d0950876dcaf26fddce24c763f7" name="ac26a8d0950876dcaf26fddce24c763f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac26a8d0950876dcaf26fddce24c763f7">&#9670;&#160;</a></span>projectiles</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1rts_1_1RTSProjectileSystemSnapshot.html">RTSProjectileSystemSnapshot</a> eve::rts::RTSStateSnapshot::projectiles</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#abe1746bd047a5324a9c4af10e64f2c41">encodeState()</a>.</p>
+
+</div>
+</div>
+<a id="a4bae6e8174b6f6c690cb224023d88f1e" name="a4bae6e8174b6f6c690cb224023d88f1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4bae6e8174b6f6c690cb224023d88f1e">&#9670;&#160;</a></span>resourceNodes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1rts_1_1RTSResourceNodeSnapshot.html">RTSResourceNodeSnapshot</a>&gt; eve::rts::RTSStateSnapshot::resourceNodes</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#abe1746bd047a5324a9c4af10e64f2c41">encodeState()</a>.</p>
+
+</div>
+</div>
+<a id="a712a513fa254a6e9cd9dc211cf3d63c8" name="a712a513fa254a6e9cd9dc211cf3d63c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a712a513fa254a6e9cd9dc211cf3d63c8">&#9670;&#160;</a></span>units</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1rts_1_1RTSUnitSnapshot.html">RTSUnitSnapshot</a>&gt; eve::rts::RTSStateSnapshot::units</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1rts_1_1RTSStateSnapshot.html#abe1746bd047a5324a9c4af10e64f2c41">encodeState()</a>.</p>
+
+</div>
+</div>
+<a id="a21d54b4438adefb2360139392b1ac33c" name="a21d54b4438adefb2360139392b1ac33c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21d54b4438adefb2360139392b1ac33c">&#9670;&#160;</a></span>version</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint32_t eve::rts::RTSStateSnapshot::version = 3</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li>src/modules/rts/<a class="el" href="RTSSnapshot_8h.html">RTSSnapshot.h</a></li>
+<li>src/modules/rts/<a class="el" href="RTSRootState_8cpp.html">RTSRootState.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

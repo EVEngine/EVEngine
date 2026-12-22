@@ -1,0 +1,534 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::map_rts_spawn::PreparedRTSMapSession Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1map__rts__spawn.html">map_rts_spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html">PreparedRTSMapSession</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::map_rts_spawn::PreparedRTSMapSession Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Own a hidden canonical map candidate and one unpublished RTS/map session. @ownership Retains actual registry and provider owners, weakly observes RTS. File/template inputs are not retained. @thread Map/domain owner thread outside Views. Input callbacks must not destroy borrowed arguments or reenter.  
+ <a href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html#details">More...</a></p>
+
+<p><code>#include &lt;RTSMapSession.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1map__rts__spawn_1_1PreparedRTSMapSession_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aa3c2ce8322b71d9fec9bc9bfa2214b3a" id="r_aa3c2ce8322b71d9fec9bc9bfa2214b3a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html#aa3c2ce8322b71d9fec9bc9bfa2214b3a">~PreparedRTSMapSession</a> ()</td></tr>
+<tr class="memdesc:aa3c2ce8322b71d9fec9bc9bfa2214b3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel unpublished resources without gameplay cleanup.  <br /></td></tr>
+<tr class="separator:aa3c2ce8322b71d9fec9bc9bfa2214b3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a88c3f174527643e1a5331859553cb7f7" id="r_a88c3f174527643e1a5331859553cb7f7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html#a88c3f174527643e1a5331859553cb7f7">PreparedRTSMapSession</a> (<a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html">PreparedRTSMapSession</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a88c3f174527643e1a5331859553cb7f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer hidden candidate.  <br /></td></tr>
+<tr class="separator:a88c3f174527643e1a5331859553cb7f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a399c63f25e2a968ab0df37266a5b149b" id="r_a399c63f25e2a968ab0df37266a5b149b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html">PreparedRTSMapSession</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html#a399c63f25e2a968ab0df37266a5b149b">operator=</a> (<a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html">PreparedRTSMapSession</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a399c63f25e2a968ab0df37266a5b149b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel current local candidate and transfer another.  <br /></td></tr>
+<tr class="separator:a399c63f25e2a968ab0df37266a5b149b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a77348b757133c478e3b215dfb622acb7" id="r_a77348b757133c478e3b215dfb622acb7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html#a77348b757133c478e3b215dfb622acb7">PreparedRTSMapSession</a> (const <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html">PreparedRTSMapSession</a> &amp;)=delete</td></tr>
+<tr class="separator:a77348b757133c478e3b215dfb622acb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae87664b06635066701e9c984af630a84" id="r_ae87664b06635066701e9c984af630a84"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html">PreparedRTSMapSession</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html#ae87664b06635066701e9c984af630a84">operator=</a> (const <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html">PreparedRTSMapSession</a> &amp;)=delete</td></tr>
+<tr class="separator:ae87664b06635066701e9c984af630a84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa9629a5bff9f6444b810f9906325c0b8" id="r_aa9629a5bff9f6444b810f9906325c0b8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapSession.html">RTSMapSession</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html#aa9629a5bff9f6444b810f9906325c0b8">commit</a> (<a class="el" href="classeve_1_1map_1_1Map.html">map::Map</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>)</td></tr>
+<tr class="memdesc:aa9629a5bff9f6444b810f9906325c0b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publish the canonical map candidate and transfer its session; expired RTS prevents publication.  <br /></td></tr>
+<tr class="separator:aa9629a5bff9f6444b810f9906325c0b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a6c7f0b19766b891f62d3a74700570f3a" id="r_a6c7f0b19766b891f62d3a74700570f3a"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html">PreparedRTSMapSession</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html#a6c7f0b19766b891f62d3a74700570f3a">prepare</a> (<a class="el" href="classeve_1_1map_1_1Map.html">map::Map</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="classeve_1_1service_1_1IFileSystem.html">service::IFileSystem</a> &amp;files, const <a class="el" href="classeve_1_1spawn_1_1ITemplateResolver.html">spawn::ITemplateResolver</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a161aa3c0b31ba6ea5afb6bbc7d8c64cd">templates</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html">rts::RTS</a> &amp;<a class="el" href="QuestGeneration_8cpp.html#a22d28998e6b1ab632c64a0d0c563e6a6">domain</a>, <a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a> faction, std::shared_ptr&lt; <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html">definitions::DefinitionRegistry</a> &gt; <a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>, <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> <a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>, std::uint64_t <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, std::string_view objectContract, std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> &gt; <a class="el" href="RPGMapRuntime_8cpp.html#ac51d260dc6c27001b47f2288c05ac91a">players</a>, std::shared_ptr&lt; const <a class="el" href="structeve_1_1rts_1_1CommandSpec.html">rts::CommandSpec</a> &gt; initialCommand)</td></tr>
+<tr class="memdesc:a6c7f0b19766b891f62d3a74700570f3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compose actual RTS factory/footprints and prepare the canonical isolated map transaction.  <br /></td></tr>
+<tr class="separator:a6c7f0b19766b891f62d3a74700570f3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7837573611ce9e17b56573e853079300" id="r_a7837573611ce9e17b56573e853079300"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html">PreparedRTSMapSession</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html#a7837573611ce9e17b56573e853079300">prepareRestored</a> (<a class="el" href="classeve_1_1map_1_1Map.html">map::Map</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, const <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapRestoreState.html">RTSMapRestoreState</a> &amp;admitted, <a class="el" href="classeve_1_1rts_1_1RTS.html">rts::RTS</a> &amp;<a class="el" href="QuestGeneration_8cpp.html#a22d28998e6b1ab632c64a0d0c563e6a6">domain</a>, std::optional&lt; std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> &gt; &gt; <a class="el" href="RPGMapRuntime_8cpp.html#ac51d260dc6c27001b47f2288c05ac91a">players</a>)</td></tr>
+<tr class="memdesc:a7837573611ce9e17b56573e853079300"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare map/core/source restoration from the exact native checkpoint, retaining both event stages.  <br /></td></tr>
+<tr class="separator:a7837573611ce9e17b56573e853079300"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Own a hidden canonical map candidate and one unpublished RTS/map session. @ownership Retains actual registry and provider owners, weakly observes RTS. File/template inputs are not retained. @thread Map/domain owner thread outside Views. Input callbacks must not destroy borrowed arguments or reenter. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aa3c2ce8322b71d9fec9bc9bfa2214b3a" name="aa3c2ce8322b71d9fec9bc9bfa2214b3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3c2ce8322b71d9fec9bc9bfa2214b3a">&#9670;&#160;</a></span>~PreparedRTSMapSession()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rts_spawn::PreparedRTSMapSession::~PreparedRTSMapSession </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cancel unpublished resources without gameplay cleanup. </p>
+
+</div>
+</div>
+<a id="a88c3f174527643e1a5331859553cb7f7" name="a88c3f174527643e1a5331859553cb7f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88c3f174527643e1a5331859553cb7f7">&#9670;&#160;</a></span>PreparedRTSMapSession() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rts_spawn::PreparedRTSMapSession::PreparedRTSMapSession </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html">PreparedRTSMapSession</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer hidden candidate. </p>
+
+</div>
+</div>
+<a id="a77348b757133c478e3b215dfb622acb7" name="a77348b757133c478e3b215dfb622acb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77348b757133c478e3b215dfb622acb7">&#9670;&#160;</a></span>PreparedRTSMapSession() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::map_rts_spawn::PreparedRTSMapSession::PreparedRTSMapSession </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html">PreparedRTSMapSession</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="aa9629a5bff9f6444b810f9906325c0b8" name="aa9629a5bff9f6444b810f9906325c0b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9629a5bff9f6444b810f9906325c0b8">&#9670;&#160;</a></span>commit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapSession.html">RTSMapSession</a> &gt; &gt; eve::map_rts_spawn::PreparedRTSMapSession::commit </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map_1_1Map.html">map::Map</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Publish the canonical map candidate and transfer its session; expired RTS prevents publication. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning session or map/service/owner error; failed publication leaves this candidate unconsumed. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Rebind a missing provider before retry; a retired RTS owner requires a newly prepared candidate. @cost Candidate-sized map publication per commit attempt; restored sessions also preflight native roots/source facts. No asset reads or unit creation. </dd></dl>
+
+<p class="reference">References <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="Coupling3DStep_8cpp.html#a28712f511a3687635fff96e084fdab9a">committed</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="GridGraph_8cpp.html#a0bf444cb227a40151be0b5220b5b92bf">inputs</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a1dc9a436abd54baca15824359de55d16">pending</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="RootSnare_8cpp.html#a6315c5caf8478e2ebde5eb805f5a1976">roots</a>, <a class="el" href="namespaceeve_1_1spawn.html#af461dc63671f966b64964baab021a9b0">eve::spawn::savedLifecycleInput()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+</div>
+</div>
+<a id="ae87664b06635066701e9c984af630a84" name="ae87664b06635066701e9c984af630a84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae87664b06635066701e9c984af630a84">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html">PreparedRTSMapSession</a> &amp; eve::map_rts_spawn::PreparedRTSMapSession::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html">PreparedRTSMapSession</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a399c63f25e2a968ab0df37266a5b149b" name="a399c63f25e2a968ab0df37266a5b149b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a399c63f25e2a968ab0df37266a5b149b">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html">PreparedRTSMapSession</a> &amp; eve::map_rts_spawn::PreparedRTSMapSession::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html">PreparedRTSMapSession</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cancel current local candidate and transfer another. </p>
+
+</div>
+</div>
+<a id="a6c7f0b19766b891f62d3a74700570f3a" name="a6c7f0b19766b891f62d3a74700570f3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c7f0b19766b891f62d3a74700570f3a">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html">PreparedRTSMapSession</a> &gt; eve::map_rts_spawn::PreparedRTSMapSession::prepare </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map_1_1Map.html">map::Map</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>binding</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1service_1_1IFileSystem.html">service::IFileSystem</a> &amp;&#160;</td>
+          <td class="paramname"><em>files</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1spawn_1_1ITemplateResolver.html">spawn::ITemplateResolver</a> &amp;&#160;</td>
+          <td class="paramname"><em>templates</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1RTS.html">rts::RTS</a> &amp;&#160;</td>
+          <td class="paramname"><em>domain</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1SubjectRef.html">SubjectRef</a>&#160;</td>
+          <td class="paramname"><em>faction</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1definitions_1_1DefinitionRegistry.html">definitions::DefinitionRegistry</a> &gt;&#160;</td>
+          <td class="paramname"><em>registry</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>owner</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>seed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>objectContract</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> &gt;&#160;</td>
+          <td class="paramname"><em>players</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="structeve_1_1rts_1_1CommandSpec.html">rts::CommandSpec</a> &gt;&#160;</td>
+          <td class="paramname"><em>initialCommand</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compose actual RTS factory/footprints and prepare the canonical isolated map transaction. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">domain</td><td>Actual game-owned RTS facade whose Table/faction/Crowd remain alive for active use. </td></tr>
+    <tr><td class="paramname">registry</td><td>Actual canonical RTS definitions, shared for subsequent batches; keep content stable. </td></tr>
+    <tr><td class="paramname">players</td><td>Owning initial World2D capability; empty means known no players. </td></tr>
+    <tr><td class="paramname">initialCommand</td><td>Owning optional canonical command copied by the factory, admitted with each batch. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Owning candidate or failure without publishing map layers, units or agents. @ownership Borrows target/binding/files/templates/objectContract only during this synchronous preparation. @cost Full asset/definition/navigation admission per explicit load, amortized across runtime frames. </dd></dl>
+
+<p class="reference">References <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="QuestGeneration_8cpp.html#a22d28998e6b1ab632c64a0d0c563e6a6">domain</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="Joint2DBindings_8cpp.html#acb8c56924b6437938d12471ec2ccfe3c">lifetime</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a1c82e23b3363a0cded2d2bdf7abfb5c8">owner</a>, <a class="el" href="classeve_1_1map__spawn_1_1PreparedMapSpawn.html#a6cd23f46a3ec1f411feee6fb5626028e">eve::map_spawn::PreparedMapSpawn::prepare()</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, <a class="el" href="TreeMesh_8cpp.html#a7a3a89c2bc797e681ec9d4867aa39a5f">seed</a>, <a class="el" href="PixelFxActBindings_8cpp.html#a3913bdacdb94004a5d2f2f5bc3d64451">session</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a161aa3c0b31ba6ea5afb6bbc7d8c64cd">templates</a>, and <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapRuntime.html#a0a06bc7fb3295d2ef2e9d1e6f3f149d4">eve::map_rts_spawn::RTSMapRuntime::prepare()</a>.</p>
+
+</div>
+</div>
+<a id="a7837573611ce9e17b56573e853079300" name="a7837573611ce9e17b56573e853079300"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7837573611ce9e17b56573e853079300">&#9670;&#160;</a></span>prepareRestored()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSMapSession.html">PreparedRTSMapSession</a> &gt; eve::map_rts_spawn::PreparedRTSMapSession::prepareRestored </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1map_1_1Map.html">map::Map</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapRestoreState.html">RTSMapRestoreState</a> &amp;&#160;</td>
+          <td class="paramname"><em>admitted</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rts_1_1RTS.html">rts::RTS</a> &amp;&#160;</td>
+          <td class="paramname"><em>domain</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::optional&lt; std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> &gt; &gt;&#160;</td>
+          <td class="paramname"><em>players</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Prepare map/core/source restoration from the exact native checkpoint, retaining both event stages. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">target</td><td>Actual target Map, weakly observed without publishing during preparation. </td></tr>
+    <tr><td class="paramname">admitted</td><td>Authority-free CPU admission, independently reusable for isolated attempts. </td></tr>
+    <tr><td class="paramname">domain</td><td>Caller-owned isolated RTS with saved roots and live Crowd already staged; keep stable until commit. </td></tr>
+    <tr><td class="paramname">players</td><td>Explicit initial spatial capability; absence differs from known empty and is not inferred. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Isolated map/session candidate; no domain roots are created or simulation time advanced. @ownership Shares detached checkpoint facts and owns its new factory/core; weakly observes target and domain. @thread Map/domain owner thread outside Views; no digest, filesystem or other external callbacks run. @cost Full map/grid replay and source/index rebuilding per materialization attempt; no digest work. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>No target map/domain facts published; same checkpoint remains retryable. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapRestoreState.html#a63b675f04595704597dc889a31148b69">eve::map_rts_spawn::RTSMapRestoreState::checkpoint()</a>, <a class="el" href="GltfAnimation_8cpp.html#ae9304e5e48b5f29bd2351ffc45b2b11a">code</a>, <a class="el" href="classeve_1_1map__rts__spawn_1_1RTSMapRestoreState.html#ad5131292ba675e4fff2c1cca6ff7a311">eve::map_rts_spawn::RTSMapRestoreState::core()</a>, <a class="el" href="QuestGeneration_8cpp.html#a22d28998e6b1ab632c64a0d0c563e6a6">domain</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="Joint2DBindings_8cpp.html#acb8c56924b6437938d12471ec2ccfe3c">lifetime</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a1dc9a436abd54baca15824359de55d16">pending</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="classeve_1_1map__spawn_1_1PreparedMapSpawn.html#a93341c93bfeac170a568cdb4c02e7425">eve::map_spawn::PreparedMapSpawn::prepareRestored()</a>, <a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html#a2b69565283943001cf09bb2269cd1586">eve::rts_spawn::RTSSpawnFactory::prepareRestored()</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="RootSnare_8cpp.html#a6315c5caf8478e2ebde5eb805f5a1976">roots</a>, <a class="el" href="RTSRuntimePersistence_8cpp.html#ab63eba71edf4278df6c1f8de3daa796f">saved</a>, <a class="el" href="namespaceeve_1_1spawn.html#af461dc63671f966b64964baab021a9b0">eve::spawn::savedLifecycleInput()</a>, <a class="el" href="PixelFxActBindings_8cpp.html#a3913bdacdb94004a5d2f2f5bc3d64451">session</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, and <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1map__rts__spawn_1_1PreparedRTSRuntimeRestore.html#a4c1dbade3277f9e569e235ba9ba25e16">eve::map_rts_spawn::PreparedRTSRuntimeRestore::commit()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/map/rts_spawn/<a class="el" href="RTSMapSession_8h.html">RTSMapSession.h</a></li>
+<li>src/modules/map/rts_spawn/<a class="el" href="RTSMapSession_8cpp.html">RTSMapSession.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,822 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rx::Value Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rx.html">rx</a></li><li class="navelem"><a class="el" href="classeve_1_1rx_1_1Value.html">Value</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="classeve_1_1rx_1_1Value-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rx::Value Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> variant used by the script-facing (Squirrel) streams. The C++ core is templated (Observer&lt;T&gt;/Observable&lt;T&gt;/Subject&lt;T&gt;); the module binds a Value-typed specialization so scripts can push nil/int/float/bool/ string/ptr.  
+ <a href="classeve_1_1rx_1_1Value.html#details">More...</a></p>
+
+<p><code>#include &lt;Rx.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:aa3c6f82aff36f350ff96ca1516353a38" id="r_aa3c6f82aff36f350ff96ca1516353a38"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38">Type</a> { <br />
+&#160;&#160;<a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a4da8b7eb2c3f2007cf8238334401ef51">Nil</a>
+, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a1686a6c336b71b36d77354cea19a8b52">Int</a>
+, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a22ae0e2b89e5e3d477f988cc36d3272b">Float</a>
+, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38ac26f15e86e3de4c398a8273272aba034">Bool</a>
+, <br />
+&#160;&#160;<a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a27118326006d3829667a400ad23d5d98">String</a>
+, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a165d3d525f6d0cbd55e42cc3058cafcc">Ptr</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:aa3c6f82aff36f350ff96ca1516353a38"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type public API.  <a href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38">More...</a><br /></td></tr>
+<tr class="separator:aa3c6f82aff36f350ff96ca1516353a38"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a42b8b9877688562820d29ba2da6fdbd2" id="r_a42b8b9877688562820d29ba2da6fdbd2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#a42b8b9877688562820d29ba2da6fdbd2">isNil</a> () const</td></tr>
+<tr class="memdesc:a42b8b9877688562820d29ba2da6fdbd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Type predicates.  <br /></td></tr>
+<tr class="separator:a42b8b9877688562820d29ba2da6fdbd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43c07dddc087640c25e4404c23f7fab6" id="r_a43c07dddc087640c25e4404c23f7fab6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#a43c07dddc087640c25e4404c23f7fab6">isInt</a> () const</td></tr>
+<tr class="separator:a43c07dddc087640c25e4404c23f7fab6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e19fe41eae0e9efdbf96e9a558b621b" id="r_a5e19fe41eae0e9efdbf96e9a558b621b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#a5e19fe41eae0e9efdbf96e9a558b621b">isFloat</a> () const</td></tr>
+<tr class="separator:a5e19fe41eae0e9efdbf96e9a558b621b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae96129c912d96848c3748af853692125" id="r_ae96129c912d96848c3748af853692125"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#ae96129c912d96848c3748af853692125">isBool</a> () const</td></tr>
+<tr class="separator:ae96129c912d96848c3748af853692125"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7ff656a52914f9d656ee6118f03ea321" id="r_a7ff656a52914f9d656ee6118f03ea321"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#a7ff656a52914f9d656ee6118f03ea321">isString</a> () const</td></tr>
+<tr class="separator:a7ff656a52914f9d656ee6118f03ea321"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af33069aa656a076bbfbdd292a2147b03" id="r_af33069aa656a076bbfbdd292a2147b03"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#af33069aa656a076bbfbdd292a2147b03">isPtr</a> () const</td></tr>
+<tr class="separator:af33069aa656a076bbfbdd292a2147b03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a5cd5b9944a6574b53b7db541036e6c" id="r_a9a5cd5b9944a6574b53b7db541036e6c"><td class="memItemLeft" align="right" valign="top">int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#a9a5cd5b9944a6574b53b7db541036e6c">toInt</a> () const</td></tr>
+<tr class="memdesc:a9a5cd5b9944a6574b53b7db541036e6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converters (throw <a class="el" href="classeve_1_1Exception.html" title="EVENGINE_API_FOUNDATION public API.">eve::Exception</a> on type mismatch).  <br /></td></tr>
+<tr class="separator:a9a5cd5b9944a6574b53b7db541036e6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4175598d9885fd3a0c429685c4d8c71e" id="r_a4175598d9885fd3a0c429685c4d8c71e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#a4175598d9885fd3a0c429685c4d8c71e">toFloat</a> () const</td></tr>
+<tr class="separator:a4175598d9885fd3a0c429685c4d8c71e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25ee75c5f3805942619e42c5100cd74a" id="r_a25ee75c5f3805942619e42c5100cd74a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#a25ee75c5f3805942619e42c5100cd74a">toBool</a> () const</td></tr>
+<tr class="separator:a25ee75c5f3805942619e42c5100cd74a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff4f985a64e2ad38cd499aa6dab89ce3" id="r_aff4f985a64e2ad38cd499aa6dab89ce3"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#aff4f985a64e2ad38cd499aa6dab89ce3">toString</a> () const</td></tr>
+<tr class="separator:aff4f985a64e2ad38cd499aa6dab89ce3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aacbe418431a9002eef40df52eafef1a0" id="r_aacbe418431a9002eef40df52eafef1a0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#aacbe418431a9002eef40df52eafef1a0">equals</a> (const <a class="el" href="classeve_1_1rx_1_1Value.html">Value</a> &amp;o) const</td></tr>
+<tr class="memdesc:aacbe418431a9002eef40df52eafef1a0"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1rx_1_1Value.html" title="Runtime variant used by the script-facing (Squirrel) streams. The C++ core is templated (Observer&lt;T&gt;/...">Value</a> equality across the supported types.  <br /></td></tr>
+<tr class="separator:aacbe418431a9002eef40df52eafef1a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a6bf7062233738c8c9c796c182749fdd8" id="r_a6bf7062233738c8c9c796c182749fdd8"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1rx_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#a6bf7062233738c8c9c796c182749fdd8">makeNil</a> ()</td></tr>
+<tr class="memdesc:a6bf7062233738c8c9c796c182749fdd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a nil value.  <br /></td></tr>
+<tr class="separator:a6bf7062233738c8c9c796c182749fdd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa75ef6a046ceee07fe7864e4f4bf9efc" id="r_aa75ef6a046ceee07fe7864e4f4bf9efc"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1rx_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#aa75ef6a046ceee07fe7864e4f4bf9efc">makeInt</a> (int64_t <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="memdesc:aa75ef6a046ceee07fe7864e4f4bf9efc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs an integer value.  <br /></td></tr>
+<tr class="separator:aa75ef6a046ceee07fe7864e4f4bf9efc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d66838a2126cda82238925cb6d280f1" id="r_a5d66838a2126cda82238925cb6d280f1"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1rx_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#a5d66838a2126cda82238925cb6d280f1">makeFloat</a> (double <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="memdesc:a5d66838a2126cda82238925cb6d280f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a floating-point value.  <br /></td></tr>
+<tr class="separator:a5d66838a2126cda82238925cb6d280f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af8066e99e5b1b23313e2a2aaa46f8eba" id="r_af8066e99e5b1b23313e2a2aaa46f8eba"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1rx_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#af8066e99e5b1b23313e2a2aaa46f8eba">makeBool</a> (bool <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="memdesc:af8066e99e5b1b23313e2a2aaa46f8eba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a boolean value.  <br /></td></tr>
+<tr class="separator:af8066e99e5b1b23313e2a2aaa46f8eba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae361fbd91b3ac40f03e57c6995fbdadb" id="r_ae361fbd91b3ac40f03e57c6995fbdadb"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1rx_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#ae361fbd91b3ac40f03e57c6995fbdadb">makeString</a> (std::string <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="memdesc:ae361fbd91b3ac40f03e57c6995fbdadb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a string value (takes ownership).  <br /></td></tr>
+<tr class="separator:ae361fbd91b3ac40f03e57c6995fbdadb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ef3761e78fa6076d25a3052e072e431" id="r_a8ef3761e78fa6076d25a3052e072e431"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1rx_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#a8ef3761e78fa6076d25a3052e072e431">makePtr</a> (void *<a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="memdesc:a8ef3761e78fa6076d25a3052e072e431"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a pointer value (borrowed, not owned).  <br /></td></tr>
+<tr class="separator:a8ef3761e78fa6076d25a3052e072e431"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a0cfb2add482772c67c821793fc0e7067" id="r_a0cfb2add482772c67c821793fc0e7067"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38">Type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#a0cfb2add482772c67c821793fc0e7067">type</a> = <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a4da8b7eb2c3f2007cf8238334401ef51">Type::Nil</a></td></tr>
+<tr class="separator:a0cfb2add482772c67c821793fc0e7067"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aecfc2b2eac0120a397f9cf1948a4108b" id="r_aecfc2b2eac0120a397f9cf1948a4108b"><td class="memItemLeft" align="right" valign="top">int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#aecfc2b2eac0120a397f9cf1948a4108b">i</a> = 0</td></tr>
+<tr class="separator:aecfc2b2eac0120a397f9cf1948a4108b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab60ad911ce868fe8a65d41689c00d809" id="r_ab60ad911ce868fe8a65d41689c00d809"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#ab60ad911ce868fe8a65d41689c00d809">f</a> = 0</td></tr>
+<tr class="separator:ab60ad911ce868fe8a65d41689c00d809"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85df0ec94bc24e6cd2ac887328939c50" id="r_a85df0ec94bc24e6cd2ac887328939c50"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#a85df0ec94bc24e6cd2ac887328939c50">b</a> = false</td></tr>
+<tr class="separator:a85df0ec94bc24e6cd2ac887328939c50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9fa4e26007b4d08cfaf2e218c9e6a1e4" id="r_a9fa4e26007b4d08cfaf2e218c9e6a1e4"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#a9fa4e26007b4d08cfaf2e218c9e6a1e4">s</a></td></tr>
+<tr class="separator:a9fa4e26007b4d08cfaf2e218c9e6a1e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac4be7fd363f8f049e6f71dd31dacf944" id="r_ac4be7fd363f8f049e6f71dd31dacf944"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rx_1_1Value.html#ac4be7fd363f8f049e6f71dd31dacf944">p</a> = nullptr</td></tr>
+<tr class="separator:ac4be7fd363f8f049e6f71dd31dacf944"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> variant used by the script-facing (Squirrel) streams. The C++ core is templated (Observer&lt;T&gt;/Observable&lt;T&gt;/Subject&lt;T&gt;); the module binds a Value-typed specialization so scripts can push nil/int/float/bool/ string/ptr. </p>
+</div><h2 class="groupheader">Member Enumeration Documentation</h2>
+<a id="aa3c6f82aff36f350ff96ca1516353a38" name="aa3c6f82aff36f350ff96ca1516353a38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3c6f82aff36f350ff96ca1516353a38">&#9670;&#160;</a></span>Type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38">eve::rx::Value::Type</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Type public API. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aa3c6f82aff36f350ff96ca1516353a38a4da8b7eb2c3f2007cf8238334401ef51" name="aa3c6f82aff36f350ff96ca1516353a38a4da8b7eb2c3f2007cf8238334401ef51"></a>Nil&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aa3c6f82aff36f350ff96ca1516353a38a1686a6c336b71b36d77354cea19a8b52" name="aa3c6f82aff36f350ff96ca1516353a38a1686a6c336b71b36d77354cea19a8b52"></a>Int&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aa3c6f82aff36f350ff96ca1516353a38a22ae0e2b89e5e3d477f988cc36d3272b" name="aa3c6f82aff36f350ff96ca1516353a38a22ae0e2b89e5e3d477f988cc36d3272b"></a>Float&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aa3c6f82aff36f350ff96ca1516353a38ac26f15e86e3de4c398a8273272aba034" name="aa3c6f82aff36f350ff96ca1516353a38ac26f15e86e3de4c398a8273272aba034"></a>Bool&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aa3c6f82aff36f350ff96ca1516353a38a27118326006d3829667a400ad23d5d98" name="aa3c6f82aff36f350ff96ca1516353a38a27118326006d3829667a400ad23d5d98"></a>String&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aa3c6f82aff36f350ff96ca1516353a38a165d3d525f6d0cbd55e42cc3058cafcc" name="aa3c6f82aff36f350ff96ca1516353a38a165d3d525f6d0cbd55e42cc3058cafcc"></a>Ptr&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="aacbe418431a9002eef40df52eafef1a0" name="aacbe418431a9002eef40df52eafef1a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacbe418431a9002eef40df52eafef1a0">&#9670;&#160;</a></span>equals()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rx::Value::equals </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1rx_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>o</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1rx_1_1Value.html" title="Runtime variant used by the script-facing (Squirrel) streams. The C++ core is templated (Observer&lt;T&gt;/...">Value</a> equality across the supported types. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1rx_1_1Value.html#a85df0ec94bc24e6cd2ac887328939c50">b</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38ac26f15e86e3de4c398a8273272aba034">Bool</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#ab60ad911ce868fe8a65d41689c00d809">f</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a22ae0e2b89e5e3d477f988cc36d3272b">Float</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aecfc2b2eac0120a397f9cf1948a4108b">i</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a1686a6c336b71b36d77354cea19a8b52">Int</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#ac4be7fd363f8f049e6f71dd31dacf944">p</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a165d3d525f6d0cbd55e42cc3058cafcc">Ptr</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a9fa4e26007b4d08cfaf2e218c9e6a1e4">s</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a27118326006d3829667a400ad23d5d98">String</a>, and <a class="el" href="classeve_1_1rx_1_1Value.html#a0cfb2add482772c67c821793fc0e7067">type</a>.</p>
+
+</div>
+</div>
+<a id="ae96129c912d96848c3748af853692125" name="ae96129c912d96848c3748af853692125"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae96129c912d96848c3748af853692125">&#9670;&#160;</a></span>isBool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rx::Value::isBool </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+</div>
+</div>
+<a id="a5e19fe41eae0e9efdbf96e9a558b621b" name="a5e19fe41eae0e9efdbf96e9a558b621b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e19fe41eae0e9efdbf96e9a558b621b">&#9670;&#160;</a></span>isFloat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rx::Value::isFloat </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+</div>
+</div>
+<a id="a43c07dddc087640c25e4404c23f7fab6" name="a43c07dddc087640c25e4404c23f7fab6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43c07dddc087640c25e4404c23f7fab6">&#9670;&#160;</a></span>isInt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rx::Value::isInt </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+</div>
+</div>
+<a id="a42b8b9877688562820d29ba2da6fdbd2" name="a42b8b9877688562820d29ba2da6fdbd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42b8b9877688562820d29ba2da6fdbd2">&#9670;&#160;</a></span>isNil()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rx::Value::isNil </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Type predicates. </p>
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+</div>
+</div>
+<a id="af33069aa656a076bbfbdd292a2147b03" name="af33069aa656a076bbfbdd292a2147b03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af33069aa656a076bbfbdd292a2147b03">&#9670;&#160;</a></span>isPtr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rx::Value::isPtr </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+</div>
+</div>
+<a id="a7ff656a52914f9d656ee6118f03ea321" name="a7ff656a52914f9d656ee6118f03ea321"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ff656a52914f9d656ee6118f03ea321">&#9670;&#160;</a></span>isString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rx::Value::isString </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>.</p>
+
+</div>
+</div>
+<a id="af8066e99e5b1b23313e2a2aaa46f8eba" name="af8066e99e5b1b23313e2a2aaa46f8eba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8066e99e5b1b23313e2a2aaa46f8eba">&#9670;&#160;</a></span>makeBool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1rx_1_1Value.html">Value</a> eve::rx::Value::makeBool </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>v</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a boolean value. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1rx_1_1Value.html#a0cfb2add482772c67c821793fc0e7067">type</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, and <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespacessq_1_1detail.html#ad9acc66b6ed61ddfad3883bb57451018">ssq::detail::popValue()</a>.</p>
+
+</div>
+</div>
+<a id="a5d66838a2126cda82238925cb6d280f1" name="a5d66838a2126cda82238925cb6d280f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d66838a2126cda82238925cb6d280f1">&#9670;&#160;</a></span>makeFloat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1rx_1_1Value.html">Value</a> eve::rx::Value::makeFloat </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>v</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a floating-point value. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1rx_1_1Value.html#a0cfb2add482772c67c821793fc0e7067">type</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, and <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespacessq_1_1detail.html#ad9acc66b6ed61ddfad3883bb57451018">ssq::detail::popValue()</a>.</p>
+
+</div>
+</div>
+<a id="aa75ef6a046ceee07fe7864e4f4bf9efc" name="aa75ef6a046ceee07fe7864e4f4bf9efc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa75ef6a046ceee07fe7864e4f4bf9efc">&#9670;&#160;</a></span>makeInt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1rx_1_1Value.html">Value</a> eve::rx::Value::makeInt </td>
+          <td>(</td>
+          <td class="paramtype">int64_t&#160;</td>
+          <td class="paramname"><em>v</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs an integer value. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1rx_1_1Value.html#a0cfb2add482772c67c821793fc0e7067">type</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, and <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespacessq_1_1detail.html#ad9acc66b6ed61ddfad3883bb57451018">ssq::detail::popValue()</a>.</p>
+
+</div>
+</div>
+<a id="a6bf7062233738c8c9c796c182749fdd8" name="a6bf7062233738c8c9c796c182749fdd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bf7062233738c8c9c796c182749fdd8">&#9670;&#160;</a></span>makeNil()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1rx_1_1Value.html">Value</a> eve::rx::Value::makeNil </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a nil value. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespacessq_1_1detail.html#ad9acc66b6ed61ddfad3883bb57451018">ssq::detail::popValue()</a>.</p>
+
+</div>
+</div>
+<a id="a8ef3761e78fa6076d25a3052e072e431" name="a8ef3761e78fa6076d25a3052e072e431"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ef3761e78fa6076d25a3052e072e431">&#9670;&#160;</a></span>makePtr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1rx_1_1Value.html">Value</a> eve::rx::Value::makePtr </td>
+          <td>(</td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>v</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a pointer value (borrowed, not owned). </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1rx_1_1Value.html#a0cfb2add482772c67c821793fc0e7067">type</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, and <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespacessq_1_1detail.html#ad9acc66b6ed61ddfad3883bb57451018">ssq::detail::popValue()</a>.</p>
+
+</div>
+</div>
+<a id="ae361fbd91b3ac40f03e57c6995fbdadb" name="ae361fbd91b3ac40f03e57c6995fbdadb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae361fbd91b3ac40f03e57c6995fbdadb">&#9670;&#160;</a></span>makeString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1rx_1_1Value.html">Value</a> eve::rx::Value::makeString </td>
+          <td>(</td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>v</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a string value (takes ownership). </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1rx_1_1Value.html#a0cfb2add482772c67c821793fc0e7067">type</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, and <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespacessq_1_1detail.html#ad9acc66b6ed61ddfad3883bb57451018">ssq::detail::popValue()</a>, and <a class="el" href="classeve_1_1rx_1_1Rx.html#a346dc5c2cef1fcdf42c49dc0e8271603">eve::rx::Rx::pump()</a>.</p>
+
+</div>
+</div>
+<a id="a25ee75c5f3805942619e42c5100cd74a" name="a25ee75c5f3805942619e42c5100cd74a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25ee75c5f3805942619e42c5100cd74a">&#9670;&#160;</a></span>toBool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rx::Value::toBool </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1rx_1_1Value.html#a85df0ec94bc24e6cd2ac887328939c50">b</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38ac26f15e86e3de4c398a8273272aba034">Bool</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#ab60ad911ce868fe8a65d41689c00d809">f</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a22ae0e2b89e5e3d477f988cc36d3272b">Float</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aecfc2b2eac0120a397f9cf1948a4108b">i</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a1686a6c336b71b36d77354cea19a8b52">Int</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#ac4be7fd363f8f049e6f71dd31dacf944">p</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a165d3d525f6d0cbd55e42cc3058cafcc">Ptr</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a9fa4e26007b4d08cfaf2e218c9e6a1e4">s</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a27118326006d3829667a400ad23d5d98">String</a>, and <a class="el" href="classeve_1_1rx_1_1Value.html#a0cfb2add482772c67c821793fc0e7067">type</a>.</p>
+
+</div>
+</div>
+<a id="a4175598d9885fd3a0c429685c4d8c71e" name="a4175598d9885fd3a0c429685c4d8c71e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4175598d9885fd3a0c429685c4d8c71e">&#9670;&#160;</a></span>toFloat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::rx::Value::toFloat </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1rx_1_1Value.html#a85df0ec94bc24e6cd2ac887328939c50">b</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38ac26f15e86e3de4c398a8273272aba034">Bool</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#ab60ad911ce868fe8a65d41689c00d809">f</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a22ae0e2b89e5e3d477f988cc36d3272b">Float</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aecfc2b2eac0120a397f9cf1948a4108b">i</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a1686a6c336b71b36d77354cea19a8b52">Int</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a9fa4e26007b4d08cfaf2e218c9e6a1e4">s</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a27118326006d3829667a400ad23d5d98">String</a>, and <a class="el" href="classeve_1_1rx_1_1Value.html#a0cfb2add482772c67c821793fc0e7067">type</a>.</p>
+
+</div>
+</div>
+<a id="a9a5cd5b9944a6574b53b7db541036e6c" name="a9a5cd5b9944a6574b53b7db541036e6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a5cd5b9944a6574b53b7db541036e6c">&#9670;&#160;</a></span>toInt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int64_t eve::rx::Value::toInt </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Converters (throw <a class="el" href="classeve_1_1Exception.html" title="EVENGINE_API_FOUNDATION public API.">eve::Exception</a> on type mismatch). </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1rx_1_1Value.html#a85df0ec94bc24e6cd2ac887328939c50">b</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38ac26f15e86e3de4c398a8273272aba034">Bool</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#ab60ad911ce868fe8a65d41689c00d809">f</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a22ae0e2b89e5e3d477f988cc36d3272b">Float</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aecfc2b2eac0120a397f9cf1948a4108b">i</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a1686a6c336b71b36d77354cea19a8b52">Int</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a9fa4e26007b4d08cfaf2e218c9e6a1e4">s</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a27118326006d3829667a400ad23d5d98">String</a>, and <a class="el" href="classeve_1_1rx_1_1Value.html#a0cfb2add482772c67c821793fc0e7067">type</a>.</p>
+
+</div>
+</div>
+<a id="aff4f985a64e2ad38cd499aa6dab89ce3" name="aff4f985a64e2ad38cd499aa6dab89ce3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff4f985a64e2ad38cd499aa6dab89ce3">&#9670;&#160;</a></span>toString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rx::Value::toString </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1rx_1_1Value.html#a85df0ec94bc24e6cd2ac887328939c50">b</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38ac26f15e86e3de4c398a8273272aba034">Bool</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#ab60ad911ce868fe8a65d41689c00d809">f</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a22ae0e2b89e5e3d477f988cc36d3272b">Float</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aecfc2b2eac0120a397f9cf1948a4108b">i</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a1686a6c336b71b36d77354cea19a8b52">Int</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a165d3d525f6d0cbd55e42cc3058cafcc">Ptr</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a9fa4e26007b4d08cfaf2e218c9e6a1e4">s</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a27118326006d3829667a400ad23d5d98">String</a>, and <a class="el" href="classeve_1_1rx_1_1Value.html#a0cfb2add482772c67c821793fc0e7067">type</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a85df0ec94bc24e6cd2ac887328939c50" name="a85df0ec94bc24e6cd2ac887328939c50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85df0ec94bc24e6cd2ac887328939c50">&#9670;&#160;</a></span>b</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rx::Value::b = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rx_1_1Value.html#aacbe418431a9002eef40df52eafef1a0">equals()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a25ee75c5f3805942619e42c5100cd74a">toBool()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a4175598d9885fd3a0c429685c4d8c71e">toFloat()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a9a5cd5b9944a6574b53b7db541036e6c">toInt()</a>, and <a class="el" href="classeve_1_1rx_1_1Value.html#aff4f985a64e2ad38cd499aa6dab89ce3">toString()</a>.</p>
+
+</div>
+</div>
+<a id="ab60ad911ce868fe8a65d41689c00d809" name="ab60ad911ce868fe8a65d41689c00d809"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab60ad911ce868fe8a65d41689c00d809">&#9670;&#160;</a></span>f</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::rx::Value::f = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rx_1_1Value.html#aacbe418431a9002eef40df52eafef1a0">equals()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a25ee75c5f3805942619e42c5100cd74a">toBool()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a4175598d9885fd3a0c429685c4d8c71e">toFloat()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a9a5cd5b9944a6574b53b7db541036e6c">toInt()</a>, and <a class="el" href="classeve_1_1rx_1_1Value.html#aff4f985a64e2ad38cd499aa6dab89ce3">toString()</a>.</p>
+
+</div>
+</div>
+<a id="aecfc2b2eac0120a397f9cf1948a4108b" name="aecfc2b2eac0120a397f9cf1948a4108b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecfc2b2eac0120a397f9cf1948a4108b">&#9670;&#160;</a></span>i</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int64_t eve::rx::Value::i = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rx_1_1Value.html#aacbe418431a9002eef40df52eafef1a0">equals()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a25ee75c5f3805942619e42c5100cd74a">toBool()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a4175598d9885fd3a0c429685c4d8c71e">toFloat()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a9a5cd5b9944a6574b53b7db541036e6c">toInt()</a>, and <a class="el" href="classeve_1_1rx_1_1Value.html#aff4f985a64e2ad38cd499aa6dab89ce3">toString()</a>.</p>
+
+</div>
+</div>
+<a id="ac4be7fd363f8f049e6f71dd31dacf944" name="ac4be7fd363f8f049e6f71dd31dacf944"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4be7fd363f8f049e6f71dd31dacf944">&#9670;&#160;</a></span>p</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void* eve::rx::Value::p = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rx_1_1Value.html#aacbe418431a9002eef40df52eafef1a0">equals()</a>, and <a class="el" href="classeve_1_1rx_1_1Value.html#a25ee75c5f3805942619e42c5100cd74a">toBool()</a>.</p>
+
+</div>
+</div>
+<a id="a9fa4e26007b4d08cfaf2e218c9e6a1e4" name="a9fa4e26007b4d08cfaf2e218c9e6a1e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fa4e26007b4d08cfaf2e218c9e6a1e4">&#9670;&#160;</a></span>s</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rx::Value::s</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rx_1_1Value.html#aacbe418431a9002eef40df52eafef1a0">equals()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a25ee75c5f3805942619e42c5100cd74a">toBool()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a4175598d9885fd3a0c429685c4d8c71e">toFloat()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a9a5cd5b9944a6574b53b7db541036e6c">toInt()</a>, and <a class="el" href="classeve_1_1rx_1_1Value.html#aff4f985a64e2ad38cd499aa6dab89ce3">toString()</a>.</p>
+
+</div>
+</div>
+<a id="a0cfb2add482772c67c821793fc0e7067" name="a0cfb2add482772c67c821793fc0e7067"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0cfb2add482772c67c821793fc0e7067">&#9670;&#160;</a></span>type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38">Type</a> eve::rx::Value::type = <a class="el" href="classeve_1_1rx_1_1Value.html#aa3c6f82aff36f350ff96ca1516353a38a4da8b7eb2c3f2007cf8238334401ef51">Type::Nil</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rx_1_1Value.html#aacbe418431a9002eef40df52eafef1a0">equals()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#af8066e99e5b1b23313e2a2aaa46f8eba">makeBool()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a5d66838a2126cda82238925cb6d280f1">makeFloat()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#aa75ef6a046ceee07fe7864e4f4bf9efc">makeInt()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a8ef3761e78fa6076d25a3052e072e431">makePtr()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#ae361fbd91b3ac40f03e57c6995fbdadb">makeString()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a25ee75c5f3805942619e42c5100cd74a">toBool()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a4175598d9885fd3a0c429685c4d8c71e">toFloat()</a>, <a class="el" href="classeve_1_1rx_1_1Value.html#a9a5cd5b9944a6574b53b7db541036e6c">toInt()</a>, and <a class="el" href="classeve_1_1rx_1_1Value.html#aff4f985a64e2ad38cd499aa6dab89ce3">toString()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/rx/<a class="el" href="Rx_8h.html">Rx.h</a></li>
+<li>src/modules/rx/<a class="el" href="Rx_8cpp.html">Rx.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

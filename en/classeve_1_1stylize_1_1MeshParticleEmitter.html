@@ -1,0 +1,550 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::MeshParticleEmitter Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html">MeshParticleEmitter</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1stylize_1_1MeshParticleEmitter-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::MeshParticleEmitter Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>CPU-authoritative deterministic 3D mesh-particle emitter.  
+ <a href="classeve_1_1stylize_1_1MeshParticleEmitter.html#details">More...</a></p>
+
+<p><code>#include &lt;MeshParticleEmitter.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitter_1_1Particle.html">Particle</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a0ce80d57108db8eeaa323a68149d3ece" id="r_a0ce80d57108db8eeaa323a68149d3ece"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#a0ce80d57108db8eeaa323a68149d3ece">MeshParticleEmitter</a> (<a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html">MeshParticleEmitterConfig</a> <a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#a5c8ce42970509a27277a60cf39a0b153">config</a>={})</td></tr>
+<tr class="memdesc:a0ce80d57108db8eeaa323a68149d3ece"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an emitter and sanitize invalid scalar ranges.  <br /></td></tr>
+<tr class="separator:a0ce80d57108db8eeaa323a68149d3ece"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acccc8156c97c19e2ed40844109154c85" id="r_acccc8156c97c19e2ed40844109154c85"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#acccc8156c97c19e2ed40844109154c85">~MeshParticleEmitter</a> ()</td></tr>
+<tr class="memdesc:acccc8156c97c19e2ed40844109154c85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy owned particle state after its private type is complete.  <br /></td></tr>
+<tr class="separator:acccc8156c97c19e2ed40844109154c85"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace3a0fbe7a7cff477fcfc04fa537e7eb" id="r_ace3a0fbe7a7cff477fcfc04fa537e7eb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#ace3a0fbe7a7cff477fcfc04fa537e7eb">MeshParticleEmitter</a> (const <a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html">MeshParticleEmitter</a> &amp;)=delete</td></tr>
+<tr class="separator:ace3a0fbe7a7cff477fcfc04fa537e7eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a884986c05777673e97b4e8d0874b925c" id="r_a884986c05777673e97b4e8d0874b925c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html">MeshParticleEmitter</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#a884986c05777673e97b4e8d0874b925c">operator=</a> (const <a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html">MeshParticleEmitter</a> &amp;)=delete</td></tr>
+<tr class="separator:a884986c05777673e97b4e8d0874b925c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa3004cf92c7c2df1194bf8bfcb7c7662" id="r_aa3004cf92c7c2df1194bf8bfcb7c7662"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#aa3004cf92c7c2df1194bf8bfcb7c7662">start</a> ()</td></tr>
+<tr class="memdesc:aa3004cf92c7c2df1194bf8bfcb7c7662"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start from timeline zero and arm every configured burst.  <br /></td></tr>
+<tr class="separator:aa3004cf92c7c2df1194bf8bfcb7c7662"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc22608a0265569689b6aa40393fd544" id="r_acc22608a0265569689b6aa40393fd544"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#acc22608a0265569689b6aa40393fd544">stop</a> () noexcept</td></tr>
+<tr class="memdesc:acc22608a0265569689b6aa40393fd544"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop automatic emission while allowing existing particles to expire.  <br /></td></tr>
+<tr class="separator:acc22608a0265569689b6aa40393fd544"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a776611bb98c70e2545fef3f51e0e3303" id="r_a776611bb98c70e2545fef3f51e0e3303"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#a776611bb98c70e2545fef3f51e0e3303">reset</a> ()</td></tr>
+<tr class="memdesc:a776611bb98c70e2545fef3f51e0e3303"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove every particle and reset timeline/random state.  <br /></td></tr>
+<tr class="separator:a776611bb98c70e2545fef3f51e0e3303"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a08e98b96075c18ef350028f8011d0d5e" id="r_a08e98b96075c18ef350028f8011d0d5e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#a08e98b96075c18ef350028f8011d0d5e">setOrigin</a> (const glm::vec3 &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>) noexcept</td></tr>
+<tr class="memdesc:a08e98b96075c18ef350028f8011d0d5e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the world-space origin copied by subsequent simulation steps.  <br /></td></tr>
+<tr class="separator:a08e98b96075c18ef350028f8011d0d5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a31d75630b25fd9af225d7e952990db16" id="r_a31d75630b25fd9af225d7e952990db16"><td class="memItemLeft" align="right" valign="top">std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#a31d75630b25fd9af225d7e952990db16">emit</a> (std::uint32_t <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>)</td></tr>
+<tr class="memdesc:a31d75630b25fd9af225d7e952990db16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emit an immediate burst at the current origin.  <br /></td></tr>
+<tr class="separator:a31d75630b25fd9af225d7e952990db16"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa25e522b12ca55be5dcd752ea37cd9da" id="r_aa25e522b12ca55be5dcd752ea37cd9da"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1stylize_1_1MeshParticleAdvanceReport.html">MeshParticleAdvanceReport</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#aa25e522b12ca55be5dcd752ea37cd9da">advance</a> (float deltaSeconds)</td></tr>
+<tr class="memdesc:aa25e522b12ca55be5dcd752ea37cd9da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance deterministic fixed-step simulation.  <br /></td></tr>
+<tr class="separator:aa25e522b12ca55be5dcd752ea37cd9da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6eeef0cf1d043c98ecb0b8da08044cfb" id="r_a6eeef0cf1d043c98ecb0b8da08044cfb"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1MeshParticleInstance.html">MeshParticleInstance</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#a6eeef0cf1d043c98ecb0b8da08044cfb">snapshot</a> () const</td></tr>
+<tr class="memdesc:a6eeef0cf1d043c98ecb0b8da08044cfb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build render transforms and colors in stable particle-ID order.  <br /></td></tr>
+<tr class="separator:a6eeef0cf1d043c98ecb0b8da08044cfb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5c8ce42970509a27277a60cf39a0b153" id="r_a5c8ce42970509a27277a60cf39a0b153"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html">MeshParticleEmitterConfig</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#a5c8ce42970509a27277a60cf39a0b153">config</a> () const noexcept</td></tr>
+<tr class="memdesc:a5c8ce42970509a27277a60cf39a0b153"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return immutable sanitized configuration.  <br /></td></tr>
+<tr class="separator:a5c8ce42970509a27277a60cf39a0b153"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4aba0edc1a2b9d5dfe93d77714a9f761" id="r_a4aba0edc1a2b9d5dfe93d77714a9f761"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#a4aba0edc1a2b9d5dfe93d77714a9f761">size</a> () const noexcept</td></tr>
+<tr class="memdesc:a4aba0edc1a2b9d5dfe93d77714a9f761"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the number of live particles.  <br /></td></tr>
+<tr class="separator:a4aba0edc1a2b9d5dfe93d77714a9f761"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>CPU-authoritative deterministic 3D mesh-particle emitter. </p>
+<p>The emitter owns particle state and retains no graphics resources. Given the same config, seed, origin, command sequence and delta sequence, snapshots are bitwise stable on the same floating-point implementation. Structural changes are deferred until each simulation step has finished iterating live particles. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a0ce80d57108db8eeaa323a68149d3ece" name="a0ce80d57108db8eeaa323a68149d3ece"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ce80d57108db8eeaa323a68149d3ece">&#9670;&#160;</a></span>MeshParticleEmitter() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::MeshParticleEmitter::MeshParticleEmitter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html">MeshParticleEmitterConfig</a>&#160;</td>
+          <td class="paramname"><em>config</em> = <code>{}</code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct an emitter and sanitize invalid scalar ranges. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a6ce7b2a4a69c311fe48db90be329485b">eve::stylize::MeshParticleEmitterConfig::angularVelocityMax</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#af43432643179bc0a4842fcfd200d82a9">eve::stylize::MeshParticleEmitterConfig::angularVelocityMin</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a47377f0ec5d3d36947fb2c42e9ea7535">eve::stylize::MeshParticleEmitterConfig::boxExtents</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a0064e96eca04f8831a9a69167534812c">eve::stylize::MeshParticleEmitterConfig::bursts</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a190a0d28d79446793f3c6c81d9724e56">eve::stylize::MeshParticleEmitterConfig::capacity</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a973db20abc8316f564ff3bc926ed3457">eve::stylize::MeshParticleEmitterConfig::colorGradient</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a0d40e06693fa60c15cd768815bcd4f13">eve::stylize::MeshParticleEmitterConfig::coneAngleRadians</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a52890692a4bbc1e9fd111712767dc28b">eve::stylize::MeshParticleEmitterConfig::damping</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a2a85fc5eda1394e66a4b914aebd76e29">eve::stylize::MeshParticleEmitterConfig::direction</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a0f061268a9e5d106cf08acdf0ee31d3c">eve::stylize::MeshParticleEmitterConfig::emissionRate</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#acf3a2bac20fd775601ced69b5a19b0d2">eve::stylize::MeshParticleEmitterConfig::fixedStepSeconds</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a5fc9c1d9718db76cdce04001ae30a5bb">eve::stylize::MeshParticleEmitterConfig::lifetimeMax</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#aa64d7596ad6d3afc0cf86e44d9ca5de9">eve::stylize::MeshParticleEmitterConfig::lifetimeMin</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#af95ceb845bf57f0aa62ac77d980b68eb">eve::stylize::MeshParticleEmitterConfig::loopDurationSeconds</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a20ed0cd6a089bac7b5d89b96010f7134">eve::stylize::MeshParticleEmitterConfig::maximumSubsteps</a>, <a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#a776611bb98c70e2545fef3f51e0e3303">reset()</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#aff87b1d3cab975106150268e3b64864c">eve::stylize::MeshParticleEmitterConfig::rotationMaxRadians</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#ad21b8f409bcb4b62d16480aaed361731">eve::stylize::MeshParticleEmitterConfig::rotationMinRadians</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a775b0129d99ba1b75ae1b0f04b3ab104">eve::stylize::MeshParticleEmitterConfig::scaleCurve</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#ab076e5fba709b50e3e0d5de933438180">eve::stylize::MeshParticleEmitterConfig::speedMax</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a58a9edb621725d86977dcd6d954b4a45">eve::stylize::MeshParticleEmitterConfig::speedMin</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#afd81de48ad560d3175c47b41a7d1f940">eve::stylize::MeshParticleEmitterConfig::sphereRadius</a>, and <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a1718dabb939151321877420443ada4a1">eve::stylize::MeshParticleEmitterConfig::velocityCurve</a>.</p>
+
+</div>
+</div>
+<a id="acccc8156c97c19e2ed40844109154c85" name="acccc8156c97c19e2ed40844109154c85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acccc8156c97c19e2ed40844109154c85">&#9670;&#160;</a></span>~MeshParticleEmitter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::MeshParticleEmitter::~MeshParticleEmitter </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Destroy owned particle state after its private type is complete. </p>
+
+</div>
+</div>
+<a id="ace3a0fbe7a7cff477fcfc04fa537e7eb" name="ace3a0fbe7a7cff477fcfc04fa537e7eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace3a0fbe7a7cff477fcfc04fa537e7eb">&#9670;&#160;</a></span>MeshParticleEmitter() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::stylize::MeshParticleEmitter::MeshParticleEmitter </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html">MeshParticleEmitter</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="aa25e522b12ca55be5dcd752ea37cd9da" name="aa25e522b12ca55be5dcd752ea37cd9da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa25e522b12ca55be5dcd752ea37cd9da">&#9670;&#160;</a></span>advance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1stylize_1_1MeshParticleAdvanceReport.html">MeshParticleAdvanceReport</a> eve::stylize::MeshParticleEmitter::advance </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>deltaSeconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advance deterministic fixed-step simulation. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">deltaSeconds</td><td>Non-negative frame delta; invalid values advance nothing. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Per-call work, lifecycle and overflow counters. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1stylize_1_1MeshParticleAdvanceReport.html#aaddecdb33fac2223796a826e22793518">eve::stylize::MeshParticleAdvanceReport::alive</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#acf3a2bac20fd775601ced69b5a19b0d2">eve::stylize::MeshParticleEmitterConfig::fixedStepSeconds</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a20ed0cd6a089bac7b5d89b96010f7134">eve::stylize::MeshParticleEmitterConfig::maximumSubsteps</a>, and <a class="el" href="AnimClip_8cpp.html#a53f27a3f1c01ff9b1949c52d887c92a5">report</a>.</p>
+
+</div>
+</div>
+<a id="a5c8ce42970509a27277a60cf39a0b153" name="a5c8ce42970509a27277a60cf39a0b153"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c8ce42970509a27277a60cf39a0b153">&#9670;&#160;</a></span>config()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html">MeshParticleEmitterConfig</a> &amp; eve::stylize::MeshParticleEmitter::config </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return immutable sanitized configuration. </p>
+
+</div>
+</div>
+<a id="a31d75630b25fd9af225d7e952990db16" name="a31d75630b25fd9af225d7e952990db16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31d75630b25fd9af225d7e952990db16">&#9670;&#160;</a></span>emit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint32_t eve::stylize::MeshParticleEmitter::emit </td>
+          <td>(</td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>count</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Emit an immediate burst at the current origin. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">count</td><td>Requested particle count. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Number accepted; capacity overflow is reflected by advance reports. </dd></dl>
+
+<p class="reference">References <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>.</p>
+
+</div>
+</div>
+<a id="a884986c05777673e97b4e8d0874b925c" name="a884986c05777673e97b4e8d0874b925c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a884986c05777673e97b4e8d0874b925c">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html">MeshParticleEmitter</a> &amp; eve::stylize::MeshParticleEmitter::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html">MeshParticleEmitter</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a776611bb98c70e2545fef3f51e0e3303" name="a776611bb98c70e2545fef3f51e0e3303"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a776611bb98c70e2545fef3f51e0e3303">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::MeshParticleEmitter::reset </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove every particle and reset timeline/random state. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#aa3004cf92c7c2df1194bf8bfcb7c7662">start()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#a0ce80d57108db8eeaa323a68149d3ece">MeshParticleEmitter()</a>.</p>
+
+</div>
+</div>
+<a id="a08e98b96075c18ef350028f8011d0d5e" name="a08e98b96075c18ef350028f8011d0d5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08e98b96075c18ef350028f8011d0d5e">&#9670;&#160;</a></span>setOrigin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::MeshParticleEmitter::setOrigin </td>
+          <td>(</td>
+          <td class="paramtype">const glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>origin</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the world-space origin copied by subsequent simulation steps. </p>
+
+<p class="reference">References <a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>.</p>
+
+</div>
+</div>
+<a id="a4aba0edc1a2b9d5dfe93d77714a9f761" name="a4aba0edc1a2b9d5dfe93d77714a9f761"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4aba0edc1a2b9d5dfe93d77714a9f761">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::stylize::MeshParticleEmitter::size </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the number of live particles. </p>
+
+</div>
+</div>
+<a id="a6eeef0cf1d043c98ecb0b8da08044cfb" name="a6eeef0cf1d043c98ecb0b8da08044cfb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6eeef0cf1d043c98ecb0b8da08044cfb">&#9670;&#160;</a></span>snapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1stylize_1_1MeshParticleInstance.html">MeshParticleInstance</a> &gt; eve::stylize::MeshParticleEmitter::snapshot </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Build render transforms and colors in stable particle-ID order. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a5501f13079bd0b1754efc52d48ba6277">eve::stylize::MeshParticleEmitterConfig::colorEnd</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a973db20abc8316f564ff3bc926ed3457">eve::stylize::MeshParticleEmitterConfig::colorGradient</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#ad44db9c6f3f23e0cb50f8cd1d3fb23fc">eve::stylize::MeshParticleEmitterConfig::colorStart</a>, <a class="el" href="RenderSystem3D_8cpp.html#ade56622421c713a8290c025626759118">model</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a775b0129d99ba1b75ae1b0f04b3ab104">eve::stylize::MeshParticleEmitterConfig::scaleCurve</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#afad41e9b9e0c57faef6d7268a98a8278">eve::stylize::MeshParticleEmitterConfig::scaleEnd</a>, <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a572825ad7282f2ffeff5f61e384ebc23">eve::stylize::MeshParticleEmitterConfig::scaleStart</a>, and <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+</div>
+</div>
+<a id="aa3004cf92c7c2df1194bf8bfcb7c7662" name="aa3004cf92c7c2df1194bf8bfcb7c7662"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3004cf92c7c2df1194bf8bfcb7c7662">&#9670;&#160;</a></span>start()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::MeshParticleEmitter::start </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Start from timeline zero and arm every configured burst. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1stylize_1_1MeshParticleEmitterConfig.html#a0206bcf2fdf349d3c3cf1500034a20d5">eve::stylize::MeshParticleEmitterConfig::randomSeed</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1stylize_1_1MeshParticleEmitter.html#a776611bb98c70e2545fef3f51e0e3303">reset()</a>.</p>
+
+</div>
+</div>
+<a id="acc22608a0265569689b6aa40393fd544" name="acc22608a0265569689b6aa40393fd544"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc22608a0265569689b6aa40393fd544">&#9670;&#160;</a></span>stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::stylize::MeshParticleEmitter::stop </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stop automatic emission while allowing existing particles to expire. </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/stylize/<a class="el" href="MeshParticleEmitter_8h.html">MeshParticleEmitter.h</a></li>
+<li>src/modules/stylize/<a class="el" href="MeshParticleEmitter_8cpp.html">MeshParticleEmitter.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

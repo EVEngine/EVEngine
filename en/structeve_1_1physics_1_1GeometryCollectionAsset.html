@@ -1,0 +1,513 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::physics::GeometryCollectionAsset Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics.html">physics</a></li><li class="navelem"><a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html">GeometryCollectionAsset</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
+<a href="structeve_1_1physics_1_1GeometryCollectionAsset-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::physics::GeometryCollectionAsset Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Immutable cooked/authored geometry-collection asset.  
+ <a href="structeve_1_1physics_1_1GeometryCollectionAsset.html#details">More...</a></p>
+
+<p><code>#include &lt;GeometryCollectionAsset.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aad763b1052cb6847c0447ade145616f7" id="r_aad763b1052cb6847c0447ade145616f7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#aad763b1052cb6847c0447ade145616f7">validate</a> () const</td></tr>
+<tr class="memdesc:aad763b1052cb6847c0447ade145616f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate bone/edge topology and numeric ranges.  <br /></td></tr>
+<tr class="separator:aad763b1052cb6847c0447ade145616f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b4d420d451460ef5b99bcdbe508226d" id="r_a1b4d420d451460ef5b99bcdbe508226d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1Value.html">eve::Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a1b4d420d451460ef5b99bcdbe508226d">toValue</a> () const</td></tr>
+<tr class="memdesc:a1b4d420d451460ef5b99bcdbe508226d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encode the complete canonical version-2 value.  <br /></td></tr>
+<tr class="separator:a1b4d420d451460ef5b99bcdbe508226d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:aab63e5009fa1714352fdd6a3a47f21a1" id="r_aab63e5009fa1714352fdd6a3a47f21a1"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1schema_1_1SchemaDefinition.html">eve::schema::SchemaDefinition</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#aab63e5009fa1714352fdd6a3a47f21a1">schemaDefinition</a> ()</td></tr>
+<tr class="memdesc:aab63e5009fa1714352fdd6a3a47f21a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the tooling schema that mirrors <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#aad763b1052cb6847c0447ade145616f7" title="Validate bone/edge topology and numeric ranges.">validate()</a>.  <br /></td></tr>
+<tr class="separator:aab63e5009fa1714352fdd6a3a47f21a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25a83786fa25dcbbf655673d048c0fcb" id="r_a25a83786fa25dcbbf655673d048c0fcb"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a25a83786fa25dcbbf655673d048c0fcb">ensureSchemaRegistered</a> ()</td></tr>
+<tr class="memdesc:a25a83786fa25dcbbf655673d048c0fcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Idempotently register version 2 in the process schema registry.  <br /></td></tr>
+<tr class="separator:a25a83786fa25dcbbf655673d048c0fcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5cfcb908d59d3f6d766b68e055f8d501" id="r_a5cfcb908d59d3f6d766b68e055f8d501"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html">GeometryCollectionAsset</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a5cfcb908d59d3f6d766b68e055f8d501">fromValue</a> (const <a class="el" href="classeve_1_1Value.html">eve::Value</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a5cfcb908d59d3f6d766b68e055f8d501"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode and validate version 2, or migrate version 1 (cluster fields = 0).  <br /></td></tr>
+<tr class="separator:a5cfcb908d59d3f6d766b68e055f8d501"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ff5d4ed6ab5dac465db71505d3fcf45" id="r_a8ff5d4ed6ab5dac465db71505d3fcf45"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html">GeometryCollectionAsset</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a8ff5d4ed6ab5dac465db71505d3fcf45">makeWeldedBoxesFixture</a> (float strainThreshold=1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>)</td></tr>
+<tr class="memdesc:a8ff5d4ed6ab5dac465db71505d3fcf45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build a two-box welded fixture used by tests and the smoke example.  <br /></td></tr>
+<tr class="separator:a8ff5d4ed6ab5dac465db71505d3fcf45"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9aedfb41547c1528318249cd7131d043" id="r_a9aedfb41547c1528318249cd7131d043"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html">GeometryCollectionAsset</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a9aedfb41547c1528318249cd7131d043">makeClusterPillarFixture</a> (float interClusterStrain=0.8<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>)</td></tr>
+<tr class="memdesc:a9aedfb41547c1528318249cd7131d043"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build a 2×3 anchored pillar with two cook clusters for demos.  <br /></td></tr>
+<tr class="separator:a9aedfb41547c1528318249cd7131d043"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a7abfb9a04e5bc6b45e9c564c48213943" id="r_a7abfb9a04e5bc6b45e9c564c48213943"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1physics_1_1GeometryCollectionBone.html">GeometryCollectionBone</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a7abfb9a04e5bc6b45e9c564c48213943">bones</a></td></tr>
+<tr class="separator:a7abfb9a04e5bc6b45e9c564c48213943"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5009120c96be1f608bd131d37a8e60c8" id="r_a5009120c96be1f608bd131d37a8e60c8"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1physics_1_1GeometryCollectionEdge.html">GeometryCollectionEdge</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a5009120c96be1f608bd131d37a8e60c8">edges</a></td></tr>
+<tr class="separator:a5009120c96be1f608bd131d37a8e60c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:a868b2b28af5c08ac502dbeae9ebbe58e" id="r_a868b2b28af5c08ac502dbeae9ebbe58e"><td class="memItemLeft" align="right" valign="top">static constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a868b2b28af5c08ac502dbeae9ebbe58e">SchemaId</a> = &quot;physics:geometry-collection&quot;</td></tr>
+<tr class="separator:a868b2b28af5c08ac502dbeae9ebbe58e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3508eb706c1027aa0357eebac36749f8" id="r_a3508eb706c1027aa0357eebac36749f8"><td class="memItemLeft" align="right" valign="top">static constexpr std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a3508eb706c1027aa0357eebac36749f8">SchemaVersion</a> = 2</td></tr>
+<tr class="separator:a3508eb706c1027aa0357eebac36749f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e93d1e3e4b15b114e52dde72414b097" id="r_a8e93d1e3e4b15b114e52dde72414b097"><td class="memItemLeft" align="right" valign="top">static constexpr std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a8e93d1e3e4b15b114e52dde72414b097">SchemaVersionV1</a> = 1</td></tr>
+<tr class="separator:a8e93d1e3e4b15b114e52dde72414b097"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Immutable cooked/authored geometry-collection asset. </p>
+<p>Version 2 adds clusterId/fractureLevel on bones. Version 1 documents migrate in fromValue (clusterId=0, fractureLevel=0). Unknown fields and unsupported versions are rejected; there is no silent downgrade. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a25a83786fa25dcbbf655673d048c0fcb" name="a25a83786fa25dcbbf655673d048c0fcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25a83786fa25dcbbf655673d048c0fcb">&#9670;&#160;</a></span>ensureSchemaRegistered()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::physics::GeometryCollectionAsset::ensureSchemaRegistered </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Idempotently register version 2 in the process schema registry. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1schema_1_1SchemaRegistry.html#a0b55914a652ff35a7a8bc73b8fe46fd9">eve::schema::SchemaRegistry::registerVersioned()</a>, <a class="el" href="classeve_1_1schema_1_1SchemaRegistry.html#a8f1c986a962228da4ee19cac3b803520">eve::schema::SchemaRegistry::resolve()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#aab63e5009fa1714352fdd6a3a47f21a1">schemaDefinition()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a868b2b28af5c08ac502dbeae9ebbe58e">SchemaId</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a5cfcb908d59d3f6d766b68e055f8d501">fromValue()</a>, and <a class="el" href="classeve_1_1physics_1_1Destruction.html#ae436ca05ebb7ff81317a810fc6d3e06e">eve::physics::Destruction::registerGeometryCollectionSchema()</a>.</p>
+
+</div>
+</div>
+<a id="a5cfcb908d59d3f6d766b68e055f8d501" name="a5cfcb908d59d3f6d766b68e055f8d501"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cfcb908d59d3f6d766b68e055f8d501">&#9670;&#160;</a></span>fromValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html">GeometryCollectionAsset</a> &gt; eve::physics::GeometryCollectionAsset::fromValue </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">eve::Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Decode and validate version 2, or migrate version 1 (cluster fields = 0). </p>
+<p>Rejects unknown fields and unsupported versions; never partially publishes. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnEditor_8cpp.html#aa9c65a8aa22c57435fe20bfa8fee4e8a">asset</a>, <a class="el" href="classeve_1_1Value.html#a1663c1302f82e823987ce46415e156ae">eve::Value::asString()</a>, <a class="el" href="AnimFullBodyIK_8cpp.html#a879433977cf1b60713c6a31704c91ab6">bone</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a25a83786fa25dcbbf655673d048c0fcb">ensureSchemaRegistered()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="classeve_1_1Value.html#ad40218aab1f03170b5739b0bc7b1bd3a">eve::Value::getIf()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a5d5ec03306a21535a2cfcc1a0594a24a">eve::physics::snapshot_detail::hasExactFields()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1Value.html#a704fd440c6dd096b0dc8f52405154c3e">eve::Value::isString()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a868b2b28af5c08ac502dbeae9ebbe58e">SchemaId</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a8e93d1e3e4b15b114e52dde72414b097">SchemaVersionV1</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="PluginProject_8cpp.html#a728b969e374aba4020e39aea7e02e64f">version</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1Destruction.html#aea2afd85f81b8514e3771f70769eee04">eve::physics::Destruction::assetFromJson()</a>.</p>
+
+</div>
+</div>
+<a id="a9aedfb41547c1528318249cd7131d043" name="a9aedfb41547c1528318249cd7131d043"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9aedfb41547c1528318249cd7131d043">&#9670;&#160;</a></span>makeClusterPillarFixture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html">GeometryCollectionAsset</a> &gt; eve::physics::GeometryCollectionAsset::makeClusterPillarFixture </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>interClusterStrain</em> = <code>0.8<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Build a 2×3 anchored pillar with two cook clusters for demos. </p>
+<p>Bottom bones are anchored. Intra-cluster edges are stronger than the inter-cluster welds so budgeted strain tends to split clusters first. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#aa9c65a8aa22c57435fe20bfa8fee4e8a">asset</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="AnimFullBodyIK_8cpp.html#a879433977cf1b60713c6a31704c91ab6">bone</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionEdge.html#ac6eb5dff50640cf014319c257a0b4c98">eve::physics::GeometryCollectionEdge::boneA</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionBone.html#a7c009dbe8b6337d3ddbe12a3fed1eade">eve::physics::GeometryCollectionBone::halfExtentX</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ModuleAssembly_8cpp.html#acf4d33ee4cff36f69b924471174dcb11">level</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1Destruction.html#ab388948e3256aa89faef45c8e3049daf">eve::physics::Destruction::makeClusterPillarFixture()</a>.</p>
+
+</div>
+</div>
+<a id="a8ff5d4ed6ab5dac465db71505d3fcf45" name="a8ff5d4ed6ab5dac465db71505d3fcf45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ff5d4ed6ab5dac465db71505d3fcf45">&#9670;&#160;</a></span>makeWeldedBoxesFixture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html">GeometryCollectionAsset</a> &gt; eve::physics::GeometryCollectionAsset::makeWeldedBoxesFixture </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>strainThreshold</em> = <code>1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Build a two-box welded fixture used by tests and the smoke example. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnEditor_8cpp.html#aa9c65a8aa22c57435fe20bfa8fee4e8a">asset</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionEdge.html#ac6eb5dff50640cf014319c257a0b4c98">eve::physics::GeometryCollectionEdge::boneA</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionBone.html#a7c009dbe8b6337d3ddbe12a3fed1eade">eve::physics::GeometryCollectionBone::halfExtentX</a>, <a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionBone.html#aa981f740cb1b4e501072bbf6e6760135">eve::physics::GeometryCollectionBone::localX</a>, <a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1Destruction.html#a43ab4107ab2cd66abe262e91f1a8769e">eve::physics::Destruction::makeWeldedBoxesFixture()</a>.</p>
+
+</div>
+</div>
+<a id="aab63e5009fa1714352fdd6a3a47f21a1" name="aab63e5009fa1714352fdd6a3a47f21a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab63e5009fa1714352fdd6a3a47f21a1">&#9670;&#160;</a></span>schemaDefinition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1schema_1_1SchemaDefinition.html">eve::schema::SchemaDefinition</a> eve::physics::GeometryCollectionAsset::schemaDefinition </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Build the tooling schema that mirrors <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#aad763b1052cb6847c0447ade145616f7" title="Validate bone/edge topology and numeric ranges.">validate()</a>. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1schema_1_1SchemaDefinition.html#ad53f6c55ef8c5ab0de725914fa1acd5f">eve::schema::SchemaDefinition::additionalProperties</a>, <a class="el" href="structeve_1_1schema_1_1SchemaDefinition.html#ae5a8229f46c1f9bd9f1e0cc8d7a21161">eve::schema::SchemaDefinition::description</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="structeve_1_1schema_1_1SchemaDefinition.html#a6bd66880c424907acbed53cccc4e48b2">eve::schema::SchemaDefinition::fields</a>, <a class="el" href="structeve_1_1schema_1_1SchemaDefinition.html#ac404bb54bc24fac96d69f6f7da9c17e5">eve::schema::SchemaDefinition::id</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="structeve_1_1schema_1_1FieldDefinition.html#a668cf00258fe5442426105ce1ee80211">eve::schema::FieldDefinition::name</a>, <a class="el" href="MapObjectContract_8cpp.html#a89ebe0265f74c9919a622df7dccbfe5c">required</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a868b2b28af5c08ac502dbeae9ebbe58e">SchemaId</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a3508eb706c1027aa0357eebac36749f8">SchemaVersion</a>, <a class="el" href="structeve_1_1schema_1_1SchemaDefinition.html#a20016d4df7eca2462b17032ad1c70ea9">eve::schema::SchemaDefinition::title</a>, <a class="el" href="ActionTimelinePayloadEditor_8cpp.html#acc84214b4748705f4d18dd8d143e70be">type</a>, and <a class="el" href="structeve_1_1schema_1_1SchemaDefinition.html#a14cdd825f4a8ec69c02672c8301ec21f">eve::schema::SchemaDefinition::version</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a25a83786fa25dcbbf655673d048c0fcb">ensureSchemaRegistered()</a>.</p>
+
+</div>
+</div>
+<a id="a1b4d420d451460ef5b99bcdbe508226d" name="a1b4d420d451460ef5b99bcdbe508226d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b4d420d451460ef5b99bcdbe508226d">&#9670;&#160;</a></span>toValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1Value.html">eve::Value</a> &gt; eve::physics::GeometryCollectionAsset::toValue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Encode the complete canonical version-2 value. </p>
+
+<p class="reference">References <a class="el" href="AnimFullBodyIK_8cpp.html#a879433977cf1b60713c6a31704c91ab6">bone</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a7abfb9a04e5bc6b45e9c564c48213943">bones</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a5009120c96be1f608bd131d37a8e60c8">edges</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a868b2b28af5c08ac502dbeae9ebbe58e">SchemaId</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a3508eb706c1027aa0357eebac36749f8">SchemaVersion</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, and <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#aad763b1052cb6847c0447ade145616f7">validate()</a>.</p>
+
+</div>
+</div>
+<a id="aad763b1052cb6847c0447ade145616f7" name="aad763b1052cb6847c0447ade145616f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad763b1052cb6847c0447ade145616f7">&#9670;&#160;</a></span>validate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::physics::GeometryCollectionAsset::validate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate bone/edge topology and numeric ranges. </p>
+
+<p class="reference">References <a class="el" href="AnimFullBodyIK_8cpp.html#a879433977cf1b60713c6a31704c91ab6">bone</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a7abfb9a04e5bc6b45e9c564c48213943">bones</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a5009120c96be1f608bd131d37a8e60c8">edges</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1destruction__cook.html#a99844900bbc10670f01bd7771758ee34">eve::physics::destruction_cook::cookVoronoiAssembly()</a>, and <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a1b4d420d451460ef5b99bcdbe508226d">toValue()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a7abfb9a04e5bc6b45e9c564c48213943" name="a7abfb9a04e5bc6b45e9c564c48213943"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7abfb9a04e5bc6b45e9c564c48213943">&#9670;&#160;</a></span>bones</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1physics_1_1GeometryCollectionBone.html">GeometryCollectionBone</a>&gt; eve::physics::GeometryCollectionAsset::bones</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1destruction__cook.html#a99844900bbc10670f01bd7771758ee34">eve::physics::destruction_cook::cookVoronoiAssembly()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a1b4d420d451460ef5b99bcdbe508226d">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#aad763b1052cb6847c0447ade145616f7">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a5009120c96be1f608bd131d37a8e60c8" name="a5009120c96be1f608bd131d37a8e60c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5009120c96be1f608bd131d37a8e60c8">&#9670;&#160;</a></span>edges</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1physics_1_1GeometryCollectionEdge.html">GeometryCollectionEdge</a>&gt; eve::physics::GeometryCollectionAsset::edges</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1physics_1_1destruction__cook.html#a99844900bbc10670f01bd7771758ee34">eve::physics::destruction_cook::cookVoronoiAssembly()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a1b4d420d451460ef5b99bcdbe508226d">toValue()</a>, and <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#aad763b1052cb6847c0447ade145616f7">validate()</a>.</p>
+
+</div>
+</div>
+<a id="a868b2b28af5c08ac502dbeae9ebbe58e" name="a868b2b28af5c08ac502dbeae9ebbe58e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a868b2b28af5c08ac502dbeae9ebbe58e">&#9670;&#160;</a></span>SchemaId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::string_view eve::physics::GeometryCollectionAsset::SchemaId = &quot;physics:geometry-collection&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a25a83786fa25dcbbf655673d048c0fcb">ensureSchemaRegistered()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a5cfcb908d59d3f6d766b68e055f8d501">fromValue()</a>, <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#aab63e5009fa1714352fdd6a3a47f21a1">schemaDefinition()</a>, and <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a1b4d420d451460ef5b99bcdbe508226d">toValue()</a>.</p>
+
+</div>
+</div>
+<a id="a3508eb706c1027aa0357eebac36749f8" name="a3508eb706c1027aa0357eebac36749f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3508eb706c1027aa0357eebac36749f8">&#9670;&#160;</a></span>SchemaVersion</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::uint32_t eve::physics::GeometryCollectionAsset::SchemaVersion = 2</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#aab63e5009fa1714352fdd6a3a47f21a1">schemaDefinition()</a>, and <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a1b4d420d451460ef5b99bcdbe508226d">toValue()</a>.</p>
+
+</div>
+</div>
+<a id="a8e93d1e3e4b15b114e52dde72414b097" name="a8e93d1e3e4b15b114e52dde72414b097"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e93d1e3e4b15b114e52dde72414b097">&#9670;&#160;</a></span>SchemaVersionV1</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::uint32_t eve::physics::GeometryCollectionAsset::SchemaVersionV1 = 1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1physics_1_1GeometryCollectionAsset.html#a5cfcb908d59d3f6d766b68e055f8d501">fromValue()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/physics/destruction/<a class="el" href="GeometryCollectionAsset_8h.html">GeometryCollectionAsset.h</a></li>
+<li>src/modules/physics/destruction/<a class="el" href="GeometryCollectionAsset_8cpp.html">GeometryCollectionAsset.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

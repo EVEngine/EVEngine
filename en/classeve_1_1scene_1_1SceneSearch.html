@@ -1,0 +1,515 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::scene::SceneSearch Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1scene.html">scene</a></li><li class="navelem"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html">SceneSearch</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1scene_1_1SceneSearch-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::scene::SceneSearch Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Scene-owned bounded search projection. One active session, no retained entity pointers. @thread Engine thread only. Does not invoke callbacks or modify the scene.  
+ <a href="classeve_1_1scene_1_1SceneSearch.html#details">More...</a></p>
+
+<p><code>#include &lt;SceneSearch.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::scene::SceneSearch:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1scene_1_1SceneSearch.png" usemap="#eve::scene::SceneSearch_map" alt=""/>
+  <map id="eve::scene::SceneSearch_map" name="eve::scene::SceneSearch_map">
+<area href="classeve_1_1ISceneSearch.html" title="Optional scene-owned search capability; never owns or mutates scene entities. @ownership Process-life..." alt="eve::ISceneSearch" shape="rect" coords="0,0,156,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a960169865f1cd97bc2c11e034b0f4fda" id="r_a960169865f1cd97bc2c11e034b0f4fda"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html#a960169865f1cd97bc2c11e034b0f4fda">SceneSearch</a> ()</td></tr>
+<tr class="memdesc:a960169865f1cd97bc2c11e034b0f4fda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create an empty engine-thread search session; invokes no callbacks.  <br /></td></tr>
+<tr class="separator:a960169865f1cd97bc2c11e034b0f4fda"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a92e9d7d7c85a264e34e8d18379a01b88" id="r_a92e9d7d7c85a264e34e8d18379a01b88"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html#a92e9d7d7c85a264e34e8d18379a01b88">~SceneSearch</a> () override</td></tr>
+<tr class="memdesc:a92e9d7d7c85a264e34e8d18379a01b88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release the derived HNSW index before its distance-space owner.  <br /></td></tr>
+<tr class="separator:a92e9d7d7c85a264e34e8d18379a01b88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa649c7ca04fc8dd92f5349d51a5cde84" id="r_aa649c7ca04fc8dd92f5349d51a5cde84"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html#aa649c7ca04fc8dd92f5349d51a5cde84">SceneSearch</a> (const <a class="el" href="classeve_1_1scene_1_1SceneSearch.html">SceneSearch</a> &amp;)=delete</td></tr>
+<tr class="separator:aa649c7ca04fc8dd92f5349d51a5cde84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f00136be4ffe2cad8fb7d17eff0347b" id="r_a3f00136be4ffe2cad8fb7d17eff0347b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html">SceneSearch</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html#a3f00136be4ffe2cad8fb7d17eff0347b">operator=</a> (const <a class="el" href="classeve_1_1scene_1_1SceneSearch.html">SceneSearch</a> &amp;)=delete</td></tr>
+<tr class="separator:a3f00136be4ffe2cad8fb7d17eff0347b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac148ad27889e87789b5d386070a9d39d" id="r_ac148ad27889e87789b5d386070a9d39d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html#ac148ad27889e87789b5d386070a9d39d">SceneSearch</a> (<a class="el" href="classeve_1_1scene_1_1SceneSearch.html">SceneSearch</a> &amp;&amp;)=delete</td></tr>
+<tr class="separator:ac148ad27889e87789b5d386070a9d39d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e4ecf0ccb9242f0171b2b0a4e695b28" id="r_a4e4ecf0ccb9242f0171b2b0a4e695b28"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html">SceneSearch</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html#a4e4ecf0ccb9242f0171b2b0a4e695b28">operator=</a> (<a class="el" href="classeve_1_1scene_1_1SceneSearch.html">SceneSearch</a> &amp;&amp;)=delete</td></tr>
+<tr class="separator:a4e4ecf0ccb9242f0171b2b0a4e695b28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad528589767db27ce44a731e556524989" id="r_ad528589767db27ce44a731e556524989"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html#ad528589767db27ce44a731e556524989">invalidate</a> ()</td></tr>
+<tr class="memdesc:ad528589767db27ce44a731e556524989"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop all projection tokens at an owning runtime/world boundary; engine thread, no callbacks.  <br /></td></tr>
+<tr class="separator:ad528589767db27ce44a731e556524989"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c61200c598240d81f54e345d584dcfe" id="r_a9c61200c598240d81f54e345d584dcfe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SceneSearchSnapshot.html">SceneSearchSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html#a9c61200c598240d81f54e345d584dcfe">prepare</a> (std::string_view <a class="el" href="UIAutomationCapabilities_8cpp.html#a746317fdab8614a8048746f94bdacdab">host</a>) override</td></tr>
+<tr class="memdesc:a9c61200c598240d81f54e345d584dcfe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capture an existing host; invalidates the old session only on success.  <br /></td></tr>
+<tr class="separator:a9c61200c598240d81f54e345d584dcfe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a07d58e3584396c8841a86f3819570d7a" id="r_a07d58e3584396c8841a86f3819570d7a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SceneSearchSnapshot.html">SceneSearchSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html#a07d58e3584396c8841a86f3819570d7a">status</a> () override</td></tr>
+<tr class="memdesc:a07d58e3584396c8841a86f3819570d7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read live geometry and current index identity; source changes return an explicit stale status.  <br /></td></tr>
+<tr class="separator:a07d58e3584396c8841a86f3819570d7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2aef32d172fa8b554e6c4c4bf3af7da3" id="r_a2aef32d172fa8b554e6c4c4bf3af7da3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html#a2aef32d172fa8b554e6c4c4bf3af7da3">publish</a> (const <a class="el" href="structeve_1_1SceneEmbeddingBatch.html">SceneEmbeddingBatch</a> &amp;batch) override</td></tr>
+<tr class="memdesc:a2aef32d172fa8b554e6c4c4bf3af7da3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate source and publish one complete normalized embedding space atomically.  <br /></td></tr>
+<tr class="separator:a2aef32d172fa8b554e6c4c4bf3af7da3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa4b73f2b7aa1121e85a24866150db1dc" id="r_aa4b73f2b7aa1121e85a24866150db1dc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SceneSearchResult.html">SceneSearchResult</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html#aa4b73f2b7aa1121e85a24866150db1dc">query</a> (const <a class="el" href="structeve_1_1SceneSearchQuery.html">SceneSearchQuery</a> &amp;query) override</td></tr>
+<tr class="memdesc:aa4b73f2b7aa1121e85a24866150db1dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate source, apply exact filters, rank and page without scene mutation.  <br /></td></tr>
+<tr class="separator:aa4b73f2b7aa1121e85a24866150db1dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1ISceneSearch"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1ISceneSearch')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1ISceneSearch.html">eve::ISceneSearch</a></td></tr>
+<tr class="memitem:a4c82693c518c4c8c1d1578a55440a8d4 inherit pub_methods_classeve_1_1ISceneSearch" id="r_a4c82693c518c4c8c1d1578a55440a8d4"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ISceneSearch.html#a4c82693c518c4c8c1d1578a55440a8d4">~ISceneSearch</a> ()=default</td></tr>
+<tr class="memdesc:a4c82693c518c4c8c1d1578a55440a8d4 inherit pub_methods_classeve_1_1ISceneSearch"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy the provider and its derived projection.  <br /></td></tr>
+<tr class="separator:a4c82693c518c4c8c1d1578a55440a8d4 inherit pub_methods_classeve_1_1ISceneSearch"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
+Additional Inherited Members</h2></td></tr>
+<tr class="inherit_header pub_static_attribs_classeve_1_1ISceneSearch"><td colspan="2" onclick="javascript:toggleInherit('pub_static_attribs_classeve_1_1ISceneSearch')"><img src="closed.png" alt="-"/>&#160;Static Public Attributes inherited from <a class="el" href="classeve_1_1ISceneSearch.html">eve::ISceneSearch</a></td></tr>
+<tr class="memitem:a737c2559c80a3676cfbb6d43f3823f47 inherit pub_static_attribs_classeve_1_1ISceneSearch" id="r_a737c2559c80a3676cfbb6d43f3823f47"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ISceneSearch.html#a737c2559c80a3676cfbb6d43f3823f47">capabilityName</a> = &quot;ISceneSearch&quot;</td></tr>
+<tr class="separator:a737c2559c80a3676cfbb6d43f3823f47 inherit pub_static_attribs_classeve_1_1ISceneSearch"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Scene-owned bounded search projection. One active session, no retained entity pointers. @thread Engine thread only. Does not invoke callbacks or modify the scene. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a960169865f1cd97bc2c11e034b0f4fda" name="a960169865f1cd97bc2c11e034b0f4fda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a960169865f1cd97bc2c11e034b0f4fda">&#9670;&#160;</a></span>SceneSearch() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::scene::SceneSearch::SceneSearch </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Create an empty engine-thread search session; invokes no callbacks. </p>
+
+</div>
+</div>
+<a id="a92e9d7d7c85a264e34e8d18379a01b88" name="a92e9d7d7c85a264e34e8d18379a01b88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92e9d7d7c85a264e34e8d18379a01b88">&#9670;&#160;</a></span>~SceneSearch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::scene::SceneSearch::~SceneSearch </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release the derived HNSW index before its distance-space owner. </p>
+
+</div>
+</div>
+<a id="aa649c7ca04fc8dd92f5349d51a5cde84" name="aa649c7ca04fc8dd92f5349d51a5cde84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa649c7ca04fc8dd92f5349d51a5cde84">&#9670;&#160;</a></span>SceneSearch() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::scene::SceneSearch::SceneSearch </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1scene_1_1SceneSearch.html">SceneSearch</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac148ad27889e87789b5d386070a9d39d" name="ac148ad27889e87789b5d386070a9d39d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac148ad27889e87789b5d386070a9d39d">&#9670;&#160;</a></span>SceneSearch() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::scene::SceneSearch::SceneSearch </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html">SceneSearch</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ad528589767db27ce44a731e556524989" name="ad528589767db27ce44a731e556524989"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad528589767db27ce44a731e556524989">&#9670;&#160;</a></span>invalidate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::scene::SceneSearch::invalidate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Drop all projection tokens at an owning runtime/world boundary; engine thread, no callbacks. </p>
+
+</div>
+</div>
+<a id="a3f00136be4ffe2cad8fb7d17eff0347b" name="a3f00136be4ffe2cad8fb7d17eff0347b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f00136be4ffe2cad8fb7d17eff0347b">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html">SceneSearch</a> &amp; eve::scene::SceneSearch::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1scene_1_1SceneSearch.html">SceneSearch</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4e4ecf0ccb9242f0171b2b0a4e695b28" name="a4e4ecf0ccb9242f0171b2b0a4e695b28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e4ecf0ccb9242f0171b2b0a4e695b28">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html">SceneSearch</a> &amp; eve::scene::SceneSearch::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1scene_1_1SceneSearch.html">SceneSearch</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9c61200c598240d81f54e345d584dcfe" name="a9c61200c598240d81f54e345d584dcfe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c61200c598240d81f54e345d584dcfe">&#9670;&#160;</a></span>prepare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SceneSearchSnapshot.html">SceneSearchSnapshot</a> &gt; eve::scene::SceneSearch::prepare </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>host</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Capture an existing host; invalidates the old session only on success. </p>
+
+<p>Implements <a class="el" href="classeve_1_1ISceneSearch.html#a4282a7cc13b685e081bc726d8141cef9">eve::ISceneSearch</a>.</p>
+
+<p class="reference">References <a class="el" href="SpawnDiagnosticsPanel_8cpp.html#adeecb04af0242a388348c00f82558bbd">capture</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="UIAutomationCapabilities_8cpp.html#a746317fdab8614a8048746f94bdacdab">host</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a2aef32d172fa8b554e6c4c4bf3af7da3" name="a2aef32d172fa8b554e6c4c4bf3af7da3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2aef32d172fa8b554e6c4c4bf3af7da3">&#9670;&#160;</a></span>publish()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::scene::SceneSearch::publish </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SceneEmbeddingBatch.html">SceneEmbeddingBatch</a> &amp;&#160;</td>
+          <td class="paramname"><em>batch</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Validate source and publish one complete normalized embedding space atomically. </p>
+
+<p>Implements <a class="el" href="classeve_1_1ISceneSearch.html#aaabc98a13809a17b9cc10cf4b710757b">eve::ISceneSearch</a>.</p>
+
+<p class="reference">References <a class="el" href="SpawnDiagnosticsPanel_8cpp.html#adeecb04af0242a388348c00f82558bbd">capture</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1SceneSearchSnapshot.html#af1bf4536e4f26459ea0b250a06c8e9e7">eve::SceneSearchSnapshot::host</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="structeve_1_1SceneEmbeddingBatch.html#a393a684b3e48132056e7e3549a028588">eve::SceneEmbeddingBatch::model</a>, <a class="el" href="structeve_1_1SceneSearchSnapshot.html#aec91c1367a0d66d21e2500a1ef2c8545">eve::SceneSearchSnapshot::records</a>, <a class="el" href="structeve_1_1SceneEmbeddingBatch.html#aa279291e6bd84cb4a477a48930a4d2ad">eve::SceneEmbeddingBatch::snapshot</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="structeve_1_1SceneSearchSnapshot.html#a02d61f735af1e3aaf04845678623a17f">eve::SceneSearchSnapshot::token</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>, and <a class="el" href="structeve_1_1SceneEmbeddingBatch.html#ab644771a630790f502e7b53e918ec148">eve::SceneEmbeddingBatch::vectors</a>.</p>
+
+</div>
+</div>
+<a id="aa4b73f2b7aa1121e85a24866150db1dc" name="aa4b73f2b7aa1121e85a24866150db1dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4b73f2b7aa1121e85a24866150db1dc">&#9670;&#160;</a></span>query()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SceneSearchResult.html">SceneSearchResult</a> &gt; eve::scene::SceneSearch::query </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SceneSearchQuery.html">SceneSearchQuery</a> &amp;&#160;</td>
+          <td class="paramname"><em>query</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Validate source, apply exact filters, rank and page without scene mutation. </p>
+
+<p>Implements <a class="el" href="classeve_1_1ISceneSearch.html#a8e6033dd699a2195212c8da76115b0e6">eve::ISceneSearch</a>.</p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae10a8406c828c4e67a5a81a81280531f">axis</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="SpawnDiagnosticsPanel_8cpp.html#adeecb04af0242a388348c00f82558bbd">capture</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a74fbe19815e92b81c09eb882e6565186">evidence</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="SceneLoader_8cpp.html#a61e0e449fd7e8647d521cafd4f1d55a3">filter</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a60be6f7b3d0d908fcedf0842fd96c1f4">hit</a>, <a class="el" href="ActRuntime_8cpp.html#a018d911642549bef4b2ab9f075fa7b13">hits</a>, <a class="el" href="structeve_1_1SceneSearchSnapshot.html#af1bf4536e4f26459ea0b250a06c8e9e7">eve::SceneSearchSnapshot::host</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a1dd28f5ea7b5b0780013e960944ddaa0">label</a>, <a class="el" href="ActRuntime_8cpp.html#a46b98793c562a78862c71c5d6b06f87e">nearest</a>, <a class="el" href="RpgDialect_8cpp.html#a01b4671c6b7cc8f831c951c000a37735">number</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="classeve_1_1scene_1_1SceneSearch.html#aa4b73f2b7aa1121e85a24866150db1dc">query()</a>, <a class="el" href="ECS_8cpp.html#a91ff65d2f46d256d56ba9b7f09e93e0b">record</a>, <a class="el" href="structeve_1_1SceneSearchSnapshot.html#aec91c1367a0d66d21e2500a1ef2c8545">eve::SceneSearchSnapshot::records</a>, <a class="el" href="structeve_1_1SceneSearchResult.html#af5a1d5696e63d1f5658710d24ed7d6ea">eve::SceneSearchResult::snapshot</a>, <a class="el" href="AudioCapabilities_8cpp.html#adf0da39502aa431965caf19e71ca6e12">spatial</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>, <a class="el" href="structeve_1_1SceneSearchSnapshot.html#a02d61f735af1e3aaf04845678623a17f">eve::SceneSearchSnapshot::token</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, and <a class="el" href="ProjectIndexAutomatic_8cpp.html#a6c4a6d51eafaf91a7fcb4b346264fd92">values</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1scene_1_1SceneSearch.html#aa4b73f2b7aa1121e85a24866150db1dc">query()</a>.</p>
+
+</div>
+</div>
+<a id="a07d58e3584396c8841a86f3819570d7a" name="a07d58e3584396c8841a86f3819570d7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07d58e3584396c8841a86f3819570d7a">&#9670;&#160;</a></span>status()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SceneSearchSnapshot.html">SceneSearchSnapshot</a> &gt; eve::scene::SceneSearch::status </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Read live geometry and current index identity; source changes return an explicit stale status. </p>
+
+<p>Implements <a class="el" href="classeve_1_1ISceneSearch.html#aea6a3e36c4f05308f1abfda05e455b61">eve::ISceneSearch</a>.</p>
+
+<p class="reference">References <a class="el" href="SpawnDiagnosticsPanel_8cpp.html#adeecb04af0242a388348c00f82558bbd">capture</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1SceneSearchSnapshot.html#af1bf4536e4f26459ea0b250a06c8e9e7">eve::SceneSearchSnapshot::host</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="structeve_1_1SceneSearchSnapshot.html#a02d61f735af1e3aaf04845678623a17f">eve::SceneSearchSnapshot::token</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/scene/<a class="el" href="modules_2scene_2SceneSearch_8h.html">SceneSearch.h</a></li>
+<li>src/modules/scene/<a class="el" href="SceneSearch_8cpp.html">SceneSearch.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

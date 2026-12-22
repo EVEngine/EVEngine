@@ -1,0 +1,811 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::video::VideoPlayer类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1video.html">video</a></li><li class="navelem"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html">VideoPlayer</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="classeve_1_1video_1_1VideoPlayer-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::video::VideoPlayer类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Native FFmpeg video/audio transport with optional owned SDL audio output. @thread All methods and destruction are affine to the owner's thread. @reentrancy No application callbacks or VM calls. Owned audio callback only reads immutable PCM. @ownership Owns encoded bytes, decoder and current frame. No external object is retained.  
+ <a href="classeve_1_1video_1_1VideoPlayer.html#details">更多...</a></p>
+
+<p><code>#include &lt;VideoPlayer.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1VideoPlayer_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a3d5f14e92184dcd60fa12a34acb16e59" id="r_a3d5f14e92184dcd60fa12a34acb16e59"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#a3d5f14e92184dcd60fa12a34acb16e59">~VideoPlayer</a> ()</td></tr>
+<tr class="memdesc:a3d5f14e92184dcd60fa12a34acb16e59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release all owned CPU resources; no graphics or module owner is required.  <br /></td></tr>
+<tr class="separator:a3d5f14e92184dcd60fa12a34acb16e59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a442a718d29cde94a54eee00d0a84e1ce" id="r_a442a718d29cde94a54eee00d0a84e1ce"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#a442a718d29cde94a54eee00d0a84e1ce">VideoPlayer</a> (const <a class="el" href="classeve_1_1video_1_1VideoPlayer.html">VideoPlayer</a> &amp;)=delete</td></tr>
+<tr class="separator:a442a718d29cde94a54eee00d0a84e1ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a90f38192c6346eeea0a557e9a38998" id="r_a3a90f38192c6346eeea0a557e9a38998"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html">VideoPlayer</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#a3a90f38192c6346eeea0a557e9a38998">operator=</a> (const <a class="el" href="classeve_1_1video_1_1VideoPlayer.html">VideoPlayer</a> &amp;)=delete</td></tr>
+<tr class="separator:a3a90f38192c6346eeea0a557e9a38998"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3677f8995fb8b7ae6607f97686b3b50" id="r_ac3677f8995fb8b7ae6607f97686b3b50"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#ac3677f8995fb8b7ae6607f97686b3b50">play</a> ()</td></tr>
+<tr class="memdesc:ac3677f8995fb8b7ae6607f97686b3b50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start/resume; after Ended, queue a rewind for the next update.  <br /></td></tr>
+<tr class="separator:ac3677f8995fb8b7ae6607f97686b3b50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa927bf8df482ce4632ad1511c81aa02" id="r_afa927bf8df482ce4632ad1511c81aa02"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#afa927bf8df482ce4632ad1511c81aa02">pause</a> ()</td></tr>
+<tr class="memdesc:afa927bf8df482ce4632ad1511c81aa02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pause only a playing transport; queued seeks still prepare during update.  <br /></td></tr>
+<tr class="separator:afa927bf8df482ce4632ad1511c81aa02"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad457cb17f6ec79d4d736ecc8e8a88474" id="r_ad457cb17f6ec79d4d736ecc8e8a88474"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#ad457cb17f6ec79d4d736ecc8e8a88474">stop</a> ()</td></tr>
+<tr class="memdesc:ad457cb17f6ec79d4d736ecc8e8a88474"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop and queue rewind; first-frame pixels are published by the next update.  <br /></td></tr>
+<tr class="separator:ad457cb17f6ec79d4d736ecc8e8a88474"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2578275141919a6c20c08714893c3bb2" id="r_a2578275141919a6c20c08714893c3bb2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#a2578275141919a6c20c08714893c3bb2">setLooping</a> (bool <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>)</td></tr>
+<tr class="memdesc:a2578275141919a6c20c08714893c3bb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set looping without touching the decoder or publishing pixels.  <br /></td></tr>
+<tr class="separator:a2578275141919a6c20c08714893c3bb2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4896df5ca5dbdc13f4d7edb6d5f0651" id="r_af4896df5ca5dbdc13f4d7edb6d5f0651"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#af4896df5ca5dbdc13f4d7edb6d5f0651">isLooping</a> () const</td></tr>
+<tr class="memdesc:af4896df5ca5dbdc13f4d7edb6d5f0651"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query the looping policy.  <br /></td></tr>
+<tr class="separator:af4896df5ca5dbdc13f4d7edb6d5f0651"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a42f67fd987981688de8360f9cdd3a408" id="r_a42f67fd987981688de8360f9cdd3a408"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79d">PlaybackState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#a42f67fd987981688de8360f9cdd3a408">state</a> () const</td></tr>
+<tr class="memdesc:a42f67fd987981688de8360f9cdd3a408"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query transport state without preparing pending work.  <br /></td></tr>
+<tr class="separator:a42f67fd987981688de8360f9cdd3a408"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a50b162de79dc8f38f5779704a82c426e" id="r_a50b162de79dc8f38f5779704a82c426e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#a50b162de79dc8f38f5779704a82c426e">position</a> () const</td></tr>
+<tr class="memdesc:a50b162de79dc8f38f5779704a82c426e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current playback clock in seconds, unchanged by a queued seek until update.  <br /></td></tr>
+<tr class="separator:a50b162de79dc8f38f5779704a82c426e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada54f649bd50230e75e94d35f76bb6f8" id="r_ada54f649bd50230e75e94d35f76bb6f8"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#ada54f649bd50230e75e94d35f76bb6f8">duration</a> () const</td></tr>
+<tr class="memdesc:ada54f649bd50230e75e94d35f76bb6f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Common audio/video timeline duration in seconds, including the final display interval.  <br /></td></tr>
+<tr class="separator:ada54f649bd50230e75e94d35f76bb6f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace08c93d25dc08b8110e9e0aeb5f5656" id="r_ace08c93d25dc08b8110e9e0aeb5f5656"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#ace08c93d25dc08b8110e9e0aeb5f5656">frameRate</a> () const</td></tr>
+<tr class="memdesc:ace08c93d25dc08b8110e9e0aeb5f5656"><td class="mdescLeft">&#160;</td><td class="mdescRight">Container/codec nominal frame rate; presentation follows decoded timestamps.  <br /></td></tr>
+<tr class="separator:ace08c93d25dc08b8110e9e0aeb5f5656"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c00eb0909b970d010a96cc670aa4f5f" id="r_a6c00eb0909b970d010a96cc670aa4f5f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#a6c00eb0909b970d010a96cc670aa4f5f">hasAudio</a> () const</td></tr>
+<tr class="memdesc:a6c00eb0909b970d010a96cc670aa4f5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the input contains a selected, successfully decoded audio track.  <br /></td></tr>
+<tr class="separator:a6c00eb0909b970d010a96cc670aa4f5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a74b176bea5ca29cd82786c136d68ef68" id="r_a74b176bea5ca29cd82786c136d68ef68"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#a74b176bea5ca29cd82786c136d68ef68">isAudioEnabled</a> () const</td></tr>
+<tr class="memdesc:a74b176bea5ca29cd82786c136d68ef68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the player owns a live audio output device.  <br /></td></tr>
+<tr class="separator:a74b176bea5ca29cd82786c136d68ef68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad98290e8a4370da9180360b853ffc35c" id="r_ad98290e8a4370da9180360b853ffc35c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1video_1_1AudioView.html">AudioView</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#ad98290e8a4370da9180360b853ffc35c">audio</a> () const</td></tr>
+<tr class="memdesc:ad98290e8a4370da9180360b853ffc35c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow immutable decoded PCM; no device or allocation, empty for silent clips.  <br /></td></tr>
+<tr class="separator:ad98290e8a4370da9180360b853ffc35c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fec64b5ee6a25ada5314c2d183ea50c" id="r_a0fec64b5ee6a25ada5314c2d183ea50c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#a0fec64b5ee6a25ada5314c2d183ea50c">enableAudio</a> ()</td></tr>
+<tr class="memdesc:a0fec64b5ee6a25ada5314c2d183ea50c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open an owned audio device; no-op for silent clips or an already attached output.  <br /></td></tr>
+<tr class="separator:a0fec64b5ee6a25ada5314c2d183ea50c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5eb445d2acded1a000873fcb5ac43f86" id="r_a5eb445d2acded1a000873fcb5ac43f86"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#a5eb445d2acded1a000873fcb5ac43f86">audioPosition</a> () const</td></tr>
+<tr class="memdesc:a5eb445d2acded1a000873fcb5ac43f86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Audio device sample cursor in seconds, or zero when output is not enabled.  <br /></td></tr>
+<tr class="separator:a5eb445d2acded1a000873fcb5ac43f86"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab555a092e00fc9380e8a1cccfc2a1929" id="r_ab555a092e00fc9380e8a1cccfc2a1929"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#ab555a092e00fc9380e8a1cccfc2a1929">volume</a> () const</td></tr>
+<tr class="memdesc:ab555a092e00fc9380e8a1cccfc2a1929"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current normalized volume.  <br /></td></tr>
+<tr class="separator:ab555a092e00fc9380e8a1cccfc2a1929"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add6c0475a12c5a5254ca366469477235" id="r_add6c0475a12c5a5254ca366469477235"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#add6c0475a12c5a5254ca366469477235">setVolume</a> (float <a class="el" href="VehicleTires3D_8cpp.html#ac7b389a0254ed87600f959a5f6d58ab0">gain</a>)</td></tr>
+<tr class="memdesc:add6c0475a12c5a5254ca366469477235"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set finite [0,1] gain; zero mutes without stopping the audio clock.  <br /></td></tr>
+<tr class="separator:add6c0475a12c5a5254ca366469477235"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85ce0c034574231d0647a9092a22be28" id="r_a85ce0c034574231d0647a9092a22be28"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1video_1_1FrameView.html">FrameView</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#a85ce0c034574231d0647a9092a22be28">frame</a> () const</td></tr>
+<tr class="memdesc:a85ce0c034574231d0647a9092a22be28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the current published frame; never decodes or allocates.  <br /></td></tr>
+<tr class="separator:a85ce0c034574231d0647a9092a22be28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6241bc7c9fcaa01b205474964f861b4b" id="r_a6241bc7c9fcaa01b205474964f861b4b"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#a6241bc7c9fcaa01b205474964f861b4b">revision</a> () const</td></tr>
+<tr class="memdesc:a6241bc7c9fcaa01b205474964f861b4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publication counter for avoiding redundant texture uploads.  <br /></td></tr>
+<tr class="separator:a6241bc7c9fcaa01b205474964f861b4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac90bc73d59dac720a97d4a43d6b04815" id="r_ac90bc73d59dac720a97d4a43d6b04815"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#ac90bc73d59dac720a97d4a43d6b04815">seek</a> (double seconds)</td></tr>
+<tr class="memdesc:ac90bc73d59dac720a97d4a43d6b04815"><td class="mdescLeft">&#160;</td><td class="mdescRight">Queue a seek; the latest request wins, with no decoding during this call.  <br /></td></tr>
+<tr class="separator:ac90bc73d59dac720a97d4a43d6b04815"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5ffa681a5630354bce6f5c0aa1ea4d88" id="r_a5ffa681a5630354bce6f5c0aa1ea4d88"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1video.html#a35d0501bd8a15a53c7893a0d3b2fe23f">FrameUpdate</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#a5ffa681a5630354bce6f5c0aa1ea4d88">update</a> (double <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>)</td></tr>
+<tr class="memdesc:a5ffa681a5630354bce6f5c0aa1ea4d88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare queued seeks and advance playing video by injected seconds.  <br /></td></tr>
+<tr class="separator:a5ffa681a5630354bce6f5c0aa1ea4d88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a69c99bf0baab91c21daedd060e7e7ee8" id="r_a69c99bf0baab91c21daedd060e7e7ee8"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1video_1_1VideoPlayer.html">VideoPlayer</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html#a69c99bf0baab91c21daedd060e7e7ee8">open</a> (std::vector&lt; uint8_t &gt; encoded)</td></tr>
+<tr class="memdesc:a69c99bf0baab91c21daedd060e7e7ee8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode clip metadata, complete audio PCM and first video frame without starting playback.  <br /></td></tr>
+<tr class="separator:a69c99bf0baab91c21daedd060e7e7ee8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Native FFmpeg video/audio transport with optional owned SDL audio output. @thread All methods and destruction are affine to the owner's thread. @reentrancy No application callbacks or VM calls. Owned audio callback only reads immutable PCM. @ownership Owns encoded bytes, decoder and current frame. No external object is retained. </p>
+<dl class="section note"><dt>注解</dt><dd>Audio output uses its sample cursor as master clock; without output, injected dt drives video. </dd></dl>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a3d5f14e92184dcd60fa12a34acb16e59" name="a3d5f14e92184dcd60fa12a34acb16e59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d5f14e92184dcd60fa12a34acb16e59">&#9670;&#160;</a></span>~VideoPlayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::video::VideoPlayer::~VideoPlayer </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release all owned CPU resources; no graphics or module owner is required. </p>
+
+</div>
+</div>
+<a id="a442a718d29cde94a54eee00d0a84e1ce" name="a442a718d29cde94a54eee00d0a84e1ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a442a718d29cde94a54eee00d0a84e1ce">&#9670;&#160;</a></span>VideoPlayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::video::VideoPlayer::VideoPlayer </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1video_1_1VideoPlayer.html">VideoPlayer</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="ad98290e8a4370da9180360b853ffc35c" name="ad98290e8a4370da9180360b853ffc35c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad98290e8a4370da9180360b853ffc35c">&#9670;&#160;</a></span>audio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1video_1_1AudioView.html">AudioView</a> eve::video::VideoPlayer::audio </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrow immutable decoded PCM; no device or allocation, empty for silent clips. </p>
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1video_1_1detail_1_1AudioTrack.html#a76194ef9ad1d405db9d77d0a24eaa3f7">eve::video::detail::AudioTrack::channels</a> , 以及 <a class="el" href="structeve_1_1video_1_1detail_1_1AudioTrack.html#a5a93076c7b698885dfb5925a8adedc19">eve::video::detail::AudioTrack::rate</a>.</p>
+
+</div>
+</div>
+<a id="a5eb445d2acded1a000873fcb5ac43f86" name="a5eb445d2acded1a000873fcb5ac43f86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5eb445d2acded1a000873fcb5ac43f86">&#9670;&#160;</a></span>audioPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::video::VideoPlayer::audioPosition </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Audio device sample cursor in seconds, or zero when output is not enabled. </p>
+
+</div>
+</div>
+<a id="ada54f649bd50230e75e94d35f76bb6f8" name="ada54f649bd50230e75e94d35f76bb6f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada54f649bd50230e75e94d35f76bb6f8">&#9670;&#160;</a></span>duration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::video::VideoPlayer::duration </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Common audio/video timeline duration in seconds, including the final display interval. </p>
+
+</div>
+</div>
+<a id="a0fec64b5ee6a25ada5314c2d183ea50c" name="a0fec64b5ee6a25ada5314c2d183ea50c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0fec64b5ee6a25ada5314c2d183ea50c">&#9670;&#160;</a></span>enableAudio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::video::VideoPlayer::enableAudio </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Open an owned audio device; no-op for silent clips or an already attached output. </p>
+<dl class="section return"><dt>返回</dt><dd>Failed diagnostic for device failure; no silent downgrade or state mutation on failure. @thread Owner thread; callback lifetime ends synchronously during destruction. @cost Device initialization once per audible player; playback uses sample-cursor timing. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa60832e2e4bbebccf26555b9ba658bad5">eve::NoOp</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79dac9dbb2b7c84159b632d71e512eba8428">eve::video::Playing</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a85ce0c034574231d0647a9092a22be28" name="a85ce0c034574231d0647a9092a22be28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85ce0c034574231d0647a9092a22be28">&#9670;&#160;</a></span>frame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1video_1_1FrameView.html">FrameView</a> eve::video::VideoPlayer::frame </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borrow the current published frame; never decodes or allocates. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1video_1_1VideoPlayer_1_1Impl.html#a510a5f4bc340ae7a19d783d59c3dc0bf">eve::video::VideoPlayer::Impl::publish()</a>.</p>
+
+</div>
+</div>
+<a id="ace08c93d25dc08b8110e9e0aeb5f5656" name="ace08c93d25dc08b8110e9e0aeb5f5656"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace08c93d25dc08b8110e9e0aeb5f5656">&#9670;&#160;</a></span>frameRate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::video::VideoPlayer::frameRate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Container/codec nominal frame rate; presentation follows decoded timestamps. </p>
+
+</div>
+</div>
+<a id="a6c00eb0909b970d010a96cc670aa4f5f" name="a6c00eb0909b970d010a96cc670aa4f5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c00eb0909b970d010a96cc670aa4f5f">&#9670;&#160;</a></span>hasAudio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::video::VideoPlayer::hasAudio </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether the input contains a selected, successfully decoded audio track. </p>
+
+</div>
+</div>
+<a id="a74b176bea5ca29cd82786c136d68ef68" name="a74b176bea5ca29cd82786c136d68ef68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74b176bea5ca29cd82786c136d68ef68">&#9670;&#160;</a></span>isAudioEnabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::video::VideoPlayer::isAudioEnabled </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether the player owns a live audio output device. </p>
+
+</div>
+</div>
+<a id="af4896df5ca5dbdc13f4d7edb6d5f0651" name="af4896df5ca5dbdc13f4d7edb6d5f0651"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4896df5ca5dbdc13f4d7edb6d5f0651">&#9670;&#160;</a></span>isLooping()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::video::VideoPlayer::isLooping </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Query the looping policy. </p>
+
+</div>
+</div>
+<a id="a69c99bf0baab91c21daedd060e7e7ee8" name="a69c99bf0baab91c21daedd060e7e7ee8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69c99bf0baab91c21daedd060e7e7ee8">&#9670;&#160;</a></span>open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1video_1_1VideoPlayer.html">VideoPlayer</a> &gt; &gt; eve::video::VideoPlayer::open </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; uint8_t &gt;&#160;</td>
+          <td class="paramname"><em>encoded</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Decode clip metadata, complete audio PCM and first video frame without starting playback. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">encoded</td><td>Consumed owning bytes; 256 MiB maximum, dimensions at most 4096x4096. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Unique player, or InvalidArgument/Unsupported/ParseError/Failed diagnostics. @cost Linear input scan plus full audio decoding (256 MiB PCM budget) and first-frame decode; video remains incremental. Perform once per clip before attaching an audio device. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a> , 以及 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1video_1_1Video.html#a958b75f4f5e74b763f9fcf690492fdcd">eve::video::Video::openFile()</a>.</p>
+
+</div>
+</div>
+<a id="a3a90f38192c6346eeea0a557e9a38998" name="a3a90f38192c6346eeea0a557e9a38998"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a90f38192c6346eeea0a557e9a38998">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1video_1_1VideoPlayer.html">VideoPlayer</a> &amp; eve::video::VideoPlayer::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1video_1_1VideoPlayer.html">VideoPlayer</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afa927bf8df482ce4632ad1511c81aa02" name="afa927bf8df482ce4632ad1511c81aa02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa927bf8df482ce4632ad1511c81aa02">&#9670;&#160;</a></span>pause()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::video::VideoPlayer::pause </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pause only a playing transport; queued seeks still prepare during update. </p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79dae99180abf47a8b3a856e0bcb2656990a">eve::video::Paused</a> , 以及 <a class="el" href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79dac9dbb2b7c84159b632d71e512eba8428">eve::video::Playing</a>.</p>
+
+</div>
+</div>
+<a id="ac3677f8995fb8b7ae6607f97686b3b50" name="ac3677f8995fb8b7ae6607f97686b3b50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3677f8995fb8b7ae6607f97686b3b50">&#9670;&#160;</a></span>play()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::video::VideoPlayer::play </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Start/resume; after Ended, queue a rewind for the next update. </p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79da0157fbb99be9622bdaa6e544270c0622">eve::video::Ended</a> , 以及 <a class="el" href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79dac9dbb2b7c84159b632d71e512eba8428">eve::video::Playing</a>.</p>
+
+</div>
+</div>
+<a id="a50b162de79dc8f38f5779704a82c426e" name="a50b162de79dc8f38f5779704a82c426e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50b162de79dc8f38f5779704a82c426e">&#9670;&#160;</a></span>position()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::video::VideoPlayer::position </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Current playback clock in seconds, unchanged by a queued seek until update. </p>
+
+</div>
+</div>
+<a id="a6241bc7c9fcaa01b205474964f861b4b" name="a6241bc7c9fcaa01b205474964f861b4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6241bc7c9fcaa01b205474964f861b4b">&#9670;&#160;</a></span>revision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::video::VideoPlayer::revision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Publication counter for avoiding redundant texture uploads. </p>
+
+</div>
+</div>
+<a id="ac90bc73d59dac720a97d4a43d6b04815" name="ac90bc73d59dac720a97d4a43d6b04815"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac90bc73d59dac720a97d4a43d6b04815">&#9670;&#160;</a></span>seek()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::video::VideoPlayer::seek </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>seconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Queue a seek; the latest request wins, with no decoding during this call. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">seconds</td><td>Finite nonnegative time, clamped to the last frame timestamp. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>InvalidArgument for non-finite/negative time, with the pending request unchanged. </dd></dl>
+<dl class="section note"><dt>注解</dt><dd>update prepares a separate decoder and commits atomically; failure keeps old pixels/state. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa60832e2e4bbebccf26555b9ba658bad5">eve::NoOp</a>, <a class="el" href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79dac9dbb2b7c84159b632d71e512eba8428">eve::video::Playing</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a> , 以及 <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+</div>
+</div>
+<a id="a2578275141919a6c20c08714893c3bb2" name="a2578275141919a6c20c08714893c3bb2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2578275141919a6c20c08714893c3bb2">&#9670;&#160;</a></span>setLooping()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::video::VideoPlayer::setLooping </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>enabled</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set looping without touching the decoder or publishing pixels. </p>
+
+<p class="reference">引用了 <a class="el" href="rpg_2Settlement_8cpp.html#a8740ba80e30dd75e71d09fa1dcf04f3d">enabled</a>.</p>
+
+</div>
+</div>
+<a id="add6c0475a12c5a5254ca366469477235" name="add6c0475a12c5a5254ca366469477235"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add6c0475a12c5a5254ca366469477235">&#9670;&#160;</a></span>setVolume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::video::VideoPlayer::setVolume </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>gain</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set finite [0,1] gain; zero mutes without stopping the audio clock. </p>
+
+<p class="reference">引用了 <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="VehicleTires3D_8cpp.html#ac7b389a0254ed87600f959a5f6d58ab0">gain</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a42f67fd987981688de8360f9cdd3a408" name="a42f67fd987981688de8360f9cdd3a408"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42f67fd987981688de8360f9cdd3a408">&#9670;&#160;</a></span>state()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79d">PlaybackState</a> eve::video::VideoPlayer::state </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Query transport state without preparing pending work. </p>
+
+</div>
+</div>
+<a id="ad457cb17f6ec79d4d736ecc8e8a88474" name="ad457cb17f6ec79d4d736ecc8e8a88474"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad457cb17f6ec79d4d736ecc8e8a88474">&#9670;&#160;</a></span>stop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::video::VideoPlayer::stop </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Stop and queue rewind; first-frame pixels are published by the next update. </p>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79dac23e2b09ebe6bf4cb5e2a9abe85c0be2">eve::video::Stopped</a>.</p>
+
+</div>
+</div>
+<a id="a5ffa681a5630354bce6f5c0aa1ea4d88" name="a5ffa681a5630354bce6f5c0aa1ea4d88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ffa681a5630354bce6f5c0aa1ea4d88">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1video.html#a35d0501bd8a15a53c7893a0d3b2fe23f">FrameUpdate</a> &gt; eve::video::VideoPlayer::update </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>dt</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Prepare queued seeks and advance playing video by injected seconds. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dt</td><td>Finite nonnegative simulation time; output-enabled clips use audio device time instead. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>Publication outcome or structured failure. Invalid dt changes nothing. @cost Sequential frame decoding is proportional to elapsed video frames; seek prepares a decoder. Pixel conversion respects decoded format. Paused/stopped playback never accumulates dt. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1video.html#a35d0501bd8a15a53c7893a0d3b2fe23fa820dbd2b8f606aff866c0bbfb6b737c1">eve::video::Changed</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79da0157fbb99be9622bdaa6e544270c0622">eve::video::Ended</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79dae99180abf47a8b3a856e0bcb2656990a">eve::video::Paused</a>, <a class="el" href="namespaceeve_1_1video.html#a81405e0b8bdaed5cb18fb98a687ef79dac9dbb2b7c84159b632d71e512eba8428">eve::video::Playing</a>, <a class="el" href="AnimationClipPreview_8cpp.html#a01e96676554675519ff3fe08ef33ddb1">selected</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a> , 以及 <a class="el" href="namespaceeve_1_1video.html#a35d0501bd8a15a53c7893a0d3b2fe23fa5ff3c6978f87d96febfdc8ed3899a97e">eve::video::Unchanged</a>.</p>
+
+</div>
+</div>
+<a id="ab555a092e00fc9380e8a1cccfc2a1929" name="ab555a092e00fc9380e8a1cccfc2a1929"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab555a092e00fc9380e8a1cccfc2a1929">&#9670;&#160;</a></span>volume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::video::VideoPlayer::volume </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Current normalized volume. </p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/video/<a class="el" href="VideoPlayer_8h.html">VideoPlayer.h</a></li>
+<li>src/modules/video/<a class="el" href="VideoPlayer_8cpp.html">VideoPlayer.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

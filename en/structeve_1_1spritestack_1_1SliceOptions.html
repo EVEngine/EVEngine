@@ -1,0 +1,335 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::spritestack::SliceOptions Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1spritestack.html">spritestack</a></li><li class="navelem"><a class="el" href="structeve_1_1spritestack_1_1SliceOptions.html">SliceOptions</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1spritestack_1_1SliceOptions-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::spritestack::SliceOptions Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Options for baking a mesh into equal-sized RGBA sprite layers.  
+ <a href="structeve_1_1spritestack_1_1SliceOptions.html#details">More...</a></p>
+
+<p><code>#include &lt;SpriteStack.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a11527a2f5a4caeffec45acfcf1fca7ed" id="r_a11527a2f5a4caeffec45acfcf1fca7ed"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spritestack_1_1SliceOptions.html#a11527a2f5a4caeffec45acfcf1fca7ed">layerCount</a> = 16</td></tr>
+<tr class="separator:a11527a2f5a4caeffec45acfcf1fca7ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a79d3ba4b5cf57e0cc4534025885243" id="r_a0a79d3ba4b5cf57e0cc4534025885243"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spritestack_1_1SliceOptions.html#a0a79d3ba4b5cf57e0cc4534025885243">imageW</a> = 128</td></tr>
+<tr class="separator:a0a79d3ba4b5cf57e0cc4534025885243"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a15968274466bf79696add4591c7ba012" id="r_a15968274466bf79696add4591c7ba012"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spritestack_1_1SliceOptions.html#a15968274466bf79696add4591c7ba012">imageH</a> = 128</td></tr>
+<tr class="separator:a15968274466bf79696add4591c7ba012"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8e2ebc6272f3e203dfc83aa4d1f2eb7" id="r_ae8e2ebc6272f3e203dfc83aa4d1f2eb7"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spritestack_1_1SliceOptions.html#ae8e2ebc6272f3e203dfc83aa4d1f2eb7">axis</a> = &quot;y&quot;</td></tr>
+<tr class="separator:ae8e2ebc6272f3e203dfc83aa4d1f2eb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0aa4aa7536bb61c92db362be70097502" id="r_a0aa4aa7536bb61c92db362be70097502"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spritestack_1_1SliceOptions.html#a0aa4aa7536bb61c92db362be70097502">thickness</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a0aa4aa7536bb61c92db362be70097502"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98aa35780aa3009276092129af2c7a00" id="r_a98aa35780aa3009276092129af2c7a00"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spritestack_1_1SliceOptions.html#a98aa35780aa3009276092129af2c7a00">padding</a> = 0.04<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a98aa35780aa3009276092129af2c7a00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a713cdae1706cfd61146be7f2d42e4d26" id="r_a713cdae1706cfd61146be7f2d42e4d26"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spritestack_1_1SliceOptions.html#a713cdae1706cfd61146be7f2d42e4d26">shade</a> = true</td></tr>
+<tr class="separator:a713cdae1706cfd61146be7f2d42e4d26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a45addd5487d7470357133205a355fb2c" id="r_a45addd5487d7470357133205a355fb2c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spritestack_1_1SliceOptions.html#a45addd5487d7470357133205a355fb2c">tintR</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a45addd5487d7470357133205a355fb2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c650dc5b2381f5265fa1c13a77e089a" id="r_a0c650dc5b2381f5265fa1c13a77e089a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spritestack_1_1SliceOptions.html#a0c650dc5b2381f5265fa1c13a77e089a">tintG</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a0c650dc5b2381f5265fa1c13a77e089a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b1b61b64d117cb6a5bda8b17fde9d2b" id="r_a2b1b61b64d117cb6a5bda8b17fde9d2b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spritestack_1_1SliceOptions.html#a2b1b61b64d117cb6a5bda8b17fde9d2b">tintB</a> = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a2b1b61b64d117cb6a5bda8b17fde9d2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Options for baking a mesh into equal-sized RGBA sprite layers. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="ae8e2ebc6272f3e203dfc83aa4d1f2eb7" name="ae8e2ebc6272f3e203dfc83aa4d1f2eb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8e2ebc6272f3e203dfc83aa4d1f2eb7">&#9670;&#160;</a></span>axis</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::spritestack::SliceOptions::axis = &quot;y&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#a4dff9af22b077d6b3ab8182f8d0aac63">eve::spritestack_editing::SpriteStackDocumentTarget::read()</a>, and <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#ac4c932a722290b2df5888925fa91c2d7">eve::spritestack_editing::SpriteStackDocumentTarget::validate()</a>.</p>
+
+</div>
+</div>
+<a id="a15968274466bf79696add4591c7ba012" name="a15968274466bf79696add4591c7ba012"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15968274466bf79696add4591c7ba012">&#9670;&#160;</a></span>imageH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::spritestack::SliceOptions::imageH = 128</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#a4dff9af22b077d6b3ab8182f8d0aac63">eve::spritestack_editing::SpriteStackDocumentTarget::read()</a>.</p>
+
+</div>
+</div>
+<a id="a0a79d3ba4b5cf57e0cc4534025885243" name="a0a79d3ba4b5cf57e0cc4534025885243"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a79d3ba4b5cf57e0cc4534025885243">&#9670;&#160;</a></span>imageW</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::spritestack::SliceOptions::imageW = 128</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#a4dff9af22b077d6b3ab8182f8d0aac63">eve::spritestack_editing::SpriteStackDocumentTarget::read()</a>.</p>
+
+</div>
+</div>
+<a id="a11527a2f5a4caeffec45acfcf1fca7ed" name="a11527a2f5a4caeffec45acfcf1fca7ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11527a2f5a4caeffec45acfcf1fca7ed">&#9670;&#160;</a></span>layerCount</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::spritestack::SliceOptions::layerCount = 16</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#a4f92e4f1f7f88b24da0e149a951f6b1b">eve::spritestack_editing::SpriteStackDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#a4dff9af22b077d6b3ab8182f8d0aac63">eve::spritestack_editing::SpriteStackDocumentTarget::read()</a>, <a class="el" href="classeve_1_1spritestack_1_1SpriteStack.html#a9fe41efe6ecb29f4450d6e683e21fdde">eve::spritestack::SpriteStack::sliceModel()</a>, and <a class="el" href="classeve_1_1spritestack_1_1SpriteStack.html#a83743b2301d559704aa56fedf02c9ce4">eve::spritestack::SpriteStack::slicePrimitive()</a>.</p>
+
+</div>
+</div>
+<a id="a98aa35780aa3009276092129af2c7a00" name="a98aa35780aa3009276092129af2c7a00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98aa35780aa3009276092129af2c7a00">&#9670;&#160;</a></span>padding</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::spritestack::SliceOptions::padding = 0.04<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#a4dff9af22b077d6b3ab8182f8d0aac63">eve::spritestack_editing::SpriteStackDocumentTarget::read()</a>.</p>
+
+</div>
+</div>
+<a id="a713cdae1706cfd61146be7f2d42e4d26" name="a713cdae1706cfd61146be7f2d42e4d26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a713cdae1706cfd61146be7f2d42e4d26">&#9670;&#160;</a></span>shade</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::spritestack::SliceOptions::shade = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#a4dff9af22b077d6b3ab8182f8d0aac63">eve::spritestack_editing::SpriteStackDocumentTarget::read()</a>.</p>
+
+</div>
+</div>
+<a id="a0aa4aa7536bb61c92db362be70097502" name="a0aa4aa7536bb61c92db362be70097502"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0aa4aa7536bb61c92db362be70097502">&#9670;&#160;</a></span>thickness</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::spritestack::SliceOptions::thickness = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#a4f92e4f1f7f88b24da0e149a951f6b1b">eve::spritestack_editing::SpriteStackDocumentTarget::makeSet()</a>, and <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#a4dff9af22b077d6b3ab8182f8d0aac63">eve::spritestack_editing::SpriteStackDocumentTarget::read()</a>.</p>
+
+</div>
+</div>
+<a id="a2b1b61b64d117cb6a5bda8b17fde9d2b" name="a2b1b61b64d117cb6a5bda8b17fde9d2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b1b61b64d117cb6a5bda8b17fde9d2b">&#9670;&#160;</a></span>tintB</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::spritestack::SliceOptions::tintB = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0c650dc5b2381f5265fa1c13a77e089a" name="a0c650dc5b2381f5265fa1c13a77e089a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c650dc5b2381f5265fa1c13a77e089a">&#9670;&#160;</a></span>tintG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::spritestack::SliceOptions::tintG = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a45addd5487d7470357133205a355fb2c" name="a45addd5487d7470357133205a355fb2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45addd5487d7470357133205a355fb2c">&#9670;&#160;</a></span>tintR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::spritestack::SliceOptions::tintR = 1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#a4f92e4f1f7f88b24da0e149a951f6b1b">eve::spritestack_editing::SpriteStackDocumentTarget::makeSet()</a>, and <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#a4dff9af22b077d6b3ab8182f8d0aac63">eve::spritestack_editing::SpriteStackDocumentTarget::read()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/spritestack/<a class="el" href="SpriteStack_8h.html">SpriteStack.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,654 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::climbing::ClimbingAnchorGraphInstance Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1climbing.html">climbing</a></li><li class="navelem"><a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html">ClimbingAnchorGraphInstance</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::climbing::ClimbingAnchorGraphInstance Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> instance binding one immutable graph generation to one Physics body.  
+ <a href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#details">More...</a></p>
+
+<p><code>#include &lt;ClimbingAnchorGraph.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a758267e0ae6e5de4afd9aae938cebe03" id="r_a758267e0ae6e5de4afd9aae938cebe03"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorNodeRef.html">ClimbingAnchorNodeRef</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a758267e0ae6e5de4afd9aae938cebe03">nodeRef</a> (std::string_view <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>) const</td></tr>
+<tr class="memdesc:a758267e0ae6e5de4afd9aae938cebe03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a current-generation reference for a stable node id.  <br /></td></tr>
+<tr class="separator:a758267e0ae6e5de4afd9aae938cebe03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad53598684fa3851fdc506b45cab95519" id="r_ad53598684fa3851fdc506b45cab95519"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ResolvedClimbingAnchorNode.html">ResolvedClimbingAnchorNode</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#ad53598684fa3851fdc506b45cab95519">resolveNode</a> (<a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorNodeRef.html">ClimbingAnchorNodeRef</a> &amp;<a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>) const</td></tr>
+<tr class="memdesc:ad53598684fa3851fdc506b45cab95519"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolves a current node from body-local to world space after validating world/body generation.  <br /></td></tr>
+<tr class="separator:ad53598684fa3851fdc506b45cab95519"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae5affc26d4d9e7fb2d258248e23a750" id="r_aae5affc26d4d9e7fb2d258248e23a750"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ResolvedClimbingAnchorNode.html">ResolvedClimbingAnchorNode</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#aae5affc26d4d9e7fb2d258248e23a750">resolveNodeKinematics</a> (<a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorNodeRef.html">ClimbingAnchorNodeRef</a> &amp;<a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>) const</td></tr>
+<tr class="memdesc:aae5affc26d4d9e7fb2d258248e23a750"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolves per-tick anchor transforms without copying cold tag metadata.  <br /></td></tr>
+<tr class="separator:aae5affc26d4d9e7fb2d258248e23a750"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a347af6503c6d46931cf9e728a146cfc6" id="r_a347af6503c6d46931cf9e728a146cfc6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorEdgeDefinition.html">ClimbingAnchorEdgeDefinition</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a347af6503c6d46931cf9e728a146cfc6">edgesFrom</a> (const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorNodeRef.html">ClimbingAnchorNodeRef</a> &amp;<a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>) const</td></tr>
+<tr class="memdesc:a347af6503c6d46931cf9e728a146cfc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns deterministic outgoing edges for a current-generation node reference.  <br /></td></tr>
+<tr class="separator:a347af6503c6d46931cf9e728a146cfc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af25851a5599163278e4332a414eaf32a" id="r_af25851a5599163278e4332a414eaf32a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorRoute.html">ClimbingAnchorRoute</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#af25851a5599163278e4332a414eaf32a">planRoute</a> (const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorRouteRequest.html">ClimbingAnchorRouteRequest</a> &amp;<a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>) const</td></tr>
+<tr class="memdesc:af25851a5599163278e4332a414eaf32a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the shortest occupancy-aware route using stable edge-kind/node-id tie breaking.  <br /></td></tr>
+<tr class="separator:af25851a5599163278e4332a414eaf32a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa97f3b4200a61a826a04f5767654cd91" id="r_aa97f3b4200a61a826a04f5767654cd91"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html">ClimbingAnchorReservation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#aa97f3b4200a61a826a04f5767654cd91">reserve</a> (const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorNodeRef.html">ClimbingAnchorNodeRef</a> &amp;<a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorOccupant.html">ClimbingAnchorOccupant</a> occupant)</td></tr>
+<tr class="memdesc:aa97f3b4200a61a826a04f5767654cd91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reserves the lowest free slot on a node for one non-zero agent/execution identity.  <br /></td></tr>
+<tr class="separator:aa97f3b4200a61a826a04f5767654cd91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a893cf9ed68ee6b99a38dd8235269ce88" id="r_a893cf9ed68ee6b99a38dd8235269ce88"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a893cf9ed68ee6b99a38dd8235269ce88">validateReservation</a> (const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html">ClimbingAnchorReservation</a> &amp;reservation) const</td></tr>
+<tr class="memdesc:a893cf9ed68ee6b99a38dd8235269ce88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validates that a reservation credential still names the exact live slot record.  <br /></td></tr>
+<tr class="separator:a893cf9ed68ee6b99a38dd8235269ce88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a42029b1cee0bcdca55fd8e3c04c423c1" id="r_a42029b1cee0bcdca55fd8e3c04c423c1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html">ClimbingAnchorReservation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a42029b1cee0bcdca55fd8e3c04c423c1">transferReservation</a> (const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html">ClimbingAnchorReservation</a> &amp;reservation)</td></tr>
+<tr class="memdesc:a42029b1cee0bcdca55fd8e3c04c423c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically transfers a live slot claim to a newly issued credential.  <br /></td></tr>
+<tr class="separator:a42029b1cee0bcdca55fd8e3c04c423c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae97eedbd83531fd73aec2da393ca90ca" id="r_ae97eedbd83531fd73aec2da393ca90ca"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html">ClimbingAnchorReservation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#ae97eedbd83531fd73aec2da393ca90ca">restoreReservation</a> (const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html">ClimbingAnchorReservation</a> &amp;reservation)</td></tr>
+<tr class="memdesc:ae97eedbd83531fd73aec2da393ca90ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Claims a snapshot reservation by transfer or exact-slot reacquisition.  <br /></td></tr>
+<tr class="separator:ae97eedbd83531fd73aec2da393ca90ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a596824d81f0e35c165ecfaccda7c6039" id="r_a596824d81f0e35c165ecfaccda7c6039"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a596824d81f0e35c165ecfaccda7c6039">release</a> (const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html">ClimbingAnchorReservation</a> &amp;reservation)</td></tr>
+<tr class="memdesc:a596824d81f0e35c165ecfaccda7c6039"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases exactly the live reservation described by the credential.  <br /></td></tr>
+<tr class="separator:a596824d81f0e35c165ecfaccda7c6039"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc2c2e4c23116690b3e978e6e5074d9a" id="r_abc2c2e4c23116690b3e978e6e5074d9a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#abc2c2e4c23116690b3e978e6e5074d9a">releaseOccupant</a> (<a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorOccupant.html">ClimbingAnchorOccupant</a> occupant)</td></tr>
+<tr class="memdesc:abc2c2e4c23116690b3e978e6e5074d9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases all reservations owned by an agent/execution pair and returns the released count.  <br /></td></tr>
+<tr class="separator:abc2c2e4c23116690b3e978e6e5074d9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad815019ee416d4c4bdf0ae7ee6457cfc" id="r_ad815019ee416d4c4bdf0ae7ee6457cfc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorGraphReload.html">ClimbingAnchorGraphReload</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#ad815019ee416d4c4bdf0ae7ee6457cfc">reload</a> (<a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorGraphDefinition.html">ClimbingAnchorGraphDefinition</a> <a class="el" href="Package_8cpp.html#a8d10a8def83a0e25fb0e6300bc085eab">graph</a>)</td></tr>
+<tr class="memdesc:ad815019ee416d4c4bdf0ae7ee6457cfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically publishes a validated graph generation and invalidates old-generation reservations.  <br /></td></tr>
+<tr class="separator:ad815019ee416d4c4bdf0ae7ee6457cfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85100c46e0fc3ce340d44a337095ef5a" id="r_a85100c46e0fc3ce340d44a337095ef5a"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a85100c46e0fc3ce340d44a337095ef5a">generation</a> () const noexcept</td></tr>
+<tr class="memdesc:a85100c46e0fc3ce340d44a337095ef5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current monotonically increasing topology generation.  <br /></td></tr>
+<tr class="separator:a85100c46e0fc3ce340d44a337095ef5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a877fca5d898e9c26df76ead4cff18492" id="r_a877fca5d898e9c26df76ead4cff18492"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1physics.html#af19be51edf7c02c551a459bc96bd2058">physics::PhysicsBodyHandle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a877fca5d898e9c26df76ead4cff18492">body</a> () const noexcept</td></tr>
+<tr class="memdesc:a877fca5d898e9c26df76ead4cff18492"><td class="mdescLeft">&#160;</td><td class="mdescRight">Target Physics body handle; stale detection occurs during resolve.  <br /></td></tr>
+<tr class="separator:a877fca5d898e9c26df76ead4cff18492"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba5c7db4b2f0e9b932f3b1388c6f3dd1" id="r_aba5c7db4b2f0e9b932f3b1388c6f3dd1"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#aba5c7db4b2f0e9b932f3b1388c6f3dd1">reservationCount</a> () const noexcept</td></tr>
+<tr class="memdesc:aba5c7db4b2f0e9b932f3b1388c6f3dd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of live reservations in this graph instance.  <br /></td></tr>
+<tr class="separator:aba5c7db4b2f0e9b932f3b1388c6f3dd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:aa978682a2aedeaf8fd0a7f3b802e628b" id="r_aa978682a2aedeaf8fd0a7f3b802e628b"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html">ClimbingAnchorGraphInstance</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#aa978682a2aedeaf8fd0a7f3b802e628b">bind</a> (<a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorGraphDefinition.html">ClimbingAnchorGraphDefinition</a> <a class="el" href="Package_8cpp.html#a8d10a8def83a0e25fb0e6300bc085eab">graph</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, <a class="el" href="namespaceeve_1_1physics.html#af19be51edf7c02c551a459bc96bd2058">physics::PhysicsBodyHandle</a> <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a877fca5d898e9c26df76ead4cff18492">body</a>)</td></tr>
+<tr class="memdesc:aa978682a2aedeaf8fd0a7f3b802e628b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validates and binds a graph snapshot to an existing Physics body.  <br /></td></tr>
+<tr class="separator:aa978682a2aedeaf8fd0a7f3b802e628b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> instance binding one immutable graph generation to one Physics body. </p>
+<p>The instance owns topology and reservations, but stores only generation-checked Physics handles. It never retains World3D or Body3D pointers across calls. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="aa978682a2aedeaf8fd0a7f3b802e628b" name="aa978682a2aedeaf8fd0a7f3b802e628b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa978682a2aedeaf8fd0a7f3b802e628b">&#9670;&#160;</a></span>bind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html">ClimbingAnchorGraphInstance</a> &gt; eve::climbing::ClimbingAnchorGraphInstance::bind </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorGraphDefinition.html">ClimbingAnchorGraphDefinition</a>&#160;</td>
+          <td class="paramname"><em>graph</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1physics.html#af19be51edf7c02c551a459bc96bd2058">physics::PhysicsBodyHandle</a>&#160;</td>
+          <td class="paramname"><em>body</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Validates and binds a graph snapshot to an existing Physics body. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">graph</td><td>Owning definition candidate. </td></tr>
+    <tr><td class="paramname">world</td><td>Borrowed synchronously for link validation only. </td></tr>
+    <tr><td class="paramname">body</td><td>Generation-checked target body handle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a877fca5d898e9c26df76ead4cff18492">body()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Package_8cpp.html#a8d10a8def83a0e25fb0e6300bc085eab">graph</a>, <a class="el" href="classeve_1_1RuntimeHandle.html#a3af61a1aadfc37cdd8611cc5c57526e2">eve::RuntimeHandle&lt; Tag &gt;::isValid()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, <a class="el" href="namespaceeve_1_1climbing.html#a69a698d51a87b7850bd52833191c883a">eve::climbing::validateClimbingAnchorGraphDefinition()</a>, and <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1climbing_1_1Climbing.html#a67743fe916d6529bdb14594da1e0c165">eve::climbing::Climbing::newAnchorGraph()</a>.</p>
+
+</div>
+</div>
+<a id="a877fca5d898e9c26df76ead4cff18492" name="a877fca5d898e9c26df76ead4cff18492"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a877fca5d898e9c26df76ead4cff18492">&#9670;&#160;</a></span>body()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1physics.html#af19be51edf7c02c551a459bc96bd2058">physics::PhysicsBodyHandle</a> eve::climbing::ClimbingAnchorGraphInstance::body </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Target Physics body handle; stale detection occurs during resolve. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#aa978682a2aedeaf8fd0a7f3b802e628b">bind()</a>, and <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#aae5affc26d4d9e7fb2d258248e23a750">resolveNodeKinematics()</a>.</p>
+
+</div>
+</div>
+<a id="a347af6503c6d46931cf9e728a146cfc6" name="a347af6503c6d46931cf9e728a146cfc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a347af6503c6d46931cf9e728a146cfc6">&#9670;&#160;</a></span>edgesFrom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorEdgeDefinition.html">ClimbingAnchorEdgeDefinition</a> &gt; &gt; eve::climbing::ClimbingAnchorGraphInstance::edgesFrom </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorNodeRef.html">ClimbingAnchorNodeRef</a> &amp;&#160;</td>
+          <td class="paramname"><em>reference</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns deterministic outgoing edges for a current-generation node reference. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorGraphDefinition.html#a583666b75f4092b15828dae5e6146f0b">eve::climbing::ClimbingAnchorGraphDefinition::edges</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorEdgeDefinition.html#a3edacd8e95e270027900ddddb05c3aa6">eve::climbing::ClimbingAnchorEdgeDefinition::from</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorGraphDefinition.html#a1445dd27d5a4549008889bd18b0e1060">eve::climbing::ClimbingAnchorGraphDefinition::id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, and <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorEdgeDefinition.html#aa6e04c750b2e93fd6bb780459235fa92">eve::climbing::ClimbingAnchorEdgeDefinition::to</a>.</p>
+
+</div>
+</div>
+<a id="a85100c46e0fc3ce340d44a337095ef5a" name="a85100c46e0fc3ce340d44a337095ef5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85100c46e0fc3ce340d44a337095ef5a">&#9670;&#160;</a></span>generation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::climbing::ClimbingAnchorGraphInstance::generation </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Current monotonically increasing topology generation. </p>
+
+</div>
+</div>
+<a id="a758267e0ae6e5de4afd9aae938cebe03" name="a758267e0ae6e5de4afd9aae938cebe03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a758267e0ae6e5de4afd9aae938cebe03">&#9670;&#160;</a></span>nodeRef()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorNodeRef.html">ClimbingAnchorNodeRef</a> &gt; eve::climbing::ClimbingAnchorGraphInstance::nodeRef </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>nodeId</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns a current-generation reference for a stable node id. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorGraphDefinition.html#a1445dd27d5a4549008889bd18b0e1060">eve::climbing::ClimbingAnchorGraphDefinition::id</a>, <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="af25851a5599163278e4332a414eaf32a" name="af25851a5599163278e4332a414eaf32a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af25851a5599163278e4332a414eaf32a">&#9670;&#160;</a></span>planRoute()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorRoute.html">ClimbingAnchorRoute</a> &gt; eve::climbing::ClimbingAnchorGraphInstance::planRoute </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorRouteRequest.html">ClimbingAnchorRouteRequest</a> &amp;&#160;</td>
+          <td class="paramname"><em>request</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds the shortest occupancy-aware route using stable edge-kind/node-id tie breaking. </p>
+<dl class="section return"><dt>Returns</dt><dd>An owning current-generation route; NotFound means no permitted complete route exists. @thread Call on the graph owner thread; this method is read-only and invokes no callbacks. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorGraphDefinition.html#a1445dd27d5a4549008889bd18b0e1060">eve::climbing::ClimbingAnchorGraphDefinition::id</a>, <a class="el" href="namespaceeve_1_1climbing.html#a61054b76acb2c73a9f03397cc662d93cafd038fc7f319e48f3115d92bf5bdbef9">eve::climbing::Ignore</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="DnutCompiler_8cpp.html#ada457f520f5dccd1dcdc4167ce0879f0">nodeId</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="Shadow_8cpp.html#ad0f4f9e74e593402c49ae3ef819c0f20">occupied</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="ECS_8cpp.html#a91ff65d2f46d256d56ba9b7f09e93e0b">record</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>.</p>
+
+</div>
+</div>
+<a id="a596824d81f0e35c165ecfaccda7c6039" name="a596824d81f0e35c165ecfaccda7c6039"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a596824d81f0e35c165ecfaccda7c6039">&#9670;&#160;</a></span>release()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::climbing::ClimbingAnchorGraphInstance::release </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html">ClimbingAnchorReservation</a> &amp;&#160;</td>
+          <td class="paramname"><em>reservation</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Releases exactly the live reservation described by the credential. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#ad814d88dc87f8315bb915d2af3b9154a">eve::climbing::ClimbingAnchorReservation::id</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>.</p>
+
+</div>
+</div>
+<a id="abc2c2e4c23116690b3e978e6e5074d9a" name="abc2c2e4c23116690b3e978e6e5074d9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc2c2e4c23116690b3e978e6e5074d9a">&#9670;&#160;</a></span>releaseOccupant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::uint32_t &gt; eve::climbing::ClimbingAnchorGraphInstance::releaseOccupant </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorOccupant.html">ClimbingAnchorOccupant</a>&#160;</td>
+          <td class="paramname"><em>occupant</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Releases all reservations owned by an agent/execution pair and returns the released count. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorOccupant.html#a2368a21ad07736d2c1534b1431d74fa6">eve::climbing::ClimbingAnchorOccupant::agentId</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="GltfAnimation_8cpp.html#ae9304e5e48b5f29bd2351ffc45b2b11a">code</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorOccupant.html#abdee4e099fb0436184a0de544c3b68f1">eve::climbing::ClimbingAnchorOccupant::executionId</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#ac462d732a1c94f60944b884ac9fdc83d">eve::detail::StrongUint64&lt; Tag &gt;::isZero()</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa60832e2e4bbebccf26555b9ba658bad5">eve::NoOp</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ad815019ee416d4c4bdf0ae7ee6457cfc" name="ad815019ee416d4c4bdf0ae7ee6457cfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad815019ee416d4c4bdf0ae7ee6457cfc">&#9670;&#160;</a></span>reload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorGraphReload.html">ClimbingAnchorGraphReload</a> &gt; eve::climbing::ClimbingAnchorGraphInstance::reload </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorGraphDefinition.html">ClimbingAnchorGraphDefinition</a>&#160;</td>
+          <td class="paramname"><em>graph</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically publishes a validated graph generation and invalidates old-generation reservations. </p>
+<dl class="section return"><dt>Returns</dt><dd>Sorted unique agent/execution identities that the caller must safely cancel or migrate. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Package_8cpp.html#a8d10a8def83a0e25fb0e6300bc085eab">graph</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorGraphReload.html#aeb4afd99c31ff94e6add78bec6214d4d">eve::climbing::ClimbingAnchorGraphReload::oldGeneration</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="ECS_8cpp.html#a91ff65d2f46d256d56ba9b7f09e93e0b">record</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, and <a class="el" href="namespaceeve_1_1climbing.html#a69a698d51a87b7850bd52833191c883a">eve::climbing::validateClimbingAnchorGraphDefinition()</a>.</p>
+
+</div>
+</div>
+<a id="aba5c7db4b2f0e9b932f3b1388c6f3dd1" name="aba5c7db4b2f0e9b932f3b1388c6f3dd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba5c7db4b2f0e9b932f3b1388c6f3dd1">&#9670;&#160;</a></span>reservationCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::climbing::ClimbingAnchorGraphInstance::reservationCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of live reservations in this graph instance. </p>
+
+</div>
+</div>
+<a id="aa97f3b4200a61a826a04f5767654cd91" name="aa97f3b4200a61a826a04f5767654cd91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa97f3b4200a61a826a04f5767654cd91">&#9670;&#160;</a></span>reserve()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html">ClimbingAnchorReservation</a> &gt; eve::climbing::ClimbingAnchorGraphInstance::reserve </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorNodeRef.html">ClimbingAnchorNodeRef</a> &amp;&#160;</td>
+          <td class="paramname"><em>reference</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorOccupant.html">ClimbingAnchorOccupant</a>&#160;</td>
+          <td class="paramname"><em>occupant</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reserves the lowest free slot on a node for one non-zero agent/execution identity. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorOccupant.html#a2368a21ad07736d2c1534b1431d74fa6">eve::climbing::ClimbingAnchorOccupant::agentId</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorOccupant.html#abdee4e099fb0436184a0de544c3b68f1">eve::climbing::ClimbingAnchorOccupant::executionId</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="WarpOut_8cpp.html#a7a767fcf5841cceeae6b6a1fc90595f7">free</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#ac462d732a1c94f60944b884ac9fdc83d">eve::detail::StrongUint64&lt; Tag &gt;::isZero()</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="Shadow_8cpp.html#ad0f4f9e74e593402c49ae3ef819c0f20">occupied</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="ECS_8cpp.html#a91ff65d2f46d256d56ba9b7f09e93e0b">record</a>, <a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>, <a class="el" href="RPGBalance_8cpp.html#a32501e390712e71b63f6dbb1ef7ed23e">slot</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ad53598684fa3851fdc506b45cab95519" name="ad53598684fa3851fdc506b45cab95519"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad53598684fa3851fdc506b45cab95519">&#9670;&#160;</a></span>resolveNode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ResolvedClimbingAnchorNode.html">ResolvedClimbingAnchorNode</a> &gt; eve::climbing::ClimbingAnchorGraphInstance::resolveNode </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorNodeRef.html">ClimbingAnchorNodeRef</a> &amp;&#160;</td>
+          <td class="paramname"><em>reference</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolves a current node from body-local to world space after validating world/body generation. </p>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>, <a class="el" href="RoadPresetDocument_8cpp.html#a81c8a7a43eff63cf5a8f8bd49bfb2617">resolved</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#aae5affc26d4d9e7fb2d258248e23a750">resolveNodeKinematics()</a>, and <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="aae5affc26d4d9e7fb2d258248e23a750" name="aae5affc26d4d9e7fb2d258248e23a750"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae5affc26d4d9e7fb2d258248e23a750">&#9670;&#160;</a></span>resolveNodeKinematics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ResolvedClimbingAnchorNode.html">ResolvedClimbingAnchorNode</a> &gt; eve::climbing::ClimbingAnchorGraphInstance::resolveNodeKinematics </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorNodeRef.html">ClimbingAnchorNodeRef</a> &amp;&#160;</td>
+          <td class="paramname"><em>reference</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolves per-tick anchor transforms without copying cold tag metadata. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>The returned tags are empty by contract; use resolveNode for authoring/transition validation. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#a877fca5d898e9c26df76ead4cff18492">body()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorGraphDefinition.html#a1445dd27d5a4549008889bd18b0e1060">eve::climbing::ClimbingAnchorGraphDefinition::id</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="ModelRenderer_8cpp.html#a7fc298ed6f70a0822720769c13216978">normal</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a60ea6c13eb7a935dc579b69b80cee822">position</a>, <a class="el" href="Authority_8cpp.html#a7e214a50596aaa2c6748b6e36dda4f63">reference</a>, <a class="el" href="structeve_1_1climbing_1_1ResolvedClimbingAnchorNode.html#a6d6b7ef32db59844163a5bff53f5a124">eve::climbing::ResolvedClimbingAnchorNode::reference</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#acdae2484d6ee7eafc48f1fb62fbea1cc">velocity</a>, and <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1climbing_1_1ClimbingAnchorGraphInstance.html#ad53598684fa3851fdc506b45cab95519">resolveNode()</a>.</p>
+
+</div>
+</div>
+<a id="ae97eedbd83531fd73aec2da393ca90ca" name="ae97eedbd83531fd73aec2da393ca90ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae97eedbd83531fd73aec2da393ca90ca">&#9670;&#160;</a></span>restoreReservation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html">ClimbingAnchorReservation</a> &gt; eve::climbing::ClimbingAnchorGraphInstance::restoreReservation </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html">ClimbingAnchorReservation</a> &amp;&#160;</td>
+          <td class="paramname"><em>reservation</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Claims a snapshot reservation by transfer or exact-slot reacquisition. </p>
+<p>A still-live matching credential is transferred and invalidated. If its prior owner already released it, the authored slot is reacquired only when still free. A conflicting live claim is never displaced. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorOccupant.html#a2368a21ad07736d2c1534b1431d74fa6">eve::climbing::ClimbingAnchorOccupant::agentId</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#a5d8c7ddbcb5739e1d0b629b1a6f99a8c">eve::climbing::ClimbingAnchorReservation::claimGeneration</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorOccupant.html#abdee4e099fb0436184a0de544c3b68f1">eve::climbing::ClimbingAnchorOccupant::executionId</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#aef07400c980e5b14b7a0c7ace250293e">eve::climbing::ClimbingAnchorReservation::graphGeneration</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#ad814d88dc87f8315bb915d2af3b9154a">eve::climbing::ClimbingAnchorReservation::id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#ac462d732a1c94f60944b884ac9fdc83d">eve::detail::StrongUint64&lt; Tag &gt;::isZero()</a>, <a class="el" href="ClimbingServices_8cpp.html#a7a4b77771014f8d8727fe84f51158bca">live</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#a288e47fa05ade723e7a14c6f1402df57">eve::climbing::ClimbingAnchorReservation::nodeId</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#a6106ac2521a5f4acbd217d0b9567c997">eve::climbing::ClimbingAnchorReservation::occupant</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="ECS_8cpp.html#a91ff65d2f46d256d56ba9b7f09e93e0b">record</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#a21700ffb2b6d3ec181029365674fc0cd">eve::climbing::ClimbingAnchorReservation::slot</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>.</p>
+
+</div>
+</div>
+<a id="a42029b1cee0bcdca55fd8e3c04c423c1" name="a42029b1cee0bcdca55fd8e3c04c423c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42029b1cee0bcdca55fd8e3c04c423c1">&#9670;&#160;</a></span>transferReservation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html">ClimbingAnchorReservation</a> &gt; eve::climbing::ClimbingAnchorGraphInstance::transferReservation </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html">ClimbingAnchorReservation</a> &amp;&#160;</td>
+          <td class="paramname"><em>reservation</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically transfers a live slot claim to a newly issued credential. </p>
+<dl class="section return"><dt>Returns</dt><dd>A credential with an incremented claim generation; the input credential becomes stale. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#a5d8c7ddbcb5739e1d0b629b1a6f99a8c">eve::climbing::ClimbingAnchorReservation::claimGeneration</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#ad814d88dc87f8315bb915d2af3b9154a">eve::climbing::ClimbingAnchorReservation::id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>.</p>
+
+</div>
+</div>
+<a id="a893cf9ed68ee6b99a38dd8235269ce88" name="a893cf9ed68ee6b99a38dd8235269ce88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a893cf9ed68ee6b99a38dd8235269ce88">&#9670;&#160;</a></span>validateReservation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::climbing::ClimbingAnchorGraphInstance::validateReservation </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html">ClimbingAnchorReservation</a> &amp;&#160;</td>
+          <td class="paramname"><em>reservation</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validates that a reservation credential still names the exact live slot record. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#a5d8c7ddbcb5739e1d0b629b1a6f99a8c">eve::climbing::ClimbingAnchorReservation::claimGeneration</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#aef07400c980e5b14b7a0c7ace250293e">eve::climbing::ClimbingAnchorReservation::graphGeneration</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#ad814d88dc87f8315bb915d2af3b9154a">eve::climbing::ClimbingAnchorReservation::id</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#a288e47fa05ade723e7a14c6f1402df57">eve::climbing::ClimbingAnchorReservation::nodeId</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#a6106ac2521a5f4acbd217d0b9567c997">eve::climbing::ClimbingAnchorReservation::occupant</a>, <a class="el" href="ECS_8cpp.html#a91ff65d2f46d256d56ba9b7f09e93e0b">record</a>, <a class="el" href="structeve_1_1climbing_1_1ClimbingAnchorReservation.html#a21700ffb2b6d3ec181029365674fc0cd">eve::climbing::ClimbingAnchorReservation::slot</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/climbing/<a class="el" href="ClimbingAnchorGraph_8h.html">ClimbingAnchorGraph.h</a></li>
+<li>src/modules/climbing/<a class="el" href="ClimbingAnchorGraph_8cpp.html">ClimbingAnchorGraph.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

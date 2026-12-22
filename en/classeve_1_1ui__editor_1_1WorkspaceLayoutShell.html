@@ -1,0 +1,348 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::ui_editor::WorkspaceLayoutShell Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1ui__editor.html">ui_editor</a></li><li class="navelem"><a class="el" href="classeve_1_1ui__editor_1_1WorkspaceLayoutShell.html">WorkspaceLayoutShell</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1ui__editor_1_1WorkspaceLayoutShell-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::ui_editor::WorkspaceLayoutShell Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Builds a fixed, non-draggable editor chrome from an EditorWorkspace.  
+ <a href="classeve_1_1ui__editor_1_1WorkspaceLayoutShell.html#details">More...</a></p>
+
+<p><code>#include &lt;WorkspaceLayoutShell.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:ad36a27e858e05fded125ade89652b6cd" id="r_ad36a27e858e05fded125ade89652b6cd"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1WorkspaceLayoutShell.html#ad36a27e858e05fded125ade89652b6cd">ContentBuilder</a> = std::function&lt; std::vector&lt; <a class="el" href="structeve_1_1ui_1_1WidgetDesc.html">ui::WidgetDesc</a> &gt;(const <a class="el" href="structeve_1_1editor_1_1WorkspacePanelDescriptor.html">editor::WorkspacePanelDescriptor</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#ade18eb9009fc889d77a70c613765a147">panel</a>)&gt;</td></tr>
+<tr class="memdesc:ad36a27e858e05fded125ade89652b6cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build panel body content for one workspace descriptor.  <br /></td></tr>
+<tr class="separator:ad36a27e858e05fded125ade89652b6cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:afc6988137b1375b001a8d1015ebc996d" id="r_afc6988137b1375b001a8d1015ebc996d"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1ui_1_1WidgetDesc.html">ui::WidgetDesc</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1WorkspaceLayoutShell.html#afc6988137b1375b001a8d1015ebc996d">buildWindow</a> (const <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html">editor::EditorWorkspace</a> &amp;workspace, <a class="el" href="classeve_1_1ui__editor_1_1WorkspaceLayoutShell.html#ad36a27e858e05fded125ade89652b6cd">ContentBuilder</a> content={}, <a class="el" href="structeve_1_1ui__editor_1_1WorkspaceShellOptions.html">WorkspaceShellOptions</a> <a class="el" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>={})</td></tr>
+<tr class="memdesc:afc6988137b1375b001a8d1015ebc996d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compose a full Window tree for the workspace.  <br /></td></tr>
+<tr class="separator:afc6988137b1375b001a8d1015ebc996d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac6ea832f83376d0464e847fb9d7851e9" id="r_ac6ea832f83376d0464e847fb9d7851e9"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structeve_1_1ui_1_1WidgetDesc.html">ui::WidgetDesc</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1WorkspaceLayoutShell.html#ac6ea832f83376d0464e847fb9d7851e9">buildDockBody</a> (const <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html">editor::EditorWorkspace</a> &amp;workspace, <a class="el" href="classeve_1_1ui__editor_1_1WorkspaceLayoutShell.html#ad36a27e858e05fded125ade89652b6cd">ContentBuilder</a> content={}, <a class="el" href="structeve_1_1ui__editor_1_1WorkspaceShellOptions.html">WorkspaceShellOptions</a> <a class="el" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>={})</td></tr>
+<tr class="memdesc:ac6ea832f83376d0464e847fb9d7851e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compose only the dock body (SplitPane + DockArea tree) without a Window. Useful when the caller already owns MenuBar / Window chrome. @cost Linear in visible panel count; builds an owning WidgetDesc subtree once per call.  <br /></td></tr>
+<tr class="separator:ac6ea832f83376d0464e847fb9d7851e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a069a31f749f89d888d36489f47b3ba" id="r_a2a069a31f749f89d888d36489f47b3ba"><td class="memItemLeft" align="right" valign="top">static std::vector&lt; <a class="el" href="structeve_1_1editor_1_1WorkspacePanelDescriptor.html">editor::WorkspacePanelDescriptor</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui__editor_1_1WorkspaceLayoutShell.html#a2a069a31f749f89d888d36489f47b3ba">panelsInRegion</a> (const <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html">editor::EditorWorkspace</a> &amp;workspace, std::string_view <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>)</td></tr>
+<tr class="memdesc:a2a069a31f749f89d888d36489f47b3ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Collect visible panels for one region in deterministic order.  <br /></td></tr>
+<tr class="separator:a2a069a31f749f89d888d36489f47b3ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Builds a fixed, non-draggable editor chrome from an EditorWorkspace. </p>
+<p>Domain editors stay UI-neutral: they only register WorkspacePanelDescriptor entries. This shell maps those descriptors into one Window with AppFrame, nested SplitPane regions, DockArea slots, PanelFrame chrome, and optional TabContainer stacks — replacing the ad-hoc pattern of one movable UIHost per panel.</p>
+<p>@ownership Returned WidgetDesc trees are values owned by the caller. @thread Call on the UI / main thread that owns the workspace snapshot. @reentrancy Does not invoke content builders while holding locks; builders must not mutate the workspace they are reading. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
+<a id="ad36a27e858e05fded125ade89652b6cd" name="ad36a27e858e05fded125ade89652b6cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad36a27e858e05fded125ade89652b6cd">&#9670;&#160;</a></span>ContentBuilder</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1ui__editor_1_1WorkspaceLayoutShell.html#ad36a27e858e05fded125ade89652b6cd">eve::ui_editor::WorkspaceLayoutShell::ContentBuilder</a> =  std::function&lt;std::vector&lt;<a class="el" href="structeve_1_1ui_1_1WidgetDesc.html">ui::WidgetDesc</a>&gt;(const <a class="el" href="structeve_1_1editor_1_1WorkspacePanelDescriptor.html">editor::WorkspacePanelDescriptor</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#ade18eb9009fc889d77a70c613765a147">panel</a>)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Build panel body content for one workspace descriptor. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">panel</td><td>Owning snapshot of the panel being filled. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Body widgets placed inside the panel's PanelFrame / tab page. </dd></dl>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ac6ea832f83376d0464e847fb9d7851e9" name="ac6ea832f83376d0464e847fb9d7851e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6ea832f83376d0464e847fb9d7851e9">&#9670;&#160;</a></span>buildDockBody()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1ui_1_1WidgetDesc.html">ui::WidgetDesc</a> eve::ui_editor::WorkspaceLayoutShell::buildDockBody </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html">editor::EditorWorkspace</a> &amp;&#160;</td>
+          <td class="paramname"><em>workspace</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1ui__editor_1_1WorkspaceLayoutShell.html#ad36a27e858e05fded125ade89652b6cd">ContentBuilder</a>&#160;</td>
+          <td class="paramname"><em>content</em> = <code>{}</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1ui__editor_1_1WorkspaceShellOptions.html">WorkspaceShellOptions</a>&#160;</td>
+          <td class="paramname"><em>options</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compose only the dock body (SplitPane + DockArea tree) without a Window. Useful when the caller already owns MenuBar / Window chrome. @cost Linear in visible panel count; builds an owning WidgetDesc subtree once per call. </p>
+
+<p class="reference">References <a class="el" href="PlatformPluginRuntime_8cpp.html#a9fec294565128b5012cbe5fd8a566ac8">active</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="WorldAnchorProjection_8cpp.html#a37c03c265e1d827465e655cfcc52976b">bottom</a>, <a class="el" href="OceanRenderBindings_8cpp.html#af66d3611fb0f892ae16c305d1c161642">center</a>, <a class="el" href="namespaceeve_1_1ui.html#a3d22c9fb078c675de1a03caafc9c6d05a1976d7f704de389d9fe064e08ea35b2d">eve::ui::Column</a>, <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#ae8a01a18e334f412a811100c9ffe7a55">eve::editor::EditorWorkspace::getActivePanel()</a>, <a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, <a class="el" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>, <a class="el" href="classeve_1_1ui__editor_1_1WorkspaceLayoutShell.html#a2a069a31f749f89d888d36489f47b3ba">panelsInRegion()</a>, <a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, <a class="el" href="namespaceeve_1_1ui.html#a3d22c9fb078c675de1a03caafc9c6d05aa70367aa7cb74e510f4f9413ccf059d3">eve::ui::Row</a>, <a class="el" href="namespaceeve_1_1ui.html#ae0f546afa5e6b78077b98149ba945298">eve::ui::splitPane()</a>, and <a class="el" href="devtools_2Snapshot_8cpp.html#a8f53a853d53616e68dce5e5688ea3311">top</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editor_1_1WorkspaceLayoutShell.html#afc6988137b1375b001a8d1015ebc996d">buildWindow()</a>.</p>
+
+</div>
+</div>
+<a id="afc6988137b1375b001a8d1015ebc996d" name="afc6988137b1375b001a8d1015ebc996d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc6988137b1375b001a8d1015ebc996d">&#9670;&#160;</a></span>buildWindow()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1ui_1_1WidgetDesc.html">ui::WidgetDesc</a> eve::ui_editor::WorkspaceLayoutShell::buildWindow </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html">editor::EditorWorkspace</a> &amp;&#160;</td>
+          <td class="paramname"><em>workspace</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1ui__editor_1_1WorkspaceLayoutShell.html#ad36a27e858e05fded125ade89652b6cd">ContentBuilder</a>&#160;</td>
+          <td class="paramname"><em>content</em> = <code>{}</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1ui__editor_1_1WorkspaceShellOptions.html">WorkspaceShellOptions</a>&#160;</td>
+          <td class="paramname"><em>options</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compose a full Window tree for the workspace. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">workspace</td><td>UI-neutral panel registry and active selection. </td></tr>
+    <tr><td class="paramname">content</td><td>Optional builder; when null, each panel gets a placeholder label. </td></tr>
+    <tr><td class="paramname">options</td><td>Chrome ratios, toolbar/status, and tab-stack policy. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Window WidgetDesc ready for UIHost::setTree / UI::mountAs. @cost Linear in visible panel count; builds an owning WidgetDesc tree once per call. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1ui.html#a71dd17671f7689295d555d6748ad7d67">eve::ui::appFrame()</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a22ffc871c8cdced782372446356096a5">body</a>, <a class="el" href="classeve_1_1ui__editor_1_1WorkspaceLayoutShell.html#ac6ea832f83376d0464e847fb9d7851e9">buildDockBody()</a>, <a class="el" href="TreeMesh_8cpp.html#a93ed9b546e7fadad14615c5ef0065277">children</a>, <a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>, <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#afd1e5d62803012e9d1dce5f2a0ed5431">eve::editor::EditorWorkspace::getTitle()</a>, <a class="el" href="SquirrelBinding_8cpp.html#abebf9d839cc4bbffbf6bb3cf6c4b1038">options</a>, and <a class="el" href="namespaceeve_1_1ui.html#a5d7f163d29b8b7997480e2e2ded1a53e">eve::ui::window()</a>.</p>
+
+</div>
+</div>
+<a id="a2a069a31f749f89d888d36489f47b3ba" name="a2a069a31f749f89d888d36489f47b3ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a069a31f749f89d888d36489f47b3ba">&#9670;&#160;</a></span>panelsInRegion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; WorkspacePanelDescriptor &gt; eve::ui_editor::WorkspaceLayoutShell::panelsInRegion </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html">editor::EditorWorkspace</a> &amp;&#160;</td>
+          <td class="paramname"><em>workspace</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>region</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Collect visible panels for one region in deterministic order. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning descriptor snapshots; empty when the region has no visible panels. @cost Linear in workspace panel count; returns an owning vector copy per call. </dd></dl>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#aa5d436506cfea4bd0a9c99a25780142a">eve::editor::EditorWorkspace::getPanelCount()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#ade18eb9009fc889d77a70c613765a147">panel</a>, <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#a1b65dc58f0d8a4691b2ad8d9697bc3ea">eve::editor::EditorWorkspace::panelAt()</a>, and <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editor_1_1WorkspaceLayoutShell.html#ac6ea832f83376d0464e847fb9d7851e9">buildDockBody()</a>, and <a class="el" href="namespaceeve_1_1ui__editor.html#ac4a2a339c4bbcf1982f641268df9b8fa">eve::ui_editor::exposeWorkspaceLayoutShellBindings()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/ui/editor/<a class="el" href="WorkspaceLayoutShell_8h.html">WorkspaceLayoutShell.h</a></li>
+<li>src/modules/ui/editor/<a class="el" href="WorkspaceLayoutShell_8cpp.html">WorkspaceLayoutShell.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

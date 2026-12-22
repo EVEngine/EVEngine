@@ -1,0 +1,231 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editing::SelectionSnapshot Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editing.html">editing</a></li><li class="navelem"><a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html">SelectionSnapshot</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1editing_1_1SelectionSnapshot-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editing::SelectionSnapshot Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html" title="SelectionSnapshot public API.">SelectionSnapshot</a> public API.  
+ <a href="structeve_1_1editing_1_1SelectionSnapshot.html#details">More...</a></p>
+
+<p><code>#include &lt;EditingSelection.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ae4b0f97ee5353f18311d722aa4555f2d" id="r_ae4b0f97ee5353f18311d722aa4555f2d"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html#ae4b0f97ee5353f18311d722aa4555f2d">channel</a></td></tr>
+<tr class="separator:ae4b0f97ee5353f18311d722aa4555f2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a870bab55af4d7419d3a85524ff853d10" id="r_a870bab55af4d7419d3a85524ff853d10"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1editing_1_1SelectionItem.html">SelectionItem</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html#a870bab55af4d7419d3a85524ff853d10">items</a></td></tr>
+<tr class="separator:a870bab55af4d7419d3a85524ff853d10"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab7c1317efd3acf00aa4516165afafd6a" id="r_ab7c1317efd3acf00aa4516165afafd6a"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structeve_1_1editing_1_1SelectionItem.html">SelectionItem</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html#ab7c1317efd3acf00aa4516165afafd6a">primary</a></td></tr>
+<tr class="separator:ab7c1317efd3acf00aa4516165afafd6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7b49d31b8eaf369d4bace3754998460" id="r_aa7b49d31b8eaf369d4bace3754998460"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html#aa7b49d31b8eaf369d4bace3754998460">sequence</a> = 0</td></tr>
+<tr class="separator:aa7b49d31b8eaf369d4bace3754998460"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="structeve_1_1editing_1_1SelectionSnapshot.html" title="SelectionSnapshot public API.">SelectionSnapshot</a> public API. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="ae4b0f97ee5353f18311d722aa4555f2d" name="ae4b0f97ee5353f18311d722aa4555f2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4b0f97ee5353f18311d722aa4555f2d">&#9670;&#160;</a></span>channel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::editing::SelectionSnapshot::channel</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1action__editor_1_1ActionEditorModule_1_1TargetFactory.html#a20d2f2e1d540f654b0c984aeb619903f">eve::action_editor::ActionEditorModule::TargetFactory::create()</a>, <a class="el" href="namespaceeve_1_1scene__editing.html#a5c3674a00c2291e774ac481f0e5dc739">eve::scene_editing::makeSceneComponentSelection()</a>, <a class="el" href="classeve_1_1editor_1_1EditorSelectionService.html#af394834a4408656efb59f7ac823e3cf5">eve::editor::EditorSelectionService::set()</a>, and <a class="el" href="classeve_1_1editor_1_1EditorSelectionService.html#a2a22361113f71bf1334ce19788a558b2">eve::editor::EditorSelectionService::snapshot()</a>.</p>
+
+</div>
+</div>
+<a id="a870bab55af4d7419d3a85524ff853d10" name="a870bab55af4d7419d3a85524ff853d10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a870bab55af4d7419d3a85524ff853d10">&#9670;&#160;</a></span>items</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1editing_1_1SelectionItem.html">SelectionItem</a>&gt; eve::editing::SelectionSnapshot::items</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1action__editor_1_1ActionEditorModule_1_1TargetFactory.html#a20d2f2e1d540f654b0c984aeb619903f">eve::action_editor::ActionEditorModule::TargetFactory::create()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#aa92b2c16f254d80af58ca04bc40bb428">eve::ui_editing::UiDocumentTarget::currentRevision()</a>, <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#ae9bdd01efe1b57bc28f1dbfeb297704d">eve::editor::EditorWorkspace::getSelectionCount()</a>, <a class="el" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#a32e6198228bdb71ef1abbc0e17d7c83c">eve::camera_editing::CameraDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1scene__editing_1_1ScenePropertyProvider.html#a475db5ec14f18af097cbc37f54915981">eve::scene_editing::ScenePropertyProvider::makeSet()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#a4a94736c01fa32616fbd5a5d15c97a4b">eve::ui_editing::UiDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#ad3adc55aa08bdb51f5bfc6a3a88d1961">eve::ui_editing::UiThemeCatalogTarget::makeSet()</a>, <a class="el" href="namespaceeve_1_1spawn__editing_1_1detail.html#a3ee69d2d76eeca42b2a2a2a34c4d16d1">eve::spawn_editing::detail::matchesSelection()</a>, <a class="el" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#ad965b6fde6a3b5e97700073b20e6d478">eve::camera_editing::CameraDocumentTarget::read()</a>, <a class="el" href="classeve_1_1scene__editing_1_1ScenePropertyProvider.html#ae4b51aec88b4c49ee97b07d2e78bc005">eve::scene_editing::ScenePropertyProvider::read()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#a02d0e6fdfaf533349d94cde91c3c11a0">eve::ui_editing::UiDocumentTarget::read()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#ac4d7f43266de5c24d920f8fdfd13b8f1">eve::ui_editing::UiThemeCatalogTarget::read()</a>, <a class="el" href="structeve_1_1spawn__editor_1_1SpawnForm_1_1Impl.html#a03f8c63e97fee59bcc3149b8388f313d">eve::spawn_editor::SpawnForm::Impl::selection()</a>, and <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#a5f4dee4d472fd2fd71c083ac2b73c9c2">eve::editor::EditorWorkspace::selectItem()</a>.</p>
+
+</div>
+</div>
+<a id="ab7c1317efd3acf00aa4516165afafd6a" name="ab7c1317efd3acf00aa4516165afafd6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7c1317efd3acf00aa4516165afafd6a">&#9670;&#160;</a></span>primary</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="structeve_1_1editing_1_1SelectionItem.html">SelectionItem</a>&gt; eve::editing::SelectionSnapshot::primary</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1action__editor_1_1ActionEditorModule_1_1TargetFactory.html#a20d2f2e1d540f654b0c984aeb619903f">eve::action_editor::ActionEditorModule::TargetFactory::create()</a>.</p>
+
+</div>
+</div>
+<a id="aa7b49d31b8eaf369d4bace3754998460" name="aa7b49d31b8eaf369d4bace3754998460"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7b49d31b8eaf369d4bace3754998460">&#9670;&#160;</a></span>sequence</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::editing::SelectionSnapshot::sequence = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1EditorWorkspace.html#a1ad6e50e9b6bd61e8dd83ac0aac75371">eve::editor::EditorWorkspace::getSelectionSequence()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/editing/<a class="el" href="EditingSelection_8h.html">EditingSelection.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

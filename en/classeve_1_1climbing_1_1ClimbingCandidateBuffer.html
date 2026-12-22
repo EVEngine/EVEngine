@@ -1,0 +1,365 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::climbing::ClimbingCandidateBuffer Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1climbing.html">climbing</a></li><li class="navelem"><a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateBuffer.html">ClimbingCandidateBuffer</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
+<a href="classeve_1_1climbing_1_1ClimbingCandidateBuffer-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::climbing::ClimbingCandidateBuffer Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Fixed-capacity owning candidate projection written once per PrePhysics probe phase.  
+ <a href="classeve_1_1climbing_1_1ClimbingCandidateBuffer.html#details">More...</a></p>
+
+<p><code>#include &lt;ClimbingECS.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a8f48f4d94e3bf4a0cf1de2e388fea398" id="r_a8f48f4d94e3bf4a0cf1de2e388fea398"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateBuffer.html#a8f48f4d94e3bf4a0cf1de2e388fea398">replace</a> (std::span&lt; const <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html">ClimbingCandidate</a> &gt; <a class="el" href="Sensing_8cpp.html#a8c9732ddb5e4e996650278d7f8b95bf1">candidates</a>, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> <a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateBuffer.html#ad033e68f529278dcf1fb697aae6cccbf">tick</a>)</td></tr>
+<tr class="memdesc:a8f48f4d94e3bf4a0cf1de2e388fea398"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically replace the buffer; oversize input leaves the old contents unchanged.  <br /></td></tr>
+<tr class="separator:a8f48f4d94e3bf4a0cf1de2e388fea398"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab06985ccf305492b0a6f671e518824cd" id="r_ab06985ccf305492b0a6f671e518824cd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateBuffer.html#ab06985ccf305492b0a6f671e518824cd">probe</a> (<a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html">ClimbingRuntime</a> &amp;runtime, <a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;<a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>, const <a class="el" href="structeve_1_1climbing_1_1ClimbingPose.html">ClimbingPose</a> &amp;<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> <a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateBuffer.html#ad033e68f529278dcf1fb697aae6cccbf">tick</a>)</td></tr>
+<tr class="memdesc:ab06985ccf305492b0a6f671e518824cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill retained storage through the allocation-free production probe path.  <br /></td></tr>
+<tr class="separator:ab06985ccf305492b0a6f671e518824cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9136bd8d19f01dde67a6debf5000d6e" id="r_ae9136bd8d19f01dde67a6debf5000d6e"><td class="memItemLeft" align="right" valign="top">std::span&lt; const <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html">ClimbingCandidate</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateBuffer.html#ae9136bd8d19f01dde67a6debf5000d6e">values</a> () const noexcept</td></tr>
+<tr class="memdesc:ae9136bd8d19f01dde67a6debf5000d6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return an immutable synchronous view invalidated by the next replace/clear.  <br /></td></tr>
+<tr class="separator:ae9136bd8d19f01dde67a6debf5000d6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1f049fff5a5347589fa6bde8a2f5865" id="r_aa1f049fff5a5347589fa6bde8a2f5865"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateBuffer.html#aa1f049fff5a5347589fa6bde8a2f5865">clear</a> () noexcept</td></tr>
+<tr class="memdesc:aa1f049fff5a5347589fa6bde8a2f5865"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear derived candidates without affecting runtime state.  <br /></td></tr>
+<tr class="separator:aa1f049fff5a5347589fa6bde8a2f5865"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad033e68f529278dcf1fb697aae6cccbf" id="r_ad033e68f529278dcf1fb697aae6cccbf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateBuffer.html#ad033e68f529278dcf1fb697aae6cccbf">tick</a> () const noexcept</td></tr>
+<tr class="memdesc:ad033e68f529278dcf1fb697aae6cccbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tick that produced the current projection.  <br /></td></tr>
+<tr class="separator:ad033e68f529278dcf1fb697aae6cccbf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:a1931c48780eef5668a29204c92e9cddb" id="r_a1931c48780eef5668a29204c92e9cddb"><td class="memItemLeft" align="right" valign="top">static constexpr std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateBuffer.html#a1931c48780eef5668a29204c92e9cddb">Capacity</a> = ClimbingCandidateSet::Capacity</td></tr>
+<tr class="separator:a1931c48780eef5668a29204c92e9cddb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Fixed-capacity owning candidate projection written once per PrePhysics probe phase. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="aa1f049fff5a5347589fa6bde8a2f5865" name="aa1f049fff5a5347589fa6bde8a2f5865"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1f049fff5a5347589fa6bde8a2f5865">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::climbing::ClimbingCandidateBuffer::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clear derived candidates without affecting runtime state. </p>
+
+</div>
+</div>
+<a id="ab06985ccf305492b0a6f671e518824cd" name="ab06985ccf305492b0a6f671e518824cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab06985ccf305492b0a6f671e518824cd">&#9670;&#160;</a></span>probe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::climbing::ClimbingCandidateBuffer::probe </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html">ClimbingRuntime</a> &amp;&#160;</td>
+          <td class="paramname"><em>runtime</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1World3D.html">physics::World3D</a> &amp;&#160;</td>
+          <td class="paramname"><em>world</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1climbing_1_1ClimbingPose.html">ClimbingPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>pose</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fill retained storage through the allocation-free production probe path. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateBuffer.html#ad033e68f529278dcf1fb697aae6cccbf">tick()</a>, and <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world</a>.</p>
+
+</div>
+</div>
+<a id="a8f48f4d94e3bf4a0cf1de2e388fea398" name="a8f48f4d94e3bf4a0cf1de2e388fea398"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f48f4d94e3bf4a0cf1de2e388fea398">&#9670;&#160;</a></span>replace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::climbing::ClimbingCandidateBuffer::replace </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html">ClimbingCandidate</a> &gt;&#160;</td>
+          <td class="paramname"><em>candidates</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically replace the buffer; oversize input leaves the old contents unchanged. </p>
+
+<p class="reference">References <a class="el" href="Sensing_8cpp.html#a8c9732ddb5e4e996650278d7f8b95bf1">candidates</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateBuffer.html#a1931c48780eef5668a29204c92e9cddb">Capacity</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateSet.html#a61282ca728f62542eb81ad8fe68e0abc">eve::climbing::ClimbingCandidateSet::consider()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateSet.html#a71b78def7e97d5791a44e351af1107c0">eve::climbing::ClimbingCandidateSet::sortAndLimit()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateSet.html#a6647b769443c458b5f198e0ca8717395">eve::climbing::ClimbingCandidateSet::swap()</a>, and <a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateBuffer.html#ad033e68f529278dcf1fb697aae6cccbf">tick()</a>.</p>
+
+</div>
+</div>
+<a id="ad033e68f529278dcf1fb697aae6cccbf" name="ad033e68f529278dcf1fb697aae6cccbf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad033e68f529278dcf1fb697aae6cccbf">&#9670;&#160;</a></span>tick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> eve::climbing::ClimbingCandidateBuffer::tick </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tick that produced the current projection. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateBuffer.html#ab06985ccf305492b0a6f671e518824cd">probe()</a>, and <a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateBuffer.html#a8f48f4d94e3bf4a0cf1de2e388fea398">replace()</a>.</p>
+
+</div>
+</div>
+<a id="ae9136bd8d19f01dde67a6debf5000d6e" name="ae9136bd8d19f01dde67a6debf5000d6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9136bd8d19f01dde67a6debf5000d6e">&#9670;&#160;</a></span>values()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const <a class="el" href="structeve_1_1climbing_1_1ClimbingCandidate.html">ClimbingCandidate</a> &gt; eve::climbing::ClimbingCandidateBuffer::values </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return an immutable synchronous view invalidated by the next replace/clear. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a1931c48780eef5668a29204c92e9cddb" name="a1931c48780eef5668a29204c92e9cddb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1931c48780eef5668a29204c92e9cddb">&#9670;&#160;</a></span>Capacity</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::size_t eve::climbing::ClimbingCandidateBuffer::Capacity = ClimbingCandidateSet::Capacity</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateBuffer.html#a8f48f4d94e3bf4a0cf1de2e388fea398">replace()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/climbing/<a class="el" href="ClimbingECS_8h.html">ClimbingECS.h</a></li>
+<li>src/modules/climbing/<a class="el" href="ClimbingECS_8cpp.html">ClimbingECS.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

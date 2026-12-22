@@ -1,0 +1,460 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::GraphicsMemoryStats Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html">GraphicsMemoryStats</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1graphics_1_1GraphicsMemoryStats-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::GraphicsMemoryStats Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Bounded graphics memory counters, not a process-wide physical-memory total. @ownership Owns all values; no backend handles or borrowed resources. @thread Collected on the graphics thread. Unsupported heap data has heapCount zero.  
+ <a href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#details">More...</a></p>
+
+<p><code>#include &lt;GraphicsMemory.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ab9a401bee54058af84917a7761a57f18" id="r_ab9a401bee54058af84917a7761a57f18"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#ab9a401bee54058af84917a7761a57f18">fileDecodeBytes</a> = 0</td></tr>
+<tr class="memdesc:ab9a401bee54058af84917a7761a57f18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pixels currently realized on graphics thread; excludes worker, compressed input, decoder/mip temporaries and reload.  <br /></td></tr>
+<tr class="separator:ab9a401bee54058af84917a7761a57f18"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac6041c808319d5a6c23f22bad1c181ef" id="r_ac6041c808319d5a6c23f22bad1c181ef"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#ac6041c808319d5a6c23f22bad1c181ef">fileDecodePeakBytes</a> = 0</td></tr>
+<tr class="memdesc:ac6041c808319d5a6c23f22bad1c181ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Largest deferred pixel payload on graphics thread; excludes prefetch worker and is not process peak memory.  <br /></td></tr>
+<tr class="separator:ac6041c808319d5a6c23f22bad1c181ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66fdc0aeb11d6826cb42849fb15b9fd0" id="r_a66fdc0aeb11d6826cb42849fb15b9fd0"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a66fdc0aeb11d6826cb42849fb15b9fd0">uploadedFileCount</a> = 0</td></tr>
+<tr class="memdesc:a66fdc0aeb11d6826cb42849fb15b9fd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Successful deferred file uploads since graphics creation.  <br /></td></tr>
+<tr class="separator:a66fdc0aeb11d6826cb42849fb15b9fd0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac2287d4c2837d28e5fa227e8208f4877" id="r_ac2287d4c2837d28e5fa227e8208f4877"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#ac2287d4c2837d28e5fa227e8208f4877">fileDecodeAsyncJobs</a> = 0</td></tr>
+<tr class="memdesc:ac2287d4c2837d28e5fa227e8208f4877"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owning decode submissions accepted by the executor, which may execute inline per its contract.  <br /></td></tr>
+<tr class="separator:ac2287d4c2837d28e5fa227e8208f4877"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad917d4a3934b56b57d7d473d2bb8cf34" id="r_ad917d4a3934b56b57d7d473d2bb8cf34"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#ad917d4a3934b56b57d7d473d2bb8cf34">fileDecodeInlineJobs</a> = 0</td></tr>
+<tr class="memdesc:ad917d4a3934b56b57d7d473d2bb8cf34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Direct inline source decodes when no matching executor-submitted job is available.  <br /></td></tr>
+<tr class="separator:ad917d4a3934b56b57d7d473d2bb8cf34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc4c49089e87a3c78dfb1e22edbc192e" id="r_acc4c49089e87a3c78dfb1e22edbc192e"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#acc4c49089e87a3c78dfb1e22edbc192e">uploadStagingPeakBytes</a> = 0</td></tr>
+<tr class="memdesc:acc4c49089e87a3c78dfb1e22edbc192e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum host-visible texture upload slab, excluding driver buffers.  <br /></td></tr>
+<tr class="separator:acc4c49089e87a3c78dfb1e22edbc192e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aad66295727afe61210c4c8f509508c07" id="r_aad66295727afe61210c4c8f509508c07"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#aad66295727afe61210c4c8f509508c07">uploadBytes</a> = 0</td></tr>
+<tr class="memdesc:aad66295727afe61210c4c8f509508c07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cumulative completed texture upload bytes.  <br /></td></tr>
+<tr class="separator:aad66295727afe61210c4c8f509508c07"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49358bc376d4b4c56578643c8a38b74c" id="r_a49358bc376d4b4c56578643c8a38b74c"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a49358bc376d4b4c56578643c8a38b74c">uploadBatches</a> = 0</td></tr>
+<tr class="memdesc:a49358bc376d4b4c56578643c8a38b74c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Completed synchronous texture transfer batches.  <br /></td></tr>
+<tr class="separator:a49358bc376d4b4c56578643c8a38b74c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd9ff178b3ebbbc6765cb2a547772930" id="r_afd9ff178b3ebbbc6765cb2a547772930"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#afd9ff178b3ebbbc6765cb2a547772930">gbufferBytes</a> = 0</td></tr>
+<tr class="memdesc:afd9ff178b3ebbbc6765cb2a547772930"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logical ordinary G-buffer bytes, excluding visibility targets.  <br /></td></tr>
+<tr class="separator:afd9ff178b3ebbbc6765cb2a547772930"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a99e6496f8891672f7696cc643c5906" id="r_a1a99e6496f8891672f7696cc643c5906"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a1a99e6496f8891672f7696cc643c5906">visibilityBytes</a> = 0</td></tr>
+<tr class="memdesc:a1a99e6496f8891672f7696cc643c5906"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logical visibility target bytes retained in frame slots.  <br /></td></tr>
+<tr class="separator:a1a99e6496f8891672f7696cc643c5906"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a33d16e97cf3f64c528fffe06b990ead7" id="r_a33d16e97cf3f64c528fffe06b990ead7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a33d16e97cf3f64c528fffe06b990ead7">uploadCountersAvailable</a> = false</td></tr>
+<tr class="memdesc:a33d16e97cf3f64c528fffe06b990ead7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this backend instruments texture upload counters.  <br /></td></tr>
+<tr class="separator:a33d16e97cf3f64c528fffe06b990ead7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5bb827b8194cc8f0806336e2fd10bc49" id="r_a5bb827b8194cc8f0806336e2fd10bc49"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a5bb827b8194cc8f0806336e2fd10bc49">gbufferCountersAvailable</a> = false</td></tr>
+<tr class="memdesc:a5bb827b8194cc8f0806336e2fd10bc49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this backend instruments G-buffer target counters.  <br /></td></tr>
+<tr class="separator:a5bb827b8194cc8f0806336e2fd10bc49"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeba8813a8d85eb21dd0c16e1d18d5c81" id="r_aeba8813a8d85eb21dd0c16e1d18d5c81"><td class="memItemLeft" align="right" valign="top">std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#aeba8813a8d85eb21dd0c16e1d18d5c81">heapCount</a> = 0</td></tr>
+<tr class="memdesc:aeba8813a8d85eb21dd0c16e1d18d5c81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of available allocator heap records; zero means unavailable.  <br /></td></tr>
+<tr class="separator:aeba8813a8d85eb21dd0c16e1d18d5c81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30a159544d3a1cb290d9f1b8eb9f7209" id="r_a30a159544d3a1cb290d9f1b8eb9f7209"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a30a159544d3a1cb290d9f1b8eb9f7209">heapBudgetEstimated</a> = true</td></tr>
+<tr class="memdesc:a30a159544d3a1cb290d9f1b8eb9f7209"><td class="mdescLeft">&#160;</td><td class="mdescRight">True: VK_EXT_memory_budget is not enabled; heap budget/usage are estimates.  <br /></td></tr>
+<tr class="separator:a30a159544d3a1cb290d9f1b8eb9f7209"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1fd023bd7d825c8fd4e10d9921c09288" id="r_a1fd023bd7d825c8fd4e10d9921c09288"><td class="memItemLeft" align="right" valign="top">std::array&lt; <a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryHeap.html">GraphicsMemoryHeap</a>, 16 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryStats.html#a1fd023bd7d825c8fd4e10d9921c09288">heaps</a> {}</td></tr>
+<tr class="memdesc:a1fd023bd7d825c8fd4e10d9921c09288"><td class="mdescLeft">&#160;</td><td class="mdescRight">Heap records are separate from logical resource counters; never sum both.  <br /></td></tr>
+<tr class="separator:a1fd023bd7d825c8fd4e10d9921c09288"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Bounded graphics memory counters, not a process-wide physical-memory total. @ownership Owns all values; no backend handles or borrowed resources. @thread Collected on the graphics thread. Unsupported heap data has heapCount zero. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="ac2287d4c2837d28e5fa227e8208f4877" name="ac2287d4c2837d28e5fa227e8208f4877"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2287d4c2837d28e5fa227e8208f4877">&#9670;&#160;</a></span>fileDecodeAsyncJobs</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::graphics::GraphicsMemoryStats::fileDecodeAsyncJobs = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Owning decode submissions accepted by the executor, which may execute inline per its contract. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ab224609e4f8bd46a9f85d2b1788707e0">eve::graphics::Graphics::requestFileImageDecode()</a>.</p>
+
+</div>
+</div>
+<a id="ab9a401bee54058af84917a7761a57f18" name="ab9a401bee54058af84917a7761a57f18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9a401bee54058af84917a7761a57f18">&#9670;&#160;</a></span>fileDecodeBytes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::graphics::GraphicsMemoryStats::fileDecodeBytes = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pixels currently realized on graphics thread; excludes worker, compressed input, decoder/mip temporaries and reload. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a70ab70f5d9b7c28a66e2edf9c9e51ed1">eve::graphics::Graphics::ensureFileTexturesReady()</a>.</p>
+
+</div>
+</div>
+<a id="ad917d4a3934b56b57d7d473d2bb8cf34" name="ad917d4a3934b56b57d7d473d2bb8cf34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad917d4a3934b56b57d7d473d2bb8cf34">&#9670;&#160;</a></span>fileDecodeInlineJobs</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::graphics::GraphicsMemoryStats::fileDecodeInlineJobs = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Direct inline source decodes when no matching executor-submitted job is available. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1Graphics.html#ac8cca4c1983850dfd3b146a1e72c6e06">eve::graphics::Graphics::decodeFileTexture()</a>.</p>
+
+</div>
+</div>
+<a id="ac6041c808319d5a6c23f22bad1c181ef" name="ac6041c808319d5a6c23f22bad1c181ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6041c808319d5a6c23f22bad1c181ef">&#9670;&#160;</a></span>fileDecodePeakBytes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::graphics::GraphicsMemoryStats::fileDecodePeakBytes = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Largest deferred pixel payload on graphics thread; excludes prefetch worker and is not process peak memory. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a70ab70f5d9b7c28a66e2edf9c9e51ed1">eve::graphics::Graphics::ensureFileTexturesReady()</a>.</p>
+
+</div>
+</div>
+<a id="afd9ff178b3ebbbc6765cb2a547772930" name="afd9ff178b3ebbbc6765cb2a547772930"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd9ff178b3ebbbc6765cb2a547772930">&#9670;&#160;</a></span>gbufferBytes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::graphics::GraphicsMemoryStats::gbufferBytes = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Logical ordinary G-buffer bytes, excluding visibility targets. </p>
+
+</div>
+</div>
+<a id="a5bb827b8194cc8f0806336e2fd10bc49" name="a5bb827b8194cc8f0806336e2fd10bc49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bb827b8194cc8f0806336e2fd10bc49">&#9670;&#160;</a></span>gbufferCountersAvailable</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::GraphicsMemoryStats::gbufferCountersAvailable = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether this backend instruments G-buffer target counters. </p>
+
+</div>
+</div>
+<a id="a30a159544d3a1cb290d9f1b8eb9f7209" name="a30a159544d3a1cb290d9f1b8eb9f7209"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30a159544d3a1cb290d9f1b8eb9f7209">&#9670;&#160;</a></span>heapBudgetEstimated</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::GraphicsMemoryStats::heapBudgetEstimated = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True: VK_EXT_memory_budget is not enabled; heap budget/usage are estimates. </p>
+
+</div>
+</div>
+<a id="aeba8813a8d85eb21dd0c16e1d18d5c81" name="aeba8813a8d85eb21dd0c16e1d18d5c81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeba8813a8d85eb21dd0c16e1d18d5c81">&#9670;&#160;</a></span>heapCount</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint32_t eve::graphics::GraphicsMemoryStats::heapCount = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Number of available allocator heap records; zero means unavailable. </p>
+
+</div>
+</div>
+<a id="a1fd023bd7d825c8fd4e10d9921c09288" name="a1fd023bd7d825c8fd4e10d9921c09288"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fd023bd7d825c8fd4e10d9921c09288">&#9670;&#160;</a></span>heaps</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt;<a class="el" href="structeve_1_1graphics_1_1GraphicsMemoryHeap.html">GraphicsMemoryHeap</a>, 16&gt; eve::graphics::GraphicsMemoryStats::heaps {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Heap records are separate from logical resource counters; never sum both. </p>
+
+</div>
+</div>
+<a id="a49358bc376d4b4c56578643c8a38b74c" name="a49358bc376d4b4c56578643c8a38b74c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49358bc376d4b4c56578643c8a38b74c">&#9670;&#160;</a></span>uploadBatches</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::graphics::GraphicsMemoryStats::uploadBatches = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Completed synchronous texture transfer batches. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a3633d084ed02fc81e6e16c3470420d3e">eve::graphics::vulkan::Graphics::updateTextureRegions()</a>.</p>
+
+</div>
+</div>
+<a id="aad66295727afe61210c4c8f509508c07" name="aad66295727afe61210c4c8f509508c07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad66295727afe61210c4c8f509508c07">&#9670;&#160;</a></span>uploadBytes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::graphics::GraphicsMemoryStats::uploadBytes = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cumulative completed texture upload bytes. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a3633d084ed02fc81e6e16c3470420d3e">eve::graphics::vulkan::Graphics::updateTextureRegions()</a>.</p>
+
+</div>
+</div>
+<a id="a33d16e97cf3f64c528fffe06b990ead7" name="a33d16e97cf3f64c528fffe06b990ead7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33d16e97cf3f64c528fffe06b990ead7">&#9670;&#160;</a></span>uploadCountersAvailable</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::graphics::GraphicsMemoryStats::uploadCountersAvailable = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether this backend instruments texture upload counters. </p>
+
+</div>
+</div>
+<a id="a66fdc0aeb11d6826cb42849fb15b9fd0" name="a66fdc0aeb11d6826cb42849fb15b9fd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66fdc0aeb11d6826cb42849fb15b9fd0">&#9670;&#160;</a></span>uploadedFileCount</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::graphics::GraphicsMemoryStats::uploadedFileCount = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Successful deferred file uploads since graphics creation. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1Graphics.html#a70ab70f5d9b7c28a66e2edf9c9e51ed1">eve::graphics::Graphics::ensureFileTexturesReady()</a>.</p>
+
+</div>
+</div>
+<a id="acc4c49089e87a3c78dfb1e22edbc192e" name="acc4c49089e87a3c78dfb1e22edbc192e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc4c49089e87a3c78dfb1e22edbc192e">&#9670;&#160;</a></span>uploadStagingPeakBytes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::graphics::GraphicsMemoryStats::uploadStagingPeakBytes = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Maximum host-visible texture upload slab, excluding driver buffers. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a3633d084ed02fc81e6e16c3470420d3e">eve::graphics::vulkan::Graphics::updateTextureRegions()</a>.</p>
+
+</div>
+</div>
+<a id="a1a99e6496f8891672f7696cc643c5906" name="a1a99e6496f8891672f7696cc643c5906"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a99e6496f8891672f7696cc643c5906">&#9670;&#160;</a></span>visibilityBytes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::graphics::GraphicsMemoryStats::visibilityBytes = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Logical visibility target bytes retained in frame slots. </p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/graphics/<a class="el" href="GraphicsMemory_8h.html">GraphicsMemory.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,752 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::Result&lt; void &gt; Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="classeve_1_1Result_3_01void_01_4.html">Result&lt; void &gt;</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1Result_3_01void_01_4-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::Result&lt; void &gt; Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Move-only operation result for actions with no value payload.  
+ <a href="classeve_1_1Result_3_01void_01_4.html#details">More...</a></p>
+
+<p><code>#include &lt;Result.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::Result&lt; void &gt;:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1Result_3_01void_01_4.png" usemap="#eve::Result_3C_20void_20_3E_map" alt=""/>
+  <map id="eve::Result_3C_20void_20_3E_map" name="eve::Result_3C_20void_20_3E_map">
+<area href="classeve_1_1detail_1_1ResultObservation.html" title="Debug-only observation token shared by Result&lt;T&gt; specializations." alt="eve::detail::ResultObservation" shape="rect" coords="0,0,178,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab3bb98981672c79b5842bed5c03dfe69" id="r_ab3bb98981672c79b5842bed5c03dfe69"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Result_3_01void_01_4.html#ab3bb98981672c79b5842bed5c03dfe69">Result</a> (const <a class="el" href="classeve_1_1Result.html">Result</a> &amp;)=delete</td></tr>
+<tr class="separator:ab3bb98981672c79b5842bed5c03dfe69"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bc58b6a89fb2ffc052566927943cfc1" id="r_a1bc58b6a89fb2ffc052566927943cfc1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Result_3_01void_01_4.html#a1bc58b6a89fb2ffc052566927943cfc1">operator=</a> (const <a class="el" href="classeve_1_1Result.html">Result</a> &amp;)=delete</td></tr>
+<tr class="separator:a1bc58b6a89fb2ffc052566927943cfc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2dfe0b574259a25b83c21a4edde3f918" id="r_a2dfe0b574259a25b83c21a4edde3f918"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Result_3_01void_01_4.html#a2dfe0b574259a25b83c21a4edde3f918">Result</a> (<a class="el" href="classeve_1_1Result.html">Result</a> &amp;&amp;other)</td></tr>
+<tr class="memdesc:a2dfe0b574259a25b83c21a4edde3f918"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move a result and transfer its debug observation responsibility.  <br /></td></tr>
+<tr class="separator:a2dfe0b574259a25b83c21a4edde3f918"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ba8d264cd1aa01cc8b2dcdfe3998415" id="r_a4ba8d264cd1aa01cc8b2dcdfe3998415"><td class="memTemplParams" colspan="2">template&lt;bool AssertionsEnabled = true&gt; </td></tr>
+<tr class="memitem:a4ba8d264cd1aa01cc8b2dcdfe3998415"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classeve_1_1Result_3_01void_01_4.html#a4ba8d264cd1aa01cc8b2dcdfe3998415">operator=</a> (<a class="el" href="classeve_1_1Result.html">Result</a> &amp;&amp;other)</td></tr>
+<tr class="memdesc:a4ba8d264cd1aa01cc8b2dcdfe3998415"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move-assign after checking the destination's old result.  <br /></td></tr>
+<tr class="separator:a4ba8d264cd1aa01cc8b2dcdfe3998415"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18d816508fd802a87608171ce0c67354" id="r_a18d816508fd802a87608171ce0c67354"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Result_3_01void_01_4.html#a18d816508fd802a87608171ce0c67354">ok</a> () const noexcept</td></tr>
+<tr class="memdesc:a18d816508fd802a87608171ce0c67354"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this result represents a non-failure outcome.  <br /></td></tr>
+<tr class="separator:a18d816508fd802a87608171ce0c67354"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af856437b28bbe86ddc3f674ea09d3cc2" id="r_af856437b28bbe86ddc3f674ea09d3cc2"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1Status.html">Status</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Result_3_01void_01_4.html#af856437b28bbe86ddc3f674ea09d3cc2">status</a> () const noexcept</td></tr>
+<tr class="memdesc:af856437b28bbe86ddc3f674ea09d3cc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inspect the structured operation status.  <br /></td></tr>
+<tr class="separator:af856437b28bbe86ddc3f674ea09d3cc2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abff86252efa2e24c6481ed296921e3e7" id="r_abff86252efa2e24c6481ed296921e3e7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597f">StatusCode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Result_3_01void_01_4.html#abff86252efa2e24c6481ed296921e3e7">code</a> () const noexcept</td></tr>
+<tr class="memdesc:abff86252efa2e24c6481ed296921e3e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inspect the stable operation code.  <br /></td></tr>
+<tr class="separator:abff86252efa2e24c6481ed296921e3e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9479293aca7bc92d6d4e2dc7b9e0b8cc" id="r_a9479293aca7bc92d6d4e2dc7b9e0b8cc"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="classeve_1_1Diagnostic.html">Diagnostic</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Result_3_01void_01_4.html#a9479293aca7bc92d6d4e2dc7b9e0b8cc">diagnostics</a> () const noexcept</td></tr>
+<tr class="memdesc:a9479293aca7bc92d6d4e2dc7b9e0b8cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inspect all diagnostics; this counts as checking the <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a>.  <br /></td></tr>
+<tr class="separator:a9479293aca7bc92d6d4e2dc7b9e0b8cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04ef24db25b4772ba964c4ae68a53942" id="r_a04ef24db25b4772ba964c4ae68a53942"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1Diagnostic.html">Diagnostic</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Result_3_01void_01_4.html#a04ef24db25b4772ba964c4ae68a53942">error</a> () const noexcept</td></tr>
+<tr class="memdesc:a04ef24db25b4772ba964c4ae68a53942"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inspect the first diagnostic, or null when none was supplied.  <br /></td></tr>
+<tr class="separator:a04ef24db25b4772ba964c4ae68a53942"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea74d280032898ddcb6dd610c42f9508" id="r_aea74d280032898ddcb6dd610c42f9508"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Result_3_01void_01_4.html#aea74d280032898ddcb6dd610c42f9508">operator bool</a> () const noexcept</td></tr>
+<tr class="memdesc:aea74d280032898ddcb6dd610c42f9508"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicit boolean conversion for control-flow checks.  <br /></td></tr>
+<tr class="separator:aea74d280032898ddcb6dd610c42f9508"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a76ad366b7c1159dfb21568c074d6fc58" id="r_a76ad366b7c1159dfb21568c074d6fc58"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Result_3_01void_01_4.html#a76ad366b7c1159dfb21568c074d6fc58">value</a> () const</td></tr>
+<tr class="memdesc:a76ad366b7c1159dfb21568c074d6fc58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark a successful void operation as checked.  <br /></td></tr>
+<tr class="separator:a76ad366b7c1159dfb21568c074d6fc58"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa25a474a0e9b02d286999f1e9a50e10a" id="r_aa25a474a0e9b02d286999f1e9a50e10a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Result_3_01void_01_4.html#aa25a474a0e9b02d286999f1e9a50e10a">ignore</a> (std::string_view reason={}) const noexcept</td></tr>
+<tr class="memdesc:aa25a474a0e9b02d286999f1e9a50e10a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Explicitly discard this result after documenting the reason.  <br /></td></tr>
+<tr class="separator:aa25a474a0e9b02d286999f1e9a50e10a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e811e57ee138f1572ff70a46029a485" id="r_a5e811e57ee138f1572ff70a46029a485"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Result_3_01void_01_4.html#a5e811e57ee138f1572ff70a46029a485">expect</a> (std::string_view <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>) const</td></tr>
+<tr class="memdesc:a5e811e57ee138f1572ff70a46029a485"><td class="mdescLeft">&#160;</td><td class="mdescRight">Require success for a void operation.  <br /></td></tr>
+<tr class="separator:a5e811e57ee138f1572ff70a46029a485"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a834fb6906c4453536ab0b30aeff15d9d" id="r_a834fb6906c4453536ab0b30aeff15d9d"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Result_3_01void_01_4.html#a834fb6906c4453536ab0b30aeff15d9d">success</a> ()</td></tr>
+<tr class="memdesc:a834fb6906c4453536ab0b30aeff15d9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a successful void result.  <br /></td></tr>
+<tr class="separator:a834fb6906c4453536ab0b30aeff15d9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d84fa75b6bdd36a78bee927dac9f3b2" id="r_a7d84fa75b6bdd36a78bee927dac9f3b2"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Result_3_01void_01_4.html#a7d84fa75b6bdd36a78bee927dac9f3b2">success</a> (<a class="el" href="classeve_1_1Status.html">Status</a> <a class="el" href="classeve_1_1Result_3_01void_01_4.html#af856437b28bbe86ddc3f674ea09d3cc2">status</a>)</td></tr>
+<tr class="memdesc:a7d84fa75b6bdd36a78bee927dac9f3b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a successful void result with an explicit status.  <br /></td></tr>
+<tr class="separator:a7d84fa75b6bdd36a78bee927dac9f3b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a422ab87bf07cd9236515b95799efdc21" id="r_a422ab87bf07cd9236515b95799efdc21"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Result_3_01void_01_4.html#a422ab87bf07cd9236515b95799efdc21">failure</a> (<a class="el" href="classeve_1_1Status.html">Status</a> <a class="el" href="classeve_1_1Result_3_01void_01_4.html#af856437b28bbe86ddc3f674ea09d3cc2">status</a>)</td></tr>
+<tr class="memdesc:a422ab87bf07cd9236515b95799efdc21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a failed void result from a structured status.  <br /></td></tr>
+<tr class="separator:a422ab87bf07cd9236515b95799efdc21"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a813bf7411e4c20fb49afc45042a8d349" id="r_a813bf7411e4c20fb49afc45042a8d349"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Result_3_01void_01_4.html#a813bf7411e4c20fb49afc45042a8d349">failure</a> (<a class="el" href="classeve_1_1Diagnostic.html">Diagnostic</a> <a class="el" href="PluginProject_8cpp.html#a626fbf21737ffee7b3c1dbc7af729378">diagnostic</a>)</td></tr>
+<tr class="memdesc:a813bf7411e4c20fb49afc45042a8d349"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a failed void result from one structured diagnostic.  <br /></td></tr>
+<tr class="separator:a813bf7411e4c20fb49afc45042a8d349"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Move-only operation result for actions with no value payload. </p>
+<p><a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a> public API. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ab3bb98981672c79b5842bed5c03dfe69" name="ab3bb98981672c79b5842bed5c03dfe69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3bb98981672c79b5842bed5c03dfe69">&#9670;&#160;</a></span>Result() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;::Result </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2dfe0b574259a25b83c21a4edde3f918" name="a2dfe0b574259a25b83c21a4edde3f918"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2dfe0b574259a25b83c21a4edde3f918">&#9670;&#160;</a></span>Result() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;::Result </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; &amp;&amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move a result and transfer its debug observation responsibility. </p>
+<p><a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a> observation. </p>
+<p>Adopt observation from.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="abff86252efa2e24c6481ed296921e3e7" name="abff86252efa2e24c6481ed296921e3e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abff86252efa2e24c6481ed296921e3e7">&#9670;&#160;</a></span>code()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597f">StatusCode</a> <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;::code </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Inspect the stable operation code. </p>
+<p>Observe.</p>
+
+</div>
+</div>
+<a id="a9479293aca7bc92d6d4e2dc7b9e0b8cc" name="a9479293aca7bc92d6d4e2dc7b9e0b8cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9479293aca7bc92d6d4e2dc7b9e0b8cc">&#9670;&#160;</a></span>diagnostics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; <a class="el" href="classeve_1_1Diagnostic.html">Diagnostic</a> &gt; &amp; <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;::diagnostics </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Inspect all diagnostics; this counts as checking the <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a>. </p>
+<p>Observe.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editing_1_1GraphDocument.html#a0687a4b0ffb85ecdf0680247099f6c8a">eve::editing::GraphDocument::connect()</a>, and <a class="el" href="classeve_1_1editor_1_1EditorSession.html#ac82cc5869b87eb52cd58d548d357b393">eve::editor::EditorSession::executeCommand()</a>.</p>
+
+</div>
+</div>
+<a id="a04ef24db25b4772ba964c4ae68a53942" name="a04ef24db25b4772ba964c4ae68a53942"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04ef24db25b4772ba964c4ae68a53942">&#9670;&#160;</a></span>error()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1Diagnostic.html">Diagnostic</a> * <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;::error </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Inspect the first diagnostic, or null when none was supplied. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed pointer into this <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a>'s <a class="el" href="classeve_1_1Status.html" title="Structured status and zero or more diagnostics for an operation.">Status</a>; nullptr when no diagnostic exists. @ownership Borrowed; the <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a> owns the diagnostic storage. @nullable Yes. @lifetime Valid until this <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a> is destroyed or move-assigned. @thread Affine to this <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a>; no synchronization. @reentrancy Does not invoke callbacks. </dd></dl>
+<p>Observe.</p>
+
+</div>
+</div>
+<a id="a5e811e57ee138f1572ff70a46029a485" name="a5e811e57ee138f1572ff70a46029a485"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e811e57ee138f1572ff70a46029a485">&#9670;&#160;</a></span>expect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;::expect </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>message</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Require success for a void operation. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">message</td><td>Context to include in the assertion on failure. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">zeroerr::AssertionData</td><td>in assertion-enabled builds on failure. </td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Observe.</p>
+
+<p class="reference">References <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1crowd_1_1Crowd.html#a6368dcfb0711399ca06589948f73cc00">eve::crowd::Crowd::buildFlowField()</a>, <a class="el" href="classeve_1_1dialogue_1_1DialogueFlow.html#a67afc9db5fbb4d517f502a71ad9722da">eve::dialogue::DialogueFlow::DialogueFlow()</a>, <a class="el" href="classeve_1_1graphics_1_1hair_1_1GroomInstance.html#a49905d6fe35bd9aa07e417149951f676">eve::graphics::hair::GroomInstance::draw()</a>, <a class="el" href="classeve_1_1level__editing_1_1LevelFormatRegistry.html#a5e960ce2782f6dfc80eda08a11db95f3">eve::level_editing::LevelFormatRegistry::LevelFormatRegistry()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a6d9e05e62e6ef2afa88769c420268f2e">eve::procgen::mathPointFloatAttribute()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a6b871872774fd03f3dd68e04d72c2046">eve::graphics::newWaterShader()</a>, <a class="el" href="classeve_1_1sensing_1_1TargetingResolver.html#a5861171aab13ac513f1cf346922971d9">eve::sensing::TargetingResolver::resolve()</a>, <a class="el" href="namespaceeve_1_1procgen.html#aa9a8daecaf9a3a7ecea7344262750020">eve::procgen::sampleSpatialOntoChannel()</a>, <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a2387a0d57937d4d43e4f48bbaa567d3a">eve::pixelworld::PixelWorld::setMaterial()</a>, <a class="el" href="namespaceeve_1_1procgen.html#ad6f80663fb0125a8fd9ff89b041bffe7">eve::procgen::setPointBoolAttribute()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a8217b05cf8dd0e5d192d27a4d896f58e">eve::procgen::setPointIntAttribute()</a>, and <a class="el" href="namespaceeve_1_1procgen.html#ad5280fdc2955c2f756d141ce76d9db37">eve::procgen::setPointVectorAttribute()</a>.</p>
+
+</div>
+</div>
+<a id="a813bf7411e4c20fb49afc45042a8d349" name="a813bf7411e4c20fb49afc45042a8d349"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a813bf7411e4c20fb49afc45042a8d349">&#9670;&#160;</a></span>failure() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1Result.html">Result</a> <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;::failure </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Diagnostic.html">Diagnostic</a>&#160;</td>
+          <td class="paramname"><em>diagnostic</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a failed void result from one structured diagnostic. </p>
+
+<p class="reference">References <a class="el" href="PluginProject_8cpp.html#a626fbf21737ffee7b3c1dbc7af729378">diagnostic</a>, and <a class="el" href="classeve_1_1Result_3_01void_01_4.html#a813bf7411e4c20fb49afc45042a8d349">failure()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1Result_3_01void_01_4.html#a813bf7411e4c20fb49afc45042a8d349">failure()</a>.</p>
+
+</div>
+</div>
+<a id="a422ab87bf07cd9236515b95799efdc21" name="a422ab87bf07cd9236515b95799efdc21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a422ab87bf07cd9236515b95799efdc21">&#9670;&#160;</a></span>failure() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1Result.html">Result</a> <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;::failure </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Status.html">Status</a>&#160;</td>
+          <td class="paramname"><em>status</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a failed void result from a structured status. </p>
+<p>Ev assert.</p>
+<p>Constructs a <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a>.</p>
+
+<p class="reference">References <a class="el" href="Result_8h.html#a9a613d1e876c0b5b7cfe33a86652dc71">EV_DETAIL_RESULT_ASSERT</a>, and <a class="el" href="ActionCapture_8cpp.html#ae29aa2d4ae440022daaed1107eb306b3">status</a>.</p>
+
+</div>
+</div>
+<a id="aa25a474a0e9b02d286999f1e9a50e10a" name="aa25a474a0e9b02d286999f1e9a50e10a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa25a474a0e9b02d286999f1e9a50e10a">&#9670;&#160;</a></span>ignore()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;::ignore </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>reason</em> = <code>{}</code></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Explicitly discard this result after documenting the reason. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reason</td><td>Human-readable reason for intentionally ignoring the result. </td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Observe.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html#a53a7dd27b9a996ef5fbd2cf0a98a8f4a">eve::attributes::AttributeSet::addModifier()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#af016d434c11a054c59792577b9a4053f">eve::ui::UI::animateItemOpacity()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a93e7ce4c93c0ae777972589ad92b685e">eve::ui::UI::animateItemPos()</a>, <a class="el" href="classeve_1_1ui_1_1UI.html#a793c76965650f76b6ce245377e864c71">eve::ui::UI::animateItemValue()</a>, <a class="el" href="classeve_1_1statepatch_1_1StatePatchStateAdapter.html#ab26ab1aaa74241f73e05075446eb50a4">eve::statepatch::StatePatchStateAdapter::apply()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexUnitRegistry.html#ab798c7f84082777846312e2d6927baee">eve::hexmap::HexUnitRegistry::beginTravel()</a>, <a class="el" href="classeve_1_1ui_1_1ObjectRegistry.html#a937c17f4f453b5a7391a4a3a283848c5">eve::ui::ObjectRegistry::clear()</a>, <a class="el" href="classeve_1_1ui_1_1ObjectRegistry.html#a25013d406a8b0c60ed8431921df48afd">eve::ui::ObjectRegistry::clearAll()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#afb973e76c38740af4187cd4757abe665">eve::hexmap::HexMap::editElevation()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexSphereMap.html#a53d145024d0a6c2b4f4152dfb999c5d1">eve::hexmap::HexSphereMap::editElevation()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#a15fbc344acca88c23194b24262dcd31a">eve::hexmap::HexMap::editFeatureLevel()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexSphereMap.html#af0f7a7d844bc2da99745108ef3729bee">eve::hexmap::HexSphereMap::editFeatureLevel()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#a2f70801411cba0d3eb7a615b12955eab">eve::hexmap::HexMap::editTerrainType()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexSphereMap.html#a124f7980fb61a2da55574de53c1e37a6">eve::hexmap::HexSphereMap::editTerrainType()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#a7d5a2a3b94fb3ae021a19778256d8eda">eve::hexmap::HexMap::editWaterLevel()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#a2993f98a68619aa2234166c4db73d21d">eve::hexmap::generateSphereMap()</a>, <a class="el" href="namespaceeve_1_1hexmap.html#ac8c45e9358f4dcbefb0452eae0bd3b3f">eve::hexmap::loadHexMap()</a>, <a class="el" href="classeve_1_1rpg_1_1ForgeBench.html#a19ed6a49e5f9d6318cd461725bea73e9">eve::rpg::ForgeBench::operator=()</a>, <a class="el" href="classeve_1_1rpg_1_1BattleSystem.html#a851f1a5eae6d9a15cf0f0b569881439b">eve::rpg::BattleSystem::registerSkillDamage()</a>, <a class="el" href="classeve_1_1rpg_1_1SettlementPipeline.html#a51364d512d69a6a004fe8e56cf293430">eve::rpg::SettlementPipeline::run()</a>, <a class="el" href="classeve_1_1rpg_1_1Battle.html#a559ea2b384df26aaa49ca0af9f296b7d">eve::rpg::Battle::setAction()</a>, <a class="el" href="classeve_1_1procgen_1_1PointSet.html#a8dabc5de17b6b331a63133e3ea01436e">eve::procgen::PointSet::setBoolAttribute()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#ab9be2ee3fb894efb91eef7fc6e2fce57">eve::hexmap::HexMap::setElevation()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexSphereMap.html#a6edf7ac5d34b685dfcff4cca5fa0ff88">eve::hexmap::HexSphereMap::setElevation()</a>, <a class="el" href="classeve_1_1procgen_1_1PointSet.html#a1015e688aea73ecfe91755886b3b5ed4">eve::procgen::PointSet::setFloatAttribute()</a>, <a class="el" href="classeve_1_1procgen_1_1PointSet.html#a620c7bb5eb21b2acaa066445595183db">eve::procgen::PointSet::setIntAttribute()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexMap.html#a0ec527c6054c7a12bda8ac62f4d6e3b2">eve::hexmap::HexMap::setSpecialIndex()</a>, <a class="el" href="classeve_1_1hexmap_1_1HexSphereMap.html#ae76ae48de1284d61074936b31eb0a6e3">eve::hexmap::HexSphereMap::setSpecialIndex()</a>, <a class="el" href="classeve_1_1procgen_1_1PointSet.html#ab226331d3b6b1164eb75601e7dd394db">eve::procgen::PointSet::setStringAttribute()</a>, <a class="el" href="classeve_1_1procgen_1_1PointSet.html#a9330442409616d2d86893633b862a224">eve::procgen::PointSet::setVectorAttribute()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEffect.html#a966e5dd89d607a7f24bb6ee030c12cad">eve::particles::ParticleEffect::start()</a>, <a class="el" href="classeve_1_1tactics_1_1Tactics.html#aba99632f11e033e902fea4941466b1b8">eve::tactics::Tactics::Tactics()</a>, <a class="el" href="classeve_1_1editor_1_1EditorHost.html#abfdb1afa413f8a49a27de3db955333d1">eve::editor::EditorHost::unmountAll()</a>, <a class="el" href="classeve_1_1animation_1_1AnimGraph.html#aeab1e358e3aa347efe3c79a5fb7470c1">eve::animation::AnimGraph::update()</a>, <a class="el" href="classeve_1_1animation_1_1AnimLayerMixer.html#a15f4d229069c0fb63ce5f2400f1c73b9">eve::animation::AnimLayerMixer::update()</a>, <a class="el" href="classeve_1_1animation_1_1AnimSyncGroup.html#a2ef28d1042bd9b5382e4cbac4592b36d">eve::animation::AnimSyncGroup::update()</a>, <a class="el" href="classeve_1_1animation_1_1AnimTrail.html#a29c44272f42382ad28625792daa7ce6d">eve::animation::AnimTrail::update()</a>, <a class="el" href="classeve_1_1animation_1_1ControlAnim.html#af051020a13228bda537579101558251d">eve::animation::ControlAnim::update()</a>, <a class="el" href="classeve_1_1animation_1_1ControlPose.html#a286fefccd335ac6d7178acd90ab6c83a">eve::animation::ControlPose::update()</a>, <a class="el" href="classeve_1_1animation_1_1MotionMatcher.html#a0e284c9c8691f8d81a6999f2b5581cbb">eve::animation::MotionMatcher::update()</a>, <a class="el" href="classeve_1_1animation_1_1PhysicalBalancePose.html#a0e8fe1d7e4913ca2a08a5865edf2f7bb">eve::animation::PhysicalBalancePose::update()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEffect.html#afc010f05604c40a6ea27679ace485521">eve::particles::ParticleEffect::updateTimeline()</a>, <a class="el" href="classeve_1_1sensing_1_1TargetingPipeline.html#ab6d7d873367f1dbc998c52290bca3d7f">eve::sensing::TargetingPipeline::withBuiltins()</a>, <a class="el" href="namespaceeve_1_1climbing.html#ae4162790dcfe92ca874d131e0d77efab">eve::climbing::withdrawScriptClimbingEventSeam()</a>, <a class="el" href="namespaceeve_1_1ui.html#a9e04c238d499ea0813d617c21161d187">eve::ui::withdrawScriptPhotoModeApplySeam()</a>, <a class="el" href="namespaceeve_1_1weapon.html#a8c05e8c1b9a95af8d0605197dbc036c6">eve::weapon::withdrawScriptProjectileSeam()</a>, <a class="el" href="namespaceeve_1_1sensing.html#a0d7e64fec453fad1eec7d046fcdbdf80">eve::sensing::withdrawScriptSensingCandidateSeam()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#ac145ea4fd3426160da82afbb5d19ac3d">eve::dialogue::withdrawScriptStateMutationSeam()</a>, <a class="el" href="namespaceeve_1_1dialogue.html#aa124b8a7e601c8f67aefae9b44948e85">eve::dialogue::withdrawScriptStateQuerySeam()</a>, <a class="el" href="classeve_1_1rpg_1_1ForgeBench.html#a64f427af081bd12c79fc18e0093d3a45">eve::rpg::ForgeBench::~ForgeBench()</a>, <a class="el" href="structeve_1_1climbing_1_1ScriptClimbingRuntime.html#a63020a621afe90ca6b05f87e757ac166">eve::climbing::ScriptClimbingRuntime::~ScriptClimbingRuntime()</a>, and <a class="el" href="structeve_1_1sensing_1_1ScriptSensingWorld.html#a28559282fd50f181d8540fabf7838beb">eve::sensing::ScriptSensingWorld::~ScriptSensingWorld()</a>.</p>
+
+</div>
+</div>
+<a id="a18d816508fd802a87608171ce0c67354" name="a18d816508fd802a87608171ce0c67354"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18d816508fd802a87608171ce0c67354">&#9670;&#160;</a></span>ok()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;::ok </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether this result represents a non-failure outcome. </p>
+<p>Observe.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1raytracing_1_1VulkanRayTracing.html#a11dc5d89403efedb8255e4fcd1e79257">eve::graphics::raytracing::VulkanRayTracing::addMesh()</a>, <a class="el" href="classeve_1_1camera_1_1CameraController.html#a418b8b4c489348a2746ec2783cb60ea6">eve::camera::CameraController::addTimelineCut()</a>, <a class="el" href="classeve_1_1graphics_1_1raytracing_1_1VulkanRayTracing.html#acd6c32ad1aa843d3ed9606105c30be25">eve::graphics::raytracing::VulkanRayTracing::addTriangleMesh()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#a4d39e39aef0a31b015b5996ec5634a37">eve::dnut::SequenceRuntime::advance()</a>, <a class="el" href="classeve_1_1logistics_1_1Logistics.html#aa07a0e58625cf3f40871110016984914">eve::logistics::Logistics::advance()</a>, <a class="el" href="classeve_1_1graphics_1_1raytracing_1_1VulkanRayTracing.html#adbebea2cb99b6a459bab4656892cc2e7">eve::graphics::raytracing::VulkanRayTracing::applyReflections()</a>, <a class="el" href="namespaceeve_1_1graphics.html#a22e34e555a92dc748f3e16f5da9d786d">eve::graphics::applyVegetationSurface()</a>, <a class="el" href="classeve_1_1database_1_1Connection.html#aebf13f257f54ceeab38e44cdd55c20ec">eve::database::Connection::begin()</a>, <a class="el" href="classeve_1_1rpg_1_1QuestReward.html#a2c740b5d0c0396cded336f56e313d733">eve::rpg::QuestReward::claim()</a>, <a class="el" href="classeve_1_1logistics_1_1Logistics.html#a89a860b8480d7e2bdaccfd070e4af228">eve::logistics::Logistics::clearCell()</a>, <a class="el" href="classeve_1_1rpg_1_1WorldInteraction.html#ac97c3c4f13e20bd1f548b6bcf69ad868">eve::rpg::WorldInteraction::collectLoot()</a>, <a class="el" href="classeve_1_1database_1_1Connection.html#afd9047eb254a0fd3ea46a7448b7cc935">eve::database::Connection::commit()</a>, <a class="el" href="classeve_1_1procgen_1_1RuntimeGeneration.html#a112ac0bc952de54d4630e1829e951f7a">eve::procgen::RuntimeGeneration::deserializeCell()</a>, <a class="el" href="classeve_1_1editor_1_1EditConstraintPipeline.html#a6f78146c1b30aeef4d090bc50b31110c">eve::editor::EditConstraintPipeline::evaluate()</a>, <a class="el" href="classeve_1_1editor_1_1EditorSession.html#a3ac05251e66178eae72716a4aa040063">eve::editor::EditorSession::execute()</a>, <a class="el" href="structeve_1_1scene__editor_1_1SceneEditorSession_1_1Impl.html#a6bb7cc16ba65a285654c6b4bc764e4c9">eve::scene_editor::SceneEditorSession::Impl::Impl()</a>, <a class="el" href="structeve_1_1graphics_1_1raytracing_1_1DeviceAddressBuffer.html#a9f6cb62c081c0c9a757f495e0ff0aebf">eve::graphics::raytracing::DeviceAddressBuffer::initializeHostVisible()</a>, <a class="el" href="classeve_1_1housegen_1_1HouseGen.html#a28f169919ce866a17aef74d5e82cdcc6">eve::housegen::HouseGen::instantiate()</a>, <a class="el" href="classeve_1_1animation_1_1SmrNeuralProvider.html#ae19a9bb4a434533175b0e7936ab4a6ea">eve::animation::SmrNeuralProvider::isReady()</a>, <a class="el" href="classeve_1_1dialogue_1_1DialogueFlow.html#a1493082580ea55da2823505cb44b3307">eve::dialogue::DialogueFlow::lintAllChecked()</a>, <a class="el" href="classeve_1_1i18n_1_1I18n.html#a4e41e97b0221796505b958e0604816f0">eve::i18n::I18n::loadFromFile()</a>, <a class="el" href="classeve_1_1i18n_1_1I18n.html#a067c531456cc1cebfba742049267100c">eve::i18n::I18n::loadFromJson()</a>, <a class="el" href="classeve_1_1animation__editing_1_1AnimationClipDocumentTarget.html#aa498c1464c0275153f4d10dc3b6d97ad">eve::animation_editing::AnimationClipDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1definitions__editing_1_1DefinitionDocument.html#a7a2fca6f35026dcc9cd1c9737fdd6ed2">eve::definitions_editing::DefinitionDocument::loadSnapshot()</a>, <a class="el" href="classeve_1_1localization__editing_1_1LocalizationDocument.html#a0db341336831345f962078cdb98b12c1">eve::localization_editing::LocalizationDocument::loadSnapshot()</a>, <a class="el" href="classeve_1_1map__editing_1_1MapDocumentTarget.html#a8989cb91dab457d93577684f2134263a">eve::map_editing::MapDocumentTarget::loadSnapshot()</a>, <a class="el" href="classeve_1_1avatar_1_1AvatarInstance.html#a81bd812fa257dd41d6cdaef23a555d5f">eve::avatar::AvatarInstance::loadVroidModelPath()</a>, <a class="el" href="classeve_1_1housegen__editing_1_1HouseGenDocumentTarget.html#a06838d5365ff8ccfa2bf7a6083975108">eve::housegen_editing::HouseGenDocumentTarget::makeCreateComponent()</a>, <a class="el" href="classeve_1_1logistics_1_1Logistics.html#aaeb3722cb76f508c26282fabda7ec35a">eve::logistics::Logistics::placeBelt()</a>, <a class="el" href="classeve_1_1logistics_1_1Logistics.html#a24314a9c15b39fcf8c44ce946207b0a8">eve::logistics::Logistics::placeMachine()</a>, <a class="el" href="classeve_1_1logistics_1_1Logistics.html#a5a055aec0d86d224888df8a390a09b7f">eve::logistics::Logistics::placeSink()</a>, <a class="el" href="classeve_1_1logistics_1_1Logistics.html#a7f3e7da3f3e93baae7f9be91695966fc">eve::logistics::Logistics::placeSource()</a>, <a class="el" href="classeve_1_1graphics_1_1raytracing_1_1VulkanRayTracing.html#a027a51b1ca4e43bcbe26bdcaa552e8a5">eve::graphics::raytracing::VulkanRayTracing::rebuildScene()</a>, <a class="el" href="classeve_1_1logistics_1_1Logistics.html#a198d8ef3aa76b2746af3df638bd5353e">eve::logistics::Logistics::removeMachine()</a>, <a class="el" href="classeve_1_1rpg_1_1AttributeSystem.html#a3cd4b45531e633712e962347488d6094">eve::rpg::AttributeSystem::removeModifier()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a1d4e2d3ae0e6ae570d0acee6324f19ad">eve::rpg::RPGActor::removeStatus()</a>, <a class="el" href="classeve_1_1dnut_1_1SequenceRuntime.html#aa791f5581180bf20529a93afe689cdba">eve::dnut::SequenceRuntime::resumeStep()</a>, <a class="el" href="classeve_1_1database_1_1Connection.html#a527167dd40175b7fb4aa229a14e956c7">eve::database::Connection::rollback()</a>, <a class="el" href="classeve_1_1i18n_1_1I18n.html#a87d0591909b99a25a435b21f0f0dbfa1">eve::i18n::I18n::setLanguage()</a>, <a class="el" href="classeve_1_1rpg_1_1BattleVictory.html#a3c625271ea94d637efd931401b0f51ce">eve::rpg::BattleVictory::settle()</a>, <a class="el" href="classeve_1_1logistics_1_1Logistics.html#af0993e1b9d1c722b047443a365500db7">eve::logistics::Logistics::spawnItem()</a>, <a class="el" href="classeve_1_1i18n_1_1I18n.html#a2f24c8b25418035e17093d336d3203cb">eve::i18n::I18n::update()</a>, <a class="el" href="classeve_1_1graphics_1_1vulkan_1_1Graphics.html#a23e443cf10cb2d22f491146108bc6e21">eve::graphics::vulkan::Graphics::updateTexture()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1ProcgenScriptDocumentTarget.html#abc99491eb002ba239b384ee5ca1b491c">eve::procgen_editing::ProcgenScriptDocumentTarget::validate()</a>, and <a class="el" href="classeve_1_1procgen__editing_1_1TextureRecipeTarget.html#aab2bbe48ec3fc83f3f86e366b9eb7a1c">eve::procgen_editing::TextureRecipeTarget::validate()</a>.</p>
+
+</div>
+</div>
+<a id="aea74d280032898ddcb6dd610c42f9508" name="aea74d280032898ddcb6dd610c42f9508"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea74d280032898ddcb6dd610c42f9508">&#9670;&#160;</a></span>operator bool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;::operator bool </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Explicit boolean conversion for control-flow checks. </p>
+
+<p class="reference">References <a class="el" href="UdpLink_8cpp.html#a1d67bd6634a9002df97231d8c8dbc66c">ok</a>.</p>
+
+</div>
+</div>
+<a id="a1bc58b6a89fb2ffc052566927943cfc1" name="a1bc58b6a89fb2ffc052566927943cfc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bc58b6a89fb2ffc052566927943cfc1">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a> &amp; <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4ba8d264cd1aa01cc8b2dcdfe3998415" name="a4ba8d264cd1aa01cc8b2dcdfe3998415"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ba8d264cd1aa01cc8b2dcdfe3998415">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;bool AssertionsEnabled = true&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a> &amp; <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; &amp;&amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Move-assign after checking the destination's old result. </p>
+<p>Assert can be overwritten.</p>
+<p>Adopt observation from.</p>
+
+</div>
+</div>
+<a id="af856437b28bbe86ddc3f674ea09d3cc2" name="af856437b28bbe86ddc3f674ea09d3cc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af856437b28bbe86ddc3f674ea09d3cc2">&#9670;&#160;</a></span>status()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1Status.html">Status</a> &amp; <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;::status </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Inspect the structured operation status. </p>
+<p>Observe.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1gpuagents__editor_1_1GpuAgentsPreviewService.html#ace370457116fd0d63276b1615a2f7e22">eve::gpuagents_editor::GpuAgentsPreviewService::build()</a>, <a class="el" href="classeve_1_1editor_1_1SurfaceFluidPreviewService.html#aa6979e53a1d842ac96cc4b74473a4d3a">eve::editor::SurfaceFluidPreviewService::build()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a3263377e4f02b20a2f287069cdbe9b48">eve::procgen::caveMeshGenerator()</a>, <a class="el" href="classeve_1_1vehicle_1_1VehicleSeatContainerAdapter.html#ad8a8fd3537d3601bd72f19f1d7f37abb">eve::vehicle::VehicleSeatContainerAdapter::enter()</a>, <a class="el" href="classeve_1_1building_1_1BuildingGarrisonContainerAdapter.html#af3f92469c4d4d2bd70a8388dcfd52916">eve::building::BuildingGarrisonContainerAdapter::enter()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac13ec0864591183508c816892b57e4d8">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::importResult()</a>, <a class="el" href="main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">main()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a5d5b96d225fe8214b1fd406f3dd440db">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::previewResult()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a22666ea6da0a25175e4dfbf88f5381a3">eve::rts::RTS::submitGameplay()</a>, <a class="el" href="classeve_1_1container_1_1TransferService.html#abc91b360528970029482ed770d06416b">eve::container::TransferService::transfer()</a>, and <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a3e26b12d955bd572ef144dd41f1f77b5">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::update()</a>.</p>
+
+</div>
+</div>
+<a id="a834fb6906c4453536ab0b30aeff15d9d" name="a834fb6906c4453536ab0b30aeff15d9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a834fb6906c4453536ab0b30aeff15d9d">&#9670;&#160;</a></span>success() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1Result.html">Result</a> <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;::success </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a successful void result. </p>
+
+</div>
+</div>
+<a id="a7d84fa75b6bdd36a78bee927dac9f3b2" name="a7d84fa75b6bdd36a78bee927dac9f3b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d84fa75b6bdd36a78bee927dac9f3b2">&#9670;&#160;</a></span>success() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classeve_1_1Result.html">Result</a> <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;::success </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Status.html">Status</a>&#160;</td>
+          <td class="paramname"><em>status</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a successful void result with an explicit status. </p>
+<p>Ev assert.</p>
+<p>Constructs a <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a>.</p>
+
+<p class="reference">References <a class="el" href="Result_8h.html#a9a613d1e876c0b5b7cfe33a86652dc71">EV_DETAIL_RESULT_ASSERT</a>, and <a class="el" href="ActionCapture_8cpp.html#ae29aa2d4ae440022daaed1107eb306b3">status</a>.</p>
+
+</div>
+</div>
+<a id="a76ad366b7c1159dfb21568c074d6fc58" name="a76ad366b7c1159dfb21568c074d6fc58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76ad366b7c1159dfb21568c074d6fc58">&#9670;&#160;</a></span>value()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;::value </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mark a successful void operation as checked. </p>
+<p>Observe.</p>
+<p>Ev assert.</p>
+
+<p class="reference">References <a class="el" href="Result_8h.html#a9a613d1e876c0b5b7cfe33a86652dc71">EV_DETAIL_RESULT_ASSERT</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rts_1_1RTSCommandLog.html#a482be1ab3ab9702f64f8fd12aa3520d4">eve::rts::RTSCommandLog::apply()</a>, <a class="el" href="classeve_1_1combat_1_1MeleeHitRuntime.html#ae6e0ae2e6aada8b5af46d3d99c9df95c">eve::combat::MeleeHitRuntime::disarmHitbox()</a>, <a class="el" href="namespaceeve_1_1rts_1_1script__internal.html#a7332ec6c000f2221a7769f3666516fb7">eve::rts::script_internal::exposeStageBindings()</a>, <a class="el" href="classeve_1_1rpg__spawn_1_1RPGSpawnFactory.html#a9c1629b7ba2d3826842f705f837c4e3c">eve::rpg_spawn::RPGSpawnFactory::prepare()</a>, <a class="el" href="classeve_1_1daynight_1_1PcgLightingAmbientPhotoMode.html#a07a6e2973343eb0b08ec13da561f064b">eve::daynight::PcgLightingAmbientPhotoMode::setAuthority()</a>, and <a class="el" href="classeve_1_1daynight_1_1PcgLightingAmbientPhotoMode.html#a1fb1b99bd40f5ee16289143ecc101101">eve::daynight::PcgLightingAmbientPhotoMode::~PcgLightingAmbientPhotoMode()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/engine/common/<a class="el" href="Result_8h.html">Result.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

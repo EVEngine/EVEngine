@@ -1,0 +1,440 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::physics::world3d_detail Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics.html">physics</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics_1_1world3d__detail.html">world3d_detail</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::physics::world3d_detail Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1world3d__detail_1_1ScopedQueryState3D.html">ScopedQueryState3D</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a13f9ac7b4b0fc86fb47a24ea71d06f6d" id="r_a13f9ac7b4b0fc86fb47a24ea71d06f6d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1physics_1_1Body3D.html">Body3D</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1world3d__detail.html#a13f9ac7b4b0fc86fb47a24ea71d06f6d">bodyFromShape</a> (b3ShapeId <a class="el" href="VehicleTires3D_8cpp.html#a543fd6fe2dfd9d8c7434dc2653e55058">shapeId</a>)</td></tr>
+<tr class="memdesc:a13f9ac7b4b0fc86fb47a24ea71d06f6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolves a native Box3D user-data observer for an immediate internal call.  <br /></td></tr>
+<tr class="separator:a13f9ac7b4b0fc86fb47a24ea71d06f6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8444bb1f1402da8a3ce9bf29cdbe1d6c" id="r_a8444bb1f1402da8a3ce9bf29cdbe1d6c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1physics_1_1Shape3D.html">Shape3D</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1world3d__detail.html#a8444bb1f1402da8a3ce9bf29cdbe1d6c">shapeFromShape</a> (b3ShapeId <a class="el" href="VehicleTires3D_8cpp.html#a543fd6fe2dfd9d8c7434dc2653e55058">shapeId</a>)</td></tr>
+<tr class="memdesc:a8444bb1f1402da8a3ce9bf29cdbe1d6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolves a native Box3D user-data observer for an immediate internal call.  <br /></td></tr>
+<tr class="separator:a8444bb1f1402da8a3ce9bf29cdbe1d6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8a763cdeca50ac1bbf46da45e216b407" id="r_a8a763cdeca50ac1bbf46da45e216b407"><td class="memItemLeft" align="right" valign="top">b3Quat&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1world3d__detail.html#a8a763cdeca50ac1bbf46da45e216b407">normalizedQueryQuat</a> (float <a class="el" href="PortableWorldSnapshot_8cpp.html#a98140a22cd03891977c8a250866529f8">qx</a>, float <a class="el" href="PortableWorldSnapshot_8cpp.html#a77559003eac11f329d36ea46935701ff">qy</a>, float <a class="el" href="PortableWorldSnapshot_8cpp.html#acaf3a0afe6f4380cb5168e1fe888cfcd">qz</a>, float <a class="el" href="PortableWorldSnapshot_8cpp.html#aa6a8fec8c4c87f4b62bd3d8ca1b76ec7">qw</a>, const char *<a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>)</td></tr>
+<tr class="separator:a8a763cdeca50ac1bbf46da45e216b407"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3da4a03af94c685a41077edaab427e52" id="r_a3da4a03af94c685a41077edaab427e52"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1world3d__detail.html#a3da4a03af94c685a41077edaab427e52">makeBoxProxyPoints</a> (b3Vec3(&amp;<a class="el" href="PrimitiveDrawList_8cpp.html#a294aae2204c93b7ba3628b25f45967cd">points</a>)[8], float <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, float <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, float <a class="el" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a>, b3Quat <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, const char *<a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>)</td></tr>
+<tr class="separator:a3da4a03af94c685a41077edaab427e52"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0038a5f40ca003f48d6f6c554f0e6a7e" id="r_a0038a5f40ca003f48d6f6c554f0e6a7e"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </td></tr>
+<tr class="memitem:a0038a5f40ca003f48d6f6c554f0e6a7e"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1world3d__detail.html#a0038a5f40ca003f48d6f6c554f0e6a7e">ownedQueryFailure</a> (<a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7">eve::DiagnosticCode</a> <a class="el" href="GltfAnimation_8cpp.html#ae9304e5e48b5f29bd2351ffc45b2b11a">code</a>, std::string <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, std::string <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>={})</td></tr>
+<tr class="separator:a0038a5f40ca003f48d6f6c554f0e6a7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d93336797c9481971ffae7d019b11da" id="r_a3d93336797c9481971ffae7d019b11da"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </td></tr>
+<tr class="memitem:a3d93336797c9481971ffae7d019b11da"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1world3d__detail.html#a3d93336797c9481971ffae7d019b11da">worldValue</a> (<a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>)</td></tr>
+<tr class="separator:a3d93336797c9481971ffae7d019b11da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad936dfd4ae20bfc93d25a84cc5c6514d" id="r_ad936dfd4ae20bfc93d25a84cc5c6514d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1physics_1_1world3d__detail.html#ad936dfd4ae20bfc93d25a84cc5c6514d">worldValue</a> (<a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>)</td></tr>
+<tr class="separator:ad936dfd4ae20bfc93d25a84cc5c6514d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="a13f9ac7b4b0fc86fb47a24ea71d06f6d" name="a13f9ac7b4b0fc86fb47a24ea71d06f6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13f9ac7b4b0fc86fb47a24ea71d06f6d">&#9670;&#160;</a></span>bodyFromShape()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1physics_1_1Body3D.html">Body3D</a> * eve::physics::world3d_detail::bodyFromShape </td>
+          <td>(</td>
+          <td class="paramtype">b3ShapeId&#160;</td>
+          <td class="paramname"><em>shapeId</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Resolves a native Box3D user-data observer for an immediate internal call. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed nullable <a class="el" href="classeve_1_1physics_1_1Body3D.html" title="Backend-neutral 3D rigid body in meter-space coordinates (+Y up by convention). Owned by a World3D; c...">Body3D</a> pointer; invalid native IDs yield null. @ownership The native user-data slot does not own the wrapper. @lifetime Valid only until wrapper invalidation or destruction; never retain across mutation. @thread Owning simulation thread only; invokes no callbacks. </dd></dl>
+
+<p class="reference">References <a class="el" href="VehicleTires3D_8cpp.html#a543fd6fe2dfd9d8c7434dc2653e55058">shapeId</a>.</p>
+
+</div>
+</div>
+<a id="a3da4a03af94c685a41077edaab427e52" name="a3da4a03af94c685a41077edaab427e52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3da4a03af94c685a41077edaab427e52">&#9670;&#160;</a></span>makeBoxProxyPoints()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::physics::world3d_detail::makeBoxProxyPoints </td>
+          <td>(</td>
+          <td class="paramtype">b3Vec3(&amp;)&#160;</td>
+          <td class="paramname"><em>points</em>[8], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>height</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">b3Quat&#160;</td>
+          <td class="paramname"><em>q</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>operation</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="HitFlash_8cpp.html#ac6c3ae62d783ef3b570e42a9c0631643">hx</a>, <a class="el" href="HitFlash_8cpp.html#aa4a23117b111f690a1cd80f814d067f9">hy</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a294aae2204c93b7ba3628b25f45967cd">points</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a8a763cdeca50ac1bbf46da45e216b407" name="a8a763cdeca50ac1bbf46da45e216b407"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a763cdeca50ac1bbf46da45e216b407">&#9670;&#160;</a></span>normalizedQueryQuat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">b3Quat eve::physics::world3d_detail::normalizedQueryQuat </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>qx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>qy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>qz</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>qw</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>operation</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ActionNotifyRegistry_8cpp.html#a1d8330996490721964918f24590a398b">operation</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#aa6a8fec8c4c87f4b62bd3d8ca1b76ec7">qw</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a98140a22cd03891977c8a250866529f8">qx</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a77559003eac11f329d36ea46935701ff">qy</a>, and <a class="el" href="PortableWorldSnapshot_8cpp.html#acaf3a0afe6f4380cb5168e1fe888cfcd">qz</a>.</p>
+
+</div>
+</div>
+<a id="a0038a5f40ca003f48d6f6c554f0e6a7e" name="a0038a5f40ca003f48d6f6c554f0e6a7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0038a5f40ca003f48d6f6c554f0e6a7e">&#9670;&#160;</a></span>ownedQueryFailure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; eve::physics::world3d_detail::ownedQueryFailure </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7">eve::DiagnosticCode</a>&#160;</td>
+          <td class="paramname"><em>code</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>message</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>path</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8444bb1f1402da8a3ce9bf29cdbe1d6c" name="a8444bb1f1402da8a3ce9bf29cdbe1d6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8444bb1f1402da8a3ce9bf29cdbe1d6c">&#9670;&#160;</a></span>shapeFromShape()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1physics_1_1Shape3D.html">Shape3D</a> * eve::physics::world3d_detail::shapeFromShape </td>
+          <td>(</td>
+          <td class="paramtype">b3ShapeId&#160;</td>
+          <td class="paramname"><em>shapeId</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Resolves a native Box3D user-data observer for an immediate internal call. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed nullable <a class="el" href="classeve_1_1physics_1_1Shape3D.html" title="3D shape (box/sphere/capsule) attached to a Body3D with material settings. Created via Body3D::new*Sh...">Shape3D</a> pointer; invalid native IDs yield null. @ownership The native user-data slot does not own the wrapper. @lifetime Valid only until wrapper invalidation or destruction; never retain across mutation. @thread Owning simulation thread only; invokes no callbacks. </dd></dl>
+
+<p class="reference">References <a class="el" href="VehicleTires3D_8cpp.html#a543fd6fe2dfd9d8c7434dc2653e55058">shapeId</a>.</p>
+
+</div>
+</div>
+<a id="a3d93336797c9481971ffae7d019b11da" name="a3d93336797c9481971ffae7d019b11da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d93336797c9481971ffae7d019b11da">&#9670;&#160;</a></span>worldValue() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> eve::physics::world3d_detail::worldValue </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt;&#160;</td>
+          <td class="paramname"><em>result</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1World3D.html#a756228b6ebeff455075cbb0141e845e6">eve::physics::World3D::castBoxAll()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a62863bc98f77a916cf90dc2e424ccf0f">eve::physics::World3D::castCapsuleAll()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#aaad9c867f3ce0208c44264b9c634c20d">eve::physics::World3D::castSphereAll()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a1c4902ea66f3cefc46cc9f5bb83228af">eve::physics::World3D::closestPoint()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#ada3ee4b4fe8562e94e3f332053af340b">eve::physics::World3D::emitContactEvents()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a67a9a2225df86dc36ece191fd6843c3c">eve::physics::World3D::explode()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a154ad92d010d055734e38775285808cf">eve::physics::World3D::getAwakeBodyCount()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#aa5d154e786a83a4d0e5ec1aa635e465f">eve::physics::World3D::getAwakeContactCount()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#aa31ce0a1a790bea8984a1d5e01320d96">eve::physics::World3D::getBodyCount()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#ab2d04175efee0672179c0798719f3241">eve::physics::World3D::getBoundsMaxX()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#adfab48874a996e5cc7b8acf06053bbb7">eve::physics::World3D::getBoundsMaxY()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a6e60af208db3c3709882bcc0576180bc">eve::physics::World3D::getBoundsMaxZ()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#aa4e84b64651b4c5ee1b75d23b6b2e00e">eve::physics::World3D::getBoundsMinX()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a90c2570a0b3e57018221a35afcf77065">eve::physics::World3D::getBoundsMinY()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a31edd812e72da2b57273071213430660">eve::physics::World3D::getBoundsMinZ()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#ab9bf6f66b67c8c6273203b1e22e7cfef">eve::physics::World3D::getContactCount()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#aa882e7a6f1f87ed0a02e3aa922777bd9">eve::physics::World3D::getContactRecycleDistance()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a098af61fed035148e648f59b2eb408af">eve::physics::World3D::getDynamicTreeHeight()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a380d8200c7914d0f5d9ad1cf3632837a">eve::physics::World3D::getGravityX()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a5e1b0205baacc37a541b99d25666c53c">eve::physics::World3D::getGravityY()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#ac1ea82415994eedd305644820f93a8ed">eve::physics::World3D::getGravityZ()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#ad575917868057538228fcd8579e80e79">eve::physics::World3D::getHitEventThreshold()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a7116771e5945135e3e9b88c68b41a4ca">eve::physics::World3D::getIslandCount()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a206e9f20a0c041ad9d9075ba70b6c9df">eve::physics::World3D::getJointCount()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a118f31e21f339d4522b3f53117637834">eve::physics::World3D::getMaximumLinearSpeed()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a84543439cda28f03d2a03d8e72eba918">eve::physics::World3D::getMemoryByteCount()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a3ea13d89fa1508905ed76e6cf0dc0433">eve::physics::World3D::getProfileBulletsMs()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a4645306e4f93ef671757c77845d5a427">eve::physics::World3D::getProfileCollideMs()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#ac9884533d58e5bc41fd25e2915c4e579">eve::physics::World3D::getProfilePairsMs()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#aa025543f1aedbddbce4c170d237dbb07">eve::physics::World3D::getProfileSensorsMs()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#ac264749422176345d4f7bf568299e258">eve::physics::World3D::getProfileSolveMs()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a00f74d515186805a13fb260e02f33d3c">eve::physics::World3D::getProfileStepMs()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#ad61e67495817d7099407bef638a401fd">eve::physics::World3D::getRecycledContactCount()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a01b791589890dc1e213e4216953ca1bb">eve::physics::World3D::getRestitutionThreshold()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#af417af586b58754ea4b79d2a61267451">eve::physics::World3D::getShapeCount()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a76665ce8ad420d5ecd362734121ca985">eve::physics::World3D::getStaticTreeHeight()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a584b7ec00d88b84e4775db111ed27aa8">eve::physics::World3D::isContinuousCollisionEnabled()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a0cc4fa7b83cb320c2be8ab5dc7f40448">eve::physics::World3D::isWarmStartingEnabled()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#ae89042565c065f2dcd6896b5a230151f">eve::physics::World3D::moveCapsule()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#adabd7a943e53c1325b4b9bc8799c3914">eve::physics::World3D::newBody()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#aa82f596279f1218bbc377d909903af73">eve::physics::World3D::newDistanceJoint()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a99862f6b446361006e0fc4914efb2318">eve::physics::World3D::newFilterJoint()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a15f7156dcfdcb0649225324a9c0ae574">eve::physics::World3D::newMotorJoint()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a45bea39add8da61cdd3e0a4fec894a61">eve::physics::World3D::newParallelJoint()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a9f9a8850fe8c97e7f3dd327e934ffd5b">eve::physics::World3D::newPrismaticJoint()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a49a94c3c8ad327cca280714e2f30ccad">eve::physics::World3D::newRevoluteJoint()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a4872dc84769faadf1d2f71a0d0c500cc">eve::physics::World3D::newSphericalJoint()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a2f7ccb854c31a2e483df4b0ec9cdd412">eve::physics::World3D::newWeldJoint()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#aa7ba49a40fe275b39e62596905039e04">eve::physics::World3D::newWheelJoint()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#acfd9f0d0de84a9c9c4c56b4d2cdbc36a">eve::physics::World3D::pointProbeFiltered()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#aa940115b2c14ca82c5ec5931b8170d50">eve::physics::World3D::queryAABB()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a8de70e3117b27569ca7a16426fdeb5cd">eve::physics::World3D::queryBox()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a17dbc5fefd03900c7d6d58b966408716">eve::physics::World3D::queryCapsule()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a5b32a2fa251d7c15d74293b995cb8782">eve::physics::World3D::querySphere()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#ada80964af192702464395cac5d21fbb9">eve::physics::World3D::rayCastAll()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#adba2b05bd381a7087d8e933df832e3b2">eve::physics::World3D::rayCastFiltered()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#adfae933e5841c8e5aea5daeeef321382">eve::physics::World3D::setContactRecycleDistance()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a4eafeaa9717142b0b6790295222abfcd">eve::physics::World3D::setContactTuning()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#aaeca29d489549240804741e883ba59d3">eve::physics::World3D::setContinuousCollisionEnabled()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a01f07ed38b8f2779c874090a99bf2f91">eve::physics::World3D::setGravity()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a722458a227412f15b68aab5592458621">eve::physics::World3D::setHitEventThreshold()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a8e2e4119036a7c9f476dd24360f4889e">eve::physics::World3D::setMaximumLinearSpeed()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a47566363e262bce86d080128ad53bdd3">eve::physics::World3D::setMoverUp()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#aa7d52970846fd27a653eb9d3d8aaeac5">eve::physics::World3D::setRestitutionThreshold()</a>, <a class="el" href="classeve_1_1physics_1_1World3D.html#a5c6b13ac30e02c0dbc99ade96e3da703">eve::physics::World3D::setWarmStartingEnabled()</a>, and <a class="el" href="classeve_1_1physics_1_1World3D.html#a93d978a5fee4d2d3900b8be69888d2df">eve::physics::World3D::sphereCast()</a>.</p>
+
+</div>
+</div>
+<a id="ad936dfd4ae20bfc93d25a84cc5c6514d" name="ad936dfd4ae20bfc93d25a84cc5c6514d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad936dfd4ae20bfc93d25a84cc5c6514d">&#9670;&#160;</a></span>worldValue() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::physics::world3d_detail::worldValue </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td>
+          <td class="paramname"><em>result</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::ui::WorldAnchorLayoutItem Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1ui.html">ui</a></li><li class="navelem"><a class="el" href="structeve_1_1ui_1_1WorldAnchorLayoutItem.html">WorldAnchorLayoutItem</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1ui_1_1WorldAnchorLayoutItem-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::ui::WorldAnchorLayoutItem Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>One projected host participating in deterministic screen-space placement.  
+ <a href="structeve_1_1ui_1_1WorldAnchorLayoutItem.html#details">More...</a></p>
+
+<p><code>#include &lt;WorldAnchorProjection.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ae66681b53422c63242b1a31e4fa3bbaf" id="r_ae66681b53422c63242b1a31e4fa3bbaf"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui_1_1WorldAnchorLayoutItem.html#ae66681b53422c63242b1a31e4fa3bbaf">stableIndex</a> = 0</td></tr>
+<tr class="separator:ae66681b53422c63242b1a31e4fa3bbaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:affb49abfbf7bec36707f1abee76c25e0" id="r_affb49abfbf7bec36707f1abee76c25e0"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui_1_1WorldAnchorLayoutItem.html#affb49abfbf7bec36707f1abee76c25e0">screenX</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:affb49abfbf7bec36707f1abee76c25e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9dc4dba667393c99fa35a270985bb2cd" id="r_a9dc4dba667393c99fa35a270985bb2cd"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui_1_1WorldAnchorLayoutItem.html#a9dc4dba667393c99fa35a270985bb2cd">screenY</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a9dc4dba667393c99fa35a270985bb2cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8455813e790a3531081f9ee236207885" id="r_a8455813e790a3531081f9ee236207885"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui_1_1WorldAnchorLayoutItem.html#a8455813e790a3531081f9ee236207885">width</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a8455813e790a3531081f9ee236207885"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0637757e22cc0b20862c17b668c93bd" id="r_ab0637757e22cc0b20862c17b668c93bd"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui_1_1WorldAnchorLayoutItem.html#ab0637757e22cc0b20862c17b668c93bd">height</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ab0637757e22cc0b20862c17b668c93bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8f7ee5e6b5a820f21430b4b7222e3bd0" id="r_a8f7ee5e6b5a820f21430b4b7222e3bd0"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui_1_1WorldAnchorLayoutItem.html#a8f7ee5e6b5a820f21430b4b7222e3bd0">pivotX</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a8f7ee5e6b5a820f21430b4b7222e3bd0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd13e44f2f4eabee87480bee84b93a77" id="r_afd13e44f2f4eabee87480bee84b93a77"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui_1_1WorldAnchorLayoutItem.html#afd13e44f2f4eabee87480bee84b93a77">pivotY</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:afd13e44f2f4eabee87480bee84b93a77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52eb96e2edd23ac81d4590d3045dbddc" id="r_a52eb96e2edd23ac81d4590d3045dbddc"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui_1_1WorldAnchorLayoutItem.html#a52eb96e2edd23ac81d4590d3045dbddc">depth</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a52eb96e2edd23ac81d4590d3045dbddc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae84cf1b67ae1661e53be3c52a033d248" id="r_ae84cf1b67ae1661e53be3c52a033d248"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui_1_1WorldAnchorLayoutItem.html#ae84cf1b67ae1661e53be3c52a033d248">safeMargin</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ae84cf1b67ae1661e53be3c52a033d248"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a50dd03f2eb8c9a80e829181fae11097d" id="r_a50dd03f2eb8c9a80e829181fae11097d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui_1_1WorldAnchorLayoutItem.html#a50dd03f2eb8c9a80e829181fae11097d">padding</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a50dd03f2eb8c9a80e829181fae11097d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9557888e3edc3c6d5c198f7ff0f556b" id="r_ae9557888e3edc3c6d5c198f7ff0f556b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui_1_1WorldAnchorLayoutItem.html#ae9557888e3edc3c6d5c198f7ff0f556b">maxDisplacement</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:ae9557888e3edc3c6d5c198f7ff0f556b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acbe1024657684a6d8dd4f014808f8a6e" id="r_acbe1024657684a6d8dd4f014808f8a6e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui_1_1WorldAnchorLayoutItem.html#acbe1024657684a6d8dd4f014808f8a6e">priority</a> = 0</td></tr>
+<tr class="separator:acbe1024657684a6d8dd4f014808f8a6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e26e03cd96a3b10744b7ff2ad1fb04e" id="r_a2e26e03cd96a3b10744b7ff2ad1fb04e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui_1_1WorldAnchorLayoutItem.html#a2e26e03cd96a3b10744b7ff2ad1fb04e">avoidOverlap</a> = false</td></tr>
+<tr class="separator:a2e26e03cd96a3b10744b7ff2ad1fb04e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>One projected host participating in deterministic screen-space placement. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a2e26e03cd96a3b10744b7ff2ad1fb04e" name="a2e26e03cd96a3b10744b7ff2ad1fb04e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e26e03cd96a3b10744b7ff2ad1fb04e">&#9670;&#160;</a></span>avoidOverlap</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::ui::WorldAnchorLayoutItem::avoidOverlap = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a52eb96e2edd23ac81d4590d3045dbddc" name="a52eb96e2edd23ac81d4590d3045dbddc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52eb96e2edd23ac81d4590d3045dbddc">&#9670;&#160;</a></span>depth</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui::WorldAnchorLayoutItem::depth = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab0637757e22cc0b20862c17b668c93bd" name="ab0637757e22cc0b20862c17b668c93bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0637757e22cc0b20862c17b668c93bd">&#9670;&#160;</a></span>height</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui::WorldAnchorLayoutItem::height = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae9557888e3edc3c6d5c198f7ff0f556b" name="ae9557888e3edc3c6d5c198f7ff0f556b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9557888e3edc3c6d5c198f7ff0f556b">&#9670;&#160;</a></span>maxDisplacement</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui::WorldAnchorLayoutItem::maxDisplacement = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a50dd03f2eb8c9a80e829181fae11097d" name="a50dd03f2eb8c9a80e829181fae11097d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50dd03f2eb8c9a80e829181fae11097d">&#9670;&#160;</a></span>padding</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui::WorldAnchorLayoutItem::padding = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8f7ee5e6b5a820f21430b4b7222e3bd0" name="a8f7ee5e6b5a820f21430b4b7222e3bd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f7ee5e6b5a820f21430b4b7222e3bd0">&#9670;&#160;</a></span>pivotX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui::WorldAnchorLayoutItem::pivotX = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afd13e44f2f4eabee87480bee84b93a77" name="afd13e44f2f4eabee87480bee84b93a77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd13e44f2f4eabee87480bee84b93a77">&#9670;&#160;</a></span>pivotY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui::WorldAnchorLayoutItem::pivotY = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acbe1024657684a6d8dd4f014808f8a6e" name="acbe1024657684a6d8dd4f014808f8a6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbe1024657684a6d8dd4f014808f8a6e">&#9670;&#160;</a></span>priority</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::ui::WorldAnchorLayoutItem::priority = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae84cf1b67ae1661e53be3c52a033d248" name="ae84cf1b67ae1661e53be3c52a033d248"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae84cf1b67ae1661e53be3c52a033d248">&#9670;&#160;</a></span>safeMargin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui::WorldAnchorLayoutItem::safeMargin = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="affb49abfbf7bec36707f1abee76c25e0" name="affb49abfbf7bec36707f1abee76c25e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affb49abfbf7bec36707f1abee76c25e0">&#9670;&#160;</a></span>screenX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui::WorldAnchorLayoutItem::screenX = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9dc4dba667393c99fa35a270985bb2cd" name="a9dc4dba667393c99fa35a270985bb2cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9dc4dba667393c99fa35a270985bb2cd">&#9670;&#160;</a></span>screenY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui::WorldAnchorLayoutItem::screenY = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae66681b53422c63242b1a31e4fa3bbaf" name="ae66681b53422c63242b1a31e4fa3bbaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae66681b53422c63242b1a31e4fa3bbaf">&#9670;&#160;</a></span>stableIndex</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::ui::WorldAnchorLayoutItem::stableIndex = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8455813e790a3531081f9ee236207885" name="a8455813e790a3531081f9ee236207885"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8455813e790a3531081f9ee236207885">&#9670;&#160;</a></span>width</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui::WorldAnchorLayoutItem::width = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/ui/<a class="el" href="WorldAnchorProjection_8h.html">WorldAnchorProjection.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

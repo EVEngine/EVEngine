@@ -1,0 +1,503 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::crowd::Crowd::NavigationCapture Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1crowd.html">crowd</a></li><li class="navelem"><a class="el" href="classeve_1_1crowd_1_1Crowd.html">Crowd</a></li><li class="navelem"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html">NavigationCapture</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::crowd::Crowd::NavigationCapture Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Immutable external navigation facts bound to one detached backend snapshot. @ownership Owns native work and shares detached snapshot facts; never retains a live <a class="el" href="classeve_1_1crowd_1_1Crowd.html" title="群体行为模块：连续流场寻路 + 海量单位移动/转向/行动 + Boids 鸟群。">Crowd</a> or external pin. @thread Owner-thread capture; detached inspection invokes no callbacks. crowd:navigation v1 has no VM state.  
+ <a href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html#details">More...</a></p>
+
+<p><code>#include &lt;Crowd.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ad13eaab4dbf20ee67e5172d78188b06c" id="r_ad13eaab4dbf20ee67e5172d78188b06c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html#ad13eaab4dbf20ee67e5172d78188b06c">~NavigationCapture</a> ()</td></tr>
+<tr class="memdesc:ad13eaab4dbf20ee67e5172d78188b06c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release detached facts.  <br /></td></tr>
+<tr class="separator:ad13eaab4dbf20ee67e5172d78188b06c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af643de45034c08794cda0734b9b2de82" id="r_af643de45034c08794cda0734b9b2de82"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html#af643de45034c08794cda0734b9b2de82">NavigationCapture</a> (<a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html">NavigationCapture</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:af643de45034c08794cda0734b9b2de82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer detached facts.  <br /></td></tr>
+<tr class="separator:af643de45034c08794cda0734b9b2de82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa62a1037a3a98f23de193b941711e511" id="r_aa62a1037a3a98f23de193b941711e511"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html">NavigationCapture</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html#aa62a1037a3a98f23de193b941711e511">operator=</a> (<a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html">NavigationCapture</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:aa62a1037a3a98f23de193b941711e511"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace detached facts.  <br /></td></tr>
+<tr class="separator:aa62a1037a3a98f23de193b941711e511"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0832cc6e6b9c4a55b949aa5890b038d4" id="r_a0832cc6e6b9c4a55b949aa5890b038d4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html#a0832cc6e6b9c4a55b949aa5890b038d4">NavigationCapture</a> (const <a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html">NavigationCapture</a> &amp;)=delete</td></tr>
+<tr class="separator:a0832cc6e6b9c4a55b949aa5890b038d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4aa999d3fa834410e97c7a6670674a32" id="r_a4aa999d3fa834410e97c7a6670674a32"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html">NavigationCapture</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html#a4aa999d3fa834410e97c7a6670674a32">operator=</a> (const <a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html">NavigationCapture</a> &amp;)=delete</td></tr>
+<tr class="separator:a4aa999d3fa834410e97c7a6670674a32"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad377c18da455cda944fcb3202b2a7c09" id="r_ad377c18da455cda944fcb3202b2a7c09"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html#ad377c18da455cda944fcb3202b2a7c09">size</a> () const noexcept</td></tr>
+<tr class="memdesc:ad377c18da455cda944fcb3202b2a7c09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Native work row count; zero after move.  <br /></td></tr>
+<tr class="separator:ad377c18da455cda944fcb3202b2a7c09"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a20a7bacd6d26e8e89ca163122c87bf61" id="r_a20a7bacd6d26e8e89ca163122c87bf61"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html#a20a7bacd6d26e8e89ca163122c87bf61">validateGoalSets</a> (std::span&lt; const std::vector&lt; <a class="el" href="structeve_1_1crowd_1_1FlowGoal.html">FlowGoal</a> &gt; &gt; sets) const</td></tr>
+<tr class="memdesc:a20a7bacd6d26e8e89ca163122c87bf61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate ordered caller goal sets against all retained plan and lease fields.  <br /></td></tr>
+<tr class="separator:a20a7bacd6d26e8e89ca163122c87bf61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a222ae0e335a41bf7ba351667e72d5a74" id="r_a222ae0e335a41bf7ba351667e72d5a74"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html#a222ae0e335a41bf7ba351667e72d5a74">seal</a> (<a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, <a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a> <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, <a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;<a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>) const</td></tr>
+<tr class="memdesc:a222ae0e335a41bf7ba351667e72d5a74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seal complete external work bound by digest to its canonical backend snapshot.  <br /></td></tr>
+<tr class="separator:a222ae0e335a41bf7ba351667e72d5a74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a381a5786fb507693a9392413ba708bbf" id="r_a381a5786fb507693a9392413ba708bbf"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html#a381a5786fb507693a9392413ba708bbf">Crowd</a></td></tr>
+<tr class="separator:a381a5786fb507693a9392413ba708bbf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ac3ebe40ea81ee151d14870b1548183" id="r_a8ac3ebe40ea81ee151d14870b1548183"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html#a8ac3ebe40ea81ee151d14870b1548183">Snapshot</a></td></tr>
+<tr class="separator:a8ac3ebe40ea81ee151d14870b1548183"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a038b5049608c3ccb66b7a9163ebedf89" id="r_a038b5049608c3ccb66b7a9163ebedf89"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html#a038b5049608c3ccb66b7a9163ebedf89">RestorePlan</a></td></tr>
+<tr class="separator:a038b5049608c3ccb66b7a9163ebedf89"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Immutable external navigation facts bound to one detached backend snapshot. @ownership Owns native work and shares detached snapshot facts; never retains a live <a class="el" href="classeve_1_1crowd_1_1Crowd.html" title="群体行为模块：连续流场寻路 + 海量单位移动/转向/行动 + Boids 鸟群。">Crowd</a> or external pin. @thread Owner-thread capture; detached inspection invokes no callbacks. crowd:navigation v1 has no VM state. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ad13eaab4dbf20ee67e5172d78188b06c" name="ad13eaab4dbf20ee67e5172d78188b06c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad13eaab4dbf20ee67e5172d78188b06c">&#9670;&#160;</a></span>~NavigationCapture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::crowd::Crowd::NavigationCapture::~NavigationCapture </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release detached facts. </p>
+
+</div>
+</div>
+<a id="af643de45034c08794cda0734b9b2de82" name="af643de45034c08794cda0734b9b2de82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af643de45034c08794cda0734b9b2de82">&#9670;&#160;</a></span>NavigationCapture() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::crowd::Crowd::NavigationCapture::NavigationCapture </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html">NavigationCapture</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer detached facts. </p>
+
+</div>
+</div>
+<a id="a0832cc6e6b9c4a55b949aa5890b038d4" name="a0832cc6e6b9c4a55b949aa5890b038d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0832cc6e6b9c4a55b949aa5890b038d4">&#9670;&#160;</a></span>NavigationCapture() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::crowd::Crowd::NavigationCapture::NavigationCapture </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html">NavigationCapture</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a4aa999d3fa834410e97c7a6670674a32" name="a4aa999d3fa834410e97c7a6670674a32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4aa999d3fa834410e97c7a6670674a32">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html">NavigationCapture</a> &amp; eve::crowd::Crowd::NavigationCapture::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html">NavigationCapture</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa62a1037a3a98f23de193b941711e511" name="aa62a1037a3a98f23de193b941711e511"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa62a1037a3a98f23de193b941711e511">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html">Crowd::NavigationCapture</a> &amp; eve::crowd::Crowd::NavigationCapture::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1crowd_1_1Crowd_1_1NavigationCapture.html">NavigationCapture</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replace detached facts. </p>
+
+</div>
+</div>
+<a id="a222ae0e335a41bf7ba351667e72d5a74" name="a222ae0e335a41bf7ba351667e72d5a74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a222ae0e335a41bf7ba351667e72d5a74">&#9670;&#160;</a></span>seal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1SnapshotEnvelope.html">SnapshotEnvelope</a> &gt; eve::crowd::Crowd::NavigationCapture::seal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>epoch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#acbdd173177eb4f86203c023106f67a84">Revision</a>&#160;</td>
+          <td class="paramname"><em>revision</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve.html#af5cd4beecd29f95341ebc417b792f16c">SnapshotHashProvider</a> &amp;&#160;</td>
+          <td class="paramname"><em>hash</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Seal complete external work bound by digest to its canonical backend snapshot. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">epoch</td><td>Non-nil joint save identity; revision is nonzero and tick is caller-coordinated. </td></tr>
+    <tr><td class="paramname">hash</td><td>Synchronous injected digest provider; never retained. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Owning <a class="el" href="namespaceeve_1_1crowd.html">eve.crowd</a>-navigation / crowd:navigation v1 envelope; no old owner or pin serialized. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Copies backend/work facts before hash callbacks. Initial v1 limits work to 100K rows. @thread CPU save only; caller synchronizes moves. No graph advancement or live publication. @cost Copies complete backend and external retained work/field data once per explicit save. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>Source and live backends remain unchanged. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="OnnxGpgpu_8cpp.html#a7d1c4feed1318aeb0b96f657d87cd1ab">epoch</a>, <a class="el" href="PluginProject_8cpp.html#a7a993131c9ab1a8b1e0bd06f6993cb0b">hash</a>, <a class="el" href="AudioSourcePreview_8cpp.html#a55dd0dc755bde1067aa82a718ea2288c">revision</a>, and <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>.</p>
+
+</div>
+</div>
+<a id="ad377c18da455cda944fcb3202b2a7c09" name="ad377c18da455cda944fcb3202b2a7c09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad377c18da455cda944fcb3202b2a7c09">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::crowd::Crowd::NavigationCapture::size </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Native work row count; zero after move. </p>
+
+</div>
+</div>
+<a id="a20a7bacd6d26e8e89ca163122c87bf61" name="a20a7bacd6d26e8e89ca163122c87bf61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20a7bacd6d26e8e89ca163122c87bf61">&#9670;&#160;</a></span>validateGoalSets()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::crowd::Crowd::NavigationCapture::validateGoalSets </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const std::vector&lt; <a class="el" href="structeve_1_1crowd_1_1FlowGoal.html">FlowGoal</a> &gt; &gt;&#160;</td>
+          <td class="paramname"><em>sets</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate ordered caller goal sets against all retained plan and lease fields. </p>
+<dl class="section return"><dt>Returns</dt><dd>Count, goal or field mismatch failure; empty/not-yet-started work has no field to compare. @ownership Borrows sets for this call only. @thread CPU inspection; no callbacks or publication. @cost Canonicalizes each retained goal set once per explicit checkpoint admission. </dd></dl>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a381a5786fb507693a9392413ba708bbf" name="a381a5786fb507693a9392413ba708bbf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a381a5786fb507693a9392413ba708bbf">&#9670;&#160;</a></span>Crowd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1crowd_1_1Crowd.html">Crowd</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a038b5049608c3ccb66b7a9163ebedf89" name="a038b5049608c3ccb66b7a9163ebedf89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a038b5049608c3ccb66b7a9163ebedf89">&#9670;&#160;</a></span>RestorePlan</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1crowd_1_1Crowd_1_1RestorePlan.html">RestorePlan</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8ac3ebe40ea81ee151d14870b1548183" name="a8ac3ebe40ea81ee151d14870b1548183"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ac3ebe40ea81ee151d14870b1548183">&#9670;&#160;</a></span>Snapshot</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1crowd_1_1Crowd_1_1Snapshot.html">Snapshot</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/crowd/<a class="el" href="Crowd_8h.html">Crowd.h</a></li>
+<li>src/modules/crowd/<a class="el" href="CrowdNavigationCapture_8cpp.html">CrowdNavigationCapture.cpp</a></li>
+<li>src/modules/crowd/<a class="el" href="CrowdSnapshotPersistence_8cpp.html">CrowdSnapshotPersistence.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,924 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::action::ScriptActionRuntime Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1action.html">action</a></li><li class="navelem"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html">ScriptActionRuntime</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1action_1_1ScriptActionRuntime-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::action::ScriptActionRuntime Class Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owner-thread script façade. Domain rules live on <a class="el" href="classeve_1_1action_1_1ActionRuntime.html" title="Deterministic action lifecycle coordinator.">ActionRuntime</a> / <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html" title="Owner-thread coordinator for grant and activation state.">AbilityRuntime</a> / AbilityAsset.  
+ <a href="classeve_1_1action_1_1ScriptActionRuntime.html#details">More...</a></p>
+
+<p><code>#include &lt;ScriptActionRuntime.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a15e1133c9cca8ae0191982fe81f049f7" id="r_a15e1133c9cca8ae0191982fe81f049f7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a15e1133c9cca8ae0191982fe81f049f7">ScriptActionRuntime</a> ()=default</td></tr>
+<tr class="separator:a15e1133c9cca8ae0191982fe81f049f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a649e2a6106e9742d8afe0b87596ce5a8" id="r_a649e2a6106e9742d8afe0b87596ce5a8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a649e2a6106e9742d8afe0b87596ce5a8">~ScriptActionRuntime</a> ()=default</td></tr>
+<tr class="separator:a649e2a6106e9742d8afe0b87596ce5a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae6febcdf689733f4ca112b160c4204a3" id="r_ae6febcdf689733f4ca112b160c4204a3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#ae6febcdf689733f4ca112b160c4204a3">ScriptActionRuntime</a> (const <a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html">ScriptActionRuntime</a> &amp;)=delete</td></tr>
+<tr class="separator:ae6febcdf689733f4ca112b160c4204a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67a2f57d7e9a0ca67a5df55c04b5490e" id="r_a67a2f57d7e9a0ca67a5df55c04b5490e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html">ScriptActionRuntime</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a67a2f57d7e9a0ca67a5df55c04b5490e">operator=</a> (const <a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html">ScriptActionRuntime</a> &amp;)=delete</td></tr>
+<tr class="separator:a67a2f57d7e9a0ca67a5df55c04b5490e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abdaffe5bad1bc86f889e7cff8d2d20ea" id="r_abdaffe5bad1bc86f889e7cff8d2d20ea"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#abdaffe5bad1bc86f889e7cff8d2d20ea">ScriptActionRuntime</a> (<a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html">ScriptActionRuntime</a> &amp;&amp;)=delete</td></tr>
+<tr class="separator:abdaffe5bad1bc86f889e7cff8d2d20ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0a3968fae9b2fbec5b69cf461b9bae1" id="r_aa0a3968fae9b2fbec5b69cf461b9bae1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html">ScriptActionRuntime</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#aa0a3968fae9b2fbec5b69cf461b9bae1">operator=</a> (<a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html">ScriptActionRuntime</a> &amp;&amp;)=delete</td></tr>
+<tr class="separator:aa0a3968fae9b2fbec5b69cf461b9bae1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6fb14d31036bc5ac91f2c00d5a470e52" id="r_a6fb14d31036bc5ac91f2c00d5a470e52"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a6fb14d31036bc5ac91f2c00d5a470e52">registerAbilityJson</a> (const std::string &amp;abilityJson)</td></tr>
+<tr class="separator:a6fb14d31036bc5ac91f2c00d5a470e52"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a741891e3799feefeb89350ba70c6b635" id="r_a741891e3799feefeb89350ba70c6b635"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a741891e3799feefeb89350ba70c6b635">replaceAbilityJson</a> (const std::string &amp;abilityJson)</td></tr>
+<tr class="separator:a741891e3799feefeb89350ba70c6b635"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aadc8dc0765f2d0aed779abd5fefa492b" id="r_aadc8dc0765f2d0aed779abd5fefa492b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#aadc8dc0765f2d0aed779abd5fefa492b">registerAbilityDefinition</a> (<a class="el" href="structeve_1_1action_1_1AbilityDefinition.html">AbilityDefinition</a> definition)</td></tr>
+<tr class="memdesc:aadc8dc0765f2d0aed779abd5fefa492b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register one owning <a class="el" href="structeve_1_1action_1_1AbilityDefinition.html" title="Canonical immutable-by-convention definition of a grantable ability.">AbilityDefinition</a> built by C++ (e.g. standard combat catalogue).  <br /></td></tr>
+<tr class="separator:aadc8dc0765f2d0aed779abd5fefa492b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ec9f7a41e5a1b8f85b655b78caa7497" id="r_a0ec9f7a41e5a1b8f85b655b78caa7497"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a0ec9f7a41e5a1b8f85b655b78caa7497">replaceAbilityDefinition</a> (<a class="el" href="structeve_1_1action_1_1AbilityDefinition.html">AbilityDefinition</a> definition)</td></tr>
+<tr class="memdesc:a0ec9f7a41e5a1b8f85b655b78caa7497"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace one registered definition for future activations.  <br /></td></tr>
+<tr class="separator:a0ec9f7a41e5a1b8f85b655b78caa7497"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a19ddc4b53bf5567f5bf405b0eaad45bc" id="r_a19ddc4b53bf5567f5bf405b0eaad45bc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a19ddc4b53bf5567f5bf405b0eaad45bc">registerTimelineAbility</a> (const std::string &amp;definitionText, const std::string &amp;timelineJson, float cooldownSeconds, const std::string &amp;instancingText, const std::string &amp;groupText, const std::string &amp;triggerTag)</td></tr>
+<tr class="separator:a19ddc4b53bf5567f5bf405b0eaad45bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a13fb5e305a83b43071ae20f2598aadd1" id="r_a13fb5e305a83b43071ae20f2598aadd1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a13fb5e305a83b43071ae20f2598aadd1">replaceTimelineAbility</a> (const std::string &amp;definitionText, const std::string &amp;timelineJson, float cooldownSeconds, const std::string &amp;instancingText, const std::string &amp;groupText, const std::string &amp;triggerTag)</td></tr>
+<tr class="separator:a13fb5e305a83b43071ae20f2598aadd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a312aad7d1fad22135933f78a28cf07e3" id="r_a312aad7d1fad22135933f78a28cf07e3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a312aad7d1fad22135933f78a28cf07e3">grantAbility</a> (const std::string &amp;ownerId, const std::string &amp;definitionText)</td></tr>
+<tr class="separator:a312aad7d1fad22135933f78a28cf07e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e66e49ffb2ac8d1dd66c6332b1bffb5" id="r_a2e66e49ffb2ac8d1dd66c6332b1bffb5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a2e66e49ffb2ac8d1dd66c6332b1bffb5">revokeAbility</a> (std::int64_t grantValue)</td></tr>
+<tr class="separator:a2e66e49ffb2ac8d1dd66c6332b1bffb5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67c47ddafd1b69ef5c966cad82daa3fd" id="r_a67c47ddafd1b69ef5c966cad82daa3fd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a67c47ddafd1b69ef5c966cad82daa3fd">activateAbility</a> (std::int64_t grantValue, std::int64_t tickValue)</td></tr>
+<tr class="separator:a67c47ddafd1b69ef5c966cad82daa3fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9cfde30b1d931e8cdb0dd18f028eb47a" id="r_a9cfde30b1d931e8cdb0dd18f028eb47a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a9cfde30b1d931e8cdb0dd18f028eb47a">advanceAbilities</a> (std::int64_t tickValue, float seconds)</td></tr>
+<tr class="separator:a9cfde30b1d931e8cdb0dd18f028eb47a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9e3d7795e711f2c6e777abb19084a56e" id="r_a9e3d7795e711f2c6e777abb19084a56e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a9e3d7795e711f2c6e777abb19084a56e">cancelAbility</a> (std::int64_t activationValue, std::int64_t tickValue)</td></tr>
+<tr class="separator:a9e3d7795e711f2c6e777abb19084a56e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab13c32c81615389088a4f34a75be996d" id="r_ab13c32c81615389088a4f34a75be996d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#ab13c32c81615389088a4f34a75be996d">abilityGrant</a> (std::int64_t grantValue) const</td></tr>
+<tr class="separator:ab13c32c81615389088a4f34a75be996d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe0d7ba52cb9294e5660b1326f02e32e" id="r_abe0d7ba52cb9294e5660b1326f02e32e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#abe0d7ba52cb9294e5660b1326f02e32e">matchingAbilities</a> (const std::string &amp;ownerId, const std::string &amp;eventTag) const</td></tr>
+<tr class="separator:abe0d7ba52cb9294e5660b1326f02e32e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2bc5fd0f5181d9ff5a9d4c534a81f58b" id="r_a2bc5fd0f5181d9ff5a9d4c534a81f58b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a2bc5fd0f5181d9ff5a9d4c534a81f58b">submitAction</a> (const std::string &amp;actionIdText, std::int64_t windupNs, std::int64_t activeNs, std::int64_t recoverNs, std::int64_t tickValue)</td></tr>
+<tr class="separator:a2bc5fd0f5181d9ff5a9d4c534a81f58b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aadcf91d5bf77f3b4c47313f57f6af80c" id="r_aadcf91d5bf77f3b4c47313f57f6af80c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#aadcf91d5bf77f3b4c47313f57f6af80c">advanceAction</a> (std::int64_t executionValue, std::int64_t tickValue, float seconds)</td></tr>
+<tr class="separator:aadcf91d5bf77f3b4c47313f57f6af80c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c8c9548605e9b8184179c474bafcd39" id="r_a6c8c9548605e9b8184179c474bafcd39"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a6c8c9548605e9b8184179c474bafcd39">cancelAction</a> (std::int64_t executionValue, std::int64_t tickValue)</td></tr>
+<tr class="separator:a6c8c9548605e9b8184179c474bafcd39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab251e692545b05ab7e9a38bf1c1dcf0f" id="r_ab251e692545b05ab7e9a38bf1c1dcf0f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#ab251e692545b05ab7e9a38bf1c1dcf0f">findAction</a> (std::int64_t executionValue) const</td></tr>
+<tr class="separator:ab251e692545b05ab7e9a38bf1c1dcf0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb4abc1f8009b4442565f09ac8e6fb70" id="r_aeb4abc1f8009b4442565f09ac8e6fb70"><td class="memItemLeft" align="right" valign="top">std::int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#aeb4abc1f8009b4442565f09ac8e6fb70">executionCount</a> () const</td></tr>
+<tr class="separator:aeb4abc1f8009b4442565f09ac8e6fb70"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owner-thread script façade. Domain rules live on <a class="el" href="classeve_1_1action_1_1ActionRuntime.html" title="Deterministic action lifecycle coordinator.">ActionRuntime</a> / <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html" title="Owner-thread coordinator for grant and activation state.">AbilityRuntime</a> / AbilityAsset. </p>
+<p>@ownership Unique; transferred into a Squirrel instance by newRuntime(). @thread Owner/main thread only; not reentrant from callbacks. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a15e1133c9cca8ae0191982fe81f049f7" name="a15e1133c9cca8ae0191982fe81f049f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15e1133c9cca8ae0191982fe81f049f7">&#9670;&#160;</a></span>ScriptActionRuntime() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::action::ScriptActionRuntime::ScriptActionRuntime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a649e2a6106e9742d8afe0b87596ce5a8" name="a649e2a6106e9742d8afe0b87596ce5a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a649e2a6106e9742d8afe0b87596ce5a8">&#9670;&#160;</a></span>~ScriptActionRuntime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::action::ScriptActionRuntime::~ScriptActionRuntime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae6febcdf689733f4ca112b160c4204a3" name="ae6febcdf689733f4ca112b160c4204a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6febcdf689733f4ca112b160c4204a3">&#9670;&#160;</a></span>ScriptActionRuntime() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::action::ScriptActionRuntime::ScriptActionRuntime </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html">ScriptActionRuntime</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abdaffe5bad1bc86f889e7cff8d2d20ea" name="abdaffe5bad1bc86f889e7cff8d2d20ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdaffe5bad1bc86f889e7cff8d2d20ea">&#9670;&#160;</a></span>ScriptActionRuntime() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::action::ScriptActionRuntime::ScriptActionRuntime </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html">ScriptActionRuntime</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ab13c32c81615389088a4f34a75be996d" name="ab13c32c81615389088a4f34a75be996d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab13c32c81615389088a4f34a75be996d">&#9670;&#160;</a></span>abilityGrant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::action::ScriptActionRuntime::abilityGrant </td>
+          <td>(</td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>grantValue</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1action.html#a78815db0ffccfe9b5e92290c591ea979">eve::action::exposeActionScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a67c47ddafd1b69ef5c966cad82daa3fd" name="a67c47ddafd1b69ef5c966cad82daa3fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67c47ddafd1b69ef5c966cad82daa3fd">&#9670;&#160;</a></span>activateAbility()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::action::ScriptActionRuntime::activateAbility </td>
+          <td>(</td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>grantValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>tickValue</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#a286810802396bc13a48ba178c886e7db">eve::action::AbilityRuntime::activate()</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1action.html#a78815db0ffccfe9b5e92290c591ea979">eve::action::exposeActionScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a9cfde30b1d931e8cdb0dd18f028eb47a" name="a9cfde30b1d931e8cdb0dd18f028eb47a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9cfde30b1d931e8cdb0dd18f028eb47a">&#9670;&#160;</a></span>advanceAbilities()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::action::ScriptActionRuntime::advanceAbilities </td>
+          <td>(</td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>tickValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>seconds</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Duration.html#a2c92226d339c430b6a3310a7f72a9c2b">eve::Duration::fromSeconds()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#ab806b1858bb07beaf74ee460a0b9fe06">eve::action::AbilityRuntime::step()</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1action.html#a78815db0ffccfe9b5e92290c591ea979">eve::action::exposeActionScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="aadcf91d5bf77f3b4c47313f57f6af80c" name="aadcf91d5bf77f3b4c47313f57f6af80c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aadcf91d5bf77f3b4c47313f57f6af80c">&#9670;&#160;</a></span>advanceAction()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::action::ScriptActionRuntime::advanceAction </td>
+          <td>(</td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>executionValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>tickValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>seconds</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1action.html#a57a17dcc9ad5f55a7763e54ae9e3f5fe">eve::action::actionPhaseName()</a>, <a class="el" href="classeve_1_1action_1_1ActionRuntime.html#a1c02a40c07cdf2354038eabe74882595">eve::action::ActionRuntime::advance()</a>, <a class="el" href="Coupling3DStep_8cpp.html#abcdfbe97af1ae63e815a492500972673">applied</a>, <a class="el" href="classeve_1_1Duration.html#a2c92226d339c430b6a3310a7f72a9c2b">eve::Duration::fromSeconds()</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1action.html#a78815db0ffccfe9b5e92290c591ea979">eve::action::exposeActionScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a9e3d7795e711f2c6e777abb19084a56e" name="a9e3d7795e711f2c6e777abb19084a56e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e3d7795e711f2c6e777abb19084a56e">&#9670;&#160;</a></span>cancelAbility()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::action::ScriptActionRuntime::cancelAbility </td>
+          <td>(</td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>activationValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>tickValue</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="Coupling3DStep_8cpp.html#abcdfbe97af1ae63e815a492500972673">applied</a>, <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#ad7f5f182863ab670042923b9448f4fb6">eve::action::AbilityRuntime::cancel()</a>, <a class="el" href="McpFrameCapture_8cpp.html#a9a82369b06b23b2d77b9b8a8c491647d">cancelled</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1action.html#a78815db0ffccfe9b5e92290c591ea979">eve::action::exposeActionScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a6c8c9548605e9b8184179c474bafcd39" name="a6c8c9548605e9b8184179c474bafcd39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c8c9548605e9b8184179c474bafcd39">&#9670;&#160;</a></span>cancelAction()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::action::ScriptActionRuntime::cancelAction </td>
+          <td>(</td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>executionValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>tickValue</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="Coupling3DStep_8cpp.html#abcdfbe97af1ae63e815a492500972673">applied</a>, <a class="el" href="classeve_1_1action_1_1ActionRuntime.html#a3b6cce458d1fbdda5187031ed9d91dfc">eve::action::ActionRuntime::cancel()</a>, <a class="el" href="McpFrameCapture_8cpp.html#a9a82369b06b23b2d77b9b8a8c491647d">cancelled</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1action.html#a78815db0ffccfe9b5e92290c591ea979">eve::action::exposeActionScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="aeb4abc1f8009b4442565f09ac8e6fb70" name="aeb4abc1f8009b4442565f09ac8e6fb70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb4abc1f8009b4442565f09ac8e6fb70">&#9670;&#160;</a></span>executionCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::int64_t eve::action::ScriptActionRuntime::executionCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1action_1_1ActionRuntime.html#a8ec470c00d9ffc4af133dddd3941140b">eve::action::ActionRuntime::executionCount()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1action.html#a78815db0ffccfe9b5e92290c591ea979">eve::action::exposeActionScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="ab251e692545b05ab7e9a38bf1c1dcf0f" name="ab251e692545b05ab7e9a38bf1c1dcf0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab251e692545b05ab7e9a38bf1c1dcf0f">&#9670;&#160;</a></span>findAction()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::action::ScriptActionRuntime::findAction </td>
+          <td>(</td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>executionValue</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1action.html#a57a17dcc9ad5f55a7763e54ae9e3f5fe">eve::action::actionPhaseName()</a>, <a class="el" href="RTSAction_8cpp.html#ab2a3fd4744885d2bc07a9c2ae301d59f">execution</a>, <a class="el" href="classeve_1_1action_1_1ActionRuntime.html#a8d0f209208ad53916670dad623cbefd6">eve::action::ActionRuntime::find()</a>, <a class="el" href="VideoDecode_8cpp.html#aa72c2ba63fdaeaa22746299df5e4547a">format</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1action.html#a78815db0ffccfe9b5e92290c591ea979">eve::action::exposeActionScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a312aad7d1fad22135933f78a28cf07e3" name="a312aad7d1fad22135933f78a28cf07e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a312aad7d1fad22135933f78a28cf07e3">&#9670;&#160;</a></span>grantAbility()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::action::ScriptActionRuntime::grantAbility </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>ownerId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>definitionText</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#acf13be28c15046ae96036af51af729f2">eve::action::AbilityRuntime::grant()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, and <a class="el" href="classeve_1_1LogicalId.html#a3d7ec7fe9744fb14a31f90d7759de528">eve::LogicalId::parse()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1action.html#a78815db0ffccfe9b5e92290c591ea979">eve::action::exposeActionScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="abe0d7ba52cb9294e5660b1326f02e32e" name="abe0d7ba52cb9294e5660b1326f02e32e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe0d7ba52cb9294e5660b1326f02e32e">&#9670;&#160;</a></span>matchingAbilities()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::action::ScriptActionRuntime::matchingAbilities </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>ownerId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>eventTag</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1tags.html#a043473e87829eb9c3c70e3c6b363d4fc">eve::tags::isValidGameplayTagName()</a>, <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#ad3634edf3b40b00ffb3b289c84693b18">eve::action::AbilityRuntime::matchingGrants()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1action.html#a78815db0ffccfe9b5e92290c591ea979">eve::action::exposeActionScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a67a2f57d7e9a0ca67a5df55c04b5490e" name="a67a2f57d7e9a0ca67a5df55c04b5490e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67a2f57d7e9a0ca67a5df55c04b5490e">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html">ScriptActionRuntime</a> &amp; eve::action::ScriptActionRuntime::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html">ScriptActionRuntime</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa0a3968fae9b2fbec5b69cf461b9bae1" name="aa0a3968fae9b2fbec5b69cf461b9bae1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0a3968fae9b2fbec5b69cf461b9bae1">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html">ScriptActionRuntime</a> &amp; eve::action::ScriptActionRuntime::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html">ScriptActionRuntime</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aadc8dc0765f2d0aed779abd5fefa492b" name="aadc8dc0765f2d0aed779abd5fefa492b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aadc8dc0765f2d0aed779abd5fefa492b">&#9670;&#160;</a></span>registerAbilityDefinition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::action::ScriptActionRuntime::registerAbilityDefinition </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1action_1_1AbilityDefinition.html">AbilityDefinition</a>&#160;</td>
+          <td class="paramname"><em>definition</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Register one owning <a class="el" href="structeve_1_1action_1_1AbilityDefinition.html" title="Canonical immutable-by-convention definition of a grantable ability.">AbilityDefinition</a> built by C++ (e.g. standard combat catalogue). </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Script hosts normally use registerAbilityJson / registerTimelineAbility instead. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#a936858263c832c001c948a7b15e6b635">eve::action::AbilityRuntime::registerDefinition()</a>.</p>
+
+</div>
+</div>
+<a id="a6fb14d31036bc5ac91f2c00d5a470e52" name="a6fb14d31036bc5ac91f2c00d5a470e52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fb14d31036bc5ac91f2c00d5a470e52">&#9670;&#160;</a></span>registerAbilityJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::action::ScriptActionRuntime::registerAbilityJson </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>abilityJson</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1action.html#a78815db0ffccfe9b5e92290c591ea979">eve::action::exposeActionScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a19ddc4b53bf5567f5bf405b0eaad45bc" name="a19ddc4b53bf5567f5bf405b0eaad45bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19ddc4b53bf5567f5bf405b0eaad45bc">&#9670;&#160;</a></span>registerTimelineAbility()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::action::ScriptActionRuntime::registerTimelineAbility </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>definitionText</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>timelineJson</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>cooldownSeconds</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>instancingText</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>groupText</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>triggerTag</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1action.html#a78815db0ffccfe9b5e92290c591ea979">eve::action::exposeActionScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a0ec9f7a41e5a1b8f85b655b78caa7497" name="a0ec9f7a41e5a1b8f85b655b78caa7497"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ec9f7a41e5a1b8f85b655b78caa7497">&#9670;&#160;</a></span>replaceAbilityDefinition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::action::ScriptActionRuntime::replaceAbilityDefinition </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1action_1_1AbilityDefinition.html">AbilityDefinition</a>&#160;</td>
+          <td class="paramname"><em>definition</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace one registered definition for future activations. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#abdfa366d92da0ebefa5f63d767f88410">eve::action::AbilityRuntime::replaceDefinition()</a>.</p>
+
+</div>
+</div>
+<a id="a741891e3799feefeb89350ba70c6b635" name="a741891e3799feefeb89350ba70c6b635"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a741891e3799feefeb89350ba70c6b635">&#9670;&#160;</a></span>replaceAbilityJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::action::ScriptActionRuntime::replaceAbilityJson </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>abilityJson</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1action.html#a78815db0ffccfe9b5e92290c591ea979">eve::action::exposeActionScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a13fb5e305a83b43071ae20f2598aadd1" name="a13fb5e305a83b43071ae20f2598aadd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13fb5e305a83b43071ae20f2598aadd1">&#9670;&#160;</a></span>replaceTimelineAbility()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::action::ScriptActionRuntime::replaceTimelineAbility </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>definitionText</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>timelineJson</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>cooldownSeconds</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>instancingText</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>groupText</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>triggerTag</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1action.html#a78815db0ffccfe9b5e92290c591ea979">eve::action::exposeActionScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a2e66e49ffb2ac8d1dd66c6332b1bffb5" name="a2e66e49ffb2ac8d1dd66c6332b1bffb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e66e49ffb2ac8d1dd66c6332b1bffb5">&#9670;&#160;</a></span>revokeAbility()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::action::ScriptActionRuntime::revokeAbility </td>
+          <td>(</td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>grantValue</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#a7fb87c99c9e51db799dcfa84230d65b2">eve::action::AbilityRuntime::revoke()</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1action.html#a78815db0ffccfe9b5e92290c591ea979">eve::action::exposeActionScriptBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a2bc5fd0f5181d9ff5a9d4c534a81f58b" name="a2bc5fd0f5181d9ff5a9d4c534a81f58b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bc5fd0f5181d9ff5a9d4c534a81f58b">&#9670;&#160;</a></span>submitAction()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Value.html">Value</a> &gt; eve::action::ScriptActionRuntime::submitAction </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>actionIdText</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>windupNs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>activeNs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>recoverNs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>tickValue</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1action_1_1ActionRequest.html#a45e8e52dd21f3469bdfe4f162041c3f5">eve::action::ActionRequest::actionId</a>, <a class="el" href="Coupling3DStep_8cpp.html#abcdfbe97af1ae63e815a492500972673">applied</a>, <a class="el" href="classeve_1_1Duration.html#a3623bb018fddaebe73fe6646d1ea3ebe">eve::Duration::fromNanoseconds()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1LogicalId.html#a3d7ec7fe9744fb14a31f90d7759de528">eve::LogicalId::parse()</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="classeve_1_1action_1_1ActionRuntime.html#af2517d367f9de4651124e9f2f9bfc938">eve::action::ActionRuntime::submit()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1action.html#a78815db0ffccfe9b5e92290c591ea979">eve::action::exposeActionScriptBindings()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/action/<a class="el" href="ScriptActionRuntime_8h.html">ScriptActionRuntime.h</a></li>
+<li>src/modules/action/<a class="el" href="ScriptActionRuntime_8cpp.html">ScriptActionRuntime.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

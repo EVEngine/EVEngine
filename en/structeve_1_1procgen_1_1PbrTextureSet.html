@@ -1,0 +1,724 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::PbrTextureSet Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html">PbrTextureSet</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1procgen_1_1PbrTextureSet-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::PbrTextureSet Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning metallic-roughness PBR map set; destruction releases all maps. Image accessors return borrows valid until <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a6c633f9ca902dc98c41912080a367b96" title="Deletes all maps and nulls the pointers (defined in PbrMaterial.cpp).">destroy()</a> or set destruction; callers must not delete individual images. Maps share one pixel/UV domain; pigment may vary independently of the physical displacement field. @thread Mutable maps require caller synchronization; no callbacks are invoked.  
+ <a href="structeve_1_1procgen_1_1PbrTextureSet.html#details">More...</a></p>
+
+<p><code>#include &lt;PbrMaterial.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a38eb1e1f056415bd07ace4e3f7860eec" id="r_a38eb1e1f056415bd07ace4e3f7860eec"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a38eb1e1f056415bd07ace4e3f7860eec">PbrTextureSet</a> ()=default</td></tr>
+<tr class="memdesc:a38eb1e1f056415bd07ace4e3f7860eec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an empty owning map set.  <br /></td></tr>
+<tr class="separator:a38eb1e1f056415bd07ace4e3f7860eec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f63ed66f660b6a19832e3965f3e96eb" id="r_a3f63ed66f660b6a19832e3965f3e96eb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a3f63ed66f660b6a19832e3965f3e96eb">PbrTextureSet</a> (const <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html">PbrTextureSet</a> &amp;)=delete</td></tr>
+<tr class="separator:a3f63ed66f660b6a19832e3965f3e96eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa6325b74aa94a43358787e7baa27280" id="r_afa6325b74aa94a43358787e7baa27280"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html">PbrTextureSet</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#afa6325b74aa94a43358787e7baa27280">operator=</a> (const <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html">PbrTextureSet</a> &amp;)=delete</td></tr>
+<tr class="separator:afa6325b74aa94a43358787e7baa27280"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4734a22eb52d2276a43156713998c66a" id="r_a4734a22eb52d2276a43156713998c66a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a4734a22eb52d2276a43156713998c66a">~PbrTextureSet</a> ()</td></tr>
+<tr class="memdesc:a4734a22eb52d2276a43156713998c66a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases all generated maps when the owning set is destroyed.  <br /></td></tr>
+<tr class="separator:a4734a22eb52d2276a43156713998c66a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b8fb3b3ad71f2872a85e3e95b5feaf9" id="r_a1b8fb3b3ad71f2872a85e3e95b5feaf9"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a1b8fb3b3ad71f2872a85e3e95b5feaf9">getTransmission</a> () const</td></tr>
+<tr class="memdesc:a1b8fb3b3ad71f2872a85e3e95b5feaf9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return optical transmission, independent of alpha coverage.  <br /></td></tr>
+<tr class="separator:a1b8fb3b3ad71f2872a85e3e95b5feaf9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef2a77872c5f6e0a0fb3333ff2f111e7" id="r_aef2a77872c5f6e0a0fb3333ff2f111e7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#aef2a77872c5f6e0a0fb3333ff2f111e7">getIor</a> () const</td></tr>
+<tr class="memdesc:aef2a77872c5f6e0a0fb3333ff2f111e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return dielectric index of refraction.  <br /></td></tr>
+<tr class="separator:aef2a77872c5f6e0a0fb3333ff2f111e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c129da54f168cae9c28c0c7a00ce4d4" id="r_a8c129da54f168cae9c28c0c7a00ce4d4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a8c129da54f168cae9c28c0c7a00ce4d4">getAlbedo</a> () const</td></tr>
+<tr class="memdesc:a8c129da54f168cae9c28c0c7a00ce4d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the generated albedo image.  <br /></td></tr>
+<tr class="separator:a8c129da54f168cae9c28c0c7a00ce4d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82c4edf591f13fda833d3f5bec87ee42" id="r_a82c4edf591f13fda833d3f5bec87ee42"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a82c4edf591f13fda833d3f5bec87ee42">getNormal</a> () const</td></tr>
+<tr class="memdesc:a82c4edf591f13fda833d3f5bec87ee42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the generated normal image.  <br /></td></tr>
+<tr class="separator:a82c4edf591f13fda833d3f5bec87ee42"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a068066fce8737aa49a222f2234c4669d" id="r_a068066fce8737aa49a222f2234c4669d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a068066fce8737aa49a222f2234c4669d">getRoughness</a> () const</td></tr>
+<tr class="memdesc:a068066fce8737aa49a222f2234c4669d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the generated roughness image.  <br /></td></tr>
+<tr class="separator:a068066fce8737aa49a222f2234c4669d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a83e71e3c3ae960c852f89ff26d81192c" id="r_a83e71e3c3ae960c852f89ff26d81192c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a83e71e3c3ae960c852f89ff26d81192c">getMetallic</a> () const</td></tr>
+<tr class="memdesc:a83e71e3c3ae960c852f89ff26d81192c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the generated metallic image.  <br /></td></tr>
+<tr class="separator:a83e71e3c3ae960c852f89ff26d81192c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abaace91d41e679e17ffae7d7c436c52a" id="r_abaace91d41e679e17ffae7d7c436c52a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#abaace91d41e679e17ffae7d7c436c52a">getHeight</a> () const</td></tr>
+<tr class="memdesc:abaace91d41e679e17ffae7d7c436c52a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the generated height image.  <br /></td></tr>
+<tr class="separator:abaace91d41e679e17ffae7d7c436c52a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aac9e3838ea2e0fa194aa9f28b5656e36" id="r_aac9e3838ea2e0fa194aa9f28b5656e36"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#aac9e3838ea2e0fa194aa9f28b5656e36">getAo</a> () const</td></tr>
+<tr class="memdesc:aac9e3838ea2e0fa194aa9f28b5656e36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the generated ambient-occlusion image.  <br /></td></tr>
+<tr class="separator:aac9e3838ea2e0fa194aa9f28b5656e36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c633f9ca902dc98c41912080a367b96" id="r_a6c633f9ca902dc98c41912080a367b96"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a6c633f9ca902dc98c41912080a367b96">destroy</a> ()</td></tr>
+<tr class="memdesc:a6c633f9ca902dc98c41912080a367b96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deletes all maps and nulls the pointers (defined in <a class="el" href="PbrMaterial_8cpp.html">PbrMaterial.cpp</a>).  <br /></td></tr>
+<tr class="separator:a6c633f9ca902dc98c41912080a367b96"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:af028e0a25a05ca45487984b1821855ca" id="r_af028e0a25a05ca45487984b1821855ca"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#af028e0a25a05ca45487984b1821855ca">transmission</a> = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:af028e0a25a05ca45487984b1821855ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Optical transmission [0,1]; consumers must opt into transmission shading.  <br /></td></tr>
+<tr class="separator:af028e0a25a05ca45487984b1821855ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4be9ca35d724df65845fc0fffcc14dec" id="r_a4be9ca35d724df65845fc0fffcc14dec"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a4be9ca35d724df65845fc0fffcc14dec">ior</a> = 1.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:a4be9ca35d724df65845fc0fffcc14dec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dielectric index of refraction; independent of alpha coverage.  <br /></td></tr>
+<tr class="separator:a4be9ca35d724df65845fc0fffcc14dec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae4842221ab15c35e92f9a8703df7bfc4" id="r_ae4842221ab15c35e92f9a8703df7bfc4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#ae4842221ab15c35e92f9a8703df7bfc4">albedo</a> = nullptr</td></tr>
+<tr class="separator:ae4842221ab15c35e92f9a8703df7bfc4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a718a6eefa765f215933c9c2de35f2ef7" id="r_a718a6eefa765f215933c9c2de35f2ef7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a718a6eefa765f215933c9c2de35f2ef7">normal</a> = nullptr</td></tr>
+<tr class="separator:a718a6eefa765f215933c9c2de35f2ef7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aefb54fffd7011a2340f91aeef942f523" id="r_aefb54fffd7011a2340f91aeef942f523"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#aefb54fffd7011a2340f91aeef942f523">roughness</a> = nullptr</td></tr>
+<tr class="separator:aefb54fffd7011a2340f91aeef942f523"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af61158b32dd54f2681e913e384892f0b" id="r_af61158b32dd54f2681e913e384892f0b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#af61158b32dd54f2681e913e384892f0b">metallic</a> = nullptr</td></tr>
+<tr class="separator:af61158b32dd54f2681e913e384892f0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab852c5a1fe1355adbee446a410083ce4" id="r_ab852c5a1fe1355adbee446a410083ce4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#ab852c5a1fe1355adbee446a410083ce4">height</a> = nullptr</td></tr>
+<tr class="separator:ab852c5a1fe1355adbee446a410083ce4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4e56a2a881e498908a33fffa4ca0855" id="r_ad4e56a2a881e498908a33fffa4ca0855"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#ad4e56a2a881e498908a33fffa4ca0855">ao</a> = nullptr</td></tr>
+<tr class="separator:ad4e56a2a881e498908a33fffa4ca0855"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning metallic-roughness PBR map set; destruction releases all maps. Image accessors return borrows valid until <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a6c633f9ca902dc98c41912080a367b96" title="Deletes all maps and nulls the pointers (defined in PbrMaterial.cpp).">destroy()</a> or set destruction; callers must not delete individual images. Maps share one pixel/UV domain; pigment may vary independently of the physical displacement field. @thread Mutable maps require caller synchronization; no callbacks are invoked. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a38eb1e1f056415bd07ace4e3f7860eec" name="a38eb1e1f056415bd07ace4e3f7860eec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38eb1e1f056415bd07ace4e3f7860eec">&#9670;&#160;</a></span>PbrTextureSet() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::procgen::PbrTextureSet::PbrTextureSet </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct an empty owning map set. </p>
+
+</div>
+</div>
+<a id="a3f63ed66f660b6a19832e3965f3e96eb" name="a3f63ed66f660b6a19832e3965f3e96eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f63ed66f660b6a19832e3965f3e96eb">&#9670;&#160;</a></span>PbrTextureSet() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::procgen::PbrTextureSet::PbrTextureSet </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html">PbrTextureSet</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4734a22eb52d2276a43156713998c66a" name="a4734a22eb52d2276a43156713998c66a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4734a22eb52d2276a43156713998c66a">&#9670;&#160;</a></span>~PbrTextureSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::procgen::PbrTextureSet::~PbrTextureSet </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Releases all generated maps when the owning set is destroyed. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a6c633f9ca902dc98c41912080a367b96">destroy()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a6c633f9ca902dc98c41912080a367b96" name="a6c633f9ca902dc98c41912080a367b96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c633f9ca902dc98c41912080a367b96">&#9670;&#160;</a></span>destroy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::PbrTextureSet::destroy </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Deletes all maps and nulls the pointers (defined in <a class="el" href="PbrMaterial_8cpp.html">PbrMaterial.cpp</a>). </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#ae4842221ab15c35e92f9a8703df7bfc4">albedo</a>, <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#ad4e56a2a881e498908a33fffa4ca0855">ao</a>, <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#ab852c5a1fe1355adbee446a410083ce4">height</a>, <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#af61158b32dd54f2681e913e384892f0b">metallic</a>, <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a718a6eefa765f215933c9c2de35f2ef7">normal</a>, and <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#aefb54fffd7011a2340f91aeef942f523">roughness</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a76dea2ff637560b0d41622d74dee9b13">eve::procgen::exposePbrMaterial()</a>, and <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a4734a22eb52d2276a43156713998c66a">~PbrTextureSet()</a>.</p>
+
+</div>
+</div>
+<a id="a8c129da54f168cae9c28c0c7a00ce4d4" name="a8c129da54f168cae9c28c0c7a00ce4d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c129da54f168cae9c28c0c7a00ce4d4">&#9670;&#160;</a></span>getAlbedo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> * eve::procgen::PbrTextureSet::getAlbedo </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the generated albedo image. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed image. </dd></dl>
+
+<p class="reference">References <a class="el" href="DecalAttackVfx_8cpp.html#a899871882586e1cb83f5b303c42f2b98">albedo</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a76dea2ff637560b0d41622d74dee9b13">eve::procgen::exposePbrMaterial()</a>.</p>
+
+</div>
+</div>
+<a id="aac9e3838ea2e0fa194aa9f28b5656e36" name="aac9e3838ea2e0fa194aa9f28b5656e36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac9e3838ea2e0fa194aa9f28b5656e36">&#9670;&#160;</a></span>getAo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> * eve::procgen::PbrTextureSet::getAo </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the generated ambient-occlusion image. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed image. </dd></dl>
+
+<p class="reference">References <a class="el" href="BuiltinTextures_8cpp.html#aca507ba81530dbefe708ee3e936880a3">ao</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a76dea2ff637560b0d41622d74dee9b13">eve::procgen::exposePbrMaterial()</a>.</p>
+
+</div>
+</div>
+<a id="abaace91d41e679e17ffae7d7c436c52a" name="abaace91d41e679e17ffae7d7c436c52a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abaace91d41e679e17ffae7d7c436c52a">&#9670;&#160;</a></span>getHeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> * eve::procgen::PbrTextureSet::getHeight </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the generated height image. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed image. </dd></dl>
+
+<p class="reference">References <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a76dea2ff637560b0d41622d74dee9b13">eve::procgen::exposePbrMaterial()</a>.</p>
+
+</div>
+</div>
+<a id="aef2a77872c5f6e0a0fb3333ff2f111e7" name="aef2a77872c5f6e0a0fb3333ff2f111e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef2a77872c5f6e0a0fb3333ff2f111e7">&#9670;&#160;</a></span>getIor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::PbrTextureSet::getIor </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return dielectric index of refraction. </p>
+<dl class="section return"><dt>Returns</dt><dd>Dimensionless index. </dd></dl>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a76dea2ff637560b0d41622d74dee9b13">eve::procgen::exposePbrMaterial()</a>.</p>
+
+</div>
+</div>
+<a id="a83e71e3c3ae960c852f89ff26d81192c" name="a83e71e3c3ae960c852f89ff26d81192c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83e71e3c3ae960c852f89ff26d81192c">&#9670;&#160;</a></span>getMetallic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> * eve::procgen::PbrTextureSet::getMetallic </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the generated metallic image. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed image. </dd></dl>
+
+<p class="reference">References <a class="el" href="ModelRenderer_8cpp.html#abf199fccc6834e86bd7ca4693eba27bb">metallic</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a76dea2ff637560b0d41622d74dee9b13">eve::procgen::exposePbrMaterial()</a>.</p>
+
+</div>
+</div>
+<a id="a82c4edf591f13fda833d3f5bec87ee42" name="a82c4edf591f13fda833d3f5bec87ee42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82c4edf591f13fda833d3f5bec87ee42">&#9670;&#160;</a></span>getNormal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> * eve::procgen::PbrTextureSet::getNormal </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the generated normal image. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed image. </dd></dl>
+
+<p class="reference">References <a class="el" href="ModelRenderer_8cpp.html#a7fc298ed6f70a0822720769c13216978">normal</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a76dea2ff637560b0d41622d74dee9b13">eve::procgen::exposePbrMaterial()</a>.</p>
+
+</div>
+</div>
+<a id="a068066fce8737aa49a222f2234c4669d" name="a068066fce8737aa49a222f2234c4669d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a068066fce8737aa49a222f2234c4669d">&#9670;&#160;</a></span>getRoughness()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a> * eve::procgen::PbrTextureSet::getRoughness </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the generated roughness image. </p>
+<dl class="section return"><dt>Returns</dt><dd>Borrowed image. </dd></dl>
+
+<p class="reference">References <a class="el" href="ModelRenderer_8cpp.html#a2c76422d3e436164284a7dba0b8a9cc4">roughness</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a76dea2ff637560b0d41622d74dee9b13">eve::procgen::exposePbrMaterial()</a>.</p>
+
+</div>
+</div>
+<a id="a1b8fb3b3ad71f2872a85e3e95b5feaf9" name="a1b8fb3b3ad71f2872a85e3e95b5feaf9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b8fb3b3ad71f2872a85e3e95b5feaf9">&#9670;&#160;</a></span>getTransmission()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::PbrTextureSet::getTransmission </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return optical transmission, independent of alpha coverage. </p>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="classeve_1_1Value.html" title="The canonical owning dynamic value used by data-facing protocols.">Value</a> in [0,1]. </dd></dl>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen.html#a76dea2ff637560b0d41622d74dee9b13">eve::procgen::exposePbrMaterial()</a>.</p>
+
+</div>
+</div>
+<a id="afa6325b74aa94a43358787e7baa27280" name="afa6325b74aa94a43358787e7baa27280"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa6325b74aa94a43358787e7baa27280">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html">PbrTextureSet</a> &amp; eve::procgen::PbrTextureSet::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html">PbrTextureSet</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="ae4842221ab15c35e92f9a8703df7bfc4" name="ae4842221ab15c35e92f9a8703df7bfc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4842221ab15c35e92f9a8703df7bfc4">&#9670;&#160;</a></span>albedo</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a>* eve::procgen::PbrTextureSet::albedo = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a6c633f9ca902dc98c41912080a367b96">destroy()</a>.</p>
+
+</div>
+</div>
+<a id="ad4e56a2a881e498908a33fffa4ca0855" name="ad4e56a2a881e498908a33fffa4ca0855"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4e56a2a881e498908a33fffa4ca0855">&#9670;&#160;</a></span>ao</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a>* eve::procgen::PbrTextureSet::ao = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a6c633f9ca902dc98c41912080a367b96">destroy()</a>.</p>
+
+</div>
+</div>
+<a id="ab852c5a1fe1355adbee446a410083ce4" name="ab852c5a1fe1355adbee446a410083ce4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab852c5a1fe1355adbee446a410083ce4">&#9670;&#160;</a></span>height</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a>* eve::procgen::PbrTextureSet::height = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a6c633f9ca902dc98c41912080a367b96">destroy()</a>.</p>
+
+</div>
+</div>
+<a id="a4be9ca35d724df65845fc0fffcc14dec" name="a4be9ca35d724df65845fc0fffcc14dec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4be9ca35d724df65845fc0fffcc14dec">&#9670;&#160;</a></span>ior</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::PbrTextureSet::ior = 1.5<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Dielectric index of refraction; independent of alpha coverage. </p>
+
+</div>
+</div>
+<a id="af61158b32dd54f2681e913e384892f0b" name="af61158b32dd54f2681e913e384892f0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af61158b32dd54f2681e913e384892f0b">&#9670;&#160;</a></span>metallic</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a>* eve::procgen::PbrTextureSet::metallic = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a6c633f9ca902dc98c41912080a367b96">destroy()</a>.</p>
+
+</div>
+</div>
+<a id="a718a6eefa765f215933c9c2de35f2ef7" name="a718a6eefa765f215933c9c2de35f2ef7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a718a6eefa765f215933c9c2de35f2ef7">&#9670;&#160;</a></span>normal</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a>* eve::procgen::PbrTextureSet::normal = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a6c633f9ca902dc98c41912080a367b96">destroy()</a>.</p>
+
+</div>
+</div>
+<a id="aefb54fffd7011a2340f91aeef942f523" name="aefb54fffd7011a2340f91aeef942f523"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefb54fffd7011a2340f91aeef942f523">&#9670;&#160;</a></span>roughness</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1image_1_1ImageData.html">image::ImageData</a>* eve::procgen::PbrTextureSet::roughness = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1procgen_1_1PbrTextureSet.html#a6c633f9ca902dc98c41912080a367b96">destroy()</a>.</p>
+
+</div>
+</div>
+<a id="af028e0a25a05ca45487984b1821855ca" name="af028e0a25a05ca45487984b1821855ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af028e0a25a05ca45487984b1821855ca">&#9670;&#160;</a></span>transmission</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::procgen::PbrTextureSet::transmission = 0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Optical transmission [0,1]; consumers must opt into transmission shading. </p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following files:<ul>
+<li>src/modules/procgen/texture/<a class="el" href="PbrMaterial_8h.html">PbrMaterial.h</a></li>
+<li>src/modules/procgen/texture/<a class="el" href="PbrMaterial_8cpp.html">PbrMaterial.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

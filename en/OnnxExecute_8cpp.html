@@ -1,0 +1,289 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/tensor/OnnxExecute.cpp File Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_782bbf0976eacdfd5fcf4a27f0d60777.html">tensor</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">OnnxExecute.cpp File Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;array&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;numeric&gt;</code><br />
+<code>#include &lt;set&gt;</code><br />
+<code>#include &lt;sstream&gt;</code><br />
+<code>#include &quot;<a class="el" href="AffineQuant_8h.html">tensor/AffineQuant.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="CpuKernels_8h.html">tensor/CpuKernels.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="OnnxGpuKernels_8h.html">tensor/OnnxGpuKernels.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="OnnxInternal_8h.html">tensor/OnnxInternal.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Tensor_8h.html">tensor/Tensor.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1tensor" id="r_namespaceeve_1_1tensor"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor.html">eve::tensor</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1tensor_1_1onnx__detail" id="r_namespaceeve_1_1tensor_1_1onnx__detail"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html">eve::tensor::onnx_detail</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ab04b5a272b1edcfad7e192e82a915359" id="r_ab04b5a272b1edcfad7e192e82a915359"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#ab04b5a272b1edcfad7e192e82a915359">eve::tensor::onnx_detail::isSupported</a> (const <a class="el" href="structeve_1_1tensor_1_1onnx__detail_1_1Node.html">Node</a> &amp;<a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>)</td></tr>
+<tr class="memdesc:ab04b5a272b1edcfad7e192e82a915359"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when supported.  <br /></td></tr>
+<tr class="separator:ab04b5a272b1edcfad7e192e82a915359"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af9cad7f4ddadb884e9619e15dacd3385" id="r_af9cad7f4ddadb884e9619e15dacd3385"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1tensor_1_1onnx__detail_1_1RuntimeTensor.html">RuntimeTensor</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#af9cad7f4ddadb884e9619e15dacd3385">eve::tensor::onnx_detail::execute</a> (const <a class="el" href="structeve_1_1tensor_1_1onnx__detail_1_1Node.html">Node</a> &amp;<a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, const std::vector&lt; const <a class="el" href="structeve_1_1tensor_1_1onnx__detail_1_1RuntimeTensor.html">RuntimeTensor</a> * &gt; &amp;<a class="el" href="GridGraph_8cpp.html#a0bf444cb227a40151be0b5220b5b92bf">inputs</a>, <a class="el" href="classeve_1_1tensor_1_1OnnxCompute.html">OnnxCompute</a> *<a class="el" href="OnnxQuant_8cpp.html#a1929a447701caf6c637dbe4ec60e8a57">compute</a>=nullptr)</td></tr>
+<tr class="memdesc:af9cad7f4ddadb884e9619e15dacd3385"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute.  <br /></td></tr>
+<tr class="separator:af9cad7f4ddadb884e9619e15dacd3385"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79ec22c457eba7d714facfa8d6e9931c" id="r_a79ec22c457eba7d714facfa8d6e9931c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#a79ec22c457eba7d714facfa8d6e9931c">eve::tensor::onnx_detail::gpuMatmul</a> (<a class="el" href="classeve_1_1tensor_1_1OnnxCompute.html">OnnxCompute</a> &amp;<a class="el" href="GraphicsInternal_8h.html#a06dd41ecb2d0928d25f7c8180156197f">device</a>, <a class="el" href="structeve_1_1tensor_1_1affine_1_1ByteView.html">affine::ByteView</a> <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="structeve_1_1tensor_1_1affine_1_1ByteView.html">affine::ByteView</a> <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, size_t <a class="el" href="ActionGuidePack_8cpp.html#ac92982379801b37a18b5ef8cccba0e6b">m</a>, size_t <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, size_t <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, int <a class="el" href="HealingBloom_8cpp.html#a9d8d973bb53fc6f8b61c92a7d1178080">az</a>, std::span&lt; const int32_t &gt; bz)</td></tr>
+<tr class="memdesc:a79ec22c457eba7d714facfa8d6e9931c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gpu matmul.  <br /></td></tr>
+<tr class="separator:a79ec22c457eba7d714facfa8d6e9931c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f38812536dfc70da5e40710216cc17d" id="r_a3f38812536dfc70da5e40710216cc17d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#a3f38812536dfc70da5e40710216cc17d">eve::tensor::onnx_detail::gpuConv</a> (<a class="el" href="classeve_1_1tensor_1_1OnnxCompute.html">OnnxCompute</a> &amp;<a class="el" href="GraphicsInternal_8h.html#a06dd41ecb2d0928d25f7c8180156197f">device</a>, <a class="el" href="structeve_1_1tensor_1_1affine_1_1ByteView.html">affine::ByteView</a> <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="structeve_1_1tensor_1_1affine_1_1ByteView.html">affine::ByteView</a> <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>, const <a class="el" href="structeve_1_1tensor_1_1affine_1_1ConvShape.html">affine::ConvShape</a> &amp;<a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, int xz, std::span&lt; const int32_t &gt; <a class="el" href="PortableWorldSnapshot_8cpp.html#a3cc50c2a8b1ca44e2cd5c4ed748c610a">wz</a>)</td></tr>
+<tr class="memdesc:a3f38812536dfc70da5e40710216cc17d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gpu conv.  <br /></td></tr>
+<tr class="separator:a3f38812536dfc70da5e40710216cc17d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afde3cefa77f2fa31069ee97c2d5d5d83" id="r_afde3cefa77f2fa31069ee97c2d5d5d83"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1tensor_1_1OnnxBuffer.html">OnnxBuffer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#afde3cefa77f2fa31069ee97c2d5d5d83">eve::tensor::onnx_detail::enqueueInteger</a> (<a class="el" href="classeve_1_1tensor_1_1OnnxCompute.html">OnnxCompute</a> &amp;<a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, const std::string &amp;<a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="structeve_1_1tensor_1_1OnnxBuffer.html">OnnxBuffer</a> <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="structeve_1_1tensor_1_1OnnxBuffer.html">OnnxBuffer</a> <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, std::span&lt; const int32_t &gt; <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, size_t <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, size_t terms)</td></tr>
+<tr class="separator:afde3cefa77f2fa31069ee97c2d5d5d83"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab01246c2a8bd6e997052a249674f5cfc" id="r_ab01246c2a8bd6e997052a249674f5cfc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1tensor_1_1OnnxBuffer.html">OnnxBuffer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#ab01246c2a8bd6e997052a249674f5cfc">eve::tensor::onnx_detail::gpuMatmulResident</a> (<a class="el" href="classeve_1_1tensor_1_1OnnxCompute.html">OnnxCompute</a> &amp;, <a class="el" href="structeve_1_1tensor_1_1OnnxBuffer.html">OnnxBuffer</a>, <a class="el" href="structeve_1_1tensor_1_1OnnxBuffer.html">OnnxBuffer</a>, bool, bool, size_t, size_t, size_t, int, std::span&lt; const int32_t &gt;, size_t bOffset=0)</td></tr>
+<tr class="memdesc:ab01246c2a8bd6e997052a249674f5cfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gpu matmul resident.  <br /></td></tr>
+<tr class="separator:ab01246c2a8bd6e997052a249674f5cfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09b273f1588fd6b03c9987d995f5d040" id="r_a09b273f1588fd6b03c9987d995f5d040"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1tensor_1_1OnnxBuffer.html">OnnxBuffer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#a09b273f1588fd6b03c9987d995f5d040">eve::tensor::onnx_detail::gpuConvResident</a> (<a class="el" href="classeve_1_1tensor_1_1OnnxCompute.html">OnnxCompute</a> &amp;, <a class="el" href="structeve_1_1tensor_1_1OnnxBuffer.html">OnnxBuffer</a>, <a class="el" href="structeve_1_1tensor_1_1OnnxBuffer.html">OnnxBuffer</a>, bool, bool, const <a class="el" href="structeve_1_1tensor_1_1affine_1_1ConvShape.html">affine::ConvShape</a> &amp;, int, std::span&lt; const int32_t &gt;)</td></tr>
+<tr class="memdesc:a09b273f1588fd6b03c9987d995f5d040"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gpu conv resident.  <br /></td></tr>
+<tr class="separator:a09b273f1588fd6b03c9987d995f5d040"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afaf2f7b8fd302edc508943a545a5ec73" id="r_afaf2f7b8fd302edc508943a545a5ec73"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::vector&lt; <a class="el" href="structeve_1_1tensor_1_1onnx__detail_1_1RuntimeTensor.html">RuntimeTensor</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#afaf2f7b8fd302edc508943a545a5ec73">eve::tensor::onnx_detail::executeIndex</a> (const <a class="el" href="structeve_1_1tensor_1_1onnx__detail_1_1Node.html">Node</a> &amp;, const std::vector&lt; const <a class="el" href="structeve_1_1tensor_1_1onnx__detail_1_1RuntimeTensor.html">RuntimeTensor</a> * &gt; &amp;)</td></tr>
+<tr class="memdesc:afaf2f7b8fd302edc508943a545a5ec73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute index.  <br /></td></tr>
+<tr class="separator:afaf2f7b8fd302edc508943a545a5ec73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac872398ceccfaef4283f1b5b86e2ab12" id="r_ac872398ceccfaef4283f1b5b86e2ab12"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1tensor_1_1onnx__detail_1_1RuntimeTensor.html">RuntimeTensor</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#ac872398ceccfaef4283f1b5b86e2ab12">eve::tensor::onnx_detail::executeQuantLstm</a> (const <a class="el" href="structeve_1_1tensor_1_1onnx__detail_1_1Node.html">Node</a> &amp;<a class="el" href="RoadTraffic_8cpp.html#a01b9cdd37a32341c192e0756617f9dc0">node</a>, const std::vector&lt; const <a class="el" href="structeve_1_1tensor_1_1onnx__detail_1_1RuntimeTensor.html">RuntimeTensor</a> * &gt; &amp;<a class="el" href="GridGraph_8cpp.html#a0bf444cb227a40151be0b5220b5b92bf">inputs</a>, <a class="el" href="classeve_1_1tensor_1_1OnnxCompute.html">OnnxCompute</a> *<a class="el" href="OnnxQuant_8cpp.html#a1929a447701caf6c637dbe4ec60e8a57">compute</a>=nullptr)</td></tr>
+<tr class="memdesc:ac872398ceccfaef4283f1b5b86e2ab12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute quant lstm.  <br /></td></tr>
+<tr class="separator:ac872398ceccfaef4283f1b5b86e2ab12"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="a32caffee55fcfcafca0dc686d67c4672" name="a32caffee55fcfcafca0dc686d67c4672"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32caffee55fcfcafca0dc686d67c4672">&#9670;&#160;</a></span>directions</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t directions</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1daynight_1_1DayNight.html#a1fc3c67e3782b61700a4efda3a839422">eve::daynight::DayNight::applyReflectionProbeSky()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a2c292fb69ca61d6a58666ed034b08d64">eve::fluids::buildVolumeFluidMeshDistribution()</a>, <a class="el" href="classeve_1_1procgen_1_1road_1_1RoadNetwork.html#ab7bdcf62befcc1fb2d1b6361da175d61">eve::procgen::road::RoadNetwork::connectAllTurns()</a>, <a class="el" href="structeve_1_1housegen_1_1house__detail_1_1State.html#a9184c4fda0b2f7f65acc14ba089de843">eve::housegen::house_detail::State::floor()</a>, <a class="el" href="namespaceeve_1_1procgen.html#afbd105fa7617076ac1c39c5fd366474c">eve::procgen::generateRockMesh()</a>, <a class="el" href="RpgMakerTileImporter_8inl.html#ae6e26535d2526a28b3d58417fecb6d11">importRpgMakerMap()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>, <a class="el" href="namespaceeve_1_1graphics.html#ae33ee6a43a346b485479aadf376c1eab">eve::graphics::planInspectionViews()</a>, <a class="el" href="classeve_1_1rts_1_1ArtilleryRelocationSystem.html#a3d57fdaae7ddd0cabe700ffc4838aa5e">eve::rts::ArtilleryRelocationSystem::select()</a>, <a class="el" href="classeve_1_1weapon_1_1CombatCarrierRuntime.html#a89434c613dd7cfff536dd5e5dfde96da">eve::weapon::CombatCarrierRuntime::spawnVolley()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluidShadowCaster.html#a2404344937a756833e31bfc86d849b99">eve::fluids::VolumeFluidShadowCaster::update()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1road_1_1detail.html#af46cc91bfb2ffd1ef7d0d4ef6295972f">eve::procgen::road::detail::validateJunctionGeometry()</a>.</p>
+
+</div>
+</div>
+<a id="afb110908f0314c2a451526edd62e1633" name="afb110908f0314c2a451526edd62e1633"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb110908f0314c2a451526edd62e1633">&#9670;&#160;</a></span>gates</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t gates</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#ac872398ceccfaef4283f1b5b86e2ab12">eve::tensor::onnx_detail::executeQuantLstm()</a>.</p>
+
+</div>
+</div>
+<a id="ad161320eba27a8b966baac47bee35c46" name="ad161320eba27a8b966baac47bee35c46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad161320eba27a8b966baac47bee35c46">&#9670;&#160;</a></span>rows</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t rows</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2b96aecc7a643d2c0467ba7093eb1030" name="a2b96aecc7a643d2c0467ba7093eb1030"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b96aecc7a643d2c0467ba7093eb1030">&#9670;&#160;</a></span>scales</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; scales</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1AnimClip.html#a2f7518b7b6f855926707543ccee7b5b1">eve::animation::AnimClip::addScaleKey()</a>, <a class="el" href="namespaceeve_1_1tensor_1_1affine.html#a5fefdaaa00d2f2e789e0a5f994e6cd62">eve::tensor::affine::dequantize()</a>, <a class="el" href="namespaceeve_1_1tensor_1_1q.html#a0b7ca0c12144a3c4581752c5c92e6f57">eve::tensor::q::dequantizeAll()</a>, <a class="el" href="namespaceeve_1_1tensor_1_1q.html#a99b0f771ed1a430bb61de8deb4315c1a">eve::tensor::q::dequantValue()</a>, <a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#a6aa85b3353c968cc871f926a9fa8e0e0">eve::tensor::onnx_detail::executeNeural()</a>, <a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#a61d2a219a1a84bb45b09d4d4c86f962e">eve::tensor::onnx_detail::executeQuant()</a>, <a class="el" href="classeve_1_1animation_1_1AnimClip.html#a916020620f435f45bfb6304fcae25b89">eve::animation::AnimClip::getScaleKeyCount()</a>, <a class="el" href="classeve_1_1animation_1_1AnimClip.html#a6da022564257ddd0c3ed3172c5fd76e3">eve::animation::AnimClip::getScaleKeyTime()</a>, <a class="el" href="classeve_1_1animation_1_1AnimClip.html#ad0cc5911729f486f64528393b5b72587">eve::animation::AnimClip::getScaleKeyX()</a>, <a class="el" href="classeve_1_1animation_1_1AnimClip.html#a3b6e4d475c50d31c1174b13b60a32ccf">eve::animation::AnimClip::getScaleKeyY()</a>, <a class="el" href="classeve_1_1animation_1_1AnimClip.html#ad61e3ebd9630a764e975935b48c4da8d">eve::animation::AnimClip::getScaleKeyZ()</a>, <a class="el" href="classeve_1_1animation_1_1AnimClip.html#ab41e5109bc53cf88e2bb499a9a86272f">eve::animation::AnimClip::removeScaleKey()</a>, <a class="el" href="classeve_1_1animation_1_1AnimClip.html#a0e93f0df80fa55b5b0ed0f85bc22f254">eve::animation::AnimClip::retargetWithProfile()</a>, and <a class="el" href="classeve_1_1animation_1_1AnimClip.html#a270bfd5030d9693cf3b70d98dc083860">eve::animation::AnimClip::setScaleKey()</a>.</p>
+
+</div>
+</div>
+<a id="a6a2639e00354b507d2aeef0e8e5ef496" name="a6a2639e00354b507d2aeef0e8e5ef496"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a2639e00354b507d2aeef0e8e5ef496">&#9670;&#160;</a></span>tensor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const RuntimeTensor&amp; tensor</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af1c1706d95537d0e7d1aea2094dd01c3" name="af1c1706d95537d0e7d1aea2094dd01c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1c1706d95537d0e7d1aea2094dd01c3">&#9670;&#160;</a></span>zeros</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;int64_t&gt; zeros</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1tensor_1_1affine.html#a5fefdaaa00d2f2e789e0a5f994e6cd62">eve::tensor::affine::dequantize()</a>, <a class="el" href="namespaceeve_1_1tensor_1_1onnx__detail.html#a61d2a219a1a84bb45b09d4d4c86f962e">eve::tensor::onnx_detail::executeQuant()</a>, and <a class="el" href="classeve_1_1physics_1_1LayeredClothGPU.html#a67890a2e181867a1b3a967b65a86a750">eve::physics::LayeredClothGPU::reset()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::cmdline::ZipWriter Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1cmdline.html">cmdline</a></li><li class="navelem"><a class="el" href="classeve_1_1cmdline_1_1ZipWriter.html">ZipWriter</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1cmdline_1_1ZipWriter-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::cmdline::ZipWriter Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>流式 ZIP 写入器：open → addFile×N → finish。  
+ <a href="classeve_1_1cmdline_1_1ZipWriter.html#details">More...</a></p>
+
+<p><code>#include &lt;zip_writer.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a730616a1cef19b0516835b7c44b476f7" id="r_a730616a1cef19b0516835b7c44b476f7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmdline_1_1ZipWriter.html#a730616a1cef19b0516835b7c44b476f7">open</a> (const std::string &amp;outPath)</td></tr>
+<tr class="memdesc:a730616a1cef19b0516835b7c44b476f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">打开目标归档；必须在任何 <a class="el" href="classeve_1_1cmdline_1_1ZipWriter.html#accde6e441e7bfb926a2c1fedb3bc1a0e" title="添加一个普通文件；relPath 使用 &#39;/&#39; 分隔、相对归档根。">addFile()</a> 之前调用。  <br /></td></tr>
+<tr class="separator:a730616a1cef19b0516835b7c44b476f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:accde6e441e7bfb926a2c1fedb3bc1a0e" id="r_accde6e441e7bfb926a2c1fedb3bc1a0e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmdline_1_1ZipWriter.html#accde6e441e7bfb926a2c1fedb3bc1a0e">addFile</a> (const std::string &amp;relPath, const char *data, size_t <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>)</td></tr>
+<tr class="memdesc:accde6e441e7bfb926a2c1fedb3bc1a0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加一个普通文件；relPath 使用 '/' 分隔、相对归档根。  <br /></td></tr>
+<tr class="separator:accde6e441e7bfb926a2c1fedb3bc1a0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abf2766418e531649337f1275771831c1" id="r_abf2766418e531649337f1275771831c1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1cmdline_1_1ZipWriter.html#abf2766418e531649337f1275771831c1">finish</a> ()</td></tr>
+<tr class="memdesc:abf2766418e531649337f1275771831c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入中央目录 + EOCD 并关闭归档。  <br /></td></tr>
+<tr class="separator:abf2766418e531649337f1275771831c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>流式 ZIP 写入器：open → addFile×N → finish。 </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="accde6e441e7bfb926a2c1fedb3bc1a0e" name="accde6e441e7bfb926a2c1fedb3bc1a0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accde6e441e7bfb926a2c1fedb3bc1a0e">&#9670;&#160;</a></span>addFile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::cmdline::ZipWriter::addFile </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>relPath</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>添加一个普通文件；relPath 使用 '/' 分隔、相对归档根。 </p>
+<p>Put 32.</p>
+<p>Put 16.</p>
+<p>Put 16.</p>
+<p>Put 16.</p>
+<p>Put 16.</p>
+<p>Put 16.</p>
+<p>Put 32.</p>
+<p>Put 32.</p>
+<p>Put 32.</p>
+<p>Put 16.</p>
+<p>Put 16.</p>
+
+<p class="reference">References <a class="el" href="EvaArchive_8cpp.html#ae819712d01225c0fad18f4003ab8c4b2">crc</a>, <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="zip__writer_8h.html#a2cdec0ffb32e7f4fb111b10e613c92a4">EVE_ZIP_METHOD</a>, <a class="el" href="EvaArchive_8cpp.html#a691296d922444c545504a57b6916adf6">localOffset</a>, <a class="el" href="namespaceeve_1_1cmdline_1_1detail.html#a14897bcbd8d1de4377696afff150ae25">eve::cmdline::detail::put16()</a>, <a class="el" href="namespaceeve_1_1cmdline_1_1detail.html#a96a8e7f11784e7830f0b3b2a264b24c3">eve::cmdline::detail::put32()</a>, <a class="el" href="namespaceeve_1_1cmdline_1_1detail.html#a4e33d47e28249411b11bfd9ecebf92be">eve::cmdline::detail::rawDeflate()</a>, and <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>.</p>
+
+</div>
+</div>
+<a id="abf2766418e531649337f1275771831c1" name="abf2766418e531649337f1275771831c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf2766418e531649337f1275771831c1">&#9670;&#160;</a></span>finish()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::cmdline::ZipWriter::finish </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>写入中央目录 + EOCD 并关闭归档。 </p>
+<p>Put 32.</p>
+<p>Put 16.</p>
+<p>Put 16.</p>
+<p>Put 16.</p>
+<p>Put 16.</p>
+<p>Put 16.</p>
+<p>Put 16.</p>
+<p>Put 32.</p>
+<p>Put 32.</p>
+<p>Put 32.</p>
+<p>Put 16.</p>
+<p>Put 16.</p>
+<p>Put 16.</p>
+<p>Put 16.</p>
+<p>Put 16.</p>
+<p>Put 32.</p>
+<p>Put 32.</p>
+<p>Put 32.</p>
+<p>Put 16.</p>
+<p>Put 16.</p>
+<p>Put 16.</p>
+<p>Put 16.</p>
+<p>Put 32.</p>
+<p>Put 32.</p>
+<p>Put 16.</p>
+
+<p class="reference">References <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="zip__writer_8h.html#a2cdec0ffb32e7f4fb111b10e613c92a4">EVE_ZIP_METHOD</a>, <a class="el" href="namespaceeve_1_1cmdline_1_1detail.html#a14897bcbd8d1de4377696afff150ae25">eve::cmdline::detail::put16()</a>, and <a class="el" href="namespaceeve_1_1cmdline_1_1detail.html#a96a8e7f11784e7830f0b3b2a264b24c3">eve::cmdline::detail::put32()</a>.</p>
+
+</div>
+</div>
+<a id="a730616a1cef19b0516835b7c44b476f7" name="a730616a1cef19b0516835b7c44b476f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a730616a1cef19b0516835b7c44b476f7">&#9670;&#160;</a></span>open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::cmdline::ZipWriter::open </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>outPath</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>打开目标归档；必须在任何 <a class="el" href="classeve_1_1cmdline_1_1ZipWriter.html#accde6e441e7bfb926a2c1fedb3bc1a0e" title="添加一个普通文件；relPath 使用 &#39;/&#39; 分隔、相对归档根。">addFile()</a> 之前调用。 </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/engine/cmdline/<a class="el" href="zip__writer_8h.html">zip_writer.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

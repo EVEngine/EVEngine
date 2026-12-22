@@ -1,0 +1,332 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::graphics::fog::FogRayMarch Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics.html">graphics</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1graphics_1_1fog.html">fog</a></li><li class="navelem"><a class="el" href="classeve_1_1graphics_1_1fog_1_1FogRayMarch.html">FogRayMarch</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1graphics_1_1fog_1_1FogRayMarch-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::graphics::fog::FogRayMarch Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>World-space fog ray marcher with Beer–Lambert extinction and HG phase.  
+ <a href="classeve_1_1graphics_1_1fog_1_1FogRayMarch.html#details">More...</a></p>
+
+<p><code>#include &lt;FogRayMarch.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ad29557ab9446cfa17b31a459db094e0c" id="r_ad29557ab9446cfa17b31a459db094e0c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogRayResult.html">FogRayResult</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1fog_1_1FogRayMarch.html#ad29557ab9446cfa17b31a459db094e0c">integrate</a> (const <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogDensityField.html">FogDensityField</a> &amp;<a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, const <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html">FogProfile</a> &amp;<a class="el" href="Aurora_8cpp.html#afb74dd2d0b85359d8fa2dbb480067fea">profile</a>, const glm::vec3 &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, const glm::vec3 &amp;<a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, const <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html">FogVolumeBound</a> &amp;bound, const glm::vec3 &amp;<a class="el" href="webgpu_2GraphicsDeferredLighting_8cpp.html#a5c1ba42a2425ee119b707f90769face3">lightDir</a>, const glm::vec3 &amp;<a class="el" href="webgpu_2GraphicsDeferredLighting_8cpp.html#a1591ea0f27f1977991944f530de58061">lightColor</a>, float lightIntensity, const glm::vec3 &amp;skyAmbient, const glm::vec3 &amp;groundAmbient, int sampleCount, float sceneDepth, const <a class="el" href="classeve_1_1graphics_1_1fog_1_1BeerLightCache.html">BeerLightCache</a> *beerCache, bool useAnalyticSegments) const</td></tr>
+<tr class="memdesc:ad29557ab9446cfa17b31a459db094e0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integrate one view ray through the density field.  <br /></td></tr>
+<tr class="separator:ad29557ab9446cfa17b31a459db094e0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a3b84db3507bcfbbfe3088551759d84c1" id="r_a3b84db3507bcfbbfe3088551759d84c1"><td class="memItemLeft" align="right" valign="top">static std::optional&lt; <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogRayInterval.html">FogRayInterval</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1graphics_1_1fog_1_1FogRayMarch.html#a3b84db3507bcfbbfe3088551759d84c1">intersectBound</a> (const glm::vec3 &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, const glm::vec3 &amp;<a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, const <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html">FogVolumeBound</a> &amp;bound)</td></tr>
+<tr class="memdesc:a3b84db3507bcfbbfe3088551759d84c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Intersect a ray with a volume bound; returns empty when misses.  <br /></td></tr>
+<tr class="separator:a3b84db3507bcfbbfe3088551759d84c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>World-space fog ray marcher with Beer–Lambert extinction and HG phase. </p>
+<p>Rays intersect sky shell / height layer / OBB first, then sample the density field in world units so camera and actor motion cannot crawl the fog texture. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="ad29557ab9446cfa17b31a459db094e0c" name="ad29557ab9446cfa17b31a459db094e0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad29557ab9446cfa17b31a459db094e0c">&#9670;&#160;</a></span>integrate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogRayResult.html">FogRayResult</a> &gt; eve::graphics::fog::FogRayMarch::integrate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogDensityField.html">FogDensityField</a> &amp;&#160;</td>
+          <td class="paramname"><em>field</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogProfile.html">FogProfile</a> &amp;&#160;</td>
+          <td class="paramname"><em>profile</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>origin</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>direction</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html">FogVolumeBound</a> &amp;&#160;</td>
+          <td class="paramname"><em>bound</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>lightDir</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>lightColor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>lightIntensity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>skyAmbient</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>groundAmbient</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>sampleCount</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>sceneDepth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1graphics_1_1fog_1_1BeerLightCache.html">BeerLightCache</a> *&#160;</td>
+          <td class="paramname"><em>beerCache</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>useAnalyticSegments</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Integrate one view ray through the density field. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sceneDepth</td><td>Optional scene hit distance; &lt;=0 means infinite. </td></tr>
+    <tr><td class="paramname">useAnalyticSegments</td><td>Prefer closed-form Beer segments when density is stable. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="webgpu_2GraphicsDeferredLighting_8cpp.html#a26bc65b35ee6be5977a74bcd27c85825">ambient</a>, <a class="el" href="ForceBindings_8cpp.html#af5d1a3cc4fffecd94d9cb9eb0096b071">density</a>, <a class="el" href="TreeMesh_8cpp.html#ad8763533b7c9fc0f7c4dd1918d79df84">dir</a>, <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogRayMarch.html#a3b84db3507bcfbbfe3088551759d84c1">intersectBound()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Freeze_8cpp.html#a61b43f3326e96036caf1c76875b794cc">L</a>, <a class="el" href="webgpu_2GraphicsDeferredLighting_8cpp.html#a1591ea0f27f1977991944f530de58061">lightColor</a>, <a class="el" href="webgpu_2GraphicsDeferredLighting_8cpp.html#a5c1ba42a2425ee119b707f90769face3">lightDir</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="AcidSplash_8cpp.html#a1c9de474c0c47316b53ae755957f90e2">phase</a>, <a class="el" href="Aurora_8cpp.html#afb74dd2d0b85359d8fa2dbb480067fea">profile</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="classeve_1_1graphics_1_1fog_1_1BeerLightCache.html#aaaa4785f41331b5766f730fefcbd3c2f">eve::graphics::fog::BeerLightCache::sampleTransmittance()</a>, <a class="el" href="CherryBlossoms_8cpp.html#aed6cd72877a3f7734c06e5842740be4b">scatter</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a>, and <a class="el" href="classeve_1_1graphics_1_1fog_1_1BeerLightCache.html#aed7237a59c26410f7d6f4039470b65c2">eve::graphics::fog::BeerLightCache::valid()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogSystem.html#a614c495cd8935c54e091e2760ec97725">eve::graphics::fog::FogSystem::marchRay()</a>.</p>
+
+</div>
+</div>
+<a id="a3b84db3507bcfbbfe3088551759d84c1" name="a3b84db3507bcfbbfe3088551759d84c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b84db3507bcfbbfe3088551759d84c1">&#9670;&#160;</a></span>intersectBound()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogRayInterval.html">FogRayInterval</a> &gt; eve::graphics::fog::FogRayMarch::intersectBound </td>
+          <td>(</td>
+          <td class="paramtype">const glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>origin</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const glm::vec3 &amp;&#160;</td>
+          <td class="paramname"><em>direction</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html">FogVolumeBound</a> &amp;&#160;</td>
+          <td class="paramname"><em>bound</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Intersect a ray with a volume bound; returns empty when misses. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="OceanRenderBindings_8cpp.html#af66d3611fb0f892ae16c305d1c161642">center</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a65a750f921f4d7dc24d2961d566368c9a60c31128d23ad7eb3208a4398c4d2ed1">eve::graphics::fog::FogVolumeBound::HeightLayer</a>, <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#aded39fc062ed21e099ebe81cfccf4602">eve::graphics::fog::FogVolumeBound::heightMax</a>, <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#aa59a17eadbef1ba6d254535718530e4b">eve::graphics::fog::FogVolumeBound::heightMin</a>, <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a0495e567d4573679647f5a986a1d168e">eve::graphics::fog::FogVolumeBound::kind</a>, <a class="el" href="Freeze_8cpp.html#ad4bd51cdbe6ba41894905207ed94974f">len</a>, <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a65a750f921f4d7dc24d2961d566368c9a7a0d970e032aaceb39c4da7736d2dcf8">eve::graphics::fog::FogVolumeBound::Obb</a>, <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#ad96b467cfb4d1a4e155ac6f4fa81e78b">eve::graphics::fog::FogVolumeBound::obbAxisX</a>, <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a99157293b12322a8bf65a59bb5b4457f">eve::graphics::fog::FogVolumeBound::obbAxisY</a>, <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#af7febeccd5afbd6108397feb6fe39280">eve::graphics::fog::FogVolumeBound::obbAxisZ</a>, <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#aa26c20da04f8eeba0ae85c543d17f820">eve::graphics::fog::FogVolumeBound::obbCenter</a>, <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#ab463db2c9e0c84586f2f5497b7d45f64">eve::graphics::fog::FogVolumeBound::obbHalfExtents</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a9a38cda9e53b77869ca08a02d13fa6ab">origin</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a438d827fc7c895ecb6929f7550a633ad">eve::graphics::fog::FogVolumeBound::skyRadius</a>, <a class="el" href="structeve_1_1graphics_1_1fog_1_1FogVolumeBound.html#a65a750f921f4d7dc24d2961d566368c9a0db6bf01596c85705a208af5d8de2433">eve::graphics::fog::FogVolumeBound::SkyShell</a>, <a class="el" href="AcidSplash_8cpp.html#a2a6d90c736b9e880fad815952157136f">t0</a>, and <a class="el" href="BlinkIn_8cpp.html#a59692051ca9586d10f35f14d574229da">t1</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1graphics_1_1fog_1_1FogRayMarch.html#ad29557ab9446cfa17b31a459db094e0c">integrate()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/graphics/fog/<a class="el" href="FogRayMarch_8h.html">FogRayMarch.h</a></li>
+<li>src/modules/graphics/fog/<a class="el" href="FogRayMarch_8cpp.html">FogRayMarch.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

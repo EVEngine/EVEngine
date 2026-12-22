@@ -1,0 +1,480 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::spawn_editor::detail 命名空间参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1spawn__editor.html">spawn_editor</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html">detail</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#typedef-members">类型定义</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">eve::spawn_editor::detail 命名空间参考</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn__editor_1_1detail_1_1ArrayField.html">ArrayField</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn__editor_1_1detail_1_1FieldProjection.html">FieldProjection</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html">ProjectedOverlay</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+类型定义</h2></td></tr>
+<tr class="memitem:a4d96e415c39b21a8892560d021c7861f" id="r_a4d96e415c39b21a8892560d021c7861f"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a4d96e415c39b21a8892560d021c7861f">Segment</a> = std::variant&lt; std::string, std::size_t &gt;</td></tr>
+<tr class="separator:a4d96e415c39b21a8892560d021c7861f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ba4e89ff8176cf6472d6a62e089e3cd" id="r_a0ba4e89ff8176cf6472d6a62e089e3cd"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a0ba4e89ff8176cf6472d6a62e089e3cd">FieldPath</a> = std::vector&lt; <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a4d96e415c39b21a8892560d021c7861f">Segment</a> &gt;</td></tr>
+<tr class="separator:a0ba4e89ff8176cf6472d6a62e089e3cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a2e0dc1981f73e942b544058682553724" id="r_a2e0dc1981f73e942b544058682553724"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a2e0dc1981f73e942b544058682553724">fieldKey</a> (const <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a0ba4e89ff8176cf6472d6a62e089e3cd">FieldPath</a> &amp;<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>)</td></tr>
+<tr class="separator:a2e0dc1981f73e942b544058682553724"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a097288dc55b012a5f731c58a4dd3c7fc" id="r_a097288dc55b012a5f731c58a4dd3c7fc"><td class="memTemplParams" colspan="2">template&lt;class Tree &gt; </td></tr>
+<tr class="memitem:a097288dc55b012a5f731c58a4dd3c7fc"><td class="memTemplItemLeft" align="right" valign="top">Tree *&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a097288dc55b012a5f731c58a4dd3c7fc">locateField</a> (Tree &amp;<a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, const <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a0ba4e89ff8176cf6472d6a62e089e3cd">FieldPath</a> &amp;<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>)</td></tr>
+<tr class="separator:a097288dc55b012a5f731c58a4dd3c7fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6494de57829aaf0862745feeda00298" id="r_af6494de57829aaf0862745feeda00298"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#af6494de57829aaf0862745feeda00298">appendFields</a> (<a class="el" href="structeve_1_1spawn__editor_1_1detail_1_1FieldProjection.html">FieldProjection</a> &amp;projection, const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a0ba4e89ff8176cf6472d6a62e089e3cd">FieldPath</a> &amp;<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, const std::string &amp;<a class="el" href="McpArchitectureTools_8cpp.html#a1dd28f5ea7b5b0780013e960944ddaa0">label</a>, const std::string &amp;<a class="el" href="UiPreview_8cpp.html#a125628117df0d6a7dd6caa43f2afa61c">category</a>, <a class="el" href="namespaceeve_1_1property__access.html#ad86155da7237b52085a08d0ad15a0059">property_access::PropertyFlag</a> <a class="el" href="VulkanPathTracing_8cpp.html#a773b39d480759f67926cb18ae2219281">flags</a>)</td></tr>
+<tr class="separator:af6494de57829aaf0862745feeda00298"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a681de0f0058698c6e6df83be102b0209" id="r_a681de0f0058698c6e6df83be102b0209"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1spawn__editor_1_1detail_1_1FieldProjection.html">FieldProjection</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a681de0f0058698c6e6df83be102b0209">projectFields</a> (const <a class="el" href="structeve_1_1property__access_1_1PropertySchema.html">property_access::PropertySchema</a> &amp;rootSchema, <a class="el" href="classeve_1_1Value.html">Value</a> <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>)</td></tr>
+<tr class="separator:a681de0f0058698c6e6df83be102b0209"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afca67973031132cc8de9a742a5b81fcd" id="r_afca67973031132cc8de9a742a5b81fcd"><td class="memTemplParams" colspan="2">template&lt;class Instances &gt; </td></tr>
+<tr class="memitem:afca67973031132cc8de9a742a5b81fcd"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#afca67973031132cc8de9a742a5b81fcd">drawRegions</a> (const Instances &amp;<a class="el" href="TiledSpawnImport_8cpp.html#a2ba9297e0fec8b6e4ab405d7184b218f">instances</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html">ProjectedOverlay</a> &amp;projected, <a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html">editor::IEditorOverlay</a> &amp;overlay, const <a class="el" href="structeve_1_1editor_1_1OverlayStyle.html">editor::OverlayStyle</a> &amp;style)</td></tr>
+<tr class="separator:afca67973031132cc8de9a742a5b81fcd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21ab5a3b9f1de4a532eb734c6224d432" id="r_a21ab5a3b9f1de4a532eb734c6224d432"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a21ab5a3b9f1de4a532eb734c6224d432">validateViewportFrame</a> (<a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html">MapViewportFrame</a> <a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>)</td></tr>
+<tr class="separator:a21ab5a3b9f1de4a532eb734c6224d432"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">类型定义说明</h2>
+<a id="a0ba4e89ff8176cf6472d6a62e089e3cd" name="a0ba4e89ff8176cf6472d6a62e089e3cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ba4e89ff8176cf6472d6a62e089e3cd">&#9670;&#160;</a></span>FieldPath</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a0ba4e89ff8176cf6472d6a62e089e3cd">eve::spawn_editor::detail::FieldPath</a> = typedef std::vector&lt;<a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a4d96e415c39b21a8892560d021c7861f">Segment</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4d96e415c39b21a8892560d021c7861f" name="a4d96e415c39b21a8892560d021c7861f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d96e415c39b21a8892560d021c7861f">&#9670;&#160;</a></span>Segment</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a4d96e415c39b21a8892560d021c7861f">eve::spawn_editor::detail::Segment</a> = typedef std::variant&lt;std::string, std::size_t&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">函数说明</h2>
+<a id="af6494de57829aaf0862745feeda00298" name="af6494de57829aaf0862745feeda00298"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6494de57829aaf0862745feeda00298">&#9670;&#160;</a></span>appendFields()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::spawn_editor::detail::appendFields </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn__editor_1_1detail_1_1FieldProjection.html">FieldProjection</a> &amp;&#160;</td>
+          <td class="paramname"><em>projection</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a0ba4e89ff8176cf6472d6a62e089e3cd">FieldPath</a> &amp;&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>label</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>category</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1property__access.html#ad86155da7237b52085a08d0ad15a0059">property_access::PropertyFlag</a>&#160;</td>
+          <td class="paramname"><em>flags</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#af6494de57829aaf0862745feeda00298">appendFields()</a>, <a class="el" href="structeve_1_1spawn__editor_1_1detail_1_1FieldProjection.html#aca8ef475f25dfb08adbaebb08523d3f4">eve::spawn_editor::detail::FieldProjection::arrays</a>, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742ac26f15e86e3de4c398a8273272aba034">eve::Value::Bool</a>, <a class="el" href="namespaceeve_1_1property__access.html#ae28f734d649d2b3eb257179eea236638ac26f15e86e3de4c398a8273272aba034">eve::property_access::Bool</a>, <a class="el" href="UiPreview_8cpp.html#a125628117df0d6a7dd6caa43f2afa61c">category</a>, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742ad909d38d705ce75386dd86e611a82f5b">eve::Value::Double</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a2e0dc1981f73e942b544058682553724">fieldKey()</a>, <a class="el" href="VulkanPathTracing_8cpp.html#a773b39d480759f67926cb18ae2219281">flags</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742afbde23b11d7e59af7828e81144c8b487">eve::Value::Int64</a>, <a class="el" href="namespaceeve_1_1property__access.html#ae28f734d649d2b3eb257179eea236638aa0faef0851b4294c06f2b94bb1cb2044">eve::property_access::Integer</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a1dd28f5ea7b5b0780013e960944ddaa0">label</a>, <a class="el" href="namespaceeve_1_1property__access.html#ae28f734d649d2b3eb257179eea236638ab2ee912b91d69b435159c7c3f6df7f5f">eve::property_access::Number</a>, <a class="el" href="TileConfig_8cpp.html#aafc558973cd5f224af88e41f9a5f34d0">object</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="structeve_1_1property__access_1_1PropertyDescriptor.html#a871d69e7ddf3909b00d1282d14776370">eve::property_access::PropertyDescriptor::path</a>, <a class="el" href="structeve_1_1spawn__editor_1_1detail_1_1FieldProjection.html#a62f891d29cf02e75d4829f034d0f4bbe">eve::spawn_editor::detail::FieldProjection::paths</a>, <a class="el" href="structeve_1_1property__access_1_1PropertySchema.html#a9fbbad2c37b42004613cdb4835675ae6">eve::property_access::PropertySchema::properties</a>, <a class="el" href="namespaceeve_1_1property__access.html#ad86155da7237b52085a08d0ad15a0059a131fb182a881796e7606ed6da27f1197">eve::property_access::ReadOnly</a>, <a class="el" href="namespaceeve_1_1property__access.html#ae28f734d649d2b3eb257179eea236638ac9414beaf0eba1e59bfe104f0ee222e1">eve::property_access::ReadOnlyText</a>, <a class="el" href="structeve_1_1spawn__editor_1_1detail_1_1FieldProjection.html#a5a59c5e602eb54da3387f77cb29b5997">eve::spawn_editor::detail::FieldProjection::schema</a>, <a class="el" href="classeve_1_1Value.html#a91aa989866fb244908f7032ea059e742a27118326006d3829667a400ad23d5d98">eve::Value::String</a>, <a class="el" href="namespaceeve_1_1property__access.html#ae28f734d649d2b3eb257179eea236638a27118326006d3829667a400ad23d5d98">eve::property_access::String</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#af6494de57829aaf0862745feeda00298">appendFields()</a> , 以及 <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a681de0f0058698c6e6df83be102b0209">projectFields()</a>.</p>
+
+</div>
+</div>
+<a id="afca67973031132cc8de9a742a5b81fcd" name="afca67973031132cc8de9a742a5b81fcd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afca67973031132cc8de9a742a5b81fcd">&#9670;&#160;</a></span>drawRegions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Instances &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::spawn_editor::detail::drawRegions </td>
+          <td>(</td>
+          <td class="paramtype">const Instances &amp;&#160;</td>
+          <td class="paramname"><em>instances</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html">ProjectedOverlay</a> &amp;&#160;</td>
+          <td class="paramname"><em>projected</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html">editor::IEditorOverlay</a> &amp;&#160;</td>
+          <td class="paramname"><em>overlay</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1OverlayStyle.html">editor::OverlayStyle</a> &amp;&#160;</td>
+          <td class="paramname"><em>style</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a9677929ddddc20abe5004ab6fe9b1c05">eve::spawn_editor::detail::ProjectedOverlay::admit()</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a6cd8f0c56bd79a702aaf9aded4aaebb9">eve::CallbackFailure</a>, <a class="el" href="classeve_1_1editor_1_1IEditorOverlay.html#a7decf33b5af6d0c1b1e7ac55b566d85c">eve::editor::IEditorOverlay::circle()</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#ab04a2970120c070ca29ca91ea6813099">eve::spawn_editor::detail::ProjectedOverlay::error</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="TiledSpawnImport_8cpp.html#a2ba9297e0fec8b6e4ab405d7184b218f">instances</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="VolumeFluidFoamSurface_8cpp.html#ac41ee5e90dfa1dead2adafcda2f01a08">point</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#a907d7fe242c092f22b7f70333e92b24b">eve::spawn_editor::detail::ProjectedOverlay::project()</a>, <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#afa3cf13ad090ec500e462777716ef820">eve::spawn_editor::detail::ProjectedOverlay::worldCircle()</a> , 以及 <a class="el" href="classeve_1_1spawn__editor_1_1detail_1_1ProjectedOverlay.html#afd65673bb4c4a16179eafd92e6c21b5a">eve::spawn_editor::detail::ProjectedOverlay::worldLine()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#a8a1901f8eb69db354ca1bf7b84a69d48">eve::spawn_editor::SpawnEditorWorkspace::drawOverlay()</a> , 以及 <a class="el" href="classeve_1_1spawn__editor_1_1PreparedTiledSpawnImport.html#a152a6396d8b30f81d2edf8238b7d3a18">eve::spawn_editor::PreparedTiledSpawnImport::drawPreview()</a>.</p>
+
+</div>
+</div>
+<a id="a2e0dc1981f73e942b544058682553724" name="a2e0dc1981f73e942b544058682553724"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e0dc1981f73e942b544058682553724">&#9670;&#160;</a></span>fieldKey()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::spawn_editor::detail::fieldKey </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a0ba4e89ff8176cf6472d6a62e089e3cd">FieldPath</a> &amp;&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a> , 以及 <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#af6494de57829aaf0862745feeda00298">appendFields()</a>.</p>
+
+</div>
+</div>
+<a id="a097288dc55b012a5f731c58a4dd3c7fc" name="a097288dc55b012a5f731c58a4dd3c7fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a097288dc55b012a5f731c58a4dd3c7fc">&#9670;&#160;</a></span>locateField()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Tree &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">Tree * eve::spawn_editor::detail::locateField </td>
+          <td>(</td>
+          <td class="paramtype">Tree &amp;&#160;</td>
+          <td class="paramname"><em>root</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#a0ba4e89ff8176cf6472d6a62e089e3cd">FieldPath</a> &amp;&#160;</td>
+          <td class="paramname"><em>path</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a> , 以及 <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a681de0f0058698c6e6df83be102b0209" name="a681de0f0058698c6e6df83be102b0209"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a681de0f0058698c6e6df83be102b0209">&#9670;&#160;</a></span>projectFields()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1spawn__editor_1_1detail_1_1FieldProjection.html">FieldProjection</a> eve::spawn_editor::detail::projectFields </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1property__access_1_1PropertySchema.html">property_access::PropertySchema</a> &amp;&#160;</td>
+          <td class="paramname"><em>rootSchema</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td>
+          <td class="paramname"><em>source</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="namespaceeve_1_1spawn__editor_1_1detail.html#af6494de57829aaf0862745feeda00298">appendFields()</a>, <a class="el" href="namespaceeve_1_1property__access.html#ad86155da7237b52085a08d0ad15a0059adcce482edd4952b5db985648edea26a0">eve::property_access::EditorOnly</a>, <a class="el" href="structeve_1_1property__access_1_1PropertySchema.html#a645575c1f2daaf5beb2ef432c86ecdba">eve::property_access::PropertySchema::find()</a>, <a class="el" href="VulkanPathTracing_8cpp.html#a773b39d480759f67926cb18ae2219281">flags</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a1dd28f5ea7b5b0780013e960944ddaa0">label</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="structeve_1_1spawn__editor_1_1detail_1_1FieldProjection.html#a9c741e4e18883e45a164d1685fe2ac6b">eve::spawn_editor::detail::FieldProjection::source</a>, <a class="el" href="structeve_1_1property__access_1_1PropertySchema.html#aa5f8eb0179cfc7c39fadfc677ba07fc7">eve::property_access::PropertySchema::typeId</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a> , 以及 <a class="el" href="structeve_1_1property__access_1_1PropertySchema.html#afc3f7c2aacef109d4070dbd36084f346">eve::property_access::PropertySchema::version</a>.</p>
+
+</div>
+</div>
+<a id="a21ab5a3b9f1de4a532eb734c6224d432" name="a21ab5a3b9f1de4a532eb734c6224d432"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21ab5a3b9f1de4a532eb734c6224d432">&#9670;&#160;</a></span>validateViewportFrame()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::spawn_editor::detail::validateViewportFrame </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html">MapViewportFrame</a>&#160;</td>
+          <td class="paramname"><em>frame</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorWorkspace.html#a8cb83f02cf7eba96230e897ec2ee59f4">eve::spawn_editor::SpawnEditorWorkspace::create()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnMapViewport.html#a69d3f09188d50b114a0bed7e66ef3327">eve::spawn_editor::SpawnMapViewport::create()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1PreparedTiledSpawnImport.html#a152a6396d8b30f81d2edf8238b7d3a18">eve::spawn_editor::PreparedTiledSpawnImport::drawPreview()</a> , 以及 <a class="el" href="classeve_1_1spawn__editor_1_1SpawnMapViewport.html#ae70fd3f83c84890799ea51d9a13d3cf8">eve::spawn_editor::SpawnMapViewport::setFrame()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

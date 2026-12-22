@@ -1,0 +1,1645 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::pixelworld::PixelWorld Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1pixelworld.html">pixelworld</a></li><li class="navelem"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html">PixelWorld</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1pixelworld_1_1PixelWorld-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::pixelworld::PixelWorld Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Sparse, chunked, deterministic 2D falling-material world.  
+ <a href="classeve_1_1pixelworld_1_1PixelWorld.html#details">More...</a></p>
+
+<p><code>#include &lt;PixelWorld.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ac7903c51e4c78d832c13c731226bf024" id="r_ac7903c51e4c78d832c13c731226bf024"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#ac7903c51e4c78d832c13c731226bf024">PixelWorld</a> (std::uint64_t <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a73a722101addeb5b0aa4162370220df5">seed</a>=1)</td></tr>
+<tr class="memdesc:ac7903c51e4c78d832c13c731226bf024"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an empty world with an explicit deterministic seed.  <br /></td></tr>
+<tr class="separator:ac7903c51e4c78d832c13c731226bf024"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70981fadaa563a2efc83d4bcccd3c5f2" id="r_a70981fadaa563a2efc83d4bcccd3c5f2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a70981fadaa563a2efc83d4bcccd3c5f2">PixelWorld</a> (std::uint64_t <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a73a722101addeb5b0aa4162370220df5">seed</a>, <a class="el" href="classeve_1_1pixelworld_1_1MaterialCatalog.html">MaterialCatalog</a> catalog)</td></tr>
+<tr class="memdesc:a70981fadaa563a2efc83d4bcccd3c5f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an empty world owning a validated immutable material catalog.  <br /></td></tr>
+<tr class="separator:a70981fadaa563a2efc83d4bcccd3c5f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6135c867620f8e32d994da031769d175" id="r_a6135c867620f8e32d994da031769d175"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a6135c867620f8e32d994da031769d175">~PixelWorld</a> ()</td></tr>
+<tr class="memdesc:a6135c867620f8e32d994da031769d175"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pixel world.  <br /></td></tr>
+<tr class="separator:a6135c867620f8e32d994da031769d175"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25eaf43b05249a379fd117572b21b5e2" id="r_a25eaf43b05249a379fd117572b21b5e2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a25eaf43b05249a379fd117572b21b5e2">PixelWorld</a> (<a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html">PixelWorld</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a25eaf43b05249a379fd117572b21b5e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pixel world.  <br /></td></tr>
+<tr class="separator:a25eaf43b05249a379fd117572b21b5e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95761e081d429002a762e2de05622e5a" id="r_a95761e081d429002a762e2de05622e5a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html">PixelWorld</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a95761e081d429002a762e2de05622e5a">operator=</a> (<a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html">PixelWorld</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a95761e081d429002a762e2de05622e5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator =.  <br /></td></tr>
+<tr class="separator:a95761e081d429002a762e2de05622e5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1fc6dcc54882cdbb10e97280a8a6189" id="r_ae1fc6dcc54882cdbb10e97280a8a6189"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#ae1fc6dcc54882cdbb10e97280a8a6189">PixelWorld</a> (const <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html">PixelWorld</a> &amp;)=delete</td></tr>
+<tr class="separator:ae1fc6dcc54882cdbb10e97280a8a6189"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a42ac3d3c8a7635b424b40619b1d06585" id="r_a42ac3d3c8a7635b424b40619b1d06585"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html">PixelWorld</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a42ac3d3c8a7635b424b40619b1d06585">operator=</a> (const <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html">PixelWorld</a> &amp;)=delete</td></tr>
+<tr class="separator:a42ac3d3c8a7635b424b40619b1d06585"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7c5fc6eb24b1ef94a126699803fd634" id="r_ae7c5fc6eb24b1ef94a126699803fd634"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1pixelworld_1_1PixelCell.html">PixelCell</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#ae7c5fc6eb24b1ef94a126699803fd634">getCell</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) const noexcept</td></tr>
+<tr class="memdesc:ae7c5fc6eb24b1ef94a126699803fd634"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the cell at world coordinates; absent chunks read as air.  <br /></td></tr>
+<tr class="separator:ae7c5fc6eb24b1ef94a126699803fd634"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada3faa6690e1761b2872b60bb898f642" id="r_ada3faa6690e1761b2872b60bb898f642"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#ada3faa6690e1761b2872b60bb898f642">getMaterial</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) const noexcept</td></tr>
+<tr class="memdesc:ada3faa6690e1761b2872b60bb898f642"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convenience query returning the numeric material id.  <br /></td></tr>
+<tr class="separator:ada3faa6690e1761b2872b60bb898f642"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a269cf62281e74a99c870b2950812a7b7" id="r_a269cf62281e74a99c870b2950812a7b7"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a269cf62281e74a99c870b2950812a7b7">materialNameAt</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>) const</td></tr>
+<tr class="memdesc:a269cf62281e74a99c870b2950812a7b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the Catalog-owned name at world coordinates. Absent cells read as air.  <br /></td></tr>
+<tr class="separator:a269cf62281e74a99c870b2950812a7b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3baacae2a9615e1f68856c973c8ffe3" id="r_ac3baacae2a9615e1f68856c973c8ffe3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#ac3baacae2a9615e1f68856c973c8ffe3">isSolidMaterial</a> (<a class="el" href="namespaceeve_1_1pixelworld.html#a8b8abc02d6a85d724e8fb19fc6514270">MaterialId</a> <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>) const noexcept</td></tr>
+<tr class="memdesc:ac3baacae2a9615e1f68856c973c8ffe3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query whether a validated material id participates in structural solid collision.  <br /></td></tr>
+<tr class="separator:ac3baacae2a9615e1f68856c973c8ffe3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9dbe42e7b7e92658759c149dcd78ca0a" id="r_a9dbe42e7b7e92658759c149dcd78ca0a"><td class="memItemLeft" align="right" valign="top">std::uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a9dbe42e7b7e92658759c149dcd78ca0a">materialDisplayRgba</a> (<a class="el" href="namespaceeve_1_1pixelworld.html#a8b8abc02d6a85d724e8fb19fc6514270">MaterialId</a> <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>) const noexcept</td></tr>
+<tr class="memdesc:a9dbe42e7b7e92658759c149dcd78ca0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query the Catalog-owned preview/render color encoded as 0xRRGGBBAA.  <br /></td></tr>
+<tr class="separator:a9dbe42e7b7e92658759c149dcd78ca0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4802349b33e472c602ec56bd3239720a" id="r_a4802349b33e472c602ec56bd3239720a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1pixelworld_1_1PixelCatalogReloadReceipt.html">PixelCatalogReloadReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a4802349b33e472c602ec56bd3239720a">reloadMaterialCatalog</a> (<a class="el" href="classeve_1_1pixelworld_1_1MaterialCatalog.html">MaterialCatalog</a> catalog, std::uint64_t expectedFingerprint)</td></tr>
+<tr class="memdesc:a4802349b33e472c602ec56bd3239720a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transactionally hot-reload a compatible Catalog while paused.  <br /></td></tr>
+<tr class="separator:a4802349b33e472c602ec56bd3239720a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a89a0d732d7d05aff891f535c56856d47" id="r_a89a0d732d7d05aff891f535c56856d47"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a89a0d732d7d05aff891f535c56856d47">setCell</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelCell.html">PixelCell</a> <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>)</td></tr>
+<tr class="memdesc:a89a0d732d7d05aff891f535c56856d47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set one cell and wake its chunk and neighbors. Air never allocates a missing chunk.  <br /></td></tr>
+<tr class="separator:a89a0d732d7d05aff891f535c56856d47"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2387a0d57937d4d43e4f48bbaa567d3a" id="r_a2387a0d57937d4d43e4f48bbaa567d3a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a2387a0d57937d4d43e4f48bbaa567d3a">setMaterial</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, std::string_view <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>)</td></tr>
+<tr class="memdesc:a2387a0d57937d4d43e4f48bbaa567d3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set one cell from a stable built-in material name.  <br /></td></tr>
+<tr class="separator:a2387a0d57937d4d43e4f48bbaa567d3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a6f351eb7b87fb4889c075282944c1b" id="r_a4a6f351eb7b87fb4889c075282944c1b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a4a6f351eb7b87fb4889c075282944c1b">setMaterialChecked</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, std::string_view <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>)</td></tr>
+<tr class="memdesc:a4a6f351eb7b87fb4889c075282944c1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Canonical checked name-based setter; unknown names leave the world unchanged.  <br /></td></tr>
+<tr class="separator:a4a6f351eb7b87fb4889c075282944c1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5432ba09f33a23c47441b31357c8f852" id="r_a5432ba09f33a23c47441b31357c8f852"><td class="memItemLeft" align="right" valign="top">std::size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a5432ba09f33a23c47441b31357c8f852">paintCircle</a> (int centerX, int centerY, int <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, std::string_view <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>)</td></tr>
+<tr class="memdesc:a5432ba09f33a23c47441b31357c8f852"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paint a filled material circle and return the number of changed cells.  <br /></td></tr>
+<tr class="separator:a5432ba09f33a23c47441b31357c8f852"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5562fcaf46271cba54ff183e8e3846a3" id="r_a5562fcaf46271cba54ff183e8e3846a3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::size_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a5562fcaf46271cba54ff183e8e3846a3">paintCircleChecked</a> (int centerX, int centerY, int <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, std::string_view <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>)</td></tr>
+<tr class="memdesc:a5562fcaf46271cba54ff183e8e3846a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Canonical checked circle edit; unknown names leave the world unchanged.  <br /></td></tr>
+<tr class="separator:a5562fcaf46271cba54ff183e8e3846a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a157f035d1c93b1efd52a34ae54b4dd30" id="r_a157f035d1c93b1efd52a34ae54b4dd30"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1pixelworld_1_1PixelEditReceipt.html">PixelEditReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a157f035d1c93b1efd52a34ae54b4dd30">applyEdit</a> (const <a class="el" href="structeve_1_1pixelworld_1_1PixelEditCommand.html">PixelEditCommand</a> &amp;command)</td></tr>
+<tr class="memdesc:a157f035d1c93b1efd52a34ae54b4dd30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate and atomically apply one strictly sequenced edit command.  <br /></td></tr>
+<tr class="separator:a157f035d1c93b1efd52a34ae54b4dd30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f33d341f3a3ffbe9fe84f4f4c26e3b3" id="r_a4f33d341f3a3ffbe9fe84f4f4c26e3b3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1pixelworld_1_1PixelEditReceipt.html">PixelEditReceipt</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a4f33d341f3a3ffbe9fe84f4f4c26e3b3">explode</a> (int centerX, int centerY, int <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, int <a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>, std::int16_t temperatureDelta)</td></tr>
+<tr class="memdesc:a4f33d341f3a3ffbe9fe84f4f4c26e3b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Script/demo explosion facade that emits the next command sequence.  <br /></td></tr>
+<tr class="separator:a4f33d341f3a3ffbe9fe84f4f4c26e3b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adfe4644b1469b6957555695df2a16eec" id="r_adfe4644b1469b6957555695df2a16eec"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html">PixelFragment</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#adfe4644b1469b6957555695df2a16eec">extractUnsupportedFragments</a> (<a class="el" href="structeve_1_1pixelworld_1_1PixelRegion.html">PixelRegion</a> <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>, int supportY, std::uint32_t minimumCells=1)</td></tr>
+<tr class="memdesc:adfe4644b1469b6957555695df2a16eec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically detach unsupported solid components inside a finite region.  <br /></td></tr>
+<tr class="separator:adfe4644b1469b6957555695df2a16eec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a970ba6eacd50c0f4c8fdb872c8ef8eaf" id="r_a970ba6eacd50c0f4c8fdb872c8ef8eaf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1pixelworld_1_1PixelFragmentRasterReceipt.html">PixelFragmentRasterReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a970ba6eacd50c0f4c8fdb872c8ef8eaf">rasterizeFragment</a> (const <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html">PixelFragment</a> &amp;fragment, int <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>, int <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>)</td></tr>
+<tr class="memdesc:a970ba6eacd50c0f4c8fdb872c8ef8eaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transactionally rasterize a detached fragment at a new world-space origin.  <br /></td></tr>
+<tr class="separator:a970ba6eacd50c0f4c8fdb872c8ef8eaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2c467f5db87ea362da72b6bc7fa8336" id="r_aa2c467f5db87ea362da72b6bc7fa8336"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorldLink.html">PixelWorldLink</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#aa2c467f5db87ea362da72b6bc7fa8336">worldLink</a> () const noexcept</td></tr>
+<tr class="memdesc:aa2c467f5db87ea362da72b6bc7fa8336"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current runtime link used for stale fragment detection.  <br /></td></tr>
+<tr class="separator:aa2c467f5db87ea362da72b6bc7fa8336"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af34dc3347ba8a8f20d28c984d8ac7022" id="r_af34dc3347ba8a8f20d28c984d8ac7022"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#af34dc3347ba8a8f20d28c984d8ac7022">clear</a> () noexcept</td></tr>
+<tr class="memdesc:af34dc3347ba8a8f20d28c984d8ac7022"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove all chunks and reset the simulation tick.  <br /></td></tr>
+<tr class="separator:af34dc3347ba8a8f20d28c984d8ac7022"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad5eb5b61e68d683cdd6800d21cf60e93" id="r_ad5eb5b61e68d683cdd6800d21cf60e93"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1pixelworld_1_1StepStats.html">StepStats</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#ad5eb5b61e68d683cdd6800d21cf60e93">advance</a> (<a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>)</td></tr>
+<tr class="memdesc:ad5eb5b61e68d683cdd6800d21cf60e93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance exactly one scheduler-owned tick.  <br /></td></tr>
+<tr class="separator:ad5eb5b61e68d683cdd6800d21cf60e93"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef1c685fd0c64e4d642701f995f48f1f" id="r_aef1c685fd0c64e4d642701f995f48f1f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1pixelworld_1_1StepStats.html">StepStats</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#aef1c685fd0c64e4d642701f995f48f1f">advanceScheduled</a> (<a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a> <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, <a class="el" href="classeve_1_1pixelworld_1_1PixelWorkScheduler.html">PixelWorkScheduler</a> &amp;scheduler)</td></tr>
+<tr class="memdesc:aef1c685fd0c64e4d642701f995f48f1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance one deterministic tick using a synchronous candidate scheduler.  <br /></td></tr>
+<tr class="separator:aef1c685fd0c64e4d642701f995f48f1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98b39aecefa42945c23d21ef56fa4e00" id="r_a98b39aecefa42945c23d21ef56fa4e00"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1pixelworld_1_1StepStats.html">StepStats</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a98b39aecefa42945c23d21ef56fa4e00">step</a> ()</td></tr>
+<tr class="memdesc:a98b39aecefa42945c23d21ef56fa4e00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Script/demo facade that advances the next integral tick.  <br /></td></tr>
+<tr class="separator:a98b39aecefa42945c23d21ef56fa4e00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af55565a140339d169e2f78207b92ca26" id="r_af55565a140339d169e2f78207b92ca26"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#af55565a140339d169e2f78207b92ca26">setPaused</a> (bool paused) noexcept</td></tr>
+<tr class="memdesc:af55565a140339d169e2f78207b92ca26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pause or resume ordinary simulation entry points without changing state.  <br /></td></tr>
+<tr class="separator:af55565a140339d169e2f78207b92ca26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d69f8d2adcb5559289159aeb4964ba3" id="r_a9d69f8d2adcb5559289159aeb4964ba3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a9d69f8d2adcb5559289159aeb4964ba3">isPaused</a> () const noexcept</td></tr>
+<tr class="memdesc:a9d69f8d2adcb5559289159aeb4964ba3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether ordinary simulation entry points are currently paused.  <br /></td></tr>
+<tr class="separator:a9d69f8d2adcb5559289159aeb4964ba3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73a722101addeb5b0aa4162370220df5" id="r_a73a722101addeb5b0aa4162370220df5"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a73a722101addeb5b0aa4162370220df5">seed</a> () const noexcept</td></tr>
+<tr class="memdesc:a73a722101addeb5b0aa4162370220df5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seed.  <br /></td></tr>
+<tr class="separator:a73a722101addeb5b0aa4162370220df5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aedbdca406847ba9055ae432edd817b5b" id="r_aedbdca406847ba9055ae432edd817b5b"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#aedbdca406847ba9055ae432edd817b5b">revision</a> () const noexcept</td></tr>
+<tr class="memdesc:aedbdca406847ba9055ae432edd817b5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Revision.  <br /></td></tr>
+<tr class="separator:aedbdca406847ba9055ae432edd817b5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a86d5c261cf1ea5dbd8aed7f02381d899" id="r_a86d5c261cf1ea5dbd8aed7f02381d899"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a86d5c261cf1ea5dbd8aed7f02381d899">tickValue</a> () const noexcept</td></tr>
+<tr class="memdesc:a86d5c261cf1ea5dbd8aed7f02381d899"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tick value.  <br /></td></tr>
+<tr class="separator:a86d5c261cf1ea5dbd8aed7f02381d899"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a075bf1aed462bbfd60a17a785e0de783" id="r_a075bf1aed462bbfd60a17a785e0de783"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a075bf1aed462bbfd60a17a785e0de783">lastEditSequence</a> () const noexcept</td></tr>
+<tr class="memdesc:a075bf1aed462bbfd60a17a785e0de783"><td class="mdescLeft">&#160;</td><td class="mdescRight">Last edit sequence.  <br /></td></tr>
+<tr class="separator:a075bf1aed462bbfd60a17a785e0de783"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab72220b6968d99a5c111b5110ddc0a4b" id="r_ab72220b6968d99a5c111b5110ddc0a4b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#ab72220b6968d99a5c111b5110ddc0a4b">chunkCount</a> () const noexcept</td></tr>
+<tr class="memdesc:ab72220b6968d99a5c111b5110ddc0a4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chunk count.  <br /></td></tr>
+<tr class="separator:ab72220b6968d99a5c111b5110ddc0a4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0305ff6f5f6e79762e8e95d36c18b9c7" id="r_a0305ff6f5f6e79762e8e95d36c18b9c7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a0305ff6f5f6e79762e8e95d36c18b9c7">activeChunkCount</a> () const noexcept</td></tr>
+<tr class="memdesc:a0305ff6f5f6e79762e8e95d36c18b9c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Active chunk count.  <br /></td></tr>
+<tr class="separator:a0305ff6f5f6e79762e8e95d36c18b9c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1da50db4e3882a22977ebdb296eff02c" id="r_a1da50db4e3882a22977ebdb296eff02c"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a1da50db4e3882a22977ebdb296eff02c">materialCatalogFingerprint</a> () const noexcept</td></tr>
+<tr class="memdesc:a1da50db4e3882a22977ebdb296eff02c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fingerprint of the immutable catalog that gives cell ids their meaning.  <br /></td></tr>
+<tr class="separator:a1da50db4e3882a22977ebdb296eff02c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afad70ec3c70f42c29b85fbb22bcc21f3" id="r_afad70ec3c70f42c29b85fbb22bcc21f3"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkSnapshot.html">PixelChunkSnapshot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#afad70ec3c70f42c29b85fbb22bcc21f3">snapshotChangedChunks</a> (std::uint64_t sinceRevision) const</td></tr>
+<tr class="memdesc:afad70ec3c70f42c29b85fbb22bcc21f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy chunks changed after <code>sinceRevision</code> in canonical y/x order.  <br /></td></tr>
+<tr class="separator:afad70ec3c70f42c29b85fbb22bcc21f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a68ac7b35ad72b689eb7011d9ef824cd2" id="r_a68ac7b35ad72b689eb7011d9ef824cd2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkSnapshot.html">PixelChunkSnapshot</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a68ac7b35ad72b689eb7011d9ef824cd2">snapshotChunksInRegion</a> (<a class="el" href="structeve_1_1pixelworld_1_1PixelChunkRegion.html">PixelChunkRegion</a> <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>, std::uint64_t sinceRevision=0) const</td></tr>
+<tr class="memdesc:a68ac7b35ad72b689eb7011d9ef824cd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy present Chunks and retained tombstones in one finite Chunk-coordinate region.  <br /></td></tr>
+<tr class="separator:a68ac7b35ad72b689eb7011d9ef824cd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2072c83e924cc598d8af085c46d30145" id="r_a2072c83e924cc598d8af085c46d30145"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkDiagnostic.html">PixelChunkDiagnostic</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a2072c83e924cc598d8af085c46d30145">chunkDiagnostics</a> (<a class="el" href="structeve_1_1pixelworld_1_1PixelChunkRegion.html">PixelChunkRegion</a> <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>) const</td></tr>
+<tr class="memdesc:a2072c83e924cc598d8af085c46d30145"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query allocated Chunk diagnostics in a bounded inclusive region.  <br /></td></tr>
+<tr class="separator:a2072c83e924cc598d8af085c46d30145"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8df79739a3821ea7502a28af1605ea4e" id="r_a8df79739a3821ea7502a28af1605ea4e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkApplyReceipt.html">PixelChunkApplyReceipt</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a8df79739a3821ea7502a28af1605ea4e">applyChunkBatch</a> (const <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkBatch.html">PixelChunkBatch</a> &amp;batch, std::uint64_t expectedRevision)</td></tr>
+<tr class="memdesc:a8df79739a3821ea7502a28af1605ea4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transactionally apply a canonical authoritative Chunk correction batch.  <br /></td></tr>
+<tr class="separator:a8df79739a3821ea7502a28af1605ea4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae37bc906356bfb21a92bbea1bfd23644" id="r_ae37bc906356bfb21a92bbea1bfd23644"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::vector&lt; std::byte &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#ae37bc906356bfb21a92bbea1bfd23644">saveSnapshot</a> () const</td></tr>
+<tr class="memdesc:ae37bc906356bfb21a92bbea1bfd23644"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serialize schema <code><a class="el" href="namespaceeve_1_1pixelworld.html">eve.pixelworld</a></code>, version 3, in canonical Chunk order.  <br /></td></tr>
+<tr class="separator:ae37bc906356bfb21a92bbea1bfd23644"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2becc0c356e960cedd1417b0eb357da5" id="r_a2becc0c356e960cedd1417b0eb357da5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a2becc0c356e960cedd1417b0eb357da5">restoreSnapshot</a> (std::span&lt; const std::byte &gt; <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>)</td></tr>
+<tr class="memdesc:a2becc0c356e960cedd1417b0eb357da5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transactionally restore a version 1, 2 or 3 <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html" title="Sparse, chunked, deterministic 2D falling-material world.">PixelWorld</a> snapshot.  <br /></td></tr>
+<tr class="separator:a2becc0c356e960cedd1417b0eb357da5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:aa520b57d626f7414dadeb794def43fc1" id="r_aa520b57d626f7414dadeb794def43fc1"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#aa520b57d626f7414dadeb794def43fc1">PixelWorldControlService</a></td></tr>
+<tr class="separator:aa520b57d626f7414dadeb794def43fc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Sparse, chunked, deterministic 2D falling-material world. </p>
+<p><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html" title="Sparse, chunked, deterministic 2D falling-material world.">PixelWorld</a> is the sole authority for material state. It is simulation-thread affine and invokes no callbacks. Rendering and physics consume snapshots or queries through adapters; neither owns a mutable copy of the world. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ac7903c51e4c78d832c13c731226bf024" name="ac7903c51e4c78d832c13c731226bf024"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7903c51e4c78d832c13c731226bf024">&#9670;&#160;</a></span>PixelWorld() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::pixelworld::PixelWorld::PixelWorld </td>
+          <td>(</td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>seed</em> = <code>1</code></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct an empty world with an explicit deterministic seed. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1pixelworld.html#a77d1a5af482c614b24b13c3e0e12ef69">eve::pixelworld::pixelWorldControlService()</a>, and <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a73a722101addeb5b0aa4162370220df5">seed()</a>.</p>
+
+</div>
+</div>
+<a id="a70981fadaa563a2efc83d4bcccd3c5f2" name="a70981fadaa563a2efc83d4bcccd3c5f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70981fadaa563a2efc83d4bcccd3c5f2">&#9670;&#160;</a></span>PixelWorld() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::pixelworld::PixelWorld::PixelWorld </td>
+          <td>(</td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>seed</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1pixelworld_1_1MaterialCatalog.html">MaterialCatalog</a>&#160;</td>
+          <td class="paramname"><em>catalog</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Construct an empty world owning a validated immutable material catalog. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1pixelworld.html#a77d1a5af482c614b24b13c3e0e12ef69">eve::pixelworld::pixelWorldControlService()</a>, and <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a73a722101addeb5b0aa4162370220df5">seed()</a>.</p>
+
+</div>
+</div>
+<a id="a6135c867620f8e32d994da031769d175" name="a6135c867620f8e32d994da031769d175"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6135c867620f8e32d994da031769d175">&#9670;&#160;</a></span>~PixelWorld()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::pixelworld::PixelWorld::~PixelWorld </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pixel world. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1pixelworld.html#a77d1a5af482c614b24b13c3e0e12ef69">eve::pixelworld::pixelWorldControlService()</a>.</p>
+
+</div>
+</div>
+<a id="a25eaf43b05249a379fd117572b21b5e2" name="a25eaf43b05249a379fd117572b21b5e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25eaf43b05249a379fd117572b21b5e2">&#9670;&#160;</a></span>PixelWorld() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::pixelworld::PixelWorld::PixelWorld </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html">PixelWorld</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pixel world. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1pixelworld.html#a77d1a5af482c614b24b13c3e0e12ef69">eve::pixelworld::pixelWorldControlService()</a>.</p>
+
+</div>
+</div>
+<a id="ae1fc6dcc54882cdbb10e97280a8a6189" name="ae1fc6dcc54882cdbb10e97280a8a6189"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1fc6dcc54882cdbb10e97280a8a6189">&#9670;&#160;</a></span>PixelWorld() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::pixelworld::PixelWorld::PixelWorld </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html">PixelWorld</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a0305ff6f5f6e79762e8e95d36c18b9c7" name="a0305ff6f5f6e79762e8e95d36c18b9c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0305ff6f5f6e79762e8e95d36c18b9c7">&#9670;&#160;</a></span>activeChunkCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::pixelworld::PixelWorld::activeChunkCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Active chunk count. </p>
+
+</div>
+</div>
+<a id="ad5eb5b61e68d683cdd6800d21cf60e93" name="ad5eb5b61e68d683cdd6800d21cf60e93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5eb5b61e68d683cdd6800d21cf60e93">&#9670;&#160;</a></span>advance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1pixelworld_1_1StepStats.html">StepStats</a> &gt; eve::pixelworld::PixelWorld::advance </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advance exactly one scheduler-owned tick. </p>
+<dl class="section return"><dt>Returns</dt><dd>Deterministic counters for the completed step. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a98b39aecefa42945c23d21ef56fa4e00">step()</a>.</p>
+
+</div>
+</div>
+<a id="aef1c685fd0c64e4d642701f995f48f1f" name="aef1c685fd0c64e4d642701f995f48f1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef1c685fd0c64e4d642701f995f48f1f">&#9670;&#160;</a></span>advanceScheduled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1pixelworld_1_1StepStats.html">StepStats</a> &gt; eve::pixelworld::PixelWorld::advanceScheduled </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#abfcfee3f5f9b1b38ed11b9c5f17cd675">eve::SimulationTick</a>&#160;</td>
+          <td class="paramname"><em>tick</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorkScheduler.html">PixelWorkScheduler</a> &amp;&#160;</td>
+          <td class="paramname"><em>scheduler</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advance one deterministic tick using a synchronous candidate scheduler. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Simulation-thread affine. Worker callbacks receive owning output slots, never mutate chunks, and are joined before canonical commit. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>.</p>
+
+</div>
+</div>
+<a id="a8df79739a3821ea7502a28af1605ea4e" name="a8df79739a3821ea7502a28af1605ea4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8df79739a3821ea7502a28af1605ea4e">&#9670;&#160;</a></span>applyChunkBatch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkApplyReceipt.html">PixelChunkApplyReceipt</a> &gt; eve::pixelworld::PixelWorld::applyChunkBatch </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkBatch.html">PixelChunkBatch</a> &amp;&#160;</td>
+          <td class="paramname"><em>batch</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>expectedRevision</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Transactionally apply a canonical authoritative Chunk correction batch. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">batch</td><td>Owning source metadata and unique y/x-ordered Chunk snapshots. </td></tr>
+    <tr><td class="paramname">expectedRevision</td><td>Current local revision used to reject stale writers. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Commit receipt; any validation failure leaves all world state unchanged. </dd></dl>
+<dl class="section remark"><dt>Remarks</dt><dd>The source revision, Tick and edit sequence may advance but never rewind. A successful correction invalidates outstanding fragment links by advancing epoch. </dd></dl>
+
+<p class="reference">References <a class="el" href="GraphicsParticles_8cpp.html#ac6929dd676d28e30e74a1624a9324cc7">capacity</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkBatch.html#abadcea8f1c6b3f3394390f1135562e19">eve::pixelworld::PixelChunkBatch::catalogFingerprint</a>, <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkBatch.html#aa1793ccb71d4828d3423adedfa8bec30">eve::pixelworld::PixelChunkBatch::chunks</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkApplyReceipt.html#a20fb827c86f0d5640ec870c708683de9">eve::pixelworld::PixelChunkApplyReceipt::chunksRemoved</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkApplyReceipt.html#ac9fb34e87d7bcde1a67fe63146696364">eve::pixelworld::PixelChunkApplyReceipt::chunksReplaced</a>, <a class="el" href="GltfAnimation_8cpp.html#ae9304e5e48b5f29bd2351ffc45b2b11a">code</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkBatch.html#aa0aeb9aa67f51c5ef13f1b84038ce59f">eve::pixelworld::PixelChunkBatch::fullResync</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve_1_1pixelworld.html#ad88f46af1c67cafe4b1440db2ee5903d">eve::pixelworld::kPixelChunkSize</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkApplyReceipt.html#a1d358a88f856b3d558515067e70cf529">eve::pixelworld::PixelChunkApplyReceipt::revisionAfter</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkApplyReceipt.html#a13bb6418b2a83039e7f6a6a033736dfa">eve::pixelworld::PixelChunkApplyReceipt::revisionBefore</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkBatch.html#af872aae1249c0d485f79b5931ba971f7">eve::pixelworld::PixelChunkBatch::sourceLastEditSequence</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkBatch.html#a523146835a1a2c19c581df85fccc968e">eve::pixelworld::PixelChunkBatch::sourceRevision</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkBatch.html#a62e26bd2f2e18d05265d79ab491001dc">eve::pixelworld::PixelChunkBatch::sourceSeed</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkBatch.html#ac617f58b867e46e7de6f2202eb7113d0">eve::pixelworld::PixelChunkBatch::sourceTick</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="classeve_1_1detail_1_1StrongUint64.html#a4e1ffb51e8e6387410884ff57360300d">eve::detail::StrongUint64&lt; Tag &gt;::value()</a>, and <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkApplyReceipt.html#a4bbcd92b00d23fa9f4973d576a87e71f">eve::pixelworld::PixelChunkApplyReceipt::worldEpoch</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1pixelworld__streaming_1_1ReliablePixelChunkReceiver.html#a1fd6352094a4516c69d666ed9011a3bc">eve::pixelworld_streaming::ReliablePixelChunkReceiver::receive()</a>.</p>
+
+</div>
+</div>
+<a id="a157f035d1c93b1efd52a34ae54b4dd30" name="a157f035d1c93b1efd52a34ae54b4dd30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a157f035d1c93b1efd52a34ae54b4dd30">&#9670;&#160;</a></span>applyEdit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1pixelworld_1_1PixelEditReceipt.html">PixelEditReceipt</a> &gt; eve::pixelworld::PixelWorld::applyEdit </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1pixelworld_1_1PixelEditCommand.html">PixelEditCommand</a> &amp;&#160;</td>
+          <td class="paramname"><em>command</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate and atomically apply one strictly sequenced edit command. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Simulation-thread affine; invokes no callbacks. Rejection leaves material cells, revision and last edit sequence unchanged. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1pixelworld.html#a8b8abc02d6a85d724e8fb19fc6514270a71c546fa61f3964d72bdf25223b78669">eve::pixelworld::Air</a>, <a class="el" href="Sensing_8cpp.html#a8c9732ddb5e4e996650278d7f8b95bf1">candidates</a>, <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditReceipt.html#a42a960ba9b848f4fdc629d00083886a9">eve::pixelworld::PixelEditReceipt::cellsChanged</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditReceipt.html#a5546fad24ed6e4721e29cf586bc5061e">eve::pixelworld::PixelEditReceipt::cellsHeated</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditReceipt.html#af344103eb2656591ae7b8a4b2d39f25f">eve::pixelworld::PixelEditReceipt::cellsRemoved</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditCommand.html#a161ef4018597e5d3704bbfb93db79eb6">eve::pixelworld::PixelEditCommand::centerX</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditCommand.html#a6fb7f0ca277f555c8f6a140d59e7a70f">eve::pixelworld::PixelEditCommand::centerY</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve_1_1pixelworld.html#ab8f38c5dc295030310bf7cba1004d453a8a36c0d6cc2e31990ea4fb2d597db968">eve::pixelworld::Explosion</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1pixelworld.html#ab8f38c5dc295030310bf7cba1004d453a682d7888eec785063e6ba53a13e889c9">eve::pixelworld::HeatCircle</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditCommand.html#a223c5a8391084970b9387795c7cec1f1">eve::pixelworld::PixelEditCommand::kind</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelCell.html#a56a672a39738133a6b7607b486455687">eve::pixelworld::PixelCell::lifetime</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelCell.html#ac19b1053ba756ebb2893675a0dba50b0">eve::pixelworld::PixelCell::material</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditCommand.html#a73dc8cd47becd485af4425fcb97cc2e6">eve::pixelworld::PixelEditCommand::material</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="namespaceeve_1_1pixelworld.html#ab8f38c5dc295030310bf7cba1004d453af2f609dbecd4aef69b024bc51997dc6c">eve::pixelworld::PaintCircle</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditCommand.html#a4cb9b8e13ee9cd6d04ac61ee11bf586e">eve::pixelworld::PixelEditCommand::radius</a>, <a class="el" href="SceneCapabilities_8cpp.html#aa72a7853b4a4529a809c8ecd8b06ce9b">removed</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditReceipt.html#a229b706cc47e1796717955593521d4b0">eve::pixelworld::PixelEditReceipt::revisionAfter</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditReceipt.html#aae27646b38953409986be1a47ac14aac">eve::pixelworld::PixelEditReceipt::revisionBefore</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditCommand.html#a0dc91c57193338a800c89817c3350a2a">eve::pixelworld::PixelEditCommand::sequence</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditReceipt.html#a837a1d483efb650f0e626d8aa76bf6c4">eve::pixelworld::PixelEditReceipt::sequence</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditCommand.html#aec9ef67b245f92ccaf689195be25c280">eve::pixelworld::PixelEditCommand::strength</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelCell.html#adf47100dc70bf2fd923c737ab867cddd">eve::pixelworld::PixelCell::temperature</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditCommand.html#aad34cd91b4a946dc66f803d1836b9ea7">eve::pixelworld::PixelEditCommand::temperatureDelta</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a4f33d341f3a3ffbe9fe84f4f4c26e3b3">explode()</a>.</p>
+
+</div>
+</div>
+<a id="ab72220b6968d99a5c111b5110ddc0a4b" name="ab72220b6968d99a5c111b5110ddc0a4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab72220b6968d99a5c111b5110ddc0a4b">&#9670;&#160;</a></span>chunkCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::pixelworld::PixelWorld::chunkCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Chunk count. </p>
+
+</div>
+</div>
+<a id="a2072c83e924cc598d8af085c46d30145" name="a2072c83e924cc598d8af085c46d30145"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2072c83e924cc598d8af085c46d30145">&#9670;&#160;</a></span>chunkDiagnostics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkDiagnostic.html">PixelChunkDiagnostic</a> &gt; &gt; eve::pixelworld::PixelWorld::chunkDiagnostics </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1pixelworld_1_1PixelChunkRegion.html">PixelChunkRegion</a>&#160;</td>
+          <td class="paramname"><em>region</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Query allocated Chunk diagnostics in a bounded inclusive region. </p>
+
+<p class="reference">References <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>, <a class="el" href="PluginProject_8cpp.html#a626fbf21737ffee7b3c1dbc7af729378">diagnostic</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="af34dc3347ba8a8f20d28c984d8ac7022" name="af34dc3347ba8a8f20d28c984d8ac7022"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af34dc3347ba8a8f20d28c984d8ac7022">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::pixelworld::PixelWorld::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Remove all chunks and reset the simulation tick. </p>
+
+</div>
+</div>
+<a id="a4f33d341f3a3ffbe9fe84f4f4c26e3b3" name="a4f33d341f3a3ffbe9fe84f4f4c26e3b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f33d341f3a3ffbe9fe84f4f4c26e3b3">&#9670;&#160;</a></span>explode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1pixelworld_1_1PixelEditReceipt.html">PixelEditReceipt</a> eve::pixelworld::PixelWorld::explode </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>centerX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>centerY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>strength</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::int16_t&#160;</td>
+          <td class="paramname"><em>temperatureDelta</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Script/demo explosion facade that emits the next command sequence. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a157f035d1c93b1efd52a34ae54b4dd30">applyEdit()</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditCommand.html#a161ef4018597e5d3704bbfb93db79eb6">eve::pixelworld::PixelEditCommand::centerX</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditCommand.html#a6fb7f0ca277f555c8f6a140d59e7a70f">eve::pixelworld::PixelEditCommand::centerY</a>, <a class="el" href="namespaceeve_1_1pixelworld.html#ab8f38c5dc295030310bf7cba1004d453a8a36c0d6cc2e31990ea4fb2d597db968">eve::pixelworld::Explosion</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditCommand.html#a223c5a8391084970b9387795c7cec1f1">eve::pixelworld::PixelEditCommand::kind</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditCommand.html#a4cb9b8e13ee9cd6d04ac61ee11bf586e">eve::pixelworld::PixelEditCommand::radius</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditCommand.html#a0dc91c57193338a800c89817c3350a2a">eve::pixelworld::PixelEditCommand::sequence</a>, <a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelEditCommand.html#aec9ef67b245f92ccaf689195be25c280">eve::pixelworld::PixelEditCommand::strength</a>, and <a class="el" href="structeve_1_1pixelworld_1_1PixelEditCommand.html#aad34cd91b4a946dc66f803d1836b9ea7">eve::pixelworld::PixelEditCommand::temperatureDelta</a>.</p>
+
+</div>
+</div>
+<a id="adfe4644b1469b6957555695df2a16eec" name="adfe4644b1469b6957555695df2a16eec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfe4644b1469b6957555695df2a16eec">&#9670;&#160;</a></span>extractUnsupportedFragments()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html">PixelFragment</a> &gt; &gt; eve::pixelworld::PixelWorld::extractUnsupportedFragments </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1pixelworld_1_1PixelRegion.html">PixelRegion</a>&#160;</td>
+          <td class="paramname"><em>region</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>supportY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint32_t&#160;</td>
+          <td class="paramname"><em>minimumCells</em> = <code>1</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically detach unsupported solid components inside a finite region. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">region</td><td>Inclusive scan bounds; area is limited to prevent accidental unbounded work. </td></tr>
+    <tr><td class="paramname">supportY</td><td>Components touching this y coordinate or below remain authoritative terrain. </td></tr>
+    <tr><td class="paramname">minimumCells</td><td>Components smaller than this remain terrain. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Owning fragments in canonical top-left order. A component touching solid terrain outside <code>region</code> is treated as supported. Failure leaves the world unchanged. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1pixelworld.html#a8b8abc02d6a85d724e8fb19fc6514270a71c546fa61f3964d72bdf25223b78669">eve::pixelworld::Air</a>, <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#ac0bf6ea56801092dbf031da1fbfda2a4">eve::pixelworld::PixelFragment::cells</a>, <a class="el" href="GltfAnimation_8cpp.html#ae9304e5e48b5f29bd2351ffc45b2b11a">code</a>, <a class="el" href="CardTypes_8cpp.html#a6067f2d853b5521ca0162bd2770da5cf">cx</a>, <a class="el" href="CardTypes_8cpp.html#a6ac0a8c09e91acc33bc9b451a3d4bcab">cy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#a8a96c8308cbc45fc1204fd4dff6971f2">eve::pixelworld::PixelFragment::height</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#a589da407a7887ad888dddd874c76e8fd">eve::pixelworld::PixelFragment::id</a>, <a class="el" href="UrbanCrossField_8cpp.html#aac826de644f6d8b5f194b2b4fd0faa09">inside</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a74d17801d3876700834f1b5eca4605f7">nx</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a9c79b33ae8c9c2a5388a32077d5eed37">ny</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#a8627607be256aa7e96bff6ed3c2797d8">eve::pixelworld::PixelFragment::originX</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#aa18eb0a658e488fc3271d3a96e96314c">eve::pixelworld::PixelFragment::originY</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="RPGMapRuntime_8cpp.html#a1dc9a436abd54baca15824359de55d16">pending</a>, <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>, <a class="el" href="namespaceeve_1_1pixelworld.html#acbfb28cd604af87f0b9b13232960deeeae41480b6bbfbf7407974a88d3d34f4fa">eve::pixelworld::Solid</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#ac9082957c365f38fc42f8fd8b6a549fa">eve::pixelworld::PixelFragment::solidCellCount</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#a981bdf48bb23c85ee2891d97cd761349">eve::pixelworld::PixelFragment::source</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#adb303a95d87fd4102c52d00cd9948102">eve::pixelworld::PixelFragment::width</a>, <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#aa2c467f5db87ea362da72b6bc7fa8336">worldLink()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="ae7c5fc6eb24b1ef94a126699803fd634" name="ae7c5fc6eb24b1ef94a126699803fd634"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7c5fc6eb24b1ef94a126699803fd634">&#9670;&#160;</a></span>getCell()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1pixelworld_1_1PixelCell.html">PixelCell</a> eve::pixelworld::PixelWorld::getCell </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the cell at world coordinates; absent chunks read as air. </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1pixelworld__physics.html#a3b1879dec7f6d5e1b131b7cc50f08c84">eve::pixelworld_physics::extractTerrainContours()</a>, <a class="el" href="namespaceeve_1_1pixelworld__physics.html#a44288c6f552b76b15f1a4ccefd4d346e">eve::pixelworld_physics::probeTerrainCircle()</a>, and <a class="el" href="namespaceeve_1_1pixelworld__physics.html#a0bedc6f21f385457a35e6b0d8968e7c0">eve::pixelworld_physics::sweepTerrainCircle()</a>.</p>
+
+</div>
+</div>
+<a id="ada3faa6690e1761b2872b60bb898f642" name="ada3faa6690e1761b2872b60bb898f642"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada3faa6690e1761b2872b60bb898f642">&#9670;&#160;</a></span>getMaterial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::pixelworld::PixelWorld::getMaterial </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Convenience query returning the numeric material id. </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a9d69f8d2adcb5559289159aeb4964ba3" name="a9d69f8d2adcb5559289159aeb4964ba3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d69f8d2adcb5559289159aeb4964ba3">&#9670;&#160;</a></span>isPaused()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::pixelworld::PixelWorld::isPaused </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether ordinary simulation entry points are currently paused. </p>
+
+</div>
+</div>
+<a id="ac3baacae2a9615e1f68856c973c8ffe3" name="ac3baacae2a9615e1f68856c973c8ffe3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3baacae2a9615e1f68856c973c8ffe3">&#9670;&#160;</a></span>isSolidMaterial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::pixelworld::PixelWorld::isSolidMaterial </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1pixelworld.html#a8b8abc02d6a85d724e8fb19fc6514270">MaterialId</a>&#160;</td>
+          <td class="paramname"><em>material</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Query whether a validated material id participates in structural solid collision. </p>
+
+<p class="reference">References <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>, and <a class="el" href="namespaceeve_1_1pixelworld.html#acbfb28cd604af87f0b9b13232960deeeae41480b6bbfbf7407974a88d3d34f4fa">eve::pixelworld::Solid</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1pixelworld__physics.html#a3b1879dec7f6d5e1b131b7cc50f08c84">eve::pixelworld_physics::extractTerrainContours()</a>, <a class="el" href="namespaceeve_1_1pixelworld__physics.html#a44288c6f552b76b15f1a4ccefd4d346e">eve::pixelworld_physics::probeTerrainCircle()</a>, and <a class="el" href="namespaceeve_1_1pixelworld__physics.html#a0bedc6f21f385457a35e6b0d8968e7c0">eve::pixelworld_physics::sweepTerrainCircle()</a>.</p>
+
+</div>
+</div>
+<a id="a075bf1aed462bbfd60a17a785e0de783" name="a075bf1aed462bbfd60a17a785e0de783"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a075bf1aed462bbfd60a17a785e0de783">&#9670;&#160;</a></span>lastEditSequence()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::pixelworld::PixelWorld::lastEditSequence </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Last edit sequence. </p>
+
+</div>
+</div>
+<a id="a1da50db4e3882a22977ebdb296eff02c" name="a1da50db4e3882a22977ebdb296eff02c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1da50db4e3882a22977ebdb296eff02c">&#9670;&#160;</a></span>materialCatalogFingerprint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::pixelworld::PixelWorld::materialCatalogFingerprint </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Fingerprint of the immutable catalog that gives cell ids their meaning. </p>
+
+</div>
+</div>
+<a id="a9dbe42e7b7e92658759c149dcd78ca0a" name="a9dbe42e7b7e92658759c149dcd78ca0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9dbe42e7b7e92658759c149dcd78ca0a">&#9670;&#160;</a></span>materialDisplayRgba()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint32_t eve::pixelworld::PixelWorld::materialDisplayRgba </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1pixelworld.html#a8b8abc02d6a85d724e8fb19fc6514270">MaterialId</a>&#160;</td>
+          <td class="paramname"><em>material</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Query the Catalog-owned preview/render color encoded as 0xRRGGBBAA. </p>
+
+<p class="reference">References <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>.</p>
+
+</div>
+</div>
+<a id="a269cf62281e74a99c870b2950812a7b7" name="a269cf62281e74a99c870b2950812a7b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a269cf62281e74a99c870b2950812a7b7">&#9670;&#160;</a></span>materialNameAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::pixelworld::PixelWorld::materialNameAt </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy the Catalog-owned name at world coordinates. Absent cells read as air. </p>
+
+<p class="reference">References <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a42ac3d3c8a7635b424b40619b1d06585" name="a42ac3d3c8a7635b424b40619b1d06585"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42ac3d3c8a7635b424b40619b1d06585">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html">PixelWorld</a> &amp; eve::pixelworld::PixelWorld::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html">PixelWorld</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a95761e081d429002a762e2de05622e5a" name="a95761e081d429002a762e2de05622e5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95761e081d429002a762e2de05622e5a">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html">PixelWorld</a> &amp; eve::pixelworld::PixelWorld::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html">PixelWorld</a> &amp;&amp;&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator =. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1pixelworld.html#a77d1a5af482c614b24b13c3e0e12ef69">eve::pixelworld::pixelWorldControlService()</a>.</p>
+
+</div>
+</div>
+<a id="a5432ba09f33a23c47441b31357c8f852" name="a5432ba09f33a23c47441b31357c8f852"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5432ba09f33a23c47441b31357c8f852">&#9670;&#160;</a></span>paintCircle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t eve::pixelworld::PixelWorld::paintCircle </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>centerX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>centerY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>material</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Paint a filled material circle and return the number of changed cells. </p>
+
+<p class="reference">References <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>, <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a5562fcaf46271cba54ff183e8e3846a3">paintCircleChecked()</a>, and <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>.</p>
+
+</div>
+</div>
+<a id="a5562fcaf46271cba54ff183e8e3846a3" name="a5562fcaf46271cba54ff183e8e3846a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5562fcaf46271cba54ff183e8e3846a3">&#9670;&#160;</a></span>paintCircleChecked()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::size_t &gt; eve::pixelworld::PixelWorld::paintCircleChecked </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>centerX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>centerY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>material</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Canonical checked circle edit; unknown names leave the world unchanged. </p>
+
+<p class="reference">References <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>, <a class="el" href="Coupling3DStep_8cpp.html#a1e97de47a8a461255d7e9130c8fcdee2">changed</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelCell.html#ac19b1053ba756ebb2893675a0dba50b0">eve::pixelworld::PixelCell::material</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="RoadPresetDocument_8cpp.html#a81c8a7a43eff63cf5a8f8bd49bfb2617">resolved</a>, <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a89a0d732d7d05aff891f535c56856d47">setCell()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a5432ba09f33a23c47441b31357c8f852">paintCircle()</a>.</p>
+
+</div>
+</div>
+<a id="a970ba6eacd50c0f4c8fdb872c8ef8eaf" name="a970ba6eacd50c0f4c8fdb872c8ef8eaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a970ba6eacd50c0f4c8fdb872c8ef8eaf">&#9670;&#160;</a></span>rasterizeFragment()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1pixelworld_1_1PixelFragmentRasterReceipt.html">PixelFragmentRasterReceipt</a> &gt; eve::pixelworld::PixelWorld::rasterizeFragment </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html">PixelFragment</a> &amp;&#160;</td>
+          <td class="paramname"><em>fragment</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>originX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>originY</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Transactionally rasterize a detached fragment at a new world-space origin. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Rejects stale/wrong-world links and any overlap with non-air cells. The fragment is borrowed for the call and is never retained or mutated. </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1pixelworld.html#a8b8abc02d6a85d724e8fb19fc6514270a71c546fa61f3964d72bdf25223b78669">eve::pixelworld::Air</a>, <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#ac0bf6ea56801092dbf031da1fbfda2a4">eve::pixelworld::PixelFragment::cells</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragmentRasterReceipt.html#a568231aebc058d9045841c8a4478eb74">eve::pixelworld::PixelFragmentRasterReceipt::cellsPlaced</a>, <a class="el" href="GltfAnimation_8cpp.html#ae9304e5e48b5f29bd2351ffc45b2b11a">code</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragmentRasterReceipt.html#a6a0ff73e25513e459e304e9042f1ef55">eve::pixelworld::PixelFragmentRasterReceipt::fragmentId</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#a8a96c8308cbc45fc1204fd4dff6971f2">eve::pixelworld::PixelFragment::height</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#a589da407a7887ad888dddd874c76e8fd">eve::pixelworld::PixelFragment::id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>, <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragmentRasterReceipt.html#a5bed93625cdf2536888d8f02a841e174">eve::pixelworld::PixelFragmentRasterReceipt::revisionAfter</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragmentRasterReceipt.html#ac7fc7d6bd059d18bfd0e9222a2f2a8b6">eve::pixelworld::PixelFragmentRasterReceipt::revisionBefore</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#ac9082957c365f38fc42f8fd8b6a549fa">eve::pixelworld::PixelFragment::solidCellCount</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#a981bdf48bb23c85ee2891d97cd761349">eve::pixelworld::PixelFragment::source</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelFragment.html#adb303a95d87fd4102c52d00cd9948102">eve::pixelworld::PixelFragment::width</a>, <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#aa2c467f5db87ea362da72b6bc7fa8336">worldLink()</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a40083d5d71ff675499a8d392ff75f401">wx</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#ae05e525eb10e278f769ff1bc049eec10">wy</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1pixelworld__physics_1_1PixelFragmentBody.html#a729e6d58c7b8f8c0e34af62b0044b1bc">eve::pixelworld_physics::PixelFragmentBody::settleIfSleeping()</a>.</p>
+
+</div>
+</div>
+<a id="a4802349b33e472c602ec56bd3239720a" name="a4802349b33e472c602ec56bd3239720a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4802349b33e472c602ec56bd3239720a">&#9670;&#160;</a></span>reloadMaterialCatalog()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; <a class="el" href="structeve_1_1pixelworld_1_1PixelCatalogReloadReceipt.html">PixelCatalogReloadReceipt</a> &gt; eve::pixelworld::PixelWorld::reloadMaterialCatalog </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1pixelworld_1_1MaterialCatalog.html">MaterialCatalog</a>&#160;</td>
+          <td class="paramname"><em>catalog</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>expectedFingerprint</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Transactionally hot-reload a compatible Catalog while paused. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Material count, ids and names must remain stable so existing cells keep their meaning. Success rebuilds Chunk metadata, advances epoch, and invalidates prior replay history because rule semantics changed. Failure leaves all observable state unchanged. </dd></dl>
+
+<p class="reference">References <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelCatalogReloadReceipt.html#aa7016d8da797d0a3d58d5200929a9f37">eve::pixelworld::PixelCatalogReloadReceipt::chunksRebuilt</a>, <a class="el" href="GltfAnimation_8cpp.html#ae9304e5e48b5f29bd2351ffc45b2b11a">code</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="SettlementModule_8cpp.html#ae36027a2ebe1db7af7b94bb1f5ebb1fc">current</a>, <a class="el" href="classeve_1_1pixelworld_1_1MaterialCatalog.html#a4dad729497c32eb75a1fac3a08e9e72b">eve::pixelworld::MaterialCatalog::definitions()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1pixelworld_1_1MaterialCatalog.html#a5a030ea7ebfcdcf05f9bf09085826535">eve::pixelworld::MaterialCatalog::fingerprint()</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelCatalogReloadReceipt.html#a80b65033106553c9e736953c111e43da">eve::pixelworld::PixelCatalogReloadReceipt::fingerprintAfter</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelCatalogReloadReceipt.html#a342c18872db8f64e9db909b7655e15a6">eve::pixelworld::PixelCatalogReloadReceipt::fingerprintBefore</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelCatalogReloadReceipt.html#a48259b6715abdc8b3d330e22a6554852">eve::pixelworld::PixelCatalogReloadReceipt::replayHistoryInvalidated</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelCatalogReloadReceipt.html#a51591272c1cf3f7669de22e7ccee7065">eve::pixelworld::PixelCatalogReloadReceipt::revisionAfter</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelCatalogReloadReceipt.html#a76ecd6569831250d6a45ee181fcb2296">eve::pixelworld::PixelCatalogReloadReceipt::revisionBefore</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="structeve_1_1pixelworld_1_1PixelCatalogReloadReceipt.html#ad6cff7a9b8eee4a6543457416eb293dd">eve::pixelworld::PixelCatalogReloadReceipt::worldEpoch</a>.</p>
+
+</div>
+</div>
+<a id="a2becc0c356e960cedd1417b0eb357da5" name="a2becc0c356e960cedd1417b0eb357da5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2becc0c356e960cedd1417b0eb357da5">&#9670;&#160;</a></span>restoreSnapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::pixelworld::PixelWorld::restoreSnapshot </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; const std::byte &gt;&#160;</td>
+          <td class="paramname"><em>bytes</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Transactionally restore a version 1, 2 or 3 <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html" title="Sparse, chunked, deterministic 2D falling-material world.">PixelWorld</a> snapshot. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Older built-in-Catalog versions migrate explicitly. Unknown versions and malformed input are rejected without changing this world; restore advances epoch on success. </dd></dl>
+
+<p class="reference">References <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="GraphicsParticles_8cpp.html#ac6929dd676d28e30e74a1624a9324cc7">capacity</a>, <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="BakeRecipe_8cpp.html#abe1c03b69a12641be752dcf349310f1c">cursor</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a2d1843c1b4523a32769ad2efe50e344c">fingerprint</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>, <a class="el" href="Joint3DParameters_8cpp.html#ab40c1099e863fc0aad1fbcfefbd24611">read</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="PluginProject_8cpp.html#a728b969e374aba4020e39aea7e02e64f">version</a>.</p>
+
+</div>
+</div>
+<a id="aedbdca406847ba9055ae432edd817b5b" name="aedbdca406847ba9055ae432edd817b5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedbdca406847ba9055ae432edd817b5b">&#9670;&#160;</a></span>revision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::pixelworld::PixelWorld::revision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Revision. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1pixelworld__streaming_1_1ReliablePixelChunkReceiver.html#a1fd6352094a4516c69d666ed9011a3bc">eve::pixelworld_streaming::ReliablePixelChunkReceiver::receive()</a>, and <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#afad70ec3c70f42c29b85fbb22bcc21f3">snapshotChangedChunks()</a>.</p>
+
+</div>
+</div>
+<a id="ae37bc906356bfb21a92bbea1bfd23644" name="ae37bc906356bfb21a92bbea1bfd23644"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae37bc906356bfb21a92bbea1bfd23644">&#9670;&#160;</a></span>saveSnapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::vector&lt; std::byte &gt; &gt; eve::pixelworld::PixelWorld::saveSnapshot </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Serialize schema <code><a class="el" href="namespaceeve_1_1pixelworld.html">eve.pixelworld</a></code>, version 3, in canonical Chunk order. </p>
+
+<p class="reference">References <a class="el" href="MeshContactBlend_8cpp.html#a60a7fb4d9322c3ce2c36a55154a398bd">order</a>, and <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>.</p>
+
+</div>
+</div>
+<a id="a73a722101addeb5b0aa4162370220df5" name="a73a722101addeb5b0aa4162370220df5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73a722101addeb5b0aa4162370220df5">&#9670;&#160;</a></span>seed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::pixelworld::PixelWorld::seed </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Seed. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a70981fadaa563a2efc83d4bcccd3c5f2">PixelWorld()</a>, and <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#ac7903c51e4c78d832c13c731226bf024">PixelWorld()</a>.</p>
+
+</div>
+</div>
+<a id="a89a0d732d7d05aff891f535c56856d47" name="a89a0d732d7d05aff891f535c56856d47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89a0d732d7d05aff891f535c56856d47">&#9670;&#160;</a></span>setCell()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::pixelworld::PixelWorld::setCell </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1pixelworld_1_1PixelCell.html">PixelCell</a>&#160;</td>
+          <td class="paramname"><em>cell</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set one cell and wake its chunk and neighbors. Air never allocates a missing chunk. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1pixelworld.html#a8b8abc02d6a85d724e8fb19fc6514270a71c546fa61f3964d72bdf25223b78669">eve::pixelworld::Air</a>, <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a5562fcaf46271cba54ff183e8e3846a3">paintCircleChecked()</a>, and <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a4a6f351eb7b87fb4889c075282944c1b">setMaterialChecked()</a>.</p>
+
+</div>
+</div>
+<a id="a2387a0d57937d4d43e4f48bbaa567d3a" name="a2387a0d57937d4d43e4f48bbaa567d3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2387a0d57937d4d43e4f48bbaa567d3a">&#9670;&#160;</a></span>setMaterial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::pixelworld::PixelWorld::setMaterial </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>material</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set one cell from a stable built-in material name. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Result_3_01void_01_4.html#a5e811e57ee138f1572ff70a46029a485">eve::Result&lt; void &gt;::expect()</a>, <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>, <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a4a6f351eb7b87fb4889c075282944c1b">setMaterialChecked()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a4a6f351eb7b87fb4889c075282944c1b" name="a4a6f351eb7b87fb4889c075282944c1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a6f351eb7b87fb4889c075282944c1b">&#9670;&#160;</a></span>setMaterialChecked()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::pixelworld::PixelWorld::setMaterialChecked </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>material</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Canonical checked name-based setter; unknown names leave the world unchanged. </p>
+
+<p class="reference">References <a class="el" href="TacticsPath_8cpp.html#ac09c70a19f04817cd37f78fe3e752066">cell</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="PathSceneCapture_8cpp.html#a3f672df61e802903d08c37ce93bb037e">material</a>, <a class="el" href="structeve_1_1pixelworld_1_1PixelCell.html#ac19b1053ba756ebb2893675a0dba50b0">eve::pixelworld::PixelCell::material</a>, <a class="el" href="RoadPresetDocument_8cpp.html#a81c8a7a43eff63cf5a8f8bd49bfb2617">resolved</a>, <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a89a0d732d7d05aff891f535c56856d47">setCell()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a2387a0d57937d4d43e4f48bbaa567d3a">setMaterial()</a>.</p>
+
+</div>
+</div>
+<a id="af55565a140339d169e2f78207b92ca26" name="af55565a140339d169e2f78207b92ca26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af55565a140339d169e2f78207b92ca26">&#9670;&#160;</a></span>setPaused()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::pixelworld::PixelWorld::setPaused </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>paused</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pause or resume ordinary simulation entry points without changing state. </p>
+
+</div>
+</div>
+<a id="afad70ec3c70f42c29b85fbb22bcc21f3" name="afad70ec3c70f42c29b85fbb22bcc21f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afad70ec3c70f42c29b85fbb22bcc21f3">&#9670;&#160;</a></span>snapshotChangedChunks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkSnapshot.html">PixelChunkSnapshot</a> &gt; eve::pixelworld::PixelWorld::snapshotChangedChunks </td>
+          <td>(</td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>sinceRevision</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy chunks changed after <code>sinceRevision</code> in canonical y/x order. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Simulation-thread affine. Returned snapshots own their cells and remain valid after mutation, restore, or destruction of this world. </dd></dl>
+
+<p class="reference">References <a class="el" href="MeshContactBlend_8cpp.html#a60a7fb4d9322c3ce2c36a55154a398bd">order</a>, <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#aedbdca406847ba9055ae432edd817b5b">revision()</a>, and <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>.</p>
+
+</div>
+</div>
+<a id="a68ac7b35ad72b689eb7011d9ef824cd2" name="a68ac7b35ad72b689eb7011d9ef824cd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68ac7b35ad72b689eb7011d9ef824cd2">&#9670;&#160;</a></span>snapshotChunksInRegion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; std::vector&lt; <a class="el" href="structeve_1_1pixelworld_1_1PixelChunkSnapshot.html">PixelChunkSnapshot</a> &gt; &gt; eve::pixelworld::PixelWorld::snapshotChunksInRegion </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1pixelworld_1_1PixelChunkRegion.html">PixelChunkRegion</a>&#160;</td>
+          <td class="paramname"><em>region</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::uint64_t&#160;</td>
+          <td class="paramname"><em>sinceRevision</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy present Chunks and retained tombstones in one finite Chunk-coordinate region. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">region</td><td>Inclusive bounds limited to 65536 Chunk coordinates. </td></tr>
+    <tr><td class="paramname">sinceRevision</td><td>Only projections newer than this revision are returned. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Canonical y/x-ordered owning projections, or bounded-input failure. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="McpActionGuideTools_8cpp.html#aa84cc4dc60e16481b79b15b815aaea31">present</a>, <a class="el" href="ForceBindings_8cpp.html#affe9b455631dfc00c1efb482584335f6">region</a>, <a class="el" href="SceneCapabilities_8cpp.html#aa72a7853b4a4529a809c8ecd8b06ce9b">removed</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="McpProjectIndexTools_8cpp.html#ad48627cd289655d382112b727e253919">snapshot</a>, <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+</div>
+</div>
+<a id="a98b39aecefa42945c23d21ef56fa4e00" name="a98b39aecefa42945c23d21ef56fa4e00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98b39aecefa42945c23d21ef56fa4e00">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1pixelworld_1_1StepStats.html">StepStats</a> eve::pixelworld::PixelWorld::step </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Script/demo facade that advances the next integral tick. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#ad5eb5b61e68d683cdd6800d21cf60e93">advance()</a>, and <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<a id="a86d5c261cf1ea5dbd8aed7f02381d899" name="a86d5c261cf1ea5dbd8aed7f02381d899"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86d5c261cf1ea5dbd8aed7f02381d899">&#9670;&#160;</a></span>tickValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::pixelworld::PixelWorld::tickValue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tick value. </p>
+
+</div>
+</div>
+<a id="aa2c467f5db87ea362da72b6bc7fa8336" name="aa2c467f5db87ea362da72b6bc7fa8336"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2c467f5db87ea362da72b6bc7fa8336">&#9670;&#160;</a></span>worldLink()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1pixelworld_1_1PixelWorldLink.html">PixelWorldLink</a> eve::pixelworld::PixelWorld::worldLink </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Current runtime link used for stale fragment detection. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#adfe4644b1469b6957555695df2a16eec">extractUnsupportedFragments()</a>, and <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a970ba6eacd50c0f4c8fdb872c8ef8eaf">rasterizeFragment()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="aa520b57d626f7414dadeb794def43fc1" name="aa520b57d626f7414dadeb794def43fc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa520b57d626f7414dadeb794def43fc1">&#9670;&#160;</a></span>PixelWorldControlService</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1pixelworld_1_1PixelWorldControlService.html">PixelWorldControlService</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/pixelworld/<a class="el" href="PixelWorld_8h.html">PixelWorld.h</a></li>
+<li>src/modules/pixelworld/<a class="el" href="PixelWorld_8cpp.html">PixelWorld.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

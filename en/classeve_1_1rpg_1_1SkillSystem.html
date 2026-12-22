@@ -1,0 +1,932 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rpg::SkillSystem Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rpg.html">rpg</a></li><li class="navelem"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html">SkillSystem</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1rpg_1_1SkillSystem-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rpg::SkillSystem Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>EVENGINE_API_PLATFORM public API.  
+ <a href="classeve_1_1rpg_1_1SkillSystem.html#details">More...</a></p>
+
+<p><code>#include &lt;SkillSystem.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a8ff296414bc51f0d58c0d05786c791f1" id="r_a8ff296414bc51f0d58c0d05786c791f1"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a8ff296414bc51f0d58c0d05786c791f1">CastCondition</a> = std::function&lt; bool(<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html">SkillDefinition</a> &amp;def, std::string &amp;outReason)&gt;</td></tr>
+<tr class="memdesc:a8ff296414bc51f0d58c0d05786c791f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回 false 表示禁止释放；通过 outReason 说明原因。  <br /></td></tr>
+<tr class="separator:a8ff296414bc51f0d58c0d05786c791f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:af8ff5f48623dd779e54934e3ea634e9a" id="r_af8ff5f48623dd779e54934e3ea634e9a"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#af8ff5f48623dd779e54934e3ea634e9a">validatePersistenceContext</a> ()</td></tr>
+<tr class="memdesc:af8ff5f48623dd779e54934e3ea634e9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reject global legacy cast callbacks without a versioned persistence contract.  <br /></td></tr>
+<tr class="separator:af8ff5f48623dd779e54934e3ea634e9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8f8ec32d5c01b0b8935cc92f149f903" id="r_ab8f8ec32d5c01b0b8935cc92f149f903"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#ab8f8ec32d5c01b0b8935cc92f149f903">registerCastCondition</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a8ff296414bc51f0d58c0d05786c791f1">CastCondition</a> <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>)</td></tr>
+<tr class="memdesc:ab8f8ec32d5c01b0b8935cc92f149f903"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers cast condition.  <br /></td></tr>
+<tr class="separator:ab8f8ec32d5c01b0b8935cc92f149f903"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d0c70fe278238aac78a798d175cffcb" id="r_a4d0c70fe278238aac78a798d175cffcb"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a4d0c70fe278238aac78a798d175cffcb">unregisterCastCondition</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a4d0c70fe278238aac78a798d175cffcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unregisters cast condition.  <br /></td></tr>
+<tr class="separator:a4d0c70fe278238aac78a798d175cffcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a481b78277f50769e3510d31e84725dea" id="r_a481b78277f50769e3510d31e84725dea"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a481b78277f50769e3510d31e84725dea">clearCastConditions</a> ()</td></tr>
+<tr class="memdesc:a481b78277f50769e3510d31e84725dea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears cast conditions.  <br /></td></tr>
+<tr class="separator:a481b78277f50769e3510d31e84725dea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d2749b9cb19f8f8ce28e3a513514e5d" id="r_a7d2749b9cb19f8f8ce28e3a513514e5d"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a7d2749b9cb19f8f8ce28e3a513514e5d">learn</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const std::string &amp;skillId)</td></tr>
+<tr class="memdesc:a7d2749b9cb19f8f8ce28e3a513514e5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Learn.  <br /></td></tr>
+<tr class="separator:a7d2749b9cb19f8f8ce28e3a513514e5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aadf7c187e0117028a27f86a08c974b5b" id="r_aadf7c187e0117028a27f86a08c974b5b"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#aadf7c187e0117028a27f86a08c974b5b">knows</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const std::string &amp;skillId)</td></tr>
+<tr class="memdesc:aadf7c187e0117028a27f86a08c974b5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Knows.  <br /></td></tr>
+<tr class="separator:aadf7c187e0117028a27f86a08c974b5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a012c7a050f95ce55df676d08360b800b" id="r_a012c7a050f95ce55df676d08360b800b"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a012c7a050f95ce55df676d08360b800b">forget</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const std::string &amp;skillId)</td></tr>
+<tr class="memdesc:a012c7a050f95ce55df676d08360b800b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forget.  <br /></td></tr>
+<tr class="separator:a012c7a050f95ce55df676d08360b800b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a385600e42e4a242a003e93bc3e51f5eb" id="r_a385600e42e4a242a003e93bc3e51f5eb"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a385600e42e4a242a003e93bc3e51f5eb">getTargetType</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const std::string &amp;skillId)</td></tr>
+<tr class="memdesc:a385600e42e4a242a003e93bc3e51f5eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">技能的目标类型字符串（"" 表示未学会/未知）。  <br /></td></tr>
+<tr class="separator:a385600e42e4a242a003e93bc3e51f5eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75451ad1ce0ab820f406b3d121c14a63" id="r_a75451ad1ce0ab820f406b3d121c14a63"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a75451ad1ce0ab820f406b3d121c14a63">getCooldownRemaining</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const std::string &amp;skillId)</td></tr>
+<tr class="memdesc:a75451ad1ce0ab820f406b3d121c14a63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the cooldown remaining.  <br /></td></tr>
+<tr class="separator:a75451ad1ce0ab820f406b3d121c14a63"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c3325163dc6eeb1433cb023855e6d63" id="r_a1c3325163dc6eeb1433cb023855e6d63"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a1c3325163dc6eeb1433cb023855e6d63">setCooldownRemaining</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const std::string &amp;skillId, float seconds)</td></tr>
+<tr class="memdesc:a1c3325163dc6eeb1433cb023855e6d63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the cooldown remaining.  <br /></td></tr>
+<tr class="separator:a1c3325163dc6eeb1433cb023855e6d63"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac496e94902522f755217e855ca8f1b31" id="r_ac496e94902522f755217e855ca8f1b31"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#ac496e94902522f755217e855ca8f1b31">canCast</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const std::string &amp;skillId, std::string *reason=nullptr)</td></tr>
+<tr class="memdesc:ac496e94902522f755217e855ca8f1b31"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查冷却/消耗/学会状态/自定义条件，不产生任何副作用。  <br /></td></tr>
+<tr class="separator:ac496e94902522f755217e855ca8f1b31"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aecdf67a0e481dc19710bf760565e4913" id="r_aecdf67a0e481dc19710bf760565e4913"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#aecdf67a0e481dc19710bf760565e4913">beginCast</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const std::string &amp;skillId, <a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>=nullptr, std::string *reason=nullptr)</td></tr>
+<tr class="memdesc:aecdf67a0e481dc19710bf760565e4913"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试释放技能：通过 canCast 检查后立即扣除消耗并进入冷却； castTime&lt;=0 时立即结算（授予效果 + 产生 SkillCastEvent）， 否则进入读条状态，由 <a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a04c6b8510157d23e5d4af231bc03c144" title="Advance current-world RPG skill clocks, then resolve completed casts outside Views.">update()</a> 在读条结束时结算。  <br /></td></tr>
+<tr class="separator:aecdf67a0e481dc19710bf760565e4913"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05514266899244a5891e48851dcab931" id="r_a05514266899244a5891e48851dcab931"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a05514266899244a5891e48851dcab931">cancelCast</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>)</td></tr>
+<tr class="memdesc:a05514266899244a5891e48851dcab931"><td class="mdescLeft">&#160;</td><td class="mdescRight">打断当前读条（不退还已扣除的消耗/冷却）。  <br /></td></tr>
+<tr class="separator:a05514266899244a5891e48851dcab931"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a46938fcbc7706e45a86821fcbdad345d" id="r_a46938fcbc7706e45a86821fcbdad345d"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a46938fcbc7706e45a86821fcbdad345d">isCasting</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>)</td></tr>
+<tr class="memdesc:a46938fcbc7706e45a86821fcbdad345d"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when casting.  <br /></td></tr>
+<tr class="separator:a46938fcbc7706e45a86821fcbdad345d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c2cd67036a5dad86565d21fb9804c3d" id="r_a0c2cd67036a5dad86565d21fb9804c3d"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a0c2cd67036a5dad86565d21fb9804c3d">getCastingSkillId</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>)</td></tr>
+<tr class="memdesc:a0c2cd67036a5dad86565d21fb9804c3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the casting skill id.  <br /></td></tr>
+<tr class="separator:a0c2cd67036a5dad86565d21fb9804c3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a14c7e8ff2fbaec09ab0b8dd0ea10f7f7" id="r_a14c7e8ff2fbaec09ab0b8dd0ea10f7f7"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a14c7e8ff2fbaec09ab0b8dd0ea10f7f7">getCastProgress</a> (<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>)</td></tr>
+<tr class="memdesc:a14c7e8ff2fbaec09ab0b8dd0ea10f7f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the cast progress.  <br /></td></tr>
+<tr class="separator:a14c7e8ff2fbaec09ab0b8dd0ea10f7f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04c6b8510157d23e5d4af231bc03c144" id="r_a04c6b8510157d23e5d4af231bc03c144"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a04c6b8510157d23e5d4af231bc03c144">update</a> (float <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>)</td></tr>
+<tr class="memdesc:a04c6b8510157d23e5d4af231bc03c144"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance current-world <a class="el" href="classeve_1_1rpg_1_1RPG.html" title="RPG 模块（eve.RPG）：Actor 工厂 + 定义注册 + 帧调度 + 事件缓存。">RPG</a> skill clocks, then resolve completed casts outside Views.  <br /></td></tr>
+<tr class="separator:a04c6b8510157d23e5d4af231bc03c144"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afefd6044dee1d983d13d34fe79fe6a98" id="r_afefd6044dee1d983d13d34fe79fe6a98"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#afefd6044dee1d983d13d34fe79fe6a98">pollCastEvents</a> (std::vector&lt; <a class="el" href="structeve_1_1rpg_1_1SkillCastEvent.html">SkillCastEvent</a> &gt; &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:afefd6044dee1d983d13d34fe79fe6a98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append cast facts to out and drain the active simulation queue; self-output is a no-op. @ownership Event values own weak actor references, never the actor or its Table.  <br /></td></tr>
+<tr class="separator:afefd6044dee1d983d13d34fe79fe6a98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>EVENGINE_API_PLATFORM public API. </p>
+</div><h2 class="groupheader">Member Typedef Documentation</h2>
+<a id="a8ff296414bc51f0d58c0d05786c791f1" name="a8ff296414bc51f0d58c0d05786c791f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ff296414bc51f0d58c0d05786c791f1">&#9670;&#160;</a></span>CastCondition</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a8ff296414bc51f0d58c0d05786c791f1">eve::rpg::SkillSystem::CastCondition</a> =  std::function&lt;bool(<a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *<a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, const <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html">SkillDefinition</a> &amp;def, std::string &amp;outReason)&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>返回 false 表示禁止释放；通过 outReason 说明原因。 </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="aecdf67a0e481dc19710bf760565e4913" name="aecdf67a0e481dc19710bf760565e4913"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecdf67a0e481dc19710bf760565e4913">&#9670;&#160;</a></span>beginCast()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::SkillSystem::beginCast </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>skillId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>target</em> = <code>nullptr</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string *&#160;</td>
+          <td class="paramname"><em>reason</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>尝试释放技能：通过 canCast 检查后立即扣除消耗并进入冷却； castTime&lt;=0 时立即结算（授予效果 + 产生 SkillCastEvent）， 否则进入读条状态，由 <a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a04c6b8510157d23e5d4af231bc03c144" title="Advance current-world RPG skill clocks, then resolve completed casts outside Views.">update()</a> 在读条结束时结算。 </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Target must be in the caster's physical Table. Timed casts retain a generation-qualified link; retirement/reuse cancels resolution without redirecting effects to the caster. The Table owner outlives calls. No target means default self resolution; an explicit self target retains its event projection. Cross-world rejection occurs before cost/cooldown mutation. </dd></dl>
+
+<p class="reference">References <a class="el" href="structeve_1_1rpg_1_1CastingState.html#aa3cd77cae257fd10a17e4fa4f8f315ce">eve::rpg::CastingState::active</a>, <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#ac496e94902522f755217e855ca8f1b31">canCast()</a>, <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html#a20d511e816c3e01f80e20652ff3c7c52">eve::rpg::SkillDefinition::castTime</a>, <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html#a51dd13d94bc627eae9db93704cd43d13">eve::rpg::SkillDefinition::cooldown</a>, <a class="el" href="namespaceeve_1_1rpg.html#a4ddeb2958d58f165e6c1e314c5dd746bada7f95ac654b5920e3dbb5308ca236e6">eve::rpg::DefaultSelf</a>, <a class="el" href="structeve_1_1rpg_1_1CastingTarget.html#a07293e7122dbe1ff2914d1750e5fbd63">eve::rpg::CastingTarget::entity</a>, <a class="el" href="classeve_1_1rpg_1_1SkillRegistry.html#a0b0c2a7acd3a6a8fa23500b256e39c0c">eve::rpg::SkillRegistry::find()</a>, <a class="el" href="structeve_1_1rpg_1_1CastingTarget.html#ad33fd932461a7d0650f02d02c5c746cd">eve::rpg::CastingTarget::intent</a>, <a class="el" href="namespaceeve_1_1rpg.html#a4ddeb2958d58f165e6c1e314c5dd746babec6fc2cd3711e7e2290d1653216add6">eve::rpg::Linked</a>, <a class="el" href="structeve_1_1rpg_1_1CastingState.html#a265579fb1b68d7f5aab761dcb54cfcf0">eve::rpg::CastingState::remaining</a>, <a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a1c3325163dc6eeb1433cb023855e6d63">setCooldownRemaining()</a>, <a class="el" href="structeve_1_1rpg_1_1CastingState.html#aba14b04cba2394ddb4a50193743eceda">eve::rpg::CastingState::skillId</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, <a class="el" href="structeve_1_1rpg_1_1CastingState.html#ad11b8e35ff842c8a809cafbfc9a78682">eve::rpg::CastingState::target</a>, and <a class="el" href="structeve_1_1rpg_1_1CastingState.html#a2ffef646de665c5440a9d27738580c5e">eve::rpg::CastingState::totalCastTime</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a0141af94ef3706f7e01943b9542b8e0b">eve::rpg::RPGActor::beginCastSkill()</a>.</p>
+
+</div>
+</div>
+<a id="ac496e94902522f755217e855ca8f1b31" name="ac496e94902522f755217e855ca8f1b31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac496e94902522f755217e855ca8f1b31">&#9670;&#160;</a></span>canCast()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::SkillSystem::canCast </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>skillId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string *&#160;</td>
+          <td class="paramname"><em>reason</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>检查冷却/消耗/学会状态/自定义条件，不产生任何副作用。 </p>
+
+<p class="reference">References <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html#a9819616a4e6f94d365734e0e26b5b603">eve::rpg::SkillDefinition::castCondition</a>, <a class="el" href="DnutCompiler_8cpp.html#ad4c6a723381ba033447c592a25f1e50f">condition</a>, <a class="el" href="namespaceeve_1_1condition.html#a640cdf050460f9e631af65a0aa37ad6e">eve::condition::conditionReasonCodeName()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillConditionAdapter.html#a2958707b61045374a2140c0d0dbd7567">eve::rpg::SkillConditionAdapter::evaluate()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillRegistry.html#a0b0c2a7acd3a6a8fa23500b256e39c0c">eve::rpg::SkillRegistry::find()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a75451ad1ce0ab820f406b3d121c14a63">getCooldownRemaining()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a46938fcbc7706e45a86821fcbdad345d">isCasting()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#aadf7c187e0117028a27f86a08c974b5b">knows()</a>, and <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#aecdf67a0e481dc19710bf760565e4913">beginCast()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a94843a992928cf9f40c4db3f200bc630">eve::rpg::RPGActor::canCastSkill()</a>, and <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a2fffbb8debe1b6d455e80891f55f7909">eve::rpg::RPGActor::canCastSkillReason()</a>.</p>
+
+</div>
+</div>
+<a id="a05514266899244a5891e48851dcab931" name="a05514266899244a5891e48851dcab931"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05514266899244a5891e48851dcab931">&#9670;&#160;</a></span>cancelCast()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::SkillSystem::cancelCast </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>打断当前读条（不退还已扣除的消耗/冷却）。 </p>
+
+<p class="reference">References <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a49ac960ec781fef51bfd7da31704c9fe">eve::rpg::RPGActor::cancelCastSkill()</a>, and <a class="el" href="namespaceeve_1_1rpg.html#a95f8ce5aeca55286f56246b49c0cacad">eve::rpg::resetRpgStateResult()</a>.</p>
+
+</div>
+</div>
+<a id="a481b78277f50769e3510d31e84725dea" name="a481b78277f50769e3510d31e84725dea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a481b78277f50769e3510d31e84725dea">&#9670;&#160;</a></span>clearCastConditions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::SkillSystem::clearCastConditions </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clears cast conditions. </p>
+
+</div>
+</div>
+<a id="a012c7a050f95ce55df676d08360b800b" name="a012c7a050f95ce55df676d08360b800b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a012c7a050f95ce55df676d08360b800b">&#9670;&#160;</a></span>forget()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::SkillSystem::forget </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>skillId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Forget. </p>
+
+<p class="reference">References <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a699de16741d22265d8cdc979d2aa54e8">eve::rpg::RPGActor::forgetSkill()</a>.</p>
+
+</div>
+</div>
+<a id="a0c2cd67036a5dad86565d21fb9804c3d" name="a0c2cd67036a5dad86565d21fb9804c3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c2cd67036a5dad86565d21fb9804c3d">&#9670;&#160;</a></span>getCastingSkillId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rpg::SkillSystem::getCastingSkillId </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the casting skill id. </p>
+
+<p class="reference">References <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a0a4ee473bf60213f66c3831236be1aa1">eve::rpg::RPGActor::getCastingSkillId()</a>.</p>
+
+</div>
+</div>
+<a id="a14c7e8ff2fbaec09ab0b8dd0ea10f7f7" name="a14c7e8ff2fbaec09ab0b8dd0ea10f7f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14c7e8ff2fbaec09ab0b8dd0ea10f7f7">&#9670;&#160;</a></span>getCastProgress()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rpg::SkillSystem::getCastProgress </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the cast progress. </p>
+<p>0..1，非读条状态返回 0 </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1rpg_1_1CastingState.html#aa3cd77cae257fd10a17e4fa4f8f315ce">eve::rpg::CastingState::active</a>, <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="structeve_1_1rpg_1_1CastingState.html#a265579fb1b68d7f5aab761dcb54cfcf0">eve::rpg::CastingState::remaining</a>, and <a class="el" href="structeve_1_1rpg_1_1CastingState.html#a2ffef646de665c5440a9d27738580c5e">eve::rpg::CastingState::totalCastTime</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a6cb118f87ea36b1b676fc2204f2861c9">eve::rpg::RPGActor::getCastProgress()</a>.</p>
+
+</div>
+</div>
+<a id="a75451ad1ce0ab820f406b3d121c14a63" name="a75451ad1ce0ab820f406b3d121c14a63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75451ad1ce0ab820f406b3d121c14a63">&#9670;&#160;</a></span>getCooldownRemaining()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::rpg::SkillSystem::getCooldownRemaining </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>skillId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the cooldown remaining. </p>
+
+<p class="reference">References <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#ac496e94902522f755217e855ca8f1b31">canCast()</a>, and <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#aedf16e5a7d8d819381f2f43a9737baa1">eve::rpg::RPGActor::getSkillCooldown()</a>.</p>
+
+</div>
+</div>
+<a id="a385600e42e4a242a003e93bc3e51f5eb" name="a385600e42e4a242a003e93bc3e51f5eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a385600e42e4a242a003e93bc3e51f5eb">&#9670;&#160;</a></span>getTargetType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rpg::SkillSystem::getTargetType </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>skillId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>技能的目标类型字符串（"" 表示未学会/未知）。 </p>
+
+<p class="reference">References <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="classeve_1_1rpg_1_1SkillRegistry.html#a0b0c2a7acd3a6a8fa23500b256e39c0c">eve::rpg::SkillRegistry::find()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#aadf7c187e0117028a27f86a08c974b5b">knows()</a>, and <a class="el" href="structeve_1_1rpg_1_1SkillDefinition.html#a41d708857f719127f1f18f911b4bb7fd">eve::rpg::SkillDefinition::targetType</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1Battle.html#aeb269ea08e86aa80daa1cf03d44d45f4">eve::rpg::Battle::executeNextAction()</a>, and <a class="el" href="classeve_1_1rpg_1_1Battle.html#ad5642d37e50e09b94c503d9db120f70c">eve::rpg::Battle::setActionChecked()</a>.</p>
+
+</div>
+</div>
+<a id="a46938fcbc7706e45a86821fcbdad345d" name="a46938fcbc7706e45a86821fcbdad345d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46938fcbc7706e45a86821fcbdad345d">&#9670;&#160;</a></span>isCasting()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::SkillSystem::isCasting </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when casting. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1rpg_1_1CastingState.html#aa3cd77cae257fd10a17e4fa4f8f315ce">eve::rpg::CastingState::active</a>, and <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#ac496e94902522f755217e855ca8f1b31">canCast()</a>, and <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a0e5083571cf515ae18babee186f99972">eve::rpg::RPGActor::isCastingSkill()</a>.</p>
+
+</div>
+</div>
+<a id="aadf7c187e0117028a27f86a08c974b5b" name="aadf7c187e0117028a27f86a08c974b5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aadf7c187e0117028a27f86a08c974b5b">&#9670;&#160;</a></span>knows()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rpg::SkillSystem::knows </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>skillId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Knows. </p>
+
+<p class="reference">References <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#ac496e94902522f755217e855ca8f1b31">canCast()</a>, <a class="el" href="classeve_1_1rpg_1_1ClassSystem.html#ab1f2df10310463af8bc960a4e0a98618">eve::rpg::ClassSystem::checkLevelSkills()</a>, <a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a385600e42e4a242a003e93bc3e51f5eb">getTargetType()</a>, <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#aaaf868fa5e99616618e81249f87e8199">eve::rpg::RPGActor::knowsSkill()</a>, and <a class="el" href="namespaceeve_1_1rpg.html#a78ba94186267a498f465855aa55cd59c">eve::rpg::restoreRpgState()</a>.</p>
+
+</div>
+</div>
+<a id="a7d2749b9cb19f8f8ce28e3a513514e5d" name="a7d2749b9cb19f8f8ce28e3a513514e5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d2749b9cb19f8f8ce28e3a513514e5d">&#9670;&#160;</a></span>learn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::SkillSystem::learn </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>skillId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Learn. </p>
+
+<p class="reference">References <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1ClassSystem.html#ab1f2df10310463af8bc960a4e0a98618">eve::rpg::ClassSystem::checkLevelSkills()</a>, and <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a6d6626ef069ebab0edcac2eec5295c54">eve::rpg::RPGActor::learnSkill()</a>.</p>
+
+</div>
+</div>
+<a id="afefd6044dee1d983d13d34fe79fe6a98" name="afefd6044dee1d983d13d34fe79fe6a98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afefd6044dee1d983d13d34fe79fe6a98">&#9670;&#160;</a></span>pollCastEvents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::SkillSystem::pollCastEvents </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structeve_1_1rpg_1_1SkillCastEvent.html">SkillCastEvent</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>out</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Append cast facts to out and drain the active simulation queue; self-output is a no-op. @ownership Event values own weak actor references, never the actor or its Table. </p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>or std::length_error Before either vector's event facts change. @cost One move per queued event; output growth is amortized over the caller-owned vector. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="GraphicsParticles_8cpp.html#ac6929dd676d28e30e74a1624a9324cc7">capacity</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="Frozen_8cpp.html#a75505bb0f467bf191950d86818e77bf4">growth</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, and <a class="el" href="MapObjectContract_8cpp.html#a89ebe0265f74c9919a622df7dccbfe5c">required</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1RPG.html#af100e51893ecb07140f89541ac94cb95">eve::rpg::RPG::update()</a>.</p>
+
+</div>
+</div>
+<a id="ab8f8ec32d5c01b0b8935cc92f149f903" name="ab8f8ec32d5c01b0b8935cc92f149f903"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8f8ec32d5c01b0b8935cc92f149f903">&#9670;&#160;</a></span>registerCastCondition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::SkillSystem::registerCastCondition </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#a8ff296414bc51f0d58c0d05786c791f1">CastCondition</a>&#160;</td>
+          <td class="paramname"><em>fn</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Registers cast condition. </p>
+
+<p class="reference">References <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a1c3325163dc6eeb1433cb023855e6d63" name="a1c3325163dc6eeb1433cb023855e6d63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c3325163dc6eeb1433cb023855e6d63">&#9670;&#160;</a></span>setCooldownRemaining()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::SkillSystem::setCooldownRemaining </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1rpg_1_1RPGActor.html">RPGActor</a> *&#160;</td>
+          <td class="paramname"><em>actor</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>skillId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>seconds</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the cooldown remaining. </p>
+
+<p class="reference">References <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1SkillSystem.html#aecdf67a0e481dc19710bf760565e4913">beginCast()</a>, <a class="el" href="namespaceeve_1_1rpg.html#a78ba94186267a498f465855aa55cd59c">eve::rpg::restoreRpgState()</a>, and <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a62f35ce20c6de35b184ec4ffc0e7743f">eve::rpg::RPGActor::setSkillCooldown()</a>.</p>
+
+</div>
+</div>
+<a id="a4d0c70fe278238aac78a798d175cffcb" name="a4d0c70fe278238aac78a798d175cffcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d0c70fe278238aac78a798d175cffcb">&#9670;&#160;</a></span>unregisterCastCondition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::SkillSystem::unregisterCastCondition </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Unregisters cast condition. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a04c6b8510157d23e5d4af231bc03c144" name="a04c6b8510157d23e5d4af231bc03c144"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04c6b8510157d23e5d4af231bc03c144">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::rpg::SkillSystem::update </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Advance current-world <a class="el" href="classeve_1_1rpg_1_1RPG.html" title="RPG 模块（eve.RPG）：Actor 工厂 + 定义注册 + 帧调度 + 事件缓存。">RPG</a> skill clocks, then resolve completed casts outside Views. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dt</td><td>Injected seconds; invalid deltas produce no mutation or callbacks. @cost Scan actors/known skills plus O(K log K) ordering for K keyed actors per phase; effect work is delegated per completed cast. @thread Simulation owner, outside caller Views; the owning Table remains alive through callbacks. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section remark"><dt>Remarks</dt><dd>Nonfinite, zero or negative dt leaves all state unchanged. Cooldowns clamp at zero; completed casts clear the full casting state before effect callbacks. </dd></dl>
+
+<p class="reference">References <a class="el" href="BlinkIn_8cpp.html#a63a25d286ed005bef742021f1f69efb1">actor</a>, <a class="el" href="namespaceeve_1_1rpg.html#a4ddeb2958d58f165e6c1e314c5dd746bada7f95ac654b5920e3dbb5308ca236e6">eve::rpg::DefaultSelf</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="classeve_1_1rpg_1_1SkillRegistry.html#a0b0c2a7acd3a6a8fa23500b256e39c0c">eve::rpg::SkillRegistry::find()</a>, <a class="el" href="PrimitivePath_8cpp.html#afb09dcd532f47a3a9fa9eed7d5a09e93">handle</a>, <a class="el" href="namespaceeve_1_1rpg.html#a4ddeb2958d58f165e6c1e314c5dd746babec6fc2cd3711e7e2290d1653216add6">eve::rpg::Linked</a>, <a class="el" href="ClimbingServices_8cpp.html#a7a4b77771014f8d8727fe84f51158bca">live</a>, <a class="el" href="classeve_1_1rpg_1_1RPGActor.html#a1fa37e0232f2132dd6a780b781420bf7">eve::rpg::RPGActor::liveActors()</a>, <a class="el" href="namespaceeve_1_1rpg.html#a4ddeb2958d58f165e6c1e314c5dd746bad109ac74df282488efd1dd7621a847d2">eve::rpg::Retired</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1RPG.html#af100e51893ecb07140f89541ac94cb95">eve::rpg::RPG::update()</a>.</p>
+
+</div>
+</div>
+<a id="af8ff5f48623dd779e54934e3ea634e9a" name="af8ff5f48623dd779e54934e3ea634e9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8ff5f48623dd779e54934e3ea634e9a">&#9670;&#160;</a></span>validatePersistenceContext()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::rpg::SkillSystem::validatePersistenceContext </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reject global legacy cast callbacks without a versioned persistence contract. </p>
+<dl class="section return"><dt>Returns</dt><dd>Applied when none are registered, otherwise Unsupported; no callbacks or mutation. @thread <a class="el" href="classeve_1_1rpg_1_1RPG.html" title="RPG 模块（eve.RPG）：Actor 工厂 + 定义注册 + 帧调度 + 事件缓存。">RPG</a> owner thread; check at capture/admission and before publication. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/rpg/<a class="el" href="SkillSystem_8h.html">SkillSystem.h</a></li>
+<li>src/modules/rpg/<a class="el" href="SkillDefinitionRuntime_8cpp.html">SkillDefinitionRuntime.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

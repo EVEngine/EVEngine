@@ -1,0 +1,723 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::animation::ControlPose Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation.html">animation</a></li><li class="navelem"><a class="el" href="classeve_1_1animation_1_1ControlPose.html">ControlPose</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1animation_1_1ControlPose-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::animation::ControlPose Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Control-theory procedural pose driver: tracks a target <a class="el" href="classeve_1_1animation_1_1AnimPose.html" title="Evaluated local (and optional world) pose for an AnimSkeleton. Script type: AnimPose.">AnimPose</a> with per-channel second-order / spring / PD dynamics (same laws as <a class="el" href="classeve_1_1animation_1_1ControlAnim.html" title="Control-theory procedural animation for named scalar properties.">ControlAnim</a>). Script type: <code><a class="el" href="classeve_1_1animation_1_1ControlPose.html" title="Control-theory procedural pose driver: tracks a target AnimPose with per-channel second-order / sprin...">ControlPose</a></code>.  
+ <a href="classeve_1_1animation_1_1ControlPose.html#details">More...</a></p>
+
+<p><code>#include &lt;ControlPose.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a8550f759d2d5dbc7847a39a0b1528016" id="r_a8550f759d2d5dbc7847a39a0b1528016"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#a8550f759d2d5dbc7847a39a0b1528016">ControlPose</a> (<a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> *skeleton)</td></tr>
+<tr class="memdesc:a8550f759d2d5dbc7847a39a0b1528016"><td class="mdescLeft">&#160;</td><td class="mdescRight">Control pose.  <br /></td></tr>
+<tr class="separator:a8550f759d2d5dbc7847a39a0b1528016"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9205f680507dc9809a307ba89c589cc" id="r_ae9205f680507dc9809a307ba89c589cc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#ae9205f680507dc9809a307ba89c589cc">~ControlPose</a> ()=default</td></tr>
+<tr class="memdesc:ae9205f680507dc9809a307ba89c589cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Control pose.  <br /></td></tr>
+<tr class="separator:ae9205f680507dc9809a307ba89c589cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3145d7a50ed82f68973195853c843a60" id="r_a3145d7a50ed82f68973195853c843a60"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#a3145d7a50ed82f68973195853c843a60">ControlPose</a> (const <a class="el" href="classeve_1_1animation_1_1ControlPose.html">ControlPose</a> &amp;)=delete</td></tr>
+<tr class="separator:a3145d7a50ed82f68973195853c843a60"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a462d0a8177a18b830494d6ef34515c0f" id="r_a462d0a8177a18b830494d6ef34515c0f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1ControlPose.html">ControlPose</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#a462d0a8177a18b830494d6ef34515c0f">operator=</a> (const <a class="el" href="classeve_1_1animation_1_1ControlPose.html">ControlPose</a> &amp;)=delete</td></tr>
+<tr class="separator:a462d0a8177a18b830494d6ef34515c0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3324d3965f6131928ad42a5610b82bef" id="r_a3324d3965f6131928ad42a5610b82bef"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#a3324d3965f6131928ad42a5610b82bef">getSkeleton</a> () const</td></tr>
+<tr class="memdesc:a3324d3965f6131928ad42a5610b82bef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the skeleton.  <br /></td></tr>
+<tr class="separator:a3324d3965f6131928ad42a5610b82bef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adcdc71802bb3f7c69eb5e916c1ff441f" id="r_adcdc71802bb3f7c69eb5e916c1ff441f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#adcdc71802bb3f7c69eb5e916c1ff441f">setFrequency</a> (float frequencyHz)</td></tr>
+<tr class="memdesc:adcdc71802bb3f7c69eb5e916c1ff441f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the frequency.  <br /></td></tr>
+<tr class="separator:adcdc71802bb3f7c69eb5e916c1ff441f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a45982d01d5da374a7ca5f48a50a8cc2d" id="r_a45982d01d5da374a7ca5f48a50a8cc2d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#a45982d01d5da374a7ca5f48a50a8cc2d">getFrequency</a> () const</td></tr>
+<tr class="memdesc:a45982d01d5da374a7ca5f48a50a8cc2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the frequency.  <br /></td></tr>
+<tr class="separator:a45982d01d5da374a7ca5f48a50a8cc2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0633395edbd1f579900588aa5b41cb99" id="r_a0633395edbd1f579900588aa5b41cb99"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#a0633395edbd1f579900588aa5b41cb99">setDamping</a> (float dampingZeta)</td></tr>
+<tr class="memdesc:a0633395edbd1f579900588aa5b41cb99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the damping.  <br /></td></tr>
+<tr class="separator:a0633395edbd1f579900588aa5b41cb99"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d48f19e01653dd7f1521fefbdac230e" id="r_a6d48f19e01653dd7f1521fefbdac230e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#a6d48f19e01653dd7f1521fefbdac230e">getDamping</a> () const</td></tr>
+<tr class="memdesc:a6d48f19e01653dd7f1521fefbdac230e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the damping.  <br /></td></tr>
+<tr class="separator:a6d48f19e01653dd7f1521fefbdac230e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab645ce54f02e5b0babb16335477c1130" id="r_ab645ce54f02e5b0babb16335477c1130"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#ab645ce54f02e5b0babb16335477c1130">setResponse</a> (float <a class="el" href="McpFrameCapture_8cpp.html#ae27b4f22721ba0592f8aacd5d2bbc8c3">response</a>)</td></tr>
+<tr class="memdesc:ab645ce54f02e5b0babb16335477c1130"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the response.  <br /></td></tr>
+<tr class="separator:ab645ce54f02e5b0babb16335477c1130"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af498e3f95d9c722b7c8bed8e5f9c688d" id="r_af498e3f95d9c722b7c8bed8e5f9c688d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#af498e3f95d9c722b7c8bed8e5f9c688d">getResponse</a> () const</td></tr>
+<tr class="memdesc:af498e3f95d9c722b7c8bed8e5f9c688d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the response.  <br /></td></tr>
+<tr class="separator:af498e3f95d9c722b7c8bed8e5f9c688d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6f3e945e60069451779743a9ecc2520" id="r_af6f3e945e60069451779743a9ecc2520"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#af6f3e945e60069451779743a9ecc2520">setIntegrator</a> (const std::string &amp;<a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>)</td></tr>
+<tr class="memdesc:af6f3e945e60069451779743a9ecc2520"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the integrator.  <br /></td></tr>
+<tr class="separator:af6f3e945e60069451779743a9ecc2520"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa218b3e33ee266af9f432ed50a24da86" id="r_aa218b3e33ee266af9f432ed50a24da86"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#aa218b3e33ee266af9f432ed50a24da86">getIntegrator</a> () const</td></tr>
+<tr class="memdesc:aa218b3e33ee266af9f432ed50a24da86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the integrator.  <br /></td></tr>
+<tr class="separator:aa218b3e33ee266af9f432ed50a24da86"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a001354d683f071f46b21a9705a92c168" id="r_a001354d683f071f46b21a9705a92c168"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#a001354d683f071f46b21a9705a92c168">setBoneWeight</a> (int boneIndex, float <a class="el" href="UnityVegetationScene_8cpp.html#a99108733d00274978a4979dc072bd513">weight</a>)</td></tr>
+<tr class="memdesc:a001354d683f071f46b21a9705a92c168"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-bone blend weight in [0,1]; 1 = full dynamics, 0 = hard snap to target.  <br /></td></tr>
+<tr class="separator:a001354d683f071f46b21a9705a92c168"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a243f0e0758ccca9b8bbfeb1ff1bd6232" id="r_a243f0e0758ccca9b8bbfeb1ff1bd6232"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#a243f0e0758ccca9b8bbfeb1ff1bd6232">getBoneWeight</a> (int boneIndex) const</td></tr>
+<tr class="memdesc:a243f0e0758ccca9b8bbfeb1ff1bd6232"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the bone weight.  <br /></td></tr>
+<tr class="separator:a243f0e0758ccca9b8bbfeb1ff1bd6232"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a309dab66322b456a4710a5ba6291e406" id="r_a309dab66322b456a4710a5ba6291e406"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#a309dab66322b456a4710a5ba6291e406">setTargetPose</a> (const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> *<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>)</td></tr>
+<tr class="memdesc:a309dab66322b456a4710a5ba6291e406"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy target pose. Channels without prior state snap; existing state keeps momentum.  <br /></td></tr>
+<tr class="separator:a309dab66322b456a4710a5ba6291e406"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a76f39944da8e5cd1bd1661a2462723e2" id="r_a76f39944da8e5cd1bd1661a2462723e2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#a76f39944da8e5cd1bd1661a2462723e2">snapToTarget</a> ()</td></tr>
+<tr class="memdesc:a76f39944da8e5cd1bd1661a2462723e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Snap current state to the last target without changing the target.  <br /></td></tr>
+<tr class="separator:a76f39944da8e5cd1bd1661a2462723e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a53fd810f7267be710eda214504b2ce56" id="r_a53fd810f7267be710eda214504b2ce56"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#a53fd810f7267be710eda214504b2ce56">getPose</a> ()</td></tr>
+<tr class="memdesc:a53fd810f7267be710eda214504b2ce56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the pose.  <br /></td></tr>
+<tr class="separator:a53fd810f7267be710eda214504b2ce56"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae98ffe0b7c12a78628da271369e10a9f" id="r_ae98ffe0b7c12a78628da271369e10a9f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#ae98ffe0b7c12a78628da271369e10a9f">getTargetPose</a> ()</td></tr>
+<tr class="memdesc:ae98ffe0b7c12a78628da271369e10a9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the target pose.  <br /></td></tr>
+<tr class="separator:ae98ffe0b7c12a78628da271369e10a9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae95514b978b2a850047ccc018b0a3dcd" id="r_ae95514b978b2a850047ccc018b0a3dcd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#ae95514b978b2a850047ccc018b0a3dcd">advance</a> (const <a class="el" href="structeve_1_1SimulationStep.html">eve::SimulationStep</a> &amp;<a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>)</td></tr>
+<tr class="memdesc:ae95514b978b2a850047ccc018b0a3dcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance pose dynamics by one scheduler-owned deterministic step.  <br /></td></tr>
+<tr class="separator:ae95514b978b2a850047ccc018b0a3dcd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a286fefccd335ac6d7178acd90ab6c83a" id="r_a286fefccd335ac6d7178acd90ab6c83a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1ControlPose.html#a286fefccd335ac6d7178acd90ab6c83a">update</a> (float <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>)</td></tr>
+<tr class="memdesc:a286fefccd335ac6d7178acd90ab6c83a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Legacy seconds facade; explicitly forwards to <a class="el" href="classeve_1_1animation_1_1ControlPose.html#ae95514b978b2a850047ccc018b0a3dcd" title="Advance pose dynamics by one scheduler-owned deterministic step.">advance()</a>.  <br /></td></tr>
+<tr class="separator:a286fefccd335ac6d7178acd90ab6c83a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Control-theory procedural pose driver: tracks a target <a class="el" href="classeve_1_1animation_1_1AnimPose.html" title="Evaluated local (and optional world) pose for an AnimSkeleton. Script type: AnimPose.">AnimPose</a> with per-channel second-order / spring / PD dynamics (same laws as <a class="el" href="classeve_1_1animation_1_1ControlAnim.html" title="Control-theory procedural animation for named scalar properties.">ControlAnim</a>). Script type: <code><a class="el" href="classeve_1_1animation_1_1ControlPose.html" title="Control-theory procedural pose driver: tracks a target AnimPose with per-channel second-order / sprin...">ControlPose</a></code>. </p>
+<p>Position and scale use independent scalar channels. Rotations use shortest-path quaternion components with renormalization after each step. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a8550f759d2d5dbc7847a39a0b1528016" name="a8550f759d2d5dbc7847a39a0b1528016"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8550f759d2d5dbc7847a39a0b1528016">&#9670;&#160;</a></span>ControlPose() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::animation::ControlPose::ControlPose </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> *&#160;</td>
+          <td class="paramname"><em>skeleton</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Control pose. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html#afc96c35f3802fb1d494d11f49526571d">eve::animation::AnimSkeleton::applyBindPose()</a>, <a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html#a44d26194685931ff9c09672982daddba">eve::animation::AnimSkeleton::getBoneCount()</a>, and <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>.</p>
+
+</div>
+</div>
+<a id="ae9205f680507dc9809a307ba89c589cc" name="ae9205f680507dc9809a307ba89c589cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9205f680507dc9809a307ba89c589cc">&#9670;&#160;</a></span>~ControlPose()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::animation::ControlPose::~ControlPose </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Control pose. </p>
+
+</div>
+</div>
+<a id="a3145d7a50ed82f68973195853c843a60" name="a3145d7a50ed82f68973195853c843a60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3145d7a50ed82f68973195853c843a60">&#9670;&#160;</a></span>ControlPose() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::animation::ControlPose::ControlPose </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1ControlPose.html">ControlPose</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ae95514b978b2a850047ccc018b0a3dcd" name="ae95514b978b2a850047ccc018b0a3dcd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae95514b978b2a850047ccc018b0a3dcd">&#9670;&#160;</a></span>advance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::animation::ControlPose::advance </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1SimulationStep.html">eve::SimulationStep</a> &amp;&#160;</td>
+          <td class="paramname"><em>step</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advance pose dynamics by one scheduler-owned deterministic step. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1animation_1_1detail.html#a4854b585aa226af46df63e068294d681">eve::animation::detail::secondsForStep()</a>, <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1ControlPose.html#a286fefccd335ac6d7178acd90ab6c83a">update()</a>.</p>
+
+</div>
+</div>
+<a id="a243f0e0758ccca9b8bbfeb1ff1bd6232" name="a243f0e0758ccca9b8bbfeb1ff1bd6232"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a243f0e0758ccca9b8bbfeb1ff1bd6232">&#9670;&#160;</a></span>getBoneWeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::ControlPose::getBoneWeight </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>boneIndex</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the bone weight. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#a99108733d00274978a4979dc072bd513">weight</a>.</p>
+
+</div>
+</div>
+<a id="a6d48f19e01653dd7f1521fefbdac230e" name="a6d48f19e01653dd7f1521fefbdac230e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d48f19e01653dd7f1521fefbdac230e">&#9670;&#160;</a></span>getDamping()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::ControlPose::getDamping </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the damping. </p>
+
+</div>
+</div>
+<a id="a45982d01d5da374a7ca5f48a50a8cc2d" name="a45982d01d5da374a7ca5f48a50a8cc2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45982d01d5da374a7ca5f48a50a8cc2d">&#9670;&#160;</a></span>getFrequency()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::ControlPose::getFrequency </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the frequency. </p>
+
+</div>
+</div>
+<a id="aa218b3e33ee266af9f432ed50a24da86" name="aa218b3e33ee266af9f432ed50a24da86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa218b3e33ee266af9f432ed50a24da86">&#9670;&#160;</a></span>getIntegrator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::animation::ControlPose::getIntegrator </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the integrator. </p>
+
+</div>
+</div>
+<a id="a53fd810f7267be710eda214504b2ce56" name="a53fd810f7267be710eda214504b2ce56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53fd810f7267be710eda214504b2ce56">&#9670;&#160;</a></span>getPose()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> * eve::animation::ControlPose::getPose </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the pose. </p>
+
+</div>
+</div>
+<a id="af498e3f95d9c722b7c8bed8e5f9c688d" name="af498e3f95d9c722b7c8bed8e5f9c688d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af498e3f95d9c722b7c8bed8e5f9c688d">&#9670;&#160;</a></span>getResponse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::ControlPose::getResponse </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the response. </p>
+
+</div>
+</div>
+<a id="a3324d3965f6131928ad42a5610b82bef" name="a3324d3965f6131928ad42a5610b82bef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3324d3965f6131928ad42a5610b82bef">&#9670;&#160;</a></span>getSkeleton()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1AnimSkeleton.html">AnimSkeleton</a> * eve::animation::ControlPose::getSkeleton </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the skeleton. </p>
+
+</div>
+</div>
+<a id="ae98ffe0b7c12a78628da271369e10a9f" name="ae98ffe0b7c12a78628da271369e10a9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae98ffe0b7c12a78628da271369e10a9f">&#9670;&#160;</a></span>getTargetPose()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> * eve::animation::ControlPose::getTargetPose </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the target pose. </p>
+
+</div>
+</div>
+<a id="a462d0a8177a18b830494d6ef34515c0f" name="a462d0a8177a18b830494d6ef34515c0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a462d0a8177a18b830494d6ef34515c0f">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1ControlPose.html">ControlPose</a> &amp; eve::animation::ControlPose::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1ControlPose.html">ControlPose</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a001354d683f071f46b21a9705a92c168" name="a001354d683f071f46b21a9705a92c168"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a001354d683f071f46b21a9705a92c168">&#9670;&#160;</a></span>setBoneWeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::ControlPose::setBoneWeight </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>boneIndex</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>weight</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Per-bone blend weight in [0,1]; 1 = full dynamics, 0 = hard snap to target. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1animation.html#aca41edac95a6121de90271d477795250">eve::animation::clampf()</a>, and <a class="el" href="UnityVegetationScene_8cpp.html#a99108733d00274978a4979dc072bd513">weight</a>.</p>
+
+</div>
+</div>
+<a id="a0633395edbd1f579900588aa5b41cb99" name="a0633395edbd1f579900588aa5b41cb99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0633395edbd1f579900588aa5b41cb99">&#9670;&#160;</a></span>setDamping()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::ControlPose::setDamping </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dampingZeta</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the damping. </p>
+
+</div>
+</div>
+<a id="adcdc71802bb3f7c69eb5e916c1ff441f" name="adcdc71802bb3f7c69eb5e916c1ff441f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adcdc71802bb3f7c69eb5e916c1ff441f">&#9670;&#160;</a></span>setFrequency()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::ControlPose::setFrequency </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>frequencyHz</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the frequency. </p>
+
+</div>
+</div>
+<a id="af6f3e945e60069451779743a9ecc2520" name="af6f3e945e60069451779743a9ecc2520"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6f3e945e60069451779743a9ecc2520">&#9670;&#160;</a></span>setIntegrator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::ControlPose::setIntegrator </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>kind</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the integrator. </p>
+
+<p class="reference">References <a class="el" href="ScriptStructure_8cpp.html#aca87c2bbc26e697653e2d8461c76a361">kind</a>.</p>
+
+</div>
+</div>
+<a id="ab645ce54f02e5b0babb16335477c1130" name="ab645ce54f02e5b0babb16335477c1130"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab645ce54f02e5b0babb16335477c1130">&#9670;&#160;</a></span>setResponse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::ControlPose::setResponse </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>response</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the response. </p>
+
+<p class="reference">References <a class="el" href="McpFrameCapture_8cpp.html#ae27b4f22721ba0592f8aacd5d2bbc8c3">response</a>.</p>
+
+</div>
+</div>
+<a id="a309dab66322b456a4710a5ba6291e406" name="a309dab66322b456a4710a5ba6291e406"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a309dab66322b456a4710a5ba6291e406">&#9670;&#160;</a></span>setTargetPose()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::ControlPose::setTargetPose </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1AnimPose.html">AnimPose</a> *&#160;</td>
+          <td class="paramname"><em>target</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copy target pose. Channels without prior state snap; existing state keeps momentum. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1AnimPose.html#acc150d76b9d3ea4d86972aeaca80a220">eve::animation::AnimPose::copyFrom()</a>, and <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+</div>
+</div>
+<a id="a76f39944da8e5cd1bd1661a2462723e2" name="a76f39944da8e5cd1bd1661a2462723e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76f39944da8e5cd1bd1661a2462723e2">&#9670;&#160;</a></span>snapToTarget()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::ControlPose::snapToTarget </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Snap current state to the last target without changing the target. </p>
+
+</div>
+</div>
+<a id="a286fefccd335ac6d7178acd90ab6c83a" name="a286fefccd335ac6d7178acd90ab6c83a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a286fefccd335ac6d7178acd90ab6c83a">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::ControlPose::update </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Legacy seconds facade; explicitly forwards to <a class="el" href="classeve_1_1animation_1_1ControlPose.html#ae95514b978b2a850047ccc018b0a3dcd" title="Advance pose dynamics by one scheduler-owned deterministic step.">advance()</a>. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1ControlPose.html#ae95514b978b2a850047ccc018b0a3dcd">advance()</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="classeve_1_1Result_3_01void_01_4.html#aa25a474a0e9b02d286999f1e9a50e10a">eve::Result&lt; void &gt;::ignore()</a>, <a class="el" href="namespaceeve_1_1animation_1_1detail.html#a3330f88eed4274b65cef6225d9d62da2">eve::animation::detail::legacyStep()</a>, and <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/animation/<a class="el" href="ControlPose_8h.html">ControlPose.h</a></li>
+<li>src/modules/animation/<a class="el" href="ControlAnim_8cpp.html">ControlAnim.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,764 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::cmd::sdk Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1cmd.html">cmd</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html">sdk</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::cmd::sdk Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceeve_1_1cmd_1_1sdk_1_1detail" id="r_namespaceeve_1_1cmd_1_1sdk_1_1detail"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk_1_1detail.html">detail</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a505829be3cfe82ecdb1f4b140a576230" id="r_a505829be3cfe82ecdb1f4b140a576230"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230">Platform</a> { <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230aa99913111481b4f0bcb70e08e3e99405">Win32</a>
+, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230aedc9f0a5a5d57797bf68e37364743831">Linux</a>
+, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230adfeb07600fc2da2fd4812797edd597b8">Macosx</a>
+, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230ae84e30b9390cdb64db6db2c9ab87846d">Android</a>
+, <br />
+&#160;&#160;<a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230aa756d26ca5161ae6fcc2bde4b2bcf169">Ios</a>
+, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230a88183b946cc5f0e8c96b2e66e1c74a7e">Unknown</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:a505829be3cfe82ecdb1f4b140a576230"><td class="mdescLeft">&#160;</td><td class="mdescRight">平台集合（与仓库 Makefile 的 build/&lt;platform&gt; 目标一一对应）。  <a href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230">More...</a><br /></td></tr>
+<tr class="separator:a505829be3cfe82ecdb1f4b140a576230"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:afe1c0f85798831dc57c10a36d4409a8f" id="r_afe1c0f85798831dc57c10a36d4409a8f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230">Platform</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#afe1c0f85798831dc57c10a36d4409a8f">parsePlatform</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:afe1c0f85798831dc57c10a36d4409a8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析平台名（大小写不敏感，含常用别名：windows/win、mac/macos/osx 等）。  <br /></td></tr>
+<tr class="separator:afe1c0f85798831dc57c10a36d4409a8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab52e5800f014834d057cd9e12f021d6d" id="r_ab52e5800f014834d057cd9e12f021d6d"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ab52e5800f014834d057cd9e12f021d6d">platformName</a> (<a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230">Platform</a> <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>)</td></tr>
+<tr class="memdesc:ab52e5800f014834d057cd9e12f021d6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">平台规范名（用于 Makefile 目标名）。  <br /></td></tr>
+<tr class="separator:ab52e5800f014834d057cd9e12f021d6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bcd3e1415cc06faebad016377a6495a" id="r_a1bcd3e1415cc06faebad016377a6495a"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a1bcd3e1415cc06faebad016377a6495a">getEnv</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, const std::string &amp;def=&quot;&quot;)</td></tr>
+<tr class="memdesc:a1bcd3e1415cc06faebad016377a6495a"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取环境变量；未设置时返回 def。  <br /></td></tr>
+<tr class="separator:a1bcd3e1415cc06faebad016377a6495a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab24a55358379efff928f71ab6ce63e51" id="r_ab24a55358379efff928f71ab6ce63e51"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ab24a55358379efff928f71ab6ce63e51">setEnv</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, const std::string &amp;<a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:ab24a55358379efff928f71ab6ce63e51"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置当前进程的环境变量（不持久化到系统）。  <br /></td></tr>
+<tr class="separator:ab24a55358379efff928f71ab6ce63e51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a32cb57c8e5b83deed7572131c7e2a74b" id="r_a32cb57c8e5b83deed7572131c7e2a74b"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a32cb57c8e5b83deed7572131c7e2a74b">sdkVersionTag</a> ()</td></tr>
+<tr class="memdesc:a32cb57c8e5b83deed7572131c7e2a74b"><td class="mdescLeft">&#160;</td><td class="mdescRight">当前 eve 版本对应的发布 tag（v0.1.0-dev → v0.1.0）。 可用 EVE_SDK_TAG 覆盖（dev 构建 / 测试）。解析失败时返回空串。  <br /></td></tr>
+<tr class="separator:a32cb57c8e5b83deed7572131c7e2a74b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad8a0ba2ea5bde3c1b7adaafaf989dbeb" id="r_ad8a0ba2ea5bde3c1b7adaafaf989dbeb"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ad8a0ba2ea5bde3c1b7adaafaf989dbeb">eveSdkInstallRoot</a> ()</td></tr>
+<tr class="memdesc:ad8a0ba2ea5bde3c1b7adaafaf989dbeb"><td class="mdescLeft">&#160;</td><td class="mdescRight">EVEngine 官方 SDK 安装根目录（Windows: LOCALAPPDATA%/EVEngine/sdk， POSIX: $XDG_DATA_HOME/EVEngine/sdk），可用 EVE_SDK_INSTALL_ROOT 覆盖。 各平台 SDK 安装在 &lt;root&gt;/&lt;platform&gt; 下。  <br /></td></tr>
+<tr class="separator:ad8a0ba2ea5bde3c1b7adaafaf989dbeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b42226bc41bb659e1e5d5276bdc6dc7" id="r_a7b42226bc41bb659e1e5d5276bdc6dc7"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a7b42226bc41bb659e1e5d5276bdc6dc7">eveSdkBaseUrl</a> ()</td></tr>
+<tr class="memdesc:a7b42226bc41bb659e1e5d5276bdc6dc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">官方 SDK 下载基址（GitHub Release 对应 tag），可用 EVE_SDK_BASE_URL 覆盖（镜像 / 测试，如 <a href="file://...）。">file://...）。</a>  <br /></td></tr>
+<tr class="separator:a7b42226bc41bb659e1e5d5276bdc6dc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a941664e2d349974faf6190a1c5bc52ac" id="r_a941664e2d349974faf6190a1c5bc52ac"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a941664e2d349974faf6190a1c5bc52ac">fileSha256</a> (const std::string &amp;<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>)</td></tr>
+<tr class="memdesc:a941664e2d349974faf6190a1c5bc52ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">流式计算文件的 SHA-256（小写十六进制）；保留失败返回空串的既有契约。  <br /></td></tr>
+<tr class="separator:a941664e2d349974faf6190a1c5bc52ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a17b7c0affce9da0865d6d7f77210a03c" id="r_a17b7c0affce9da0865d6d7f77210a03c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a17b7c0affce9da0865d6d7f77210a03c">executablePath</a> ()</td></tr>
+<tr class="memdesc:a17b7c0affce9da0865d6d7f77210a03c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve the actual executable path without using cwd or a user-provided SDK hint.  <br /></td></tr>
+<tr class="separator:a17b7c0affce9da0865d6d7f77210a03c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2fc3ad4542ec27ceedfe428ef3e0e902" id="r_a2fc3ad4542ec27ceedfe428ef3e0e902"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a2fc3ad4542ec27ceedfe428ef3e0e902">findSdkRoot</a> (const std::string &amp;sdkArg)</td></tr>
+<tr class="memdesc:a2fc3ad4542ec27ceedfe428ef3e0e902"><td class="mdescLeft">&#160;</td><td class="mdescRight">定位 EVEngine SDK 根目录：&ndash;sdk 参数 &gt; $EVENGINE_SDK &gt; 可执行文件 所在位置的 ../（&lt;sdk&gt;/bin/eve）&gt; 当前目录 &gt; <code>eve get</code> 安装的 SDK。  <br /></td></tr>
+<tr class="separator:a2fc3ad4542ec27ceedfe428ef3e0e902"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada0a95b5a355567c49044831124007d6" id="r_ada0a95b5a355567c49044831124007d6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ada0a95b5a355567c49044831124007d6">installEveSdk</a> (<a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230">Platform</a> <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>)</td></tr>
+<tr class="memdesc:ada0a95b5a355567c49044831124007d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">下载并安装 EVEngine 官方 &lt;platform&gt; SDK（zip 内 eve-sdk/&lt;platform&gt;/， 从 GitHub Release 按当前 eve 版本挑选），校验 SHA256 后落位到 &lt;<a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ad8a0ba2ea5bde3c1b7adaafaf989dbeb" title="EVEngine 官方 SDK 安装根目录（Windows: LOCALAPPDATA%/EVEngine/sdk， POSIX: $XDG_DATA_HOME/EVEngine/sdk），可用 EVE...">eveSdkInstallRoot()</a>&gt;/&lt;platform&gt;。  <br /></td></tr>
+<tr class="separator:ada0a95b5a355567c49044831124007d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada26ba1493c1263301287a02a40dcf8e" id="r_ada26ba1493c1263301287a02a40dcf8e"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ada26ba1493c1263301287a02a40dcf8e">sdkTargetPlatform</a> (const std::string &amp;sdkRoot)</td></tr>
+<tr class="memdesc:ada26ba1493c1263301287a02a40dcf8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取 &lt;sdk&gt;/share/eve/TARGET_PLATFORM（该 SDK 面向的目标平台）。  <br /></td></tr>
+<tr class="separator:ada26ba1493c1263301287a02a40dcf8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0b4ffb64b48987cd2d41f6b9ced511a9" id="r_a0b4ffb64b48987cd2d41f6b9ced511a9"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a0b4ffb64b48987cd2d41f6b9ced511a9">androidSdkRoot</a> ()</td></tr>
+<tr class="memdesc:a0b4ffb64b48987cd2d41f6b9ced511a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">解析 Android SDK 根目录：EVENGINE_ANDROID_SDK / ANDROID_SDK_ROOT / ANDROID_HOME，最后回落到平台默认位置（Windows: LOCALAPPDATA%/Android/Sdk）。  <br /></td></tr>
+<tr class="separator:a0b4ffb64b48987cd2d41f6b9ced511a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abbad0e7e76aaa16d1585861135997d46" id="r_abbad0e7e76aaa16d1585861135997d46"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#abbad0e7e76aaa16d1585861135997d46">applyEnvFile</a> (const std::string &amp;<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>)</td></tr>
+<tr class="memdesc:abbad0e7e76aaa16d1585861135997d46"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取 KEY=VALUE 环境文件；只应用当前进程尚未设置的变量。  <br /></td></tr>
+<tr class="separator:abbad0e7e76aaa16d1585861135997d46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a65c0f851c215bca33569fff07b4005f2" id="r_a65c0f851c215bca33569fff07b4005f2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a65c0f851c215bca33569fff07b4005f2">runShell</a> (const std::string &amp;cmd)</td></tr>
+<tr class="memdesc:a65c0f851c215bca33569fff07b4005f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">通过系统 shell 执行命令并返回退出码（POSIX 下归一化 WEXITSTATUS）。  <br /></td></tr>
+<tr class="separator:a65c0f851c215bca33569fff07b4005f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a512b8b127a665ce6774317b2a2a772ba" id="r_a512b8b127a665ce6774317b2a2a772ba"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a512b8b127a665ce6774317b2a2a772ba">isAndroidSdkInstalled</a> (const std::string &amp;<a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>)</td></tr>
+<tr class="memdesc:a512b8b127a665ce6774317b2a2a772ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断 Android SDK 是否已安装（cmdline-tools 的 sdkmanager 存在）。  <br /></td></tr>
+<tr class="separator:a512b8b127a665ce6774317b2a2a772ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79859cb1bfbfc6a9c66b355829d54a8a" id="r_a79859cb1bfbfc6a9c66b355829d54a8a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a79859cb1bfbfc6a9c66b355829d54a8a">installAndroidSdk</a> ()</td></tr>
+<tr class="memdesc:a79859cb1bfbfc6a9c66b355829d54a8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">自动下载并安装 Android 工具链：EVEngine 官方 android SDK + cmdline-tools / platform-tools / build-tools / platform + JDK 17 + Gradle。  <br /></td></tr>
+<tr class="separator:a79859cb1bfbfc6a9c66b355829d54a8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a32e518deebf78351c2c3d175aa3fd839" id="r_a32e518deebf78351c2c3d175aa3fd839"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a32e518deebf78351c2c3d175aa3fd839">copyTree</a> (const std::string &amp;<a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, const std::string &amp;<a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>, const std::vector&lt; std::string &gt; &amp;skipDirs={})</td></tr>
+<tr class="memdesc:a32e518deebf78351c2c3d175aa3fd839"><td class="mdescLeft">&#160;</td><td class="mdescRight">递归复制目录，跳过指定名称的子目录（如 build/.gradle）。  <br /></td></tr>
+<tr class="separator:a32e518deebf78351c2c3d175aa3fd839"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af2a6ac8ff4d20e4d7eeae84d42d849eb" id="r_af2a6ac8ff4d20e4d7eeae84d42d849eb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#af2a6ac8ff4d20e4d7eeae84d42d849eb">copyTreeContents</a> (const std::string &amp;<a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, const std::string &amp;<a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>)</td></tr>
+<tr class="memdesc:af2a6ac8ff4d20e4d7eeae84d42d849eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">把 from 目录的内容（不含 from 本身）复制到 to。  <br /></td></tr>
+<tr class="separator:af2a6ac8ff4d20e4d7eeae84d42d849eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="a505829be3cfe82ecdb1f4b140a576230" name="a505829be3cfe82ecdb1f4b140a576230"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a505829be3cfe82ecdb1f4b140a576230">&#9670;&#160;</a></span>Platform</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230">eve::cmd::sdk::Platform</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>平台集合（与仓库 Makefile 的 build/&lt;platform&gt; 目标一一对应）。 </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a505829be3cfe82ecdb1f4b140a576230aa99913111481b4f0bcb70e08e3e99405" name="a505829be3cfe82ecdb1f4b140a576230aa99913111481b4f0bcb70e08e3e99405"></a>Win32&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a505829be3cfe82ecdb1f4b140a576230aedc9f0a5a5d57797bf68e37364743831" name="a505829be3cfe82ecdb1f4b140a576230aedc9f0a5a5d57797bf68e37364743831"></a>Linux&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a505829be3cfe82ecdb1f4b140a576230adfeb07600fc2da2fd4812797edd597b8" name="a505829be3cfe82ecdb1f4b140a576230adfeb07600fc2da2fd4812797edd597b8"></a>Macosx&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a505829be3cfe82ecdb1f4b140a576230ae84e30b9390cdb64db6db2c9ab87846d" name="a505829be3cfe82ecdb1f4b140a576230ae84e30b9390cdb64db6db2c9ab87846d"></a>Android&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a505829be3cfe82ecdb1f4b140a576230aa756d26ca5161ae6fcc2bde4b2bcf169" name="a505829be3cfe82ecdb1f4b140a576230aa756d26ca5161ae6fcc2bde4b2bcf169"></a>Ios&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a505829be3cfe82ecdb1f4b140a576230a88183b946cc5f0e8c96b2e66e1c74a7e" name="a505829be3cfe82ecdb1f4b140a576230a88183b946cc5f0e8c96b2e66e1c74a7e"></a>Unknown&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="a0b4ffb64b48987cd2d41f6b9ced511a9" name="a0b4ffb64b48987cd2d41f6b9ced511a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b4ffb64b48987cd2d41f6b9ced511a9">&#9670;&#160;</a></span>androidSdkRoot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::cmd::sdk::androidSdkRoot </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>解析 Android SDK 根目录：EVENGINE_ANDROID_SDK / ANDROID_SDK_ROOT / ANDROID_HOME，最后回落到平台默认位置（Windows: LOCALAPPDATA%/Android/Sdk）。 </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a1bcd3e1415cc06faebad016377a6495a">getEnv()</a>, <a class="el" href="LifeSteal_8cpp.html#a9356dac6e5dde04707a8cfe4cdcff04a">home</a>, <a class="el" href="LanguageIndex_8cpp.html#a8a71cf98f1ad6795a6d5c2397672e40d">local</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a79859cb1bfbfc6a9c66b355829d54a8a">installAndroidSdk()</a>.</p>
+
+</div>
+</div>
+<a id="abbad0e7e76aaa16d1585861135997d46" name="abbad0e7e76aaa16d1585861135997d46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbad0e7e76aaa16d1585861135997d46">&#9670;&#160;</a></span>applyEnvFile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::cmd::sdk::applyEnvFile </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>读取 KEY=VALUE 环境文件；只应用当前进程尚未设置的变量。 </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a1bcd3e1415cc06faebad016377a6495a">getEnv()</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="ScriptStructure_8cpp.html#a05ef0c4dbeec4fc8ccb225de9c26d896">line</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, and <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ab24a55358379efff928f71ab6ce63e51">setEnv()</a>.</p>
+
+</div>
+</div>
+<a id="a32e518deebf78351c2c3d175aa3fd839" name="a32e518deebf78351c2c3d175aa3fd839"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32e518deebf78351c2c3d175aa3fd839">&#9670;&#160;</a></span>copyTree()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::cmd::sdk::copyTree </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>to</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; std::string &gt; &amp;&#160;</td>
+          <td class="paramname"><em>skipDirs</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>递归复制目录，跳过指定名称的子目录（如 build/.gradle）。 </p>
+
+<p class="reference">References <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, and <a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>.</p>
+
+</div>
+</div>
+<a id="af2a6ac8ff4d20e4d7eeae84d42d849eb" name="af2a6ac8ff4d20e4d7eeae84d42d849eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2a6ac8ff4d20e4d7eeae84d42d849eb">&#9670;&#160;</a></span>copyTreeContents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::cmd::sdk::copyTreeContents </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>to</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>把 from 目录的内容（不含 from 本身）复制到 to。 </p>
+
+<p class="reference">References <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, and <a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>.</p>
+
+</div>
+</div>
+<a id="a7b42226bc41bb659e1e5d5276bdc6dc7" name="a7b42226bc41bb659e1e5d5276bdc6dc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b42226bc41bb659e1e5d5276bdc6dc7">&#9670;&#160;</a></span>eveSdkBaseUrl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::cmd::sdk::eveSdkBaseUrl </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>官方 SDK 下载基址（GitHub Release 对应 tag），可用 EVE_SDK_BASE_URL 覆盖（镜像 / 测试，如 <a href="file://...）。">file://...）。</a> </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a1bcd3e1415cc06faebad016377a6495a">getEnv()</a>, and <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a32cb57c8e5b83deed7572131c7e2a74b">sdkVersionTag()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ada0a95b5a355567c49044831124007d6">installEveSdk()</a>.</p>
+
+</div>
+</div>
+<a id="ad8a0ba2ea5bde3c1b7adaafaf989dbeb" name="ad8a0ba2ea5bde3c1b7adaafaf989dbeb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8a0ba2ea5bde3c1b7adaafaf989dbeb">&#9670;&#160;</a></span>eveSdkInstallRoot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::cmd::sdk::eveSdkInstallRoot </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>EVEngine 官方 SDK 安装根目录（Windows: LOCALAPPDATA%/EVEngine/sdk， POSIX: $XDG_DATA_HOME/EVEngine/sdk），可用 EVE_SDK_INSTALL_ROOT 覆盖。 各平台 SDK 安装在 &lt;root&gt;/&lt;platform&gt; 下。 </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a1bcd3e1415cc06faebad016377a6495a">getEnv()</a>, and <a class="el" href="LifeSteal_8cpp.html#a9356dac6e5dde04707a8cfe4cdcff04a">home</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a2fc3ad4542ec27ceedfe428ef3e0e902">findSdkRoot()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a79859cb1bfbfc6a9c66b355829d54a8a">installAndroidSdk()</a>, and <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ada0a95b5a355567c49044831124007d6">installEveSdk()</a>.</p>
+
+</div>
+</div>
+<a id="a17b7c0affce9da0865d6d7f77210a03c" name="a17b7c0affce9da0865d6d7f77210a03c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17b7c0affce9da0865d6d7f77210a03c">&#9670;&#160;</a></span>executablePath()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::cmd::sdk::executablePath </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolve the actual executable path without using cwd or a user-provided SDK hint. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning canonical executable path, or Unsupported/Failed on unsupported hosts or OS query errors. @thread Calling tool/composition thread; invokes no callbacks and retains no borrowed paths. @cost One OS metadata query per host/SDK selection. </dd></dl>
+
+<p class="reference">References <a class="el" href="OnnxGpgpu_8cpp.html#a90fb29238b3761db70cfbff3bc865e75">buffer</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="Confetti_8cpp.html#ac0c69854be0f25918d8cfaaa932feda9">fs</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a2fc3ad4542ec27ceedfe428ef3e0e902">findSdkRoot()</a>, and <a class="el" href="classeve_1_1cmd_1_1Cmdline.html#af2375d459a537e9f61de6afa8472327f">eve::cmd::Cmdline::Run()</a>.</p>
+
+</div>
+</div>
+<a id="a941664e2d349974faf6190a1c5bc52ac" name="a941664e2d349974faf6190a1c5bc52ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a941664e2d349974faf6190a1c5bc52ac">&#9670;&#160;</a></span>fileSha256()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> std::string eve::cmd::sdk::fileSha256 </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>流式计算文件的 SHA-256（小写十六进制）；保留失败返回空串的既有契约。 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>同步调用期间借用的文件路径；不保留引用。 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>摘要文本；文件无法读取时为空。 </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>可重入，各调用独立持有摘要状态，不生成临时文件或启动子进程。 </dd></dl>
+
+<p class="reference">References <a class="el" href="OnnxGpgpu_8cpp.html#a90fb29238b3761db70cfbff3bc865e75">buffer</a>, <a class="el" href="SettlementRules_8cpp.html#a8871064c44d68726753ea9cbfd9c6463">digest</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, and <a class="el" href="classeve_1_1cmd_1_1sdk_1_1detail_1_1Sha256.html#aefe840ac3fd4b7493c14ec4426f41958">eve::cmd::sdk::detail::Sha256::update()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ada0a95b5a355567c49044831124007d6">installEveSdk()</a>, and <a class="el" href="classeve_1_1cmd_1_1Cmdline.html#af2375d459a537e9f61de6afa8472327f">eve::cmd::Cmdline::Run()</a>.</p>
+
+</div>
+</div>
+<a id="a2fc3ad4542ec27ceedfe428ef3e0e902" name="a2fc3ad4542ec27ceedfe428ef3e0e902"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fc3ad4542ec27ceedfe428ef3e0e902">&#9670;&#160;</a></span>findSdkRoot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::cmd::sdk::findSdkRoot </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>sdkArg</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>定位 EVEngine SDK 根目录：&ndash;sdk 参数 &gt; $EVENGINE_SDK &gt; 可执行文件 所在位置的 ../（&lt;sdk&gt;/bin/eve）&gt; 当前目录 &gt; <code>eve get</code> 安装的 SDK。 </p>
+<dl class="section return"><dt>Returns</dt><dd>SDK 根目录绝对路径；找不到时返回空串。 </dd></dl>
+
+<p class="reference">References <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ad8a0ba2ea5bde3c1b7adaafaf989dbeb">eveSdkInstallRoot()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a17b7c0affce9da0865d6d7f77210a03c">executablePath()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a1bcd3e1415cc06faebad016377a6495a">getEnv()</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, and <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ada26ba1493c1263301287a02a40dcf8e">sdkTargetPlatform()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1cmd_1_1Cmdline.html#af2375d459a537e9f61de6afa8472327f">eve::cmd::Cmdline::Run()</a>.</p>
+
+</div>
+</div>
+<a id="a1bcd3e1415cc06faebad016377a6495a" name="a1bcd3e1415cc06faebad016377a6495a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bcd3e1415cc06faebad016377a6495a">&#9670;&#160;</a></span>getEnv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::cmd::sdk::getEnv </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>def</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>读取环境变量；未设置时返回 def。 </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a0b4ffb64b48987cd2d41f6b9ced511a9">androidSdkRoot()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#abbad0e7e76aaa16d1585861135997d46">applyEnvFile()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a7b42226bc41bb659e1e5d5276bdc6dc7">eveSdkBaseUrl()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ad8a0ba2ea5bde3c1b7adaafaf989dbeb">eveSdkInstallRoot()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a2fc3ad4542ec27ceedfe428ef3e0e902">findSdkRoot()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a79859cb1bfbfc6a9c66b355829d54a8a">installAndroidSdk()</a>, and <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a32cb57c8e5b83deed7572131c7e2a74b">sdkVersionTag()</a>.</p>
+
+</div>
+</div>
+<a id="a79859cb1bfbfc6a9c66b355829d54a8a" name="a79859cb1bfbfc6a9c66b355829d54a8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79859cb1bfbfc6a9c66b355829d54a8a">&#9670;&#160;</a></span>installAndroidSdk()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::cmd::sdk::installAndroidSdk </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>自动下载并安装 Android 工具链：EVEngine 官方 android SDK + cmdline-tools / platform-tools / build-tools / platform + JDK 17 + Gradle。 </p>
+<dl class="section return"><dt>Returns</dt><dd>成功时为空结果；外部命令、网络、文件或格式失败时返回结构化诊断。 @thread 调用线程；该操作同步执行，不可并发调用同一安装根目录。 </dd></dl>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230ae84e30b9390cdb64db6db2c9ab87846d">Android</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a0b4ffb64b48987cd2d41f6b9ced511a9">androidSdkRoot()</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ad8a0ba2ea5bde3c1b7adaafaf989dbeb">eveSdkInstallRoot()</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a1bcd3e1415cc06faebad016377a6495a">getEnv()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ada0a95b5a355567c49044831124007d6">installEveSdk()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a512b8b127a665ce6774317b2a2a772ba">isAndroidSdkInstalled()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a65c0f851c215bca33569fff07b4005f2">runShell()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ab24a55358379efff928f71ab6ce63e51">setEnv()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ada0a95b5a355567c49044831124007d6" name="ada0a95b5a355567c49044831124007d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada0a95b5a355567c49044831124007d6">&#9670;&#160;</a></span>installEveSdk()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> <a class="el" href="classeve_1_1Result.html">eve::Result</a>&lt; void &gt; eve::cmd::sdk::installEveSdk </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230">Platform</a>&#160;</td>
+          <td class="paramname"><em>p</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>下载并安装 EVEngine 官方 &lt;platform&gt; SDK（zip 内 eve-sdk/&lt;platform&gt;/， 从 GitHub Release 按当前 eve 版本挑选），校验 SHA256 后落位到 &lt;<a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ad8a0ba2ea5bde3c1b7adaafaf989dbeb" title="EVEngine 官方 SDK 安装根目录（Windows: LOCALAPPDATA%/EVEngine/sdk， POSIX: $XDG_DATA_HOME/EVEngine/sdk），可用 EVE...">eveSdkInstallRoot()</a>&gt;/&lt;platform&gt;。 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>要安装的目标平台。 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>成功时为空结果；下载、校验、解压或安装失败时返回结构化诊断。 @ownership 安装过程只在内部拥有临时文件；失败不会发布半安装的 SDK。 @thread 调用线程；该操作同步执行，不可并发调用同一安装根目录。 </dd></dl>
+
+<p class="reference">References <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a7b42226bc41bb659e1e5d5276bdc6dc7">eveSdkBaseUrl()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ad8a0ba2ea5bde3c1b7adaafaf989dbeb">eveSdkInstallRoot()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a941664e2d349974faf6190a1c5bc52ac">fileSha256()</a>, <a class="el" href="Confetti_8cpp.html#ac0c69854be0f25918d8cfaaa932feda9">fs</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a2212711f2a9b639465a69644e985391b">eve::HashMismatch</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ab52e5800f014834d057cd9e12f021d6d">platformName()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a65c0f851c215bca33569fff07b4005f2">runShell()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ada26ba1493c1263301287a02a40dcf8e">sdkTargetPlatform()</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a32cb57c8e5b83deed7572131c7e2a74b">sdkVersionTag()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ModuleAssembly_8cpp.html#afdc4d55537832536f73f894f88509864">tag</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230a88183b946cc5f0e8c96b2e66e1c74a7e">Unknown</a>, and <a class="el" href="RTSCrowdCapture_8cpp.html#acecbc6a6908bf610eb06a86a6baadf4d">work</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a79859cb1bfbfc6a9c66b355829d54a8a">installAndroidSdk()</a>.</p>
+
+</div>
+</div>
+<a id="a512b8b127a665ce6774317b2a2a772ba" name="a512b8b127a665ce6774317b2a2a772ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a512b8b127a665ce6774317b2a2a772ba">&#9670;&#160;</a></span>isAndroidSdkInstalled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::cmd::sdk::isAndroidSdkInstalled </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>root</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>判断 Android SDK 是否已安装（cmdline-tools 的 sdkmanager 存在）。 </p>
+
+<p class="reference">References <a class="el" href="AnimSmr_8cpp.html#a3b62f50202abd219e165f5a333d5c156">root</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a79859cb1bfbfc6a9c66b355829d54a8a">installAndroidSdk()</a>.</p>
+
+</div>
+</div>
+<a id="afe1c0f85798831dc57c10a36d4409a8f" name="afe1c0f85798831dc57c10a36d4409a8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe1c0f85798831dc57c10a36d4409a8f">&#9670;&#160;</a></span>parsePlatform()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230">Platform</a> eve::cmd::sdk::parsePlatform </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>解析平台名（大小写不敏感，含常用别名：windows/win、mac/macos/osx 等）。 </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230ae84e30b9390cdb64db6db2c9ab87846d">Android</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230aa756d26ca5161ae6fcc2bde4b2bcf169">Ios</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230aedc9f0a5a5d57797bf68e37364743831">Linux</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230adfeb07600fc2da2fd4812797edd597b8">Macosx</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230a88183b946cc5f0e8c96b2e66e1c74a7e">Unknown</a>, and <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230aa99913111481b4f0bcb70e08e3e99405">Win32</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1cmd_1_1BuildArgs.html#a6f88960342b3b1d081c882bd88ecb217">eve::cmd::BuildArgs::parse()</a>.</p>
+
+</div>
+</div>
+<a id="ab52e5800f014834d057cd9e12f021d6d" name="ab52e5800f014834d057cd9e12f021d6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab52e5800f014834d057cd9e12f021d6d">&#9670;&#160;</a></span>platformName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::cmd::sdk::platformName </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230">Platform</a>&#160;</td>
+          <td class="paramname"><em>p</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>平台规范名（用于 Makefile 目标名）。 </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230ae84e30b9390cdb64db6db2c9ab87846d">Android</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230aa756d26ca5161ae6fcc2bde4b2bcf169">Ios</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230aedc9f0a5a5d57797bf68e37364743831">Linux</a>, <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230adfeb07600fc2da2fd4812797edd597b8">Macosx</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, and <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a505829be3cfe82ecdb1f4b140a576230aa99913111481b4f0bcb70e08e3e99405">Win32</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ada0a95b5a355567c49044831124007d6">installEveSdk()</a>.</p>
+
+</div>
+</div>
+<a id="a65c0f851c215bca33569fff07b4005f2" name="a65c0f851c215bca33569fff07b4005f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65c0f851c215bca33569fff07b4005f2">&#9670;&#160;</a></span>runShell()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::cmd::sdk::runShell </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>cmd</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>通过系统 shell 执行命令并返回退出码（POSIX 下归一化 WEXITSTATUS）。 </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a79859cb1bfbfc6a9c66b355829d54a8a">installAndroidSdk()</a>, and <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ada0a95b5a355567c49044831124007d6">installEveSdk()</a>.</p>
+
+</div>
+</div>
+<a id="ada26ba1493c1263301287a02a40dcf8e" name="ada26ba1493c1263301287a02a40dcf8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada26ba1493c1263301287a02a40dcf8e">&#9670;&#160;</a></span>sdkTargetPlatform()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::cmd::sdk::sdkTargetPlatform </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>sdkRoot</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>读取 &lt;sdk&gt;/share/eve/TARGET_PLATFORM（该 SDK 面向的目标平台）。 </p>
+
+<p class="reference">References <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a2fc3ad4542ec27ceedfe428ef3e0e902">findSdkRoot()</a>, and <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ada0a95b5a355567c49044831124007d6">installEveSdk()</a>.</p>
+
+</div>
+</div>
+<a id="a32cb57c8e5b83deed7572131c7e2a74b" name="a32cb57c8e5b83deed7572131c7e2a74b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32cb57c8e5b83deed7572131c7e2a74b">&#9670;&#160;</a></span>sdkVersionTag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a704bb99555d8684cacf66248b5c3d70c">EVENGINE_API_FOUNDATION</a> std::string eve::cmd::sdk::sdkVersionTag </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>当前 eve 版本对应的发布 tag（v0.1.0-dev → v0.1.0）。 可用 EVE_SDK_TAG 覆盖（dev 构建 / 测试）。解析失败时返回空串。 </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a1bcd3e1415cc06faebad016377a6495a">getEnv()</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a7b42226bc41bb659e1e5d5276bdc6dc7">eveSdkBaseUrl()</a>, and <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#ada0a95b5a355567c49044831124007d6">installEveSdk()</a>.</p>
+
+</div>
+</div>
+<a id="ab24a55358379efff928f71ab6ce63e51" name="ab24a55358379efff928f71ab6ce63e51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab24a55358379efff928f71ab6ce63e51">&#9670;&#160;</a></span>setEnv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::cmd::sdk::setEnv </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>设置当前进程的环境变量（不持久化到系统）。 </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#abbad0e7e76aaa16d1585861135997d46">applyEnvFile()</a>, and <a class="el" href="namespaceeve_1_1cmd_1_1sdk.html#a79859cb1bfbfc6a9c66b355829d54a8a">installAndroidSdk()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

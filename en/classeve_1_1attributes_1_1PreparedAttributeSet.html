@@ -1,0 +1,405 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::attributes::PreparedAttributeSet Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1attributes.html">attributes</a></li><li class="navelem"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1attributes_1_1PreparedAttributeSet-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::attributes::PreparedAttributeSet Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Owning unpublished attribute candidate; destruction cancels locally without capability registration. @ownership Owns a detached canonical <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html" title="Generic owning collection of canonical attributes and modifiers.">AttributeSet</a>; no source/target pointers are retained. @thread Owner-thread use; no callbacks during staging or commit.  
+ <a href="classeve_1_1attributes_1_1PreparedAttributeSet.html#details">More...</a></p>
+
+<p><code>#include &lt;AttributeSet.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ac61b9734c3894b24966aa546ccf4e37f" id="r_ac61b9734c3894b24966aa546ccf4e37f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html#ac61b9734c3894b24966aa546ccf4e37f">~PreparedAttributeSet</a> ()</td></tr>
+<tr class="memdesc:ac61b9734c3894b24966aa546ccf4e37f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release unpublished data.  <br /></td></tr>
+<tr class="separator:ac61b9734c3894b24966aa546ccf4e37f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60dab932e0377e69f958ea2e7f1ae6e2" id="r_a60dab932e0377e69f958ea2e7f1ae6e2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html#a60dab932e0377e69f958ea2e7f1ae6e2">PreparedAttributeSet</a> (<a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a60dab932e0377e69f958ea2e7f1ae6e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer unpublished data.  <br /></td></tr>
+<tr class="separator:a60dab932e0377e69f958ea2e7f1ae6e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4fc6d43b3961bd71f2f94ab8f2f7fe69" id="r_a4fc6d43b3961bd71f2f94ab8f2f7fe69"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html#a4fc6d43b3961bd71f2f94ab8f2f7fe69">operator=</a> (<a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> &amp;&amp;) noexcept</td></tr>
+<tr class="memdesc:a4fc6d43b3961bd71f2f94ab8f2f7fe69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel this candidate and transfer another.  <br /></td></tr>
+<tr class="separator:a4fc6d43b3961bd71f2f94ab8f2f7fe69"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30a90d02f09431ac5928ee9c30ff075b" id="r_a30a90d02f09431ac5928ee9c30ff075b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html#a30a90d02f09431ac5928ee9c30ff075b">PreparedAttributeSet</a> (const <a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> &amp;)=delete</td></tr>
+<tr class="separator:a30a90d02f09431ac5928ee9c30ff075b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6305663924a073dd7542dae07e7d5ad6" id="r_a6305663924a073dd7542dae07e7d5ad6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html#a6305663924a073dd7542dae07e7d5ad6">operator=</a> (const <a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> &amp;)=delete</td></tr>
+<tr class="separator:a6305663924a073dd7542dae07e7d5ad6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3d3402978df45319820cb3532fa14db" id="r_ab3d3402978df45319820cb3532fa14db"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html">AttributeSet</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html#ab3d3402978df45319820cb3532fa14db">view</a> () const noexcept</td></tr>
+<tr class="memdesc:ab3d3402978df45319820cb3532fa14db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow the canonical candidate until move, destruction or commit; no implicit publication.  <br /></td></tr>
+<tr class="separator:ab3d3402978df45319820cb3532fa14db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6897921bacef71267b534b53c8870e48" id="r_a6897921bacef71267b534b53c8870e48"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html#a6897921bacef71267b534b53c8870e48">setBase</a> (const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;<a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, double <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)</td></tr>
+<tr class="memdesc:a6897921bacef71267b534b53c8870e48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Edit a base value in unpublished data using the canonical setter. @cost Expected constant lookup plus allocation for a new attribute, per edited field.  <br /></td></tr>
+<tr class="separator:a6897921bacef71267b534b53c8870e48"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a2870b20bc1c79303e5d4cc6c1c97a21f" id="r_a2870b20bc1c79303e5d4cc6c1c97a21f"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html#a2870b20bc1c79303e5d4cc6c1c97a21f">AttributeSet</a></td></tr>
+<tr class="separator:a2870b20bc1c79303e5d4cc6c1c97a21f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Owning unpublished attribute candidate; destruction cancels locally without capability registration. @ownership Owns a detached canonical <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html" title="Generic owning collection of canonical attributes and modifiers.">AttributeSet</a>; no source/target pointers are retained. @thread Owner-thread use; no callbacks during staging or commit. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ac61b9734c3894b24966aa546ccf4e37f" name="ac61b9734c3894b24966aa546ccf4e37f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac61b9734c3894b24966aa546ccf4e37f">&#9670;&#160;</a></span>~PreparedAttributeSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::attributes::PreparedAttributeSet::~PreparedAttributeSet </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Release unpublished data. </p>
+
+</div>
+</div>
+<a id="a60dab932e0377e69f958ea2e7f1ae6e2" name="a60dab932e0377e69f958ea2e7f1ae6e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60dab932e0377e69f958ea2e7f1ae6e2">&#9670;&#160;</a></span>PreparedAttributeSet() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::attributes::PreparedAttributeSet::PreparedAttributeSet </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transfer unpublished data. </p>
+
+</div>
+</div>
+<a id="a30a90d02f09431ac5928ee9c30ff075b" name="a30a90d02f09431ac5928ee9c30ff075b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30a90d02f09431ac5928ee9c30ff075b">&#9670;&#160;</a></span>PreparedAttributeSet() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::attributes::PreparedAttributeSet::PreparedAttributeSet </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a6305663924a073dd7542dae07e7d5ad6" name="a6305663924a073dd7542dae07e7d5ad6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6305663924a073dd7542dae07e7d5ad6">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> &amp; eve::attributes::PreparedAttributeSet::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4fc6d43b3961bd71f2f94ab8f2f7fe69" name="a4fc6d43b3961bd71f2f94ab8f2f7fe69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fc6d43b3961bd71f2f94ab8f2f7fe69">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> &amp; eve::attributes::PreparedAttributeSet::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1attributes_1_1PreparedAttributeSet.html">PreparedAttributeSet</a> &amp;&amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cancel this candidate and transfer another. </p>
+
+</div>
+</div>
+<a id="a6897921bacef71267b534b53c8870e48" name="a6897921bacef71267b534b53c8870e48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6897921bacef71267b534b53c8870e48">&#9670;&#160;</a></span>setBase()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::attributes::PreparedAttributeSet::setBase </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1attributes.html#aafa90e326b7b2f241ed8b42c45adf860">AttributeId</a> &amp;&#160;</td>
+          <td class="paramname"><em>attribute</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Edit a base value in unpublished data using the canonical setter. @cost Expected constant lookup plus allocation for a new attribute, per edited field. </p>
+
+<p class="reference">References <a class="el" href="RPGBalance_8cpp.html#aee7236d045d4d0ad03efdf30b63466de">attribute</a>, <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="ab3d3402978df45319820cb3532fa14db" name="ab3d3402978df45319820cb3532fa14db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3d3402978df45319820cb3532fa14db">&#9670;&#160;</a></span>view()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html">AttributeSet</a> &amp; eve::attributes::PreparedAttributeSet::view </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow the canonical candidate until move, destruction or commit; no implicit publication. </p>
+
+<p class="reference">References <a class="el" href="Assert_8h.html#a0ad3d396c22796bba9b1656ce191b860">EV_ASSERT</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a2870b20bc1c79303e5d4cc6c1c97a21f" name="a2870b20bc1c79303e5d4cc6c1c97a21f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2870b20bc1c79303e5d4cc6c1c97a21f">&#9670;&#160;</a></span>AttributeSet</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1attributes_1_1AttributeSet.html">AttributeSet</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/attributes/<a class="el" href="AttributeSet_8h.html">AttributeSet.h</a></li>
+<li>src/modules/attributes/<a class="el" href="AttributeSet_8cpp.html">AttributeSet.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

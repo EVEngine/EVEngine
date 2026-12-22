@@ -1,0 +1,687 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::spawn_editor::SpawnEditorApplication类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1spawn__editor.html">spawn_editor</a></li><li class="navelem"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html">SpawnEditorApplication</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="classeve_1_1spawn__editor_1_1SpawnEditorApplication-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::spawn_editor::SpawnEditorApplication类 参考<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Own an isolated authoring world, canonical map, editable asset and mounted host. @ownership Owns a real private Table; host is destroyed before map and Table. No borrowed service/GPU pointers survive open/render. Shared content/store owners follow the asset; writer observation never retains its provider. @thread Authoring/render owner thread, outside ECS Views. Callbacks must not destroy/reenter this application.  
+ <a href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#details">更多...</a></p>
+
+<p><code>#include &lt;SpawnEditorApplication.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1spawn__editor_1_1SpawnEditorApplication_1_1Impl.html">Impl</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:ad3233f9f78ee0c814acdfa336cf0493d" id="r_ad3233f9f78ee0c814acdfa336cf0493d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#ad3233f9f78ee0c814acdfa336cf0493d">~SpawnEditorApplication</a> ()</td></tr>
+<tr class="memdesc:ad3233f9f78ee0c814acdfa336cf0493d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tear down host mounts before the private map/world, without writing any asset.  <br /></td></tr>
+<tr class="separator:ad3233f9f78ee0c814acdfa336cf0493d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16141f46addae8868f69beffdfa074df" id="r_a16141f46addae8868f69beffdfa074df"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#a16141f46addae8868f69beffdfa074df">SpawnEditorApplication</a> (const <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html">SpawnEditorApplication</a> &amp;)=delete</td></tr>
+<tr class="separator:a16141f46addae8868f69beffdfa074df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2375c4887d249815a99a0d0e12e5dfe9" id="r_a2375c4887d249815a99a0d0e12e5dfe9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html">SpawnEditorApplication</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#a2375c4887d249815a99a0d0e12e5dfe9">operator=</a> (const <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html">SpawnEditorApplication</a> &amp;)=delete</td></tr>
+<tr class="separator:a2375c4887d249815a99a0d0e12e5dfe9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e555eccab7d660cec4a248597cf8a3a" id="r_a2e555eccab7d660cec4a248597cf8a3a"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; ecs::Table &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#a2e555eccab7d660cec4a248597cf8a3a">world</a> () const noexcept</td></tr>
+<tr class="memdesc:a2e555eccab7d660cec4a248597cf8a3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Share the actual private world for canonical UI rendering and scoped host input routing.  <br /></td></tr>
+<tr class="separator:a2e555eccab7d660cec4a248597cf8a3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a801cf5f48faa4b68e33ea36d68f21364" id="r_a801cf5f48faa4b68e33ea36d68f21364"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorHost.html">SpawnEditorHost</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#a801cf5f48faa4b68e33ea36d68f21364">host</a> () noexcept</td></tr>
+<tr class="memdesc:a801cf5f48faa4b68e33ea36d68f21364"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow mounted host until destruction; caller scopes <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world()</a> for input and UI operations.  <br /></td></tr>
+<tr class="separator:a801cf5f48faa4b68e33ea36d68f21364"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a8e8c5df9a8f24faa12a3f82e281be1" id="r_a0a8e8c5df9a8f24faa12a3f82e281be1"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html">SpawnAssetDocument</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#a0a8e8c5df9a8f24faa12a3f82e281be1">asset</a> () const noexcept</td></tr>
+<tr class="memdesc:a0a8e8c5df9a8f24faa12a3f82e281be1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Share the authoritative editable asset, not a source copy or second undo history.  <br /></td></tr>
+<tr class="separator:a0a8e8c5df9a8f24faa12a3f82e281be1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeeca080a1b308a7eda39b52467876bb4" id="r_aeeca080a1b308a7eda39b52467876bb4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1spawn__editor_1_1SpawnEditorCloseState.html">SpawnEditorCloseState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#aeeca080a1b308a7eda39b52467876bb4">closeState</a> () const noexcept</td></tr>
+<tr class="memdesc:aeeca080a1b308a7eda39b52467876bb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read actual asset/form/panel/gesture facts without applying, saving or cancelling anything.  <br /></td></tr>
+<tr class="separator:aeeca080a1b308a7eda39b52467876bb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab35f9d1a8096a882a958e13952b8ead5" id="r_ab35f9d1a8096a882a958e13952b8ead5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#ab35f9d1a8096a882a958e13952b8ead5">checkClose</a> () const</td></tr>
+<tr class="memdesc:ab35f9d1a8096a882a958e13952b8ead5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reject normal close until source is saved and explicit drafts/pending commits/gestures are resolved.  <br /></td></tr>
+<tr class="separator:ab35f9d1a8096a882a958e13952b8ead5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad6dc4d6f4eefd2050f7bca17bfc2e4bc" id="r_ad6dc4d6f4eefd2050f7bca17bfc2e4bc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1ToolResponse.html">editor::ToolResponse</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#ad6dc4d6f4eefd2050f7bca17bfc2e4bc">processWindowEvent</a> (const SDL_Event &amp;event, SDL_Window &amp;window, bool blockedMouse, bool blockedKeyboard)</td></tr>
+<tr class="memdesc:ad6dc4d6f4eefd2050f7bca17bfc2e4bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filter the supplied live window's SDL events, route in the private world and apply native capture hints.  <br /></td></tr>
+<tr class="separator:ad6dc4d6f4eefd2050f7bca17bfc2e4bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d266d12a74eab6414aadd05f5c4216f" id="r_a7d266d12a74eab6414aadd05f5c4216f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#a7d266d12a74eab6414aadd05f5c4216f">cancelWindowInteraction</a> (SDL_Window &amp;window)</td></tr>
+<tr class="memdesc:a7d266d12a74eab6414aadd05f5c4216f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel tool interaction and release this supplied window's current native capture, without saving.  <br /></td></tr>
+<tr class="separator:a7d266d12a74eab6414aadd05f5c4216f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af9ba90c200bbb9441318594c2bfd628d" id="r_af9ba90c200bbb9441318594c2bfd628d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#af9ba90c200bbb9441318594c2bfd628d">render</a> (<a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> &amp;graphics, <a class="el" href="classeve_1_1graphics_1_1Canvas.html">graphics::Canvas</a> &amp;<a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>, const <a class="el" href="classeve_1_1graphics_1_1PrimitiveCanvas2D.html">graphics::PrimitiveCanvas2D</a> &amp;scene, const <a class="el" href="classeve_1_1spawn__editor_1_1PreparedTiledSpawnImport.html">PreparedTiledSpawnImport</a> *proposal=nullptr)</td></tr>
+<tr class="memdesc:af9ba90c200bbb9441318594c2bfd628d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scope the private world and draw background, supplied frame primitives, then configured/tool overlay.  <br /></td></tr>
+<tr class="separator:af9ba90c200bbb9441318594c2bfd628d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a8fc3b9d78961363606da952fcddb540c" id="r_a8fc3b9d78961363606da952fcddb540c"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html">SpawnEditorApplication</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#a8fc3b9d78961363606da952fcddb540c">open</a> (const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;<a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, std::string objectContract, <a class="el" href="classeve_1_1service_1_1IFileSystem.html">service::IFileSystem</a> &amp;files, std::shared_ptr&lt; <a class="el" href="classeve_1_1editor_1_1IAtomicDocumentStore.html">editor::IAtomicDocumentStore</a> &gt; store, <a class="el" href="structeve_1_1editor_1_1DocumentKey.html">editor::DocumentKey</a> <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, std::string documentUri, std::shared_ptr&lt; const <a class="el" href="classeve_1_1spawn_1_1ITemplateResolver.html">spawn::ITemplateResolver</a> &gt; <a class="el" href="RPGSpawnEditor_8cpp.html#a161aa3c0b31ba6ea5afb6bbc7d8c64cd">templates</a>, std::shared_ptr&lt; const <a class="el" href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html">spawn::IUnitDefinitionResolver</a> &gt; <a class="el" href="RPGSpawnEditor_8cpp.html#aba36c5007a945a7f9081ad071a7928ec">units</a>, <a class="el" href="classeve_1_1filesystem_1_1AtomicTextWriteLease.html">filesystem::AtomicTextWriteLease</a> writer, <a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html">MapViewportFrame</a> <a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>, <a class="el" href="structeve_1_1spawn__editor_1_1SpawnHostLayout.html">SpawnHostLayout</a> <a class="el" href="FloorTextures_8cpp.html#accc3e5dba688a899c37c57e53edddb7f">layout</a>, std::string exportPath)</td></tr>
+<tr class="memdesc:a8fc3b9d78961363606da952fcddb540c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load explicit binding assets and assemble a complete private editor using canonical admission paths.  <br /></td></tr>
+<tr class="separator:a8fc3b9d78961363606da952fcddb540c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Own an isolated authoring world, canonical map, editable asset and mounted host. @ownership Owns a real private Table; host is destroyed before map and Table. No borrowed service/GPU pointers survive open/render. Shared content/store owners follow the asset; writer observation never retains its provider. @thread Authoring/render owner thread, outside ECS Views. Callbacks must not destroy/reenter this application. </p>
+<dl class="section remark"><dt>备注</dt><dd>No runtime units or simulation are created. Destruction does not save or discard UI drafts through a business operation; the outer application must resolve unsaved source and unapplied drafts before closing. </dd></dl>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="ad3233f9f78ee0c814acdfa336cf0493d" name="ad3233f9f78ee0c814acdfa336cf0493d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3233f9f78ee0c814acdfa336cf0493d">&#9670;&#160;</a></span>~SpawnEditorApplication()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::spawn_editor::SpawnEditorApplication::~SpawnEditorApplication </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tear down host mounts before the private map/world, without writing any asset. </p>
+
+</div>
+</div>
+<a id="a16141f46addae8868f69beffdfa074df" name="a16141f46addae8868f69beffdfa074df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16141f46addae8868f69beffdfa074df">&#9670;&#160;</a></span>SpawnEditorApplication()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::spawn_editor::SpawnEditorApplication::SpawnEditorApplication </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html">SpawnEditorApplication</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a0a8e8c5df9a8f24faa12a3f82e281be1" name="a0a8e8c5df9a8f24faa12a3f82e281be1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a8e8c5df9a8f24faa12a3f82e281be1">&#9670;&#160;</a></span>asset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html">SpawnAssetDocument</a> &gt; eve::spawn_editor::SpawnEditorApplication::asset </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Share the authoritative editable asset, not a source copy or second undo history. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#a8fc3b9d78961363606da952fcddb540c">open()</a>.</p>
+
+</div>
+</div>
+<a id="a7d266d12a74eab6414aadd05f5c4216f" name="a7d266d12a74eab6414aadd05f5c4216f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d266d12a74eab6414aadd05f5c4216f">&#9670;&#160;</a></span>cancelWindowInteraction()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::spawn_editor::SpawnEditorApplication::cancelWindowInteraction </td>
+          <td>(</td>
+          <td class="paramtype">SDL_Window &amp;&#160;</td>
+          <td class="paramname"><em>window</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cancel tool interaction and release this supplied window's current native capture, without saving. </p>
+<dl class="section return"><dt>返回</dt><dd>Success or combined cancellation/native release diagnostics; a failed release can be retried. @ownership Synchronous live-window borrow. No native resource or service pointer is retained. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Does not cancel a structure draft or discard committed/pending form edits. Call before checkClose. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="McpFrameCapture_8cpp.html#a9a82369b06b23b2d77b9b8a8c491647d">cancelled</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a9e751d738de44e9cfbf4693e6a08cbda">diagnostics</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ChargeUp_8cpp.html#a91c2547547fac2e62cda07211affbde7">released</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#ad6dc4d6f4eefd2050f7bca17bfc2e4bc">processWindowEvent()</a>.</p>
+
+</div>
+</div>
+<a id="ab35f9d1a8096a882a958e13952b8ead5" name="ab35f9d1a8096a882a958e13952b8ead5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab35f9d1a8096a882a958e13952b8ead5">&#9670;&#160;</a></span>checkClose()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::spawn_editor::SpawnEditorApplication::checkClose </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reject normal close until source is saved and explicit drafts/pending commits/gestures are resolved. </p>
+<dl class="section return"><dt>返回</dt><dd>Success for a currently clean application, or Conflict preserving all outstanding authoring work. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Synchronous check only, not a durable close token. Call immediately before destruction on this owner thread; external callbacks/edits require another check. Explicit discard is an outer application's user decision. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#aeeca080a1b308a7eda39b52467876bb4">closeState()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="aeeca080a1b308a7eda39b52467876bb4" name="aeeca080a1b308a7eda39b52467876bb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeeca080a1b308a7eda39b52467876bb4">&#9670;&#160;</a></span>closeState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1spawn__editor_1_1SpawnEditorCloseState.html">SpawnEditorCloseState</a> eve::spawn_editor::SpawnEditorApplication::closeState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Read actual asset/form/panel/gesture facts without applying, saving or cancelling anything. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#ab35f9d1a8096a882a958e13952b8ead5">checkClose()</a>.</p>
+
+</div>
+</div>
+<a id="a801cf5f48faa4b68e33ea36d68f21364" name="a801cf5f48faa4b68e33ea36d68f21364"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a801cf5f48faa4b68e33ea36d68f21364">&#9670;&#160;</a></span>host()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorHost.html">SpawnEditorHost</a> &amp; eve::spawn_editor::SpawnEditorApplication::host </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Borrow mounted host until destruction; caller scopes <a class="el" href="RPGSpawnEditor_8cpp.html#a18f1029ccce98a85824bd6c1880f0980">world()</a> for input and UI operations. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#a8fc3b9d78961363606da952fcddb540c">open()</a>.</p>
+
+</div>
+</div>
+<a id="a8fc3b9d78961363606da952fcddb540c" name="a8fc3b9d78961363606da952fcddb540c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8fc3b9d78961363606da952fcddb540c">&#9670;&#160;</a></span>open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html">SpawnEditorApplication</a> &gt; &gt; eve::spawn_editor::SpawnEditorApplication::open </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Value.html">Value</a> &amp;&#160;</td>
+          <td class="paramname"><em>binding</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>objectContract</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1service_1_1IFileSystem.html">service::IFileSystem</a> &amp;&#160;</td>
+          <td class="paramname"><em>files</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classeve_1_1editor_1_1IAtomicDocumentStore.html">editor::IAtomicDocumentStore</a> &gt;&#160;</td>
+          <td class="paramname"><em>store</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1editor_1_1DocumentKey.html">editor::DocumentKey</a>&#160;</td>
+          <td class="paramname"><em>key</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>documentUri</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="classeve_1_1spawn_1_1ITemplateResolver.html">spawn::ITemplateResolver</a> &gt;&#160;</td>
+          <td class="paramname"><em>templates</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; const <a class="el" href="classeve_1_1spawn_1_1IUnitDefinitionResolver.html">spawn::IUnitDefinitionResolver</a> &gt;&#160;</td>
+          <td class="paramname"><em>units</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1filesystem_1_1AtomicTextWriteLease.html">filesystem::AtomicTextWriteLease</a>&#160;</td>
+          <td class="paramname"><em>writer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn__editor_1_1MapViewportFrame.html">MapViewportFrame</a>&#160;</td>
+          <td class="paramname"><em>frame</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1spawn__editor_1_1SpawnHostLayout.html">SpawnHostLayout</a>&#160;</td>
+          <td class="paramname"><em>layout</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string&#160;</td>
+          <td class="paramname"><em>exportPath</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Load explicit binding assets and assemble a complete private editor using canonical admission paths. </p>
+<dl class="section return"><dt>返回</dt><dd>Owning application or read/schema/map/content/layout failure; caller worlds and store remain unchanged. @ownership Copies descriptor/contract before file callbacks; retains real resolver/store owners and weak writer. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>v1 requires an orthogonal contiguous navigation layer. Persisted editor source must match binding map id. @cost Full map load, sidecar compilation, persisted document read and panel mounting per explicit open. </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>or backend exceptions; private staged resources are destroyed on failure. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#a0a8e8c5df9a8f24faa12a3f82e281be1">asset()</a>, <a class="el" href="classeve_1_1filesystem_1_1AtomicTextWriteLease.html#aaa65ed80450daa7efbb69e1c22f75acb">eve::filesystem::AtomicTextWriteLease::available()</a>, <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorHost.html#aee423e5a0131739a391e864dd1d90ad1">eve::spawn_editor::SpawnEditorHost::create()</a>, <a class="el" href="classeve_1_1map__spawn_1_1MapSpawnBinding.html#a00706b59164f20265f5a75c693b1a9ed">eve::map_spawn::MapSpawnBinding::decode()</a>, <a class="el" href="AssetCommand_8cpp.html#a834ec2851d25006c87763cec4bedd900">descriptor</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#a801cf5f48faa4b68e33ea36d68f21364">host()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="FloorTextures_8cpp.html#accc3e5dba688a899c37c57e53edddb7f">layout</a>, <a class="el" href="MapSpawnLoad_8cpp.html#adaba9db12970905a9825c4da9f94eef2">mapUri</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnAssetDocument.html#a7420d9d5637f048d5d59c848442aaf92">eve::spawn_editor::SpawnAssetDocument::openSidecar()</a>, <a class="el" href="namespaceeve_1_1map.html#a0460d893ec1b82eed3415c05b27a3b09a7b2e80981e360c8634aef96cbcb62e57">eve::map::Orthogonal</a>, <a class="el" href="classeve_1_1ResourceUri.html#aee13ddaff0f3071f7eae8c3d526cdb31">eve::ResourceUri::parse()</a>, <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="Joint3DParameters_8cpp.html#ab40c1099e863fc0aad1fbcfefbd24611">read</a>, <a class="el" href="classeve_1_1service_1_1IFileSystem.html#a5321ceb1c4e6d4cd8389c4584e80575e">eve::service::IFileSystem::readFile()</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a161aa3c0b31ba6ea5afb6bbc7d8c64cd">templates</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#aba36c5007a945a7f9081ad071a7928ec">units</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, <a class="el" href="PrefabActionCapabilities_8cpp.html#a0b26cd6c56b8561ce83a9eff61dee7c0">uri</a> , 以及 <a class="el" href="structeve_1_1ui_1_1WidgetDesc.html#a361062c463fd7f7c66dac6b4a095a931">eve::ui::WidgetDesc::value</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#a1d1992d64e990e631a2f502ddb78fa05">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::open()</a>.</p>
+
+</div>
+</div>
+<a id="a2375c4887d249815a99a0d0e12e5dfe9" name="a2375c4887d249815a99a0d0e12e5dfe9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2375c4887d249815a99a0d0e12e5dfe9">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html">SpawnEditorApplication</a> &amp; eve::spawn_editor::SpawnEditorApplication::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html">SpawnEditorApplication</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad6dc4d6f4eefd2050f7bca17bfc2e4bc" name="ad6dc4d6f4eefd2050f7bca17bfc2e4bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6dc4d6f4eefd2050f7bca17bfc2e4bc">&#9670;&#160;</a></span>processWindowEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1ToolResponse.html">editor::ToolResponse</a> &gt; eve::spawn_editor::SpawnEditorApplication::processWindowEvent </td>
+          <td>(</td>
+          <td class="paramtype">const SDL_Event &amp;&#160;</td>
+          <td class="paramname"><em>event</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">SDL_Window &amp;&#160;</td>
+          <td class="paramname"><em>window</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>blockedMouse</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>blockedKeyboard</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Filter the supplied live window's SDL events, route in the private world and apply native capture hints. </p>
+<dl class="section return"><dt>返回</dt><dd>Actual tool response or native capture/routing failure. Foreign/unsupported events are ignored. @ownership Borrows event/window synchronously; retains no native window pointer or event. Caller must always supply the same window for one interaction and exclusively coordinate this window's capture while using this API. @thread SDL video/UI owner thread. Feed UI first, pass its current mouse/keyboard capture facts; do not feed the same event through <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#a801cf5f48faa4b68e33ea36d68f21364" title="Borrow mounted host until destruction; caller scopes world() for input and UI operations.">host()</a>.processSdlEvent as well. Events use logical window coordinates matching host layout. </dd></dl>
+<dl class="section remark"><dt>备注</dt><dd>Capture start requires foreground focus. Failure cancels the uncommitted gesture; cancellation failures are included in diagnostics. Release failure is observable and does not undo an already committed source edit. Call cancelWindowInteraction before app/window teardown or changing the associated window. SDL focus loss also releases capture automatically; this method never releases another window's capture. @cost Constant window filtering/native capture and existing workspace work per supported input event. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="McpFrameCapture_8cpp.html#a9a82369b06b23b2d77b9b8a8c491647d">cancelled</a>, <a class="el" href="classeve_1_1spawn__editor_1_1SpawnEditorApplication.html#a7d266d12a74eab6414aadd05f5c4216f">cancelWindowInteraction()</a>, <a class="el" href="RPGSpawnEditor_8cpp.html#a9e751d738de44e9cfbf4693e6a08cbda">diagnostics</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="structeve_1_1editor_1_1ToolResponse.html#a6d307e3c779a389c1d35d774cc349bd6">eve::editor::ToolResponse::ignored()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AcidSplash_8cpp.html#a711d2370bad0aaeef35ce98b3f2a8c28">R</a>, <a class="el" href="ChargeUp_8cpp.html#a91c2547547fac2e62cda07211affbde7">released</a>, <a class="el" href="McpFrameCapture_8cpp.html#ae27b4f22721ba0592f8aacd5d2bbc8c3">response</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a> , 以及 <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>.</p>
+
+</div>
+</div>
+<a id="af9ba90c200bbb9441318594c2bfd628d" name="af9ba90c200bbb9441318594c2bfd628d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9ba90c200bbb9441318594c2bfd628d">&#9670;&#160;</a></span>render()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::spawn_editor::SpawnEditorApplication::render </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Graphics.html">graphics::Graphics</a> &amp;&#160;</td>
+          <td class="paramname"><em>graphics</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1graphics_1_1Canvas.html">graphics::Canvas</a> &amp;&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1graphics_1_1PrimitiveCanvas2D.html">graphics::PrimitiveCanvas2D</a> &amp;&#160;</td>
+          <td class="paramname"><em>scene</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1spawn__editor_1_1PreparedTiledSpawnImport.html">PreparedTiledSpawnImport</a> *&#160;</td>
+          <td class="paramname"><em>proposal</em> = <code>nullptr</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Scope the private world and draw background, supplied frame primitives, then configured/tool overlay. </p>
+<dl class="section return"><dt>返回</dt><dd>Host/render diagnostic; prior graphics canvas follows the host restoration contract. @ownership Borrows graphics/target and owning frame primitives synchronously; none are retained. Caller composites and renders UI. Supply an empty primitive canvas when no transient scene is present. Units cannot cover editing feedback. </dd></dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">proposal</td><td>Optional call-only immutable import candidate, live until return; null omits candidate feedback. @cost Visible tile collection, supplied primitive batch and configured/gesture overlay per explicit frame. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="SceneVisibilityProvider_8cpp.html#a7b4888a79ec6bf11e4dab85b0657ac78">graphics</a>, <a class="el" href="OceanSprayBindings_8cpp.html#af2753995bbdcb48d470f2b1361196e6b">previous</a>, <a class="el" href="PrimitivePath_8cpp.html#a5b83fac640501a116489fd013eab82db">scene</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a> , 以及 <a class="el" href="ActionNotifyRegistry_8cpp.html#a16c9300acaea4db7696fb24b3802bfa5">target</a>.</p>
+
+</div>
+</div>
+<a id="a2e555eccab7d660cec4a248597cf8a3a" name="a2e555eccab7d660cec4a248597cf8a3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e555eccab7d660cec4a248597cf8a3a">&#9670;&#160;</a></span>world()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; ecs::Table &gt; eve::spawn_editor::SpawnEditorApplication::world </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Share the actual private world for canonical UI rendering and scoped host input routing. </p>
+<dl class="section remark"><dt>备注</dt><dd>Handles are ephemeral; external structural mutation can make the host stale. No default-world alias. </dd></dl>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/modules/map/spawn/editor/<a class="el" href="SpawnEditorApplication_8h.html">SpawnEditorApplication.h</a></li>
+<li>src/modules/map/spawn/editor/<a class="el" href="SpawnEditorApplication_8cpp.html">SpawnEditorApplication.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

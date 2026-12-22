@@ -1,0 +1,1078 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::animation::SpineSkeleton Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1animation.html">animation</a></li><li class="navelem"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html">SpineSkeleton</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1animation_1_1SpineSkeleton-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::animation::SpineSkeleton Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> Spine skeleton pose (local + world bone transforms, slot attachments). Script type: <code><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html" title="Runtime Spine skeleton pose (local + world bone transforms, slot attachments). Script type: SpineSkel...">SpineSkeleton</a></code>.  
+ <a href="classeve_1_1animation_1_1SpineSkeleton.html#details">More...</a></p>
+
+<p><code>#include &lt;SpineSkeleton.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a6f7274b3244c69c4874d9526a76bac76" id="r_a6f7274b3244c69c4874d9526a76bac76"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a6f7274b3244c69c4874d9526a76bac76">SpineSkeleton</a> (<a class="el" href="classeve_1_1animation_1_1SpineSkeletonData.html">SpineSkeletonData</a> *data)</td></tr>
+<tr class="memdesc:a6f7274b3244c69c4874d9526a76bac76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spine skeleton.  <br /></td></tr>
+<tr class="separator:a6f7274b3244c69c4874d9526a76bac76"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa18e92279f3bc67bc8797da97b4b038f" id="r_aa18e92279f3bc67bc8797da97b4b038f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#aa18e92279f3bc67bc8797da97b4b038f">~SpineSkeleton</a> ()=default</td></tr>
+<tr class="memdesc:aa18e92279f3bc67bc8797da97b4b038f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spine skeleton.  <br /></td></tr>
+<tr class="separator:aa18e92279f3bc67bc8797da97b4b038f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a711897e8bb3ddc21a03017dbdf37adef" id="r_a711897e8bb3ddc21a03017dbdf37adef"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a711897e8bb3ddc21a03017dbdf37adef">SpineSkeleton</a> (const <a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html">SpineSkeleton</a> &amp;)=delete</td></tr>
+<tr class="separator:a711897e8bb3ddc21a03017dbdf37adef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a380c3f088f3187c3c529a2e767f9e5" id="r_a6a380c3f088f3187c3c529a2e767f9e5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html">SpineSkeleton</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a6a380c3f088f3187c3c529a2e767f9e5">operator=</a> (const <a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html">SpineSkeleton</a> &amp;)=delete</td></tr>
+<tr class="separator:a6a380c3f088f3187c3c529a2e767f9e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae315f5fd5ea1a5632a1dde26f6d9e254" id="r_ae315f5fd5ea1a5632a1dde26f6d9e254"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1animation_1_1SpineSkeletonData.html">SpineSkeletonData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#ae315f5fd5ea1a5632a1dde26f6d9e254">getData</a> () const</td></tr>
+<tr class="memdesc:ae315f5fd5ea1a5632a1dde26f6d9e254"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the data.  <br /></td></tr>
+<tr class="separator:ae315f5fd5ea1a5632a1dde26f6d9e254"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e4ea38f60dc55635711c9d2bd8a57c5" id="r_a2e4ea38f60dc55635711c9d2bd8a57c5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a2e4ea38f60dc55635711c9d2bd8a57c5">setSkin</a> (const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:a2e4ea38f60dc55635711c9d2bd8a57c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the skin.  <br /></td></tr>
+<tr class="separator:a2e4ea38f60dc55635711c9d2bd8a57c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82814f273fc1c3ec481c994794634015" id="r_a82814f273fc1c3ec481c994794634015"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a82814f273fc1c3ec481c994794634015">getSkin</a> () const</td></tr>
+<tr class="memdesc:a82814f273fc1c3ec481c994794634015"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the skin.  <br /></td></tr>
+<tr class="separator:a82814f273fc1c3ec481c994794634015"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4cf7f114908eb33b2eb6fc776f330a42" id="r_a4cf7f114908eb33b2eb6fc776f330a42"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a4cf7f114908eb33b2eb6fc776f330a42">setToSetupPose</a> ()</td></tr>
+<tr class="memdesc:a4cf7f114908eb33b2eb6fc776f330a42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the to setup pose.  <br /></td></tr>
+<tr class="separator:a4cf7f114908eb33b2eb6fc776f330a42"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adeb5b48b14ddf199e82c40f8de578987" id="r_adeb5b48b14ddf199e82c40f8de578987"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#adeb5b48b14ddf199e82c40f8de578987">updateWorldTransform</a> ()</td></tr>
+<tr class="memdesc:adeb5b48b14ddf199e82c40f8de578987"><td class="mdescLeft">&#160;</td><td class="mdescRight">Updates world transform.  <br /></td></tr>
+<tr class="separator:adeb5b48b14ddf199e82c40f8de578987"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aabb255af2960410064be2d3da3869cda" id="r_aabb255af2960410064be2d3da3869cda"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#aabb255af2960410064be2d3da3869cda">getBoneCount</a> () const</td></tr>
+<tr class="memdesc:aabb255af2960410064be2d3da3869cda"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the bone count.  <br /></td></tr>
+<tr class="separator:aabb255af2960410064be2d3da3869cda"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a72566b6cef942f8b3edec7f70d695e37" id="r_a72566b6cef942f8b3edec7f70d695e37"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a72566b6cef942f8b3edec7f70d695e37">getBoneLocalX</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a72566b6cef942f8b3edec7f70d695e37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the bone local x.  <br /></td></tr>
+<tr class="separator:a72566b6cef942f8b3edec7f70d695e37"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af42781874112d595db54b71abc739503" id="r_af42781874112d595db54b71abc739503"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#af42781874112d595db54b71abc739503">getBoneLocalY</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:af42781874112d595db54b71abc739503"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the bone local y.  <br /></td></tr>
+<tr class="separator:af42781874112d595db54b71abc739503"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a955c9c95094ec483409f515847e068e1" id="r_a955c9c95094ec483409f515847e068e1"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a955c9c95094ec483409f515847e068e1">getBoneLocalRotation</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a955c9c95094ec483409f515847e068e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the bone local rotation.  <br /></td></tr>
+<tr class="separator:a955c9c95094ec483409f515847e068e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d40dd9a4bee8e9a50d101adce65836b" id="r_a2d40dd9a4bee8e9a50d101adce65836b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a2d40dd9a4bee8e9a50d101adce65836b">getBoneLocalScaleX</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a2d40dd9a4bee8e9a50d101adce65836b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the bone local scale x.  <br /></td></tr>
+<tr class="separator:a2d40dd9a4bee8e9a50d101adce65836b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f71e0eacc59f0734cc49ebcebcda13a" id="r_a1f71e0eacc59f0734cc49ebcebcda13a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a1f71e0eacc59f0734cc49ebcebcda13a">getBoneLocalScaleY</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a1f71e0eacc59f0734cc49ebcebcda13a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the bone local scale y.  <br /></td></tr>
+<tr class="separator:a1f71e0eacc59f0734cc49ebcebcda13a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb7afda6c5b121a7e75ef68a5767d90e" id="r_acb7afda6c5b121a7e75ef68a5767d90e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#acb7afda6c5b121a7e75ef68a5767d90e">setBoneLocalX</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>)</td></tr>
+<tr class="memdesc:acb7afda6c5b121a7e75ef68a5767d90e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the bone local x.  <br /></td></tr>
+<tr class="separator:acb7afda6c5b121a7e75ef68a5767d90e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af562c3206728a631a2b6e50c1fed7464" id="r_af562c3206728a631a2b6e50c1fed7464"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#af562c3206728a631a2b6e50c1fed7464">setBoneLocalY</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>)</td></tr>
+<tr class="memdesc:af562c3206728a631a2b6e50c1fed7464"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the bone local y.  <br /></td></tr>
+<tr class="separator:af562c3206728a631a2b6e50c1fed7464"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0d873700986a15a19e13373f92f32a7" id="r_aa0d873700986a15a19e13373f92f32a7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#aa0d873700986a15a19e13373f92f32a7">setBoneLocalRotation</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, float <a class="el" href="CardTypes_8cpp.html#aa6a11f8f07bde2d8bb6416cf51199a20">degrees</a>)</td></tr>
+<tr class="memdesc:aa0d873700986a15a19e13373f92f32a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the bone local rotation.  <br /></td></tr>
+<tr class="separator:aa0d873700986a15a19e13373f92f32a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a26faf382f55de05d960cd5aafef98f0b" id="r_a26faf382f55de05d960cd5aafef98f0b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a26faf382f55de05d960cd5aafef98f0b">setBoneLocalScaleX</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, float <a class="el" href="PrefabActionCapabilities_8cpp.html#ae5a7fb9ce69778fd8de7ed7ca3d501ee">sx</a>)</td></tr>
+<tr class="memdesc:a26faf382f55de05d960cd5aafef98f0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the bone local scale x.  <br /></td></tr>
+<tr class="separator:a26faf382f55de05d960cd5aafef98f0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a14f5b3423979cb95f1029569f8ca6fac" id="r_a14f5b3423979cb95f1029569f8ca6fac"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a14f5b3423979cb95f1029569f8ca6fac">setBoneLocalScaleY</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, float <a class="el" href="PrefabActionCapabilities_8cpp.html#a45a3b372c24413308bf197591146bde9">sy</a>)</td></tr>
+<tr class="memdesc:a14f5b3423979cb95f1029569f8ca6fac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the bone local scale y.  <br /></td></tr>
+<tr class="separator:a14f5b3423979cb95f1029569f8ca6fac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afff3ca460b703c091825a954e67e6191" id="r_afff3ca460b703c091825a954e67e6191"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#afff3ca460b703c091825a954e67e6191">getBoneWorldX</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:afff3ca460b703c091825a954e67e6191"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the bone world x.  <br /></td></tr>
+<tr class="separator:afff3ca460b703c091825a954e67e6191"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac1561b6fa4138cb60557bdc40c19032e" id="r_ac1561b6fa4138cb60557bdc40c19032e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#ac1561b6fa4138cb60557bdc40c19032e">getBoneWorldY</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:ac1561b6fa4138cb60557bdc40c19032e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the bone world y.  <br /></td></tr>
+<tr class="separator:ac1561b6fa4138cb60557bdc40c19032e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2697c1424e619ac47054a9c2b0a6502e" id="r_a2697c1424e619ac47054a9c2b0a6502e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a2697c1424e619ac47054a9c2b0a6502e">getBoneWorldRotation</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a2697c1424e619ac47054a9c2b0a6502e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the bone world rotation.  <br /></td></tr>
+<tr class="separator:a2697c1424e619ac47054a9c2b0a6502e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a229d01098e26e30edee28d134f79cc99" id="r_a229d01098e26e30edee28d134f79cc99"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a229d01098e26e30edee28d134f79cc99">getBoneWorldScaleX</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a229d01098e26e30edee28d134f79cc99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the bone world scale x.  <br /></td></tr>
+<tr class="separator:a229d01098e26e30edee28d134f79cc99"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a199062412a39de60beec5ba8ccbbc2ff" id="r_a199062412a39de60beec5ba8ccbbc2ff"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a199062412a39de60beec5ba8ccbbc2ff">getBoneWorldScaleY</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>) const</td></tr>
+<tr class="memdesc:a199062412a39de60beec5ba8ccbbc2ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the bone world scale y.  <br /></td></tr>
+<tr class="separator:a199062412a39de60beec5ba8ccbbc2ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8adb1fb06291b2dbda11efb0a47db11c" id="r_a8adb1fb06291b2dbda11efb0a47db11c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a8adb1fb06291b2dbda11efb0a47db11c">getBoneWorldMatrix</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, float &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, float &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, float &amp;<a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, float &amp;<a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>) const</td></tr>
+<tr class="memdesc:a8adb1fb06291b2dbda11efb0a47db11c"><td class="mdescLeft">&#160;</td><td class="mdescRight">World 2x2 matrix columns (a,c) / (b,d) used for local→world offset.  <br /></td></tr>
+<tr class="separator:a8adb1fb06291b2dbda11efb0a47db11c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a87e91e7d757c0ea84a35a55afea970bb" id="r_a87e91e7d757c0ea84a35a55afea970bb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a87e91e7d757c0ea84a35a55afea970bb">getSlotCount</a> () const</td></tr>
+<tr class="memdesc:a87e91e7d757c0ea84a35a55afea970bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the slot count.  <br /></td></tr>
+<tr class="separator:a87e91e7d757c0ea84a35a55afea970bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73f4b2d0f5eb8ddaf3e9873b85a93ebe" id="r_a73f4b2d0f5eb8ddaf3e9873b85a93ebe"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a73f4b2d0f5eb8ddaf3e9873b85a93ebe">getSlotAttachmentName</a> (int slotIndex) const</td></tr>
+<tr class="memdesc:a73f4b2d0f5eb8ddaf3e9873b85a93ebe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the slot attachment name.  <br /></td></tr>
+<tr class="separator:a73f4b2d0f5eb8ddaf3e9873b85a93ebe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea43c5efc559ec3f00ded305b98e8e0c" id="r_aea43c5efc559ec3f00ded305b98e8e0c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#aea43c5efc559ec3f00ded305b98e8e0c">setSlotAttachmentName</a> (int slotIndex, const std::string &amp;<a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>)</td></tr>
+<tr class="memdesc:aea43c5efc559ec3f00ded305b98e8e0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the slot attachment name.  <br /></td></tr>
+<tr class="separator:aea43c5efc559ec3f00ded305b98e8e0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a725a1ef13cf2568597863e9e085a353d" id="r_a725a1ef13cf2568597863e9e085a353d"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1animation_1_1SpineSkeletonData_1_1RegionAttachment.html">SpineSkeletonData::RegionAttachment</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a725a1ef13cf2568597863e9e085a353d">getSlotRegion</a> (int slotIndex) const</td></tr>
+<tr class="memdesc:a725a1ef13cf2568597863e9e085a353d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the slot region.  <br /></td></tr>
+<tr class="separator:a725a1ef13cf2568597863e9e085a353d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a65650fe629c120c11f16b31b189e656b" id="r_a65650fe629c120c11f16b31b189e656b"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a65650fe629c120c11f16b31b189e656b">SpineAnim</a></td></tr>
+<tr class="separator:a65650fe629c120c11f16b31b189e656b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> Spine skeleton pose (local + world bone transforms, slot attachments). Script type: <code><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html" title="Runtime Spine skeleton pose (local + world bone transforms, slot attachments). Script type: SpineSkel...">SpineSkeleton</a></code>. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a6f7274b3244c69c4874d9526a76bac76" name="a6f7274b3244c69c4874d9526a76bac76"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f7274b3244c69c4874d9526a76bac76">&#9670;&#160;</a></span>SpineSkeleton() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::animation::SpineSkeleton::SpineSkeleton </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1animation_1_1SpineSkeletonData.html">SpineSkeletonData</a> *&#160;</td>
+          <td class="paramname"><em>data</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Spine skeleton. </p>
+
+<p class="reference">References <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="classeve_1_1animation_1_1SpineSkeletonData.html#ab4489eaaa0f98d973d041eab76f9d290">eve::animation::SpineSkeletonData::getBoneCount()</a>, <a class="el" href="classeve_1_1animation_1_1SpineSkeletonData.html#ad03fcf04bf35842a0c7c9974dae8d4ef">eve::animation::SpineSkeletonData::getDefaultSkin()</a>, <a class="el" href="classeve_1_1animation_1_1SpineSkeletonData.html#ad67ee54453093bdee92d779e5f675bec">eve::animation::SpineSkeletonData::getSlotCount()</a>, <a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a4cf7f114908eb33b2eb6fc776f330a42">setToSetupPose()</a>, and <a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#adeb5b48b14ddf199e82c40f8de578987">updateWorldTransform()</a>.</p>
+
+</div>
+</div>
+<a id="aa18e92279f3bc67bc8797da97b4b038f" name="aa18e92279f3bc67bc8797da97b4b038f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa18e92279f3bc67bc8797da97b4b038f">&#9670;&#160;</a></span>~SpineSkeleton()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::animation::SpineSkeleton::~SpineSkeleton </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Spine skeleton. </p>
+
+</div>
+</div>
+<a id="a711897e8bb3ddc21a03017dbdf37adef" name="a711897e8bb3ddc21a03017dbdf37adef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a711897e8bb3ddc21a03017dbdf37adef">&#9670;&#160;</a></span>SpineSkeleton() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::animation::SpineSkeleton::SpineSkeleton </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html">SpineSkeleton</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="aabb255af2960410064be2d3da3869cda" name="aabb255af2960410064be2d3da3869cda"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabb255af2960410064be2d3da3869cda">&#9670;&#160;</a></span>getBoneCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::SpineSkeleton::getBoneCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the bone count. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#a4b2dbea65eb4365c29b4838bebe85944">eve::particles::ParticleEmitter::attachToSpineBone()</a>, and <a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#adeb5b48b14ddf199e82c40f8de578987">updateWorldTransform()</a>.</p>
+
+</div>
+</div>
+<a id="a955c9c95094ec483409f515847e068e1" name="a955c9c95094ec483409f515847e068e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a955c9c95094ec483409f515847e068e1">&#9670;&#160;</a></span>getBoneLocalRotation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::SpineSkeleton::getBoneLocalRotation </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the bone local rotation. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, and <a class="el" href="AnimPose_8cpp.html#a4cb37757c6881944eda79373308b9301">rotation</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpineAnim.html#a01e9ba33bad49b0f4f426e206d4fb338">eve::animation::SpineAnim::apply()</a>.</p>
+
+</div>
+</div>
+<a id="a2d40dd9a4bee8e9a50d101adce65836b" name="a2d40dd9a4bee8e9a50d101adce65836b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d40dd9a4bee8e9a50d101adce65836b">&#9670;&#160;</a></span>getBoneLocalScaleX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::SpineSkeleton::getBoneLocalScaleX </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the bone local scale x. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpineAnim.html#a01e9ba33bad49b0f4f426e206d4fb338">eve::animation::SpineAnim::apply()</a>.</p>
+
+</div>
+</div>
+<a id="a1f71e0eacc59f0734cc49ebcebcda13a" name="a1f71e0eacc59f0734cc49ebcebcda13a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f71e0eacc59f0734cc49ebcebcda13a">&#9670;&#160;</a></span>getBoneLocalScaleY()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::SpineSkeleton::getBoneLocalScaleY </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the bone local scale y. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpineAnim.html#a01e9ba33bad49b0f4f426e206d4fb338">eve::animation::SpineAnim::apply()</a>.</p>
+
+</div>
+</div>
+<a id="a72566b6cef942f8b3edec7f70d695e37" name="a72566b6cef942f8b3edec7f70d695e37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72566b6cef942f8b3edec7f70d695e37">&#9670;&#160;</a></span>getBoneLocalX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::SpineSkeleton::getBoneLocalX </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the bone local x. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, and <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpineAnim.html#a01e9ba33bad49b0f4f426e206d4fb338">eve::animation::SpineAnim::apply()</a>.</p>
+
+</div>
+</div>
+<a id="af42781874112d595db54b71abc739503" name="af42781874112d595db54b71abc739503"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af42781874112d595db54b71abc739503">&#9670;&#160;</a></span>getBoneLocalY()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::SpineSkeleton::getBoneLocalY </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the bone local y. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpineAnim.html#a01e9ba33bad49b0f4f426e206d4fb338">eve::animation::SpineAnim::apply()</a>.</p>
+
+</div>
+</div>
+<a id="a8adb1fb06291b2dbda11efb0a47db11c" name="a8adb1fb06291b2dbda11efb0a47db11c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8adb1fb06291b2dbda11efb0a47db11c">&#9670;&#160;</a></span>getBoneWorldMatrix()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::SpineSkeleton::getBoneWorldMatrix </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>b</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float &amp;&#160;</td>
+          <td class="paramname"><em>d</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>World 2x2 matrix columns (a,c) / (b,d) used for local→world offset. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, and <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.</p>
+
+</div>
+</div>
+<a id="a2697c1424e619ac47054a9c2b0a6502e" name="a2697c1424e619ac47054a9c2b0a6502e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2697c1424e619ac47054a9c2b0a6502e">&#9670;&#160;</a></span>getBoneWorldRotation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::SpineSkeleton::getBoneWorldRotation </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the bone world rotation. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="a229d01098e26e30edee28d134f79cc99" name="a229d01098e26e30edee28d134f79cc99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a229d01098e26e30edee28d134f79cc99">&#9670;&#160;</a></span>getBoneWorldScaleX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::SpineSkeleton::getBoneWorldScaleX </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the bone world scale x. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="a199062412a39de60beec5ba8ccbbc2ff" name="a199062412a39de60beec5ba8ccbbc2ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a199062412a39de60beec5ba8ccbbc2ff">&#9670;&#160;</a></span>getBoneWorldScaleY()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::SpineSkeleton::getBoneWorldScaleY </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the bone world scale y. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="afff3ca460b703c091825a954e67e6191" name="afff3ca460b703c091825a954e67e6191"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afff3ca460b703c091825a954e67e6191">&#9670;&#160;</a></span>getBoneWorldX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::SpineSkeleton::getBoneWorldX </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the bone world x. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="ac1561b6fa4138cb60557bdc40c19032e" name="ac1561b6fa4138cb60557bdc40c19032e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1561b6fa4138cb60557bdc40c19032e">&#9670;&#160;</a></span>getBoneWorldY()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::animation::SpineSkeleton::getBoneWorldY </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the bone world y. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="ae315f5fd5ea1a5632a1dde26f6d9e254" name="ae315f5fd5ea1a5632a1dde26f6d9e254"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae315f5fd5ea1a5632a1dde26f6d9e254">&#9670;&#160;</a></span>getData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1SpineSkeletonData.html">SpineSkeletonData</a> * eve::animation::SpineSkeleton::getData </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the data. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpineAnim.html#a01e9ba33bad49b0f4f426e206d4fb338">eve::animation::SpineAnim::apply()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEmitter.html#ab4f5fc801a3a749c489c2ce45f897ec5">eve::particles::ParticleEmitter::attachToSpineBoneByName()</a>, <a class="el" href="classeve_1_1animation_1_1SpineAnim.html#a4773144afc71845031ef0d537e43fc69">eve::animation::SpineAnim::getAnimationDuration()</a>, and <a class="el" href="classeve_1_1animation_1_1SpineAnim.html#a6e851e8bd34631293125b47d36cb79b2">eve::animation::SpineAnim::play()</a>.</p>
+
+</div>
+</div>
+<a id="a82814f273fc1c3ec481c994794634015" name="a82814f273fc1c3ec481c994794634015"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82814f273fc1c3ec481c994794634015">&#9670;&#160;</a></span>getSkin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::SpineSkeleton::getSkin </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the skin. </p>
+
+</div>
+</div>
+<a id="a73f4b2d0f5eb8ddaf3e9873b85a93ebe" name="a73f4b2d0f5eb8ddaf3e9873b85a93ebe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73f4b2d0f5eb8ddaf3e9873b85a93ebe">&#9670;&#160;</a></span>getSlotAttachmentName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::animation::SpineSkeleton::getSlotAttachmentName </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>slotIndex</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the slot attachment name. </p>
+
+</div>
+</div>
+<a id="a87e91e7d757c0ea84a35a55afea970bb" name="a87e91e7d757c0ea84a35a55afea970bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87e91e7d757c0ea84a35a55afea970bb">&#9670;&#160;</a></span>getSlotCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::animation::SpineSkeleton::getSlotCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the slot count. </p>
+
+</div>
+</div>
+<a id="a725a1ef13cf2568597863e9e085a353d" name="a725a1ef13cf2568597863e9e085a353d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a725a1ef13cf2568597863e9e085a353d">&#9670;&#160;</a></span>getSlotRegion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1animation_1_1SpineSkeletonData_1_1RegionAttachment.html">SpineSkeletonData::RegionAttachment</a> * eve::animation::SpineSkeleton::getSlotRegion </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>slotIndex</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the slot region. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1SpineSkeletonData.html#a530b98bed303a71c9161ce68e4256639">eve::animation::SpineSkeletonData::findAttachment()</a>, <a class="el" href="classeve_1_1animation_1_1SpineSkeletonData.html#ad03fcf04bf35842a0c7c9974dae8d4ef">eve::animation::SpineSkeletonData::getDefaultSkin()</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="a6a380c3f088f3187c3c529a2e767f9e5" name="a6a380c3f088f3187c3c529a2e767f9e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a380c3f088f3187c3c529a2e767f9e5">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html">SpineSkeleton</a> &amp; eve::animation::SpineSkeleton::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html">SpineSkeleton</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa0d873700986a15a19e13373f92f32a7" name="aa0d873700986a15a19e13373f92f32a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0d873700986a15a19e13373f92f32a7">&#9670;&#160;</a></span>setBoneLocalRotation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::SpineSkeleton::setBoneLocalRotation </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>degrees</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the bone local rotation. </p>
+
+<p class="reference">References <a class="el" href="CardTypes_8cpp.html#aa6a11f8f07bde2d8bb6416cf51199a20">degrees</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, and <a class="el" href="AnimPose_8cpp.html#a4cb37757c6881944eda79373308b9301">rotation</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpineAnim.html#a01e9ba33bad49b0f4f426e206d4fb338">eve::animation::SpineAnim::apply()</a>.</p>
+
+</div>
+</div>
+<a id="a26faf382f55de05d960cd5aafef98f0b" name="a26faf382f55de05d960cd5aafef98f0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26faf382f55de05d960cd5aafef98f0b">&#9670;&#160;</a></span>setBoneLocalScaleX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::SpineSkeleton::setBoneLocalScaleX </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>sx</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the bone local scale x. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, and <a class="el" href="PrefabActionCapabilities_8cpp.html#ae5a7fb9ce69778fd8de7ed7ca3d501ee">sx</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpineAnim.html#a01e9ba33bad49b0f4f426e206d4fb338">eve::animation::SpineAnim::apply()</a>.</p>
+
+</div>
+</div>
+<a id="a14f5b3423979cb95f1029569f8ca6fac" name="a14f5b3423979cb95f1029569f8ca6fac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14f5b3423979cb95f1029569f8ca6fac">&#9670;&#160;</a></span>setBoneLocalScaleY()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::SpineSkeleton::setBoneLocalScaleY </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>sy</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the bone local scale y. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, and <a class="el" href="PrefabActionCapabilities_8cpp.html#a45a3b372c24413308bf197591146bde9">sy</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpineAnim.html#a01e9ba33bad49b0f4f426e206d4fb338">eve::animation::SpineAnim::apply()</a>.</p>
+
+</div>
+</div>
+<a id="acb7afda6c5b121a7e75ef68a5767d90e" name="acb7afda6c5b121a7e75ef68a5767d90e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb7afda6c5b121a7e75ef68a5767d90e">&#9670;&#160;</a></span>setBoneLocalX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::SpineSkeleton::setBoneLocalX </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the bone local x. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, and <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpineAnim.html#a01e9ba33bad49b0f4f426e206d4fb338">eve::animation::SpineAnim::apply()</a>.</p>
+
+</div>
+</div>
+<a id="af562c3206728a631a2b6e50c1fed7464" name="af562c3206728a631a2b6e50c1fed7464"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af562c3206728a631a2b6e50c1fed7464">&#9670;&#160;</a></span>setBoneLocalY()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::SpineSkeleton::setBoneLocalY </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the bone local y. </p>
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpineAnim.html#a01e9ba33bad49b0f4f426e206d4fb338">eve::animation::SpineAnim::apply()</a>.</p>
+
+</div>
+</div>
+<a id="a2e4ea38f60dc55635711c9d2bd8a57c5" name="a2e4ea38f60dc55635711c9d2bd8a57c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e4ea38f60dc55635711c9d2bd8a57c5">&#9670;&#160;</a></span>setSkin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::animation::SpineSkeleton::setSkin </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the skin. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1SpineSkeletonData.html#a204044dfcac6747ef728c4c9e000bf63">eve::animation::SpineSkeletonData::findSkin()</a>, <a class="el" href="Pathfinder_8cpp.html#ae40354a1051342eb5a9db005715dcfa9">idx</a>, and <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+</div>
+</div>
+<a id="aea43c5efc559ec3f00ded305b98e8e0c" name="aea43c5efc559ec3f00ded305b98e8e0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea43c5efc559ec3f00ded305b98e8e0c">&#9670;&#160;</a></span>setSlotAttachmentName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::SpineSkeleton::setSlotAttachmentName </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>slotIndex</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the slot attachment name. </p>
+
+<p class="reference">References <a class="el" href="ECS_8cpp.html#a9b45b3e13bd9167aab02e17e08916231">name</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpineAnim.html#a01e9ba33bad49b0f4f426e206d4fb338">eve::animation::SpineAnim::apply()</a>.</p>
+
+</div>
+</div>
+<a id="a4cf7f114908eb33b2eb6fc776f330a42" name="a4cf7f114908eb33b2eb6fc776f330a42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cf7f114908eb33b2eb6fc776f330a42">&#9670;&#160;</a></span>setToSetupPose()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::SpineSkeleton::setToSetupPose </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the to setup pose. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1animation_1_1SpineSkeletonData_1_1SlotData.html#a4d9e34b233f1e35caed5e3dab9f75f48">eve::animation::SpineSkeletonData::SlotData::attachment</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="classeve_1_1animation_1_1SpineSkeletonData.html#aeb509033e117e801d3fe97c082aab289">eve::animation::SpineSkeletonData::bone()</a>, <a class="el" href="classeve_1_1animation_1_1SpineSkeletonData.html#ab4489eaaa0f98d973d041eab76f9d290">eve::animation::SpineSkeletonData::getBoneCount()</a>, <a class="el" href="classeve_1_1animation_1_1SpineSkeletonData.html#ad67ee54453093bdee92d779e5f675bec">eve::animation::SpineSkeletonData::getSlotCount()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, and <a class="el" href="classeve_1_1animation_1_1SpineSkeletonData.html#aaf9005e00ed3f0357e955544185c1b45">eve::animation::SpineSkeletonData::slot()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpineAnim.html#a01e9ba33bad49b0f4f426e206d4fb338">eve::animation::SpineAnim::apply()</a>, and <a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a6f7274b3244c69c4874d9526a76bac76">SpineSkeleton()</a>.</p>
+
+</div>
+</div>
+<a id="adeb5b48b14ddf199e82c40f8de578987" name="adeb5b48b14ddf199e82c40f8de578987"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adeb5b48b14ddf199e82c40f8de578987">&#9670;&#160;</a></span>updateWorldTransform()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::animation::SpineSkeleton::updateWorldTransform </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Updates world transform. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1animation_1_1SpineSkeletonData.html#aeb509033e117e801d3fe97c082aab289">eve::animation::SpineSkeletonData::bone()</a>, <a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#aabb255af2960410064be2d3da3869cda">getBoneCount()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="structeve_1_1animation_1_1SpineSkeletonData_1_1BoneData.html#a54f3353b3b9269cfaffcf2f1221cc0a3">eve::animation::SpineSkeletonData::BoneData::parent</a>, <a class="el" href="LDrawImporter_8cpp.html#aa77d8b2654f3ab520ecdff679da7f8c4">parent</a>, and <a class="el" href="Boulder_8cpp.html#a509c941bf1649360f649fda481fa10f0">rad</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1animation_1_1SpineAnim.html#a01e9ba33bad49b0f4f426e206d4fb338">eve::animation::SpineAnim::apply()</a>, and <a class="el" href="classeve_1_1animation_1_1SpineSkeleton.html#a6f7274b3244c69c4874d9526a76bac76">SpineSkeleton()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a65650fe629c120c11f16b31b189e656b" name="a65650fe629c120c11f16b31b189e656b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65650fe629c120c11f16b31b189e656b">&#9670;&#160;</a></span>SpineAnim</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1animation_1_1SpineAnim.html">SpineAnim</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/animation/<a class="el" href="SpineSkeleton_8h.html">SpineSkeleton.h</a></li>
+<li>src/modules/animation/<a class="el" href="SpineSkeleton_8cpp.html">SpineSkeleton.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

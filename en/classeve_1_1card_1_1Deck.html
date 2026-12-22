@@ -1,0 +1,458 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::card::Deck Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1card.html">card</a></li><li class="navelem"><a class="el" href="classeve_1_1card_1_1Deck.html">Deck</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1card_1_1Deck-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::card::Deck Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>牌库（栈顶在末尾）。  
+ <a href="classeve_1_1card_1_1Deck.html#details">More...</a></p>
+
+<p><code>#include &lt;CardTypes.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::card::Deck:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1card_1_1Deck.png" alt=""/>
+ </div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1card_1_1Deck_1_1Membership.html">Membership</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">有序牌堆；栈顶在 vector 末尾。  <a href="structeve_1_1card_1_1Deck_1_1Membership.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:af6f6d54d9ef76621ae32c4a240602feb" id="r_af6f6d54d9ef76621ae32c4a240602feb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1Deck.html#af6f6d54d9ef76621ae32c4a240602feb">release</a> () override</td></tr>
+<tr class="memdesc:af6f6d54d9ef76621ae32c4a240602feb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entity.  <br /></td></tr>
+<tr class="separator:af6f6d54d9ef76621ae32c4a240602feb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a556294f6e0791b2cf6518ed0422c4700" id="r_a556294f6e0791b2cf6518ed0422c4700"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1Deck.html#a556294f6e0791b2cf6518ed0422c4700">push</a> (<a class="el" href="classeve_1_1card_1_1CardData.html">CardData</a> *<a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>)</td></tr>
+<tr class="memdesc:a556294f6e0791b2cf6518ed0422c4700"><td class="mdescLeft">&#160;</td><td class="mdescRight">将卡牌压入栈顶（末尾）。  <br /></td></tr>
+<tr class="separator:a556294f6e0791b2cf6518ed0422c4700"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd8ab730ff933cb3a30cbafe7543c3c6" id="r_abd8ab730ff933cb3a30cbafe7543c3c6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1card_1_1CardData.html">CardData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1Deck.html#abd8ab730ff933cb3a30cbafe7543c3c6">draw</a> ()</td></tr>
+<tr class="memdesc:abd8ab730ff933cb3a30cbafe7543c3c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">弹出栈顶卡牌（末尾）；空牌库返回 nullptr。  <br /></td></tr>
+<tr class="separator:abd8ab730ff933cb3a30cbafe7543c3c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39bcf1299eaaf3df191ad2d579672be6" id="r_a39bcf1299eaaf3df191ad2d579672be6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1card_1_1CardData.html">CardData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1Deck.html#a39bcf1299eaaf3df191ad2d579672be6">peek</a> ()</td></tr>
+<tr class="memdesc:a39bcf1299eaaf3df191ad2d579672be6"><td class="mdescLeft">&#160;</td><td class="mdescRight">查看栈顶卡牌（不弹出）。  <br /></td></tr>
+<tr class="separator:a39bcf1299eaaf3df191ad2d579672be6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac44aeba9e242a62a5082ef4336991913" id="r_ac44aeba9e242a62a5082ef4336991913"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1Deck.html#ac44aeba9e242a62a5082ef4336991913">clear</a> ()</td></tr>
+<tr class="memdesc:ac44aeba9e242a62a5082ef4336991913"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空牌库。  <br /></td></tr>
+<tr class="separator:ac44aeba9e242a62a5082ef4336991913"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85974254f65c694d8980952367862ade" id="r_a85974254f65c694d8980952367862ade"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1Deck.html#a85974254f65c694d8980952367862ade">shuffle</a> ()</td></tr>
+<tr class="memdesc:a85974254f65c694d8980952367862ade"><td class="mdescLeft">&#160;</td><td class="mdescRight">洗牌。  <br /></td></tr>
+<tr class="separator:a85974254f65c694d8980952367862ade"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af924b9ecdc42331e364977d6cde6ddcd" id="r_af924b9ecdc42331e364977d6cde6ddcd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1Deck.html#af924b9ecdc42331e364977d6cde6ddcd">count</a> ()</td></tr>
+<tr class="memdesc:af924b9ecdc42331e364977d6cde6ddcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">牌库数量/是否为空/按下标取牌。  <br /></td></tr>
+<tr class="separator:af924b9ecdc42331e364977d6cde6ddcd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a00ffa18cce2be750ba1c80e628a5d647" id="r_a00ffa18cce2be750ba1c80e628a5d647"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1Deck.html#a00ffa18cce2be750ba1c80e628a5d647">isEmpty</a> ()</td></tr>
+<tr class="separator:a00ffa18cce2be750ba1c80e628a5d647"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a382efde34247b1abd368bc202201ae6e" id="r_a382efde34247b1abd368bc202201ae6e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1card_1_1CardData.html">CardData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1Deck.html#a382efde34247b1abd368bc202201ae6e">get</a> (int <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>)</td></tr>
+<tr class="separator:a382efde34247b1abd368bc202201ae6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:af0e670fbd09c18bc57a39f48fa32f7f7" id="r_af0e670fbd09c18bc57a39f48fa32f7f7"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1card_1_1Deck.html">Deck</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1card_1_1Deck.html#af0e670fbd09c18bc57a39f48fa32f7f7">createDeck</a> ()</td></tr>
+<tr class="memdesc:af0e670fbd09c18bc57a39f48fa32f7f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建并触摸 Membership。  <br /></td></tr>
+<tr class="separator:af0e670fbd09c18bc57a39f48fa32f7f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>牌库（栈顶在末尾）。 </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="ac44aeba9e242a62a5082ef4336991913" name="ac44aeba9e242a62a5082ef4336991913"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac44aeba9e242a62a5082ef4336991913">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::card::Deck::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>清空牌库。 </p>
+
+</div>
+</div>
+<a id="af924b9ecdc42331e364977d6cde6ddcd" name="af924b9ecdc42331e364977d6cde6ddcd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af924b9ecdc42331e364977d6cde6ddcd">&#9670;&#160;</a></span>count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::card::Deck::count </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>牌库数量/是否为空/按下标取牌。 </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1card_1_1Card.html#a1e98610549c499df3d7db7f2df35816a">eve::card::Card::renderDeck()</a>.</p>
+
+</div>
+</div>
+<a id="af0e670fbd09c18bc57a39f48fa32f7f7" name="af0e670fbd09c18bc57a39f48fa32f7f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0e670fbd09c18bc57a39f48fa32f7f7">&#9670;&#160;</a></span>createDeck()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1card_1_1Deck.html">Deck</a> * eve::card::Deck::createDeck </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>创建并触摸 Membership。 </p>
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1card_1_1Card.html#ad2131dcfe1d708365cad218d627350d8">eve::card::Card::newDeck()</a>.</p>
+
+</div>
+</div>
+<a id="abd8ab730ff933cb3a30cbafe7543c3c6" name="abd8ab730ff933cb3a30cbafe7543c3c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd8ab730ff933cb3a30cbafe7543c3c6">&#9670;&#160;</a></span>draw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1card_1_1CardData.html">CardData</a> * eve::card::Deck::draw </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>弹出栈顶卡牌（末尾）；空牌库返回 nullptr。 </p>
+
+<p class="reference">References <a class="el" href="devtools_2Snapshot_8cpp.html#a8f53a853d53616e68dce5e5688ea3311">top</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1card_1_1Card.html#a29d1e89f174c390da4064e5e55b5dab3">eve::card::Card::drawCard()</a>.</p>
+
+</div>
+</div>
+<a id="a382efde34247b1abd368bc202201ae6e" name="a382efde34247b1abd368bc202201ae6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a382efde34247b1abd368bc202201ae6e">&#9670;&#160;</a></span>get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1card_1_1CardData.html">CardData</a> * eve::card::Deck::get </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>.</p>
+
+</div>
+</div>
+<a id="a00ffa18cce2be750ba1c80e628a5d647" name="a00ffa18cce2be750ba1c80e628a5d647"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00ffa18cce2be750ba1c80e628a5d647">&#9670;&#160;</a></span>isEmpty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::card::Deck::isEmpty </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a39bcf1299eaaf3df191ad2d579672be6" name="a39bcf1299eaaf3df191ad2d579672be6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39bcf1299eaaf3df191ad2d579672be6">&#9670;&#160;</a></span>peek()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1card_1_1CardData.html">CardData</a> * eve::card::Deck::peek </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>查看栈顶卡牌（不弹出）。 </p>
+
+</div>
+</div>
+<a id="a556294f6e0791b2cf6518ed0422c4700" name="a556294f6e0791b2cf6518ed0422c4700"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a556294f6e0791b2cf6518ed0422c4700">&#9670;&#160;</a></span>push()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::card::Deck::push </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1card_1_1CardData.html">CardData</a> *&#160;</td>
+          <td class="paramname"><em>c</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>将卡牌压入栈顶（末尾）。 </p>
+
+<p class="reference">References <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>.</p>
+
+</div>
+</div>
+<a id="af6f6d54d9ef76621ae32c4a240602feb" name="af6f6d54d9ef76621ae32c4a240602feb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6f6d54d9ef76621ae32c4a240602feb">&#9670;&#160;</a></span>release()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::card::Deck::release </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Entity. </p>
+<p>Release. </p>
+
+</div>
+</div>
+<a id="a85974254f65c694d8980952367862ade" name="a85974254f65c694d8980952367862ade"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85974254f65c694d8980952367862ade">&#9670;&#160;</a></span>shuffle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::card::Deck::shuffle </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>洗牌。 </p>
+
+<p class="reference">References <a class="el" href="Achievement_8cpp.html#a9aee8b16f4c2f21fdebf0ecb0b514b96">rng</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/card/<a class="el" href="CardTypes_8h.html">CardTypes.h</a></li>
+<li>src/modules/card/<a class="el" href="CardTypes_8cpp.html">CardTypes.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

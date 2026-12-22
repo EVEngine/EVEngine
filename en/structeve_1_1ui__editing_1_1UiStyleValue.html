@@ -1,0 +1,519 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::ui_editing::UiStyleValue Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1ui__editing.html">ui_editing</a></li><li class="navelem"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html">UiStyleValue</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1ui__editing_1_1UiStyleValue-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::ui_editing::UiStyleValue Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Renderer-neutral visual and box-model style authored per widget.  
+ <a href="structeve_1_1ui__editing_1_1UiStyleValue.html#details">More...</a></p>
+
+<p><code>#include &lt;UiDocument.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:abe747f3de36a806e8901d539579b3f9a" id="r_abe747f3de36a806e8901d539579b3f9a"><td class="memItemLeft" align="right" valign="top">auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#abe747f3de36a806e8901d539579b3f9a">operator&lt;=&gt;</a> (const <a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html">UiStyleValue</a> &amp;) const =default</td></tr>
+<tr class="memdesc:abe747f3de36a806e8901d539579b3f9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator &lt;=&gt;.  <br /></td></tr>
+<tr class="separator:abe747f3de36a806e8901d539579b3f9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a6b34ffa79bd432ad4619e2b8b1f90b54" id="r_a6b34ffa79bd432ad4619e2b8b1f90b54"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#a6b34ffa79bd432ad4619e2b8b1f90b54">marginLeft</a> = 0.0</td></tr>
+<tr class="separator:a6b34ffa79bd432ad4619e2b8b1f90b54"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af5cffaec1ce396865fccc1a9051bb16f" id="r_af5cffaec1ce396865fccc1a9051bb16f"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#af5cffaec1ce396865fccc1a9051bb16f">marginTop</a> = 0.0</td></tr>
+<tr class="separator:af5cffaec1ce396865fccc1a9051bb16f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71e4f2c0e124dd407988c58e0f16696e" id="r_a71e4f2c0e124dd407988c58e0f16696e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#a71e4f2c0e124dd407988c58e0f16696e">marginRight</a> = 0.0</td></tr>
+<tr class="separator:a71e4f2c0e124dd407988c58e0f16696e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a792fc30c977465ddb345efaf53853b1b" id="r_a792fc30c977465ddb345efaf53853b1b"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#a792fc30c977465ddb345efaf53853b1b">marginBottom</a> = 0.0</td></tr>
+<tr class="separator:a792fc30c977465ddb345efaf53853b1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a271a3782a9e53d20ee017f07e00dd727" id="r_a271a3782a9e53d20ee017f07e00dd727"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#a271a3782a9e53d20ee017f07e00dd727">paddingLeft</a> = 0.0</td></tr>
+<tr class="separator:a271a3782a9e53d20ee017f07e00dd727"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9fb149e04e76065bb066f8bccab89145" id="r_a9fb149e04e76065bb066f8bccab89145"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#a9fb149e04e76065bb066f8bccab89145">paddingTop</a> = 0.0</td></tr>
+<tr class="separator:a9fb149e04e76065bb066f8bccab89145"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c9993e1281448ef1027c77440b001c1" id="r_a8c9993e1281448ef1027c77440b001c1"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#a8c9993e1281448ef1027c77440b001c1">paddingRight</a> = 0.0</td></tr>
+<tr class="separator:a8c9993e1281448ef1027c77440b001c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4435299ccea251f09d97447ea26b8091" id="r_a4435299ccea251f09d97447ea26b8091"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#a4435299ccea251f09d97447ea26b8091">paddingBottom</a> = 0.0</td></tr>
+<tr class="separator:a4435299ccea251f09d97447ea26b8091"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8636b6d1bb24d8232c5933274b7b3eb8" id="r_a8636b6d1bb24d8232c5933274b7b3eb8"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#a8636b6d1bb24d8232c5933274b7b3eb8">tintR</a> = 1.0</td></tr>
+<tr class="separator:a8636b6d1bb24d8232c5933274b7b3eb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a76e09aa286004355fbffa898384f70f5" id="r_a76e09aa286004355fbffa898384f70f5"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#a76e09aa286004355fbffa898384f70f5">tintG</a> = 1.0</td></tr>
+<tr class="separator:a76e09aa286004355fbffa898384f70f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac7d8d96bd1365e321317436226ace6e5" id="r_ac7d8d96bd1365e321317436226ace6e5"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#ac7d8d96bd1365e321317436226ace6e5">tintB</a> = 1.0</td></tr>
+<tr class="separator:ac7d8d96bd1365e321317436226ace6e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff9147a6fd95be0ab998443017f371d2" id="r_aff9147a6fd95be0ab998443017f371d2"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#aff9147a6fd95be0ab998443017f371d2">tintA</a> = 1.0</td></tr>
+<tr class="separator:aff9147a6fd95be0ab998443017f371d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16a7da6b46e053b67308f95a97072f08" id="r_a16a7da6b46e053b67308f95a97072f08"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#a16a7da6b46e053b67308f95a97072f08">cornerRadius</a> = 0.0</td></tr>
+<tr class="separator:a16a7da6b46e053b67308f95a97072f08"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5db60e577f5d4f77ea57ace905101118" id="r_a5db60e577f5d4f77ea57ace905101118"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#a5db60e577f5d4f77ea57ace905101118">gap</a> = 0.0</td></tr>
+<tr class="separator:a5db60e577f5d4f77ea57ace905101118"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afc48975e7b2e582a486b25828f886a09" id="r_afc48975e7b2e582a486b25828f886a09"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#afc48975e7b2e582a486b25828f886a09">flexGrow</a> = 0.0</td></tr>
+<tr class="separator:afc48975e7b2e582a486b25828f886a09"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09846ddf6f636e95525af09733c31e36" id="r_a09846ddf6f636e95525af09733c31e36"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#a09846ddf6f636e95525af09733c31e36">direction</a> = &quot;row&quot;</td></tr>
+<tr class="separator:a09846ddf6f636e95525af09733c31e36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbe6c3bdd7548c5ea9c60566302feb7e" id="r_afbe6c3bdd7548c5ea9c60566302feb7e"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#afbe6c3bdd7548c5ea9c60566302feb7e">align</a> = &quot;start&quot;</td></tr>
+<tr class="separator:afbe6c3bdd7548c5ea9c60566302feb7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ae7a9668a44acf5bc0a4c4d0ea19bac" id="r_a8ae7a9668a44acf5bc0a4c4d0ea19bac"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html#a8ae7a9668a44acf5bc0a4c4d0ea19bac">justify</a> = &quot;start&quot;</td></tr>
+<tr class="separator:a8ae7a9668a44acf5bc0a4c4d0ea19bac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Renderer-neutral visual and box-model style authored per widget. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="abe747f3de36a806e8901d539579b3f9a" name="abe747f3de36a806e8901d539579b3f9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe747f3de36a806e8901d539579b3f9a">&#9670;&#160;</a></span>operator&lt;=&gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto eve::ui_editing::UiStyleValue::operator&lt;=&gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1ui__editing_1_1UiStyleValue.html">UiStyleValue</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator &lt;=&gt;. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="afbe6c3bdd7548c5ea9c60566302feb7e" name="afbe6c3bdd7548c5ea9c60566302feb7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbe6c3bdd7548c5ea9c60566302feb7e">&#9670;&#160;</a></span>align</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::ui_editing::UiStyleValue::align = &quot;start&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>.</p>
+
+</div>
+</div>
+<a id="a16a7da6b46e053b67308f95a97072f08" name="a16a7da6b46e053b67308f95a97072f08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16a7da6b46e053b67308f95a97072f08">&#9670;&#160;</a></span>cornerRadius</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::ui_editing::UiStyleValue::cornerRadius = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>.</p>
+
+</div>
+</div>
+<a id="a09846ddf6f636e95525af09733c31e36" name="a09846ddf6f636e95525af09733c31e36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09846ddf6f636e95525af09733c31e36">&#9670;&#160;</a></span>direction</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::ui_editing::UiStyleValue::direction = &quot;row&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>.</p>
+
+</div>
+</div>
+<a id="afc48975e7b2e582a486b25828f886a09" name="afc48975e7b2e582a486b25828f886a09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc48975e7b2e582a486b25828f886a09">&#9670;&#160;</a></span>flexGrow</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::ui_editing::UiStyleValue::flexGrow = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>.</p>
+
+</div>
+</div>
+<a id="a5db60e577f5d4f77ea57ace905101118" name="a5db60e577f5d4f77ea57ace905101118"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5db60e577f5d4f77ea57ace905101118">&#9670;&#160;</a></span>gap</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::ui_editing::UiStyleValue::gap = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>.</p>
+
+</div>
+</div>
+<a id="a8ae7a9668a44acf5bc0a4c4d0ea19bac" name="a8ae7a9668a44acf5bc0a4c4d0ea19bac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ae7a9668a44acf5bc0a4c4d0ea19bac">&#9670;&#160;</a></span>justify</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::ui_editing::UiStyleValue::justify = &quot;start&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>.</p>
+
+</div>
+</div>
+<a id="a792fc30c977465ddb345efaf53853b1b" name="a792fc30c977465ddb345efaf53853b1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a792fc30c977465ddb345efaf53853b1b">&#9670;&#160;</a></span>marginBottom</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::ui_editing::UiStyleValue::marginBottom = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>.</p>
+
+</div>
+</div>
+<a id="a6b34ffa79bd432ad4619e2b8b1f90b54" name="a6b34ffa79bd432ad4619e2b8b1f90b54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b34ffa79bd432ad4619e2b8b1f90b54">&#9670;&#160;</a></span>marginLeft</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::ui_editing::UiStyleValue::marginLeft = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentPreviewService.html#aed0779f173bd9f98a3f9b9ed08afeb60">eve::ui_editing::UiDocumentPreviewService::build()</a>, and <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>.</p>
+
+</div>
+</div>
+<a id="a71e4f2c0e124dd407988c58e0f16696e" name="a71e4f2c0e124dd407988c58e0f16696e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71e4f2c0e124dd407988c58e0f16696e">&#9670;&#160;</a></span>marginRight</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::ui_editing::UiStyleValue::marginRight = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>.</p>
+
+</div>
+</div>
+<a id="af5cffaec1ce396865fccc1a9051bb16f" name="af5cffaec1ce396865fccc1a9051bb16f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5cffaec1ce396865fccc1a9051bb16f">&#9670;&#160;</a></span>marginTop</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::ui_editing::UiStyleValue::marginTop = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>.</p>
+
+</div>
+</div>
+<a id="a4435299ccea251f09d97447ea26b8091" name="a4435299ccea251f09d97447ea26b8091"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4435299ccea251f09d97447ea26b8091">&#9670;&#160;</a></span>paddingBottom</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::ui_editing::UiStyleValue::paddingBottom = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>.</p>
+
+</div>
+</div>
+<a id="a271a3782a9e53d20ee017f07e00dd727" name="a271a3782a9e53d20ee017f07e00dd727"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a271a3782a9e53d20ee017f07e00dd727">&#9670;&#160;</a></span>paddingLeft</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::ui_editing::UiStyleValue::paddingLeft = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1UiSkinPreviewPlanner.html#aa24b7745b10cf1019b0ff7ee8b0fe2c3">eve::editor::UiSkinPreviewPlanner::build()</a>, and <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>.</p>
+
+</div>
+</div>
+<a id="a8c9993e1281448ef1027c77440b001c1" name="a8c9993e1281448ef1027c77440b001c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c9993e1281448ef1027c77440b001c1">&#9670;&#160;</a></span>paddingRight</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::ui_editing::UiStyleValue::paddingRight = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>.</p>
+
+</div>
+</div>
+<a id="a9fb149e04e76065bb066f8bccab89145" name="a9fb149e04e76065bb066f8bccab89145"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fb149e04e76065bb066f8bccab89145">&#9670;&#160;</a></span>paddingTop</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::ui_editing::UiStyleValue::paddingTop = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>.</p>
+
+</div>
+</div>
+<a id="aff9147a6fd95be0ab998443017f371d2" name="aff9147a6fd95be0ab998443017f371d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff9147a6fd95be0ab998443017f371d2">&#9670;&#160;</a></span>tintA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::ui_editing::UiStyleValue::tintA = 1.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>, and <a class="el" href="classeve_1_1editor_1_1UiOffscreenPreviewRenderer.html#a4b25b09d77971483b87711c24fc06b95">eve::editor::UiOffscreenPreviewRenderer::render()</a>.</p>
+
+</div>
+</div>
+<a id="ac7d8d96bd1365e321317436226ace6e5" name="ac7d8d96bd1365e321317436226ace6e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7d8d96bd1365e321317436226ace6e5">&#9670;&#160;</a></span>tintB</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::ui_editing::UiStyleValue::tintB = 1.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>, and <a class="el" href="classeve_1_1editor_1_1UiOffscreenPreviewRenderer.html#a4b25b09d77971483b87711c24fc06b95">eve::editor::UiOffscreenPreviewRenderer::render()</a>.</p>
+
+</div>
+</div>
+<a id="a76e09aa286004355fbffa898384f70f5" name="a76e09aa286004355fbffa898384f70f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76e09aa286004355fbffa898384f70f5">&#9670;&#160;</a></span>tintG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::ui_editing::UiStyleValue::tintG = 1.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>, and <a class="el" href="classeve_1_1editor_1_1UiOffscreenPreviewRenderer.html#a4b25b09d77971483b87711c24fc06b95">eve::editor::UiOffscreenPreviewRenderer::render()</a>.</p>
+
+</div>
+</div>
+<a id="a8636b6d1bb24d8232c5933274b7b3eb8" name="a8636b6d1bb24d8232c5933274b7b3eb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8636b6d1bb24d8232c5933274b7b3eb8">&#9670;&#160;</a></span>tintR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::ui_editing::UiStyleValue::tintR = 1.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1ui__editing_1_1UiDocumentTarget.html#ac6ad3c81cce38427905bdb79756ab5c6">eve::ui_editing::UiDocumentTarget::makeSetStyle()</a>, and <a class="el" href="classeve_1_1editor_1_1UiOffscreenPreviewRenderer.html#a4b25b09d77971483b87711c24fc06b95">eve::editor::UiOffscreenPreviewRenderer::render()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/ui/editing/<a class="el" href="UiDocument_8h.html">UiDocument.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

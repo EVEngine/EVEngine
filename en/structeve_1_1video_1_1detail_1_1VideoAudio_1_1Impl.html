@@ -1,0 +1,371 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::video::detail::VideoAudio::Impl Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1video.html">video</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1video_1_1detail.html">detail</a></li><li class="navelem"><a class="el" href="classeve_1_1video_1_1detail_1_1VideoAudio.html">VideoAudio</a></li><li class="navelem"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoAudio_1_1Impl.html">Impl</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1video_1_1detail_1_1VideoAudio_1_1Impl-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::video::detail::VideoAudio::Impl Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:af4390dd3f162b102c8b08a16942d9687" id="r_af4390dd3f162b102c8b08a16942d9687"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoAudio_1_1Impl.html#af4390dd3f162b102c8b08a16942d9687">~Impl</a> ()</td></tr>
+<tr class="separator:af4390dd3f162b102c8b08a16942d9687"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a3bbe35e7c789373951774d44d7b2acc6" id="r_a3bbe35e7c789373951774d44d7b2acc6"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoAudio_1_1Impl.html#a3bbe35e7c789373951774d44d7b2acc6">mix</a> (void *opaque, Uint8 *destination, int <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>)</td></tr>
+<tr class="separator:a3bbe35e7c789373951774d44d7b2acc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ae2b76eaeefea298e1a413ba110486db0" id="r_ae2b76eaeefea298e1a413ba110486db0"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; const <a class="el" href="structeve_1_1video_1_1detail_1_1AudioTrack.html">AudioTrack</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoAudio_1_1Impl.html#ae2b76eaeefea298e1a413ba110486db0">audio</a></td></tr>
+<tr class="separator:ae2b76eaeefea298e1a413ba110486db0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7cc51ac9f8f62ebe278e158da4c6ddfb" id="r_a7cc51ac9f8f62ebe278e158da4c6ddfb"><td class="memItemLeft" align="right" valign="top">SDL_AudioDeviceID&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoAudio_1_1Impl.html#a7cc51ac9f8f62ebe278e158da4c6ddfb">device</a> = 0</td></tr>
+<tr class="separator:a7cc51ac9f8f62ebe278e158da4c6ddfb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa8df69a8a58a697f6ded39e18d0340f" id="r_afa8df69a8a58a697f6ded39e18d0340f"><td class="memItemLeft" align="right" valign="top">int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoAudio_1_1Impl.html#afa8df69a8a58a697f6ded39e18d0340f">cursor</a> = 0</td></tr>
+<tr class="separator:afa8df69a8a58a697f6ded39e18d0340f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add8de356521dfcfbbb26b14e367d29ea" id="r_add8de356521dfcfbbb26b14e367d29ea"><td class="memItemLeft" align="right" valign="top">int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoAudio_1_1Impl.html#add8de356521dfcfbbb26b14e367d29ea">total</a> = 0</td></tr>
+<tr class="separator:add8de356521dfcfbbb26b14e367d29ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ca8982c4c1088c0d36bb10333bbd144" id="r_a1ca8982c4c1088c0d36bb10333bbd144"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoAudio_1_1Impl.html#a1ca8982c4c1088c0d36bb10333bbd144">gain</a> = SDL_MIX_MAXVOLUME</td></tr>
+<tr class="separator:a1ca8982c4c1088c0d36bb10333bbd144"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f65467ce6b406c1c0d2f9dcb68b330d" id="r_a4f65467ce6b406c1c0d2f9dcb68b330d"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoAudio_1_1Impl.html#a4f65467ce6b406c1c0d2f9dcb68b330d">cycles</a> = 0</td></tr>
+<tr class="separator:a4f65467ce6b406c1c0d2f9dcb68b330d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a975d2060c36197b0afec461bf0d32989" id="r_a975d2060c36197b0afec461bf0d32989"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoAudio_1_1Impl.html#a975d2060c36197b0afec461bf0d32989">loop</a> = false</td></tr>
+<tr class="separator:a975d2060c36197b0afec461bf0d32989"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae6b854de7ced6356d5322b25c1c6caf3" id="r_ae6b854de7ced6356d5322b25c1c6caf3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1video_1_1detail_1_1VideoAudio_1_1Impl.html#ae6b854de7ced6356d5322b25c1c6caf3">initialized</a> = false</td></tr>
+<tr class="separator:ae6b854de7ced6356d5322b25c1c6caf3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="af4390dd3f162b102c8b08a16942d9687" name="af4390dd3f162b102c8b08a16942d9687"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4390dd3f162b102c8b08a16942d9687">&#9670;&#160;</a></span>~Impl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::video::detail::VideoAudio::Impl::~Impl </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="structeve_1_1video_1_1detail_1_1VideoAudio_1_1Impl.html#a7cc51ac9f8f62ebe278e158da4c6ddfb">device</a>, and <a class="el" href="structeve_1_1video_1_1detail_1_1VideoAudio_1_1Impl.html#ae6b854de7ced6356d5322b25c1c6caf3">initialized</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a3bbe35e7c789373951774d44d7b2acc6" name="a3bbe35e7c789373951774d44d7b2acc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3bbe35e7c789373951774d44d7b2acc6">&#9670;&#160;</a></span>mix()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void eve::video::detail::VideoAudio::Impl::mix </td>
+          <td>(</td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>opaque</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Uint8 *&#160;</td>
+          <td class="paramname"><em>destination</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>bytes</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="McpRuntimeTools_8cpp.html#a3a00ca04c0ed87681f126e891122e276">bytes</a>, <a class="el" href="structeve_1_1video_1_1detail_1_1AudioTrack.html#a76194ef9ad1d405db9d77d0a24eaa3f7">eve::video::detail::AudioTrack::channels</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, and <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1video_1_1detail_1_1VideoAudio.html#a09108cd88b05d83491288a451cf9ffe3">eve::video::detail::VideoAudio::VideoAudio()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="ae2b76eaeefea298e1a413ba110486db0" name="ae2b76eaeefea298e1a413ba110486db0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2b76eaeefea298e1a413ba110486db0">&#9670;&#160;</a></span>audio</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt;const <a class="el" href="structeve_1_1video_1_1detail_1_1AudioTrack.html">AudioTrack</a>&gt; eve::video::detail::VideoAudio::Impl::audio</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afa8df69a8a58a697f6ded39e18d0340f" name="afa8df69a8a58a697f6ded39e18d0340f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa8df69a8a58a697f6ded39e18d0340f">&#9670;&#160;</a></span>cursor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int64_t eve::video::detail::VideoAudio::Impl::cursor = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4f65467ce6b406c1c0d2f9dcb68b330d" name="a4f65467ce6b406c1c0d2f9dcb68b330d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f65467ce6b406c1c0d2f9dcb68b330d">&#9670;&#160;</a></span>cycles</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::video::detail::VideoAudio::Impl::cycles = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7cc51ac9f8f62ebe278e158da4c6ddfb" name="a7cc51ac9f8f62ebe278e158da4c6ddfb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7cc51ac9f8f62ebe278e158da4c6ddfb">&#9670;&#160;</a></span>device</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SDL_AudioDeviceID eve::video::detail::VideoAudio::Impl::device = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1video_1_1detail_1_1VideoAudio_1_1Impl.html#af4390dd3f162b102c8b08a16942d9687">~Impl()</a>.</p>
+
+</div>
+</div>
+<a id="a1ca8982c4c1088c0d36bb10333bbd144" name="a1ca8982c4c1088c0d36bb10333bbd144"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ca8982c4c1088c0d36bb10333bbd144">&#9670;&#160;</a></span>gain</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::video::detail::VideoAudio::Impl::gain = SDL_MIX_MAXVOLUME</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae6b854de7ced6356d5322b25c1c6caf3" name="ae6b854de7ced6356d5322b25c1c6caf3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6b854de7ced6356d5322b25c1c6caf3">&#9670;&#160;</a></span>initialized</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::video::detail::VideoAudio::Impl::initialized = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1video_1_1detail_1_1VideoAudio_1_1Impl.html#af4390dd3f162b102c8b08a16942d9687">~Impl()</a>.</p>
+
+</div>
+</div>
+<a id="a975d2060c36197b0afec461bf0d32989" name="a975d2060c36197b0afec461bf0d32989"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a975d2060c36197b0afec461bf0d32989">&#9670;&#160;</a></span>loop</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::video::detail::VideoAudio::Impl::loop = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="add8de356521dfcfbbb26b14e367d29ea" name="add8de356521dfcfbbb26b14e367d29ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add8de356521dfcfbbb26b14e367d29ea">&#9670;&#160;</a></span>total</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int64_t eve::video::detail::VideoAudio::Impl::total = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/video/<a class="el" href="VideoAudio_8cpp.html">VideoAudio.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

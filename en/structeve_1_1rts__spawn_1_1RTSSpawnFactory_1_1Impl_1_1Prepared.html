@@ -1,0 +1,365 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rts_spawn::RTSSpawnFactory::Impl::Prepared Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rts__spawn.html">rts_spawn</a></li><li class="navelem"><a class="el" href="classeve_1_1rts__spawn_1_1RTSSpawnFactory.html">RTSSpawnFactory</a></li><li class="navelem"><a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl.html">Impl</a></li><li class="navelem"><a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html">Prepared</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rts_spawn::RTSSpawnFactory::Impl::Prepared Struct Reference<span class="mlabels"><span class="mlabel">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+<div class="dynheader">
+Inheritance diagram for eve::rts_spawn::RTSSpawnFactory::Impl::Prepared:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.png" usemap="#eve::rts_5Fspawn::RTSSpawnFactory::Impl::Prepared_map" alt=""/>
+  <map id="eve::rts_5Fspawn::RTSSpawnFactory::Impl::Prepared_map" name="eve::rts_5Fspawn::RTSSpawnFactory::Impl::Prepared_map">
+<area href="classeve_1_1spawn_1_1IPreparedSpawn.html" title="Owning prepared domain transaction; destruction cancels unpublished local resources noexcept." alt="eve::spawn::IPreparedSpawn" shape="rect" coords="0,0,294,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a09d2be81bc24b55cfa4920425d41f6f2" id="r_a09d2be81bc24b55cfa4920425d41f6f2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#a09d2be81bc24b55cfa4920425d41f6f2">isPublished</a> () const noexcept override</td></tr>
+<tr class="memdesc:a09d2be81bc24b55cfa4920425d41f6f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this token confirms prior publication; not a unit/source liveness proof.  <br /></td></tr>
+<tr class="separator:a09d2be81bc24b55cfa4920425d41f6f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5cac0189fb8f376a2dd67bd930db1b6c" id="r_a5cac0189fb8f376a2dd67bd930db1b6c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1spawn.html#a3dcefbf786f3ee0d632a16a728b1e14d">spawn::CommitOutcome</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#a5cac0189fb8f376a2dd67bd930db1b6c">commit</a> () override</td></tr>
+<tr class="memdesc:a5cac0189fb8f376a2dd67bd930db1b6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically publish prepared identities; failure rolls back every provisional change. @cost Proportional to the prepared batch and backend publication work, paid once per batch.  <br /></td></tr>
+<tr class="separator:a5cac0189fb8f376a2dd67bd930db1b6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1spawn_1_1IPreparedSpawn"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1spawn_1_1IPreparedSpawn')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1spawn_1_1IPreparedSpawn.html">eve::spawn::IPreparedSpawn</a></td></tr>
+<tr class="memitem:a54438efd732d9648252383a5d32d1e5a inherit pub_methods_classeve_1_1spawn_1_1IPreparedSpawn" id="r_a54438efd732d9648252383a5d32d1e5a"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1spawn_1_1IPreparedSpawn.html#a54438efd732d9648252383a5d32d1e5a">~IPreparedSpawn</a> ()=default</td></tr>
+<tr class="memdesc:a54438efd732d9648252383a5d32d1e5a inherit pub_methods_classeve_1_1spawn_1_1IPreparedSpawn"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel unpublished local resources without business commits or throwing.  <br /></td></tr>
+<tr class="separator:a54438efd732d9648252383a5d32d1e5a inherit pub_methods_classeve_1_1spawn_1_1IPreparedSpawn"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:aab464a236dae5e7a92961f1174201ffc" id="r_aab464a236dae5e7a92961f1174201ffc"><td class="memItemLeft" align="right" valign="top">std::weak_ptr&lt; <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl.html">Impl</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#aab464a236dae5e7a92961f1174201ffc">owner</a></td></tr>
+<tr class="separator:aab464a236dae5e7a92961f1174201ffc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab556540f25c433d0d13dba4505664dc5" id="r_ab556540f25c433d0d13dba4505664dc5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1spawn_1_1BatchRequest.html">spawn::BatchRequest</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#ab556540f25c433d0d13dba4505664dc5">request</a></td></tr>
+<tr class="separator:ab556540f25c433d0d13dba4505664dc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0633c625d963a8bf2e405ab41f4c655" id="r_ab0633c625d963a8bf2e405ab41f4c655"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#ab0633c625d963a8bf2e405ab41f4c655">positions</a></td></tr>
+<tr class="separator:ab0633c625d963a8bf2e405ab41f4c655"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c53ddc158e31e9613bf4252d1543264" id="r_a9c53ddc158e31e9613bf4252d1543264"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classeve_1_1rts_1_1PreparedUnitBatch.html">rts::PreparedUnitBatch</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#a9c53ddc158e31e9613bf4252d1543264">native</a></td></tr>
+<tr class="separator:a9c53ddc158e31e9613bf4252d1543264"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac278208f4bfc7e71434bf90cd821ee1e" id="r_ac278208f4bfc7e71434bf90cd821ee1e"><td class="memItemLeft" align="right" valign="top">std::map&lt; <a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Binding.html">Binding</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#ac278208f4bfc7e71434bf90cd821ee1e">staged</a></td></tr>
+<tr class="separator:ac278208f4bfc7e71434bf90cd821ee1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:affca8f66aba46dde1e4baa2e74965719" id="r_affca8f66aba46dde1e4baa2e74965719"><td class="memItemLeft" align="right" valign="top">std::map&lt; Key, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Operation.html">Operation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#affca8f66aba46dde1e4baa2e74965719">receipt</a></td></tr>
+<tr class="separator:affca8f66aba46dde1e4baa2e74965719"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8bd0113f62e00d94e1a0a31181dc19e" id="r_ab8bd0113f62e00d94e1a0a31181dc19e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#ab8bd0113f62e00d94e1a0a31181dc19e">published</a> = false</td></tr>
+<tr class="separator:ab8bd0113f62e00d94e1a0a31181dc19e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a5cac0189fb8f376a2dd67bd930db1b6c" name="a5cac0189fb8f376a2dd67bd930db1b6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cac0189fb8f376a2dd67bd930db1b6c">&#9670;&#160;</a></span>commit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="namespaceeve_1_1spawn.html#a3dcefbf786f3ee0d632a16a728b1e14d">spawn::CommitOutcome</a> &gt; eve::rts_spawn::RTSSpawnFactory::Impl::Prepared::commit </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Atomically publish prepared identities; failure rolls back every provisional change. @cost Proportional to the prepared batch and backend publication work, paid once per batch. </p>
+
+<p>Implements <a class="el" href="classeve_1_1spawn_1_1IPreparedSpawn.html#a061f5f5ba30c68a419324239b57edae7">eve::spawn::IPreparedSpawn</a>.</p>
+
+<p class="reference">References <a class="el" href="ParticlesCapabilities_8cpp.html#a29e48cdcd5413e721ea32eaef3927e79">binding</a>, <a class="el" href="namespaceeve_1_1rts.html#a24676bbe8418c4816769c69b5c36de6ea4ecc0d90eec1cea3e9db96583a1bb9c2">eve::rts::Blocked</a>, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl.html#a0f643d98584b80d2f5b2fae601849229">eve::rts_spawn::RTSSpawnFactory::Impl::busy</a>, <a class="el" href="namespaceeve_1_1spawn.html#a3dcefbf786f3ee0d632a16a728b1e14dafd8f656590df4b2d2b217b060b7204d3">eve::spawn::Committed</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7af1d4ac54357cc0932f385d56814ba7e4">eve::Conflict</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnerHandle.html#ac015325148b992d999fff9794e42f9f3">eve::spawn::SpawnerHandle::epoch</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1SubjectRef.html#a5fd377bc8433d080ceabad1bd5166fd6">eve::SubjectRef::fromPersistentId()</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnerHandle.html#a83a670bdad2afe57d837fd9c69f1829d">eve::spawn::SpawnerHandle::incarnation</a>, <a class="el" href="classeve_1_1spawn_1_1SourceLease.html#a65059c422e3289c188b0cc10a49a035d">eve::spawn::SourceLease::isCurrent()</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="structeve_1_1spawn_1_1BatchRequest.html#a415d4413fe33913a2297004c537b7524">eve::spawn::BatchRequest::lifetime</a>, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#a9c53ddc158e31e9613bf4252d1543264">native</a>, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#aab464a236dae5e7a92961f1174201ffc">owner</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnerHandle.html#a910d460f60cec9676f2aad92cbe3900a">eve::spawn::SpawnerHandle::owner</a>, <a class="el" href="namespaceeve_1_1spawn.html#a3dcefbf786f3ee0d632a16a728b1e14da35977b5b9dd557247c2b9ec1b7c1e198">eve::spawn::PlacementBlocked</a>, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#ab0633c625d963a8bf2e405ab41f4c655">positions</a>, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#ab8bd0113f62e00d94e1a0a31181dc19e">published</a>, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#affca8f66aba46dde1e4baa2e74965719">receipt</a>, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#ab556540f25c433d0d13dba4505664dc5">request</a>, <a class="el" href="JobSystemThreadPool_8cpp.html#acca1405ad8722c85f51c891decedadda">scope</a>, <a class="el" href="classeve_1_1spawn_1_1SourceLease.html#a01f3961e5a40b7b3022cbddccd7d915a">eve::spawn::SourceLease::source()</a>, <a class="el" href="structeve_1_1spawn_1_1BatchRequest.html#a07e999637ee4d94634cbb96d12d3e0d3">eve::spawn::BatchRequest::source</a>, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#ac278208f4bfc7e71434bf90cd821ee1e">staged</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7aec4fb10f5e3708942fbeadb549f6a7be">eve::StaleHandle</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#ab30ba07e2a0bd07a15e45a92c32db9c5">state</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="Capability_8cpp.html#a355d75587878d2eec426c9bce14be8cb">table</a>, <a class="el" href="RTSAction_8cpp.html#a55a18ed855bfb788c580ac31c053e5b4">unit</a>, <a class="el" href="structeve_1_1spawn_1_1BatchRequest.html#a277fd2c86e503f31ebae08d970fc65dd">eve::spawn::BatchRequest::units</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="a09d2be81bc24b55cfa4920425d41f6f2" name="a09d2be81bc24b55cfa4920425d41f6f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09d2be81bc24b55cfa4920425d41f6f2">&#9670;&#160;</a></span>isPublished()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts_spawn::RTSSpawnFactory::Impl::Prepared::isPublished </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether this token confirms prior publication; not a unit/source liveness proof. </p>
+<dl class="section remark"><dt>Remarks</dt><dd>Allows spatial adapters to recognize receipt replay without reserving space again. @thread Owner thread only; constant query, no callbacks or mutation. </dd></dl>
+
+<p>Implements <a class="el" href="classeve_1_1spawn_1_1IPreparedSpawn.html#ae7bf5c3cb7728b27c1dbc1c03f41b42f">eve::spawn::IPreparedSpawn</a>.</p>
+
+<p class="reference">References <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#ab8bd0113f62e00d94e1a0a31181dc19e">published</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a9c53ddc158e31e9613bf4252d1543264" name="a9c53ddc158e31e9613bf4252d1543264"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c53ddc158e31e9613bf4252d1543264">&#9670;&#160;</a></span>native</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="classeve_1_1rts_1_1PreparedUnitBatch.html">rts::PreparedUnitBatch</a>&gt; eve::rts_spawn::RTSSpawnFactory::Impl::Prepared::native</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#a5cac0189fb8f376a2dd67bd930db1b6c">commit()</a>.</p>
+
+</div>
+</div>
+<a id="aab464a236dae5e7a92961f1174201ffc" name="aab464a236dae5e7a92961f1174201ffc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab464a236dae5e7a92961f1174201ffc">&#9670;&#160;</a></span>owner</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::weak_ptr&lt;<a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl.html">Impl</a>&gt; eve::rts_spawn::RTSSpawnFactory::Impl::Prepared::owner</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#a5cac0189fb8f376a2dd67bd930db1b6c">commit()</a>.</p>
+
+</div>
+</div>
+<a id="ab0633c625d963a8bf2e405ab41f4c655" name="ab0633c625d963a8bf2e405ab41f4c655"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0633c625d963a8bf2e405ab41f4c655">&#9670;&#160;</a></span>positions</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1spawn_1_1Point.html">spawn::Point</a>&gt; eve::rts_spawn::RTSSpawnFactory::Impl::Prepared::positions</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#a5cac0189fb8f376a2dd67bd930db1b6c">commit()</a>.</p>
+
+</div>
+</div>
+<a id="ab8bd0113f62e00d94e1a0a31181dc19e" name="ab8bd0113f62e00d94e1a0a31181dc19e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8bd0113f62e00d94e1a0a31181dc19e">&#9670;&#160;</a></span>published</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::rts_spawn::RTSSpawnFactory::Impl::Prepared::published = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#a5cac0189fb8f376a2dd67bd930db1b6c">commit()</a>, and <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#a09d2be81bc24b55cfa4920425d41f6f2">isPublished()</a>.</p>
+
+</div>
+</div>
+<a id="affca8f66aba46dde1e4baa2e74965719" name="affca8f66aba46dde1e4baa2e74965719"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affca8f66aba46dde1e4baa2e74965719">&#9670;&#160;</a></span>receipt</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;Key, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Operation.html">Operation</a>&gt; eve::rts_spawn::RTSSpawnFactory::Impl::Prepared::receipt</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#a5cac0189fb8f376a2dd67bd930db1b6c">commit()</a>.</p>
+
+</div>
+</div>
+<a id="ab556540f25c433d0d13dba4505664dc5" name="ab556540f25c433d0d13dba4505664dc5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab556540f25c433d0d13dba4505664dc5">&#9670;&#160;</a></span>request</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1spawn_1_1BatchRequest.html">spawn::BatchRequest</a> eve::rts_spawn::RTSSpawnFactory::Impl::Prepared::request</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#a5cac0189fb8f376a2dd67bd930db1b6c">commit()</a>.</p>
+
+</div>
+</div>
+<a id="ac278208f4bfc7e71434bf90cd821ee1e" name="ac278208f4bfc7e71434bf90cd821ee1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac278208f4bfc7e71434bf90cd821ee1e">&#9670;&#160;</a></span>staged</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;<a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>, <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Binding.html">Binding</a>&gt; eve::rts_spawn::RTSSpawnFactory::Impl::Prepared::staged</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="structeve_1_1rts__spawn_1_1RTSSpawnFactory_1_1Impl_1_1Prepared.html#a5cac0189fb8f376a2dd67bd930db1b6c">commit()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/rts/spawn/<a class="el" href="RTSSpawnFactory_8cpp.html">RTSSpawnFactory.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,1579 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::MeshDeformationSession Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html">MeshDeformationSession</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1procgen_1_1MeshDeformationSession-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::MeshDeformationSession Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Stateful CPU sculpting session with explicit bake, restore, and undo semantics.  
+ <a href="classeve_1_1procgen_1_1MeshDeformationSession.html#details">More...</a></p>
+
+<p><code>#include &lt;MeshDeformationSession.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a0b79f275c3583ad0216b3926e99f6c11" id="r_a0b79f275c3583ad0216b3926e99f6c11"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a0b79f275c3583ad0216b3926e99f6c11">initializeResult</a> (const <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp;<a class="el" href="OceanRenderBindings_8cpp.html#a55139a87ffac9b4f63e8c424b9d090b1">mesh</a>)</td></tr>
+<tr class="memdesc:a0b79f275c3583ad0216b3926e99f6c11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the session with an owning copy of a valid source mesh.  <br /></td></tr>
+<tr class="separator:a0b79f275c3583ad0216b3926e99f6c11"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af5baef5d65f0a7d13b530f240fdf4c9c" id="r_af5baef5d65f0a7d13b530f240fdf4c9c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#af5baef5d65f0a7d13b530f240fdf4c9c">applyBrushResult</a> (std::string_view <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, float <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, float <a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>, float falloff, float directionX=0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, float directionY=1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, float directionZ=0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>)</td></tr>
+<tr class="memdesc:af5baef5d65f0a7d13b530f240fdf4c9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply a localized brush to the current mesh.  <br /></td></tr>
+<tr class="separator:af5baef5d65f0a7d13b530f240fdf4c9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a65c41e08ac62660013d3b6045414778a" id="r_a65c41e08ac62660013d3b6045414778a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a65c41e08ac62660013d3b6045414778a">applyBrushGpuResult</a> (std::string_view <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, float <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, float <a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>, float falloff, float directionX=0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, float directionY=1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, float directionZ=0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>)</td></tr>
+<tr class="memdesc:a65c41e08ac62660013d3b6045414778a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply a sculpt brush through the registered GPU provider; absence returns Unsupported.  <br /></td></tr>
+<tr class="separator:a65c41e08ac62660013d3b6045414778a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c669595f06a4c3fa87a6728b2d7f1da" id="r_a6c669595f06a4c3fa87a6728b2d7f1da"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a6c669595f06a4c3fa87a6728b2d7f1da">applyImpactResult</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, float impulseX, float impulseY, float impulseZ, float <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, float plasticity, float hardness, float maxDisplacement)</td></tr>
+<tr class="memdesc:a6c669595f06a4c3fa87a6728b2d7f1da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply one collision-neutral plastic impact to the current mesh.  <br /></td></tr>
+<tr class="separator:a6c669595f06a4c3fa87a6728b2d7f1da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a251b1312fb4d36683c54631061e17087" id="r_a251b1312fb4d36683c54631061e17087"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a251b1312fb4d36683c54631061e17087">applyImpactGpuResult</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, float impulseX, float impulseY, float impulseZ, float <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, float plasticity, float hardness, float maxDisplacement)</td></tr>
+<tr class="memdesc:a251b1312fb4d36683c54631061e17087"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply plastic damage through the registered GPU provider; absence returns Unsupported.  <br /></td></tr>
+<tr class="separator:a251b1312fb4d36683c54631061e17087"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a490ec9c41d41924daa8304b8e8af4aa2" id="r_a490ec9c41d41924daa8304b8e8af4aa2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a490ec9c41d41924daa8304b8e8af4aa2">prepareImpactVertexBlocksResult</a> (int divisionsPerAxis)</td></tr>
+<tr class="memdesc:a490ec9c41d41924daa8304b8e8af4aa2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build a bounded uniform vertex-block index for repeated high-density impact queries.  <br /></td></tr>
+<tr class="separator:a490ec9c41d41924daa8304b8e8af4aa2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa3299147045669d158c5d07c8d81bee" id="r_afa3299147045669d158c5d07c8d81bee"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#afa3299147045669d158c5d07c8d81bee">impactVertexBlockCount</a> () const noexcept</td></tr>
+<tr class="memdesc:afa3299147045669d158c5d07c8d81bee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the number of non-empty prepared impact blocks.  <br /></td></tr>
+<tr class="separator:afa3299147045669d158c5d07c8d81bee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a81d2637e17649a235efc597cce3b3b70" id="r_a81d2637e17649a235efc597cce3b3b70"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a81d2637e17649a235efc597cce3b3b70">hasImpactVertexBlocks</a> () const noexcept</td></tr>
+<tr class="memdesc:a81d2637e17649a235efc597cce3b3b70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report whether impact queries currently use a prepared vertex-block index.  <br /></td></tr>
+<tr class="separator:a81d2637e17649a235efc597cce3b3b70"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7338de7178cb01c262eec88e7cdaf87" id="r_aa7338de7178cb01c262eec88e7cdaf87"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#aa7338de7178cb01c262eec88e7cdaf87">applySurfaceContactResult</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, float normalX, float normalY, float normalZ, float velocityX, float velocityY, float velocityZ, float <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, float <a class="el" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a>, float <a class="el" href="Boulder_8cpp.html#ab7121e29c9d417a527d9d0e90e54c3be">drag</a>, float falloff, float plasticity=0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>)</td></tr>
+<tr class="memdesc:aa7338de7178cb01c262eec88e7cdaf87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply one Interactive Surface contact using caller-supplied local-space values.  <br /></td></tr>
+<tr class="separator:aa7338de7178cb01c262eec88e7cdaf87"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd26db8e127b18c7e2cddf642f254deb" id="r_afd26db8e127b18c7e2cddf642f254deb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#afd26db8e127b18c7e2cddf642f254deb">recoverSurfaceResult</a> (float <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, float recoveryRate)</td></tr>
+<tr class="memdesc:afd26db8e127b18c7e2cddf642f254deb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance elastic recovery using explicit simulation time.  <br /></td></tr>
+<tr class="separator:afd26db8e127b18c7e2cddf642f254deb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acdc774250729f08e398b01616922baad" id="r_acdc774250729f08e398b01616922baad"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#acdc774250729f08e398b01616922baad">applySlimeImpulseResult</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, float impulseX, float impulseY, float impulseZ, float <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, float falloff)</td></tr>
+<tr class="memdesc:acdc774250729f08e398b01616922baad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inject one localized velocity impulse into the Mesh Slime simulation state.  <br /></td></tr>
+<tr class="separator:acdc774250729f08e398b01616922baad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49a74f47d2a90f188b666eecd61bb132" id="r_a49a74f47d2a90f188b666eecd61bb132"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a49a74f47d2a90f188b666eecd61bb132">stepSlimeResult</a> (float <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, float stiffness, float damping, float maxSpeed)</td></tr>
+<tr class="memdesc:a49a74f47d2a90f188b666eecd61bb132"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance deterministic spring-damper Mesh Slime dynamics using injected time.  <br /></td></tr>
+<tr class="separator:a49a74f47d2a90f188b666eecd61bb132"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0e08947b2ea3f8ed11c39e80a93c145" id="r_ab0e08947b2ea3f8ed11c39e80a93c145"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#ab0e08947b2ea3f8ed11c39e80a93c145">configureColliderRefreshResult</a> (std::string_view <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, float intervalSeconds, float <a class="el" href="TileConfig_8cpp.html#a40e27a95878bc0a443bac4815628f3e2">offsetX</a>=0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, float <a class="el" href="TileConfig_8cpp.html#a577cbd3610eed001754028f74db1dd02">offsetY</a>=0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, float offsetZ=0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>)</td></tr>
+<tr class="memdesc:ab0e08947b2ea3f8ed11c39e80a93c145"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure collider refresh scheduling and local position offset.  <br /></td></tr>
+<tr class="separator:ab0e08947b2ea3f8ed11c39e80a93c145"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a945a38278595783843ee7ce3ec19cb8f" id="r_a945a38278595783843ee7ce3ec19cb8f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a945a38278595783843ee7ce3ec19cb8f">requestColliderRefreshResult</a> ()</td></tr>
+<tr class="memdesc:a945a38278595783843ee7ce3ec19cb8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark a manual or once collider refresh as pending.  <br /></td></tr>
+<tr class="separator:a945a38278595783843ee7ce3ec19cb8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e71c8da5d4973eec52b5d89af77fe27" id="r_a5e71c8da5d4973eec52b5d89af77fe27"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a5e71c8da5d4973eec52b5d89af77fe27">updateColliderRefreshResult</a> (float <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>)</td></tr>
+<tr class="memdesc:a5e71c8da5d4973eec52b5d89af77fe27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance the refresh scheduler and consume at most one pending refresh.  <br /></td></tr>
+<tr class="separator:a5e71c8da5d4973eec52b5d89af77fe27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af90c6213202e8144abed74a6c32ab487" id="r_af90c6213202e8144abed74a6c32ab487"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#af90c6213202e8144abed74a6c32ab487">colliderMeshResult</a> () const</td></tr>
+<tr class="memdesc:af90c6213202e8144abed74a6c32ab487"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return an owning current triangle-mesh collider snapshot with configured offset applied.  <br /></td></tr>
+<tr class="separator:af90c6213202e8144abed74a6c32ab487"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a198469299a05509ff48c2062c81f0528" id="r_a198469299a05509ff48c2062c81f0528"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a198469299a05509ff48c2062c81f0528">selectVerticesSphereResult</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, float <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, bool replace=true)</td></tr>
+<tr class="memdesc:a198469299a05509ff48c2062c81f0528"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace or extend vertex selection using a world/local-space sphere.  <br /></td></tr>
+<tr class="separator:a198469299a05509ff48c2062c81f0528"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6040926d800b7259ceafbf3a6c300510" id="r_a6040926d800b7259ceafbf3a6c300510"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a6040926d800b7259ceafbf3a6c300510">selectVerticesBoxResult</a> (float minX, float minY, float minZ, float maxX, float maxY, float maxZ, bool replace=true)</td></tr>
+<tr class="memdesc:a6040926d800b7259ceafbf3a6c300510"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace or extend vertex selection using an axis-aligned world/local-space box.  <br /></td></tr>
+<tr class="separator:a6040926d800b7259ceafbf3a6c300510"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f8fa148712f2f0d60db55696b94649f" id="r_a3f8fa148712f2f0d60db55696b94649f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a3f8fa148712f2f0d60db55696b94649f">clearVertexSelection</a> () noexcept</td></tr>
+<tr class="memdesc:a3f8fa148712f2f0d60db55696b94649f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear runtime vertex selection.  <br /></td></tr>
+<tr class="separator:a3f8fa148712f2f0d60db55696b94649f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a07d20c966a03f799a8a33370adbcdf8c" id="r_a07d20c966a03f799a8a33370adbcdf8c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a07d20c966a03f799a8a33370adbcdf8c">selectedVertexCount</a> () const noexcept</td></tr>
+<tr class="memdesc:a07d20c966a03f799a8a33370adbcdf8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return selected vertex count.  <br /></td></tr>
+<tr class="separator:a07d20c966a03f799a8a33370adbcdf8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b23ecb8385c345392c9f042a2342a8f" id="r_a9b23ecb8385c345392c9f042a2342a8f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1procgen_1_1MeshVertexSelectionCenter.html">MeshVertexSelectionCenter</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a9b23ecb8385c345392c9f042a2342a8f">selectedVertexCenterResult</a> () const</td></tr>
+<tr class="memdesc:a9b23ecb8385c345392c9f042a2342a8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the arithmetic center of selected vertices for gizmo adapters.  <br /></td></tr>
+<tr class="separator:a9b23ecb8385c345392c9f042a2342a8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a257d17971d743d6d2099c91f5debcbad" id="r_a257d17971d743d6d2099c91f5debcbad"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a257d17971d743d6d2099c91f5debcbad">moveSelectedVerticesResult</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>)</td></tr>
+<tr class="memdesc:a257d17971d743d6d2099c91f5debcbad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Translate selected vertices by a finite axis-gizmo delta as one undoable edit.  <br /></td></tr>
+<tr class="separator:a257d17971d743d6d2099c91f5debcbad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a920f9665e03272b17ee0e3ee6885844a" id="r_a920f9665e03272b17ee0e3ee6885844a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a920f9665e03272b17ee0e3ee6885844a">manipulateSelectedVerticesResult</a> (std::string_view <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, float <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>, float <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>, float originZ, float directionX, float directionY, float directionZ, float <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>)</td></tr>
+<tr class="memdesc:a920f9665e03272b17ee0e3ee6885844a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply pull, push, or grab to selected vertices as one undoable edit.  <br /></td></tr>
+<tr class="separator:a920f9665e03272b17ee0e3ee6885844a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abec7d6887e7f7654765a9bf072c27f8a" id="r_abec7d6887e7f7654765a9bf072c27f8a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#abec7d6887e7f7654765a9bf072c27f8a">restoreResult</a> ()</td></tr>
+<tr class="memdesc:abec7d6887e7f7654765a9bf072c27f8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restore the initial mesh and clear undo history.  <br /></td></tr>
+<tr class="separator:abec7d6887e7f7654765a9bf072c27f8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7619d9c2373223ad3752c31f1869cd9c" id="r_a7619d9c2373223ad3752c31f1869cd9c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a7619d9c2373223ad3752c31f1869cd9c">bakeResult</a> ()</td></tr>
+<tr class="memdesc:a7619d9c2373223ad3752c31f1869cd9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make the current mesh the new restore point and clear undo history.  <br /></td></tr>
+<tr class="separator:a7619d9c2373223ad3752c31f1869cd9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2eeb63bbd624b3e36b3360f2c6af1867" id="r_a2eeb63bbd624b3e36b3360f2c6af1867"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a2eeb63bbd624b3e36b3360f2c6af1867">undoResult</a> ()</td></tr>
+<tr class="memdesc:a2eeb63bbd624b3e36b3360f2c6af1867"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restore the most recent pre-edit snapshot.  <br /></td></tr>
+<tr class="separator:a2eeb63bbd624b3e36b3360f2c6af1867"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac4df9b92175dac44e7b9a4f5ad49ce88" id="r_ac4df9b92175dac44e7b9a4f5ad49ce88"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#ac4df9b92175dac44e7b9a4f5ad49ce88">currentMeshResult</a> () const</td></tr>
+<tr class="memdesc:ac4df9b92175dac44e7b9a4f5ad49ce88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return an independent owning snapshot of the current mesh.  <br /></td></tr>
+<tr class="separator:ac4df9b92175dac44e7b9a4f5ad49ce88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a480f3e20399df459b8e16bbfb5edd4ef" id="r_a480f3e20399df459b8e16bbfb5edd4ef"><td class="memItemLeft" align="right" valign="top">std::uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a480f3e20399df459b8e16bbfb5edd4ef">revision</a> () const noexcept</td></tr>
+<tr class="memdesc:a480f3e20399df459b8e16bbfb5edd4ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the monotonic state revision.  <br /></td></tr>
+<tr class="separator:a480f3e20399df459b8e16bbfb5edd4ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a848ed99ffdc7054f77b6d9c656e7ec9a" id="r_a848ed99ffdc7054f77b6d9c656e7ec9a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a848ed99ffdc7054f77b6d9c656e7ec9a">undoCount</a> () const noexcept</td></tr>
+<tr class="memdesc:a848ed99ffdc7054f77b6d9c656e7ec9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the number of available undo snapshots.  <br /></td></tr>
+<tr class="separator:a848ed99ffdc7054f77b6d9c656e7ec9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa54406e8377501fbee2acd3449c578e8" id="r_aa54406e8377501fbee2acd3449c578e8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#aa54406e8377501fbee2acd3449c578e8">isInitialized</a> () const noexcept</td></tr>
+<tr class="memdesc:aa54406e8377501fbee2acd3449c578e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report whether the session has been initialized.  <br /></td></tr>
+<tr class="separator:aa54406e8377501fbee2acd3449c578e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Stateful CPU sculpting session with explicit bake, restore, and undo semantics. </p>
+<p>The session owns original, current, and bounded undo mesh snapshots. Calls are synchronous, graph-owning-thread only, and never retain caller memory. Failed edits preserve current state. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a65c41e08ac62660013d3b6045414778a" name="a65c41e08ac62660013d3b6045414778a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65c41e08ac62660013d3b6045414778a">&#9670;&#160;</a></span>applyBrushGpuResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::MeshDeformationSession::applyBrushGpuResult </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>mode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>strength</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>falloff</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>directionX</em> = <code>0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>directionY</em> = <code>1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>directionZ</em> = <code>0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply a sculpt brush through the registered GPU provider; absence returns Unsupported. </p>
+
+<p class="reference">References <a class="el" href="ForceField_8cpp.html#a1ec60642ee412e349db2800bf870bb7c">corner</a>, <a class="el" href="namespaceeve.html#ad484627cdd3787fe17281d95f1517b2ba1e6b6bee897669371aace9d2c81fad3a">eve::Dent</a>, <a class="el" href="namespaceeve.html#ad484627cdd3787fe17281d95f1517b2bab04a8341537fac392bfd17776491d03c">eve::Directional</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#ad484627cdd3787fe17281d95f1517b2ba4adae1c15e93fd1abd85fcdd8b948e10">eve::Flatten</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#ab0ad02c622f5d76e9fd304107d2031b6">eve::procgen::MeshBuild::getVertexCount()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#afe6ea9d578f2fcc507d6491392d2a394">eve::procgen::MeshBuild::indices()</a>, <a class="el" href="namespaceeve.html#ad484627cdd3787fe17281d95f1517b2baaa28e87f8e185039a4c490510c53605e">eve::Inflate</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, <a class="el" href="VoronoiCook_8cpp.html#a48f94e947530722ffc02fef54fe9f21c">neighbor</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a2c567d075ec01b88057dbf93aca52f2f">eve::procgen::MeshBuild::normals()</a>, <a class="el" href="structeve_1_1MeshDeformationComputeRequest.html#a1287d684e134b8eb76f147b00e778b61">eve::MeshDeformationComputeRequest::positions</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a0cc91787ca825bead4245acef5ef5016">eve::procgen::MeshBuild::positions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="ScriptLinks_8cpp.html#a5d842a6f5624813bbf240ce6655aa1af">provider</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="namespaceeve.html#ad484627cdd3787fe17281d95f1517b2bae510cdf33cd497134b47b9316314d4b4">eve::Smooth</a>, <a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="FluidSdf_8cpp.html#a9b7fb3a94d7230e91baab1b890918213">triangle</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="af5baef5d65f0a7d13b530f240fdf4c9c" name="af5baef5d65f0a7d13b530f240fdf4c9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5baef5d65f0a7d13b530f240fdf4c9c">&#9670;&#160;</a></span>applyBrushResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::MeshDeformationSession::applyBrushResult </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>mode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>strength</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>falloff</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>directionX</em> = <code>0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>directionY</em> = <code>1.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>directionZ</em> = <code>0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply a localized brush to the current mesh. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mode</td><td>inflate, dent, flatten, smooth, or directional. </td></tr>
+    <tr><td class="paramname">x</td><td>Brush center X.</td></tr>
+    <tr><td class="paramname">y</td><td>Brush center Y.</td></tr>
+    <tr><td class="paramname">z</td><td>Brush center Z. </td></tr>
+    <tr><td class="paramname">radius</td><td>Positive world-space radius. </td></tr>
+    <tr><td class="paramname">strength</td><td>Signed displacement scale. </td></tr>
+    <tr><td class="paramname">falloff</td><td>Positive radial exponent. </td></tr>
+    <tr><td class="paramname">directionX</td><td>Directional brush X.</td></tr>
+    <tr><td class="paramname">directionY</td><td>Directional brush Y. </td></tr>
+    <tr><td class="paramname">directionZ</td><td>Directional brush Z. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Applied or a structured diagnostic; failure leaves the mesh unchanged. </dd></dl>
+
+<p class="reference">References <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="ForceField_8cpp.html#a1ec60642ee412e349db2800bf870bb7c">corner</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#ab0ad02c622f5d76e9fd304107d2031b6">eve::procgen::MeshBuild::getVertexCount()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#afe6ea9d578f2fcc507d6491392d2a394">eve::procgen::MeshBuild::indices()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, <a class="el" href="VoronoiCook_8cpp.html#a48f94e947530722ffc02fef54fe9f21c">neighbor</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a2c567d075ec01b88057dbf93aca52f2f">eve::procgen::MeshBuild::normals()</a>, <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a0cc91787ca825bead4245acef5ef5016">eve::procgen::MeshBuild::positions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="ForceBindings_8cpp.html#a2c1c8f9331368f38bfc3eaee260b59a6">strength</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="FluidSdf_8cpp.html#a9b7fb3a94d7230e91baab1b890918213">triangle</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a81574a53ca33ab2f60f6481c61e3da21">vx</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a56ab444d63dfde57a24271cbe3097fdb">vy</a>, <a class="el" href="PortableWorldSnapshot_8cpp.html#a2dc1a0fcac235a430dd8c493502e09e1">vz</a>, <a class="el" href="UnityVegetationScene_8cpp.html#a99108733d00274978a4979dc072bd513">weight</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a251b1312fb4d36683c54631061e17087" name="a251b1312fb4d36683c54631061e17087"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a251b1312fb4d36683c54631061e17087">&#9670;&#160;</a></span>applyImpactGpuResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::MeshDeformationSession::applyImpactGpuResult </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>impulseX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>impulseY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>impulseZ</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>plasticity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>hardness</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxDisplacement</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply plastic damage through the registered GPU provider; absence returns Unsupported. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#ad484627cdd3787fe17281d95f1517b2ba21f59b54f62b5b8b4bc0f63f0f617fc1">eve::Impact</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a2c567d075ec01b88057dbf93aca52f2f">eve::procgen::MeshBuild::normals()</a>, <a class="el" href="structeve_1_1MeshDeformationComputeRequest.html#a99e69192f8029fe92723e24967cd3de3">eve::MeshDeformationComputeRequest::operation</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a0cc91787ca825bead4245acef5ef5016">eve::procgen::MeshBuild::positions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="ScriptLinks_8cpp.html#a5d842a6f5624813bbf240ce6655aa1af">provider</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="GltfMaterials_8cpp.html#aea0a36efa06819e651a8cc3c0f4cd3ca">request</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ab4080bdf74febf04d578ff105cce9d3f">eve::Unsupported</a>, <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a6c669595f06a4c3fa87a6728b2d7f1da" name="a6c669595f06a4c3fa87a6728b2d7f1da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c669595f06a4c3fa87a6728b2d7f1da">&#9670;&#160;</a></span>applyImpactResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::MeshDeformationSession::applyImpactResult </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>impulseX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>impulseY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>impulseZ</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>plasticity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>hardness</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxDisplacement</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply one collision-neutral plastic impact to the current mesh. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Impact center X.</td></tr>
+    <tr><td class="paramname">y</td><td>Impact center Y.</td></tr>
+    <tr><td class="paramname">z</td><td>Impact center Z. </td></tr>
+    <tr><td class="paramname">impulseX</td><td>World/local impulse X.</td></tr>
+    <tr><td class="paramname">impulseY</td><td>Impulse Y.</td></tr>
+    <tr><td class="paramname">impulseZ</td><td>Impulse Z. </td></tr>
+    <tr><td class="paramname">radius</td><td>Positive influence radius. </td></tr>
+    <tr><td class="paramname">plasticity</td><td>Non-negative impulse-to-displacement scale. </td></tr>
+    <tr><td class="paramname">hardness</td><td>Positive radial falloff exponent. </td></tr>
+    <tr><td class="paramname">maxDisplacement</td><td>Positive distance each vertex may move from the baked baseline. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Applied atomically, or a diagnostic without changing mesh or history.</dd></dl>
+<p>Physics adapters remain responsible for coordinate conversion and impulse filtering. This session consumes plain values, retains no contact pointers, and is synchronous/thread-affine. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="Sensing_8cpp.html#a8c9732ddb5e4e996650278d7f8b95bf1">candidates</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a7403873a1be9e930f21dc1ca1d121254">displacement</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a0cc91787ca825bead4245acef5ef5016">eve::procgen::MeshBuild::positions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="acdc774250729f08e398b01616922baad" name="acdc774250729f08e398b01616922baad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdc774250729f08e398b01616922baad">&#9670;&#160;</a></span>applySlimeImpulseResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::MeshDeformationSession::applySlimeImpulseResult </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>impulseX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>impulseY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>impulseZ</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>falloff</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inject one localized velocity impulse into the Mesh Slime simulation state. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#ab0ad02c622f5d76e9fd304107d2031b6">eve::procgen::MeshBuild::getVertexCount()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a0cc91787ca825bead4245acef5ef5016">eve::procgen::MeshBuild::positions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="UnityVegetationScene_8cpp.html#a99108733d00274978a4979dc072bd513">weight</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="aa7338de7178cb01c262eec88e7cdaf87" name="aa7338de7178cb01c262eec88e7cdaf87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7338de7178cb01c262eec88e7cdaf87">&#9670;&#160;</a></span>applySurfaceContactResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::MeshDeformationSession::applySurfaceContactResult </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>normalX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>normalY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>normalZ</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>velocityX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>velocityY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>velocityZ</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>drag</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>falloff</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>plasticity</em> = <code>0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply one Interactive Surface contact using caller-supplied local-space values. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>Contact X.</td></tr>
+    <tr><td class="paramname">y</td><td>Contact Y.</td></tr>
+    <tr><td class="paramname">z</td><td>Contact Z. </td></tr>
+    <tr><td class="paramname">normalX</td><td>Surface normal X.</td></tr>
+    <tr><td class="paramname">normalY</td><td>Surface normal Y.</td></tr>
+    <tr><td class="paramname">normalZ</td><td>Surface normal Z. </td></tr>
+    <tr><td class="paramname">velocityX</td><td>Contact velocity X.</td></tr>
+    <tr><td class="paramname">velocityY</td><td>Contact velocity Y.</td></tr>
+    <tr><td class="paramname">velocityZ</td><td>Contact velocity Z. </td></tr>
+    <tr><td class="paramname">radius</td><td>Positive influence radius.</td></tr>
+    <tr><td class="paramname">depth</td><td>Non-negative indentation distance. </td></tr>
+    <tr><td class="paramname">drag</td><td>Non-negative tangential velocity scale.</td></tr>
+    <tr><td class="paramname">falloff</td><td>Positive radial exponent. </td></tr>
+    <tr><td class="paramname">plasticity</td><td>Permanent displacement fraction in [0, 1]. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Applied atomically, or a diagnostic preserving mesh, equilibrium state, and history. </dd></dl>
+
+<p class="reference">References <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="UnityVegetationPreset_8cpp.html#a3f756ed587723434bfe4adef4d8f3bfd">depth</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="Boulder_8cpp.html#ab7121e29c9d417a527d9d0e90e54c3be">drag</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#ab0ad02c622f5d76e9fd304107d2031b6">eve::procgen::MeshBuild::getVertexCount()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a0cc91787ca825bead4245acef5ef5016">eve::procgen::MeshBuild::positions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="OceanSurface_8cpp.html#af13a775ec8f9718305096294046d798c">tangentX</a>, <a class="el" href="OceanSurface_8cpp.html#ab75310c6096f0734fbd883558aac3af3">tangentZ</a>, <a class="el" href="UnityVegetationScene_8cpp.html#a99108733d00274978a4979dc072bd513">weight</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a7619d9c2373223ad3752c31f1869cd9c" name="a7619d9c2373223ad3752c31f1869cd9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7619d9c2373223ad3752c31f1869cd9c">&#9670;&#160;</a></span>bakeResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::MeshDeformationSession::bakeResult </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Make the current mesh the new restore point and clear undo history. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a0cc91787ca825bead4245acef5ef5016">eve::procgen::MeshBuild::positions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a3f8fa148712f2f0d60db55696b94649f" name="a3f8fa148712f2f0d60db55696b94649f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f8fa148712f2f0d60db55696b94649f">&#9670;&#160;</a></span>clearVertexSelection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::MeshDeformationSession::clearVertexSelection </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clear runtime vertex selection. </p>
+
+<p class="reference">References <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>.</p>
+
+</div>
+</div>
+<a id="af90c6213202e8144abed74a6c32ab487" name="af90c6213202e8144abed74a6c32ab487"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af90c6213202e8144abed74a6c32ab487">&#9670;&#160;</a></span>colliderMeshResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &gt; eve::procgen::MeshDeformationSession::colliderMeshResult </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return an owning current triangle-mesh collider snapshot with configured offset applied. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a0cc91787ca825bead4245acef5ef5016">eve::procgen::MeshBuild::positions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a4ea334aa491b117fa66801cf18e3461e">eve::procgen::MeshBuild::setMeta()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ab0e08947b2ea3f8ed11c39e80a93c145" name="ab0e08947b2ea3f8ed11c39e80a93c145"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0e08947b2ea3f8ed11c39e80a93c145">&#9670;&#160;</a></span>configureColliderRefreshResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::MeshDeformationSession::configureColliderRefreshResult </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>mode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>intervalSeconds</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>offsetX</em> = <code>0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>offsetY</em> = <code>0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>offsetZ</em> = <code>0.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configure collider refresh scheduling and local position offset. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, <a class="el" href="TileConfig_8cpp.html#a40e27a95878bc0a443bac4815628f3e2">offsetX</a>, <a class="el" href="TileConfig_8cpp.html#a577cbd3610eed001754028f74db1dd02">offsetY</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="ac4df9b92175dac44e7b9a4f5ad49ce88" name="ac4df9b92175dac44e7b9a4f5ad49ce88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4df9b92175dac44e7b9a4f5ad49ce88">&#9670;&#160;</a></span>currentMeshResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &gt; eve::procgen::MeshDeformationSession::currentMeshResult </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return an independent owning snapshot of the current mesh. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a81d2637e17649a235efc597cce3b3b70" name="a81d2637e17649a235efc597cce3b3b70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81d2637e17649a235efc597cce3b3b70">&#9670;&#160;</a></span>hasImpactVertexBlocks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::MeshDeformationSession::hasImpactVertexBlocks </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Report whether impact queries currently use a prepared vertex-block index. </p>
+
+</div>
+</div>
+<a id="afa3299147045669d158c5d07c8d81bee" name="afa3299147045669d158c5d07c8d81bee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa3299147045669d158c5d07c8d81bee">&#9670;&#160;</a></span>impactVertexBlockCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::MeshDeformationSession::impactVertexBlockCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the number of non-empty prepared impact blocks. </p>
+
+</div>
+</div>
+<a id="a0b79f275c3583ad0216b3926e99f6c11" name="a0b79f275c3583ad0216b3926e99f6c11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b79f275c3583ad0216b3926e99f6c11">&#9670;&#160;</a></span>initializeResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::MeshDeformationSession::initializeResult </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp;&#160;</td>
+          <td class="paramname"><em>mesh</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace the session with an owning copy of a valid source mesh. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="OceanRenderBindings_8cpp.html#a55139a87ffac9b4f63e8c424b9d090b1">mesh</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>.</p>
+
+</div>
+</div>
+<a id="aa54406e8377501fbee2acd3449c578e8" name="aa54406e8377501fbee2acd3449c578e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa54406e8377501fbee2acd3449c578e8">&#9670;&#160;</a></span>isInitialized()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::MeshDeformationSession::isInitialized </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Report whether the session has been initialized. </p>
+
+</div>
+</div>
+<a id="a920f9665e03272b17ee0e3ee6885844a" name="a920f9665e03272b17ee0e3ee6885844a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a920f9665e03272b17ee0e3ee6885844a">&#9670;&#160;</a></span>manipulateSelectedVerticesResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::MeshDeformationSession::manipulateSelectedVerticesResult </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view&#160;</td>
+          <td class="paramname"><em>mode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>originX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>originY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>originZ</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>directionX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>directionY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>directionZ</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>distance</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply pull, push, or grab to selected vertices as one undoable edit. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mode</td><td>pull, push, or grab.</td></tr>
+    <tr><td class="paramname">originX</td><td>Manipulator origin X. </td></tr>
+    <tr><td class="paramname">originY</td><td>Manipulator origin Y.</td></tr>
+    <tr><td class="paramname">originZ</td><td>Manipulator origin Z. </td></tr>
+    <tr><td class="paramname">directionX</td><td>Grab direction X.</td></tr>
+    <tr><td class="paramname">directionY</td><td>Grab direction Y.</td></tr>
+    <tr><td class="paramname">directionZ</td><td>Grab direction Z. </td></tr>
+    <tr><td class="paramname">distance</td><td>Signed manipulation distance. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#ab0ad02c622f5d76e9fd304107d2031b6">eve::procgen::MeshBuild::getVertexCount()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, <a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a257d17971d743d6d2099c91f5debcbad">moveSelectedVerticesResult()</a>, <a class="el" href="PixelFxActBindings_8cpp.html#aa447eadf0dd03b572890e7574ceee6b5">originX</a>, <a class="el" href="PixelFxActBindings_8cpp.html#a503a8de08ba4029f70f68623d89f25db">originY</a>, <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a0cc91787ca825bead4245acef5ef5016">eve::procgen::MeshBuild::positions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a07d20c966a03f799a8a33370adbcdf8c">selectedVertexCount()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a257d17971d743d6d2099c91f5debcbad" name="a257d17971d743d6d2099c91f5debcbad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a257d17971d743d6d2099c91f5debcbad">&#9670;&#160;</a></span>moveSelectedVerticesResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::MeshDeformationSession::moveSelectedVerticesResult </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Translate selected vertices by a finite axis-gizmo delta as one undoable edit. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#ab0ad02c622f5d76e9fd304107d2031b6">eve::procgen::MeshBuild::getVertexCount()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a0cc91787ca825bead4245acef5ef5016">eve::procgen::MeshBuild::positions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a07d20c966a03f799a8a33370adbcdf8c">selectedVertexCount()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a920f9665e03272b17ee0e3ee6885844a">manipulateSelectedVerticesResult()</a>.</p>
+
+</div>
+</div>
+<a id="a490ec9c41d41924daa8304b8e8af4aa2" name="a490ec9c41d41924daa8304b8e8af4aa2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a490ec9c41d41924daa8304b8e8af4aa2">&#9670;&#160;</a></span>prepareImpactVertexBlocksResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::MeshDeformationSession::prepareImpactVertexBlocksResult </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>divisionsPerAxis</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Build a bounded uniform vertex-block index for repeated high-density impact queries. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="PixelDissolve_8cpp.html#a54b97ff1050cadd7d098531490edc6a1">blocks</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#ab0ad02c622f5d76e9fd304107d2031b6">eve::procgen::MeshBuild::getVertexCount()</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="TimeStop_8cpp.html#a6250b9ea65a63012cee77e4eb1fdb55b">ix</a>, <a class="el" href="TimeStop_8cpp.html#aa3cea7280273797a5beea37a800fbf6a">iy</a>, <a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>, <a class="el" href="GltfImporter_8cpp.html#a909c88a187a1961fa2765ce3b9cecb24">minimum</a>, <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a0cc91787ca825bead4245acef5ef5016">eve::procgen::MeshBuild::positions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="afd26db8e127b18c7e2cddf642f254deb" name="afd26db8e127b18c7e2cddf642f254deb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd26db8e127b18c7e2cddf642f254deb">&#9670;&#160;</a></span>recoverSurfaceResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::MeshDeformationSession::recoverSurfaceResult </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>recoveryRate</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advance elastic recovery using explicit simulation time. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dt</td><td>Non-negative injected step duration. </td></tr>
+    <tr><td class="paramname">recoveryRate</td><td>Positive exponential recovery rate. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Success without adding undo history; invalid input leaves state unchanged. </dd></dl>
+
+<p class="reference">References <a class="el" href="HexTerrain_8cpp.html#a9ac2274b5c433a584adfb0f337eab980">blend</a>, <a class="el" href="Coupling3DStep_8cpp.html#a1e97de47a8a461255d7e9130c8fcdee2">changed</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a0cc91787ca825bead4245acef5ef5016">eve::procgen::MeshBuild::positions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a945a38278595783843ee7ce3ec19cb8f" name="a945a38278595783843ee7ce3ec19cb8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a945a38278595783843ee7ce3ec19cb8f">&#9670;&#160;</a></span>requestColliderRefreshResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::MeshDeformationSession::requestColliderRefreshResult </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Mark a manual or once collider refresh as pending. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="abec7d6887e7f7654765a9bf072c27f8a" name="abec7d6887e7f7654765a9bf072c27f8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abec7d6887e7f7654765a9bf072c27f8a">&#9670;&#160;</a></span>restoreResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::MeshDeformationSession::restoreResult </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restore the initial mesh and clear undo history. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a0cc91787ca825bead4245acef5ef5016">eve::procgen::MeshBuild::positions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a480f3e20399df459b8e16bbfb5edd4ef" name="a480f3e20399df459b8e16bbfb5edd4ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a480f3e20399df459b8e16bbfb5edd4ef">&#9670;&#160;</a></span>revision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint64_t eve::procgen::MeshDeformationSession::revision </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the monotonic state revision. </p>
+
+</div>
+</div>
+<a id="a9b23ecb8385c345392c9f042a2342a8f" name="a9b23ecb8385c345392c9f042a2342a8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b23ecb8385c345392c9f042a2342a8f">&#9670;&#160;</a></span>selectedVertexCenterResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1procgen_1_1MeshVertexSelectionCenter.html">MeshVertexSelectionCenter</a> &gt; eve::procgen::MeshDeformationSession::selectedVertexCenterResult </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the arithmetic center of selected vertices for gizmo adapters. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="OceanRenderBindings_8cpp.html#af66d3611fb0f892ae16c305d1c161642">center</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#ab0ad02c622f5d76e9fd304107d2031b6">eve::procgen::MeshBuild::getVertexCount()</a>, <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a0cc91787ca825bead4245acef5ef5016">eve::procgen::MeshBuild::positions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a07d20c966a03f799a8a33370adbcdf8c">selectedVertexCount()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a07d20c966a03f799a8a33370adbcdf8c" name="a07d20c966a03f799a8a33370adbcdf8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07d20c966a03f799a8a33370adbcdf8c">&#9670;&#160;</a></span>selectedVertexCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::MeshDeformationSession::selectedVertexCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return selected vertex count. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a920f9665e03272b17ee0e3ee6885844a">manipulateSelectedVerticesResult()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a257d17971d743d6d2099c91f5debcbad">moveSelectedVerticesResult()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a9b23ecb8385c345392c9f042a2342a8f">selectedVertexCenterResult()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a6040926d800b7259ceafbf3a6c300510">selectVerticesBoxResult()</a>, and <a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a198469299a05509ff48c2062c81f0528">selectVerticesSphereResult()</a>.</p>
+
+</div>
+</div>
+<a id="a6040926d800b7259ceafbf3a6c300510" name="a6040926d800b7259ceafbf3a6c300510"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6040926d800b7259ceafbf3a6c300510">&#9670;&#160;</a></span>selectVerticesBoxResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt; eve::procgen::MeshDeformationSession::selectVerticesBoxResult </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>minX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>minY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>minZ</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxZ</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>replace</em> = <code>true</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace or extend vertex selection using an axis-aligned world/local-space box. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#ab0ad02c622f5d76e9fd304107d2031b6">eve::procgen::MeshBuild::getVertexCount()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a0cc91787ca825bead4245acef5ef5016">eve::procgen::MeshBuild::positions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a07d20c966a03f799a8a33370adbcdf8c">selectedVertexCount()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>.</p>
+
+</div>
+</div>
+<a id="a198469299a05509ff48c2062c81f0528" name="a198469299a05509ff48c2062c81f0528"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a198469299a05509ff48c2062c81f0528">&#9670;&#160;</a></span>selectVerticesSphereResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; int &gt; eve::procgen::MeshDeformationSession::selectVerticesSphereResult </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>replace</em> = <code>true</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace or extend vertex selection using a world/local-space sphere. </p>
+
+<p class="reference">References <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="OceanSpectrumFrame_8cpp.html#ad034b3e72ac42aaf697313e8b8f355fe">dz</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#ab0ad02c622f5d76e9fd304107d2031b6">eve::procgen::MeshBuild::getVertexCount()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a0cc91787ca825bead4245acef5ef5016">eve::procgen::MeshBuild::positions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="MeleeHit_8cpp.html#a3f67c53b80389c5f53961936edba04c9">radius</a>, <a class="el" href="classeve_1_1procgen_1_1MeshDeformationSession.html#a07d20c966a03f799a8a33370adbcdf8c">selectedVertexCount()</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>.</p>
+
+</div>
+</div>
+<a id="a49a74f47d2a90f188b666eecd61bb132" name="a49a74f47d2a90f188b666eecd61bb132"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49a74f47d2a90f188b666eecd61bb132">&#9670;&#160;</a></span>stepSlimeResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::MeshDeformationSession::stepSlimeResult </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>stiffness</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>damping</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>maxSpeed</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advance deterministic spring-damper Mesh Slime dynamics using injected time. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dt</td><td>Positive simulation step.</td></tr>
+    <tr><td class="paramname">stiffness</td><td>Non-negative equilibrium attraction. </td></tr>
+    <tr><td class="paramname">damping</td><td>Non-negative exponential velocity damping.</td></tr>
+    <tr><td class="paramname">maxSpeed</td><td>Positive velocity bound. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#ab0ad02c622f5d76e9fd304107d2031b6">eve::procgen::MeshBuild::getVertexCount()</a>, <a class="el" href="UnityVegetationScene_8cpp.html#aafd95f8c7a99b9189ede7cdf0871ebe8">index</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="HeightmapMesh_8cpp.html#af3fd42b7427cb742f96e7ec3244fb7cf">positions</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html#a0cc91787ca825bead4245acef5ef5016">eve::procgen::MeshBuild::positions()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, <a class="el" href="CollectBurst_8cpp.html#a6dc6e6f3c75c509ce943163afb5dade7">speed</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="OceanSpectrumFrame_8cpp.html#acdae2484d6ee7eafc48f1fb62fbea1cc">velocity</a>.</p>
+
+</div>
+</div>
+<a id="a848ed99ffdc7054f77b6d9c656e7ec9a" name="a848ed99ffdc7054f77b6d9c656e7ec9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a848ed99ffdc7054f77b6d9c656e7ec9a">&#9670;&#160;</a></span>undoCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::procgen::MeshDeformationSession::undoCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the number of available undo snapshots. </p>
+
+</div>
+</div>
+<a id="a2eeb63bbd624b3e36b3360f2c6af1867" name="a2eeb63bbd624b3e36b3360f2c6af1867"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2eeb63bbd624b3e36b3360f2c6af1867">&#9670;&#160;</a></span>undoResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::procgen::MeshDeformationSession::undoResult </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restore the most recent pre-edit snapshot. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<a id="a5e71c8da5d4973eec52b5d89af77fe27" name="a5e71c8da5d4973eec52b5d89af77fe27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e71c8da5d4973eec52b5d89af77fe27">&#9670;&#160;</a></span>updateColliderRefreshResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; bool &gt; eve::procgen::MeshDeformationSession::updateColliderRefreshResult </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>dt</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advance the refresh scheduler and consume at most one pending refresh. </p>
+
+<p class="reference">References <a class="el" href="OceanSprayBindings_8cpp.html#a03e28be41881b703c836edbfe9b51b17">dt</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a8290b27dc84699ee0c6277056bd61288">eve::PreconditionViolation</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/procgen/mesh/<a class="el" href="MeshDeformationSession_8h.html">MeshDeformationSession.h</a></li>
+<li>src/modules/procgen/mesh/<a class="el" href="MeshDeformationSession_8cpp.html">MeshDeformationSession.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

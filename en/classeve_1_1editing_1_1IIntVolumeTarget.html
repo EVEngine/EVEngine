@@ -1,0 +1,404 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editing::IIntVolumeTarget Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editing.html">editing</a></li><li class="navelem"><a class="el" href="classeve_1_1editing_1_1IIntVolumeTarget.html">IIntVolumeTarget</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="classeve_1_1editing_1_1IIntVolumeTarget-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editing::IIntVolumeTarget Class Reference<span class="mlabels"><span class="mlabel">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Stable capability for sparse integer volumes.  
+ <a href="classeve_1_1editing_1_1IIntVolumeTarget.html#details">More...</a></p>
+
+<p><code>#include &lt;EditingVolume.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::editing::IIntVolumeTarget:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1editing_1_1IIntVolumeTarget.png" usemap="#eve::editing::IIntVolumeTarget_map" alt=""/>
+  <map id="eve::editing::IIntVolumeTarget_map" name="eve::editing::IIntVolumeTarget_map">
+<area href="classeve_1_1voxel__editing_1_1VoxelWorldTarget.html" title="Non-owning authoring adapter from a live voxel world to the volume protocol." alt="eve::voxel_editing::VoxelWorldTarget" shape="rect" coords="0,56,220,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aef048e23ea750bd638a3cbf188ffaf16" id="r_aef048e23ea750bd638a3cbf188ffaf16"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IIntVolumeTarget.html#aef048e23ea750bd638a3cbf188ffaf16">~IIntVolumeTarget</a> ()=default</td></tr>
+<tr class="memdesc:aef048e23ea750bd638a3cbf188ffaf16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases <a class="el" href="classeve_1_1editing_1_1IIntVolumeTarget.html" title="Stable capability for sparse integer volumes.">IIntVolumeTarget</a> resources.  <br /></td></tr>
+<tr class="separator:aef048e23ea750bd638a3cbf188ffaf16"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeaa1f2d7383a745482641a357639a5df" id="r_aeaa1f2d7383a745482641a357639a5df"><td class="memItemLeft" align="right" valign="top">virtual int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IIntVolumeTarget.html#aeaa1f2d7383a745482641a357639a5df">readInt3</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>) const =0</td></tr>
+<tr class="memdesc:aeaa1f2d7383a745482641a357639a5df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads int 3.  <br /></td></tr>
+<tr class="separator:aeaa1f2d7383a745482641a357639a5df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05b37394bdcd8d78569d875dd0088446" id="r_a05b37394bdcd8d78569d875dd0088446"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="namespaceeve_1_1editing.html#a5893855493636af97030d5d777aa2174">FieldWriteStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IIntVolumeTarget.html#a05b37394bdcd8d78569d875dd0088446">writeInt3</a> (int <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, int <a class="el" href="ActionGuidePack_8cpp.html#ab3e6ed577a7c669c19de1f9c1b46c872">z</a>, int <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>)=0</td></tr>
+<tr class="memdesc:a05b37394bdcd8d78569d875dd0088446"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes int 3.  <br /></td></tr>
+<tr class="separator:a05b37394bdcd8d78569d875dd0088446"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd3908032f9036b4be120175618698e7" id="r_acd3908032f9036b4be120175618698e7"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="structeve_1_1editing_1_1EditVolume.html">EditVolume</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IIntVolumeTarget.html#acd3908032f9036b4be120175618698e7">dirtyVolume</a> () const =0</td></tr>
+<tr class="memdesc:acd3908032f9036b4be120175618698e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dirty volume.  <br /></td></tr>
+<tr class="separator:acd3908032f9036b4be120175618698e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64059ee3b2b368b635ea5820de44e654" id="r_a64059ee3b2b368b635ea5820de44e654"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IIntVolumeTarget.html#a64059ee3b2b368b635ea5820de44e654">clearDirtyVolume</a> ()=0</td></tr>
+<tr class="memdesc:a64059ee3b2b368b635ea5820de44e654"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears dirty volume.  <br /></td></tr>
+<tr class="separator:a64059ee3b2b368b635ea5820de44e654"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a1446c5a8046310ac035192e008c892b1" id="r_a1446c5a8046310ac035192e008c892b1"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespaceeve_1_1editing.html#a80e450b5eb4cf0da7c013972cc572568">CapabilityId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editing_1_1IIntVolumeTarget.html#a1446c5a8046310ac035192e008c892b1">editingCapabilityId</a> ()</td></tr>
+<tr class="memdesc:a1446c5a8046310ac035192e008c892b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Editing capability id.  <br /></td></tr>
+<tr class="separator:a1446c5a8046310ac035192e008c892b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Stable capability for sparse integer volumes. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aef048e23ea750bd638a3cbf188ffaf16" name="aef048e23ea750bd638a3cbf188ffaf16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef048e23ea750bd638a3cbf188ffaf16">&#9670;&#160;</a></span>~IIntVolumeTarget()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual eve::editing::IIntVolumeTarget::~IIntVolumeTarget </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Releases <a class="el" href="classeve_1_1editing_1_1IIntVolumeTarget.html" title="Stable capability for sparse integer volumes.">IIntVolumeTarget</a> resources. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a64059ee3b2b368b635ea5820de44e654" name="a64059ee3b2b368b635ea5820de44e654"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64059ee3b2b368b635ea5820de44e654">&#9670;&#160;</a></span>clearDirtyVolume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void eve::editing::IIntVolumeTarget::clearDirtyVolume </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Clears dirty volume. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1voxel__editing_1_1VoxelWorldTarget.html#abc574beed87dbaafcfa3bf47efbe8667">eve::voxel_editing::VoxelWorldTarget</a>.</p>
+
+</div>
+</div>
+<a id="acd3908032f9036b4be120175618698e7" name="acd3908032f9036b4be120175618698e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd3908032f9036b4be120175618698e7">&#9670;&#160;</a></span>dirtyVolume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="structeve_1_1editing_1_1EditVolume.html">EditVolume</a> eve::editing::IIntVolumeTarget::dirtyVolume </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Dirty volume. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1voxel__editing_1_1VoxelWorldTarget.html#a62f119621f7e61dc77b9453465ec398e">eve::voxel_editing::VoxelWorldTarget</a>.</p>
+
+</div>
+</div>
+<a id="a1446c5a8046310ac035192e008c892b1" name="a1446c5a8046310ac035192e008c892b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1446c5a8046310ac035192e008c892b1">&#9670;&#160;</a></span>editingCapabilityId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="namespaceeve_1_1editing.html#a80e450b5eb4cf0da7c013972cc572568">CapabilityId</a> eve::editing::IIntVolumeTarget::editingCapabilityId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Editing capability id. </p>
+<p>Capability id.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1voxel__editing_1_1VoxelWorldTarget.html#aefd80629c2389378436972f36d2a7cab">eve::voxel_editing::VoxelWorldTarget::describe()</a>, and <a class="el" href="classeve_1_1voxel__editing_1_1VoxelWorldTarget.html#af6adaa70e54e1f8e11694a484acc0877">eve::voxel_editing::VoxelWorldTarget::queryCapability()</a>.</p>
+
+</div>
+</div>
+<a id="aeaa1f2d7383a745482641a357639a5df" name="aeaa1f2d7383a745482641a357639a5df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeaa1f2d7383a745482641a357639a5df">&#9670;&#160;</a></span>readInt3()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual int eve::editing::IIntVolumeTarget::readInt3 </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reads int 3. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1voxel__editing_1_1VoxelWorldTarget.html#a3b79334d6945afb88cfe663786cdefe2">eve::voxel_editing::VoxelWorldTarget</a>.</p>
+
+</div>
+</div>
+<a id="a05b37394bdcd8d78569d875dd0088446" name="a05b37394bdcd8d78569d875dd0088446"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05b37394bdcd8d78569d875dd0088446">&#9670;&#160;</a></span>writeInt3()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="namespaceeve_1_1editing.html#a5893855493636af97030d5d777aa2174">FieldWriteStatus</a> eve::editing::IIntVolumeTarget::writeInt3 </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Writes int 3. </p>
+
+<p>Implemented in <a class="el" href="classeve_1_1voxel__editing_1_1VoxelWorldTarget.html#a31d5c24861e3d836933a5d8040f1c9ae">eve::voxel_editing::VoxelWorldTarget</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/modules/editing/<a class="el" href="EditingVolume_8h.html">EditingVolume.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

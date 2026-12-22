@@ -1,0 +1,314 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::stylize::pixelfx::ActRenderSession::State结构体 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize.html">stylize</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1stylize_1_1pixelfx.html">pixelfx</a></li><li class="navelem"><a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRenderSession.html">ActRenderSession</a></li><li class="navelem"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html">State</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-attribs">Public 属性</a> &#124;
+<a href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::stylize::pixelfx::ActRenderSession::State结构体 参考</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State_1_1Hash.html">Hash</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a696d84702400f2bdd04435b5b3617166" id="r_a696d84702400f2bdd04435b5b3617166"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::shared_ptr&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pixels.html">rig::Pixels</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html#a696d84702400f2bdd04435b5b3617166">raster</a> (const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html">rig::AuthoredPose</a> &amp;<a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>)</td></tr>
+<tr class="separator:a696d84702400f2bdd04435b5b3617166"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:a53cf2bed674fa122bf2d2432ffdb773a" id="r_a53cf2bed674fa122bf2d2432ffdb773a"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer.html">rig::Rasterizer</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html#a53cf2bed674fa122bf2d2432ffdb773a">rasterizer</a></td></tr>
+<tr class="separator:a53cf2bed674fa122bf2d2432ffdb773a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51e9d99e29c636f1b1a7580b73390aff" id="r_a51e9d99e29c636f1b1a7580b73390aff"><td class="memItemLeft" align="right" valign="top">std::unordered_map&lt; <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html">rig::AuthoredPose</a>, std::shared_ptr&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pixels.html">rig::Pixels</a> &gt;, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State_1_1Hash.html">Hash</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html#a51e9d99e29c636f1b1a7580b73390aff">entries</a></td></tr>
+<tr class="separator:a51e9d99e29c636f1b1a7580b73390aff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85a43d1cce7de2d50867b2b7a2ea8083" id="r_a85a43d1cce7de2d50867b2b7a2ea8083"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html#a85a43d1cce7de2d50867b2b7a2ea8083">hits</a> = 0</td></tr>
+<tr class="separator:a85a43d1cce7de2d50867b2b7a2ea8083"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c7c929008c2dfc1207e1a4e5173abc6" id="r_a9c7c929008c2dfc1207e1a4e5173abc6"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html#a9c7c929008c2dfc1207e1a4e5173abc6">evaluations</a> = 0</td></tr>
+<tr class="separator:a9c7c929008c2dfc1207e1a4e5173abc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a271af85c291bc4f4d72f12cf0d3ee045" id="r_a271af85c291bc4f4d72f12cf0d3ee045"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html#a271af85c291bc4f4d72f12cf0d3ee045">clears</a> = 0</td></tr>
+<tr class="separator:a271af85c291bc4f4d72f12cf0d3ee045"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a696d84702400f2bdd04435b5b3617166" name="a696d84702400f2bdd04435b5b3617166"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a696d84702400f2bdd04435b5b3617166">&#9670;&#160;</a></span>raster()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::shared_ptr&lt; const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pixels.html">rig::Pixels</a> &gt; &gt; eve::stylize::pixelfx::ActRenderSession::State::raster </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html">rig::AuthoredPose</a> &amp;&#160;</td>
+          <td class="paramname"><em>pose</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html#a271af85c291bc4f4d72f12cf0d3ee045">clears</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html#a51e9d99e29c636f1b1a7580b73390aff">entries</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html#a9c7c929008c2dfc1207e1a4e5173abc6">evaluations</a>, <a class="el" href="RpgDialect_8cpp.html#a7141f237b2648c631ce5b73215683565">found</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html#a85a43d1cce7de2d50867b2b7a2ea8083">hits</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="PrototypeTextures_8cpp.html#a5e97f2110c1b66c571902dda9b85ab54">pixels</a>, <a class="el" href="AudioCapabilities_8cpp.html#ac8f9d11b63bfd0cfb294366658eb7e91">pose</a>, <a class="el" href="namespaceeve_1_1stylize_1_1pixelfx_1_1rig.html#a24ecbea900c45af9b42cd0be4522a2c3">eve::stylize::pixelfx::rig::rasterCacheKey()</a>, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html#a53cf2bed674fa122bf2d2432ffdb773a">rasterizer</a> , 以及 <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">类成员变量说明</h2>
+<a id="a271af85c291bc4f4d72f12cf0d3ee045" name="a271af85c291bc4f4d72f12cf0d3ee045"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a271af85c291bc4f4d72f12cf0d3ee045">&#9670;&#160;</a></span>clears</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::stylize::pixelfx::ActRenderSession::State::clears = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html#a696d84702400f2bdd04435b5b3617166">raster()</a>.</p>
+
+</div>
+</div>
+<a id="a51e9d99e29c636f1b1a7580b73390aff" name="a51e9d99e29c636f1b1a7580b73390aff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51e9d99e29c636f1b1a7580b73390aff">&#9670;&#160;</a></span>entries</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unordered_map&lt;<a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1AuthoredPose.html">rig::AuthoredPose</a>, std::shared_ptr&lt;const <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1rig_1_1Pixels.html">rig::Pixels</a>&gt;, <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State_1_1Hash.html">Hash</a>&gt; eve::stylize::pixelfx::ActRenderSession::State::entries</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html#a696d84702400f2bdd04435b5b3617166">raster()</a>.</p>
+
+</div>
+</div>
+<a id="a9c7c929008c2dfc1207e1a4e5173abc6" name="a9c7c929008c2dfc1207e1a4e5173abc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c7c929008c2dfc1207e1a4e5173abc6">&#9670;&#160;</a></span>evaluations</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::stylize::pixelfx::ActRenderSession::State::evaluations = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html#a696d84702400f2bdd04435b5b3617166">raster()</a>.</p>
+
+</div>
+</div>
+<a id="a85a43d1cce7de2d50867b2b7a2ea8083" name="a85a43d1cce7de2d50867b2b7a2ea8083"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85a43d1cce7de2d50867b2b7a2ea8083">&#9670;&#160;</a></span>hits</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t eve::stylize::pixelfx::ActRenderSession::State::hits = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html#a696d84702400f2bdd04435b5b3617166">raster()</a>.</p>
+
+</div>
+</div>
+<a id="a53cf2bed674fa122bf2d2432ffdb773a" name="a53cf2bed674fa122bf2d2432ffdb773a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53cf2bed674fa122bf2d2432ffdb773a">&#9670;&#160;</a></span>rasterizer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1rig_1_1Rasterizer.html">rig::Rasterizer</a>&gt; eve::stylize::pixelfx::ActRenderSession::State::rasterizer</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="structeve_1_1stylize_1_1pixelfx_1_1ActRenderSession_1_1State.html#a696d84702400f2bdd04435b5b3617166">raster()</a>.</p>
+
+</div>
+</div>
+<hr/>该结构体的文档由以下文件生成:<ul>
+<li>src/modules/stylize/pixelfx/<a class="el" href="ActRuntime_8cpp.html">ActRuntime.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

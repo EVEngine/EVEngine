@@ -1,0 +1,287 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::rpg::StatusChangeEvent Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1rpg.html">rpg</a></li><li class="navelem"><a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html">StatusChangeEvent</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1rpg_1_1StatusChangeEvent-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::rpg::StatusChangeEvent Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>状态生命周期变更事件（施加 / 刷新 / 叠层 / 延长 / 移除 / 到期 / 拒绝）。 与 <a class="el" href="structeve_1_1rpg_1_1StatusTickEvent.html" title="周期性状态触发的 tick 事件。周期效果（period &gt; 0）不会自动修改属性， 而是每个周期产生一个 tick 事件交给上层（脚本或 C++ 结算系统）处理—— 这样伤害/治疗类周期效果可以完整地...">StatusTickEvent</a> 分开：tick 是周期性数值触发，change 是实例结构变化。  
+ <a href="structeve_1_1rpg_1_1StatusChangeEvent.html#details">More...</a></p>
+
+<p><code>#include &lt;StatusTypes.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ab5327c4da0dbffc9e2384ffe72c7e07d" id="r_ab5327c4da0dbffc9e2384ffe72c7e07d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1rpg_1_1ActorEventRef.html">ActorEventRef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html#ab5327c4da0dbffc9e2384ffe72c7e07d">actor</a></td></tr>
+<tr class="separator:ab5327c4da0dbffc9e2384ffe72c7e07d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a68c32bc4a611c76f13723aae57ea507d" id="r_a68c32bc4a611c76f13723aae57ea507d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html#a68c32bc4a611c76f13723aae57ea507d">instanceId</a> = 0</td></tr>
+<tr class="separator:a68c32bc4a611c76f13723aae57ea507d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae20d0df5c6e8888049a5f7e245efad1" id="r_aae20d0df5c6e8888049a5f7e245efad1"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html#aae20d0df5c6e8888049a5f7e245efad1">effectId</a></td></tr>
+<tr class="separator:aae20d0df5c6e8888049a5f7e245efad1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a699065dc81381d8324347b5b488d5426" id="r_a699065dc81381d8324347b5b488d5426"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html#a699065dc81381d8324347b5b488d5426">source</a></td></tr>
+<tr class="separator:a699065dc81381d8324347b5b488d5426"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23a20d18f1352a0dd42582417ae8f4d9" id="r_a23a20d18f1352a0dd42582417ae8f4d9"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html#a23a20d18f1352a0dd42582417ae8f4d9">action</a></td></tr>
+<tr class="separator:a23a20d18f1352a0dd42582417ae8f4d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4e70b13fa501a55c4a9b46d235ee35f" id="r_ab4e70b13fa501a55c4a9b46d235ee35f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html#ab4e70b13fa501a55c4a9b46d235ee35f">stacks</a> = 0</td></tr>
+<tr class="separator:ab4e70b13fa501a55c4a9b46d235ee35f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad398ba51114d0d5aff29ed73866a6b84" id="r_ad398ba51114d0d5aff29ed73866a6b84"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1rpg_1_1StatusChangeEvent.html#ad398ba51114d0d5aff29ed73866a6b84">reason</a></td></tr>
+<tr class="memdesc:ad398ba51114d0d5aff29ed73866a6b84"><td class="mdescLeft">&#160;</td><td class="mdescRight">reject / 自定义条件失败时的说明；其它情况可空  <br /></td></tr>
+<tr class="separator:ad398ba51114d0d5aff29ed73866a6b84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>状态生命周期变更事件（施加 / 刷新 / 叠层 / 延长 / 移除 / 到期 / 拒绝）。 与 <a class="el" href="structeve_1_1rpg_1_1StatusTickEvent.html" title="周期性状态触发的 tick 事件。周期效果（period &gt; 0）不会自动修改属性， 而是每个周期产生一个 tick 事件交给上层（脚本或 C++ 结算系统）处理—— 这样伤害/治疗类周期效果可以完整地...">StatusTickEvent</a> 分开：tick 是周期性数值触发，change 是实例结构变化。 </p>
+<p>action 取值（字符串，便于脚本与扩展）： "apply" | "refresh" | "extend" | "stack" | "remove" | "expire" | "reject" </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a23a20d18f1352a0dd42582417ae8f4d9" name="a23a20d18f1352a0dd42582417ae8f4d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23a20d18f1352a0dd42582417ae8f4d9">&#9670;&#160;</a></span>action</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rpg::StatusChangeEvent::action</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#ab1ddbf3e3383561aa63fa846d4e92b3b">eve::rpg::StatusSystem::update()</a>.</p>
+
+</div>
+</div>
+<a id="ab5327c4da0dbffc9e2384ffe72c7e07d" name="ab5327c4da0dbffc9e2384ffe72c7e07d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5327c4da0dbffc9e2384ffe72c7e07d">&#9670;&#160;</a></span>actor</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1rpg_1_1ActorEventRef.html">ActorEventRef</a> eve::rpg::StatusChangeEvent::actor</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#af4499cbc9cc31d8219a3a5794bea053e">eve::rpg::StatusSystem::apply()</a>, <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#a1ac2d62e8bab246d86e4b498dd18efea">eve::rpg::StatusSystem::remove()</a>, and <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#ab1ddbf3e3383561aa63fa846d4e92b3b">eve::rpg::StatusSystem::update()</a>.</p>
+
+</div>
+</div>
+<a id="aae20d0df5c6e8888049a5f7e245efad1" name="aae20d0df5c6e8888049a5f7e245efad1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae20d0df5c6e8888049a5f7e245efad1">&#9670;&#160;</a></span>effectId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rpg::StatusChangeEvent::effectId</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#ab1ddbf3e3383561aa63fa846d4e92b3b">eve::rpg::StatusSystem::update()</a>.</p>
+
+</div>
+</div>
+<a id="a68c32bc4a611c76f13723aae57ea507d" name="a68c32bc4a611c76f13723aae57ea507d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68c32bc4a611c76f13723aae57ea507d">&#9670;&#160;</a></span>instanceId</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rpg::StatusChangeEvent::instanceId = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#ab1ddbf3e3383561aa63fa846d4e92b3b">eve::rpg::StatusSystem::update()</a>.</p>
+
+</div>
+</div>
+<a id="ad398ba51114d0d5aff29ed73866a6b84" name="ad398ba51114d0d5aff29ed73866a6b84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad398ba51114d0d5aff29ed73866a6b84">&#9670;&#160;</a></span>reason</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rpg::StatusChangeEvent::reason</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>reject / 自定义条件失败时的说明；其它情况可空 </p>
+
+</div>
+</div>
+<a id="a699065dc81381d8324347b5b488d5426" name="a699065dc81381d8324347b5b488d5426"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a699065dc81381d8324347b5b488d5426">&#9670;&#160;</a></span>source</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::rpg::StatusChangeEvent::source</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#ab1ddbf3e3383561aa63fa846d4e92b3b">eve::rpg::StatusSystem::update()</a>.</p>
+
+</div>
+</div>
+<a id="ab4e70b13fa501a55c4a9b46d235ee35f" name="ab4e70b13fa501a55c4a9b46d235ee35f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4e70b13fa501a55c4a9b46d235ee35f">&#9670;&#160;</a></span>stacks</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int eve::rpg::StatusChangeEvent::stacks = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1rpg_1_1StatusSystem.html#ab1ddbf3e3383561aa63fa846d4e92b3b">eve::rpg::StatusSystem::update()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/rpg/<a class="el" href="StatusTypes_8h.html">StatusTypes.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::editor::ActionPreviewProfileStore Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1editor.html">editor</a></li><li class="navelem"><a class="el" href="classeve_1_1editor_1_1ActionPreviewProfileStore.html">ActionPreviewProfileStore</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1editor_1_1ActionPreviewProfileStore-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::editor::ActionPreviewProfileStore Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Disk sidecar store keyed only by stable action AssetGuid.  
+ <a href="classeve_1_1editor_1_1ActionPreviewProfileStore.html#details">More...</a></p>
+
+<p><code>#include &lt;ActionPreviewProfile.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab958604d7dfc4bd8ab26f0104ea45778" id="r_ab958604d7dfc4bd8ab26f0104ea45778"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a817e176557c9bf2fd750d6c9fabd7d18">EVENGINE_API_EDITORS</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionPreviewProfileStore.html#ab958604d7dfc4bd8ab26f0104ea45778">ActionPreviewProfileStore</a> (std::filesystem::path projectRoot)</td></tr>
+<tr class="memdesc:ab958604d7dfc4bd8ab26f0104ea45778"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a store rooted at one project directory retained by value.  <br /></td></tr>
+<tr class="separator:ab958604d7dfc4bd8ab26f0104ea45778"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e76ce6a8a101d5267cf9f12990645e1" id="r_a5e76ce6a8a101d5267cf9f12990645e1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a817e176557c9bf2fd750d6c9fabd7d18">EVENGINE_API_EDITORS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionPreviewProfileStore.html#a5e76ce6a8a101d5267cf9f12990645e1">save</a> (const <a class="el" href="structeve_1_1editor_1_1ActionPreviewProfile.html">ActionPreviewProfile</a> &amp;<a class="el" href="Aurora_8cpp.html#afb74dd2d0b85359d8fa2dbb480067fea">profile</a>) const</td></tr>
+<tr class="memdesc:a5e76ce6a8a101d5267cf9f12990645e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Atomically validate and save one profile under <code>.eve/action-preview</code>.  <br /></td></tr>
+<tr class="separator:a5e76ce6a8a101d5267cf9f12990645e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a02b45c2fec0d8d69d84a64abcfe48198" id="r_a02b45c2fec0d8d69d84a64abcfe48198"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a817e176557c9bf2fd750d6c9fabd7d18">EVENGINE_API_EDITORS</a> <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1ActionPreviewProfile.html">ActionPreviewProfile</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionPreviewProfileStore.html#a02b45c2fec0d8d69d84a64abcfe48198">load</a> (const <a class="el" href="namespaceeve_1_1editor.html#acc02156a7f46022e25968c48ad92852b">AssetGuid</a> &amp;actionAsset) const</td></tr>
+<tr class="memdesc:a02b45c2fec0d8d69d84a64abcfe48198"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load and validate one profile without modifying caller state on failure.  <br /></td></tr>
+<tr class="separator:a02b45c2fec0d8d69d84a64abcfe48198"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4d48f6a20844dc1b91ca784169ad5cb" id="r_ad4d48f6a20844dc1b91ca784169ad5cb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Export_8h.html#a817e176557c9bf2fd750d6c9fabd7d18">EVENGINE_API_EDITORS</a> std::filesystem::path&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1editor_1_1ActionPreviewProfileStore.html#ad4d48f6a20844dc1b91ca784169ad5cb">pathFor</a> (const <a class="el" href="namespaceeve_1_1editor.html#acc02156a7f46022e25968c48ad92852b">AssetGuid</a> &amp;actionAsset) const</td></tr>
+<tr class="memdesc:ad4d48f6a20844dc1b91ca784169ad5cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the stable sidecar path for diagnostics and file watching.  <br /></td></tr>
+<tr class="separator:ad4d48f6a20844dc1b91ca784169ad5cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Disk sidecar store keyed only by stable action AssetGuid. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ab958604d7dfc4bd8ab26f0104ea45778" name="ab958604d7dfc4bd8ab26f0104ea45778"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab958604d7dfc4bd8ab26f0104ea45778">&#9670;&#160;</a></span>ActionPreviewProfileStore()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::editor::ActionPreviewProfileStore::ActionPreviewProfileStore </td>
+          <td>(</td>
+          <td class="paramtype">std::filesystem::path&#160;</td>
+          <td class="paramname"><em>projectRoot</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a store rooted at one project directory retained by value. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a02b45c2fec0d8d69d84a64abcfe48198" name="a02b45c2fec0d8d69d84a64abcfe48198"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02b45c2fec0d8d69d84a64abcfe48198">&#9670;&#160;</a></span>load()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1editor_1_1ActionPreviewProfile.html">ActionPreviewProfile</a> &gt; eve::editor::ActionPreviewProfileStore::load </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editor.html#acc02156a7f46022e25968c48ad92852b">AssetGuid</a> &amp;&#160;</td>
+          <td class="paramname"><em>actionAsset</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Load and validate one profile without modifying caller state on failure. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="classeve_1_1Value.html#a28cbd61fec3de5a669f0cd8b96db34ed">eve::Value::fromJson()</a>, <a class="el" href="structeve_1_1editor_1_1ActionPreviewProfile.html#aa66c4d0d7f6b96fa1ef76c289d13e126">eve::editor::ActionPreviewProfile::fromValue()</a>, <a class="el" href="Evpack_8cpp.html#ad36f085e46e88a0658882f9013d9ed04">input</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a38c300f4fc9ce8a77aad4a30de05cad8">eve::NotFound</a>, <a class="el" href="classeve_1_1editor_1_1ActionPreviewProfileStore.html#ad4d48f6a20844dc1b91ca784169ad5cb">pathFor()</a>, <a class="el" href="Aurora_8cpp.html#afb74dd2d0b85359d8fa2dbb480067fea">profile</a>, <a class="el" href="Plugin_8cpp.html#a14ee39a9a59b08e6fad497e78e450f7e">source</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+</div>
+</div>
+<a id="ad4d48f6a20844dc1b91ca784169ad5cb" name="ad4d48f6a20844dc1b91ca784169ad5cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4d48f6a20844dc1b91ca784169ad5cb">&#9670;&#160;</a></span>pathFor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::filesystem::path eve::editor::ActionPreviewProfileStore::pathFor </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1editor.html#acc02156a7f46022e25968c48ad92852b">AssetGuid</a> &amp;&#160;</td>
+          <td class="paramname"><em>actionAsset</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the stable sidecar path for diagnostics and file watching. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1UuidIdAdapter.html#ae885172aad2787f72ae0f3f66ebfdee5">eve::UuidIdAdapter&lt; Tag &gt;::format()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1editor_1_1ActionPreviewProfileStore.html#a02b45c2fec0d8d69d84a64abcfe48198">load()</a>, and <a class="el" href="classeve_1_1editor_1_1ActionPreviewProfileStore.html#a5e76ce6a8a101d5267cf9f12990645e1">save()</a>.</p>
+
+</div>
+</div>
+<a id="a5e76ce6a8a101d5267cf9f12990645e1" name="a5e76ce6a8a101d5267cf9f12990645e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e76ce6a8a101d5267cf9f12990645e1">&#9670;&#160;</a></span>save()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::editor::ActionPreviewProfileStore::save </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1editor_1_1ActionPreviewProfile.html">ActionPreviewProfile</a> &amp;&#160;</td>
+          <td class="paramname"><em>profile</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Atomically validate and save one profile under <code>.eve/action-preview</code>. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve.html#a3cea6f3c679301cc760563aaacef597fa733d43480c8589b1368e5def6b480415">eve::Applied</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ad7c8c85bf79bbe1b7188497c32c3b0ca">eve::Failed</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="classeve_1_1editor_1_1ActionPreviewProfileStore.html#ad4d48f6a20844dc1b91ca784169ad5cb">pathFor()</a>, <a class="el" href="Aurora_8cpp.html#afb74dd2d0b85359d8fa2dbb480067fea">profile</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/action/editor/<a class="el" href="ActionPreviewProfile_8h.html">ActionPreviewProfile.h</a></li>
+<li>src/modules/action/editor/<a class="el" href="ActionPreviewProfile_8cpp.html">ActionPreviewProfile.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

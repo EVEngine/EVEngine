@@ -1,0 +1,395 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::ui::PcgDraggableWindow Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1ui.html">ui</a></li><li class="navelem"><a class="el" href="classeve_1_1ui_1_1PcgDraggableWindow.html">PcgDraggableWindow</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1ui_1_1PcgDraggableWindow-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::ui::PcgDraggableWindow Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Caller-owned state for Pcg's draggable photo-mode window.  
+ <a href="classeve_1_1ui_1_1PcgDraggableWindow.html#details">More...</a></p>
+
+<p><code>#include &lt;PcgDraggableWindow.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a2765ef9eebd6357c8cdfd50d40624a92" id="r_a2765ef9eebd6357c8cdfd50d40624a92"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgDraggableWindow.html#a2765ef9eebd6357c8cdfd50d40624a92">configure</a> (float <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, float <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>, float <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, float <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, float screenWidth, float screenHeight, float canvasScale)</td></tr>
+<tr class="memdesc:a2765ef9eebd6357c8cdfd50d40624a92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configure geometry and remember the exact reset position atomically.  <br /></td></tr>
+<tr class="separator:a2765ef9eebd6357c8cdfd50d40624a92"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa120a7f9647f8a4c381617e2c0ab46e5" id="r_aa120a7f9647f8a4c381617e2c0ab46e5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgDraggableWindow.html#aa120a7f9647f8a4c381617e2c0ab46e5">drag</a> (float deltaX, float deltaY)</td></tr>
+<tr class="memdesc:aa120a7f9647f8a4c381617e2c0ab46e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply one pointer delta divided by canvas scale and clamp to Pcg bounds.  <br /></td></tr>
+<tr class="separator:aa120a7f9647f8a4c381617e2c0ab46e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adcc882e879132fd5ab0d291b39b5ef3e" id="r_adcc882e879132fd5ab0d291b39b5ef3e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgDraggableWindow.html#adcc882e879132fd5ab0d291b39b5ef3e">pointerDown</a> (bool middleButtonDown) noexcept</td></tr>
+<tr class="memdesc:adcc882e879132fd5ab0d291b39b5ef3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process pointer-down; middleButtonDown restores the initial position.  <br /></td></tr>
+<tr class="separator:adcc882e879132fd5ab0d291b39b5ef3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac909361a8782618201496d60677a987b" id="r_ac909361a8782618201496d60677a987b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1ui.html#a9989b9b50585b899fec6621fdff2fa4a">PcgUiRequestStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgDraggableWindow.html#ac909361a8782618201496d60677a987b">consumeBringToFront</a> () noexcept</td></tr>
+<tr class="memdesc:ac909361a8782618201496d60677a987b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consume the request to move the window to the front.  <br /></td></tr>
+<tr class="separator:ac909361a8782618201496d60677a987b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a10c686358704aa7588dab2f6ae0842" id="r_a3a10c686358704aa7588dab2f6ae0842"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgDraggableWindow.html#a3a10c686358704aa7588dab2f6ae0842">getX</a> () const noexcept</td></tr>
+<tr class="memdesc:a3a10c686358704aa7588dab2f6ae0842"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return current anchored X.  <br /></td></tr>
+<tr class="separator:a3a10c686358704aa7588dab2f6ae0842"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a29b996e5047ce937d0292beae677a12f" id="r_a29b996e5047ce937d0292beae677a12f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1ui_1_1PcgDraggableWindow.html#a29b996e5047ce937d0292beae677a12f">getY</a> () const noexcept</td></tr>
+<tr class="memdesc:a29b996e5047ce937d0292beae677a12f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return current anchored Y.  <br /></td></tr>
+<tr class="separator:a29b996e5047ce937d0292beae677a12f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Caller-owned state for Pcg's draggable photo-mode window. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a2765ef9eebd6357c8cdfd50d40624a92" name="a2765ef9eebd6357c8cdfd50d40624a92"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2765ef9eebd6357c8cdfd50d40624a92">&#9670;&#160;</a></span>configure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::ui::PcgDraggableWindow::configure </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>width</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>height</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>screenWidth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>screenHeight</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>canvasScale</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configure geometry and remember the exact reset position atomically. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="ImageImporter_8cpp.html#adfe1b51744835d88ff3bcd45411d2c53">height</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="AnimClip_8cpp.html#a80d402d10e8341004c0caf10133b80ab">scale</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ImageImporter_8cpp.html#ae951d664b90216c2e6e17442f85ba01c">width</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1ui.html#a38d108b8e90ee17dc2f88975b9981aef">eve::ui::exposePcgDraggableWindowBindings()</a>.</p>
+
+</div>
+</div>
+<a id="ac909361a8782618201496d60677a987b" name="ac909361a8782618201496d60677a987b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac909361a8782618201496d60677a987b">&#9670;&#160;</a></span>consumeBringToFront()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceeve_1_1ui.html#a9989b9b50585b899fec6621fdff2fa4a">PcgUiRequestStatus</a> eve::ui::PcgDraggableWindow::consumeBringToFront </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Consume the request to move the window to the front. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1ui.html#a9989b9b50585b899fec6621fdff2fa4aa6adf97f83acf6453d4a6a4b1070f3754">eve::ui::None</a>, <a class="el" href="namespaceeve_1_1ui.html#a9989b9b50585b899fec6621fdff2fa4aafcdf8a82eba24e303b63b2e49a507ecb">eve::ui::Requested</a>, and <a class="el" href="ProjectIndexGraph_8cpp.html#a346a7d175620f8379f0ce521dc567d9c">value</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1ui.html#a38d108b8e90ee17dc2f88975b9981aef">eve::ui::exposePcgDraggableWindowBindings()</a>.</p>
+
+</div>
+</div>
+<a id="aa120a7f9647f8a4c381617e2c0ab46e5" name="aa120a7f9647f8a4c381617e2c0ab46e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa120a7f9647f8a4c381617e2c0ab46e5">&#9670;&#160;</a></span>drag()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::ui::PcgDraggableWindow::drag </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>deltaX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>deltaY</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Apply one pointer delta divided by canvas scale and clamp to Pcg bounds. </p>
+
+<p class="reference">References <a class="el" href="OceanSpectrumFrame_8cpp.html#a2641fce3670ebce2e79db7c95db36fea">dx</a>, <a class="el" href="Shadow_8cpp.html#a8f461b6142ce8725218813abb23b06a3">dy</a>, <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, <a class="el" href="ActionGuidePack_8cpp.html#af88b946fb90d5f08b5fb740c70e98c10">x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1ui.html#a38d108b8e90ee17dc2f88975b9981aef">eve::ui::exposePcgDraggableWindowBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a3a10c686358704aa7588dab2f6ae0842" name="a3a10c686358704aa7588dab2f6ae0842"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a10c686358704aa7588dab2f6ae0842">&#9670;&#160;</a></span>getX()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui::PcgDraggableWindow::getX </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return current anchored X. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1ui.html#a38d108b8e90ee17dc2f88975b9981aef">eve::ui::exposePcgDraggableWindowBindings()</a>.</p>
+
+</div>
+</div>
+<a id="a29b996e5047ce937d0292beae677a12f" name="a29b996e5047ce937d0292beae677a12f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29b996e5047ce937d0292beae677a12f">&#9670;&#160;</a></span>getY()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::ui::PcgDraggableWindow::getY </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return current anchored Y. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1ui.html#a38d108b8e90ee17dc2f88975b9981aef">eve::ui::exposePcgDraggableWindowBindings()</a>.</p>
+
+</div>
+</div>
+<a id="adcc882e879132fd5ab0d291b39b5ef3e" name="adcc882e879132fd5ab0d291b39b5ef3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adcc882e879132fd5ab0d291b39b5ef3e">&#9670;&#160;</a></span>pointerDown()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::ui::PcgDraggableWindow::pointerDown </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>middleButtonDown</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Process pointer-down; middleButtonDown restores the initial position. </p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1ui.html#a38d108b8e90ee17dc2f88975b9981aef">eve::ui::exposePcgDraggableWindowBindings()</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/ui/<a class="el" href="PcgDraggableWindow_8h.html">PcgDraggableWindow.h</a></li>
+<li>src/modules/ui/<a class="el" href="PcgDraggableWindow_8cpp.html">PcgDraggableWindow.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

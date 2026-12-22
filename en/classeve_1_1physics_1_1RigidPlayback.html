@@ -1,0 +1,560 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::physics::RigidPlayback Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1physics.html">physics</a></li><li class="navelem"><a class="el" href="classeve_1_1physics_1_1RigidPlayback.html">RigidPlayback</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1physics_1_1RigidPlayback-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::physics::RigidPlayback Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Independent clock over a frozen rigid track; no solver, world, renderer or wall clock. @ownership Holds a cheap immutable track copy sharing sample storage, plus value-owned clock state. @thread Mutate each player exclusively; copies may run independently. No callbacks or IO.  
+ <a href="classeve_1_1physics_1_1RigidPlayback.html#details">More...</a></p>
+
+<p><code>#include &lt;RigidPlayback.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a5ecddc94d0786c9924aa856b0c4ab2fb" id="r_a5ecddc94d0786c9924aa856b0c4ab2fb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#a5ecddc94d0786c9924aa856b0c4ab2fb">RigidPlayback</a> (<a class="el" href="classeve_1_1physics_1_1RigidPoseTrack.html">RigidPoseTrack</a> <a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#ae9ac4f5e82f3f47e04f5fa2654e08e74">track</a>)</td></tr>
+<tr class="memdesc:a5ecddc94d0786c9924aa856b0c4ab2fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start at zero, unpaused at rate one; copying the frozen track is constant-time.  <br /></td></tr>
+<tr class="separator:a5ecddc94d0786c9924aa856b0c4ab2fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f28ed1679356a6f0b51be1824deaf3b" id="r_a5f28ed1679356a6f0b51be1824deaf3b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#a5f28ed1679356a6f0b51be1824deaf3b">advance</a> (double elapsedSeconds)</td></tr>
+<tr class="memdesc:a5f28ed1679356a6f0b51be1824deaf3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advance by explicit nonnegative elapsed seconds; failure preserves time.  <br /></td></tr>
+<tr class="separator:a5f28ed1679356a6f0b51be1824deaf3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff4fd6965a8ead81b47a9b543146868e" id="r_aff4fd6965a8ead81b47a9b543146868e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#aff4fd6965a8ead81b47a9b543146868e">seek</a> (double seconds)</td></tr>
+<tr class="memdesc:aff4fd6965a8ead81b47a9b543146868e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seek finite seconds, clamping to both clip endpoints.  <br /></td></tr>
+<tr class="separator:aff4fd6965a8ead81b47a9b543146868e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af61670b22a65bae3fd1bc31f18ce8943" id="r_af61670b22a65bae3fd1bc31f18ce8943"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#af61670b22a65bae3fd1bc31f18ce8943">setRate</a> (double <a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#a7af987c081dafa6078f7c83f42ab32ed">rate</a>)</td></tr>
+<tr class="memdesc:af61670b22a65bae3fd1bc31f18ce8943"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set finite signed speed; zero freezes and negative reverses.  <br /></td></tr>
+<tr class="separator:af61670b22a65bae3fd1bc31f18ce8943"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f7be64c1af7d6d8bd7ab31aaa0f9bb1" id="r_a4f7be64c1af7d6d8bd7ab31aaa0f9bb1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#a4f7be64c1af7d6d8bd7ab31aaa0f9bb1">setWrap</a> (<a class="el" href="namespaceeve_1_1physics.html#a6c799841e16f326682f57f030a17f8c6">BakePlaybackWrap</a> wrap)</td></tr>
+<tr class="memdesc:a4f7be64c1af7d6d8bd7ab31aaa0f9bb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set clamp/loop policy, rejecting unknown values.  <br /></td></tr>
+<tr class="separator:a4f7be64c1af7d6d8bd7ab31aaa0f9bb1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5fce7fc33d03727956ffa32e914d1f37" id="r_a5fce7fc33d03727956ffa32e914d1f37"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#a5fce7fc33d03727956ffa32e914d1f37">setPlacement</a> (<a class="el" href="structeve_1_1physics_1_1BakeRigidPlacement.html">BakeRigidPlacement</a> <a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#a96ad9a4a22bf10600bebd60f13879790">placement</a>)</td></tr>
+<tr class="memdesc:a5fce7fc33d03727956ffa32e914d1f37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set instance placement in track units; planar tracks reject out-of-plane translation/rotation.  <br /></td></tr>
+<tr class="separator:a5fce7fc33d03727956ffa32e914d1f37"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a96ad9a4a22bf10600bebd60f13879790" id="r_a96ad9a4a22bf10600bebd60f13879790"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1physics_1_1BakeRigidPlacement.html">BakeRigidPlacement</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#a96ad9a4a22bf10600bebd60f13879790">placement</a> () const noexcept</td></tr>
+<tr class="memdesc:a96ad9a4a22bf10600bebd60f13879790"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current normalized placement by value.  <br /></td></tr>
+<tr class="separator:a96ad9a4a22bf10600bebd60f13879790"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d7d1067c2fd2679627580c7a53eb860" id="r_a5d7d1067c2fd2679627580c7a53eb860"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#a5d7d1067c2fd2679627580c7a53eb860">setPaused</a> (bool <a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#a1387b1221c244f97598a94e375640599">paused</a>) noexcept</td></tr>
+<tr class="memdesc:a5d7d1067c2fd2679627580c7a53eb860"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pause without modifying time or speed.  <br /></td></tr>
+<tr class="separator:a5d7d1067c2fd2679627580c7a53eb860"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa5bcbd0cf3e352ecf0908474d4a12c75" id="r_aa5bcbd0cf3e352ecf0908474d4a12c75"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#aa5bcbd0cf3e352ecf0908474d4a12c75">time</a> () const noexcept</td></tr>
+<tr class="memdesc:aa5bcbd0cf3e352ecf0908474d4a12c75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current playback time in seconds.  <br /></td></tr>
+<tr class="separator:aa5bcbd0cf3e352ecf0908474d4a12c75"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7af987c081dafa6078f7c83f42ab32ed" id="r_a7af987c081dafa6078f7c83f42ab32ed"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#a7af987c081dafa6078f7c83f42ab32ed">rate</a> () const noexcept</td></tr>
+<tr class="memdesc:a7af987c081dafa6078f7c83f42ab32ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current signed speed.  <br /></td></tr>
+<tr class="separator:a7af987c081dafa6078f7c83f42ab32ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1387b1221c244f97598a94e375640599" id="r_a1387b1221c244f97598a94e375640599"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#a1387b1221c244f97598a94e375640599">paused</a> () const noexcept</td></tr>
+<tr class="memdesc:a1387b1221c244f97598a94e375640599"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this player is paused.  <br /></td></tr>
+<tr class="separator:a1387b1221c244f97598a94e375640599"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abbae6e88882b61698977a100959dd2d2" id="r_abbae6e88882b61698977a100959dd2d2"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#abbae6e88882b61698977a100959dd2d2">duration</a> () const noexcept</td></tr>
+<tr class="memdesc:abbae6e88882b61698977a100959dd2d2"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Duration.html" title="Signed, fixed-resolution simulation duration in nanoseconds.">Duration</a> from the immutable track, the sole duration authority.  <br /></td></tr>
+<tr class="separator:abbae6e88882b61698977a100959dd2d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9ac4f5e82f3f47e04f5fa2654e08e74" id="r_ae9ac4f5e82f3f47e04f5fa2654e08e74"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1physics_1_1RigidPoseTrack.html">RigidPoseTrack</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#ae9ac4f5e82f3f47e04f5fa2654e08e74">track</a> () const</td></tr>
+<tr class="memdesc:ae9ac4f5e82f3f47e04f5fa2654e08e74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a cheap owning copy of the immutable track, valid after player destruction.  <br /></td></tr>
+<tr class="separator:ae9ac4f5e82f3f47e04f5fa2654e08e74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac34fe9c2715b37c7e1557b5a648c8291" id="r_ac34fe9c2715b37c7e1557b5a648c8291"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1RigidTrackPose.html">RigidTrackPose</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#ac34fe9c2715b37c7e1557b5a648c8291">sample</a> (<a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a> <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const</td></tr>
+<tr class="memdesc:ac34fe9c2715b37c7e1557b5a648c8291"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample one persistent identity at this player's current time.  <br /></td></tr>
+<tr class="separator:ac34fe9c2715b37c7e1557b5a648c8291"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Independent clock over a frozen rigid track; no solver, world, renderer or wall clock. @ownership Holds a cheap immutable track copy sharing sample storage, plus value-owned clock state. @thread Mutate each player exclusively; copies may run independently. No callbacks or IO. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a5ecddc94d0786c9924aa856b0c4ab2fb" name="a5ecddc94d0786c9924aa856b0c4ab2fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ecddc94d0786c9924aa856b0c4ab2fb">&#9670;&#160;</a></span>RigidPlayback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::physics::RigidPlayback::RigidPlayback </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1physics_1_1RigidPoseTrack.html">RigidPoseTrack</a>&#160;</td>
+          <td class="paramname"><em>track</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Start at zero, unpaused at rate one; copying the frozen track is constant-time. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a5f28ed1679356a6f0b51be1824deaf3b" name="a5f28ed1679356a6f0b51be1824deaf3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f28ed1679356a6f0b51be1824deaf3b">&#9670;&#160;</a></span>advance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::physics::RigidPlayback::advance </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>elapsedSeconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advance by explicit nonnegative elapsed seconds; failure preserves time. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1physics_1_1BakePlaybackClock.html#a6910fd0773b68d9aee30370c4cbd687c">eve::physics::BakePlaybackClock::advance()</a>, and <a class="el" href="classeve_1_1physics_1_1RigidPoseTrack.html#ae191ca71d16a845ea27e6d0827b4b4bf">eve::physics::RigidPoseTrack::duration()</a>.</p>
+
+</div>
+</div>
+<a id="abbae6e88882b61698977a100959dd2d2" name="abbae6e88882b61698977a100959dd2d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbae6e88882b61698977a100959dd2d2">&#9670;&#160;</a></span>duration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::physics::RigidPlayback::duration </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1Duration.html" title="Signed, fixed-resolution simulation duration in nanoseconds.">Duration</a> from the immutable track, the sole duration authority. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1physics_1_1RigidPoseTrack.html#ae191ca71d16a845ea27e6d0827b4b4bf">eve::physics::RigidPoseTrack::duration()</a>.</p>
+
+</div>
+</div>
+<a id="a1387b1221c244f97598a94e375640599" name="a1387b1221c244f97598a94e375640599"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1387b1221c244f97598a94e375640599">&#9670;&#160;</a></span>paused()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::physics::RigidPlayback::paused </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether this player is paused. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1physics_1_1BakePlaybackClock.html#a202eda3262801bba9500bd133c11a416">eve::physics::BakePlaybackClock::paused()</a>.</p>
+
+</div>
+</div>
+<a id="a96ad9a4a22bf10600bebd60f13879790" name="a96ad9a4a22bf10600bebd60f13879790"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96ad9a4a22bf10600bebd60f13879790">&#9670;&#160;</a></span>placement()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1physics_1_1BakeRigidPlacement.html">BakeRigidPlacement</a> eve::physics::RigidPlayback::placement </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Current normalized placement by value. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1physics_1_1BakeRigidTransform.html#ab31ae045db383c336aac8876d2eeae45">eve::physics::BakeRigidTransform::placement()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#a5fce7fc33d03727956ffa32e914d1f37">setPlacement()</a>.</p>
+
+</div>
+</div>
+<a id="a7af987c081dafa6078f7c83f42ab32ed" name="a7af987c081dafa6078f7c83f42ab32ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7af987c081dafa6078f7c83f42ab32ed">&#9670;&#160;</a></span>rate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::physics::RigidPlayback::rate </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Current signed speed. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1physics_1_1BakePlaybackClock.html#a27139e3bcc1c81f5c9794f1eb2697e1e">eve::physics::BakePlaybackClock::rate()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#af61670b22a65bae3fd1bc31f18ce8943">setRate()</a>.</p>
+
+</div>
+</div>
+<a id="ac34fe9c2715b37c7e1557b5a648c8291" name="ac34fe9c2715b37c7e1557b5a648c8291"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac34fe9c2715b37c7e1557b5a648c8291">&#9670;&#160;</a></span>sample()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1physics_1_1RigidTrackPose.html">RigidTrackPose</a> &gt; eve::physics::RigidPlayback::sample </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve.html#a2cc2fec4f4bc26901dd5e4f2f5891828">PersistentId</a>&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sample one persistent identity at this player's current time. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1physics_1_1BakeRigidTransform.html#ae8606584747b250dd51e507ce6ea18ce">eve::physics::BakeRigidTransform::apply()</a>, <a class="el" href="classeve_1_1physics_1_1RigidPoseTrack.html#a16e319622352b01d24acc422a5d5150d">eve::physics::RigidPoseTrack::sample()</a>, and <a class="el" href="classeve_1_1physics_1_1BakePlaybackClock.html#a6bd19ce42835560d971c6c98acf99f8a">eve::physics::BakePlaybackClock::time()</a>.</p>
+
+</div>
+</div>
+<a id="aff4fd6965a8ead81b47a9b543146868e" name="aff4fd6965a8ead81b47a9b543146868e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff4fd6965a8ead81b47a9b543146868e">&#9670;&#160;</a></span>seek()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::physics::RigidPlayback::seek </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>seconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Seek finite seconds, clamping to both clip endpoints. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1physics_1_1RigidPoseTrack.html#ae191ca71d16a845ea27e6d0827b4b4bf">eve::physics::RigidPoseTrack::duration()</a>, and <a class="el" href="classeve_1_1physics_1_1BakePlaybackClock.html#a38d71c9c0e7844ee12f9b2b386615905">eve::physics::BakePlaybackClock::seek()</a>.</p>
+
+</div>
+</div>
+<a id="a5d7d1067c2fd2679627580c7a53eb860" name="a5d7d1067c2fd2679627580c7a53eb860"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d7d1067c2fd2679627580c7a53eb860">&#9670;&#160;</a></span>setPaused()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::physics::RigidPlayback::setPaused </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>paused</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pause without modifying time or speed. </p>
+
+</div>
+</div>
+<a id="a5fce7fc33d03727956ffa32e914d1f37" name="a5fce7fc33d03727956ffa32e914d1f37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fce7fc33d03727956ffa32e914d1f37">&#9670;&#160;</a></span>setPlacement()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::physics::RigidPlayback::setPlacement </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structeve_1_1physics_1_1BakeRigidPlacement.html">BakeRigidPlacement</a>&#160;</td>
+          <td class="paramname"><em>placement</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set instance placement in track units; planar tracks reject out-of-plane translation/rotation. </p>
+<dl class="section return"><dt>Returns</dt><dd>Checked finite/quaternion admission; failures preserve placement. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#a96ad9a4a22bf10600bebd60f13879790">placement()</a>, <a class="el" href="namespaceeve_1_1physics.html#a067b98fab8ea8ef790c93ff50df06a35a036581ecc53f69750179dce6b67df081">eve::physics::PlanarPixels</a>, <a class="el" href="structeve_1_1physics_1_1BakeRigidPlacement.html#a0d01a7496c40b370efc3d6d6a0f82288">eve::physics::BakeRigidPlacement::rotationX</a>, <a class="el" href="structeve_1_1physics_1_1BakeRigidPlacement.html#ad7fae26658637cfdaf85dd105bb837f6">eve::physics::BakeRigidPlacement::rotationY</a>, <a class="el" href="classeve_1_1physics_1_1BakeRigidTransform.html#a24ac0f92c503a011b7a9cb4bf3af7d82">eve::physics::BakeRigidTransform::set()</a>, <a class="el" href="classeve_1_1physics_1_1RigidPoseTrack.html#a30cd0d111d5a4dae9e3c8151b467f783">eve::physics::RigidPoseTrack::space()</a>, and <a class="el" href="structeve_1_1physics_1_1BakeRigidPlacement.html#a29cc6a01074fae14d91229686b5379d7">eve::physics::BakeRigidPlacement::z</a>.</p>
+
+</div>
+</div>
+<a id="af61670b22a65bae3fd1bc31f18ce8943" name="af61670b22a65bae3fd1bc31f18ce8943"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af61670b22a65bae3fd1bc31f18ce8943">&#9670;&#160;</a></span>setRate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::physics::RigidPlayback::setRate </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rate</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set finite signed speed; zero freezes and negative reverses. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1physics_1_1RigidPlayback.html#a7af987c081dafa6078f7c83f42ab32ed">rate()</a>, and <a class="el" href="classeve_1_1physics_1_1BakePlaybackClock.html#adc03c008cef26d745da183a2f70a0479">eve::physics::BakePlaybackClock::setRate()</a>.</p>
+
+</div>
+</div>
+<a id="a4f7be64c1af7d6d8bd7ab31aaa0f9bb1" name="a4f7be64c1af7d6d8bd7ab31aaa0f9bb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f7be64c1af7d6d8bd7ab31aaa0f9bb1">&#9670;&#160;</a></span>setWrap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; void &gt; eve::physics::RigidPlayback::setWrap </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1physics.html#a6c799841e16f326682f57f030a17f8c6">BakePlaybackWrap</a>&#160;</td>
+          <td class="paramname"><em>wrap</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set clamp/loop policy, rejecting unknown values. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1physics_1_1BakePlaybackClock.html#a6c75e2d9d7f4e2e160624637a7926d8b">eve::physics::BakePlaybackClock::setWrap()</a>.</p>
+
+</div>
+</div>
+<a id="aa5bcbd0cf3e352ecf0908474d4a12c75" name="aa5bcbd0cf3e352ecf0908474d4a12c75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5bcbd0cf3e352ecf0908474d4a12c75">&#9670;&#160;</a></span>time()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::physics::RigidPlayback::time </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Current playback time in seconds. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1physics_1_1BakePlaybackClock.html#a6bd19ce42835560d971c6c98acf99f8a">eve::physics::BakePlaybackClock::time()</a>.</p>
+
+</div>
+</div>
+<a id="ae9ac4f5e82f3f47e04f5fa2654e08e74" name="ae9ac4f5e82f3f47e04f5fa2654e08e74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9ac4f5e82f3f47e04f5fa2654e08e74">&#9670;&#160;</a></span>track()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1physics_1_1RigidPoseTrack.html">RigidPoseTrack</a> eve::physics::RigidPlayback::track </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return a cheap owning copy of the immutable track, valid after player destruction. </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/physics/backend/bake/<a class="el" href="RigidPlayback_8h.html">RigidPlayback.h</a></li>
+<li>src/modules/physics/backend/bake/<a class="el" href="RigidPlayback_8cpp.html">RigidPlayback.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

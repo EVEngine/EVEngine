@@ -1,0 +1,379 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::warship::WarshipDefinition Struct Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1warship.html">warship</a></li><li class="navelem"><a class="el" href="structeve_1_1warship_1_1WarshipDefinition.html">WarshipDefinition</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="structeve_1_1warship_1_1WarshipDefinition-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::warship::WarshipDefinition Struct Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Hull template registered through <a class="el" href="classeve_1_1warship_1_1Warship.html#acfdc82d2e3c03af0b9334393fd4e0ccc" title="Register hull templates from a JSON object or array.">Warship::registerHullsFromJson</a>.  
+ <a href="structeve_1_1warship_1_1WarshipDefinition.html#details">More...</a></p>
+
+<p><code>#include &lt;WarshipTypes.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a50818871f09a3b051f161375d870c2e9" id="r_a50818871f09a3b051f161375d870c2e9"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1warship_1_1WarshipDefinition.html#a50818871f09a3b051f161375d870c2e9">id</a></td></tr>
+<tr class="separator:a50818871f09a3b051f161375d870c2e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1901415de91f15856774e8b970211f39" id="r_a1901415de91f15856774e8b970211f39"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1warship_1_1WarshipDefinition.html#a1901415de91f15856774e8b970211f39">category</a> = <a class="el" href="namespaceeve_1_1warship.html#abc9e71c46361380a3db57171f8b44cb7">kCategoryWarship</a></td></tr>
+<tr class="memdesc:a1901415de91f15856774e8b970211f39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convention: warship / sailship / carrier / starship / custom.  <br /></td></tr>
+<tr class="separator:a1901415de91f15856774e8b970211f39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b5e6bd9723766076b8e952e311b2c76" id="r_a7b5e6bd9723766076b8e952e311b2c76"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1warship_1_1WarshipDefinition.html#a7b5e6bd9723766076b8e952e311b2c76">mobility</a> = <a class="el" href="namespaceeve_1_1warship.html#adce7d0f2cf39ed9f56e6b9cf54e79b23">kMobilitySurface</a></td></tr>
+<tr class="memdesc:a7b5e6bd9723766076b8e952e311b2c76"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1warship_1_1IWarshipMobility.html" title="Pluggable hull mobility (surface / sail / carrier / space / custom).">IWarshipMobility</a> registry name; default surface.  <br /></td></tr>
+<tr class="separator:a7b5e6bd9723766076b8e952e311b2c76"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3fdfeca2ce96a1b1b0d222d24dce4618" id="r_a3fdfeca2ce96a1b1b0d222d24dce4618"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1warship_1_1WarshipDefinition.html#a3fdfeca2ce96a1b1b0d222d24dce4618">length</a> = 120.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:a3fdfeca2ce96a1b1b0d222d24dce4618"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hull length in world units (large relative to typical vehicles).  <br /></td></tr>
+<tr class="separator:a3fdfeca2ce96a1b1b0d222d24dce4618"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c728d4b2fe1a77251f778baa19c66ac" id="r_a9c728d4b2fe1a77251f778baa19c66ac"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1warship_1_1WarshipDefinition.html#a9c728d4b2fe1a77251f778baa19c66ac">beam</a> = 28.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="memdesc:a9c728d4b2fe1a77251f778baa19c66ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hull beam (width) in world units.  <br /></td></tr>
+<tr class="separator:a9c728d4b2fe1a77251f778baa19c66ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe0259fc4c4764c7bfe3770a5e4fc9e4" id="r_abe0259fc4c4764c7bfe3770a5e4fc9e4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1warship_1_1WarshipDefinition.html#abe0259fc4c4764c7bfe3770a5e4fc9e4">maxSpeed</a> = 40.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:abe0259fc4c4764c7bfe3770a5e4fc9e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64ea441c7efb3e300e86653984120627" id="r_a64ea441c7efb3e300e86653984120627"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1warship_1_1WarshipDefinition.html#a64ea441c7efb3e300e86653984120627">accel</a> = 12.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a64ea441c7efb3e300e86653984120627"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff08b09140e9be100cbeb3bba81b8459" id="r_aff08b09140e9be100cbeb3bba81b8459"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1warship_1_1WarshipDefinition.html#aff08b09140e9be100cbeb3bba81b8459">turnRate</a> = 25.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:aff08b09140e9be100cbeb3bba81b8459"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b9c8490355aff2c649cf1dcfbf4387a" id="r_a2b9c8490355aff2c649cf1dcfbf4387a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1warship_1_1WarshipDefinition.html#a2b9c8490355aff2c649cf1dcfbf4387a">maxHealth</a> = 1000.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td></tr>
+<tr class="separator:a2b9c8490355aff2c649cf1dcfbf4387a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a01aaf2378351e9443767a24563494d2a" id="r_a01aaf2378351e9443767a24563494d2a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1warship_1_1CompartmentGrid.html">CompartmentGrid</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1warship_1_1WarshipDefinition.html#a01aaf2378351e9443767a24563494d2a">grid</a></td></tr>
+<tr class="separator:a01aaf2378351e9443767a24563494d2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8abb800611395ab178ebbe6b8faec107" id="r_a8abb800611395ab178ebbe6b8faec107"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1warship_1_1LayoutSeed.html">LayoutSeed</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1warship_1_1WarshipDefinition.html#a8abb800611395ab178ebbe6b8faec107">defaultLayout</a></td></tr>
+<tr class="separator:a8abb800611395ab178ebbe6b8faec107"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a431253bada5f118188c942891fd37f43" id="r_a431253bada5f118188c942891fd37f43"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1warship_1_1WarshipDefinition.html#a431253bada5f118188c942891fd37f43">tags</a></td></tr>
+<tr class="separator:a431253bada5f118188c942891fd37f43"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Hull template registered through <a class="el" href="classeve_1_1warship_1_1Warship.html#acfdc82d2e3c03af0b9334393fd4e0ccc" title="Register hull templates from a JSON object or array.">Warship::registerHullsFromJson</a>. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a64ea441c7efb3e300e86653984120627" name="a64ea441c7efb3e300e86653984120627"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64ea441c7efb3e300e86653984120627">&#9670;&#160;</a></span>accel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::warship::WarshipDefinition::accel = 12.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9c728d4b2fe1a77251f778baa19c66ac" name="a9c728d4b2fe1a77251f778baa19c66ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c728d4b2fe1a77251f778baa19c66ac">&#9670;&#160;</a></span>beam</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::warship::WarshipDefinition::beam = 28.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Hull beam (width) in world units. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1warship_1_1Warship.html#a7bfd2d7cd8871ee31c184a0ccb509394">eve::warship::Warship::newWarship()</a>.</p>
+
+</div>
+</div>
+<a id="a1901415de91f15856774e8b970211f39" name="a1901415de91f15856774e8b970211f39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1901415de91f15856774e8b970211f39">&#9670;&#160;</a></span>category</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::warship::WarshipDefinition::category = <a class="el" href="namespaceeve_1_1warship.html#abc9e71c46361380a3db57171f8b44cb7">kCategoryWarship</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Convention: warship / sailship / carrier / starship / custom. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1warship_1_1Warship.html#ac201f708fac169c704eb1bc0de97451d">eve::warship::Warship::getHullDefinitionCategory()</a>, and <a class="el" href="classeve_1_1warship_1_1Warship.html#a7bfd2d7cd8871ee31c184a0ccb509394">eve::warship::Warship::newWarship()</a>.</p>
+
+</div>
+</div>
+<a id="a8abb800611395ab178ebbe6b8faec107" name="a8abb800611395ab178ebbe6b8faec107"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8abb800611395ab178ebbe6b8faec107">&#9670;&#160;</a></span>defaultLayout</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structeve_1_1warship_1_1LayoutSeed.html">LayoutSeed</a>&gt; eve::warship::WarshipDefinition::defaultLayout</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1warship_1_1Warship.html#a7bfd2d7cd8871ee31c184a0ccb509394">eve::warship::Warship::newWarship()</a>.</p>
+
+</div>
+</div>
+<a id="a01aaf2378351e9443767a24563494d2a" name="a01aaf2378351e9443767a24563494d2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01aaf2378351e9443767a24563494d2a">&#9670;&#160;</a></span>grid</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1warship_1_1CompartmentGrid.html">CompartmentGrid</a> eve::warship::WarshipDefinition::grid</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1warship_1_1Warship.html#a7bfd2d7cd8871ee31c184a0ccb509394">eve::warship::Warship::newWarship()</a>.</p>
+
+</div>
+</div>
+<a id="a50818871f09a3b051f161375d870c2e9" name="a50818871f09a3b051f161375d870c2e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50818871f09a3b051f161375d870c2e9">&#9670;&#160;</a></span>id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::warship::WarshipDefinition::id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1warship_1_1WarshipRegistry.html#a8578ebcdb82dd9f332034efb999fc4f2">eve::warship::WarshipRegistry::loadHullsFromJson()</a>.</p>
+
+</div>
+</div>
+<a id="a3fdfeca2ce96a1b1b0d222d24dce4618" name="a3fdfeca2ce96a1b1b0d222d24dce4618"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3fdfeca2ce96a1b1b0d222d24dce4618">&#9670;&#160;</a></span>length</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::warship::WarshipDefinition::length = 120.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Hull length in world units (large relative to typical vehicles). </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1warship_1_1Warship.html#a7bfd2d7cd8871ee31c184a0ccb509394">eve::warship::Warship::newWarship()</a>.</p>
+
+</div>
+</div>
+<a id="a2b9c8490355aff2c649cf1dcfbf4387a" name="a2b9c8490355aff2c649cf1dcfbf4387a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b9c8490355aff2c649cf1dcfbf4387a">&#9670;&#160;</a></span>maxHealth</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::warship::WarshipDefinition::maxHealth = 1000.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1warship_1_1Warship.html#a7bfd2d7cd8871ee31c184a0ccb509394">eve::warship::Warship::newWarship()</a>.</p>
+
+</div>
+</div>
+<a id="abe0259fc4c4764c7bfe3770a5e4fc9e4" name="abe0259fc4c4764c7bfe3770a5e4fc9e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe0259fc4c4764c7bfe3770a5e4fc9e4">&#9670;&#160;</a></span>maxSpeed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::warship::WarshipDefinition::maxSpeed = 40.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7b5e6bd9723766076b8e952e311b2c76" name="a7b5e6bd9723766076b8e952e311b2c76"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b5e6bd9723766076b8e952e311b2c76">&#9670;&#160;</a></span>mobility</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::warship::WarshipDefinition::mobility = <a class="el" href="namespaceeve_1_1warship.html#adce7d0f2cf39ed9f56e6b9cf54e79b23">kMobilitySurface</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1warship_1_1IWarshipMobility.html" title="Pluggable hull mobility (surface / sail / carrier / space / custom).">IWarshipMobility</a> registry name; default surface. </p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1warship_1_1Warship.html#a701e07f4faf0925e7f3ae7d9e6f173b6">eve::warship::Warship::getHullDefinitionMobility()</a>, and <a class="el" href="classeve_1_1warship_1_1WarshipSystem.html#aa4799d1bc3852664bc99659e16d9d9b1">eve::warship::WarshipSystem::update()</a>.</p>
+
+</div>
+</div>
+<a id="a431253bada5f118188c942891fd37f43" name="a431253bada5f118188c942891fd37f43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a431253bada5f118188c942891fd37f43">&#9670;&#160;</a></span>tags</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::string&gt; eve::warship::WarshipDefinition::tags</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aff08b09140e9be100cbeb3bba81b8459" name="aff08b09140e9be100cbeb3bba81b8459"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff08b09140e9be100cbeb3bba81b8459">&#9670;&#160;</a></span>turnRate</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float eve::warship::WarshipDefinition::turnRate = 25.<a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>src/modules/warship/<a class="el" href="WarshipTypes_8h.html">WarshipTypes.h</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

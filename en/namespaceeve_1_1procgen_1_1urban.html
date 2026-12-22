@@ -1,0 +1,1680 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::procgen::urban Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen.html">procgen</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html">urban</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#typedef-members">Typedefs</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::procgen::urban Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundaryPosition.html">BoundaryPosition</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where a point sits on the polygon boundary: edge <code>edgeIndex</code> at parameter t in [0,1].  <a href="structeve_1_1procgen_1_1urban_1_1BoundaryPosition.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundarySample.html">BoundarySample</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A boundary sample used for field constraints / candidate seeds.  <a href="structeve_1_1procgen_1_1urban_1_1BoundarySample.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1GraphEdge.html">GraphEdge</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Undirected edge of the parcel corner graph.  <a href="structeve_1_1procgen_1_1urban_1_1GraphEdge.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Parcel.html">Parcel</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One parcel: a CCW ring of indices into <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanLayout.html#a3ffed9e11282ae06a12803d73838ecfd">UrbanLayout::corners</a>.  <a href="structeve_1_1procgen_1_1urban_1_1Parcel.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1SplitCandidate.html">SplitCandidate</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Candidate splitting lines for a parcel (paper Section 4.1). Each candidate is a polyline from one boundary point to another, strictly inside otherwise, and verified to split the parcel into two simple polygons.  <a href="structeve_1_1procgen_1_1urban_1_1SplitCandidate.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Street.html">Street</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A street decomposed from the street network graph: consecutive street edges whose included angle is larger than 135° belong to the same street.  <a href="structeve_1_1procgen_1_1urban_1_1Street.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1procgen_1_1urban_1_1UrbanGenerator.html">UrbanGenerator</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hierarchical co-generation of parcels and streets (paper Section 4) plus the global geometric optimization (paper Section 5).  <a href="classeve_1_1procgen_1_1urban_1_1UrbanGenerator.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanLayout.html">UrbanLayout</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Structured urban layout produced by the hierarchical co-generation (paper Section 4) plus the geometric optimization (paper Section 5).  <a href="structeve_1_1procgen_1_1urban_1_1UrbanLayout.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html">UrbanOptions</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">All user-facing controls for the urban generator. Defaults follow the paper (λ=0.3/0.5/0.2, γ=0.75/0.25, τ=0.5, I/L-shaped access, cul-de-sac avoidance on).  <a href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minimal 2D vector used by the urban layout algorithms (paper coordinates).  <a href="structeve_1_1procgen_1_1urban_1_1Vec2.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:a87d21595a43119e7ad3a669c5e526d79" id="r_a87d21595a43119e7ad3a669c5e526d79"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> = std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &gt;</td></tr>
+<tr class="memdesc:a87d21595a43119e7ad3a669c5e526d79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closed polygon ring, stored CCW, without repeating the first point.  <br /></td></tr>
+<tr class="separator:a87d21595a43119e7ad3a669c5e526d79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a28c467007a373b1d611ad53183cb097c" id="r_a28c467007a373b1d611ad53183cb097c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a28c467007a373b1d611ad53183cb097c">Polyline</a> = std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &gt;</td></tr>
+<tr class="memdesc:a28c467007a373b1d611ad53183cb097c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open polyline (e.g. a streamline candidate or a street centerline).  <br /></td></tr>
+<tr class="separator:a28c467007a373b1d611ad53183cb097c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:ae21f4d312383915c3adcbb0bd4c17d69" id="r_ae21f4d312383915c3adcbb0bd4c17d69"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1urban_1_1SplitCandidate.html">SplitCandidate</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ae21f4d312383915c3adcbb0bd4c17d69">generateSplitCandidates</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly, int maxCandidates, double minHalfArea)</td></tr>
+<tr class="memdesc:ae21f4d312383915c3adcbb0bd4c17d69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate candidate streamlines for binary partitioning of <code>poly</code>.  <br /></td></tr>
+<tr class="separator:ae21f4d312383915c3adcbb0bd4c17d69"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2d032dea1baf87ebadcf72801ddbb02" id="r_ab2d032dea1baf87ebadcf72801ddbb02"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ab2d032dea1baf87ebadcf72801ddbb02">signedArea</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly)</td></tr>
+<tr class="memdesc:ab2d032dea1baf87ebadcf72801ddbb02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the raw (possibly negative) signed area of a polygon ring.  <br /></td></tr>
+<tr class="separator:ab2d032dea1baf87ebadcf72801ddbb02"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e3fab6d1b71fff638ed5dd951a5c507" id="r_a1e3fab6d1b71fff638ed5dd951a5c507"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a1e3fab6d1b71fff638ed5dd951a5c507">area</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly)</td></tr>
+<tr class="memdesc:a1e3fab6d1b71fff638ed5dd951a5c507"><td class="mdescLeft">&#160;</td><td class="mdescRight">Absolute polygon area.  <br /></td></tr>
+<tr class="separator:a1e3fab6d1b71fff638ed5dd951a5c507"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada151ac88430c72fd7623362561d3838" id="r_ada151ac88430c72fd7623362561d3838"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ada151ac88430c72fd7623362561d3838">polylineLength</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a28c467007a373b1d611ad53183cb097c">Polyline</a> &amp;pl)</td></tr>
+<tr class="memdesc:ada151ac88430c72fd7623362561d3838"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total length of an open polyline.  <br /></td></tr>
+<tr class="separator:ada151ac88430c72fd7623362561d3838"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0456b279e421c73e09ea3f32ff642f7d" id="r_a0456b279e421c73e09ea3f32ff642f7d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a0456b279e421c73e09ea3f32ff642f7d">centroid</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly)</td></tr>
+<tr class="memdesc:a0456b279e421c73e09ea3f32ff642f7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Centroid (area-weighted) of a simple polygon.  <br /></td></tr>
+<tr class="separator:a0456b279e421c73e09ea3f32ff642f7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa18d6c5770b92f07d70d39b8503005d8" id="r_aa18d6c5770b92f07d70d39b8503005d8"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aa18d6c5770b92f07d70d39b8503005d8">perimeter</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly)</td></tr>
+<tr class="memdesc:aa18d6c5770b92f07d70d39b8503005d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perimeter length of a closed ring.  <br /></td></tr>
+<tr class="separator:aa18d6c5770b92f07d70d39b8503005d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa4d225764791e353de591ea590a05d3" id="r_afa4d225764791e353de591ea590a05d3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#afa4d225764791e353de591ea590a05d3">ensureCCW</a> (<a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly)</td></tr>
+<tr class="memdesc:afa4d225764791e353de591ea590a05d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ensure the ring is CCW (positive signed area); returns whether it was flipped.  <br /></td></tr>
+<tr class="separator:afa4d225764791e353de591ea590a05d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad832d569e30b82063b1bca103bbb1255" id="r_ad832d569e30b82063b1bca103bbb1255"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ad832d569e30b82063b1bca103bbb1255">cleanupRing</a> (<a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly, double eps=1<a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>-9)</td></tr>
+<tr class="memdesc:ad832d569e30b82063b1bca103bbb1255"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove consecutive duplicate points (within <code>eps</code>) and points that create zero spikes.  <br /></td></tr>
+<tr class="separator:ad832d569e30b82063b1bca103bbb1255"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2c7b61d38cda2f8246f70a91d75a0f4c" id="r_a2c7b61d38cda2f8246f70a91d75a0f4c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a2c7b61d38cda2f8246f70a91d75a0f4c">pointInPolygon</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly)</td></tr>
+<tr class="memdesc:a2c7b61d38cda2f8246f70a91d75a0f4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Point-in-polygon test (ray casting; boundary counts as inside).  <br /></td></tr>
+<tr class="separator:a2c7b61d38cda2f8246f70a91d75a0f4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4f86366294c2375da199ee9a8e71c29" id="r_ab4f86366294c2375da199ee9a8e71c29"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ab4f86366294c2375da199ee9a8e71c29">pointOnSegment</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, double eps=1<a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>-9)</td></tr>
+<tr class="memdesc:ab4f86366294c2375da199ee9a8e71c29"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if p lies on segment a-b (within tolerance).  <br /></td></tr>
+<tr class="separator:ab4f86366294c2375da199ee9a8e71c29"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9cd354ae904473265586fd9a1ce7ad23" id="r_a9cd354ae904473265586fd9a1ce7ad23"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a9cd354ae904473265586fd9a1ce7ad23">segmentsIntersect</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:a9cd354ae904473265586fd9a1ce7ad23"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if the open segments a-b and c-d properly cross; <code>out</code> receives the crossing.  <br /></td></tr>
+<tr class="separator:a9cd354ae904473265586fd9a1ce7ad23"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea49479cdf0b5164827feba9faaff74f" id="r_aea49479cdf0b5164827feba9faaff74f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aea49479cdf0b5164827feba9faaff74f">segmentIntersectsPolyline</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a28c467007a373b1d611ad53183cb097c">Polyline</a> &amp;pl)</td></tr>
+<tr class="memdesc:aea49479cdf0b5164827feba9faaff74f"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if a segment crosses any segment of an open polyline (excluding shared endpoints).  <br /></td></tr>
+<tr class="separator:aea49479cdf0b5164827feba9faaff74f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4261ca872ba9ca1c53994478f1a0fd30" id="r_a4261ca872ba9ca1c53994478f1a0fd30"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a4261ca872ba9ca1c53994478f1a0fd30">polylineSelfIntersects</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a28c467007a373b1d611ad53183cb097c">Polyline</a> &amp;pl)</td></tr>
+<tr class="memdesc:a4261ca872ba9ca1c53994478f1a0fd30"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if any two non-adjacent segments of the open polyline cross.  <br /></td></tr>
+<tr class="separator:a4261ca872ba9ca1c53994478f1a0fd30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aad018966c4592f414c1a74ce59fb3a81" id="r_aad018966c4592f414c1a74ce59fb3a81"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aad018966c4592f414c1a74ce59fb3a81">polygonIsSimple</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly)</td></tr>
+<tr class="memdesc:aad018966c4592f414c1a74ce59fb3a81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simple polygon test: no self intersections among non-adjacent ring edges.  <br /></td></tr>
+<tr class="separator:aad018966c4592f414c1a74ce59fb3a81"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a516f53e77bb6feb96e14a67d439db442" id="r_a516f53e77bb6feb96e14a67d439db442"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a516f53e77bb6feb96e14a67d439db442">closestPointOnSegment</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> *<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>)</td></tr>
+<tr class="memdesc:a516f53e77bb6feb96e14a67d439db442"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closest point on segment a-b; returns distance and writes <code>out</code>.  <br /></td></tr>
+<tr class="separator:a516f53e77bb6feb96e14a67d439db442"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aedff4618ddb659465c1b40ff9ba14715" id="r_aedff4618ddb659465c1b40ff9ba14715"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aedff4618ddb659465c1b40ff9ba14715">closestPointOnBoundary</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundaryPosition.html">BoundaryPosition</a> *<a class="el" href="UdpLink_8cpp.html#a5438a597ee291f523ae04a9fe355924f">pos</a>)</td></tr>
+<tr class="memdesc:aedff4618ddb659465c1b40ff9ba14715"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closest point on the polygon boundary; writes edge index + t in [0,1].  <br /></td></tr>
+<tr class="separator:aedff4618ddb659465c1b40ff9ba14715"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3304dcdbbe988bd3d0f36bd178cd8c01" id="r_a3304dcdbbe988bd3d0f36bd178cd8c01"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a3304dcdbbe988bd3d0f36bd178cd8c01">pointAtBoundaryLength</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly, double <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundaryPosition.html">BoundaryPosition</a> *<a class="el" href="UdpLink_8cpp.html#a5438a597ee291f523ae04a9fe355924f">pos</a>)</td></tr>
+<tr class="memdesc:a3304dcdbbe988bd3d0f36bd178cd8c01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interpolate the boundary point at arc length <code>s</code> in [0, perimeter).  <br /></td></tr>
+<tr class="separator:a3304dcdbbe988bd3d0f36bd178cd8c01"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8dd65b3aa133925edeb21aa4ea22068" id="r_aa8dd65b3aa133925edeb21aa4ea22068"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundarySample.html">BoundarySample</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aa8dd65b3aa133925edeb21aa4ea22068">sampleBoundary</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly, int <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>)</td></tr>
+<tr class="memdesc:aa8dd65b3aa133925edeb21aa4ea22068"><td class="mdescLeft">&#160;</td><td class="mdescRight">Uniformly sample the polygon boundary (approx. <code>count</code> samples, at least 8). Samples are ordered along the boundary; each stores the tangent angle in radians.  <br /></td></tr>
+<tr class="separator:aa8dd65b3aa133925edeb21aa4ea22068"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a57abb309067b9017597cbcac070e75" id="r_a2a57abb309067b9017597cbcac070e75"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a2a57abb309067b9017597cbcac070e75">includedAngleDeg</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="memdesc:a2a57abb309067b9017597cbcac070e75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Included angle in degrees at the shared vertex between edge u (prev-&gt;shared) and v (shared-&gt;next), in [0,180].  <br /></td></tr>
+<tr class="separator:a2a57abb309067b9017597cbcac070e75"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afb48057d8291042eb7725783472fc097" id="r_afb48057d8291042eb7725783472fc097"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#afb48057d8291042eb7725783472fc097">isCollinear</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="StarIris_8cpp.html#ac11087972d213af90dea85bbcb6b9490">prev</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;shared, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>)</td></tr>
+<tr class="memdesc:afb48057d8291042eb7725783472fc097"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when two consecutive edges are considered collinear (included angle &gt; 135°).  <br /></td></tr>
+<tr class="separator:afb48057d8291042eb7725783472fc097"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1058b09e86b35bbdf5ade6ee47f6026c" id="r_a1058b09e86b35bbdf5ade6ee47f6026c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a1058b09e86b35bbdf5ade6ee47f6026c">approximatePolygon</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;ring)</td></tr>
+<tr class="memdesc:a1058b09e86b35bbdf5ade6ee47f6026c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simplify a ring to its approximate polygon: consecutive edges with included angle &gt; 135° are merged into a single side (paper Section 3).  <br /></td></tr>
+<tr class="separator:a1058b09e86b35bbdf5ade6ee47f6026c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac16d4fa028bef661f2b7a4d034a1316d" id="r_ac16d4fa028bef661f2b7a4d034a1316d"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ac16d4fa028bef661f2b7a4d034a1316d">shapeIrregularity</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;approxRing, double gammaAngle=0.75, double gammaSide=0.25)</td></tr>
+<tr class="memdesc:ac16d4fa028bef661f2b7a4d034a1316d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shape irregularity metric of Eq. (1) over the <em>approximate</em> polygon: I = γ1·(1/N)·Σ(θi−θ̄)² + γ2·(1/(N·l̄²))·Σ(li−l̄)². Smaller is more regular; 0 for an ideal regular polygon.  <br /></td></tr>
+<tr class="separator:ac16d4fa028bef661f2b7a4d034a1316d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34d6bdce0d20c711a7e25154ea426796" id="r_a34d6bdce0d20c711a7e25154ea426796"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a34d6bdce0d20c711a7e25154ea426796">splitPolygonByPolyline</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly, const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a28c467007a373b1d611ad53183cb097c">Polyline</a> &amp;<a class="el" href="EarthSpike_8cpp.html#a780a64c254a001f0dd4b2d469c227419">split</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundaryPosition.html">BoundaryPosition</a> &amp;posA, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundaryPosition.html">BoundaryPosition</a> &amp;posB, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;outA, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;outB)</td></tr>
+<tr class="memdesc:a34d6bdce0d20c711a7e25154ea426796"><td class="mdescLeft">&#160;</td><td class="mdescRight">Split a CCW simple polygon by a polyline whose endpoints lie on the boundary and whose interior points are strictly inside the polygon. <code>split</code> goes from boundary point A to boundary point B; the two resulting CCW rings are returned in <code>outA</code>/<code>outB</code>. Returns false on degenerate input. Callers verify area constraints afterwards.  <br /></td></tr>
+<tr class="separator:a34d6bdce0d20c711a7e25154ea426796"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d9736e9704f22239d8f17d574a523ce" id="r_a1d9736e9704f22239d8f17d574a523ce"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a1d9736e9704f22239d8f17d574a523ce">validSplit</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly, const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a28c467007a373b1d611ad53183cb097c">Polyline</a> &amp;<a class="el" href="EarthSpike_8cpp.html#a780a64c254a001f0dd4b2d469c227419">split</a>, double minHalfArea, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> *outA, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> *outB, double *fracA)</td></tr>
+<tr class="memdesc:a1d9736e9704f22239d8f17d574a523ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validity of a candidate split: both halves simple, positive area, inside the original.  <br /></td></tr>
+<tr class="separator:a1d9736e9704f22239d8f17d574a523ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34db807d2c8096098c72ff7aaeb64d88" id="r_a34db807d2c8096098c72ff7aaeb64d88"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a34db807d2c8096098c72ff7aaeb64d88">triangulatePolygon</a> (const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;poly, std::vector&lt; int &gt; &amp;outTriangles)</td></tr>
+<tr class="memdesc:a34db807d2c8096098c72ff7aaeb64d88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Triangulate a simple polygon by ear clipping; returns CCW triangles (3*i..3*i+2).  <br /></td></tr>
+<tr class="separator:a34db807d2c8096098c72ff7aaeb64d88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6bdffee1ea1e446d0fac01c99dc02413" id="r_a6bdffee1ea1e446d0fac01c99dc02413"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a6bdffee1ea1e446d0fac01c99dc02413">distanceToSegment</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>)</td></tr>
+<tr class="memdesc:a6bdffee1ea1e446d0fac01c99dc02413"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raster helper: does the pixel-center fall within <code>eps</code> of segment a-b?  <br /></td></tr>
+<tr class="separator:a6bdffee1ea1e446d0fac01c99dc02413"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6752f44e45d06df3d6b22ff8a4394ade" id="r_a6752f44e45d06df3d6b22ff8a4394ade"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a6752f44e45d06df3d6b22ff8a4394ade">parseUrbanOptions</a> (const <a class="el" href="classeve_1_1procgen_1_1Params.html">Params</a> &amp;<a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html">UrbanOptions</a> &amp;opts, std::string &amp;<a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>)</td></tr>
+<tr class="memdesc:a6752f44e45d06df3d6b22ff8a4394ade"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse <a class="el" href="classeve_1_1procgen_1_1Procgen.html" title="Procedural generation module. Phase A: runtime maps (semantic Grid2D → TileLayer)....">Procgen</a> <a class="el" href="classeve_1_1procgen_1_1Params.html" title="Owning, typed generation parameters.">Params</a> into urban generator options. <a class="el" href="classeve_1_1procgen_1_1Params.html" title="Owning, typed generation parameters.">Params</a>: land/landPoints, minParcelArea, targetParcels, maxLevels, lambdaSize, lambdaRegu, lambdaAcce, lambdaOrient, gammaAngle, gammaSide, accessThreshold, shortEdgeFactor, streetWidth, streetPattern, culDeSacAfterLevel, orientation, boundaryStreet, boundaryStreetFraction, dijkstraJunctionWeight, optimize, optimizeIterations.  <br /></td></tr>
+<tr class="separator:a6752f44e45d06df3d6b22ff8a4394ade"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9eb510f21ad772a88e2ccf98c2679ab9" id="r_a9eb510f21ad772a88e2ccf98c2679ab9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a9eb510f21ad772a88e2ccf98c2679ab9">generateUrbanGrid</a> (const <a class="el" href="classeve_1_1procgen_1_1Params.html">Params</a> &amp;<a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>, <a class="el" href="classeve_1_1procgen_1_1Grid2D.html">Grid2D</a> &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, std::string &amp;<a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>)</td></tr>
+<tr class="memdesc:a9eb510f21ad772a88e2ccf98c2679ab9"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1procgen_1_1Grid2D.html" title="Intermediate 2D generation result. cells store semantic ids (see Semantic.h), not tile GIDs — convert...">Grid2D</a> rasterization of the urban layout (<a class="el" href="namespaceeve_1_1procgen_1_1Semantic.html#a331abdb5a6991b65f0ec9912c1f80231">Semantic::Road</a>/Floor/Wall + parcel detail).  <br /></td></tr>
+<tr class="separator:a9eb510f21ad772a88e2ccf98c2679ab9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75d26eb5719d118e963c5d5d644334d1" id="r_a75d26eb5719d118e963c5d5d644334d1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a75d26eb5719d118e963c5d5d644334d1">generateUrbanMesh</a> (const <a class="el" href="classeve_1_1procgen_1_1Params.html">Params</a> &amp;<a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>, <a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp;<a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, std::string &amp;<a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>)</td></tr>
+<tr class="memdesc:a75d26eb5719d118e963c5d5d644334d1"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1procgen_1_1MeshBuild.html" title="CPU triangle mesh from procedural mesh recipes (e.g. marching cubes). Positions/normals are xyz-packe...">MeshBuild</a> of parcel blocks + street ribbons (flat or extruded, Y-up).  <br /></td></tr>
+<tr class="separator:a75d26eb5719d118e963c5d5d644334d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af301f9bb1eb1c47624335220fc320058" id="r_af301f9bb1eb1c47624335220fc320058"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#af301f9bb1eb1c47624335220fc320058">registerUrbanGenerators</a> (<a class="el" href="classeve_1_1procgen_1_1GeneratorRegistry.html">GeneratorRegistry</a> &amp;<a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>)</td></tr>
+<tr class="memdesc:af301f9bb1eb1c47624335220fc320058"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register "urban.parcels" (<a class="el" href="classeve_1_1procgen_1_1Grid2D.html" title="Intermediate 2D generation result. cells store semantic ids (see Semantic.h), not tile GIDs — convert...">Grid2D</a>) and "mesh.urban" (<a class="el" href="classeve_1_1procgen_1_1MeshBuild.html" title="CPU triangle mesh from procedural mesh recipes (e.g. marching cubes). Positions/normals are xyz-packe...">MeshBuild</a>) builtins.  <br /></td></tr>
+<tr class="separator:af301f9bb1eb1c47624335220fc320058"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a025a3c7b2f79a48eddfc74cd183bd297" id="r_a025a3c7b2f79a48eddfc74cd183bd297"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a025a3c7b2f79a48eddfc74cd183bd297">registerUrbanMeshRecipes</a> (<a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html">MeshRecipeRegistry</a> &amp;<a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>)</td></tr>
+<tr class="memdesc:a025a3c7b2f79a48eddfc74cd183bd297"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers urban mesh recipes.  <br /></td></tr>
+<tr class="separator:a025a3c7b2f79a48eddfc74cd183bd297"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a938dc59eecfd5d9068979e8db608287e" id="r_a938dc59eecfd5d9068979e8db608287e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a938dc59eecfd5d9068979e8db608287e">cross</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>)</td></tr>
+<tr class="memdesc:a938dc59eecfd5d9068979e8db608287e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cross.  <br /></td></tr>
+<tr class="separator:a938dc59eecfd5d9068979e8db608287e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a801145dddf90e252b78db277ad210010" id="r_a801145dddf90e252b78db277ad210010"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a801145dddf90e252b78db277ad210010">dot</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>)</td></tr>
+<tr class="memdesc:a801145dddf90e252b78db277ad210010"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dot.  <br /></td></tr>
+<tr class="separator:a801145dddf90e252b78db277ad210010"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba72bdae65fe94e1a63b55322763a96f" id="r_aba72bdae65fe94e1a63b55322763a96f"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aba72bdae65fe94e1a63b55322763a96f">length</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>)</td></tr>
+<tr class="memdesc:aba72bdae65fe94e1a63b55322763a96f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Length.  <br /></td></tr>
+<tr class="separator:aba72bdae65fe94e1a63b55322763a96f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa5a9dbcdb1592daa16984ffb773c83dc" id="r_aa5a9dbcdb1592daa16984ffb773c83dc"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aa5a9dbcdb1592daa16984ffb773c83dc">lengthSq</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>)</td></tr>
+<tr class="memdesc:aa5a9dbcdb1592daa16984ffb773c83dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Length sq.  <br /></td></tr>
+<tr class="separator:aa5a9dbcdb1592daa16984ffb773c83dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e72a289370e7236563fd0efdf389a26" id="r_a7e72a289370e7236563fd0efdf389a26"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a7e72a289370e7236563fd0efdf389a26">normalize</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>)</td></tr>
+<tr class="memdesc:a7e72a289370e7236563fd0efdf389a26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Normalize.  <br /></td></tr>
+<tr class="separator:a7e72a289370e7236563fd0efdf389a26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18037652f594ad233c54287902ff6d65" id="r_a18037652f594ad233c54287902ff6d65"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a18037652f594ad233c54287902ff6d65">perpendicular</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>)</td></tr>
+<tr class="memdesc:a18037652f594ad233c54287902ff6d65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perpendicular.  <br /></td></tr>
+<tr class="separator:a18037652f594ad233c54287902ff6d65"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36623f8fe86aa1a3b74ed96063365c31" id="r_a36623f8fe86aa1a3b74ed96063365c31"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a36623f8fe86aa1a3b74ed96063365c31">distance</a> (const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;<a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>)</td></tr>
+<tr class="memdesc:a36623f8fe86aa1a3b74ed96063365c31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Distance.  <br /></td></tr>
+<tr class="separator:a36623f8fe86aa1a3b74ed96063365c31"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Typedef Documentation</h2>
+<a id="a87d21595a43119e7ad3a669c5e526d79" name="a87d21595a43119e7ad3a669c5e526d79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87d21595a43119e7ad3a669c5e526d79">&#9670;&#160;</a></span>Polygon</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">eve::procgen::urban::Polygon</a> = typedef std::vector&lt;<a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Closed polygon ring, stored CCW, without repeating the first point. </p>
+
+</div>
+</div>
+<a id="a28c467007a373b1d611ad53183cb097c" name="a28c467007a373b1d611ad53183cb097c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28c467007a373b1d611ad53183cb097c">&#9670;&#160;</a></span>Polyline</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a28c467007a373b1d611ad53183cb097c">eve::procgen::urban::Polyline</a> = typedef std::vector&lt;<a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Open polyline (e.g. a streamline candidate or a street centerline). </p>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="a1058b09e86b35bbdf5ade6ee47f6026c" name="a1058b09e86b35bbdf5ade6ee47f6026c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1058b09e86b35bbdf5ade6ee47f6026c">&#9670;&#160;</a></span>approximatePolygon()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> eve::procgen::urban::approximatePolygon </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>ring</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Simplify a ring to its approximate polygon: consecutive edges with included angle &gt; 135° are merged into a single side (paper Section 3). </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ad832d569e30b82063b1bca103bbb1255">cleanupRing()</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#afb48057d8291042eb7725783472fc097">isCollinear()</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, and <a class="el" href="StarIris_8cpp.html#ac11087972d213af90dea85bbcb6b9490">prev</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1urban_1_1UrbanGenerator.html#a9155d7fa6ca680de1c1259b6aec66bda">eve::procgen::urban::UrbanGenerator::generate()</a>.</p>
+
+</div>
+</div>
+<a id="a1e3fab6d1b71fff638ed5dd951a5c507" name="a1e3fab6d1b71fff638ed5dd951a5c507"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e3fab6d1b71fff638ed5dd951a5c507">&#9670;&#160;</a></span>area()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> double eve::procgen::urban::area </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>poly</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Absolute polygon area. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ab2d032dea1baf87ebadcf72801ddbb02">signedArea()</a>.</p>
+
+</div>
+</div>
+<a id="a0456b279e421c73e09ea3f32ff642f7d" name="a0456b279e421c73e09ea3f32ff642f7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0456b279e421c73e09ea3f32ff642f7d">&#9670;&#160;</a></span>centroid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> eve::procgen::urban::centroid </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>poly</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Centroid (area-weighted) of a simple polygon. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a938dc59eecfd5d9068979e8db608287e">cross()</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, and <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>.</p>
+
+</div>
+</div>
+<a id="ad832d569e30b82063b1bca103bbb1255" name="ad832d569e30b82063b1bca103bbb1255"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad832d569e30b82063b1bca103bbb1255">&#9670;&#160;</a></span>cleanupRing()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::urban::cleanupRing </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>poly</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>eps</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Remove consecutive duplicate points (within <code>eps</code>) and points that create zero spikes. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a6bdffee1ea1e446d0fac01c99dc02413">distanceToSegment()</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, and <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a1058b09e86b35bbdf5ade6ee47f6026c">approximatePolygon()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a34d6bdce0d20c711a7e25154ea426796">splitPolygonByPolyline()</a>.</p>
+
+</div>
+</div>
+<a id="aedff4618ddb659465c1b40ff9ba14715" name="aedff4618ddb659465c1b40ff9ba14715"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedff4618ddb659465c1b40ff9ba14715">&#9670;&#160;</a></span>closestPointOnBoundary()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> eve::procgen::urban::closestPointOnBoundary </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>poly</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundaryPosition.html">BoundaryPosition</a> *&#160;</td>
+          <td class="paramname"><em>pos</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Closest point on the polygon boundary; writes edge index + t in [0,1]. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a66017ae0928cf15de1f3cc98b8fd2833">ab</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="TacticsPath_8cpp.html#afb5c888046070dcfd5008e34354b90d6">best</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a801145dddf90e252b78db277ad210010">dot()</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aa5a9dbcdb1592daa16984ffb773c83dc">lengthSq()</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="UdpLink_8cpp.html#a5438a597ee291f523ae04a9fe355924f">pos</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, and <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a1d9736e9704f22239d8f17d574a523ce">validSplit()</a>.</p>
+
+</div>
+</div>
+<a id="a516f53e77bb6feb96e14a67d439db442" name="a516f53e77bb6feb96e14a67d439db442"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a516f53e77bb6feb96e14a67d439db442">&#9670;&#160;</a></span>closestPointOnSegment()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::urban::closestPointOnSegment </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>b</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> *&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Closest point on segment a-b; returns distance and writes <code>out</code>. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a66017ae0928cf15de1f3cc98b8fd2833">ab</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a801145dddf90e252b78db277ad210010">dot()</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aa5a9dbcdb1592daa16984ffb773c83dc">lengthSq()</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, and <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a6bdffee1ea1e446d0fac01c99dc02413">distanceToSegment()</a>.</p>
+
+</div>
+</div>
+<a id="a938dc59eecfd5d9068979e8db608287e" name="a938dc59eecfd5d9068979e8db608287e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a938dc59eecfd5d9068979e8db608287e">&#9670;&#160;</a></span>cross()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::urban::cross </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cross. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, and <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a0456b279e421c73e09ea3f32ff642f7d">centroid()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a9cd354ae904473265586fd9a1ce7ad23">segmentsIntersect()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ac16d4fa028bef661f2b7a4d034a1316d">shapeIrregularity()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ab2d032dea1baf87ebadcf72801ddbb02">signedArea()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a34db807d2c8096098c72ff7aaeb64d88">triangulatePolygon()</a>.</p>
+
+</div>
+</div>
+<a id="a36623f8fe86aa1a3b74ed96063365c31" name="a36623f8fe86aa1a3b74ed96063365c31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36623f8fe86aa1a3b74ed96063365c31">&#9670;&#160;</a></span>distance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::urban::distance </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Distance. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, and <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>.</p>
+
+</div>
+</div>
+<a id="a6bdffee1ea1e446d0fac01c99dc02413" name="a6bdffee1ea1e446d0fac01c99dc02413"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bdffee1ea1e446d0fac01c99dc02413">&#9670;&#160;</a></span>distanceToSegment()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::urban::distanceToSegment </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Raster helper: does the pixel-center fall within <code>eps</code> of segment a-b? </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a516f53e77bb6feb96e14a67d439db442">closestPointOnSegment()</a>, and <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ad832d569e30b82063b1bca103bbb1255">cleanupRing()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a9eb510f21ad772a88e2ccf98c2679ab9">generateUrbanGrid()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a75d26eb5719d118e963c5d5d644334d1">generateUrbanMesh()</a>.</p>
+
+</div>
+</div>
+<a id="a801145dddf90e252b78db277ad210010" name="a801145dddf90e252b78db277ad210010"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a801145dddf90e252b78db277ad210010">&#9670;&#160;</a></span>dot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::urban::dot </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Dot. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, and <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aedff4618ddb659465c1b40ff9ba14715">closestPointOnBoundary()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a516f53e77bb6feb96e14a67d439db442">closestPointOnSegment()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ae21f4d312383915c3adcbb0bd4c17d69">generateSplitCandidates()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a75d26eb5719d118e963c5d5d644334d1">generateUrbanMesh()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a2a57abb309067b9017597cbcac070e75">includedAngleDeg()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aba72bdae65fe94e1a63b55322763a96f">length()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aa5a9dbcdb1592daa16984ffb773c83dc">lengthSq()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ac16d4fa028bef661f2b7a4d034a1316d">shapeIrregularity()</a>.</p>
+
+</div>
+</div>
+<a id="afa4d225764791e353de591ea590a05d3" name="afa4d225764791e353de591ea590a05d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa4d225764791e353de591ea590a05d3">&#9670;&#160;</a></span>ensureCCW()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::urban::ensureCCW </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>poly</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ensure the ring is CCW (positive signed area); returns whether it was flipped. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ab2d032dea1baf87ebadcf72801ddbb02">signedArea()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a6752f44e45d06df3d6b22ff8a4394ade">parseUrbanOptions()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a34d6bdce0d20c711a7e25154ea426796">splitPolygonByPolyline()</a>.</p>
+
+</div>
+</div>
+<a id="ae21f4d312383915c3adcbb0bd4c17d69" name="ae21f4d312383915c3adcbb0bd4c17d69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae21f4d312383915c3adcbb0bd4c17d69">&#9670;&#160;</a></span>generateSplitCandidates()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1urban_1_1SplitCandidate.html">SplitCandidate</a> &gt; eve::procgen::urban::generateSplitCandidates </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>poly</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>maxCandidates</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>minHalfArea</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Generate candidate streamlines for binary partitioning of <code>poly</code>. </p>
+<p>The paper computes ~20 streamlines following the cross-field approach of Yang et al. 2013: a cross field (two orthogonal directions) is aligned with the parcel boundary and smoothed over the interior; hyperstreamlines are traced from boundary seeds until they re-hit the boundary. We discretize the field on a regular grid. When tracing yields too few usable curves (e.g. very thin parcels), straight chords between boundary samples are added as a fallback so the generator always has candidates.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">poly</td><td>CCW simple parcel polygon. </td></tr>
+    <tr><td class="paramname">maxCandidates</td><td>number of candidates to return (paper: ~20). </td></tr>
+    <tr><td class="paramname">minHalfArea</td><td>minimum area of each resulting half (fraction check is internal). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="Grass_8cpp.html#a97ab43f6fd28920a42d987c8fec4afec">area</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1SplitCandidate.html#ab9ce752ca37562b03291772cb6a97e50">eve::procgen::urban::SplitCandidate::areaFrac</a>, <a class="el" href="SceneSearch_8cpp.html#a765113472d084393a071a106c40fefa3">axes</a>, <a class="el" href="Joint2DBindings_8cpp.html#ae10a8406c828c4e67a5a81a81280531f">axis</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="MeshContactBlend_8cpp.html#a3730489561bd51f3885b0f56a7859cb6">centroid</a>, <a class="el" href="ForceBindings_8cpp.html#a846767210ba733f0099ee87ee9fe0837">chord</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a801145dddf90e252b78db277ad210010">dot()</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="Aurora_8cpp.html#a6e107efca7257632b0c3957c1f1ed44a">field</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="SpawnPortal_8cpp.html#a2d2ccab8e4decec9504624872d8c182d">inward</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1SplitCandidate.html#a54a3962aed774266bec4b35916bf4680">eve::procgen::urban::SplitCandidate::line</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a7e72a289370e7236563fd0efdf389a26">normalize()</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aa18d6c5770b92f07d70d39b8503005d8">perimeter()</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aa8dd65b3aa133925edeb21aa4ea22068">sampleBoundary()</a>, <a class="el" href="TileConfig_8cpp.html#a12acf4cc0533ead229b8b9f6c86b7fe6">spacing</a>, <a class="el" href="TreeMesh_8cpp.html#a863c86bdfd96bf9c461846689c2614aa">step</a>, <a class="el" href="PrototypeKit_8cpp.html#ab4ae7205573977222eadd0795db193e2">steps</a>, <a class="el" href="HolyPillar_8cpp.html#aca81c35c21e3a5f7f3a8d24504e76664">theta</a>, <a class="el" href="ModelRenderer_8cpp.html#a6af87187b494e66b82de2561eaa5f93a">tr</a>, <a class="el" href="McpServer_8cpp.html#a28e3c179a86f337095088b3ca02a2b2a">valid</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a1d9736e9704f22239d8f17d574a523ce">validSplit()</a>.</p>
+
+</div>
+</div>
+<a id="a9eb510f21ad772a88e2ccf98c2679ab9" name="a9eb510f21ad772a88e2ccf98c2679ab9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9eb510f21ad772a88e2ccf98c2679ab9">&#9670;&#160;</a></span>generateUrbanGrid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> bool eve::procgen::urban::generateUrbanGrid </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Params.html">Params</a> &amp;&#160;</td>
+          <td class="paramname"><em>params</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1Grid2D.html">Grid2D</a> &amp;&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string &amp;&#160;</td>
+          <td class="paramname"><em>error</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1procgen_1_1Grid2D.html" title="Intermediate 2D generation result. cells store semantic ids (see Semantic.h), not tile GIDs — convert...">Grid2D</a> rasterization of the urban layout (<a class="el" href="namespaceeve_1_1procgen_1_1Semantic.html#a331abdb5a6991b65f0ec9912c1f80231">Semantic::Road</a>/Floor/Wall + parcel detail). </p>
+
+<p class="reference">References <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="MeshContactBlend_8cpp.html#a3730489561bd51f3885b0f56a7859cb6">centroid</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a6bdffee1ea1e446d0fac01c99dc02413">distanceToSegment()</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="namespaceeve_1_1procgen_1_1Semantic.html#a21300f8aa8278b8c7682583c333e2098">eve::procgen::Semantic::Floor</a>, <a class="el" href="classeve_1_1procgen_1_1urban_1_1UrbanGenerator.html#a9155d7fa6ca680de1c1259b6aec66bda">eve::procgen::urban::UrbanGenerator::generate()</a>, <a class="el" href="PixelDissolve_8cpp.html#a1ec39668f933c3372d80623e2779d10f">gx</a>, <a class="el" href="PixelDissolve_8cpp.html#adfb25a27904dcce30a1448ddf10c9d88">gy</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#acef3b6753ac39ad72f4238dbd55b2634">eve::procgen::urban::UrbanOptions::land</a>, <a class="el" href="FloorTextures_8cpp.html#accc3e5dba688a899c37c57e53edddb7f">layout</a>, <a class="el" href="classeve_1_1procgen_1_1urban_1_1UrbanGenerator.html#a613a4163bfa37918599216c5566cc40b">eve::procgen::urban::UrbanGenerator::layout()</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a7e8a685157e13ef0fb8042dd935e88ca">eve::procgen::urban::UrbanOptions::optimize</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="UrbanCrossField_8cpp.html#afc4e3a3e65efe3b49e37f2168bc9295d">ox</a>, <a class="el" href="UrbanCrossField_8cpp.html#a19a570f18d48a461a6e612b886dd2925">oy</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a6752f44e45d06df3d6b22ff8a4394ade">parseUrbanOptions()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a2c7b61d38cda2f8246f70a91d75a0f4c">pointInPolygon()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1Semantic.html#a331abdb5a6991b65f0ec9912c1f80231">eve::procgen::Semantic::Road</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#ac85576d0223bc1de5adc42f5ff6242bf">eve::procgen::urban::UrbanOptions::seed</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a836d55e30a46d3b7d52d8b39c486b42b">eve::procgen::urban::UrbanOptions::streetWidth</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1Semantic.html#a32bc9e2f55b389c403eba34b03af4cf8">eve::procgen::Semantic::Wall</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#af301f9bb1eb1c47624335220fc320058">registerUrbanGenerators()</a>.</p>
+
+</div>
+</div>
+<a id="a75d26eb5719d118e963c5d5d644334d1" name="a75d26eb5719d118e963c5d5d644334d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75d26eb5719d118e963c5d5d644334d1">&#9670;&#160;</a></span>generateUrbanMesh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> bool eve::procgen::urban::generateUrbanMesh </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Params.html">Params</a> &amp;&#160;</td>
+          <td class="paramname"><em>params</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1MeshBuild.html">MeshBuild</a> &amp;&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string &amp;&#160;</td>
+          <td class="paramname"><em>error</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1procgen_1_1MeshBuild.html" title="CPU triangle mesh from procedural mesh recipes (e.g. marching cubes). Positions/normals are xyz-packe...">MeshBuild</a> of parcel blocks + street ribbons (flat or extruded, Y-up). </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="RPGSpawnPreview_8cpp.html#af13eda228473de95f668c3950d5e74cf">base</a>, <a class="el" href="WorldAnchorProjection_8cpp.html#a37c03c265e1d827465e655cfcc52976b">bottom</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="OceanRenderBindings_8cpp.html#af66d3611fb0f892ae16c305d1c161642">center</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanLayout.html#a8e2a1c509d9e72ae9b19c6a4d1573aeb">eve::procgen::urban::UrbanLayout::clear()</a>, <a class="el" href="MotionScriptBindings_8cpp.html#a1a84225f3145cc3b31dc8cb04acb1d35">colors</a>, <a class="el" href="ScriptStructure_8cpp.html#ac5576b929fdb34318247315900441b69">column</a>, <a class="el" href="TileConfig_8cpp.html#a341d2f00089fffc71eb6dbfd29f56c89">columns</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="TreeMesh_8cpp.html#ad8763533b7c9fc0f7c4dd1918d79df84">dir</a>, <a class="el" href="RoadTraffic_8cpp.html#a4b9956599f8dd2747a3d305df5cfe8b6">direction</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a6bdffee1ea1e446d0fac01c99dc02413">distanceToSegment()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a801145dddf90e252b78db277ad210010">dot()</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="ScriptStructure_8cpp.html#aca05b1afbbe1c83cf087b49df03c441a">end</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="GraphicsParticles_8cpp.html#a045f1a4a0e96607483a57a248082aea3">firstVertex</a>, <a class="el" href="Freeze_8cpp.html#af65dfb764f1f675c93f027fa5fb27f3d">floor</a>, <a class="el" href="GpuGraph_8cpp.html#aaae841ffb46b13fecc7328d10de4a9f6">g</a>, <a class="el" href="classeve_1_1procgen_1_1urban_1_1UrbanGenerator.html#a9155d7fa6ca680de1c1259b6aec66bda">eve::procgen::urban::UrbanGenerator::generate()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="SpawnPortal_8cpp.html#a2d2ccab8e4decec9504624872d8c182d">inward</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="Storm_8cpp.html#aefe12a663a66f84ab21f97ccf78421e1">l0</a>, <a class="el" href="Storm_8cpp.html#ad7a541093aca44890413459c6248db6c">l1</a>, <a class="el" href="FloorTextures_8cpp.html#accc3e5dba688a899c37c57e53edddb7f">layout</a>, <a class="el" href="classeve_1_1procgen_1_1urban_1_1UrbanGenerator.html#a613a4163bfa37918599216c5566cc40b">eve::procgen::urban::UrbanGenerator::layout()</a>, <a class="el" href="HexSphereMesh_8cpp.html#a4aec083086e51d216483397c15f1518c">left</a>, <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>, <a class="el" href="Freeze_8cpp.html#a639ac857fceb50a9cc69a8c138943b6e">lit</a>, <a class="el" href="ActionGuidePack_8cpp.html#ac92982379801b37a18b5ef8cccba0e6b">m</a>, <a class="el" href="AnimSmr_8cpp.html#a50cb91e41ad7e1631895177b9ce32457">mid</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="VoidOrb_8cpp.html#abfc275fb52656acdce57b5d04e251e2d">noise</a>, <a class="el" href="ModelRenderer_8cpp.html#a7fc298ed6f70a0822720769c13216978">normal</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a7e72a289370e7236563fd0efdf389a26">normalize()</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a74d17801d3876700834f1b5eca4605f7">nx</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a9c79b33ae8c9c2a5388a32077d5eed37">ny</a>, <a class="el" href="CaveSurfaceReactivity_8cpp.html#a8c50d0e8d34556fe8e48394c315c12fd">nz</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="FloorTextures_8cpp.html#ac92a942e4a459af30d01ef0fc9c7f2ec">palette</a>, <a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a6752f44e45d06df3d6b22ff8a4394ade">parseUrbanOptions()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a18037652f594ad233c54287902ff6d65">perpendicular()</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a880a49112fedae68e714341a9a082fb6">r</a>, <a class="el" href="BigExplosion_8cpp.html#a841f345f68027c3c53125c1d848ad1f8">r0</a>, <a class="el" href="BigExplosion_8cpp.html#a636240abcfe01b37aedcf389075c0916">r1</a>, <a class="el" href="HexSphereMesh_8cpp.html#a693f5ccb2102b8c2a7eb23cbb1e337bc">right</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#ac85576d0223bc1de5adc42f5ff6242bf">eve::procgen::urban::UrbanOptions::seed</a>, <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, <a class="el" href="ActionTimelineWidget_8cpp.html#a49e8e0531d987839917d88f5cfa8385f">start</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a836d55e30a46d3b7d52d8b39c486b42b">eve::procgen::urban::UrbanOptions::streetWidth</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, <a class="el" href="AnimSmr_8cpp.html#a1c9d70cc647795cd9a3a01cca5005e15">tip</a>, <a class="el" href="devtools_2Snapshot_8cpp.html#a8f53a853d53616e68dce5e5688ea3311">top</a>, <a class="el" href="LightningStrike_8cpp.html#ad7cac446e43c98bdafd1146ef06963b7">tree</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a34db807d2c8096098c72ff7aaeb64d88">triangulatePolygon()</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>, <a class="el" href="BluntHit_8cpp.html#a2986f962fb3dad51f0477763584c3e8c">warm</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#af09c8231410c1045a3f1f38840c4fed8">eve::procgen::urban::Vec2::x</a>, and <a class="el" href="ActionGuidePack_8cpp.html#ab927965981178aa1fba979a37168db2a">y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a025a3c7b2f79a48eddfc74cd183bd297">registerUrbanMeshRecipes()</a>.</p>
+
+</div>
+</div>
+<a id="a2a57abb309067b9017597cbcac070e75" name="a2a57abb309067b9017597cbcac070e75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a57abb309067b9017597cbcac070e75">&#9670;&#160;</a></span>includedAngleDeg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::urban::includedAngleDeg </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>u</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>v</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Included angle in degrees at the shared vertex between edge u (prev-&gt;shared) and v (shared-&gt;next), in [0,180]. </p>
+
+<p class="reference">References <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a801145dddf90e252b78db277ad210010">dot()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a7e72a289370e7236563fd0efdf389a26">normalize()</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#afb48057d8291042eb7725783472fc097">isCollinear()</a>.</p>
+
+</div>
+</div>
+<a id="afb48057d8291042eb7725783472fc097" name="afb48057d8291042eb7725783472fc097"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb48057d8291042eb7725783472fc097">&#9670;&#160;</a></span>isCollinear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::urban::isCollinear </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>prev</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>shared</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>next</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True when two consecutive edges are considered collinear (included angle &gt; 135°). </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a2a57abb309067b9017597cbcac070e75">includedAngleDeg()</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, and <a class="el" href="StarIris_8cpp.html#ac11087972d213af90dea85bbcb6b9490">prev</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a1058b09e86b35bbdf5ade6ee47f6026c">approximatePolygon()</a>.</p>
+
+</div>
+</div>
+<a id="aba72bdae65fe94e1a63b55322763a96f" name="aba72bdae65fe94e1a63b55322763a96f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba72bdae65fe94e1a63b55322763a96f">&#9670;&#160;</a></span>length()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::urban::length </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>a</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Length. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a801145dddf90e252b78db277ad210010">dot()</a>.</p>
+
+</div>
+</div>
+<a id="aa5a9dbcdb1592daa16984ffb773c83dc" name="aa5a9dbcdb1592daa16984ffb773c83dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5a9dbcdb1592daa16984ffb773c83dc">&#9670;&#160;</a></span>lengthSq()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::urban::lengthSq </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>a</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Length sq. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a801145dddf90e252b78db277ad210010">dot()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aedff4618ddb659465c1b40ff9ba14715">closestPointOnBoundary()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a516f53e77bb6feb96e14a67d439db442">closestPointOnSegment()</a>.</p>
+
+</div>
+</div>
+<a id="a7e72a289370e7236563fd0efdf389a26" name="a7e72a289370e7236563fd0efdf389a26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e72a289370e7236563fd0efdf389a26">&#9670;&#160;</a></span>normalize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> eve::procgen::urban::normalize </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>a</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Normalize. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, and <a class="el" href="Joint2DBindings_8cpp.html#a6150639f5295064e97e299a9206d16b1">length</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ae21f4d312383915c3adcbb0bd4c17d69">generateSplitCandidates()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a75d26eb5719d118e963c5d5d644334d1">generateUrbanMesh()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a2a57abb309067b9017597cbcac070e75">includedAngleDeg()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aa8dd65b3aa133925edeb21aa4ea22068">sampleBoundary()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ac16d4fa028bef661f2b7a4d034a1316d">shapeIrregularity()</a>.</p>
+
+</div>
+</div>
+<a id="a6752f44e45d06df3d6b22ff8a4394ade" name="a6752f44e45d06df3d6b22ff8a4394ade"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6752f44e45d06df3d6b22ff8a4394ade">&#9670;&#160;</a></span>parseUrbanOptions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::urban::parseUrbanOptions </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1procgen_1_1Params.html">Params</a> &amp;&#160;</td>
+          <td class="paramname"><em>params</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html">UrbanOptions</a> &amp;&#160;</td>
+          <td class="paramname"><em>opts</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string &amp;&#160;</td>
+          <td class="paramname"><em>error</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Parse <a class="el" href="classeve_1_1procgen_1_1Procgen.html" title="Procedural generation module. Phase A: runtime maps (semantic Grid2D → TileLayer)....">Procgen</a> <a class="el" href="classeve_1_1procgen_1_1Params.html" title="Owning, typed generation parameters.">Params</a> into urban generator options. <a class="el" href="classeve_1_1procgen_1_1Params.html" title="Owning, typed generation parameters.">Params</a>: land/landPoints, minParcelArea, targetParcels, maxLevels, lambdaSize, lambdaRegu, lambdaAcce, lambdaOrient, gammaAngle, gammaSide, accessThreshold, shortEdgeFactor, streetWidth, streetPattern, culDeSacAfterLevel, orientation, boundaryStreet, boundaryStreetFraction, dijkstraJunctionWeight, optimize, optimizeIterations. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#ab8e600fb90e4e3342de20b819d5042fb">eve::procgen::urban::UrbanOptions::accessThreshold</a>, <a class="el" href="TacticsPersistence_8cpp.html#a6fadcdd4a0e09de09ca6655720918281">boundary</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a5f7f92b8870e556853d1290c8e913cca">eve::procgen::urban::UrbanOptions::boundaryStreetFraction</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a7c1cd99fbf7423462069d3afc16eddf9">eve::procgen::urban::UrbanOptions::boundaryStreetMode</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a8e81a387c59f405cce2f846244a97957">eve::procgen::urban::UrbanOptions::culDeSacAfterLevel</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#ac735043c798628d2fcc758e34721c44a">eve::procgen::urban::UrbanOptions::dijkstraJunctionWeight</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#afa4d225764791e353de591ea590a05d3">ensureCCW()</a>, <a class="el" href="Package_8cpp.html#a8c94119e5bd6fbde0680ef83f01c9685">error</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a321d507dbe940f88b59061b83e22bdc1">eve::procgen::urban::UrbanOptions::gammaAngle</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a18fbfe2b96c3fb7014d4a34783a0dc11">eve::procgen::urban::UrbanOptions::gammaSide</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#afef851151e00da5e0f206629558a49ab">eve::procgen::urban::UrbanOptions::lambdaAcce</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a15828969dd1d68ae6e43a596a7188e66">eve::procgen::urban::UrbanOptions::lambdaOrient</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a8d4b406971bcaaaf9c22fe0dee5608e4">eve::procgen::urban::UrbanOptions::lambdaRegu</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#afff0c793b5a8dcf212806c6ddd045629">eve::procgen::urban::UrbanOptions::lambdaSize</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#acef3b6753ac39ad72f4238dbd55b2634">eve::procgen::urban::UrbanOptions::land</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a98bec70b8be57a57765582120845725a">eve::procgen::urban::UrbanOptions::maxLevels</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a8f6b17f86915de3e6244f2c2826cec4f">eve::procgen::urban::UrbanOptions::minParcelArea</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a646d9d5dd64ff90165855d618491f870">eve::procgen::urban::UrbanOptions::optClose</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a7e8a685157e13ef0fb8042dd935e88ca">eve::procgen::urban::UrbanOptions::optimize</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#ab52df1d46a214ec653c6b2eeb09ffdb5">eve::procgen::urban::UrbanOptions::optimizeIterations</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a5bd8e192b1cdfc9e6f8d39983efc6f5f">eve::procgen::urban::UrbanOptions::optJunc</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a8eda3e61535831fa7b4b430158078232">eve::procgen::urban::UrbanOptions::optRegu</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a6bc20035e62aae5bd8c5de9161a29aab">eve::procgen::urban::UrbanOptions::optSide</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a531c12570b251827f7a0912b754870b4">eve::procgen::urban::UrbanOptions::optStre</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a18d74adc3f8fe61d4b0b59f5dfbd3030">eve::procgen::urban::UrbanOptions::orientation</a>, <a class="el" href="McpRecipeTools_8cpp.html#adebd01bfaa3c95a7128a5a0abb545c0d">params</a>, <a class="el" href="FloorTextures_8cpp.html#a669f8ab7db52dfe7888fccf6a0e20f1e">pattern</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#ac85576d0223bc1de5adc42f5ff6242bf">eve::procgen::urban::UrbanOptions::seed</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a47be59cdcb5cdf5348256d51eea90603">eve::procgen::urban::UrbanOptions::shortEdgeFactor</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a1e4699f9d35d50dd4d08b41d61cbc7ab">eve::procgen::urban::UrbanOptions::streetPattern</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a836d55e30a46d3b7d52d8b39c486b42b">eve::procgen::urban::UrbanOptions::streetWidth</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1UrbanOptions.html#a0bbe1915bdc66f3225b2a09231870791">eve::procgen::urban::UrbanOptions::targetParcels</a>, and <a class="el" href="AnimClip_8cpp.html#a56eca241e2896b9f57a79589e76fd24b">w</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a9eb510f21ad772a88e2ccf98c2679ab9">generateUrbanGrid()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a75d26eb5719d118e963c5d5d644334d1">generateUrbanMesh()</a>.</p>
+
+</div>
+</div>
+<a id="aa18d6c5770b92f07d70d39b8503005d8" name="aa18d6c5770b92f07d70d39b8503005d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa18d6c5770b92f07d70d39b8503005d8">&#9670;&#160;</a></span>perimeter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::urban::perimeter </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>poly</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Perimeter length of a closed ring. </p>
+
+<p class="reference">References <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, and <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ae21f4d312383915c3adcbb0bd4c17d69">generateSplitCandidates()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a3304dcdbbe988bd3d0f36bd178cd8c01">pointAtBoundaryLength()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aa8dd65b3aa133925edeb21aa4ea22068">sampleBoundary()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a1d9736e9704f22239d8f17d574a523ce">validSplit()</a>.</p>
+
+</div>
+</div>
+<a id="a18037652f594ad233c54287902ff6d65" name="a18037652f594ad233c54287902ff6d65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18037652f594ad233c54287902ff6d65">&#9670;&#160;</a></span>perpendicular()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> eve::procgen::urban::perpendicular </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>a</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Perpendicular. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, and <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html#a97fb26efadd0532cee95a1519f16cd40">eve::procgen::urban::Vec2::y</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a75d26eb5719d118e963c5d5d644334d1">generateUrbanMesh()</a>.</p>
+
+</div>
+</div>
+<a id="a3304dcdbbe988bd3d0f36bd178cd8c01" name="a3304dcdbbe988bd3d0f36bd178cd8c01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3304dcdbbe988bd3d0f36bd178cd8c01">&#9670;&#160;</a></span>pointAtBoundaryLength()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> eve::procgen::urban::pointAtBoundaryLength </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>poly</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>s</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundaryPosition.html">BoundaryPosition</a> *&#160;</td>
+          <td class="paramname"><em>pos</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Interpolate the boundary point at arc length <code>s</code> in [0, perimeter). </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="ArcaneMissiles_8cpp.html#a3f5829fb406b1eb98443802e65c97fc5">acc</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aa18d6c5770b92f07d70d39b8503005d8">perimeter()</a>, <a class="el" href="UdpLink_8cpp.html#a5438a597ee291f523ae04a9fe355924f">pos</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, and <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aa8dd65b3aa133925edeb21aa4ea22068">sampleBoundary()</a>.</p>
+
+</div>
+</div>
+<a id="a2c7b61d38cda2f8246f70a91d75a0f4c" name="a2c7b61d38cda2f8246f70a91d75a0f4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c7b61d38cda2f8246f70a91d75a0f4c">&#9670;&#160;</a></span>pointInPolygon()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::urban::pointInPolygon </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>poly</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Point-in-polygon test (ray casting; boundary counts as inside). </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="UrbanCrossField_8cpp.html#aac826de644f6d8b5f194b2b4fd0faa09">inside</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ab4f86366294c2375da199ee9a8e71c29">pointOnSegment()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a9eb510f21ad772a88e2ccf98c2679ab9">generateUrbanGrid()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a34db807d2c8096098c72ff7aaeb64d88">triangulatePolygon()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a1d9736e9704f22239d8f17d574a523ce">validSplit()</a>.</p>
+
+</div>
+</div>
+<a id="ab4f86366294c2375da199ee9a8e71c29" name="ab4f86366294c2375da199ee9a8e71c29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4f86366294c2375da199ee9a8e71c29">&#9670;&#160;</a></span>pointOnSegment()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::urban::pointOnSegment </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>b</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>eps</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True if p lies on segment a-b (within tolerance). </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, and <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a2c7b61d38cda2f8246f70a91d75a0f4c">pointInPolygon()</a>.</p>
+
+</div>
+</div>
+<a id="aad018966c4592f414c1a74ce59fb3a81" name="aad018966c4592f414c1a74ce59fb3a81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad018966c4592f414c1a74ce59fb3a81">&#9670;&#160;</a></span>polygonIsSimple()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> bool eve::procgen::urban::polygonIsSimple </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>poly</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Simple polygon test: no self intersections among non-adjacent ring edges. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="Grass_8cpp.html#a97ab43f6fd28920a42d987c8fec4afec">area</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a60be6f7b3d0d908fcedf0842fd96c1f4">hit</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a9cd354ae904473265586fd9a1ce7ad23">segmentsIntersect()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a34d6bdce0d20c711a7e25154ea426796">splitPolygonByPolyline()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a34db807d2c8096098c72ff7aaeb64d88">triangulatePolygon()</a>.</p>
+
+</div>
+</div>
+<a id="ada151ac88430c72fd7623362561d3838" name="ada151ac88430c72fd7623362561d3838"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada151ac88430c72fd7623362561d3838">&#9670;&#160;</a></span>polylineLength()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::urban::polylineLength </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a28c467007a373b1d611ad53183cb097c">Polyline</a> &amp;&#160;</td>
+          <td class="paramname"><em>pl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Total length of an open polyline. </p>
+
+<p class="reference">References <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, and <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>.</p>
+
+</div>
+</div>
+<a id="a4261ca872ba9ca1c53994478f1a0fd30" name="a4261ca872ba9ca1c53994478f1a0fd30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4261ca872ba9ca1c53994478f1a0fd30">&#9670;&#160;</a></span>polylineSelfIntersects()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::urban::polylineSelfIntersects </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a28c467007a373b1d611ad53183cb097c">Polyline</a> &amp;&#160;</td>
+          <td class="paramname"><em>pl</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True if any two non-adjacent segments of the open polyline cross. </p>
+
+<p class="reference">References <a class="el" href="PrimitiveDrawList_8cpp.html#a60be6f7b3d0d908fcedf0842fd96c1f4">hit</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a9cd354ae904473265586fd9a1ce7ad23">segmentsIntersect()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a1d9736e9704f22239d8f17d574a523ce">validSplit()</a>.</p>
+
+</div>
+</div>
+<a id="af301f9bb1eb1c47624335220fc320058" name="af301f9bb1eb1c47624335220fc320058"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af301f9bb1eb1c47624335220fc320058">&#9670;&#160;</a></span>registerUrbanGenerators()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::urban::registerUrbanGenerators </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1GeneratorRegistry.html">GeneratorRegistry</a> &amp;&#160;</td>
+          <td class="paramname"><em>registry</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Register "urban.parcels" (<a class="el" href="classeve_1_1procgen_1_1Grid2D.html" title="Intermediate 2D generation result. cells store semantic ids (see Semantic.h), not tile GIDs — convert...">Grid2D</a>) and "mesh.urban" (<a class="el" href="classeve_1_1procgen_1_1MeshBuild.html" title="CPU triangle mesh from procedural mesh recipes (e.g. marching cubes). Positions/normals are xyz-packe...">MeshBuild</a>) builtins. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a9eb510f21ad772a88e2ccf98c2679ab9">generateUrbanGrid()</a>, and <a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1GeneratorRegistry.html#a2b38f633019c0034e98b3ba43b69eb65">eve::procgen::GeneratorRegistry::registerBuiltins()</a>.</p>
+
+</div>
+</div>
+<a id="a025a3c7b2f79a48eddfc74cd183bd297" name="a025a3c7b2f79a48eddfc74cd183bd297"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a025a3c7b2f79a48eddfc74cd183bd297">&#9670;&#160;</a></span>registerUrbanMeshRecipes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::procgen::urban::registerUrbanMeshRecipes </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1procgen_1_1MeshRecipeRegistry.html">MeshRecipeRegistry</a> &amp;&#160;</td>
+          <td class="paramname"><em>registry</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registers urban mesh recipes. </p>
+
+<p class="reference">References <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a102f73b945448cd45a57c46d621ed9d3">eve::procgen::ParamDescriptor::boolean()</a>, <a class="el" href="AssetCommand_8cpp.html#a834ec2851d25006c87763cec4bedd900">descriptor</a>, <a class="el" href="structeve_1_1procgen_1_1ParamDescriptor.html#a23afe53f0d046d7efaef069f8122f2d9">eve::procgen::ParamDescriptor::floating()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a75d26eb5719d118e963c5d5d644334d1">generateUrbanMesh()</a>, and <a class="el" href="ProjectIndexAutomatic_8cpp.html#af921fa52c376e1d3dfe04f7f70926b51">registry</a>.</p>
+
+</div>
+</div>
+<a id="aa8dd65b3aa133925edeb21aa4ea22068" name="aa8dd65b3aa133925edeb21aa4ea22068"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8dd65b3aa133925edeb21aa4ea22068">&#9670;&#160;</a></span>sampleBoundary()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundarySample.html">BoundarySample</a> &gt; eve::procgen::urban::sampleBoundary </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>poly</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>count</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Uniformly sample the polygon boundary (approx. <code>count</code> samples, at least 8). Samples are ordered along the boundary; each stores the tangent angle in radians. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="SquirrelBinding_8cpp.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="TreeMesh_8cpp.html#ad8763533b7c9fc0f7c4dd1918d79df84">dir</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="AcidSplash_8cpp.html#ac8a270bda1a0784095b5ec578129c28a">k</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a7e72a289370e7236563fd0efdf389a26">normalize()</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aa18d6c5770b92f07d70d39b8503005d8">perimeter()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a3304dcdbbe988bd3d0f36bd178cd8c01">pointAtBoundaryLength()</a>, <a class="el" href="UdpLink_8cpp.html#a5438a597ee291f523ae04a9fe355924f">pos</a>, and <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ae21f4d312383915c3adcbb0bd4c17d69">generateSplitCandidates()</a>.</p>
+
+</div>
+</div>
+<a id="aea49479cdf0b5164827feba9faaff74f" name="aea49479cdf0b5164827feba9faaff74f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea49479cdf0b5164827feba9faaff74f">&#9670;&#160;</a></span>segmentIntersectsPolyline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::urban::segmentIntersectsPolyline </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>b</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a28c467007a373b1d611ad53183cb097c">Polyline</a> &amp;&#160;</td>
+          <td class="paramname"><em>pl</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True if a segment crosses any segment of an open polyline (excluding shared endpoints). </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="PrimitiveDrawList_8cpp.html#a60be6f7b3d0d908fcedf0842fd96c1f4">hit</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a9cd354ae904473265586fd9a1ce7ad23">segmentsIntersect()</a>.</p>
+
+</div>
+</div>
+<a id="a9cd354ae904473265586fd9a1ce7ad23" name="a9cd354ae904473265586fd9a1ce7ad23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9cd354ae904473265586fd9a1ce7ad23">&#9670;&#160;</a></span>segmentsIntersect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::urban::segmentsIntersect </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>b</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>c</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> &amp;&#160;</td>
+          <td class="paramname"><em>d</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structeve_1_1procgen_1_1urban_1_1Vec2.html">Vec2</a> *&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>True if the open segments a-b and c-d properly cross; <code>out</code> receives the crossing. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a66017ae0928cf15de1f3cc98b8fd2833">ab</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#af542beddcae48a74f1099fff8cd51e31">ac</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a938dc59eecfd5d9068979e8db608287e">cross()</a>, <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>, <a class="el" href="PrototypeKit_8cpp.html#afea36502e9d227ff62c5fb2719a246f2">t</a>, and <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aad018966c4592f414c1a74ce59fb3a81">polygonIsSimple()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a4261ca872ba9ca1c53994478f1a0fd30">polylineSelfIntersects()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aea49479cdf0b5164827feba9faaff74f">segmentIntersectsPolyline()</a>.</p>
+
+</div>
+</div>
+<a id="ac16d4fa028bef661f2b7a4d034a1316d" name="ac16d4fa028bef661f2b7a4d034a1316d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac16d4fa028bef661f2b7a4d034a1316d">&#9670;&#160;</a></span>shapeIrregularity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> double eve::procgen::urban::shapeIrregularity </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>approxRing</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>gammaAngle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>gammaSide</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Shape irregularity metric of Eq. (1) over the <em>approximate</em> polygon: I = γ1·(1/N)·Σ(θi−θ̄)² + γ2·(1/(N·l̄²))·Σ(li−l̄)². Smaller is more regular; 0 for an ideal regular polygon. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="ForceBindings_8cpp.html#a57ceb7560c8ec3ed7436f39904bdea2d">angles</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a938dc59eecfd5d9068979e8db608287e">cross()</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a801145dddf90e252b78db277ad210010">dot()</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="BigExplosion_8cpp.html#aecb4d4b187a80f849ed46f7eed1bb57d">next</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a7e72a289370e7236563fd0efdf389a26">normalize()</a>, <a class="el" href="StarIris_8cpp.html#ac11087972d213af90dea85bbcb6b9490">prev</a>, <a class="el" href="TreeMesh_8cpp.html#a8e87157d34798f60f3b3427902fa78e9">sides</a>, <a class="el" href="Grass_8cpp.html#a55831f7eab5ed2917a0191e858852f42">u</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1procgen_1_1urban_1_1UrbanGenerator.html#a9155d7fa6ca680de1c1259b6aec66bda">eve::procgen::urban::UrbanGenerator::generate()</a>.</p>
+
+</div>
+</div>
+<a id="ab2d032dea1baf87ebadcf72801ddbb02" name="ab2d032dea1baf87ebadcf72801ddbb02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2d032dea1baf87ebadcf72801ddbb02">&#9670;&#160;</a></span>signedArea()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::procgen::urban::signedArea </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>poly</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the raw (possibly negative) signed area of a polygon ring. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a938dc59eecfd5d9068979e8db608287e">cross()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, and <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a1e3fab6d1b71fff638ed5dd951a5c507">area()</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#afa4d225764791e353de591ea590a05d3">ensureCCW()</a>.</p>
+
+</div>
+</div>
+<a id="a34d6bdce0d20c711a7e25154ea426796" name="a34d6bdce0d20c711a7e25154ea426796"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34d6bdce0d20c711a7e25154ea426796">&#9670;&#160;</a></span>splitPolygonByPolyline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Export_8h.html#a390577f2aaf91c645ae452866de8fdbe">EVENGINE_API_DOMAINS</a> bool eve::procgen::urban::splitPolygonByPolyline </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>poly</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a28c467007a373b1d611ad53183cb097c">Polyline</a> &amp;&#160;</td>
+          <td class="paramname"><em>split</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundaryPosition.html">BoundaryPosition</a> &amp;&#160;</td>
+          <td class="paramname"><em>posA</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundaryPosition.html">BoundaryPosition</a> &amp;&#160;</td>
+          <td class="paramname"><em>posB</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>outA</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>outB</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Split a CCW simple polygon by a polyline whose endpoints lie on the boundary and whose interior points are strictly inside the polygon. <code>split</code> goes from boundary point A to boundary point B; the two resulting CCW rings are returned in <code>outA</code>/<code>outB</code>. Returns false on degenerate input. Callers verify area constraints afterwards. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ad832d569e30b82063b1bca103bbb1255">cleanupRing()</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundaryPosition.html#ae2ba1d604641b9dc1aecaf0c25f6f052">eve::procgen::urban::BoundaryPosition::edgeIndex</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#afa4d225764791e353de591ea590a05d3">ensureCCW()</a>, <a class="el" href="DecalManager_8cpp.html#a49041daec8c0b82aa2fd84c58d33f222">p</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aad018966c4592f414c1a74ce59fb3a81">polygonIsSimple()</a>, <a class="el" href="EarthSpike_8cpp.html#a780a64c254a001f0dd4b2d469c227419">split</a>, and <a class="el" href="structeve_1_1procgen_1_1urban_1_1BoundaryPosition.html#a22073f8112d5695916aa00b4c92675f0">eve::procgen::urban::BoundaryPosition::t</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a1d9736e9704f22239d8f17d574a523ce">validSplit()</a>.</p>
+
+</div>
+</div>
+<a id="a34db807d2c8096098c72ff7aaeb64d88" name="a34db807d2c8096098c72ff7aaeb64d88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34db807d2c8096098c72ff7aaeb64d88">&#9670;&#160;</a></span>triangulatePolygon()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::urban::triangulatePolygon </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>poly</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; int &gt; &amp;&#160;</td>
+          <td class="paramname"><em>outTriangles</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Triangulate a simple polygon by ear clipping; returns CCW triangles (3*i..3*i+2). </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="HexSphereTopology_8cpp.html#a6508ac0a45fccabd203a6f520c69dca8">c</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a938dc59eecfd5d9068979e8db608287e">cross()</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Pathfinder_8cpp.html#ae40354a1051342eb5a9db005715dcfa9">idx</a>, <a class="el" href="CartoonPow_8cpp.html#a771c581250f979594723e943fbfb99e3">j</a>, <a class="el" href="ActionGuidePack_8cpp.html#ac92982379801b37a18b5ef8cccba0e6b">m</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a2c7b61d38cda2f8246f70a91d75a0f4c">pointInPolygon()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aad018966c4592f414c1a74ce59fb3a81">polygonIsSimple()</a>, and <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a75d26eb5719d118e963c5d5d644334d1">generateUrbanMesh()</a>.</p>
+
+</div>
+</div>
+<a id="a1d9736e9704f22239d8f17d574a523ce" name="a1d9736e9704f22239d8f17d574a523ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d9736e9704f22239d8f17d574a523ce">&#9670;&#160;</a></span>validSplit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::procgen::urban::validSplit </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> &amp;&#160;</td>
+          <td class="paramname"><em>poly</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a28c467007a373b1d611ad53183cb097c">Polyline</a> &amp;&#160;</td>
+          <td class="paramname"><em>split</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>minHalfArea</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> *&#160;</td>
+          <td class="paramname"><em>outA</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a87d21595a43119e7ad3a669c5e526d79">Polygon</a> *&#160;</td>
+          <td class="paramname"><em>outB</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double *&#160;</td>
+          <td class="paramname"><em>fracA</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validity of a candidate split: both halves simple, positive area, inside the original. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="Grass_8cpp.html#a97ab43f6fd28920a42d987c8fec4afec">area</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aedff4618ddb659465c1b40ff9ba14715">closestPointOnBoundary()</a>, <a class="el" href="MeshContactBlend_8cpp.html#a06f14a9abd47b91465f895d5259cdc1b">distance</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="AnimSmr_8cpp.html#a50cb91e41ad7e1631895177b9ce32457">mid</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#aa18d6c5770b92f07d70d39b8503005d8">perimeter()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a2c7b61d38cda2f8246f70a91d75a0f4c">pointInPolygon()</a>, <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a4261ca872ba9ca1c53994478f1a0fd30">polylineSelfIntersects()</a>, <a class="el" href="IcicleFall_8cpp.html#ae8ad52e9c8ce2d1907b08e351eade2cc">snapped</a>, <a class="el" href="EarthSpike_8cpp.html#a780a64c254a001f0dd4b2d469c227419">split</a>, and <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#a34d6bdce0d20c711a7e25154ea426796">splitPolygonByPolyline()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1procgen_1_1urban.html#ae21f4d312383915c3adcbb0bd4c17d69">generateSplitCandidates()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

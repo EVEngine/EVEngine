@@ -1,0 +1,471 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::model3d::EveFileSystem Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1model3d.html">model3d</a></li><li class="navelem"><a class="el" href="classeve_1_1model3d_1_1EveFileSystem.html">EveFileSystem</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1model3d_1_1EveFileSystem-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::model3d::EveFileSystem Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>medialoader::FileSystem adapter over <a class="el" href="namespaceeve_1_1filesystem.html">eve::filesystem</a> (physfs / VFS).  
+ <a href="classeve_1_1model3d_1_1EveFileSystem.html#details">More...</a></p>
+
+<p><code>#include &lt;EveFileSystem.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::model3d::EveFileSystem:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1model3d_1_1EveFileSystem.png" alt=""/>
+ </div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aa3906da24d7cf989ccdcb27847374023" id="r_aa3906da24d7cf989ccdcb27847374023"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1model3d_1_1EveFileSystem.html#aa3906da24d7cf989ccdcb27847374023">EveFileSystem</a> (<a class="el" href="classeve_1_1filesystem_1_1Filesystem.html">filesystem::Filesystem</a> *<a class="el" href="Confetti_8cpp.html#ac0c69854be0f25918d8cfaaa932feda9">fs</a>)</td></tr>
+<tr class="memdesc:aa3906da24d7cf989ccdcb27847374023"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a <a class="el" href="classeve_1_1model3d_1_1EveFileSystem.html" title="medialoader::FileSystem adapter over eve::filesystem (physfs / VFS).">EveFileSystem</a>.  <br /></td></tr>
+<tr class="separator:aa3906da24d7cf989ccdcb27847374023"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae3568a37f2181469bd5693d00e6b375a" id="r_ae3568a37f2181469bd5693d00e6b375a"><td class="memItemLeft" align="right" valign="top">medialoader::FileHandle *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1model3d_1_1EveFileSystem.html#ae3568a37f2181469bd5693d00e6b375a">open</a> (const char *<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>, const char *<a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>) override</td></tr>
+<tr class="memdesc:ae3568a37f2181469bd5693d00e6b375a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens .  <br /></td></tr>
+<tr class="separator:ae3568a37f2181469bd5693d00e6b375a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c148ad3ade614baaa1f1f4d86df8e72" id="r_a4c148ad3ade614baaa1f1f4d86df8e72"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1model3d_1_1EveFileSystem.html#a4c148ad3ade614baaa1f1f4d86df8e72">read</a> (medialoader::FileHandle *<a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, void *buf, size_t <a class="el" href="classeve_1_1model3d_1_1EveFileSystem.html#a052777c791f658c19d9af8113bfd782d">size</a>) override</td></tr>
+<tr class="memdesc:a4c148ad3ade614baaa1f1f4d86df8e72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads .  <br /></td></tr>
+<tr class="separator:a4c148ad3ade614baaa1f1f4d86df8e72"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad2b64870ec31a553ce6ccdf19379c9ce" id="r_ad2b64870ec31a553ce6ccdf19379c9ce"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1model3d_1_1EveFileSystem.html#ad2b64870ec31a553ce6ccdf19379c9ce">seek</a> (medialoader::FileHandle *<a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, int64_t <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, int whence) override</td></tr>
+<tr class="memdesc:ad2b64870ec31a553ce6ccdf19379c9ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seeks .  <br /></td></tr>
+<tr class="separator:ad2b64870ec31a553ce6ccdf19379c9ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb93c17f67f3891f29747c0c137f77ac" id="r_abb93c17f67f3891f29747c0c137f77ac"><td class="memItemLeft" align="right" valign="top">int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1model3d_1_1EveFileSystem.html#abb93c17f67f3891f29747c0c137f77ac">tell</a> (medialoader::FileHandle *<a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>) override</td></tr>
+<tr class="memdesc:abb93c17f67f3891f29747c0c137f77ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tell.  <br /></td></tr>
+<tr class="separator:abb93c17f67f3891f29747c0c137f77ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a052777c791f658c19d9af8113bfd782d" id="r_a052777c791f658c19d9af8113bfd782d"><td class="memItemLeft" align="right" valign="top">int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1model3d_1_1EveFileSystem.html#a052777c791f658c19d9af8113bfd782d">size</a> (medialoader::FileHandle *<a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>) override</td></tr>
+<tr class="memdesc:a052777c791f658c19d9af8113bfd782d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the size of .  <br /></td></tr>
+<tr class="separator:a052777c791f658c19d9af8113bfd782d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adfbcf800198b57bfc4ebd9f87a46e025" id="r_adfbcf800198b57bfc4ebd9f87a46e025"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1model3d_1_1EveFileSystem.html#adfbcf800198b57bfc4ebd9f87a46e025">close</a> (medialoader::FileHandle *<a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>) override</td></tr>
+<tr class="memdesc:adfbcf800198b57bfc4ebd9f87a46e025"><td class="mdescLeft">&#160;</td><td class="mdescRight">Closes .  <br /></td></tr>
+<tr class="separator:adfbcf800198b57bfc4ebd9f87a46e025"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39652f51b34f83ef1ac677066719ae69" id="r_a39652f51b34f83ef1ac677066719ae69"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1model3d_1_1EveFileSystem.html#a39652f51b34f83ef1ac677066719ae69">exists</a> (const char *<a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>) const override</td></tr>
+<tr class="memdesc:a39652f51b34f83ef1ac677066719ae69"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if active.  <br /></td></tr>
+<tr class="separator:a39652f51b34f83ef1ac677066719ae69"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>medialoader::FileSystem adapter over <a class="el" href="namespaceeve_1_1filesystem.html">eve::filesystem</a> (physfs / VFS). </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aa3906da24d7cf989ccdcb27847374023" name="aa3906da24d7cf989ccdcb27847374023"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3906da24d7cf989ccdcb27847374023">&#9670;&#160;</a></span>EveFileSystem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::model3d::EveFileSystem::EveFileSystem </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1filesystem_1_1Filesystem.html">filesystem::Filesystem</a> *&#160;</td>
+          <td class="paramname"><em>fs</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a <a class="el" href="classeve_1_1model3d_1_1EveFileSystem.html" title="medialoader::FileSystem adapter over eve::filesystem (physfs / VFS).">EveFileSystem</a>. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="adfbcf800198b57bfc4ebd9f87a46e025" name="adfbcf800198b57bfc4ebd9f87a46e025"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfbcf800198b57bfc4ebd9f87a46e025">&#9670;&#160;</a></span>close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::model3d::EveFileSystem::close </td>
+          <td>(</td>
+          <td class="paramtype">medialoader::FileHandle *&#160;</td>
+          <td class="paramname"><em>h</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Closes . </p>
+
+<p class="reference">References <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>.</p>
+
+</div>
+</div>
+<a id="a39652f51b34f83ef1ac677066719ae69" name="a39652f51b34f83ef1ac677066719ae69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39652f51b34f83ef1ac677066719ae69">&#9670;&#160;</a></span>exists()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::model3d::EveFileSystem::exists </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True if active. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1filesystem_1_1Filesystem.html#a47c0843032c82ba75fb9a7a32f7771bc">eve::filesystem::Filesystem::getInfo()</a>, <a class="el" href="webgpu_2GraphicsGpuDriven_8cpp.html#ab98e1009b45d02ebdfba0d2ea4e605b5">info</a>, and <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>.</p>
+
+</div>
+</div>
+<a id="ae3568a37f2181469bd5693d00e6b375a" name="ae3568a37f2181469bd5693d00e6b375a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3568a37f2181469bd5693d00e6b375a">&#9670;&#160;</a></span>open()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">medialoader::FileHandle * eve::model3d::EveFileSystem::open </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>mode</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Opens . </p>
+
+<p class="reference">References <a class="el" href="ProjectIndexAutomatic_8cpp.html#aefc35c7944eed319c89bc1b399f0eb67">file</a>, <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="Confetti_8cpp.html#a1ea5d0cb93f22f7d0fdf804bd68c3326">mode</a>, <a class="el" href="classeve_1_1filesystem_1_1Filesystem.html#a8de4471fb81f6a47b10b8d4256f1dc4c">eve::filesystem::Filesystem::newFile()</a>, and <a class="el" href="PlayHost_8cpp.html#a4d455efceee21e97d8e21ee40e9b4a20">path</a>.</p>
+
+</div>
+</div>
+<a id="a4c148ad3ade614baaa1f1f4d86df8e72" name="a4c148ad3ade614baaa1f1f4d86df8e72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c148ad3ade614baaa1f1f4d86df8e72">&#9670;&#160;</a></span>read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t eve::model3d::EveFileSystem::read </td>
+          <td>(</td>
+          <td class="paramtype">medialoader::FileHandle *&#160;</td>
+          <td class="paramname"><em>h</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>buf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reads . </p>
+
+<p class="reference">References <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>, and <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>.</p>
+
+</div>
+</div>
+<a id="ad2b64870ec31a553ce6ccdf19379c9ce" name="ad2b64870ec31a553ce6ccdf19379c9ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2b64870ec31a553ce6ccdf19379c9ce">&#9670;&#160;</a></span>seek()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool eve::model3d::EveFileSystem::seek </td>
+          <td>(</td>
+          <td class="paramtype">medialoader::FileHandle *&#160;</td>
+          <td class="paramname"><em>h</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int64_t&#160;</td>
+          <td class="paramname"><em>offset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>whence</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Seeks . </p>
+
+<p class="reference">References <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>, <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, and <a class="el" href="UdpLink_8cpp.html#a5438a597ee291f523ae04a9fe355924f">pos</a>.</p>
+
+</div>
+</div>
+<a id="a052777c791f658c19d9af8113bfd782d" name="a052777c791f658c19d9af8113bfd782d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a052777c791f658c19d9af8113bfd782d">&#9670;&#160;</a></span>size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int64_t eve::model3d::EveFileSystem::size </td>
+          <td>(</td>
+          <td class="paramtype">medialoader::FileHandle *&#160;</td>
+          <td class="paramname"><em>h</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the size of . </p>
+
+<p class="reference">References <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>.</p>
+
+</div>
+</div>
+<a id="abb93c17f67f3891f29747c0c137f77ac" name="abb93c17f67f3891f29747c0c137f77ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb93c17f67f3891f29747c0c137f77ac">&#9670;&#160;</a></span>tell()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int64_t eve::model3d::EveFileSystem::tell </td>
+          <td>(</td>
+          <td class="paramtype">medialoader::FileHandle *&#160;</td>
+          <td class="paramname"><em>h</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tell. </p>
+
+<p class="reference">References <a class="el" href="ImageData_8cpp.html#a16611451551e3d15916bae723c3f59f7">h</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/model3d/<a class="el" href="EveFileSystem_8h.html">EveFileSystem.h</a></li>
+<li>src/modules/model3d/<a class="el" href="EveFileSystem_8cpp.html">EveFileSystem.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

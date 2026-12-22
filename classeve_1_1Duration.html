@@ -1,0 +1,603 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::Duration类 参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="en/index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="classeve_1_1Duration.html">Duration</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-static-methods">静态 Public 成员函数</a> &#124;
+<a href="#friends">友元</a> &#124;
+<a href="classeve_1_1Duration-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">eve::Duration类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Signed, fixed-resolution simulation duration in nanoseconds.  
+ <a href="classeve_1_1Duration.html#details">更多...</a></p>
+
+<p><code>#include &lt;Time.h&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a95e4d6a24c95aa26df77b33296008183" id="r_a95e4d6a24c95aa26df77b33296008183"><td class="memItemLeft" align="right" valign="top">constexpr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Duration.html#a95e4d6a24c95aa26df77b33296008183">Duration</a> () noexcept=default</td></tr>
+<tr class="memdesc:a95e4d6a24c95aa26df77b33296008183"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a zero duration.  <br /></td></tr>
+<tr class="separator:a95e4d6a24c95aa26df77b33296008183"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed456896f816a43555fa146cb1758bd2" id="r_aed456896f816a43555fa146cb1758bd2"><td class="memItemLeft" align="right" valign="top">constexpr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Duration.html#aed456896f816a43555fa146cb1758bd2">Duration</a> (std::int64_t <a class="el" href="classeve_1_1Duration.html#a02d5084448d69f89a9855498af98c43c">nanoseconds</a>) noexcept</td></tr>
+<tr class="memdesc:aed456896f816a43555fa146cb1758bd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a duration from exact nanoseconds.  <br /></td></tr>
+<tr class="separator:aed456896f816a43555fa146cb1758bd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a02d5084448d69f89a9855498af98c43c" id="r_a02d5084448d69f89a9855498af98c43c"><td class="memItemLeft" align="right" valign="top">constexpr std::int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Duration.html#a02d5084448d69f89a9855498af98c43c">nanoseconds</a> () const noexcept</td></tr>
+<tr class="memdesc:a02d5084448d69f89a9855498af98c43c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the exact signed nanosecond representation.  <br /></td></tr>
+<tr class="separator:a02d5084448d69f89a9855498af98c43c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab023911ce0a6b5948eeaf3f588557ee7" id="r_ab023911ce0a6b5948eeaf3f588557ee7"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Duration.html#ab023911ce0a6b5948eeaf3f588557ee7">seconds</a> () const noexcept</td></tr>
+<tr class="memdesc:ab023911ce0a6b5948eeaf3f588557ee7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return this duration as seconds for legacy/presentation APIs.  <br /></td></tr>
+<tr class="separator:ab023911ce0a6b5948eeaf3f588557ee7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad703ed703e5b87f97ce451710f9ee671" id="r_ad703ed703e5b87f97ce451710f9ee671"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Duration.html#ad703ed703e5b87f97ce451710f9ee671">isZero</a> () const noexcept</td></tr>
+<tr class="memdesc:ad703ed703e5b87f97ce451710f9ee671"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this duration is exactly zero.  <br /></td></tr>
+<tr class="separator:ad703ed703e5b87f97ce451710f9ee671"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1dd53b2ae9ec1942f2bafde94d6b8dec" id="r_a1dd53b2ae9ec1942f2bafde94d6b8dec"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Duration.html">Duration</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Duration.html#a1dd53b2ae9ec1942f2bafde94d6b8dec">tryAdd</a> (<a class="el" href="classeve_1_1Duration.html">Duration</a> other) const</td></tr>
+<tr class="memdesc:a1dd53b2ae9ec1942f2bafde94d6b8dec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add two durations with overflow validation.  <br /></td></tr>
+<tr class="separator:a1dd53b2ae9ec1942f2bafde94d6b8dec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abaa19cfbef8f64bacfc05d593d2923bc" id="r_abaa19cfbef8f64bacfc05d593d2923bc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Duration.html">Duration</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Duration.html#abaa19cfbef8f64bacfc05d593d2923bc">scaled</a> (double <a class="el" href="LegacyAnimationImporter_8cpp.html#a0b872fb569a8d6ca3c6e55e3d7182e57">rate</a>) const</td></tr>
+<tr class="memdesc:abaa19cfbef8f64bacfc05d593d2923bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scale a duration by a finite non-negative rate.  <br /></td></tr>
+<tr class="separator:abaa19cfbef8f64bacfc05d593d2923bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+静态 Public 成员函数</h2></td></tr>
+<tr class="memitem:a3623bb018fddaebe73fe6646d1ea3ebe" id="r_a3623bb018fddaebe73fe6646d1ea3ebe"><td class="memItemLeft" align="right" valign="top">static constexpr <a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Duration.html#a3623bb018fddaebe73fe6646d1ea3ebe">fromNanoseconds</a> (std::int64_t <a class="el" href="classeve_1_1Duration.html#a02d5084448d69f89a9855498af98c43c">nanoseconds</a>) noexcept</td></tr>
+<tr class="memdesc:a3623bb018fddaebe73fe6646d1ea3ebe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an exact duration from nanoseconds.  <br /></td></tr>
+<tr class="separator:a3623bb018fddaebe73fe6646d1ea3ebe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9de3e023afa73e0361442ee7a7097bde" id="r_a9de3e023afa73e0361442ee7a7097bde"><td class="memItemLeft" align="right" valign="top">static constexpr <a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Duration.html#a9de3e023afa73e0361442ee7a7097bde">zero</a> () noexcept</td></tr>
+<tr class="memdesc:a9de3e023afa73e0361442ee7a7097bde"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return zero duration.  <br /></td></tr>
+<tr class="separator:a9de3e023afa73e0361442ee7a7097bde"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2c92226d339c430b6a3310a7f72a9c2b" id="r_a2c92226d339c430b6a3310a7f72a9c2b"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Duration.html">Duration</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Duration.html#a2c92226d339c430b6a3310a7f72a9c2b">fromSeconds</a> (double <a class="el" href="classeve_1_1Duration.html#ab023911ce0a6b5948eeaf3f588557ee7">seconds</a>)</td></tr>
+<tr class="memdesc:a2c92226d339c430b6a3310a7f72a9c2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert finite seconds to the nearest nanosecond.  <br /></td></tr>
+<tr class="separator:a2c92226d339c430b6a3310a7f72a9c2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+友元</h2></td></tr>
+<tr class="memitem:a29482c88652ed58311e85c8ef17c6b00" id="r_a29482c88652ed58311e85c8ef17c6b00"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Duration.html#a29482c88652ed58311e85c8ef17c6b00">operator==</a> (<a class="el" href="classeve_1_1Duration.html">Duration</a>, <a class="el" href="classeve_1_1Duration.html">Duration</a>) noexcept=default</td></tr>
+<tr class="separator:a29482c88652ed58311e85c8ef17c6b00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc8ea07096a0a7731c2488235e225d07" id="r_adc8ea07096a0a7731c2488235e225d07"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Duration.html#adc8ea07096a0a7731c2488235e225d07">operator&lt;=&gt;</a> (<a class="el" href="classeve_1_1Duration.html">Duration</a>, <a class="el" href="classeve_1_1Duration.html">Duration</a>) noexcept=default</td></tr>
+<tr class="memdesc:adc8ea07096a0a7731c2488235e225d07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operator &lt;=&gt;.  <br /></td></tr>
+<tr class="separator:adc8ea07096a0a7731c2488235e225d07"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>Signed, fixed-resolution simulation duration in nanoseconds. </p>
+<p>The integer representation avoids accumulating binary floating-point frame error in deterministic state. Conversion from seconds validates finiteness and range and returns a checked <a class="el" href="classeve_1_1Result.html" title="Move-only operation result carrying either a value or Status.">Result</a>. </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a95e4d6a24c95aa26df77b33296008183" name="a95e4d6a24c95aa26df77b33296008183"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95e4d6a24c95aa26df77b33296008183">&#9670;&#160;</a></span>Duration() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr eve::Duration::Duration </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">constexpr</span><span class="mlabel">default</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a zero duration. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1Duration.html#a2c92226d339c430b6a3310a7f72a9c2b">fromSeconds()</a>, <a class="el" href="classeve_1_1Duration.html#abaa19cfbef8f64bacfc05d593d2923bc">scaled()</a> , 以及 <a class="el" href="classeve_1_1Duration.html#a1dd53b2ae9ec1942f2bafde94d6b8dec">tryAdd()</a>.</p>
+
+</div>
+</div>
+<a id="aed456896f816a43555fa146cb1758bd2" name="aed456896f816a43555fa146cb1758bd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed456896f816a43555fa146cb1758bd2">&#9670;&#160;</a></span>Duration() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr eve::Duration::Duration </td>
+          <td>(</td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>nanoseconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a duration from exact nanoseconds. </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nanoseconds</td><td>Signed nanosecond value in this duration domain. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a3623bb018fddaebe73fe6646d1ea3ebe" name="a3623bb018fddaebe73fe6646d1ea3ebe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3623bb018fddaebe73fe6646d1ea3ebe">&#9670;&#160;</a></span>fromNanoseconds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static constexpr <a class="el" href="classeve_1_1Duration.html">Duration</a> eve::Duration::fromNanoseconds </td>
+          <td>(</td>
+          <td class="paramtype">std::int64_t&#160;</td>
+          <td class="paramname"><em>nanoseconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct an exact duration from nanoseconds. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1action.html#ad71ba1b96f7382e13cf262550793aa84">eve::action::actionTimingFromPhysicalSections()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#aa2c6aa7b1e5742eccd7f4181498eeab3">eve::action::ActionTimeline::activeBlocks()</a>, <a class="el" href="classeve_1_1action_1_1ActionRuntime.html#a1c02a40c07cdf2354038eabe74882595">eve::action::ActionRuntime::advance()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#ad83bfad8a4379fcef29bf689ab75268d">eve::production::WorkQueue::advance()</a>, <a class="el" href="classeve_1_1combat_1_1HitFeelRuntime.html#a670289ee6b97bc8b7d8560d41a34e8aa">eve::combat::HitFeelRuntime::advance()</a>, <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#a99bea6817dfca25d4aae134cf71ff343">eve::action::AbilityRuntime::advanceCooldowns()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#a48d791e76b9640ac89f0d742ba894fd9">eve::editor::ActionTimelineEditor::alignSelectionEnd()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#a2e695cd69f468e088edd37670da91e8a">eve::editor::ActionTimelineEditor::alignSelectionStart()</a>, <a class="el" href="classeve_1_1combat_1_1HitFeelRuntime.html#aa6df575cc1a24c054dbec99a96639c84">eve::combat::HitFeelRuntime::applyFromOutcome()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#a191d08427cc58b1d0414af5bfac06a07">eve::production::WorkQueue::contribute()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a4049402926f04b4632bbe7fe5e0948a8">eve::climbing::decodeClimbingActionDefinition()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a4e75982f1312bac4220beea15a51a02d">eve::editor::ActionTimelineWidget::draw()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#a86cf83fa5119dd2bd44d7b8b64f5249d">eve::animation::MontagePlayer::evaluateSectionProgress()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelinePayloadEditor.html#a3161015003c6ff60b63d95cc5c905672">eve::editor::ActionTimelinePayloadEditor::fitClipToBlock()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a32d7a7316364a2f04de20b25ef8d1b7a">eve::action::ActionTimeline::fromValue()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#a5acc060840bffd8ec9da8b85c8825d7f">eve::animation::MontagePlayer::jumpToTime()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a5b899ad6bd85e79e650f92ca3ec944b0">eve::editor::ActionTimelineWidget::layout()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a95d6d2593b5d68baf7fdb3d55d2bb75d">eve::editor::ActionTimelineWidget::pan()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#af1832ae96613378d339b16d33276bdd2">eve::physics::snapshot_detail::parseObservation()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#a47dbf6815b65a89fddd35066d513511d">eve::production::WorkQueue::predict()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#a261d0784fda54ae5f1e899a82f8bdd3e">eve::animation::MontagePlayer::reloadClips()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#a0d6fcdf6434d142dc0b153224decea05">eve::animation::MontagePlayer::replaceClip()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#abbd32a7427d69e05b2bf4ce201d59191">eve::climbing::ClimbingRuntime::restore()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#addcfcddd1fa9a7157eb204e4ddd0c2c3">eve::editor::ActionTimelineEditor::scaleSelection()</a>, <a class="el" href="classeve_1_1SimulationClock.html#ae73d35c81d1a15e2260a342b23a608ca">eve::SimulationClock::SimulationClock()</a>, <a class="el" href="structeve_1_1map__rpg__spawn__editor_1_1RPGSpawnEditor_1_1Impl.html#ac10dcad972d9462c8114c20243e95d6c">eve::map_rpg_spawn_editor::RPGSpawnEditor::Impl::stepPreview()</a>, <a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a2bc5fd0f5181d9ff5a9d4c534a81f58b">eve::action::ScriptActionRuntime::submitAction()</a>, <a class="el" href="classeve_1_1timer_1_1Timer.html#abc0c4718d9dc88757ba13a326004e339">eve::timer::Timer::Timer()</a> , 以及 <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a9fb42bc917fc0b3de05f4755e144b797">eve::editor::ActionTimelineWidget::zoom()</a>.</p>
+
+</div>
+</div>
+<a id="a2c92226d339c430b6a3310a7f72a9c2b" name="a2c92226d339c430b6a3310a7f72a9c2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c92226d339c430b6a3310a7f72a9c2b">&#9670;&#160;</a></span>fromSeconds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Duration.html">Duration</a> &gt; eve::Duration::fromSeconds </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>seconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Convert finite seconds to the nearest nanosecond. </p>
+<dl class="section return"><dt>返回</dt><dd>A checked duration, or Rejected for non-finite/out-of-range input. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Duration.html#a95e4d6a24c95aa26df77b33296008183">Duration()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>, <a class="el" href="GltfImporter_8cpp.html#a909c88a187a1961fa2765ce3b9cecb24">minimum</a>, <a class="el" href="classeve_1_1Duration.html#a02d5084448d69f89a9855498af98c43c">nanoseconds()</a>, <a class="el" href="classeve_1_1Duration.html#ab023911ce0a6b5948eeaf3f588557ee7">seconds()</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1crowd_1_1Crowd.html#a619c5bcb636617492cdcc8c3908b1ca0">eve::crowd::Crowd::advance()</a>, <a class="el" href="classeve_1_1logistics_1_1Logistics.html#a307434d249025bfa735f2a2945490e75">eve::logistics::Logistics::advance()</a>, <a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#a9cfde30b1d931e8cdb0dd18f028eb47a">eve::action::ScriptActionRuntime::advanceAbilities()</a>, <a class="el" href="classeve_1_1action_1_1ScriptActionRuntime.html#aadcf91d5bf77f3b4c47313f57f6af80c">eve::action::ScriptActionRuntime::advanceAction()</a>, <a class="el" href="classeve_1_1particles__graphics__editing_1_1ParticleEmitterOffscreenPresenter.html#a0855b598956b48102d52f69b5cd9f28e">eve::particles_graphics_editing::ParticleEmitterOffscreenPresenter::draw()</a>, <a class="el" href="structeve_1_1spawn_1_1detail_1_1Reader.html#adad946612e8a47120e1cc57638236885">eve::spawn::detail::Reader::duration()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#ada1ceb08f3e634577f288f5153ee2231">eve::production::WorkQueue::enqueue()</a>, <a class="el" href="namespaceeve_1_1animation.html#a22bf5b926bf1119bd5593ad929fb9043">eve::animation::exposeAnimLayerMixerBindings()</a>, <a class="el" href="namespaceeve_1_1climbing.html#a74b0bc2d8f347353b66af1acf6e5e03a">eve::climbing::exposeClimbingMotionBindings()</a>, <a class="el" href="namespaceeve_1_1daynight.html#af167cd47dfdb173fb08c7b0cf90c0563">eve::daynight::exposeSkyScriptBindings()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelinePayloadEditor.html#a4606a6c1c1f96ffde761e952dd2df6e1">eve::editor::ActionTimelinePayloadEditor::fitBlockToClip()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#ada9e9c4e2da4f0cceefd0f08fd8956a1">eve::editor::ActionTimelineEditor::frameStepTarget()</a>, <a class="el" href="structeve_1_1action_1_1ActionCameraCueBinding.html#a4748947a8265671dda79725941de1355">eve::action::ActionCameraCueBinding::fromPayload()</a>, <a class="el" href="structeve_1_1action_1_1ActionPrefabSpawnBinding.html#ac226e39a0c6c88919f316cc662e34050">eve::action::ActionPrefabSpawnBinding::fromPayload()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a752df197e2e5567de76d4c7a3e527158">eve::editor::ActionTimelineWidget::inspectSelection()</a>, <a class="el" href="classeve_1_1rts_1_1RTSProjectileSystem.html#a81b573b0d25831ae1af427bcad772316">eve::rts::RTSProjectileSystem::launch()</a>, <a class="el" href="namespaceeve_1_1animation_1_1detail.html#a3330f88eed4274b65cef6225d9d62da2">eve::animation::detail::legacyStep()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#aa2332f60943351f0cef48ad96ff05089">eve::editor::ActionTimelineTarget::makeSet()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleEffect.html#a25cf5c223715b2582ad154dc90b6def0">eve::particles::ParticleEffect::naturalDuration()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#acb8f7725bb65385b927cae0025ac1bcd">eve::rts::RTS::prepareScriptUnit()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a220eb3e379baa9883ab9aa8af3360c12">eve::rts::RTS::queueScriptResearch()</a>, <a class="el" href="classeve_1_1rts_1_1RTSLockstep.html#aea205cb813d5aef6ed22e7fd25ef6d1a">eve::rts::RTSLockstep::RTSLockstep()</a>, <a class="el" href="classeve_1_1scene__editor_1_1ScenePhysicsPlacementBackend.html#aa5c5450944d9b26f63a19dfb657109f4">eve::scene_editor::ScenePhysicsPlacementBackend::step()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#a7eefa17202ab107fdf789cb57f125851">eve::rts::RTS::stepScript()</a>, <a class="el" href="classeve_1_1growth_1_1Growth.html#a8b4cbae0298d52a3b0a071b6ce422de4">eve::growth::Growth::stepSeconds()</a>, <a class="el" href="classeve_1_1vehicle_1_1VehiclePhysics.html#a4767d6acafafb0be92337547baed6c28">eve::vehicle::VehiclePhysics::tryWheelMove()</a>, <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#a853f45fb7342276c3cc034d6694f5aca">eve::effects::EffectContainer::update()</a>, <a class="el" href="classeve_1_1animation_1_1Animation.html#a49522edddf682de4c7ade640c58462a4">eve::animation::Animation::update()</a>, <a class="el" href="classeve_1_1animation_1_1AnimPlayer.html#a5b36951ee92ed42666f993fc157805ca">eve::animation::AnimPlayer::update()</a>, <a class="el" href="classeve_1_1animation_1_1AnimStateMachine.html#a3c858d2a120764faec211054e03f1605">eve::animation::AnimStateMachine::update()</a>, <a class="el" href="classeve_1_1particles_1_1ParticleSimSystem.html#ae059a64614ca2be24f84bfaed3b5dc29">eve::particles::ParticleSimSystem::update()</a> , 以及 <a class="el" href="classeve_1_1particles_1_1ParticleEffect.html#afc010f05604c40a6ea27679ace485521">eve::particles::ParticleEffect::updateTimeline()</a>.</p>
+
+</div>
+</div>
+<a id="ad703ed703e5b87f97ce451710f9ee671" name="ad703ed703e5b87f97ce451710f9ee671"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad703ed703e5b87f97ce451710f9ee671">&#9670;&#160;</a></span>isZero()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr bool eve::Duration::isZero </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether this duration is exactly zero. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#a929c0bb7d00cc726dc421c405367a913">eve::rts::MissionScriptSystem::addTimer()</a>, <a class="el" href="classeve_1_1combat_1_1HitFeelRuntime.html#a670289ee6b97bc8b7d8560d41a34e8aa">eve::combat::HitFeelRuntime::advance()</a>, <a class="el" href="classeve_1_1combat_1_1CombatAttributeRuntime.html#a7b87973e179718efa7cc9f17028099f5">eve::combat::CombatAttributeRuntime::advance()</a>, <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#a99bea6817dfca25d4aae134cf71ff343">eve::action::AbilityRuntime::advanceCooldowns()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#aa1f9547306a63e5dba4797bad833a12c">eve::rts::RTS::configureMatchTiming()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a32d7a7316364a2f04de20b25ef8d1b7a">eve::action::ActionTimeline::fromValue()</a> , 以及 <a class="el" href="classeve_1_1weapon_1_1ProjectileRuntime.html#ace0f3b8932930866eac955428d4e1370">eve::weapon::ProjectileRuntime::update()</a>.</p>
+
+</div>
+</div>
+<a id="a02d5084448d69f89a9855498af98c43c" name="a02d5084448d69f89a9855498af98c43c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02d5084448d69f89a9855498af98c43c">&#9670;&#160;</a></span>nanoseconds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr std::int64_t eve::Duration::nanoseconds </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return the exact signed nanosecond representation. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="namespaceeve_1_1action.html#ad71ba1b96f7382e13cf262550793aa84">eve::action::actionTimingFromPhysicalSections()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#aa2c6aa7b1e5742eccd7f4181498eeab3">eve::action::ActionTimeline::activeBlocks()</a>, <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#a929c0bb7d00cc726dc421c405367a913">eve::rts::MissionScriptSystem::addTimer()</a>, <a class="el" href="classeve_1_1action_1_1ActionRuntime.html#a1c02a40c07cdf2354038eabe74882595">eve::action::ActionRuntime::advance()</a>, <a class="el" href="classeve_1_1combat_1_1HitFeelRuntime.html#a670289ee6b97bc8b7d8560d41a34e8aa">eve::combat::HitFeelRuntime::advance()</a>, <a class="el" href="classeve_1_1SimulationClock.html#aa0752096ce2e6aca7c67f482d1eb28e0">eve::SimulationClock::advance()</a>, <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#a99bea6817dfca25d4aae134cf71ff343">eve::action::AbilityRuntime::advanceCooldowns()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#a2db69e37acdbebe4147e6eae62981e79">eve::production::WorkQueue::advanceTo()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#a48d791e76b9640ac89f0d742ba894fd9">eve::editor::ActionTimelineEditor::alignSelectionEnd()</a>, <a class="el" href="classeve_1_1rts_1_1RTS.html#aa1f9547306a63e5dba4797bad833a12c">eve::rts::RTS::configureMatchTiming()</a>, <a class="el" href="classeve_1_1production_1_1WorkQueue.html#a191d08427cc58b1d0414af5bfac06a07">eve::production::WorkQueue::contribute()</a>, <a class="el" href="classeve_1_1Duration.html#a2c92226d339c430b6a3310a7f72a9c2b">fromSeconds()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#a5acc060840bffd8ec9da8b85c8825d7f">eve::animation::MontagePlayer::jumpToTime()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a5b899ad6bd85e79e650f92ca3ec944b0">eve::editor::ActionTimelineWidget::layout()</a>, <a class="el" href="namespaceeve_1_1physics_1_1snapshot__detail.html#a520e8a946ddbebba416a0422358219e0">eve::physics::snapshot_detail::observationFields()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a95d6d2593b5d68baf7fdb3d55d2bb75d">eve::editor::ActionTimelineWidget::pan()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#a11cadaa78606edbcf463d802565bd826">eve::animation::MontagePlayer::physicalSectionProgress()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#a261d0784fda54ae5f1e899a82f8bdd3e">eve::animation::MontagePlayer::reloadClips()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#a0d6fcdf6434d142dc0b153224decea05">eve::animation::MontagePlayer::replaceClip()</a>, <a class="el" href="classeve_1_1Duration.html#abaa19cfbef8f64bacfc05d593d2923bc">scaled()</a>, <a class="el" href="structeve_1_1spawn_1_1SpawnWorld_1_1Impl.html#ac1f65a0238283fcc2ab766a32bebfeaa">eve::spawn::SpawnWorld::Impl::scheduleReplacement()</a>, <a class="el" href="classeve_1_1SimulationClock.html#affa3a0c438dd2dac2b4625a89553cbb3">eve::SimulationClock::setFixedStep()</a>, <a class="el" href="classeve_1_1SimulationClock.html#ae73d35c81d1a15e2260a342b23a608ca">eve::SimulationClock::SimulationClock()</a>, <a class="el" href="classeve_1_1rts_1_1RTSLockstep.html#a36e5601616b8322619b4f9429d3c0cb5">eve::rts::RTSLockstep::step()</a>, <a class="el" href="structeve_1_1action_1_1ActionDefinition.html#ac96a108b2e0d3efd691ca150b03e61f1">eve::action::ActionDefinition::validate()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a538586303a3c77aa9422b8449e228fd0">eve::action::ActionTimeline::validate()</a> , 以及 <a class="el" href="structeve_1_1weapon_1_1ProjectileState.html#a38f58446204794680a886b2e5abdf56e">eve::weapon::ProjectileState::validateTrajectory()</a>.</p>
+
+</div>
+</div>
+<a id="abaa19cfbef8f64bacfc05d593d2923bc" name="abaa19cfbef8f64bacfc05d593d2923bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abaa19cfbef8f64bacfc05d593d2923bc">&#9670;&#160;</a></span>scaled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Duration.html">Duration</a> &gt; eve::Duration::scaled </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>rate</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Scale a duration by a finite non-negative rate. </p>
+<dl class="section return"><dt>返回</dt><dd>A checked rounded duration, or Rejected for invalid/range input. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Duration.html#a95e4d6a24c95aa26df77b33296008183">Duration()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="GltfImporter_8cpp.html#a7fbb9ce939bb5d02a2225567b999402c">maximum</a>, <a class="el" href="GltfImporter_8cpp.html#a909c88a187a1961fa2765ce3b9cecb24">minimum</a>, <a class="el" href="classeve_1_1Duration.html#a02d5084448d69f89a9855498af98c43c">nanoseconds()</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a0b872fb569a8d6ca3c6e55e3d7182e57">rate</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1SimulationClock.html#aa0752096ce2e6aca7c67f482d1eb28e0">eve::SimulationClock::advance()</a>.</p>
+
+</div>
+</div>
+<a id="ab023911ce0a6b5948eeaf3f588557ee7" name="ab023911ce0a6b5948eeaf3f588557ee7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab023911ce0a6b5948eeaf3f588557ee7">&#9670;&#160;</a></span>seconds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double eve::Duration::seconds </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return this duration as seconds for legacy/presentation APIs. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1combat_1_1CombatAttributeRuntime.html#a7b87973e179718efa7cc9f17028099f5">eve::combat::CombatAttributeRuntime::advance()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a3e19c1a5d0a6742eaa5b688854a1073d">eve::climbing::ClimbingRuntime::advance()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#a45c24f86c49efa8b6b5290ba2452eb5b">eve::animation::MontagePlayer::advanceBlendOut()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelinePayloadEditor.html#a3161015003c6ff60b63d95cc5c905672">eve::editor::ActionTimelinePayloadEditor::fitClipToBlock()</a>, <a class="el" href="structeve_1_1action_1_1ActionCameraCueBinding.html#a4748947a8265671dda79725941de1355">eve::action::ActionCameraCueBinding::fromPayload()</a>, <a class="el" href="classeve_1_1Duration.html#a2c92226d339c430b6a3310a7f72a9c2b">fromSeconds()</a>, <a class="el" href="classeve_1_1timer_1_1Timer.html#a79d67f0527abaa00b4c97e93b6f567af">eve::timer::Timer::getDelta()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#a57417b615b2dab4132c36527b846ec52">eve::editor::ActionTimelineTarget::read()</a>, <a class="el" href="classeve_1_1physics_1_1Cloth.html#a670eb894e20c2abb88f274cbd9f8739e">eve::physics::Cloth::step()</a>, <a class="el" href="classeve_1_1physics_1_1Cloth3D.html#a66ecb3d6ba50b5721417cd8ab98d01e6">eve::physics::Cloth3D::step()</a>, <a class="el" href="classeve_1_1physics_1_1ClothGPU.html#a13d988681b5bc63d4dbb49ac13cd0c63">eve::physics::ClothGPU::step()</a>, <a class="el" href="classeve_1_1physics_1_1SoftBody3D.html#a52b0b586390c24df2370bb29fb9c7b87">eve::physics::SoftBody3D::step()</a> , 以及 <a class="el" href="classeve_1_1weapon_1_1ProjectileRuntime.html#ace0f3b8932930866eac955428d4e1370">eve::weapon::ProjectileRuntime::update()</a>.</p>
+
+</div>
+</div>
+<a id="a1dd53b2ae9ec1942f2bafde94d6b8dec" name="a1dd53b2ae9ec1942f2bafde94d6b8dec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1dd53b2ae9ec1942f2bafde94d6b8dec">&#9670;&#160;</a></span>tryAdd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="classeve_1_1Duration.html">Duration</a> &gt; eve::Duration::tryAdd </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td>
+          <td class="paramname"><em>other</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Add two durations with overflow validation. </p>
+<dl class="section return"><dt>返回</dt><dd>A checked sum, or Rejected if the signed range would overflow. </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="classeve_1_1Duration.html#a95e4d6a24c95aa26df77b33296008183">Duration()</a>, <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a> , 以及 <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1SimulationClock.html#aa0752096ce2e6aca7c67f482d1eb28e0">eve::SimulationClock::advance()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a3e19c1a5d0a6742eaa5b688854a1073d">eve::climbing::ClimbingRuntime::advance()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#a45c24f86c49efa8b6b5290ba2452eb5b">eve::animation::MontagePlayer::advanceBlendOut()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#a48d791e76b9640ac89f0d742ba894fd9">eve::editor::ActionTimelineEditor::alignSelectionEnd()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#a2e695cd69f468e088edd37670da91e8a">eve::editor::ActionTimelineEditor::alignSelectionStart()</a> , 以及 <a class="el" href="structeve_1_1action_1_1ActionTiming.html#a0ba933b396c352ac13a953b32591b681">eve::action::ActionTiming::total()</a>.</p>
+
+</div>
+</div>
+<a id="a9de3e023afa73e0361442ee7a7097bde" name="a9de3e023afa73e0361442ee7a7097bde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9de3e023afa73e0361442ee7a7097bde">&#9670;&#160;</a></span>zero()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static constexpr <a class="el" href="classeve_1_1Duration.html">Duration</a> eve::Duration::zero </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span><span class="mlabel">constexpr</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return zero duration. </p>
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#a286810802396bc13a48ba178c886e7db">eve::action::AbilityRuntime::activate()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#aa2c6aa7b1e5742eccd7f4181498eeab3">eve::action::ActionTimeline::activeBlocks()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#ae821ca60d08431a13e87314134ab5c9f">eve::editor::ActionTimelineEditor::addSectionSplit()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a978df547438b3a8a5b10fe4d30339fa4">eve::editor::ActionTimelineWidget::addStateAtCursor()</a>, <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#a929c0bb7d00cc726dc421c405367a913">eve::rts::MissionScriptSystem::addTimer()</a>, <a class="el" href="classeve_1_1action_1_1ActionRuntime.html#a1c02a40c07cdf2354038eabe74882595">eve::action::ActionRuntime::advance()</a>, <a class="el" href="classeve_1_1combat_1_1CombatCharacterRuntime.html#a7837f89cd35687ee15c5d67801055a0d">eve::combat::CombatCharacterRuntime::advance()</a>, <a class="el" href="classeve_1_1combat_1_1CombatLocomotionRuntime.html#a44768490a12d2d689bc7c14d47120336">eve::combat::CombatLocomotionRuntime::advance()</a>, <a class="el" href="classeve_1_1combat_1_1HitFeelRuntime.html#a670289ee6b97bc8b7d8560d41a34e8aa">eve::combat::HitFeelRuntime::advance()</a>, <a class="el" href="classeve_1_1combat_1_1CombatAttributeRuntime.html#a7b87973e179718efa7cc9f17028099f5">eve::combat::CombatAttributeRuntime::advance()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#a45c24f86c49efa8b6b5290ba2452eb5b">eve::animation::MontagePlayer::advanceBlendOut()</a>, <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#a99bea6817dfca25d4aae134cf71ff343">eve::action::AbilityRuntime::advanceCooldowns()</a>, <a class="el" href="classeve_1_1combat_1_1HitFeelRuntime.html#aa44ca7c51dfe5291b2f95f90004b6cd5">eve::combat::HitFeelRuntime::apply()</a>, <a class="el" href="classeve_1_1combat_1_1CombatCharacterRuntime.html#a151a8f6a822bcd69c6e1a3a00dfb3d0c">eve::combat::CombatCharacterRuntime::applyStun()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#aa9d9523613f065530b85d97358953980">eve::animation::MontagePlayer::beginBlendOut()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#a097017e1ba884b4051e219bff4b517fc">eve::editor::ActionTimelineEditor::boxSelect()</a>, <a class="el" href="classeve_1_1action_1_1ActionRuntime.html#a3b6cce458d1fbdda5187031ed9d91dfc">eve::action::ActionRuntime::cancel()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#acebb00d8ae8c137af0cf139d833ac1ab">eve::climbing::ClimbingRuntime::climbUp()</a>, <a class="el" href="classeve_1_1rts_1_1MissionScriptSystem.html#ab6f4b3bb0989f0a884c3f5832d997090">eve::rts::MissionScriptSystem::controlTimer()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#ad65f8392e514fded0314f20d3bb32b20">eve::editor::ActionTimelineEditor::editItem()</a>, <a class="el" href="namespaceeve_1_1weapon.html#a374ab6402cd66768be6ba80d930ef217">eve::weapon::encodeCarrierRecipe()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a32d7a7316364a2f04de20b25ef8d1b7a">eve::action::ActionTimeline::fromValue()</a>, <a class="el" href="classeve_1_1timer_1_1Timer.html#a1bad61a642ac6ff7b29100e8e7e67c6e">eve::timer::Timer::getDeltaDuration()</a>, <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#acf13be28c15046ae96036af51af729f2">eve::action::AbilityRuntime::grant()</a>, <a class="el" href="classeve_1_1combat_1_1HitFeelRuntime.html#a904e24a600c0b5add4633f64055dfd6d">eve::combat::HitFeelRuntime::isFrozen()</a>, <a class="el" href="classeve_1_1combat_1_1HitFeelRuntime.html#a93fa7caa14909861281674dd0eb263a5">eve::combat::HitFeelRuntime::isStunned()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#a5acc060840bffd8ec9da8b85c8825d7f">eve::animation::MontagePlayer::jumpToTime()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a95d6d2593b5d68baf7fdb3d55d2bb75d">eve::editor::ActionTimelineWidget::pan()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#a925d42a9ea7928a1d13df8521088b36c">eve::editor::ActionTimelineEditor::planPreview()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#aa7f73a7a5556963cc43bed3841351e1f">eve::animation::MontagePlayer::play()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#aa63ebee0958dc886476293c8af824c5b">eve::animation::MontagePlayer::prepare()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#afe755e061a3bd8db6eb0e777c3ca594c">eve::editor::ActionTimelineEditor::reloadDocument()</a>, <a class="el" href="classeve_1_1SimulationClock.html#a59ce63c04b314d1fdc4006062809c238">eve::SimulationClock::reset()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#a289d0193160cb49875e625cefcadd7e5">eve::editor::ActionTimelineEditor::resizeState()</a>, <a class="el" href="classeve_1_1weapon_1_1CombatCarrierRuntime.html#a6322b4a0ab8b03005de64ec6005ed116">eve::weapon::CombatCarrierRuntime::restore()</a>, <a class="el" href="classeve_1_1SimulationClock.html#ae4a1ff4e9f41756e77df73e9429fbacd">eve::SimulationClock::sample()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a417106eb5482c08537dacb57744cf3db">eve::action::ActionTimeline::sample()</a>, <a class="el" href="classeve_1_1editor_1_1AnimationRootMotionPreviewSource.html#ac7c779460c093565fd363024b2f21569">eve::editor::AnimationRootMotionPreviewSource::sampleRootMotion()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#addcfcddd1fa9a7157eb204e4ddd0c2c3">eve::editor::ActionTimelineEditor::scaleSelection()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#ac27ae649ef3f330b15d723d2f2e08add">eve::action::ActionTimeline::sectionRange()</a>, <a class="el" href="classeve_1_1editor_1_1ActionPreviewController.html#a1970a8a09db641683e2cbfd7c3d07fee">eve::editor::ActionPreviewController::seek()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#a52237d07462474a581e217d6af24045c">eve::editor::ActionTimelineEditor::seek()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#a1b0748a35f9a39849c2c37f3e8ebfa79">eve::editor::ActionTimelineEditor::setSectionSplit()</a>, <a class="el" href="classeve_1_1action_1_1ActionRuntime.html#a80f5547ef93b5f45edb0613b9fe506f3">eve::action::ActionRuntime::setSectionTimingOverride()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#ac7abddcc173809cad4e8a28e5585cbc0">eve::editor::ActionTimelineWidget::setSnapInterval()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a94fdbf70febb4cab8192b5103f57f81c">eve::editor::ActionTimelineWidget::setVisibleRange()</a>, <a class="el" href="classeve_1_1rts_1_1MatchSystem.html#a9fc6505d0b31e2b89b4d86b7ace8c585">eve::rts::MatchSystem::start()</a>, <a class="el" href="classeve_1_1combat_1_1HitFeelRuntime.html#a00f0c1697b2911c6005d25c50903fede">eve::combat::HitFeelRuntime::state()</a>, <a class="el" href="classeve_1_1action_1_1AbilityRuntime.html#ab806b1858bb07beaf74ee460a0b9fe06">eve::action::AbilityRuntime::step()</a>, <a class="el" href="classeve_1_1editor_1_1ActionPreviewController.html#a9b9b773b58cd79340a458a182938e2c9">eve::editor::ActionPreviewController::stop()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineEditor.html#a4ca837eea3a8e2d71be163e7c4df4154">eve::editor::ActionTimelineEditor::stop()</a>, <a class="el" href="classeve_1_1animation_1_1MontagePlayer.html#ad4aac11573dd6089c48a019589958e1e">eve::animation::MontagePlayer::stop()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingRuntime.html#a0a2cb3416e332b9f59d5fc12b214b6d2">eve::climbing::ClimbingRuntime::transitionAnchor()</a>, <a class="el" href="classeve_1_1weapon_1_1ProjectileRuntime.html#ace0f3b8932930866eac955428d4e1370">eve::weapon::ProjectileRuntime::update()</a>, <a class="el" href="structeve_1_1action_1_1AbilityDefinition.html#abaca892bdf5af69793a3a169c537bd2f">eve::action::AbilityDefinition::validate()</a>, <a class="el" href="structeve_1_1action_1_1ActionTimeline.html#a538586303a3c77aa9422b8449e228fd0">eve::action::ActionTimeline::validate()</a>, <a class="el" href="structeve_1_1combat_1_1HitFeelRequest.html#a3f08dcdc8355a3f2b7b2b4b85e1fcfda">eve::combat::HitFeelRequest::validate()</a>, <a class="el" href="structeve_1_1weapon_1_1CarrierRecipe.html#a2f77abd6a5431353c872e2b8e0cae794">eve::weapon::CarrierRecipe::validate()</a>, <a class="el" href="structeve_1_1weapon_1_1CarrierSimulationSettings.html#a5cbfb76ea6b0830ff314268667507955">eve::weapon::CarrierSimulationSettings::validate()</a>, <a class="el" href="structeve_1_1weapon_1_1ProjectileDefinition.html#a14a20b78a639114e33c7ee8f64657a38">eve::weapon::ProjectileDefinition::validate()</a> , 以及 <a class="el" href="classeve_1_1editor_1_1ActionTimelineWidget.html#a9fb42bc917fc0b3de05f4755e144b797">eve::editor::ActionTimelineWidget::zoom()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">友元及相关函数文档</h2>
+<a id="adc8ea07096a0a7731c2488235e225d07" name="adc8ea07096a0a7731c2488235e225d07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc8ea07096a0a7731c2488235e225d07">&#9670;&#160;</a></span>operator&lt;=&gt;</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr auto operator&lt;=&gt; </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Operator &lt;=&gt;. </p>
+
+</div>
+</div>
+<a id="a29482c88652ed58311e85c8ef17c6b00" name="a29482c88652ed58311e85c8ef17c6b00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29482c88652ed58311e85c8ef17c6b00">&#9670;&#160;</a></span>operator==</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">constexpr bool operator== </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Duration.html">Duration</a>&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/engine/common/<a class="el" href="Time_8h.html">Time.h</a></li>
+<li>src/engine/common/<a class="el" href="Time_8cpp.html">Time.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

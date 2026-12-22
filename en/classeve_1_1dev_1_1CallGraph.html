@@ -1,0 +1,840 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::dev::CallGraph Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.7.2</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="../index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/en/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1dev.html">dev</a></li><li class="navelem"><a class="el" href="classeve_1_1dev_1_1CallGraph.html">CallGraph</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#friends">Friends</a> &#124;
+<a href="classeve_1_1dev_1_1CallGraph-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::dev::CallGraph Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> call graph + dynamic data-flow tracer with backward slicing.  
+ <a href="classeve_1_1dev_1_1CallGraph.html#details">More...</a></p>
+
+<p><code>#include &lt;CallGraph.hpp&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph_1_1EventsView.html">EventsView</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chronological view over the live ring window (oldest → newest).  <a href="classeve_1_1dev_1_1CallGraph_1_1EventsView.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a93fba7d2692deca2fcdec79d54860c22" id="r_a93fba7d2692deca2fcdec79d54860c22"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#a93fba7d2692deca2fcdec79d54860c22">CallGraph</a> ()</td></tr>
+<tr class="separator:a93fba7d2692deca2fcdec79d54860c22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9b93c1a3bdb5bb0381a4c55c52d0ce9" id="r_ac9b93c1a3bdb5bb0381a4c55c52d0ce9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#ac9b93c1a3bdb5bb0381a4c55c52d0ce9">~CallGraph</a> ()</td></tr>
+<tr class="separator:ac9b93c1a3bdb5bb0381a4c55c52d0ce9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8be9c4e2889a9f702b4b04657c245ef5" id="r_a8be9c4e2889a9f702b4b04657c245ef5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#a8be9c4e2889a9f702b4b04657c245ef5">CallGraph</a> (const <a class="el" href="classeve_1_1dev_1_1CallGraph.html">CallGraph</a> &amp;)=delete</td></tr>
+<tr class="separator:a8be9c4e2889a9f702b4b04657c245ef5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aecb53d3b152accffad6332f1d3f821e1" id="r_aecb53d3b152accffad6332f1d3f821e1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1dev_1_1CallGraph.html">CallGraph</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#aecb53d3b152accffad6332f1d3f821e1">operator=</a> (const <a class="el" href="classeve_1_1dev_1_1CallGraph.html">CallGraph</a> &amp;)=delete</td></tr>
+<tr class="separator:aecb53d3b152accffad6332f1d3f821e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa4393e6ead36a7b778097a55a24c38bd" id="r_aa4393e6ead36a7b778097a55a24c38bd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#aa4393e6ead36a7b778097a55a24c38bd">clear</a> ()</td></tr>
+<tr class="separator:aa4393e6ead36a7b778097a55a24c38bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6bdf26987568dc9688c3a7cab64d636a" id="r_a6bdf26987568dc9688c3a7cab64d636a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#a6bdf26987568dc9688c3a7cab64d636a">setMaxEvents</a> (size_t <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>)</td></tr>
+<tr class="separator:a6bdf26987568dc9688c3a7cab64d636a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae6e4862ae326c17eb86ee2ba308e64a6" id="r_ae6e4862ae326c17eb86ee2ba308e64a6"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#ae6e4862ae326c17eb86ee2ba308e64a6">maxEvents</a> () const</td></tr>
+<tr class="separator:ae6e4862ae326c17eb86ee2ba308e64a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac16c32a1b6218cba8a15451cb66897ee" id="r_ac16c32a1b6218cba8a15451cb66897ee"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#ac16c32a1b6218cba8a15451cb66897ee">eventCount</a> () const</td></tr>
+<tr class="separator:ac16c32a1b6218cba8a15451cb66897ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a394d57316963f6b5bc409289bde5024c" id="r_a394d57316963f6b5bc409289bde5024c"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#a394d57316963f6b5bc409289bde5024c">definitionScopeCount</a> () const noexcept</td></tr>
+<tr class="memdesc:a394d57316963f6b5bc409289bde5024c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Count scopes in the live reaching-definition index, including global scope zero when present.  <br /></td></tr>
+<tr class="separator:a394d57316963f6b5bc409289bde5024c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd0cda73d99c288d4c10dac6914e566e" id="r_acd0cda73d99c288d4c10dac6914e566e"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#acd0cda73d99c288d4c10dac6914e566e">onCall</a> (const <a class="el" href="structeve_1_1dev_1_1SourceLoc.html">SourceLoc</a> &amp;loc, const std::string &amp;funcName={})</td></tr>
+<tr class="separator:acd0cda73d99c288d4c10dac6914e566e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af96c6d00164991230982dd6623bdf389" id="r_af96c6d00164991230982dd6623bdf389"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#af96c6d00164991230982dd6623bdf389">onReturn</a> (const <a class="el" href="structeve_1_1dev_1_1SourceLoc.html">SourceLoc</a> &amp;loc, const std::string &amp;funcName={})</td></tr>
+<tr class="separator:af96c6d00164991230982dd6623bdf389"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35f93dc3cd297b0e488562546aafaf23" id="r_a35f93dc3cd297b0e488562546aafaf23"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#a35f93dc3cd297b0e488562546aafaf23">onLine</a> (const <a class="el" href="structeve_1_1dev_1_1SourceLoc.html">SourceLoc</a> &amp;loc)</td></tr>
+<tr class="separator:a35f93dc3cd297b0e488562546aafaf23"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7967fc25307c6b751216b8b7ec937da7" id="r_a7967fc25307c6b751216b8b7ec937da7"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#a7967fc25307c6b751216b8b7ec937da7">onDef</a> (const <a class="el" href="structeve_1_1dev_1_1SourceLoc.html">SourceLoc</a> &amp;loc, const std::string &amp;var)</td></tr>
+<tr class="separator:a7967fc25307c6b751216b8b7ec937da7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5ce268099a5f130c429e275b66d1fac6" id="r_a5ce268099a5f130c429e275b66d1fac6"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#a5ce268099a5f130c429e275b66d1fac6">onUse</a> (const <a class="el" href="structeve_1_1dev_1_1SourceLoc.html">SourceLoc</a> &amp;loc, const std::string &amp;var)</td></tr>
+<tr class="separator:a5ce268099a5f130c429e275b66d1fac6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a93d1230028b9ad734abd76be16d9e2" id="r_a2a93d1230028b9ad734abd76be16d9e2"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#a2a93d1230028b9ad734abd76be16d9e2">enter</a> (const <a class="el" href="structeve_1_1dev_1_1SourceLoc.html">SourceLoc</a> &amp;loc, const std::string &amp;funcName)</td></tr>
+<tr class="memdesc:a2a93d1230028b9ad734abd76be16d9e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convenience: Call then Line at the same site.  <br /></td></tr>
+<tr class="separator:a2a93d1230028b9ad734abd76be16d9e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af89ce817255dc5cd0147775269a87866" id="r_af89ce817255dc5cd0147775269a87866"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1dev_1_1CallGraph_1_1EventsView.html">EventsView</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#af89ce817255dc5cd0147775269a87866">events</a> () const</td></tr>
+<tr class="separator:af89ce817255dc5cd0147775269a87866"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04321416be1f4bf1b0fe3c68c8e8a0d8" id="r_a04321416be1f4bf1b0fe3c68c8e8a0d8"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structeve_1_1dev_1_1TraceEvent.html">TraceEvent</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#a04321416be1f4bf1b0fe3c68c8e8a0d8">event</a> (uint32_t <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>) const</td></tr>
+<tr class="separator:a04321416be1f4bf1b0fe3c68c8e8a0d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d510cbf542132cfa0f2b92d76175bfa" id="r_a7d510cbf542132cfa0f2b92d76175bfa"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1dev_1_1CallFrame.html">CallFrame</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#a7d510cbf542132cfa0f2b92d76175bfa">currentStack</a> () const</td></tr>
+<tr class="separator:a7d510cbf542132cfa0f2b92d76175bfa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98026891eb3b2db78b0c71d5deb17a9d" id="r_a98026891eb3b2db78b0c71d5deb17a9d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structeve_1_1dev_1_1CallFrame.html">CallFrame</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#a98026891eb3b2db78b0c71d5deb17a9d">stackAt</a> (uint32_t eventId) const</td></tr>
+<tr class="memdesc:a98026891eb3b2db78b0c71d5deb17a9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stack reconstructed at (or just before) a given event.  <br /></td></tr>
+<tr class="separator:a98026891eb3b2db78b0c71d5deb17a9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2d30978aa6c6affdf91bbf793d61ec3" id="r_aa2d30978aa6c6affdf91bbf793d61ec3"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::pair&lt; <a class="el" href="structeve_1_1dev_1_1SourceLoc.html">SourceLoc</a>, <a class="el" href="structeve_1_1dev_1_1SourceLoc.html">SourceLoc</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#aa2d30978aa6c6affdf91bbf793d61ec3">callEdges</a> () const</td></tr>
+<tr class="separator:aa2d30978aa6c6affdf91bbf793d61ec3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a243cfbefd8a6a4cfb7e1fb12423f45b1" id="r_a243cfbefd8a6a4cfb7e1fb12423f45b1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structeve_1_1dev_1_1SliceResult.html">SliceResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#a243cfbefd8a6a4cfb7e1fb12423f45b1">sliceBackward</a> (const <a class="el" href="structeve_1_1dev_1_1SliceCriterion.html">SliceCriterion</a> &amp;criterion) const</td></tr>
+<tr class="memdesc:a243cfbefd8a6a4cfb7e1fb12423f45b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dynamic backward slice from an error criterion. Follows data dependencies (Use←Def) and control predecessors (line order + call/return nesting) until a fixed point.  <br /></td></tr>
+<tr class="separator:a243cfbefd8a6a4cfb7e1fb12423f45b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66cdf7ed5067fc1085a991ce5673b842" id="r_a66cdf7ed5067fc1085a991ce5673b842"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#a66cdf7ed5067fc1085a991ce5673b842">formatErrorReport</a> (const std::string &amp;errorMessage, const <a class="el" href="structeve_1_1dev_1_1SliceCriterion.html">SliceCriterion</a> &amp;criterion) const</td></tr>
+<tr class="memdesc:a66cdf7ed5067fc1085a991ce5673b842"><td class="mdescLeft">&#160;</td><td class="mdescRight">Human-readable report: message + call stack + data-flow + slice locs.  <br /></td></tr>
+<tr class="separator:a66cdf7ed5067fc1085a991ce5673b842"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a9a160477d7f33ea3b95c658b3eed7bc9" id="r_a9a160477d7f33ea3b95c658b3eed7bc9"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#a9a160477d7f33ea3b95c658b3eed7bc9">EventsView</a></td></tr>
+<tr class="separator:a9a160477d7f33ea3b95c658b3eed7bc9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a03bc5eaf6adb6fb5e49100a11eaa5345" id="r_a03bc5eaf6adb6fb5e49100a11eaa5345"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1dev_1_1CallGraph.html#a03bc5eaf6adb6fb5e49100a11eaa5345">EventsView::const_iterator</a></td></tr>
+<tr class="separator:a03bc5eaf6adb6fb5e49100a11eaa5345"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p><a class="el" href="classeve_1_1Runtime.html" title="EVENGINE_API_FOUNDATION public API.">Runtime</a> call graph + dynamic data-flow tracer with backward slicing. </p>
+<p>Feed events from a Squirrel debug hook (see <a class="el" href="classeve_1_1dev_1_1DevTool.html" title="Platform-level script + render debugger / dynamic slicer front-end.">DevTool</a>) or manually in tests. On script failure, use <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a243cfbefd8a6a4cfb7e1fb12423f45b1" title="Dynamic backward slice from an error criterion. Follows data dependencies (Use←Def) and control prede...">sliceBackward()</a> to recover the statements and definitions that influenced the error site — analogous to a dynamic slicer.</p>
+<p>Event storage is a fixed ring buffer: when full, the write cursor advances and overwrites the oldest slot in place (O(1); monotonic ids). </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a93fba7d2692deca2fcdec79d54860c22" name="a93fba7d2692deca2fcdec79d54860c22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93fba7d2692deca2fcdec79d54860c22">&#9670;&#160;</a></span>CallGraph() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::dev::CallGraph::CallGraph </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac9b93c1a3bdb5bb0381a4c55c52d0ce9" name="ac9b93c1a3bdb5bb0381a4c55c52d0ce9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9b93c1a3bdb5bb0381a4c55c52d0ce9">&#9670;&#160;</a></span>~CallGraph()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::dev::CallGraph::~CallGraph </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8be9c4e2889a9f702b4b04657c245ef5" name="a8be9c4e2889a9f702b4b04657c245ef5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8be9c4e2889a9f702b4b04657c245ef5">&#9670;&#160;</a></span>CallGraph() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::dev::CallGraph::CallGraph </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1dev_1_1CallGraph.html">CallGraph</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="aa2d30978aa6c6affdf91bbf793d61ec3" name="aa2d30978aa6c6affdf91bbf793d61ec3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2d30978aa6c6affdf91bbf793d61ec3">&#9670;&#160;</a></span>callEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::pair&lt; <a class="el" href="structeve_1_1dev_1_1SourceLoc.html">SourceLoc</a>, <a class="el" href="structeve_1_1dev_1_1SourceLoc.html">SourceLoc</a> &gt; &gt; eve::dev::CallGraph::callEdges </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1dev.html#a6040b03eff5c9d1d08de37359573fe94ac3755e61202abd74da5885d2e9c9160e">eve::dev::Call</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a6e1a666aaa9b44fde4499dd9e35b493f">edges</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, and <a class="el" href="namespaceeve_1_1dev.html#a6040b03eff5c9d1d08de37359573fe94a988fd738de9c6d177440c5dcf69e73ce">eve::dev::Return</a>.</p>
+
+</div>
+</div>
+<a id="aa4393e6ead36a7b778097a55a24c38bd" name="aa4393e6ead36a7b778097a55a24c38bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4393e6ead36a7b778097a55a24c38bd">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::dev::CallGraph::clear </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1Debugger.html#ad8270942e6fe1720729f1b21cb468cea">eve::dev::Debugger::attach()</a>, <a class="el" href="classeve_1_1dev_1_1DevTool.html#a4fab6410513bd1463ba36af3da3c9f3b">eve::dev::DevTool::attach()</a>, and <a class="el" href="classeve_1_1dev_1_1Debugger.html#afbea0d1eb305e7ffc70279c5a8922dd6">eve::dev::Debugger::detach()</a>.</p>
+
+</div>
+</div>
+<a id="a7d510cbf542132cfa0f2b92d76175bfa" name="a7d510cbf542132cfa0f2b92d76175bfa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d510cbf542132cfa0f2b92d76175bfa">&#9670;&#160;</a></span>currentStack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1dev_1_1CallFrame.html">CallFrame</a> &gt; eve::dev::CallGraph::currentStack </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a04321416be1f4bf1b0fe3c68c8e8a0d8">event()</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="Freeze_8cpp.html#a97294c1fd10d98b3e24d1116e21b5c25">fid</a>, <a class="el" href="structeve_1_1dev_1_1CallFrame.html#a1c1e838e9d6de41a406d5c14df2cbf8d">eve::dev::CallFrame::frameId</a>, and <a class="el" href="ScriptStructure_8cpp.html#a4eeac3157ac481ce95fa8dd8e5e12a5f">out</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1DevTool.html#a3f628b2848d62ad137e3ac0b9e52da43">eve::dev::DevTool::handleDebugEvent()</a>, and <a class="el" href="namespaceeve_1_1dev.html#a1daaba48ed7daf23cefebf5a539e0c23">eve::dev::mcpCallgraphStackDepth()</a>.</p>
+
+</div>
+</div>
+<a id="a394d57316963f6b5bc409289bde5024c" name="a394d57316963f6b5bc409289bde5024c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a394d57316963f6b5bc409289bde5024c">&#9670;&#160;</a></span>definitionScopeCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t eve::dev::CallGraph::definitionScopeCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Count scopes in the live reaching-definition index, including global scope zero when present. </p>
+<dl class="section note"><dt>Note</dt><dd>Recording-thread only; constant-time observation with no allocation or callbacks. </dd></dl>
+
+</div>
+</div>
+<a id="a2a93d1230028b9ad734abd76be16d9e2" name="a2a93d1230028b9ad734abd76be16d9e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a93d1230028b9ad734abd76be16d9e2">&#9670;&#160;</a></span>enter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::dev::CallGraph::enter </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1dev_1_1SourceLoc.html">SourceLoc</a> &amp;&#160;</td>
+          <td class="paramname"><em>loc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>funcName</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Convenience: Call then Line at the same site. </p>
+
+<p class="reference">References <a class="el" href="classeve_1_1dev_1_1CallGraph.html#acd0cda73d99c288d4c10dac6914e566e">onCall()</a>, and <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a35f93dc3cd297b0e488562546aafaf23">onLine()</a>.</p>
+
+</div>
+</div>
+<a id="a04321416be1f4bf1b0fe3c68c8e8a0d8" name="a04321416be1f4bf1b0fe3c68c8e8a0d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04321416be1f4bf1b0fe3c68c8e8a0d8">&#9670;&#160;</a></span>event()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structeve_1_1dev_1_1TraceEvent.html">TraceEvent</a> * eve::dev::CallGraph::event </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="HexSphereTopology_8cpp.html#a9ebd1b92d5226e25efef9e2af5ca8a34">first</a>, <a class="el" href="structeve_1_1dev_1_1TraceEvent.html#ae089ccdb87208318fa7f096fdb8b8fd1">eve::dev::TraceEvent::id</a>, and <a class="el" href="Glitch_8cpp.html#a72e27dee31b1c4c6a504fbed29542d97">last</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a7d510cbf542132cfa0f2b92d76175bfa">currentStack()</a>, <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a66cdf7ed5067fc1085a991ce5673b842">formatErrorReport()</a>, <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a243cfbefd8a6a4cfb7e1fb12423f45b1">sliceBackward()</a>, and <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a98026891eb3b2db78b0c71d5deb17a9d">stackAt()</a>.</p>
+
+</div>
+</div>
+<a id="ac16c32a1b6218cba8a15451cb66897ee" name="ac16c32a1b6218cba8a15451cb66897ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac16c32a1b6218cba8a15451cb66897ee">&#9670;&#160;</a></span>eventCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t eve::dev::CallGraph::eventCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af89ce817255dc5cd0147775269a87866" name="af89ce817255dc5cd0147775269a87866"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af89ce817255dc5cd0147775269a87866">&#9670;&#160;</a></span>events()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1dev_1_1CallGraph_1_1EventsView.html">EventsView</a> eve::dev::CallGraph::events </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1DevTool.html#ae6b8cf9c3a53b9b68472b2c3a462d991">eve::dev::DevTool::analyzeError()</a>, <a class="el" href="classeve_1_1dev_1_1DevTool.html#acb3273680c491a44c13440ce23a6779f">eve::dev::DevTool::formatError()</a>, <a class="el" href="namespaceeve_1_1dev.html#a46e441d95a53cfc2043ef81befb88b25">eve::dev::mcpCallgraphEvents()</a>, and <a class="el" href="classeve_1_1dev_1_1DevTool.html#a8afed80153b50dbba927de73cc345e98">eve::dev::DevTool::notifyError()</a>.</p>
+
+</div>
+</div>
+<a id="a66cdf7ed5067fc1085a991ce5673b842" name="a66cdf7ed5067fc1085a991ce5673b842"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66cdf7ed5067fc1085a991ce5673b842">&#9670;&#160;</a></span>formatErrorReport()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string eve::dev::CallGraph::formatErrorReport </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>errorMessage</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1dev_1_1SliceCriterion.html">SliceCriterion</a> &amp;&#160;</td>
+          <td class="paramname"><em>criterion</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Human-readable report: message + call stack + data-flow + slice locs. </p>
+
+<p class="reference">References <a class="el" href="MeleeHit_8cpp.html#a65cfd4d3d71b298048a6baf087fe6579">a</a>, <a class="el" href="MeleeHit_8cpp.html#a234e391f8e3e00f064813b98fb8f3cdb">b</a>, <a class="el" href="structeve_1_1dev_1_1SliceResult.html#a33044f266a38131221ade893aa76998a">eve::dev::SliceResult::callStack</a>, <a class="el" href="structeve_1_1dev_1_1SliceResult.html#aa3a62c8b603c68a5510dab4ee4a15819">eve::dev::SliceResult::dataFlow</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a6e1a666aaa9b44fde4499dd9e35b493f">edges</a>, <a class="el" href="structeve_1_1dev_1_1SourceLoc.html#a86f97a0d95ccf43c245331b26354de9a">eve::dev::SourceLoc::empty()</a>, <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a04321416be1f4bf1b0fe3c68c8e8a0d8">event()</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="McpArchitectureTools_8cpp.html#ad1b6861c9cfa34da8ef12c5bb1cf2114">from</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="ScriptStructure_8cpp.html#a05ef0c4dbeec4fc8ccb225de9c26d896">line</a>, <a class="el" href="structeve_1_1dev_1_1SliceCriterion.html#a9d0c4ec43a78f06f2082379078b5b8fe">eve::dev::SliceCriterion::loc</a>, <a class="el" href="structeve_1_1dev_1_1SliceResult.html#a74983f7a07414bc46031b8c896ad61cc">eve::dev::SliceResult::locations</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a243cfbefd8a6a4cfb7e1fb12423f45b1">sliceBackward()</a>, <a class="el" href="structeve_1_1dev_1_1SliceResult.html#a11751a9c0da2ac7c6f48ea0216f99dcb">eve::dev::SliceResult::summary</a>, <a class="el" href="McpArchitectureTools_8cpp.html#a1a0f314681a0bdd1f642ba1855b31a0a">to</a>, <a class="el" href="structeve_1_1dev_1_1SourceLoc.html#a35773a1b0b02119a58867635df3ea597">eve::dev::SourceLoc::toString()</a>, and <a class="el" href="structeve_1_1dev_1_1SliceCriterion.html#a55317777043d3f17b978fea8027507cd">eve::dev::SliceCriterion::variables</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1DevTool.html#acb3273680c491a44c13440ce23a6779f">eve::dev::DevTool::formatError()</a>.</p>
+
+</div>
+</div>
+<a id="ae6e4862ae326c17eb86ee2ba308e64a6" name="ae6e4862ae326c17eb86ee2ba308e64a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6e4862ae326c17eb86ee2ba308e64a6">&#9670;&#160;</a></span>maxEvents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t eve::dev::CallGraph::maxEvents </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acd0cda73d99c288d4c10dac6914e566e" name="acd0cda73d99c288d4c10dac6914e566e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd0cda73d99c288d4c10dac6914e566e">&#9670;&#160;</a></span>onCall()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::dev::CallGraph::onCall </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1dev_1_1SourceLoc.html">SourceLoc</a> &amp;&#160;</td>
+          <td class="paramname"><em>loc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>funcName</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1dev.html#a6040b03eff5c9d1d08de37359573fe94ac3755e61202abd74da5885d2e9c9160e">eve::dev::Call</a>, <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>, <a class="el" href="OceanRenderBindings_8cpp.html#ae29508736a722b546230738c4e54294d">frame</a>, <a class="el" href="structeve_1_1dev_1_1TraceEvent.html#a466cec54372bf6a7b1ed489b4e242e47">eve::dev::TraceEvent::frameId</a>, <a class="el" href="structeve_1_1dev_1_1SourceLoc.html#a76b4f94e63af5306d0f4d5f212267758">eve::dev::SourceLoc::function</a>, and <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a2a93d1230028b9ad734abd76be16d9e2">enter()</a>, and <a class="el" href="classeve_1_1dev_1_1Debugger.html#a4efa622bb02defb4e90fbdcf2322ff62">eve::dev::Debugger::onCall()</a>.</p>
+
+</div>
+</div>
+<a id="a7967fc25307c6b751216b8b7ec937da7" name="a7967fc25307c6b751216b8b7ec937da7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7967fc25307c6b751216b8b7ec937da7">&#9670;&#160;</a></span>onDef()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::dev::CallGraph::onDef </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1dev_1_1SourceLoc.html">SourceLoc</a> &amp;&#160;</td>
+          <td class="paramname"><em>loc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>var</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1dev.html#a6040b03eff5c9d1d08de37359573fe94adde5c8d4149c5072d2cb798706663e78">eve::dev::Def</a>, <a class="el" href="Freeze_8cpp.html#a97294c1fd10d98b3e24d1116e21b5c25">fid</a>, <a class="el" href="structeve_1_1dev_1_1TraceEvent.html#a466cec54372bf6a7b1ed489b4e242e47">eve::dev::TraceEvent::frameId</a>, and <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>.</p>
+
+</div>
+</div>
+<a id="a35f93dc3cd297b0e488562546aafaf23" name="a35f93dc3cd297b0e488562546aafaf23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35f93dc3cd297b0e488562546aafaf23">&#9670;&#160;</a></span>onLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::dev::CallGraph::onLine </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1dev_1_1SourceLoc.html">SourceLoc</a> &amp;&#160;</td>
+          <td class="paramname"><em>loc</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1dev.html#a6040b03eff5c9d1d08de37359573fe94a4803e6b9e63dabf04de980788d6a13c4">eve::dev::Line</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a2a93d1230028b9ad734abd76be16d9e2">enter()</a>, and <a class="el" href="classeve_1_1dev_1_1DevTool.html#a3f628b2848d62ad137e3ac0b9e52da43">eve::dev::DevTool::handleDebugEvent()</a>.</p>
+
+</div>
+</div>
+<a id="af96c6d00164991230982dd6623bdf389" name="af96c6d00164991230982dd6623bdf389"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af96c6d00164991230982dd6623bdf389">&#9670;&#160;</a></span>onReturn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::dev::CallGraph::onReturn </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1dev_1_1SourceLoc.html">SourceLoc</a> &amp;&#160;</td>
+          <td class="paramname"><em>loc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>funcName</em> = <code>{}</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="rpg_2Settlement_8cpp.html#a67ea4d4511559b976bed71a04fea2037">fn</a>, <a class="el" href="structeve_1_1dev_1_1TraceEvent.html#a466cec54372bf6a7b1ed489b4e242e47">eve::dev::TraceEvent::frameId</a>, <a class="el" href="structeve_1_1dev_1_1SourceLoc.html#a76b4f94e63af5306d0f4d5f212267758">eve::dev::SourceLoc::function</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, and <a class="el" href="namespaceeve_1_1dev.html#a6040b03eff5c9d1d08de37359573fe94a988fd738de9c6d177440c5dcf69e73ce">eve::dev::Return</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1Debugger.html#aa99899d1ae9c937121fe55405caf3e0e">eve::dev::Debugger::onReturn()</a>.</p>
+
+</div>
+</div>
+<a id="a5ce268099a5f130c429e275b66d1fac6" name="a5ce268099a5f130c429e275b66d1fac6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ce268099a5f130c429e275b66d1fac6">&#9670;&#160;</a></span>onUse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t eve::dev::CallGraph::onUse </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1dev_1_1SourceLoc.html">SourceLoc</a> &amp;&#160;</td>
+          <td class="paramname"><em>loc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>var</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, and <a class="el" href="namespaceeve_1_1dev.html#a6040b03eff5c9d1d08de37359573fe94aad8783089f828b927473fb61d51940ec">eve::dev::Use</a>.</p>
+
+</div>
+</div>
+<a id="aecb53d3b152accffad6332f1d3f821e1" name="aecb53d3b152accffad6332f1d3f821e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecb53d3b152accffad6332f1d3f821e1">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1dev_1_1CallGraph.html">CallGraph</a> &amp; eve::dev::CallGraph::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1dev_1_1CallGraph.html">CallGraph</a> &amp;&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6bdf26987568dc9688c3a7cab64d636a" name="a6bdf26987568dc9688c3a7cab64d636a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bdf26987568dc9688c3a7cab64d636a">&#9670;&#160;</a></span>setMaxEvents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void eve::dev::CallGraph::setMaxEvents </td>
+          <td>(</td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>n</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, and <a class="el" href="Grass_8cpp.html#ae7aa396fa4f69446f8f2c53e187578d0">n</a>.</p>
+
+</div>
+</div>
+<a id="a243cfbefd8a6a4cfb7e1fb12423f45b1" name="a243cfbefd8a6a4cfb7e1fb12423f45b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a243cfbefd8a6a4cfb7e1fb12423f45b1">&#9670;&#160;</a></span>sliceBackward()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structeve_1_1dev_1_1SliceResult.html">SliceResult</a> eve::dev::CallGraph::sliceBackward </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1dev_1_1SliceCriterion.html">SliceCriterion</a> &amp;&#160;</td>
+          <td class="paramname"><em>criterion</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Dynamic backward slice from an error criterion. Follows data dependencies (Use←Def) and control predecessors (line order + call/return nesting) until a fixed point. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1dev.html#a6040b03eff5c9d1d08de37359573fe94ac3755e61202abd74da5885d2e9c9160e">eve::dev::Call</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="RoadBakeFacilityLinks_8cpp.html#adda0ba751e9c4d6c1129871ea6259f54">edge</a>, <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a04321416be1f4bf1b0fe3c68c8e8a0d8">event()</a>, <a class="el" href="structeve_1_1dev_1_1TraceEvent.html#a466cec54372bf6a7b1ed489b4e242e47">eve::dev::TraceEvent::frameId</a>, <a class="el" href="structeve_1_1dev_1_1DataFlowEdge.html#ae6711dc3fef0d61e362a316e52cd8a0f">eve::dev::DataFlowEdge::fromEventId</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, <a class="el" href="Plugin_8cpp.html#afd0d68c6d31ff249f3ae8662162663c3">id</a>, <a class="el" href="structeve_1_1dev_1_1TraceEvent.html#ae089ccdb87208318fa7f096fdb8b8fd1">eve::dev::TraceEvent::id</a>, <a class="el" href="ECS_8cpp.html#a1f53a56adfc8a8f39c5e553c97a7b2ff">key</a>, <a class="el" href="structeve_1_1dev_1_1TraceEvent.html#a5212d2a7bc27c532892acf800a4f2769">eve::dev::TraceEvent::kind</a>, <a class="el" href="GtsMeshSimplifier_8cpp.html#a0f8c585c1198bd8e07eba4b29cb3f745">q</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="namespaceeve_1_1dev.html#a6040b03eff5c9d1d08de37359573fe94a988fd738de9c6d177440c5dcf69e73ce">eve::dev::Return</a>, <a class="el" href="BattleControl_8cpp.html#ac913d18953c212b83881e974836de358">s</a>, and <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a98026891eb3b2db78b0c71d5deb17a9d">stackAt()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1DevTool.html#ae6b8cf9c3a53b9b68472b2c3a462d991">eve::dev::DevTool::analyzeError()</a>, and <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a66cdf7ed5067fc1085a991ce5673b842">formatErrorReport()</a>.</p>
+
+</div>
+</div>
+<a id="a98026891eb3b2db78b0c71d5deb17a9d" name="a98026891eb3b2db78b0c71d5deb17a9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98026891eb3b2db78b0c71d5deb17a9d">&#9670;&#160;</a></span>stackAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structeve_1_1dev_1_1CallFrame.html">CallFrame</a> &gt; eve::dev::CallGraph::stackAt </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>eventId</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Stack reconstructed at (or just before) a given event. </p>
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1dev.html#a6040b03eff5c9d1d08de37359573fe94ac3755e61202abd74da5885d2e9c9160e">eve::dev::Call</a>, <a class="el" href="ForceField_8cpp.html#ab17e17fb32b792781b807505e7f60c9c">e</a>, <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a04321416be1f4bf1b0fe3c68c8e8a0d8">event()</a>, <a class="el" href="Pathfinder_8cpp.html#af900396d7b72ff2a7002e8befe8cf8f1">f</a>, <a class="el" href="structeve_1_1dev_1_1CallFrame.html#a1c1e838e9d6de41a406d5c14df2cbf8d">eve::dev::CallFrame::frameId</a>, <a class="el" href="GlitchWipe_8cpp.html#a752abcfe7ce5874cd9e8012a0346a37b">i</a>, and <a class="el" href="namespaceeve_1_1dev.html#a6040b03eff5c9d1d08de37359573fe94a988fd738de9c6d177440c5dcf69e73ce">eve::dev::Return</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1dev_1_1CallGraph.html#a243cfbefd8a6a4cfb7e1fb12423f45b1">sliceBackward()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a9a160477d7f33ea3b95c658b3eed7bc9" name="a9a160477d7f33ea3b95c658b3eed7bc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a160477d7f33ea3b95c658b3eed7bc9">&#9670;&#160;</a></span>EventsView</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1dev_1_1CallGraph_1_1EventsView.html">EventsView</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a03bc5eaf6adb6fb5e49100a11eaa5345" name="a03bc5eaf6adb6fb5e49100a11eaa5345"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03bc5eaf6adb6fb5e49100a11eaa5345">&#9670;&#160;</a></span>EventsView::const_iterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classeve_1_1dev_1_1CallGraph_1_1EventsView_1_1const__iterator.html">EventsView::const_iterator</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/engine/devtools/<a class="el" href="CallGraph_8hpp.html">CallGraph.hpp</a></li>
+<li>src/engine/devtools/<a class="el" href="CallGraph_8cpp.html">CallGraph.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>
